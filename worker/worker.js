@@ -301,7 +301,7 @@ async function handleIgCarousel(env, req) {
   let fbNative = false;
   if (env.FB_PAGE_TOKEN && !(await env.SUBS.get("fbnative:" + date))) {
     const heads = (meta.stories || []).slice(0, 5).map((s, i) => `${i + 1}. ${s.title}`).join("\n");
-    const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: base + slides[0], message: "أهم أخبار التقنية اليوم:\n\n" + heads, access_token: env.FB_PAGE_TOKEN });
+    const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: base + slides[0], message: "أهم أخبار التقنية اليوم:\n\n" + heads + "\n\nأي خبر منهم لفت انتباهك أكثر؟ اكتب رقمه في التعليقات 👇", access_token: env.FB_PAGE_TOKEN });
     if (f.id) { fbNative = true; await env.SUBS.put("fbnative:" + date, f.id, { expirationTtl: 172800 }); }
   }
   return json({ ok: true, media_id: p.id, permalink, fb_native: fbNative });

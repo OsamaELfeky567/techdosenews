@@ -1,0 +1,155 @@
+// Daily compiled news video (9:16, ~45-60 s): 4 stories that are NOT in today's carousel, Arabic neural voice (edge-tts),
+// self-generated calm ambient pad (ffmpeg synth, no downloaded audio). Output: video/<cairo-date>/news.mp4 + meta.json
+// Usage: node scripts/news-video.mjs [--out video] [--test]
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const SITE = 'https://td-arabi.com';
+const OUT_ROOT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : 'video';
+const WANT = 4, MIN = 3;
+const cairoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d);
+const today = process.env.VIDEO_DATE || cairoDate();
+const dir = path.join(OUT_ROOT, today);
+const work = path.join(dir, '_w');
+
+const dec = s => String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const meta = (html, p) => {
+  const m = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${p}["'][^>]+content=["']([^"']*)["']`, 'i')) ||
+            html.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+(?:property|name)=["']${p}["']`, 'i'));
+  return m ? dec(m[1]) : '';
+};
+const BANNED = /(\bcasino\b|betting|\bgambl|\bpoker\b|\bbet365\b|كازينو|مراهنات|قمار|رهان|مخدر|حشيش|\bdrugs?\b|cannabis|\belection|انتخابات|\bvote\b|تصويت|حزب|\bparty\b|سياس|\bpolitic|\bwar\b|حرب|\bislam|إسلام|مسيح|\bchurch|كنيسة|دين\b|ديني|\bchristian|جماعة|houthi|الحوثي|\bmilitary|عسكري|\bsanction)/i;
+const short = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; return s.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
+const AR_DIGITS = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const arDate = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+
+async function get(url) {
+  const r = await fetch(url, { headers: { 'user-agent': 'td-arabi-video' } });
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  return r.text();
+}
+async function getBuf(url) {
+  const r = await fetch(url, { headers: { 'user-agent': 'td-arabi-video' } });
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  return Buffer.from(await r.arrayBuffer());
+}
+
+async function pickStories() {
+  // stories already used by today's carousel are excluded: the video must carry different news
+  let used = new Set();
+  try { const c = JSON.parse(await get(`${SITE}/carousel/${today}/meta.json`)); used = new Set(c.stories.map(s => s.url)); } catch { /* no carousel yet */ }
+  const sm = await get(SITE + '/news-sitemap.xml');
+  const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).slice(0, 40);
+  const items = [];
+  for (const u of urls) {
+    try {
+      const h = await get(u);
+      const pub = meta(h, 'article:published_time');
+      items.push({ url: u, title: meta(h, 'og:title'), desc: meta(h, 'og:description'), image: meta(h, 'og:image'),
+        section: meta(h, 'article:section') || 'تقنية', pub: pub ? new Date(pub) : null });
+    } catch (e) { console.error('skip', u, e.message); }
+  }
+  const ok = i => i.title && i.pub && !BANNED.test(i.title + ' ' + i.desc) && !used.has(i.url);
+  let pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - 24 * 3600e3));
+  if (pool.length < MIN) pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - 48 * 3600e3));
+  pool.sort((a, b) => b.pub - a.pub);
+  const picked = [], sec = {};
+  for (const cap of [1, 2, 3]) for (const i of pool) { if (picked.length >= WANT) break; if (!picked.includes(i) && (sec[i.section] || 0) < cap) { sec[i.section] = (sec[i.section] || 0) + 1; picked.push(i); } }
+  return { picked, usedCount: used.size };
+}
+
+const CSS = `<meta charset=utf-8><style>@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap');
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;position:relative;background:#0b1530}
+.bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(26px) brightness(.32)}
+.ov{position:absolute;inset:0;background:linear-gradient(180deg,#0b1530dd,#0b153099 45%,#0b1530ee)}
+.in{position:absolute;inset:0;padding:110px 70px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:52px;font-weight:800}.logo span{color:#38bdf8}
+.pg{font-size:32px;color:#bae6fd;font-weight:600;direction:ltr}
+.pic{margin-top:60px;height:560px;border-radius:40px;background-size:cover;background-position:center;box-shadow:0 30px 80px #0006}
+.card{margin:40px 0 auto;background:#fff;color:#0b1530;border-radius:44px;padding:56px 54px;box-shadow:0 30px 80px #0006}
+.tag{display:inline-block;background:#0ea5e9;color:#fff;font-size:34px;font-weight:800;border-radius:30px;padding:4px 30px}
+h1{font-size:62px;font-weight:800;line-height:1.4;margin:28px 0 20px}
+p{font-size:38px;font-weight:600;line-height:1.6;color:#334155}
+.dots{display:flex;justify-content:center;gap:16px;margin-bottom:30px;direction:ltr}.dots i{width:18px;height:18px;border-radius:9px;background:#ffffff44}.dots i.on{background:#38bdf8;width:54px}
+.foot{display:flex;justify-content:center;font-size:34px;color:#bae6fd;font-weight:600;direction:ltr}
+.c{margin:auto 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:30px}
+.big{font-size:150px;font-weight:800;line-height:1.1}.big span{color:#38bdf8}
+.sub{font-size:44px;color:#bae6fd;font-weight:600}
+.pill{background:#0ea5e9;border-radius:50px;padding:10px 54px;font-size:50px;font-weight:800;direction:ltr}
+.chip{background:#ffffff1f;border:2px solid #ffffff44;border-radius:40px;padding:6px 40px;font-size:40px;font-weight:600}
+</style>`;
+const introHtml = n => `${CSS}<div class=bg></div><div class=ov></div><div class=in>
+<div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>td-arabi.com</div></div>
+<div class=c><div class=sub>${esc(arDate)}</div><div class=big>نشرة<br><span>التقنية</span><br>المسائية</div>
+<div class=chip>${AR_DIGITS(n)} أخبار في أقل من دقيقة</div></div><div class=foot>t.me/td_arabi</div></div>`;
+const storyHtml = (s, i, n) => `${CSS}<div class=bg style="background-image:url('${s.imgData || ''}')"></div><div class=ov></div><div class=in>
+<div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>${i + 1} / ${n}</div></div>
+${s.imgData ? `<div class=pic style="background-image:url('${s.imgData}')"></div>` : '<div style="height:120px"></div>'}
+<div class=card><span class=tag>${esc(s.section)}</span><h1>${esc(short(s.title, 90))}</h1><p>${esc(short(s.desc, 130))}</p></div>
+<div class=dots>${Array.from({ length: n }, (_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><div class=foot>td-arabi.com</div></div>`;
+const outroHtml = `${CSS}<div class=bg></div><div class=ov></div><div class=in>
+<div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg></div></div>
+<div class=c><div class=big style="font-size:100px">الخبر كامل<br>على الموقع</div><div class=pill>td-arabi.com</div>
+<div class=sub>تابعنا لأخبار التقنية كل يوم</div><div class=pill style="background:#229ed9;font-size:42px">t.me/td_arabi</div></div><div class=foot>TD بالعربي</div></div>`;
+
+function render(html, png) {
+  const f = path.resolve(work, '_f.html'); fs.writeFileSync(f, html);
+  execFileSync(process.env.CHROME || 'google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+    '--window-size=1080,1920', '--virtual-time-budget=12000', `--screenshot=${path.resolve(png)}`, 'file://' + f], { stdio: 'ignore', timeout: 60000 });
+}
+const probe = f => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
+const ff = args => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args], { stdio: ['ignore', 'inherit', 'inherit'] });
+// ambient bed: pure filtered noise (soft rain + slow wind + gentle water), no instruments, no voice, no samples
+function makeAmbient(seconds, out) {
+  const d = Math.ceil(seconds) + 2;
+  ff(['-f', 'lavfi', '-i', `anoisesrc=color=pink:d=${d}:r=44100:a=0.5:seed=7`, '-f', 'lavfi', '-i', `anoisesrc=color=brown:d=${d}:r=44100:a=0.7:seed=11`, '-f', 'lavfi', '-i', `anoisesrc=color=white:d=${d}:r=44100:a=0.3:seed=5`,
+    '-filter_complex',
+    `[0]highpass=f=900,lowpass=f=7000,volume=0.55[rain];` +
+    `[1]lowpass=f=420,tremolo=f=0.11:d=0.6,volume=0.9[wind];` +
+    `[2]bandpass=f=2400:w=1800,tremolo=f=0.37:d=0.5,volume=0.10[water];` +
+    `[rain][wind][water]amix=inputs=3:normalize=0,aecho=0.7:0.5:90:0.25,afade=t=in:d=2,afade=t=out:st=${Math.max(0, seconds - 3)}:d=3,atrim=0:${seconds},loudnorm=I=-26:TP=-3,aformat=channel_layouts=stereo`,
+    '-ac', '2', out]);
+}
+if (process.argv.includes('--ambient-only')) { fs.mkdirSync(work, { recursive: true }); makeAmbient(20, path.join(dir, 'ambient-sample.wav')); process.exit(0); }
+
+const { picked, usedCount } = await pickStories();
+console.error('stories:', picked.length, 'excluded (carousel):', usedCount);
+if (picked.length < MIN) { console.log(JSON.stringify({ ok: false, skipped: 'fewer than ' + MIN + ' stories', count: picked.length })); process.exit(0); }
+fs.mkdirSync(work, { recursive: true });
+
+for (const s of picked) {
+  try {
+    if (s.image) { const b = await getBuf(s.image); const ct = /png/i.test(s.image) ? 'png' : /webp/i.test(s.image) ? 'webp' : 'jpeg'; s.imgData = `data:image/${ct};base64,${b.toString('base64')}`; }
+  } catch (e) { console.error('image skip', s.url, e.message); }
+}
+const n = picked.length;
+const frames = [introHtml(n), ...picked.map((s, i) => storyHtml(s, i, n)), outroHtml];
+const clips = [];
+const SEG = [4, ...picked.map(() => 9), 4]; // seconds per card: intro, stories (time to read), outro
+for (let i = 0; i < frames.length; i++) {
+  const png = path.join(work, `f${i}.png`), clip = path.join(work, `c${i}.mp4`), dur = SEG[i], fr = dur * 30;
+  render(frames[i], png);
+  ff(['-loop', '1', '-i', png, '-t', String(dur), '-vf',
+    `scale=1188:2112,zoompan=z='1+0.00025*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${fr}:s=1080x1920:fps=30,format=yuv420p`,
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-r', '30', clip]);
+  clips.push(clip);
+}
+fs.writeFileSync(path.join(work, 'list.txt'), clips.map(c => `file '${path.resolve(c)}'`).join('\n'));
+const joined = path.join(work, 'joined.mp4');
+ff(['-f', 'concat', '-safe', '0', '-i', path.join(work, 'list.txt'), '-c', 'copy', joined]);
+const total = probe(joined);
+const amb = path.join(work, 'ambient.wav'); makeAmbient(total, amb);
+fs.mkdirSync(dir, { recursive: true });
+const outMp4 = path.join(dir, 'news.mp4');
+ff(['-i', joined, '-i', amb, '-filter_complex', `[0:v]fade=t=in:d=0.5,fade=t=out:st=${(total - 0.6).toFixed(2)}:d=0.6[v]`,
+  '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-t', total.toFixed(2), outMp4]);
+ff(['-i', amb, '-t', '20', path.join(dir, 'ambient-sample.mp3')]);
+ff(['-i', outMp4, '-ss', '8', '-frames:v', '1', path.join(dir, 'thumb.jpg')]);
+const caption = `نشرة التقنية المسائية 🎧 ${AR_DIGITS(n)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية`;
+fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ date: today, duration: total, audio: 'ambient-noise-only',caption, stories: picked.map(s => ({ url: s.url, title: s.title })) }, null, 1));
+fs.rmSync(work, { recursive: true, force: true });
+console.log(JSON.stringify({ ok: true, date: today, duration: total, count: n }));

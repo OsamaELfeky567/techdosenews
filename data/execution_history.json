@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-11-29T13:26:21.389Z",
+    "status": "published",
+    "title": "مايكروسوفت تشرح أسباب بطء مستعرض الملفات وتؤكد تحسن الأداء بشكل ملحوظ",
+    "errors": [
+      "thin body 192w < 280",
+      "thin body 263w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-11-29T12:43:05.305Z",
     "status": "published",
     "title": "إطلاق لابتوبات Vaio S13 وPro PG في اليابان بمواصفات متطورة",
@@ -497,15 +510,6 @@
     "errors": [
       "thin body 241w < 280",
       "thin body 219w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-27T04:23:05.767Z",
-    "status": "published",
-    "title": "تسريبات غير مؤكدة حول هاتف Vivo X500s ومعالج Dimensity المخصص",
-    "errors": [
-      "thin body 246w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

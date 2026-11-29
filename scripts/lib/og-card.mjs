@@ -14,31 +14,35 @@ function findChrome() {
 }
 let chrome;
 
+const ICON = {
+  fb: '<svg viewBox="0 0 24 24" width="30" height="30"><path fill="#fff" d="M13.5 22v-8h2.7l.5-3.2h-3.2V8.9c0-.9.4-1.7 1.8-1.7h1.5V4.4S15.9 4.2 14.7 4.2c-2.6 0-4.2 1.5-4.2 4.3v2.3H7.8V14h2.7v8z"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#fff" stroke="none"/></svg>',
+  tg: '<svg viewBox="0 0 24 24" width="30" height="30"><path fill="#fff" d="M21.5 4.3 2.9 11.5c-1.1.4-1.1 1.1-.2 1.3l4.7 1.5 1.8 5.5c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.5.2 1.7-.8l3-14.3c.3-1.2-.4-1.7-1.3-1.2zM8.5 13.7l9.6-6c.5-.3.9-.1.5.2l-7.8 7.1-.3 3.2z"/></svg>',
+  web: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+};
+const chip = (ic, label, bg) => `<div class="chip" style="background:${bg}">${ICON[ic]}<span>${label}</span></div>`;
 export function cardHtml(title, category0, bgData) {
   const category = String(category0 || "").split("|")[0].trim().slice(0, 28);
-  const t = String(title).trim();
-  const size = t.length > 90 ? 52 : t.length > 60 ? 60 : 68;
+  let t = String(title).trim(); if (t.length > 100) t = t.slice(0, 100).replace(/\s+\S*$/, '') + '…';
+  const size = t.length > 80 ? 52 : 58;
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-html{width:1200px;height:630px;overflow:hidden}body{position:absolute;left:0;top:0;width:1200px;height:630px;background:#0f1724;font-family:'Cairo','Noto Sans Arabic','Noto Naskh Arabic',sans-serif;color:#fff;position:relative;overflow:hidden}
-.bg{position:absolute;inset:0;background:#0f1724 ${bgData ? `url(${bgData}) center/cover no-repeat` : 'linear-gradient(135deg,#0f1724 0%,#1a2332 100%)'}}
-.tint{position:absolute;inset:0;background:${bgData ? 'rgba(15,23,36,.16)' : 'transparent'}}
-.scrim{position:absolute;left:0;right:0;bottom:0;height:46%;background:${bgData ? 'linear-gradient(to top,rgba(10,15,25,.62),rgba(10,15,25,0))' : 'transparent'}}
-.in{text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.7)}
-.bar{position:absolute;right:0;top:0;bottom:0;width:16px;background:#dc2626}
-.glow{position:absolute;left:-180px;bottom:-220px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.35),transparent 70%)}
-.in{position:absolute;inset:0;padding:56px 80px 48px 72px;display:flex;flex-direction:column}
+html{width:1200px;height:630px;overflow:hidden}body{position:absolute;left:0;top:0;width:1200px;height:630px;font-family:'Cairo','Noto Sans Arabic',sans-serif;color:#fff;background:#0b1530;overflow:hidden}
+.bg{position:absolute;inset:0;background:#0b1530 ${bgData ? `url(${bgData}) center/cover no-repeat` : ''}}
+.ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,48,.35) 0%,rgba(14,60,110,.45) 45%,rgba(11,21,48,.92) 100%)}
+.in{position:absolute;inset:0;padding:38px 56px;display:flex;flex-direction:column}
 .top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:44px;font-weight:900;letter-spacing:1px}.logo b{color:#60a5fa}
-.cat{background:#dc2626;color:#fff;font-weight:700;font-size:28px;padding:6px 22px;border-radius:999px}
-.title{flex:1;display:flex;align-items:center;font-weight:900;font-size:${size}px;line-height:1.45}
-.foot{display:flex;justify-content:space-between;color:#94a3b8;font-size:28px;font-weight:700}
-</style></head><body><div class="bg"></div><div class="tint"></div><div class="scrim"></div><div class="bar"></div><div class="glow"></div><div class="in">
-<div class="top"><div class="logo">TD <b>بالعربي</b></div>${category ? `<div class="cat">${esc(category)}</div>` : '<div></div>'}</div>
-<div class="title"><div>${esc(t)}</div></div>
-<div class="foot"><span>أخبار التقنية والذكاء الاصطناعي</span><span dir="ltr">td-arabi.com</span></div>
+.logo{font-size:44px;font-weight:800;background:rgba(11,21,48,.55);border:2px solid rgba(255,255,255,.25);border-radius:22px;padding:2px 26px}.logo span{color:#38bdf8}
+.tag{background:#0ea5e9;font-size:30px;font-weight:800;border-radius:28px;padding:2px 28px}
+h1{margin-top:auto;font-size:${size}px;font-weight:800;line-height:1.35;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.row{display:flex;gap:14px;margin-top:26px;justify-content:flex-start;direction:ltr}
+.chip{display:flex;align-items:center;gap:10px;border-radius:30px;padding:6px 20px 6px 14px;font-size:25px;font-weight:600;border:2px solid rgba(255,255,255,.3)}
+</style></head><body><div class="bg"></div><div class="ov"></div><div class="in">
+<div class="top"><div class="logo">TD <span>بالعربي</span></div>${category ? `<div class="tag">${esc(category)}</div>` : '<div></div>'}</div>
+<h1>${esc(t)}</h1>
+<div class="row">${chip('web', 'td-arabi.com', 'rgba(255,255,255,.14)')}${chip('tg', 't.me/td_arabi', '#229ed9')}${chip('ig', '@td_arabi', 'linear-gradient(45deg,#f09433,#dc2743,#bc1888)')}${chip('fb', 'tdarabi', '#1877f2')}</div>
 </div></body></html>`;
 }
 
@@ -56,9 +60,10 @@ function fetchBg(url) {
 }
 
 // imgUrl: the article's real image (source or licensed stock); it becomes the card background under a light brand tint.
+const WM = /gsmarena|wccftech|sammobile|phonearena|gettyimages|shutterstock|alamy|youtube|ytimg|twimg|fbcdn|instagram/i; // hosts whose photos usually carry another site's logo: plain navy card instead
 export function ensureCard(out, title, category, imgUrl) {
   if (fs.existsSync(out) && fs.statSync(out).size > 5000) return true;
-  const bgData = fetchBg(imgUrl);
+  const bgData = WM.test(imgUrl || '') ? null : fetchBg(imgUrl);
   if (chrome === undefined) chrome = findChrome();
   if (!chrome) return false;
   const tmpPng = path.join(os.tmpdir(), 'ogcard-' + process.pid + '-' + Date.now() + '.png');

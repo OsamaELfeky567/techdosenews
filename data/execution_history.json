@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-11-29T19:29:03.509Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-11-29T18:29:04.178Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -494,16 +501,5 @@
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-11-27T09:29:09.105Z",
-    "status": "published",
-    "title": "نصائح مفيدة لتحسين تشغيل الألعاب الكلاسيكية والحديثة على الهواتف",
-    "errors": [
-      "thin body 236w < 280",
-      "thin body 238w < 280",
-      "thin body 276w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

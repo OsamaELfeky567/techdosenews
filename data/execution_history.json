@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-11-29T23:43:03.624Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-11-29T22:43:04.158Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -483,13 +490,6 @@
     "at": "2026-11-27T15:08:32.920Z",
     "status": "published",
     "title": "ضغوط الإدارة الأمريكية على إنتل للتنازل عن حصة مالية مقابل المنح",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-27T14:29:04.019Z",
-    "status": "published",
-    "title": "تفاصيل جديدة حول طبيعة نهاية لعبة جراند ثفت أوتو 6 واستبعاد النهايات التقليدية",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

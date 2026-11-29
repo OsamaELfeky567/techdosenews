@@ -232,12 +232,31 @@ async function handleFbPost(env, req) {
   // pacing: a new page with few followers looks spammy if it posts every hour. Max 4 posts per day (Cairo), at least 4h apart.
   const dayKey = "fbday:" + new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
   const dayCount = +(await env.SUBS.get(dayKey) || 0), lastAt = +(await env.SUBS.get("fblast") || 0);
-  if (dayCount >= 6 || Date.now() - lastAt < 2.5 * 3600e3) return json({ ok: true, skipped: "paced", day_count: dayCount });
+  // A/B test from 29 Nov (approved by the owner): 3 article posts a day, one of them a photo post with the link in the first comment, two plain link posts. 7 days.
+  const tKey = "fbt:" + dayKey.slice(6), tCount = +(await env.SUBS.get(tKey) || 0);
+  if (dayCount >= 6 || tCount >= 3 || Date.now() - lastAt < 2.5 * 3600e3) return json({ ok: true, skipped: "paced", day_count: dayCount, test_count: tCount });
   const page = await fetch(link, { headers: { "user-agent": "td-arabi-fb-poster" } });
   if (!page.ok) return json({ ok: false, error: "page not live", status: page.status }, 404);
   const html = await page.text();
-  const title = metaOf(html, "og:title"), desc = metaOf(html, "og:description");
-  // keep the message short and link-free (Facebook limits reach of posts with extra external links); Telegram/site links live in the page About + website fields
+  const title = metaOf(html, "og:title"), desc = metaOf(html, "og:description"), img = metaOf(html, "og:image");
+  const dIdx = Math.max(0, Math.round((Date.parse(dayKey.slice(6)) - Date.parse("2026-11-29")) / 86400e3));
+  const photoSlot = [0, 1, 2, 0, 1, 2, 0][dIdx % 7];
+  const wantPhoto = tCount === photoSlot && !!img;
+  const logT = async (entry) => { const k = "fbtest-log"; const a = JSON.parse((await env.SUBS.get(k)) || "[]"); a.push({ ...entry, day: dayKey.slice(6), at: new Date().toISOString() }); await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 }); };
+  const done = async (id) => { await env.SUBS.put(key, id, { expirationTtl: 60 * 60 * 24 * 90 }); await env.SUBS.put(dayKey, String(dayCount + 1), { expirationTtl: 172800 }); await env.SUBS.put(tKey, String(tCount + 1), { expirationTtl: 172800 }); await env.SUBS.put("fblast", String(Date.now()), { expirationTtl: 172800 }); };
+  if (wantPhoto) {
+    const message = [title, desc && desc.slice(0, 220), "الرابط في أول تعليق 👇"].filter(Boolean).join("\n\n");
+    const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: img, message, access_token: env.FB_PAGE_TOKEN });
+    if (f.id) {
+      const postId = f.post_id || f.id;
+      const c = await postJson(`https://graph.facebook.com/v21.0/${postId}/comments`, { message: "الخبر كامل: " + link, access_token: env.FB_PAGE_TOKEN });
+      await done(postId);
+      await logT({ type: "photo", post_id: postId, comment_id: c.id || null, comment_error: c.error?.message || null, url: link });
+      return json({ ok: true, post_id: postId, type: "photo", comment_id: c.id || null, comment_error: c.error?.message || null });
+    }
+    // photo failed (image not fetchable): fall through to a normal link post, the slot is not counted as photo
+  }
+  // keep the message short and link-free (Facebook limits reach of posts with extra external links)
   const message = [title, desc && desc.slice(0, 220)].filter(Boolean).join("\n\n");
   const r = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, {
     method: "POST",
@@ -246,10 +265,9 @@ async function handleFbPost(env, req) {
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.id) return json({ ok: false, error: "graph error", detail: j.error?.message || r.status }, 502);
-  await env.SUBS.put(key, j.id, { expirationTtl: 60 * 60 * 24 * 90 });
-  await env.SUBS.put(dayKey, String(dayCount + 1), { expirationTtl: 172800 });
-  await env.SUBS.put("fblast", String(Date.now()), { expirationTtl: 172800 });
-  return json({ ok: true, post_id: j.id });
+  await done(j.id);
+  await logT({ type: "link", post_id: j.id, url: link });
+  return json({ ok: true, post_id: j.id, type: "link" });
 }
 
 // ---- Instagram daily carousel (built by .github/workflows/carousel.yml, posted here). One per Cairo day, fixed evening slot. ----
@@ -501,6 +519,7 @@ export default {
     }
     if (req.method === "POST" && url.pathname === `/broadcast/${env.BROADCAST_SECRET}`)
       return handleBroadcast(env, req);
+    if (req.method === "GET" && url.pathname === "/fbtest") return json(JSON.parse((await env.SUBS.get("fbtest-log")) || "[]"));
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/tgdigest") return handleTgDigest(env, req);

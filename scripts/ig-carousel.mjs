@@ -122,7 +122,9 @@ function render(html, jpgPath) {
   fs.rmSync(tmpHtml); fs.rmSync(png);
 }
 
+const WM = /gsmarena|wccftech|sammobile|phonearena|gettyimages|shutterstock|alamy|youtube|ytimg|twimg|fbcdn|instagram/i; // images from these hosts usually carry another site's logo: use the plain navy card instead
 const stories = await pickStories();
+stories.forEach(s => { if (WM.test(s.image || '')) s.image = ''; });
 console.error('stories:', stories.length);
 if (stories.length < MIN) { console.log(JSON.stringify({ ok: false, skipped: 'fewer than ' + MIN + ' stories', count: stories.length })); process.exit(0); }
 fs.mkdirSync(dir, { recursive: true });

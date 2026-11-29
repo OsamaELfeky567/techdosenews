@@ -241,7 +241,8 @@ async function handleFbPost(env, req) {
   const title = metaOf(html, "og:title"), desc = metaOf(html, "og:description"), img = metaOf(html, "og:image");
   const dIdx = Math.max(0, Math.round((Date.parse(dayKey.slice(6)) - Date.parse("2026-11-29")) / 86400e3));
   const photoSlot = [0, 1, 2, 0, 1, 2, 0][dIdx % 7];
-  const wantPhoto = tCount === photoSlot && !!img;
+  const WM = /gsmarena|wccftech|sammobile|phonearena|gettyimages|shutterstock|alamy|youtube|ytimg|twitter|twimg|fbcdn|instagram/i; // hosts whose images usually carry another site/app logo or watermark
+  const wantPhoto = tCount === photoSlot && !!img && !WM.test(img);
   const logT = async (entry) => { const k = "fbtest-log"; const a = JSON.parse((await env.SUBS.get(k)) || "[]"); a.push({ ...entry, day: dayKey.slice(6), at: new Date().toISOString() }); await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 }); };
   const done = async (id) => { await env.SUBS.put(key, id, { expirationTtl: 60 * 60 * 24 * 90 }); await env.SUBS.put(dayKey, String(dayCount + 1), { expirationTtl: 172800 }); await env.SUBS.put(tKey, String(tCount + 1), { expirationTtl: 172800 }); await env.SUBS.put("fblast", String(Date.now()), { expirationTtl: 172800 }); };
   if (wantPhoto) {

@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-11-29T22:43:04.158Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-11-29T21:47:28.785Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -484,16 +491,6 @@
     "status": "published",
     "title": "تفاصيل جديدة حول طبيعة نهاية لعبة جراند ثفت أوتو 6 واستبعاد النهايات التقليدية",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-27T13:29:03.936Z",
-    "status": "published",
-    "title": "الشرطة الهندية تحرر رعايا أجانب وقعوا ضحايا لشبكة احتيال واتجار بالبشر",
-    "errors": [
-      "thin body 259w < 280",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

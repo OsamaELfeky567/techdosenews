@@ -1,8 +1,8 @@
-name: Daily news video (Reel)
+name: Daily Reels and Stories
 
-# Started by the td-bot Cloudflare worker cron (21:30 Cairo). Renders the compiled news video with the licensed
-# News Intro track (fetched from the worker with a one-day token), uploads it to the worker, which posts it
-# to Instagram Reels, Facebook Reels and Telegram.
+# Started by the td-bot Cloudflare worker cron on the weekly plan (Cairo time): evening Reel 21:30, midday Reel 12:30 (Sun/Tue/Thu),
+# stories 09:00, 16:00 and 21:40 (teaser). Renders the media, uploads it to the worker (which posts it to Instagram, Facebook and,
+# for the evening Reel, Telegram). The licensed News Intro track is fetched from the worker with a one-day token, only for Reels.
 on:
   workflow_dispatch:
     inputs:
@@ -12,20 +12,26 @@ on:
       date:
         description: Cairo date
         required: true
+      kind:
+        description: evening, midday, am, pm or tease
+        required: true
+        default: evening
 
 concurrency:
-  group: news-video
+  group: news-video-${{ inputs.kind }}
   cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  video:
+  media:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       W: https://td-bot.td-arabi.workers.dev
+      KIND: ${{ inputs.kind }}
+      D: ${{ inputs.date }}
     steps:
       - name: Mask token
         run: echo "::add-mask::${{ inputs.token }}"
@@ -35,25 +41,27 @@ jobs:
           node-version: 20
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Fetch licensed track
+      - name: Fetch licensed track (Reels only)
+        if: inputs.kind == 'evening' || inputs.kind == 'midday'
         run: |
-          curl -sf -o /tmp/news-intro.mp3 "$W/music?date=${{ inputs.date }}&t=${{ inputs.token }}"
+          curl -sf -o /tmp/news-intro.mp3 "$W/music?date=$D&kind=$KIND&t=${{ inputs.token }}"
           ls -l /tmp/news-intro.mp3
-      - name: Render video
+      - name: Render
         env:
-          MUSIC_FILE: /tmp/news-intro.mp3
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           CHROME: google-chrome
         run: |
-          node scripts/news-video.mjs --kind evening --out /tmp/vid | tee /tmp/vid.json
+          if [ "$KIND" = evening ] || [ "$KIND" = midday ]; then export MUSIC_FILE=/tmp/news-intro.mp3; fi
+          node scripts/news-video.mjs --kind "$KIND" --out /tmp/vid | tee /tmp/vid.json
           jq -e '.ok == true' /tmp/vid.json
-          D=$(jq -r .date /tmp/vid.json)
-          ls -l /tmp/vid/$D/evening
-          [ "$D" = "${{ inputs.date }}" ]
+          [ "$(jq -r .date /tmp/vid.json)" = "$D" ]
+          ls -l /tmp/vid/$D/$KIND
       - name: Upload and post (via worker)
         run: |
-          D=${{ inputs.date }}; V=/tmp/vid/$D/evening
-          curl -sf -X POST --data-binary @$V/news.mp4 -H 'content-type: video/mp4' "$W/videoupload?date=$D&t=${{ inputs.token }}"
-          jq '{caption, stories}' $V/meta.json | curl -sf -X POST -H 'content-type: application/json' -d @- "$W/videometa?date=$D&t=${{ inputs.token }}"
-          curl -s -X POST "$W/videopost" -H 'content-type: application/json' -d "{\"date\":\"$D\"}" | tee /tmp/post.out
+          V=/tmp/vid/$D/$KIND
+          if [ -f $V/news.mp4 ]; then F=$V/news.mp4; CT=video/mp4; else F=$V/story.jpg; CT=image/jpeg; fi
+          Q="date=$D&kind=$KIND&t=${{ inputs.token }}"
+          curl -sf -X POST --data-binary @$F -H "content-type: $CT" "$W/videoupload?$Q"
+          jq '{caption, stories}' $V/meta.json | curl -sf -X POST -H 'content-type: application/json' -d @- "$W/videometa?$Q"
+          curl -s -X POST "$W/videopost" -H 'content-type: application/json' -d "{\"date\":\"$D\",\"kind\":\"$KIND\"}" | tee /tmp/post.out
           jq -e '.ok == true' /tmp/post.out

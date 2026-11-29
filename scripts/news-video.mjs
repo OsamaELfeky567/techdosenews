@@ -9,7 +9,8 @@ import { execFileSync } from 'node:child_process';
 const SITE = 'https://td-arabi.com';
 const OUT_ROOT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : 'video';
 const KIND = process.argv.includes('--kind') ? process.argv[process.argv.indexOf('--kind') + 1] : 'evening';
-const WANT = { evening: 4, midday: 1, am: 3, pm: 1 }[KIND], MIN = { evening: 3, midday: 1, am: 3, pm: 1 }[KIND];
+const WANT = { evening: 4, midday: 1, am: 3, pm: 1, tease: 1 }[KIND], MIN = { evening: 3, midday: 1, am: 3, pm: 1, tease: 1 }[KIND];
+const WORKER = 'https://td-bot.td-arabi.workers.dev';
 if (!WANT) throw new Error('bad kind');
 const cairoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d);
 const today = process.env.VIDEO_DATE || cairoDate();
@@ -54,8 +55,8 @@ async function pexels(section) {
 async function pickStories() {
   // stories already used by today's carousel are excluded: the video must carry different news
   let used = new Set();
-  for (const p of [`carousel/${today}`, ...['evening', 'midday', 'am', 'pm'].filter(k => k !== KIND).map(k => `video/${today}/${k}`)]) {
-    try { const c = JSON.parse(await get(`${SITE}/${p}/meta.json?c=${Date.now()}`)); (c.stories || []).forEach(s => used.add(s.url)); } catch { /* not posted yet */ }
+  for (const p of [`${SITE}/carousel/${today}/meta.json`, ...['evening', 'midday', 'am', 'pm'].filter(k => k !== KIND).map(k => `${WORKER}/vmeta/${today}/${k}`)]) {
+    try { const c = JSON.parse(await get(`${p}?c=${Date.now()}`)); (c.stories || []).forEach(s => used.add(s.url)); } catch { /* not posted yet */ }
   }
   const sm = await get(SITE + '/news-sitemap.xml');
   const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).slice(0, 40);
@@ -99,10 +100,11 @@ p{font-size:38px;font-weight:600;line-height:1.6;color:#334155}
 .pill{background:#0ea5e9;border-radius:50px;padding:10px 54px;font-size:50px;font-weight:800;direction:ltr}
 .chip{background:#ffffff1f;border:2px solid #ffffff44;border-radius:40px;padding:6px 40px;font-size:40px;font-weight:600}
 </style>`;
+const INTRO = { evening: ['نشرة<br><span>التقنية</span><br>المسائية', n => `${AR_DIGITS(n)} أخبار في أقل من دقيقة`], midday: ['خبر<br><span>الظهيرة</span>', () => 'خبر تقني في ثواني'] };
 const introHtml = n => `${CSS}<div class=bg></div><div class=ov></div><div class=in>
 <div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>td-arabi.com</div></div>
-<div class=c><div class=sub>${esc(arDate)}</div><div class=big>نشرة<br><span>التقنية</span><br>المسائية</div>
-<div class=chip>${AR_DIGITS(n)} أخبار في أقل من دقيقة</div></div><div class=foot>t.me/td_arabi</div></div>`;
+<div class=c><div class=sub>${esc(arDate)}</div><div class=big>${(INTRO[KIND] || INTRO.evening)[0]}</div>
+<div class=chip>${(INTRO[KIND] || INTRO.evening)[1](n)}</div></div><div class=foot>t.me/td_arabi</div></div>`;
 const storyHtml = (s, i, n) => `${CSS}<div class=bg style="background-image:url('${s.imgData || ''}')"></div><div class=ov></div><div class=in>
 <div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>${i + 1} / ${n}</div></div>
 ${s.imgData ? `<div class=pic style="background-image:url('${s.imgData}')"></div>` : '<div style="height:120px"></div>'}
@@ -135,9 +137,30 @@ function makeAmbient(seconds, out) {
 }
 if (process.argv.includes('--ambient-only')) { fs.mkdirSync(work, { recursive: true }); makeAmbient(20, path.join(dir, 'ambient-sample.wav')); process.exit(0); }
 
+const headHtml = (title, sub, items) => `${CSS}<div class=bg></div><div class=ov></div><div class=in>
+<div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>td-arabi.com</div></div>
+<div class=c style="margin-top:110px"><div class=big style="font-size:96px">${title}</div><div class=sub>${esc(sub)}</div></div>
+<div class=card style="margin:50px 0 auto">${items.map((t, i) => `<p style="color:#0b1530;font-size:44px;font-weight:800;line-height:1.5;margin:0 0 26px"><span style="color:#0ea5e9">${AR_DIGITS(i + 1)}.</span> ${esc(short(t, 85))}</p>`).join('')}</div>
+<div class=foot>td-arabi.com  |  t.me/td_arabi</div></div>`;
+async function writeStory(html, caption, stories) {
+  fs.mkdirSync(work, { recursive: true });
+  const png = path.join(work, 's.png'); render(html, png);
+  fs.mkdirSync(dir, { recursive: true });
+  ff(['-i', png, '-q:v', '3', path.join(dir, 'story.jpg')]);
+  fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ date: today, kind: KIND, caption, stories }, null, 1));
+  fs.rmSync(work, { recursive: true, force: true });
+  console.log(JSON.stringify({ ok: true, date: today, kind: KIND, type: 'story' }));
+}
+if (KIND === 'tease') {
+  const ev = JSON.parse(await get(`${WORKER}/vmeta/${today}/evening?c=${Date.now()}`).catch(() => 'null') || 'null');
+  if (!ev || !(ev.stories || []).length) { console.log(JSON.stringify({ ok: false, skipped: 'no evening video meta' })); process.exit(0); }
+  await writeStory(headHtml('ريل الليلة<br><span>نزل 🎧</span>', 'اتفرج عليه في صفحتنا', ev.stories.slice(0, 4).map(x => x.title)), '', ev.stories);
+  process.exit(0);
+}
 const { picked, usedCount } = await pickStories();
 console.error('stories:', picked.length, 'excluded (carousel):', usedCount);
 if (picked.length < MIN) { console.log(JSON.stringify({ ok: false, skipped: 'fewer than ' + MIN + ' stories', count: picked.length })); process.exit(0); }
+if (KIND === 'am') { await writeStory(headHtml('عناوين<br><span>الصباح</span>', arDate, picked.map(x => x.title)), '', picked.map(x => ({ url: x.url, title: x.title }))); process.exit(0); }
 fs.mkdirSync(work, { recursive: true });
 
 for (const s of picked) {
@@ -147,9 +170,10 @@ for (const s of picked) {
   if (!s.imgData) { s.imgData = await pexels(s.section); s.imgSource = s.imgData ? 'pexels' : 'none'; }
 }
 const n = picked.length;
+if (KIND === 'pm') { await writeStory(storyHtml(picked[0], 0, 1), '', picked.map(x => ({ url: x.url, title: x.title }))); process.exit(0); }
 const frames = [introHtml(n), ...picked.map((s, i) => storyHtml(s, i, n)), outroHtml];
 const clips = [];
-const SEG = [4, ...picked.map(() => 9), 4]; // seconds per card: intro, stories (time to read), outro
+const SEG = [KIND === 'midday' ? 3 : 4, ...picked.map(() => 9), 4]; // seconds per card: intro, stories (time to read), outro
 for (let i = 0; i < frames.length; i++) {
   const png = path.join(work, `f${i}.png`), clip = path.join(work, `c${i}.mp4`), dur = SEG[i], fr = dur * 30;
   render(frames[i], png);
@@ -169,7 +193,7 @@ ff(['-i', joined, '-i', amb, '-filter_complex', `[0:v]fade=t=in:d=0.5,fade=t=out
   '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-t', total.toFixed(2), outMp4]);
 ff(['-i', amb, '-t', '20', path.join(dir, 'ambient-sample.mp3')]);
 ff(['-i', outMp4, '-ss', '8', '-frames:v', '1', path.join(dir, 'thumb.jpg')]);
-const caption = `نشرة التقنية المسائية 🎧 ${AR_DIGITS(n)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية\n\nMusic: "News Intro" by "Wavelayers" Licensed free through RouteNote Licensing https://licensing.routenote.com/track/news-intro`;
+const caption = KIND === 'midday' ? `${picked[0].title}\nالتفاصيل على td-arabi.com (الرابط في البايو)\n\n#تقنية #أخبار_التقنية\n\nMusic: "News Intro" by "Wavelayers" Licensed free through RouteNote Licensing https://licensing.routenote.com/track/news-intro` : `نشرة التقنية المسائية 🎧 ${AR_DIGITS(n)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية\n\nMusic: "News Intro" by "Wavelayers" Licensed free through RouteNote Licensing https://licensing.routenote.com/track/news-intro`;
 fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ date: today, duration: total, audio: process.env.MUSIC_FILE ? 'licensed-news-intro-wavelayers' : 'ambient-noise-only',caption, stories: picked.map(s => ({ url: s.url, title: s.title })) }, null, 1));
 fs.rmSync(work, { recursive: true, force: true });
 console.log(JSON.stringify({ ok: true, date: today, duration: total, count: n }));

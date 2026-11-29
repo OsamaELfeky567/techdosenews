@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-11-29T15:29:07.327Z",
+    "status": "published",
+    "title": "تفاصيل الانقطاع الطويل لأشهر منصة للقصص الخيالية وتأثيره",
+    "errors": [
+      "thin body 244w < 280",
+      "thin body 207w < 280",
+      "thin body 252w < 280",
+      "thin body 252w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-11-29T14:29:05.836Z",
     "status": "published",
     "title": "نسخ مزيفة من إضافات Claude Code تزرع برنامجاً لسرقة كلمات المرور",
@@ -500,17 +513,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-27T05:23:19.583Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 250w < 280",
-      "thin body 240w < 280",
-      "thin body 252w < 280",
-      "thin body 237w < 280"
-    ],
-    "provider": ""
   }
 ]

@@ -1,0 +1,57 @@
+name: Daily news video (Reel)
+
+# Started by the td-bot Cloudflare worker cron (21:30 Cairo). Renders the compiled news video with the licensed
+# News Intro track (fetched from the worker with a one-day token), uploads it to the worker, which posts it
+# to Instagram Reels, Facebook Reels and Telegram.
+on:
+  workflow_dispatch:
+    inputs:
+      token:
+        description: one-day token from the worker
+        required: true
+      date:
+        description: Cairo date
+        required: true
+
+concurrency:
+  group: news-video
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      W: https://td-bot.td-arabi.workers.dev
+    steps:
+      - name: Mask token
+        run: echo "::add-mask::${{ inputs.token }}"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch licensed track
+        run: |
+          curl -sf -o /tmp/news-intro.mp3 "$W/music?date=${{ inputs.date }}&t=${{ inputs.token }}"
+          ls -l /tmp/news-intro.mp3
+      - name: Render video
+        env:
+          MUSIC_FILE: /tmp/news-intro.mp3
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          CHROME: google-chrome
+        run: |
+          node scripts/news-video.mjs --kind evening --out /tmp/vid | tee /tmp/vid.json
+          jq -e '.ok == true' /tmp/vid.json
+          D=$(jq -r .date /tmp/vid.json)
+          ls -l /tmp/vid/$D/evening
+          [ "$D" = "${{ inputs.date }}" ]
+      - name: Upload and post (via worker)
+        run: |
+          D=${{ inputs.date }}; V=/tmp/vid/$D/evening
+          curl -sf -X POST --data-binary @$V/news.mp4 -H 'content-type: video/mp4' "$W/videoupload?date=$D&t=${{ inputs.token }}"
+          jq '{caption, stories}' $V/meta.json | curl -sf -X POST -H 'content-type: application/json' -d @- "$W/videometa?date=$D&t=${{ inputs.token }}"
+          curl -s -X POST "$W/videopost" -H 'content-type: application/json' -d "{\"date\":\"$D\"}" | tee /tmp/post.out
+          jq -e '.ok == true' /tmp/post.out

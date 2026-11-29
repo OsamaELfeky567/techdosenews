@@ -359,6 +359,112 @@ async function igCarouselCron(env) {
   return { dispatched: r.status, n: d.n + 1 };
 }
 
+
+// ---- Daily compiled news Reel (21:30 Cairo). Built by .github/workflows/news-video.yml, stored in KV, posted to IG Reels, FB Reels and Telegram. ----
+// The licensed music track lives in KV (key "music-news-intro") and is only handed to the workflow with a one-day HMAC token, so it is never a public file.
+const VID_SLOT_MIN = 21 * 60 + 30;
+async function vidToken(env, date) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.BROADCAST_SECRET + ":vid"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(date)));
+  return [...sig].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 40);
+}
+async function vidAuth(env, url) { const d = url.searchParams.get("date") || "", t = url.searchParams.get("t") || ""; return d === cairoNow().date && t === (await vidToken(env, d)) ? d : ""; }
+async function handleVideoStore(env, req, url) {
+  const date = await vidAuth(env, url);
+  if (!date) return json({ ok: false, error: "bad token or date" }, 403);
+  if (url.pathname === "/music") { const m = await env.SUBS.get("music-news-intro", { type: "stream" }); return m ? new Response(m, { headers: { "content-type": "audio/mpeg" } }) : json({ ok: false, error: "no music" }, 404); }
+  if (url.pathname === "/videoupload") {
+    const buf = await req.arrayBuffer();
+    if (buf.byteLength < 200000 || buf.byteLength > 24 * 1024 * 1024) return json({ ok: false, error: "bad size", size: buf.byteLength }, 422);
+    await env.SUBS.put("vid:" + date, buf, { expirationTtl: 172800 });
+    return json({ ok: true, size: buf.byteLength });
+  }
+  if (url.pathname === "/videometa") {
+    const b = await req.json().catch(() => ({}));
+    await env.SUBS.put("vidmeta:" + date, JSON.stringify({ caption: String(b.caption || "").slice(0, 2000), stories: (b.stories || []).slice(0, 6) }), { expirationTtl: 172800 });
+    return json({ ok: true });
+  }
+  return json({ ok: false }, 404);
+}
+async function handleVideoFile(env, url) {
+  const m = url.pathname.match(/^\/v\/(\d{4}-\d{2}-\d{2})\.mp4$/);
+  const v = m && (await env.SUBS.get("vid:" + m[1], { type: "arrayBuffer" }));
+  if (!v) return new Response("not found", { status: 404 });
+  return new Response(v, { headers: { "content-type": "video/mp4", "content-length": String(v.byteLength), "accept-ranges": "none", "cache-control": "no-store" } });
+}
+async function handleVideoPost(env, req) {
+  const body = await req.json().catch(() => ({}));
+  const date = String(body.date || "");
+  if (date !== cairoNow().date) return json({ ok: false, error: "date is not today (Cairo)" }, 400);
+  const key = "vidpost:" + date;
+  const prev = JSON.parse((await env.SUBS.get(key)) || "{}");
+  const mraw = await env.SUBS.get("vidmeta:" + date);
+  if (!mraw || !(await env.SUBS.get("vid:" + date, { type: "stream" }))) return json({ ok: false, error: "video not uploaded" }, 404);
+  const meta = JSON.parse(mraw), videoUrl = `${env.SITE_WORKER || "https://td-bot.td-arabi.workers.dev"}/v/${date}.mp4`;
+  const res = { ...prev };
+  const save = () => env.SUBS.put(key, JSON.stringify(res), { expirationTtl: 60 * 60 * 24 * 14 });
+  // Instagram Reel
+  if (!res.ig && env.IG_PAGE_TOKEN) {
+    try {
+      const c = await postJson(igG + env.IG_USER_ID + "/media", { media_type: "REELS", video_url: videoUrl, caption: meta.caption, share_to_feed: true, access_token: env.IG_PAGE_TOKEN });
+      if (!c.id) res.ig_error = c.error?.message || "container";
+      else {
+        let st = "";
+        for (let i = 0; i < 30; i++) { await new Promise((r) => setTimeout(r, 4000)); const s = await (await fetch(igG + c.id + "?fields=status_code,status&access_token=" + env.IG_PAGE_TOKEN)).json().catch(() => ({})); st = s.status_code; if (st === "FINISHED" || st === "ERROR" || st === "EXPIRED") { res.ig_status = s.status; break; } }
+        if (st !== "FINISHED") res.ig_error = "not ready " + st;
+        else { const p = await postJson(igG + env.IG_USER_ID + "/media_publish", { creation_id: c.id, access_token: env.IG_PAGE_TOKEN }); if (p.id) { res.ig = p.id; delete res.ig_error; try { res.ig_permalink = (await (await fetch(igG + p.id + "?fields=permalink&access_token=" + env.IG_PAGE_TOKEN)).json()).permalink; } catch {} } else res.ig_error = p.error?.message || "publish"; }
+      }
+    } catch (e) { res.ig_error = String(e.message).slice(0, 150); }
+    await save();
+  }
+  // Facebook Reel
+  if (!res.fb && env.FB_PAGE_TOKEN) {
+    try {
+      const st = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "start", access_token: env.FB_PAGE_TOKEN });
+      if (!st.video_id) res.fb_error = st.error?.message || "start";
+      else {
+        const up = await (await fetch(`https://rupload.facebook.com/video-upload/v21.0/${st.video_id}`, { method: "POST", headers: { Authorization: "OAuth " + env.FB_PAGE_TOKEN, file_url: videoUrl } })).json().catch(() => ({}));
+        if (!up.success) res.fb_error = "upload " + JSON.stringify(up).slice(0, 120);
+        else {
+          await new Promise((r) => setTimeout(r, 15000));
+          const f = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "finish", video_id: st.video_id, video_state: "PUBLISHED", description: meta.caption, access_token: env.FB_PAGE_TOKEN });
+          if (f.success) { res.fb = st.video_id; delete res.fb_error; res.fb_post = f.post_id || ""; } else res.fb_error = f.error?.message || "finish";
+        }
+      }
+    } catch (e) { res.fb_error = String(e.message).slice(0, 150); }
+    await save();
+  }
+  // Telegram channel
+  if (!res.tg) {
+    try {
+      const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const cap = "<b>🎧 نشرة التقنية المسائية</b>\n\n" + (meta.stories || []).map((s, i) => `${i + 1}. <a href="${s.url}">${esc(s.title)}</a>`).join("\n").slice(0, 700) + "\n\n🌐 " + env.SITE + "\n\nMusic: \"News Intro\" by \"Wavelayers\" Licensed free through RouteNote Licensing";
+      const r = await tg(env, "sendVideo", { chat_id: env.CHANNEL, video: videoUrl, caption: cap.slice(0, 1024), parse_mode: "HTML", supports_streaming: true });
+      if (r?.ok) res.tg = r.result?.message_id || 1; else res.tg_error = r?.description || "tg";
+    } catch (e) { res.tg_error = String(e.message).slice(0, 150); }
+    await save();
+  }
+  res.at = new Date().toISOString();
+  await save();
+  await env.SUBS.put("vid-last", JSON.stringify({ date, ...res }), { expirationTtl: 60 * 60 * 24 * 14 });
+  return json({ ok: !!(res.ig || res.fb), ...res });
+}
+async function videoCron(env) {
+  if (!env.GH_DISPATCH_TOKEN || !env.BROADCAST_SECRET) return { skipped: "no token" };
+  const { date, min } = cairoNow();
+  if (min < VID_SLOT_MIN || min > 23 * 60 + 15) return { skipped: "outside slot" };
+  const done = JSON.parse((await env.SUBS.get("vidpost:" + date)) || "{}");
+  if (done.ig && done.fb && done.tg) return { skipped: "posted" };
+  if (done.ig || done.fb) return { skipped: "partly posted, no auto retry" };
+  const dk = "vid-disp:" + date, d = JSON.parse((await env.SUBS.get(dk)) || '{"n":0,"t":0}');
+  if (d.n >= 3 || Date.now() - d.t < 28 * 60000) return { skipped: "wait", n: d.n };
+  const repo = "OsamaELfeky567/techdosenews";
+  const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/news-video.yml/dispatches`, { method: "POST", headers: { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" }, body: JSON.stringify({ ref: "main", inputs: { token: await vidToken(env, date), date } }) });
+  await env.SUBS.put(dk, JSON.stringify({ n: d.n + 1, t: Date.now() }), { expirationTtl: 172800 });
+  if (r.status !== 204) await env.SUBS.put("vid-last", JSON.stringify({ date, ok: false, error: "dispatch " + r.status, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
+  return { dispatched: r.status, n: d.n + 1 };
+}
+
 // ---- Telegram channel auto-post (same safety rules as /fbpost) ----
 async function handleTgPost(env, req) {
   const body = await req.json().catch(() => ({}));
@@ -523,6 +629,10 @@ export default {
     if (req.method === "GET" && url.pathname === "/fbtest") return json(JSON.parse((await env.SUBS.get("fbtest-log")) || "[]"));
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);
+    if (["/music", "/videoupload", "/videometa"].includes(url.pathname) && (req.method === "POST" || url.pathname === "/music")) return handleVideoStore(env, req, url);
+    if (req.method === "GET" && url.pathname.startsWith("/v/")) return handleVideoFile(env, url);
+    if (req.method === "POST" && url.pathname === "/videopost") return handleVideoPost(env, req);
+    if (req.method === "GET" && url.pathname === "/videolast") return json(JSON.parse((await env.SUBS.get("vid-last")) || "null"));
     if (req.method === "POST" && url.pathname === "/tgdigest") return handleTgDigest(env, req);
     if (req.method === "POST" && url.pathname === "/tgpost") return handleTgPost(env, req);
     if (req.method === "GET" && url.pathname === "/stats") return handleStats(env, ctx);
@@ -532,6 +642,7 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
+    ctx.waitUntil(videoCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));
     ctx.waitUntil(autoDispatch(env).then((r) => console.log('auto dispatch:', JSON.stringify(r))).catch((e) => console.log('auto dispatch failed:', e.message)));
     ctx.waitUntil(collectStats(env).catch((e) => console.log("stats failed:", e.message)));
     // keep the Modal container warm so users never wait on a cold start

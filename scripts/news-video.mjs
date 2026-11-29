@@ -1,16 +1,19 @@
 // Daily compiled news video (9:16, ~45-60 s): 4 stories that are NOT in today's carousel, Arabic neural voice (edge-tts),
 // self-generated calm ambient pad (ffmpeg synth, no downloaded audio). Output: video/<cairo-date>/news.mp4 + meta.json
-// Usage: node scripts/news-video.mjs [--out video] [--test]
+// Kinds: evening (21:30 compiled video, 4 stories), midday (12:30 short reel, 1 story), am (09:00 story image, 3 headlines), pm (16:00 story image, 1 story).
+// Usage: node scripts/news-video.mjs --kind evening|midday|am|pm [--out video]
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const SITE = 'https://td-arabi.com';
 const OUT_ROOT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : 'video';
-const WANT = 4, MIN = 3;
+const KIND = process.argv.includes('--kind') ? process.argv[process.argv.indexOf('--kind') + 1] : 'evening';
+const WANT = { evening: 4, midday: 1, am: 3, pm: 1 }[KIND], MIN = { evening: 3, midday: 1, am: 3, pm: 1 }[KIND];
+if (!WANT) throw new Error('bad kind');
 const cairoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d);
 const today = process.env.VIDEO_DATE || cairoDate();
-const dir = path.join(OUT_ROOT, today);
+const dir = path.join(OUT_ROOT, today, KIND);
 const work = path.join(dir, '_w');
 
 const dec = s => String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -36,10 +39,24 @@ async function getBuf(url) {
   return Buffer.from(await r.arrayBuffer());
 }
 
+const BAD_IMG = /gsmarena|wccftech|sammobile|phonearena/i; // hosts whose photos usually carry another site's watermark
+const PEX = { 'أمن سيبراني': 'cyber security', 'هواتف ذكية': 'smartphone', 'الذكاء الاصطناعي': 'artificial intelligence', 'ألعاب': 'video game', 'شركات': 'technology office', 'أجهزة': 'computer hardware', 'برمجيات': 'software code' };
+async function pexels(section) {
+  if (!process.env.PEXELS_API_KEY) return '';
+  try {
+    const q = PEX[section] || 'technology';
+    const j = await (await fetch('https://api.pexels.com/v1/search?per_page=15&orientation=landscape&query=' + encodeURIComponent(q), { headers: { Authorization: process.env.PEXELS_API_KEY } })).json();
+    const ph = (j.photos || [])[Math.floor(Math.random() * Math.min(10, (j.photos || []).length))];
+    if (ph) { const b = await getBuf(ph.src.large); return `data:image/jpeg;base64,${b.toString('base64')}`; }
+  } catch (e) { console.error('pexels fail', e.message); }
+  return '';
+}
 async function pickStories() {
   // stories already used by today's carousel are excluded: the video must carry different news
   let used = new Set();
-  try { const c = JSON.parse(await get(`${SITE}/carousel/${today}/meta.json`)); used = new Set(c.stories.map(s => s.url)); } catch { /* no carousel yet */ }
+  for (const p of [`carousel/${today}`, ...['evening', 'midday', 'am', 'pm'].filter(k => k !== KIND).map(k => `video/${today}/${k}`)]) {
+    try { const c = JSON.parse(await get(`${SITE}/${p}/meta.json?c=${Date.now()}`)); (c.stories || []).forEach(s => used.add(s.url)); } catch { /* not posted yet */ }
+  }
   const sm = await get(SITE + '/news-sitemap.xml');
   const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).slice(0, 40);
   const items = [];
@@ -105,6 +122,8 @@ const probe = f => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_ent
 const ff = args => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args], { stdio: ['ignore', 'inherit', 'inherit'] });
 // ambient bed: pure filtered noise (soft rain + slow wind + gentle water), no instruments, no voice, no samples
 function makeAmbient(seconds, out) {
+  const MUSIC = process.env.MUSIC_FILE;
+  if (MUSIC && fs.existsSync(MUSIC)) { ff(['-i', MUSIC, '-filter_complex', `[0]atrim=0:${seconds},asetpts=N/SR/TB,afade=t=in:d=1.5,afade=t=out:st=${Math.max(0, seconds - 3)}:d=3,loudnorm=I=-24:TP=-3,aformat=channel_layouts=stereo`, '-ac', '2', out]); return; }
   const d = Math.ceil(seconds) + 2;
   ff(['-f', 'lavfi', '-i', `anoisesrc=color=pink:d=${d}:r=44100:a=0.5:seed=7`, '-f', 'lavfi', '-i', `anoisesrc=color=brown:d=${d}:r=44100:a=0.7:seed=11`, '-f', 'lavfi', '-i', `anoisesrc=color=white:d=${d}:r=44100:a=0.3:seed=5`,
     '-filter_complex',
@@ -123,8 +142,9 @@ fs.mkdirSync(work, { recursive: true });
 
 for (const s of picked) {
   try {
-    if (s.image) { const b = await getBuf(s.image); const ct = /png/i.test(s.image) ? 'png' : /webp/i.test(s.image) ? 'webp' : 'jpeg'; s.imgData = `data:image/${ct};base64,${b.toString('base64')}`; }
+    if (s.image && !BAD_IMG.test(s.image)) { const b = await getBuf(s.image); const ct = /png/i.test(s.image) ? 'png' : /webp/i.test(s.image) ? 'webp' : 'jpeg'; s.imgData = `data:image/${ct};base64,${b.toString('base64')}`; }
   } catch (e) { console.error('image skip', s.url, e.message); }
+  if (!s.imgData) { s.imgData = await pexels(s.section); s.imgSource = s.imgData ? 'pexels' : 'none'; }
 }
 const n = picked.length;
 const frames = [introHtml(n), ...picked.map((s, i) => storyHtml(s, i, n)), outroHtml];
@@ -149,7 +169,7 @@ ff(['-i', joined, '-i', amb, '-filter_complex', `[0:v]fade=t=in:d=0.5,fade=t=out
   '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-t', total.toFixed(2), outMp4]);
 ff(['-i', amb, '-t', '20', path.join(dir, 'ambient-sample.mp3')]);
 ff(['-i', outMp4, '-ss', '8', '-frames:v', '1', path.join(dir, 'thumb.jpg')]);
-const caption = `نشرة التقنية المسائية 🎧 ${AR_DIGITS(n)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية`;
-fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ date: today, duration: total, audio: 'ambient-noise-only',caption, stories: picked.map(s => ({ url: s.url, title: s.title })) }, null, 1));
+const caption = `نشرة التقنية المسائية 🎧 ${AR_DIGITS(n)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية\n\nMusic: "News Intro" by "Wavelayers" Licensed free through RouteNote Licensing https://licensing.routenote.com/track/news-intro`;
+fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ date: today, duration: total, audio: process.env.MUSIC_FILE ? 'licensed-news-intro-wavelayers' : 'ambient-noise-only',caption, stories: picked.map(s => ({ url: s.url, title: s.title })) }, null, 1));
 fs.rmSync(work, { recursive: true, force: true });
 console.log(JSON.stringify({ ok: true, date: today, duration: total, count: n }));

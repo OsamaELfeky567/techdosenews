@@ -1,0 +1,17 @@
+name: News video render test (no posting)
+on:
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          node scripts/news-video.mjs --kind evening --out /tmp/vid | tee /tmp/vid.json
+          jq -e '.ok == true' /tmp/vid.json
+          find /tmp/vid -type f -exec ls -l {} \;
+          cat /tmp/vid/*/evening/meta.json | head -5

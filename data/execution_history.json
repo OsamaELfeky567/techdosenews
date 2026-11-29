@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-11-29T18:29:04.178Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-11-29T17:29:04.911Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -496,15 +503,6 @@
       "thin body 236w < 280",
       "thin body 238w < 280",
       "thin body 276w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-27T08:31:26.368Z",
-    "status": "published",
-    "title": "إطلاق دليل وطني لأولياء الأمور حول الذكاء الاصطناعي بالتعليم في الإمارات",
-    "errors": [
-      "thin body 225w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-11-29T01:57:03.924Z",
+    "status": "published",
+    "title": "بينانس تستعيد عمليات السحب بالكامل بعد أكبر اختراق تاريخي",
+    "errors": [
+      "thin body 257w < 280",
+      "thin body 256w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-11-29T00:57:04.233Z",
     "status": "published",
     "title": "تحديات الطاقة والتبريد تواجه مشاريع مراكز البيانات في الخليج",
@@ -488,13 +498,6 @@
   },
   {
     "at": "2026-11-26T18:19:25.644Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-26T17:18:52.633Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

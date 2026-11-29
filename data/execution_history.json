@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-11-29T17:29:04.911Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-11-29T16:29:04.347Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -498,15 +505,6 @@
     "title": "إطلاق دليل وطني لأولياء الأمور حول الذكاء الاصطناعي بالتعليم في الإمارات",
     "errors": [
       "thin body 225w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-27T07:31:16.854Z",
-    "status": "published",
-    "title": "إطلاق سلسلة هواتف هواوي نوفا 16 إس في الإمارات بأسعار تبدأ من 1,799 درهماً",
-    "errors": [
-      "thin body 187w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

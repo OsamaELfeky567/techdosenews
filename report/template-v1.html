@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 10mm 11mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans Arabic', sans-serif; color: #1b2a4a; font-size: 10.5px; line-height: 1.55; }
+  .band { background: #1b2a4a; color: #fff; border-radius: 10px; padding: 11px 16px; margin-bottom: 10px; }
+  .band h1 { font-size: 17px; font-weight: 700; }
+  .band .sub { color: #bfd0ee; font-size: 11px; margin-top: 3px; }
+  .kpis { display: flex; gap: 6px; margin: 10px 0 4px; }
+  .kpi { flex: 1; background: #f2f6fd; border: 1px solid #d8e3f5; border-radius: 8px; padding: 8px 4px; text-align: center; }
+  .kpi .v { font-size: 14px; font-weight: 700; color: #1b2a4a; }
+  .kpi .l { font-size: 8.5px; color: #5b6b8c; margin-top: 2px; }
+  h2 { font-size: 13px; color: #1b2a4a; border-right: 4px solid #3b82f6; padding-right: 8px; margin: 10px 0 5px; }
+  h3 { font-size: 11.5px; color: #3b82f6; margin: 8px 0 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 5px 0 8px; }
+  th { background: #1b2a4a; color: #fff; padding: 4px 5px; font-size: 9px; font-weight: 600; }
+  td { border: 1px solid #dfe6f2; padding: 3.5px 5px; font-size: 9px; text-align: center; }
+  tr:nth-child(even) td { background: #f6f9fe; }
+  td.r { text-align: right; }
+  .up { color: #16a34a; font-weight: 700; }
+  .flat { color: #9aa5b1; font-weight: 700; }
+  .warn { color: #b45309; font-weight: 700; }
+  .note { background: #fff8e6; border: 1px solid #f0dfa8; border-radius: 7px; padding: 7px 10px; font-size: 9.5px; margin: 6px 0; color: #6b5510; }
+  .ok { background: #ecfdf3; border: 1px solid #b7e4c9; border-radius: 7px; padding: 7px 10px; font-size: 9.5px; margin: 6px 0; color: #14532d; }
+  .chart { width: 94%; margin: 3px auto 4px; }
+  .chart img { width: 100%; border: 1px solid #e3e9f5; border-radius: 8px; }
+  ul { padding-right: 18px; margin: 4px 0 6px; }
+  li { margin-bottom: 3px; }
+  .pagebreak { page-break-before: always; }
+  .foot { margin-top: 12px; border-top: 2px solid #1b2a4a; padding-top: 6px; font-size: 8.5px; color: #7c8aa5; }
+  .two { display: flex; gap: 10px; }
+  .two > div { flex: 1; }
+</style>
+</head>
+<body>
+
+<div class="band">
+  <h1>التقرير اليومي المنظم - TD بالعربي + قناة أخوكم stickman</h1>
+  <div class="sub">الأحد 29 نوفمبر 2026 - التقرير المسائي (10:00 مساءً بتوقيت القاهرة) - الإصدار الأول من النسق الجديد</div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">121</div><div class="l">مقالاً منشوراً على الموقع</div></div>
+  <div class="kpi"><div class="v">44</div><div class="l">زائراً حقيقياً آخر 7 أيام</div></div>
+  <div class="kpi"><div class="v">3 / 1 / 7</div><div class="l">متابعو فيسبوك / انستجرام / تليجرام</div></div>
+  <div class="kpi"><div class="v">115</div><div class="l">مشتركاً في يوتيوب</div></div>
+  <div class="kpi"><div class="v">53</div><div class="l">صفحة مفهرسة في Bing</div></div>
+  <div class="kpi"><div class="v">7,283</div><div class="l">مشاهدة لأقوى فيديو بالقناة</div></div>
+</div>
+
+<h2>1) الموقع td-arabi.com</h2>
+<table>
+  <tr><th>البند</th><th>الحالة</th><th>التفاصيل</th></tr>
+  <tr><td class="r">حالة الموقع</td><td class="up">يعمل</td><td class="r">الصفحة الرئيسية والخرائط وRSS كلها ترد 200 بسرعة طبيعية</td></tr>
+  <tr><td class="r">النشر التلقائي</td><td class="up">سليم</td><td class="r">يعمل كل ساعة بدون أخطاء، حوالي 15 مقالاً يومياً</td></tr>
+  <tr><td class="r">عدد المقالات</td><td>121</td><td class="r">كان 64 يوم 25 نوفمبر، و111 أمس، و119 صباح اليوم</td></tr>
+  <tr><td class="r">بطاقات المشاركة</td><td class="up">تم</td><td class="r">121 بطاقة branded جديدة لكل المقالات (تظهر في فيسبوك وتليجرام وX)</td></tr>
+  <tr><td class="r">أرباح الإعلانات (Adsterra)</td><td>$0.00</td><td class="r">576 ظهوراً للإعلانات من 24 إلى 28 نوفمبر، بدون نقرات بعد</td></tr>
+</table>
+
+<h3>الزيارات اليومية (StatCounter - بشر حقيقيون فقط، بعد استبعاد زياراتنا)</h3>
+<table>
+  <tr><th>اليوم</th><th>24 نوف</th><th>25 نوف</th><th>26 نوف</th><th>27 نوف</th><th>28 نوف</th><th>29 نوف (حتى 11:15 ص)</th></tr>
+  <tr><td class="r">مشاهدات الصفحات</td><td>1</td><td>86*</td><td>40</td><td>14</td><td>18</td><td>2</td></tr>
+  <tr><td class="r">الجلسات</td><td>1</td><td>21</td><td>22</td><td>11</td><td>16</td><td>2</td></tr>
+  <tr><td class="r">الزوار</td><td>1</td><td>9</td><td>10</td><td>9</td><td>14</td><td>2</td></tr>
+</table>
+<div class="note">* يوم 25 نوفمبر يتضمن زيارات اختبار من عندنا قبل تفعيل فلتر الاستبعاد (مساء 28 نوفمبر). آخر 7 أيام: 160 مشاهدة، 72 جلسة، 44 زائراً. أمس (18 مشاهدة / 14 زائراً) أفضل يوم حقيقي حتى الآن.</div>
+<div class="chart"><img src="charts/site.png"></div>
+
+<h2>2) محركات البحث والفهرسة</h2>
+<table>
+  <tr><th>المصدر</th><th>المؤشر</th><th>أمس 28 نوف</th><th>اليوم 29 نوف</th><th>ملاحظات</th></tr>
+  <tr><td class="r">Google Search Console</td><td>صفحات مفهرسة</td><td>32</td><td>32</td><td class="r">آخر بيانات بتاريخ 23 نوفمبر، 235 غير مفهرسة - سنفحصه مجدداً</td></tr>
+  <tr><td class="r">Bing</td><td>نقرات / ظهور</td><td>0 / 22</td><td>0 / 23 <span class="up">▲</span></td><td class="r">ظهور يزيد يومياً (21 ← 22 ← 23)</td></tr>
+  <tr><td class="r">Bing</td><td>صفحات مفهرسة</td><td>-</td><td>53</td><td class="r">مستبعدة: 2، أخطاء: 0</td></tr>
+  <tr><td class="r">Bing</td><td>روابط مكتشفة</td><td>249</td><td>278 <span class="up">▲</span></td><td class="r">4 خرائط موقع بدون أخطاء، IndexNow يعمل (597 رابطاً مرسلاً)</td></tr>
+  <tr><td class="r">Yandex</td><td>الحالة</td><td colspan="2" class="warn">أرقامهم متوقفة من جهتهم</td><td class="r">لا أخطاء بالموقع، توصية واحدة بانتظار إعادة الزحف، 56 إشعاراً غير مقروء</td></tr>
+</table>
+
+<div class="pagebreak"></div>
+<h2>3) السوشيال ميديا - فيسبوك وانستجرام وتليجرام</h2>
+<h3>المتابعون</h3>
+<table>
+  <tr><th>المنصة</th><th>أول يوم قياس (27 نوف)</th><th>أمس 28 نوف</th><th>اليوم 29 نوف</th><th>التغير</th></tr>
+  <tr><td class="r">فيسبوك (صفحة TD بالعربي)</td><td>2</td><td>2</td><td>3</td><td class="up">+1 (اليوم 3:46 م)</td></tr>
+  <tr><td class="r">انستجرام td_arabi</td><td>1</td><td>1</td><td>1</td><td class="flat">ثابت</td></tr>
+  <tr><td class="r">تليجرام t.me/td_arabi</td><td>7</td><td>7</td><td>7</td><td class="flat">ثابت</td></tr>
+</table>
+
+<h3>نتائج أول يوم من خطة الريلز والستوريز (القياس قبل أول ريل 2:50 م)</h3>
+<table>
+  <tr><th>المؤشر</th><th>قبل الخطة</th><th>بعد الخطة (10 م)</th></tr>
+  <tr><td class="r">انستجرام - وصول اليوم</td><td>0</td><td class="up">4</td></tr>
+  <tr><td class="r">انستجرام - مشاهدات اليوم</td><td>0</td><td class="up">6</td></tr>
+  <tr><td class="r">انستجرام - وصول آخر 7 أيام</td><td>5</td><td class="up">9</td></tr>
+  <tr><td class="r">انستجرام - مشاهدات آخر 7 أيام</td><td>10</td><td class="up">16</td></tr>
+  <tr><td class="r">فيسبوك - تفاعلات آخر 7 أيام</td><td>0</td><td class="up">تفاعل + تعليق</td></tr>
+</table>
+<div class="chart"><img src="charts/ig.png"></div>
+
+<h3>ما نُشر اليوم (كل المراحل الخمس اشتغلت بنجاح على IG وFB وتليجرام)</h3>
+<table>
+  <tr><th>المرحلة</th><th>الموعد</th><th>النشر الفعلي</th><th>الحالة</th></tr>
+  <tr><td class="r">ريل الظهر</td><td>12:30 م</td><td>2:44 م</td><td class="up">تم - وصول 4 ومشاهدات 6</td></tr>
+  <tr><td class="r">ستوري العصر</td><td>4:00 م</td><td>4:00 م</td><td class="up">تم</td></tr>
+  <tr><td class="r">كاروسيل اليومي</td><td>8:30 م</td><td>مساءً</td><td class="up">تم</td></tr>
+  <tr><td class="r">ريل الأخبار المسائي</td><td>9:30 م</td><td>9:44 م</td><td class="up">تم (IG + FB + تليجرام)</td></tr>
+  <tr><td class="r">ستوري التيزر</td><td>9:40 م</td><td>9:57 م</td><td class="up">تم</td></tr>
+</table>
+<div class="note">ملاحظة توقيت: العامل (worker) يفحص كل 14 دقيقة، لذلك قد يتأخر النشر عن الموعد حتى ربع ساعة تقريباً. أرقام الستوريز وتليجرام لا توفرها المنصات لحجم حسابنا بعد، سنقرأها غداً. ريل المساء نزل قبل القياس بدقائق فأرقامه لم تظهر بعد.</div>
+
+<h3>تجربة جارية على فيسبوك</h3>
+<ul>
+  <li>بدأت اليوم 11:30 ص تجربة "صورة + الرابط في أول تعليق" مقابل بوستات الرابط العادية (3 بوستات يومياً بالتناوب) - المراجعة بعد 7 أيام (6 ديسمبر).</li>
+  <li>9 بوستات على فيسبوك آخر 24 ساعة ضمن خطة "لكل منصة ما يناسبها".</li>
+</ul>
+
+<div class="pagebreak"></div>
+<h2>4) قناة يوتيوب - أخوكم stickman</h2>
+<table>
+  <tr><th>البند</th><th>27 نوف</th><th>28 نوف</th><th>اليوم 29 نوف</th></tr>
+  <tr><td class="r">المشتركون</td><td>107</td><td>115</td><td>115 (آخر قراءة مؤكدة)</td></tr>
+  <tr><td class="r">فيديوهات مجدولة قادمة</td><td>-</td><td>-</td><td>10 (9 شورتس حتى 4 ديسمبر + فيديو طويل 30 نوفمبر)</td></tr>
+  <tr><td class="r">ساعات المشاهدة الطويلة المؤهلة للربح</td><td colspan="3">0 من أصل 4,000 (بيانات يوتيوب حتى 22 نوفمبر - الشورتس لا تُحتسب)</td></tr>
+</table>
+
+<h3>خط الإنتاج اليوم</h3>
+<table>
+  <tr><th>المرحلة</th><th>العدد</th><th>الحالة</th></tr>
+  <tr><td class="r">فيديوهات جديدة في Materials</td><td>3</td><td class="warn">لم تتحول - التطبيق يقول "Drive disconnected" ويحتاج إعادة ربط Google Drive</td></tr>
+  <tr><td class="r">جاهزة في Production</td><td>10</td><td class="up">جاهزة للرفع</td></tr>
+  <tr><td class="r">مجدولة على القناة</td><td>10</td><td class="up">لا خطر نفاد - التنبيه يعمل عند بقاء فيديو واحد</td></tr>
+</table>
+
+<h3>أقوى فيديوهات القناة (حتى 4:41 م اليوم)</h3>
+<table>
+  <tr><th>الفيديو</th><th>مشاهدات</th><th>لايكات</th><th>ساعات مشاهدة</th><th>ملاحظة</th></tr>
+  <tr><td class="r">قصة سيدنا عمر والتاجر التائب</td><td>7,283</td><td>355</td><td>108.5</td><td class="r">أفضل retention عندنا 58.5% - الجمهور: مصر 46%</td></tr>
+  <tr><td class="r">اوعى تتخانق على الأكل</td><td>3,414</td><td>236</td><td>23.4</td><td class="r">الأسرع نمواً: 2,279 مشاهدة في آخر 48 ساعة فقط</td></tr>
+</table>
+
+<h2>5) مقارنة "أول يوم" - من يوم بدأنا مع بعض</h2>
+<ul>
+  <li><b>24 نوفمبر:</b> يوم إعادة إطلاق الموقع بالنسخة الجديدة والنشر التلقائي - الزيارات الحقيقية كانت 1 زائر، واليوم وصلنا 14 زائراً أمس.</li>
+  <li><b>25 نوفمبر:</b> تنظيف المحتوى إلى 64 مقالاً مرقماً - اليوم 121 مقالاً (+89%).</li>
+  <li><b>27 نوفمبر:</b> ربط انستجرام وبداية خطة "لكل منصة ما يناسبها" - المتابعون كانوا 2/1/7 واليوم 3/1/7.</li>
+</ul>
+<div class="two">
+  <div class="chart"><img src="charts/followers.png"></div>
+  <div class="chart"><img src="charts/articles.png"></div>
+</div>
+
+<h2>6) عناصر مفتوحة تحتاج تدخلاً</h2>
+<table>
+  <tr><th>العنصر</th><th>المطلوب</th><th>الأولوية</th></tr>
+  <tr><td class="r">تطبيق stickman - Drive disconnected</td><td class="r">إعادة ربط Google Drive داخل التطبيق حتى تتحول الفيديوهات الثلاثة الجديدة</td><td class="warn">مهم</td></tr>
+  <tr><td class="r">حساب تليجرام (+201023800089)</td><td class="r">بانتظار رد الدعم على التذكرة - نراقب الإيميلين</td><td>متابعة</td></tr>
+  <tr><td class="r">توكن GitHub الضيق الجديد</td><td class="r">التوكن القديم الواسع حُذف (ممتاز) - نحتاج البديل الضيق لتعديلات سير العمل</td><td>عادي</td></tr>
+  <tr><td class="r">موسيقى ريل الليلة</td><td class="r">فتح الريل على الموبايل والتأكد أن الصوت يعمل</td><td>بسيط</td></tr>
+  <tr><td class="r">شورت "معنى الخوف الحقيقي من الله"</td><td class="r">محظور بسبب مطالبة حقوق على مقطع تلاوة - قرار بشأن البديل</td><td>عادي</td></tr>
+</table>
+
+<h2>7) اقتراحات للتحسين</h2>
+<ul>
+  <li><b>الاستمرار على الخطة أسبوعاً كاملاً:</b> أول يوم أعطى أول حركة حقيقية على انستجرام (وصول 4 بعد صفر). الحكم العادل يكون بعد 7 أيام.</li>
+  <li><b>الفيديوهات الطويلة أولوية لليوتيوب:</b> ساعات الربح المحتسبة 0 من 4,000 لأن الشورتس لا تُحتسب - فيديو 6 دقائق يُحسب كاملاً. الفيديو الطويل المجدول غداً خطوة صحيحة.</li>
+  <li><b>إعادة ربط Drive في تطبيق stickman:</b> أهم نقطة عملية الآن، بدونها يتوقف خط الإنتاج الجديد.</li>
+  <li><b>التعليقات المفيدة على الصفحات الكبيرة:</b> 3-5 تعليقات يومياً باسم الصفحة على بوستات الصفحات التقنية العربية (بدون روابط) - أرخص طريقة وصول جديدة.</li>
+  <li><b>Pages to Watch في فيسبوك:</b> إضافة الصفحات المنافسة في Insights لمتابعة أنجح بوستاتها أسبوعياً.</li>
+  <li><b>الفهرسة:</b> Bing يتحسن ببطء وثبات (21 ← 23 ظهور، 53 صفحة مفهرسة) - نعيد فحص GSC غداً لمتابعة الـ235 صفحة غير المفهرسة.</li>
+</ul>
+
+<div class="foot">
+  مصادر البيانات: StatCounter وGoogle Analytics (الموقع) - Meta Graph API (فيسبوك وانستجرام) - YouTube Studio (القناة) - Bing وYandex Webmaster - Google Search Console. أُعد التقرير الساعة 10:10 مساءً بتوقيت القاهرة من أحدث القراءات المتاحة لكل مصدر، والأرقام الجزئية موضحة بوقتها. نسخة من لقطة بيانات اليوم محفوظة لمقارنة الغد.
+</div>
+
+</body>
+</html>

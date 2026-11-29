@@ -1,0 +1,31 @@
+
+  @page { size: A4; margin: 10mm 11mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans Arabic', sans-serif; color: #1b2a4a; font-size: 10.5px; line-height: 1.55; }
+  .band { background: #1b2a4a; color: #fff; border-radius: 10px; padding: 11px 16px; margin-bottom: 10px; }
+  .band h1 { font-size: 17px; font-weight: 700; }
+  .band .sub { color: #bfd0ee; font-size: 11px; margin-top: 3px; }
+  .kpis { display: flex; gap: 6px; margin: 10px 0 4px; }
+  .kpi { flex: 1; background: #f2f6fd; border: 1px solid #d8e3f5; border-radius: 8px; padding: 8px 4px; text-align: center; }
+  .kpi .v { font-size: 14px; font-weight: 700; color: #1b2a4a; }
+  .kpi .l { font-size: 8.5px; color: #5b6b8c; margin-top: 2px; }
+  h2 { font-size: 13px; color: #1b2a4a; border-right: 4px solid #3b82f6; padding-right: 8px; margin: 10px 0 5px; }
+  h3 { font-size: 11.5px; color: #3b82f6; margin: 8px 0 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 5px 0 8px; }
+  th { background: #1b2a4a; color: #fff; padding: 4px 5px; font-size: 9px; font-weight: 600; }
+  td { border: 1px solid #dfe6f2; padding: 3.5px 5px; font-size: 9px; text-align: center; }
+  tr:nth-child(even) td { background: #f6f9fe; }
+  td.r { text-align: right; }
+  .up { color: #16a34a; font-weight: 700; }
+  .flat { color: #9aa5b1; font-weight: 700; }
+  .warn { color: #b45309; font-weight: 700; }
+  .note { background: #fff8e6; border: 1px solid #f0dfa8; border-radius: 7px; padding: 7px 10px; font-size: 9.5px; margin: 6px 0; color: #6b5510; }
+  .ok { background: #ecfdf3; border: 1px solid #b7e4c9; border-radius: 7px; padding: 7px 10px; font-size: 9.5px; margin: 6px 0; color: #14532d; }
+  .chart { width: 94%; margin: 3px auto 4px; }
+  .chart img { width: 100%; border: 1px solid #e3e9f5; border-radius: 8px; }
+  ul { padding-right: 18px; margin: 4px 0 6px; }
+  li { margin-bottom: 3px; }
+  .pagebreak { page-break-before: always; }
+  .foot { margin-top: 12px; border-top: 2px solid #1b2a4a; padding-top: 6px; font-size: 8.5px; color: #7c8aa5; }
+  .two { display: flex; gap: 10px; }
+  .two > div { flex: 1; }

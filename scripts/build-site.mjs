@@ -73,8 +73,8 @@ if (OUT === '.' && !process.env.CI) {
 }
 
 // prerender the 12 newest articles as real links on the home page (crawlable without JS).
-// Like article.html this edits a tracked file, so it is skipped in CI; run a local build and push index.html to refresh.
-if (OUT === '.' && !process.env.CI && globalThis.__lightList) {
+// The workflow stages index.html, so this also runs in CI.
+if (OUT === '.' && globalThis.__lightList) {
   const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const cards = globalThis.__lightList.slice(0, 12).filter(a => a.path).map(a => {
     const cat = Array.isArray(a.tags) && a.tags[0] ? '<span class="sb-latest-cat">' + esc(a.tags[0]) + '</span>' : '';

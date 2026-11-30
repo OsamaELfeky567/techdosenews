@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-11-30T10:29:04.649Z",
+    "status": "published",
+    "title": "تفاصيل تطوير مقصورة ذكية لدراسة الاسترخاء بعد الإجهاد الذهني",
+    "errors": [
+      "thin body 273w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-11-30T09:29:03.949Z",
     "status": "published",
     "title": "سيسكو وOpenAI تطلقان مشروع شيرودو لتعزيز أمن الذكاء الاصطناعي الوكيلي",
@@ -520,13 +530,6 @@
     "at": "2026-11-28T01:29:04.936Z",
     "status": "published",
     "title": "دعوى قضائية مضادة من أوبن إيه آي ضد آبل بشأن الأسرار التجارية والتصنيع",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-28T00:29:04.505Z",
-    "status": "published",
-    "title": "منصة تايدال تحظر الموسيقى المولّدة بالذكاء الاصطناعي وتزيل ملايين المقاطع",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-11-30T06:29:05.020Z",
+    "status": "published",
+    "title": "تراجع محتمل عن إلزام مطوري متجر جوجل بلاي بعرض عناوينهم الشخصية",
+    "errors": [
+      "thin body 200w < 280",
+      "thin body 274w < 280",
+      "thin body 258w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-11-30T05:29:05.401Z",
     "status": "published",
     "title": "Asus تطلق حاسوباً مصغراً ExpertCenter PN55 بمعالج Ryzen AI 7 450 ودعم حتى 96 جيجابايت من الذاكرة",
@@ -504,13 +515,6 @@
   },
   {
     "at": "2026-11-27T22:15:03.497Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-27T21:15:06.644Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-11-30T15:30:44.961Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-11-30T15:29:06.718Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -519,13 +526,6 @@
       "thin body 224w < 280",
       "thin body 257w < 280"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-28T06:29:03.679Z",
-    "status": "published",
-    "title": "سامسونج تطور ميزات جديدة لتطبيق الكاميرا في تحديث البرمجيات القادم",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

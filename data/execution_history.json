@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-11-30T15:29:06.718Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-11-30T14:29:04.477Z",
     "status": "published",
     "title": "شركة روكستار تطرح تحديثاً ضخماً للعبة جي تي إيه 6 لمعالجة الأخطاء التقنية",
@@ -519,16 +526,6 @@
     "status": "published",
     "title": "سامسونج تطور ميزات جديدة لتطبيق الكاميرا في تحديث البرمجيات القادم",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-28T05:29:06.441Z",
-    "status": "published",
-    "title": "تخفيض سعر قرص التخزين المحمول سانديسك بسعة 2 تيرابايت بنسبة 33 بالمئة",
-    "errors": [
-      "thin body 243w < 280",
-      "thin body 220w < 280"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

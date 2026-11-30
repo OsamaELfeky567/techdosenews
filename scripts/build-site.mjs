@@ -52,6 +52,14 @@ if (changed && OUT === '.') fs.writeFileSync(INDEX, JSON.stringify(live, null, 2
 const urlMap = Object.fromEntries(articles.map(a => [a.id, a.path]));
 const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content, 'utf8'); };
 if (OUT === '.') write('data/articles/url-map.json', JSON.stringify(urlMap));
+// light list for the home page and category pages (no article bodies), newest first
+{
+  const KEEP = ['id','no','title','excerpt','category','tags','image','date','readTime','path','status','source','views'];
+  const light = live.filter(a => a.status === 'published').map(a => { const o = {}; for (const k of KEEP) if (a[k] !== undefined && a[k] !== null && a[k] !== '') o[k] = a[k]; if (o.excerpt && o.excerpt.length > 150) o.excerpt = o.excerpt.slice(0, 147) + '...'; if (!o.path && urlMap[a.id]) o.path = urlMap[a.id]; return o; })
+    .sort((x, y) => new Date(y.date || 0) - new Date(x.date || 0));
+  if (OUT === '.') write('data/articles/list.json', JSON.stringify(light));
+  globalThis.__lightList = light;
+}
 
 // keep the inline redirect map in article.html fresh (old article.html?id=... URLs -> /news/ pages).
 // Googlebot renders the page before following a JS redirect, so the lookup must need zero network.
@@ -62,6 +70,23 @@ if (OUT === '.' && !process.env.CI) {
   let src = fs.readFileSync(ah, 'utf8');
   const block = '// URLMAP-START\nvar TD_URL_MAP = ' + JSON.stringify(urlMap) + ';\n// URLMAP-END';
   if (/\/\/ URLMAP-START[\s\S]*?\/\/ URLMAP-END/.test(src)) fs.writeFileSync(ah, src.replace(/\/\/ URLMAP-START[\s\S]*?\/\/ URLMAP-END/, block), 'utf8');
+}
+
+// prerender the 12 newest articles as real links on the home page (crawlable without JS).
+// Like article.html this edits a tracked file, so it is skipped in CI; run a local build and push index.html to refresh.
+if (OUT === '.' && !process.env.CI && globalThis.__lightList) {
+  const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const cards = globalThis.__lightList.slice(0, 12).filter(a => a.path).map(a => {
+    const cat = Array.isArray(a.tags) && a.tags[0] ? '<span class="sb-latest-cat">' + esc(a.tags[0]) + '</span>' : '';
+    const img = /^https?:/.test(a.image || '') ? '<img src="' + esc(a.image) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async" width="100" height="70">' : '';
+    return '<a class="sb-latest-item" href="' + esc(a.path) + '">' + img + '<div class="sb-latest-info">' + cat + '<h4>' + esc(a.title) + '</h4></div></a>';
+  }).join('');
+  const ih = 'index.html';
+  let h = fs.readFileSync(ih, 'utf8');
+  const blk = '<!--LATEST-START-->' + cards + '<!--LATEST-END-->';
+  if (/<!--LATEST-START-->[\s\S]*?<!--LATEST-END-->/.test(h)) h = h.replace(/<!--LATEST-START-->[\s\S]*?<!--LATEST-END-->/, () => blk);
+  else h = h.replace('id="sbLatestList"></div>', () => 'id="sbLatestList">' + blk + '</div>');
+  fs.writeFileSync(ih, h, 'utf8');
 }
 
 // ---------- shared layout ----------

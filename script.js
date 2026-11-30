@@ -168,12 +168,16 @@ function observeImages(container) {
 }
 
 /* ── Data Fetching ── */
-async function fetchIndex() {
+async function fetchIndex(light) {
   const spinner = document.getElementById('loading-spinner');
   if (spinner) spinner.style.display = 'block';
   showSkeleton();
   const qs = '?t=' + Date.now();
-  const sources = [
+  const sources = light ? [
+    '/data/articles/list.json' + qs,
+    '/data/articles/index.json' + qs,
+    'https://raw.githubusercontent.com/osamaelfeky567/techdosenews/main/data/articles/index.json' + qs
+  ] : [
     '/data/articles/index.json' + qs,
     'https://raw.githubusercontent.com/osamaelfeky567/techdosenews/main/data/articles/index.json' + qs
   ];
@@ -190,7 +194,7 @@ async function fetchIndex() {
 
 async function loadIndex() {
   try {
-    const data = await fetchIndex();
+    const data = await fetchIndex(true);
     allArticles = Array.isArray(data) ? data : (data.articles || []);
     allArticles = allArticles.filter(a => a.status === 'published');
     allArticles.forEach(function(a){ if (Array.isArray(a.tags)) a.tags = a.tags.filter(function(t){ return t && !/^\s*تاغ/.test(t); }); });
@@ -941,7 +945,7 @@ async function loadCategory() {
   const cat = params.get('cat') || params.get('tag') || '';
   try {
     if (allArticles.length === 0) {
-      const data = await fetchIndex();
+      const data = await fetchIndex(true);
       allArticles = (Array.isArray(data) ? data : (data.articles || [])).filter(a => a.status === 'published');
     }
     var skeleton = document.getElementById('sbCategorySkeleton');

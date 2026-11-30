@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-11-30T17:29:03.990Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-11-30T16:29:05.685Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -510,18 +517,5 @@
       "thin body 214w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-28T07:52:38.864Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 255w < 280",
-      "thin body 260w < 280",
-      "thin body 228w < 280",
-      "thin body 268w < 280",
-      "thin body 250w < 280"
-    ],
-    "provider": ""
   }
 ]

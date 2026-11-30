@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-11-30T09:29:03.949Z",
+    "status": "published",
+    "title": "سيسكو وOpenAI تطلقان مشروع شيرودو لتعزيز أمن الذكاء الاصطناعي الوكيلي",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin body 239w < 280",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-11-30T08:29:05.601Z",
     "status": "published",
     "title": "عقوبات محتملة تمنع بيع هواتف سامسونج الجديدة في أمريكا بسبب براءة اختراع",
@@ -518,12 +529,5 @@
     "title": "منصة تايدال تحظر الموسيقى المولّدة بالذكاء الاصطناعي وتزيل ملايين المقاطع",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-27T23:28:58.966Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

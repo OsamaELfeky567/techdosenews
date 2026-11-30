@@ -324,11 +324,11 @@ function renderLatest() {
     const tagsHtml = Array.isArray(a.tags) && a.tags.length > 0
       ? '<span class="sb-latest-cat">' + esc(a.tags[0]) + '</span>'
       : '';
-    return '<div class="sb-latest-item" tabindex="0" role="button" onclick="goto(\'' + escId(a.id) + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\'Space\'){event.preventDefault();this.click()}">' +
+    return '<a class="sb-latest-item" href="' + escAttr(a.path || ('article.html?id=' + escId(a.id))) + '">' +
       '<img src="' + resolveImage(a) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async" width="100" height="70" onerror="this.onerror=null;this.src=\'" + ENTITY_IMAGES.default + "\'">' +
       '<div class="sb-latest-info">' + tagsHtml +
       '<h4>' + esc(a.title) + '</h4>' +
-      '<span class="sb-latest-date">' + getRelativeTimeHtml(getPubDate(a)) + '</span></div></div>';
+      '<span class="sb-latest-date">' + getRelativeTimeHtml(getPubDate(a)) + '</span></div></a>';
   }).join('');
 }
 

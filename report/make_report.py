@@ -165,11 +165,17 @@ if TX.get("top_videos"):
 H.append("<h2>5) مقارنة \"أول يوم\"</h2>")
 if TX.get("day_one_lines"): H.append("<ul>" + "".join(f"<li>{E(x)}</li>" for x in TX["day_one_lines"]) + "</ul>")
 H.append('<div class="two"><div class="chart"><img src="../charts/followers.png"></div>' + ('<div class="chart"><img src="../charts/articles.png"></div>' if os.path.exists(HERE + "/charts/articles.png") else "") + "</div>")
+if TX.get("youtube_note"): H.append(f'<div class="note">{E(TX["youtube_note"])}</div>')
 # 6 open items, 7 suggestions
 if TX.get("open_items"):
     H.append("<h2>6) عناصر مفتوحة تحتاج تدخلاً</h2>" + table(["العنصر", "المطلوب", "الأولوية"], ["<tr>" + f'<td class="r">{E(a)}</td><td class="r">{E(b)}</td><td class="{"warn" if c=="مهم" else ""}">{E(c)}</td></tr>' for a, b, c in TX["open_items"]]))
 if TX.get("suggestions"): H.append("<h2>7) اقتراحات للتحسين</h2><ul>" + "".join(f"<li>{E(x)}</li>" for x in TX["suggestions"]) + "</ul>")
 H.append(f'<div class="foot">مصادر البيانات: StatCounter وGoogle Analytics (الموقع) - Meta Graph API (فيسبوك وانستجرام) - YouTube Studio - Bing وYandex Webmaster - Google Search Console. أُعد التقرير تلقائياً بتاريخ {date} ({"صباحي" if kind=="am" else "مسائي"}). القيم المعلّمة "آخر قراءة" مأخوذة من آخر قراءة مؤكدة.</div></body></html>')
+# 8 shop
+SH = TX.get("shop")
+if SH:
+    rows = ["<tr>" + "".join(f'<td class="r">{E(c)}</td>' for c in r) + "</tr>" for r in SH["rows"]]
+    H.append("<div class=\"pagebreak\"></div><h2>8) متجر TemplateNest</h2>" + table(["البند", "القيمة", "ملاحظات"], rows) + (f'<p class="note">{E(SH["note"])}</p>' if SH.get("note") else ""))
 out_html = f"{HERE}/out/{date}-{kind}.html"
 open(out_html, "w").write("".join(H))
 pdf = f"{HERE}/out/{date}-{kind}.pdf"

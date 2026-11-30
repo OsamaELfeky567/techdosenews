@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-11-30T07:29:09.087Z",
+    "status": "published",
+    "title": "تحذير رسمي في أستراليا من تصاعد الهجمات السيبرانية المدعومة بالذكاء الاصطناعي",
+    "errors": [
+      "thin body 255w < 280",
+      "thin body 240w < 280",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-11-30T06:29:05.020Z",
     "status": "published",
     "title": "تراجع محتمل عن إلزام مطوري متجر جوجل بلاي بعرض عناوينهم الشخصية",
@@ -508,13 +519,6 @@
   },
   {
     "at": "2026-11-27T23:15:08.140Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-27T22:15:03.497Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

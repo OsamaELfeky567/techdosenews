@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-01T18:57:06.261Z",
+    "status": "published",
+    "title": "تجربة تشغيل لعبة جي تي إيه 6 عبر البث المباشر على منصة ستيم ديك",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-01T18:43:07.209Z",
     "status": "published",
     "title": "إمكانية توسيع عالم لعبة جي تي إيه 6 بشكل أسرع في المستقبل",
@@ -505,19 +512,6 @@
     "errors": [
       "thin body 225w < 280",
       "thin body 233w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-29T13:26:21.389Z",
-    "status": "published",
-    "title": "مايكروسوفت تشرح أسباب بطء مستعرض الملفات وتؤكد تحسن الأداء بشكل ملحوظ",
-    "errors": [
-      "thin body 192w < 280",
-      "thin body 263w < 280",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

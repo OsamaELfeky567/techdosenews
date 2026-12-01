@@ -25,5 +25,24 @@ jobs:
           git add data/phones phones compare
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "auto: phone prices [bot]"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for i in 1 2 3; do
+            git fetch -q origin main
+            git merge --no-commit --no-ff origin/main || true
+            if git diff --name-only --diff-filter=U | grep -q .; then
+              echo "conflicts on attempt $i - resolving"
+              node tools/resolve_conflicts.mjs
+              node scripts/phones.mjs --build
+            fi
+            git add data/phones phones compare
+            if git diff --cached --name-only -z | xargs -0 grep -l '^<<<<<<<' 2>/dev/null; then
+              echo "conflict markers left - aborting merge"
+              git merge --abort || true
+              sleep 10
+              continue
+            fi
+            git commit -m "auto: phone prices [bot]" || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 10
+          done
+          echo "push failed after 3 attempts"
+          exit 1

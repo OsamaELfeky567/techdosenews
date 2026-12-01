@@ -34,6 +34,10 @@ function normalize(article) {
     source: article.source || article.source_name || 'Tech Dose News',
     link: (article.link && article.link !== article.techdose_link) ? article.link : (article.source_link || ''),
     techdose_link: article.techdose_link || '',
+    trend_desk: article.trend_desk || undefined,
+    trend_query: article.trend_query || undefined,
+    quality_score: article.quality_score,
+    ai_provider: article.ai_provider || '',
     videoUrl: article.videoUrl || '',
     status: (article.status || 'published') === 'published' && (article.techdose_link || article.link || article.source_link) ? 'published' : 'draft',
     featured: false

@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-01T19:57:07.029Z",
+    "status": "published",
+    "title": "جوجل تدمج ميزات المصادر المفضلة والمتابعة في ميزة جديدة تسمى المفضلة",
+    "errors": [
+      "thin body 239w < 280",
+      "gate: near-duplicate title of art-1796140639553-lywzm1",
+      "thin body 229w < 280",
+      "thin body 254w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-01T19:15:05.580Z",
     "status": "published",
     "title": "نتفليكس تطرح الإعلان التشويقي الأول لفيلم السطو ذا تيك بطولة روبرت باتينسون ودينزل واشنطن",
@@ -501,18 +513,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-11-29T15:29:07.327Z",
-    "status": "published",
-    "title": "تفاصيل الانقطاع الطويل لأشهر منصة للقصص الخيالية وتأثيره",
-    "errors": [
-      "thin body 244w < 280",
-      "thin body 207w < 280",
-      "thin body 252w < 280",
-      "thin body 252w < 280",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

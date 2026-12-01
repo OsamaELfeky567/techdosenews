@@ -2,7 +2,7 @@ name: Generate and publish article
 
 on:
   schedule:
-    - cron: '17 * * * *'      # hourly (UTC); trend-hunter: 6/day base, up to 15/day only for trending stories
+    - cron: '17,47 * * * *'      # every 30 min; caps: 30 base, 40 max per day, trend desk up to 12 more per day via trend-desk.yml
   workflow_dispatch:
     inputs:
       dry_run:

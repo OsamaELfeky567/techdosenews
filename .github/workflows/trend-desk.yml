@@ -2,7 +2,7 @@ name: Trend desk (Google Trends, hourly)
 
 on:
   schedule:
-    - cron: '41 * * * *'      # hourly; Google Trends niche stories, max 6/day, quiet 00-07 Cairo
+    - cron: '41 * * * *'      # hourly; Google Trends niche stories, max 12/day, quiet 00-07 Cairo
   workflow_dispatch:
     inputs:
       dry_run:

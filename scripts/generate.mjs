@@ -6,14 +6,14 @@ import { cleanBody, hasMarkdownLeak } from './lib/clean-body.mjs';
 
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
-const MAX_PER_DAY = +(E.MAX_PER_DAY || 15);      // hard ceiling approved by the owner
-const BASE_PER_DAY = +(E.BASE_PER_DAY || 15);     // up to this many/day on normal quality; above it only real trends
+const MAX_PER_DAY = +(E.MAX_PER_DAY || 40);      // hard ceiling approved by the owner
+const BASE_PER_DAY = +(E.BASE_PER_DAY || 30);     // up to this many/day on normal quality; above it only real trends
 const TREND_MIN = +(E.TREND_MIN || 25);          // trend score needed for articles beyond BASE_PER_DAY
 const FRESH_HOURS = +(E.FRESH_HOURS || 36);
 const MIN_SCORE = +(E.MIN_SCORE || 60);
 const MIN_WORDS = +(E.MIN_WORDS || 280);
 const TREND_DESK = E.TREND_DESK === '1';           // hourly Google Trends desk (owner request 1 Dec): separate cap, quiet hours
-const TREND_DESK_MAX = +(E.TREND_DESK_MAX || 6);
+const TREND_DESK_MAX = +(E.TREND_DESK_MAX || 12);
 const HARD_BAN = /\b(bet|betting|casino|gambl\w*|poker|1xbet|lottery|odds|porn|quran|islam\w*|church|pope|prayer|fatwa)\b|مراهنات|رهان|قمار|كازينو|قرآن|فتوى|صلاة|كنيسة|الدين/i;
 const SOFT_BAN = /\b(election|vote|parliament|minister|president|war|israel|gaza|trump|biden|hezbollah|hamas|killed|shooting|court|police)\b|انتخابات|حرب|غزة|إسرائيل|وزير|رئيس|برلمان|حزب|اغتيال|سياس|نائب|سفير|هجوم|قصف|اعتقال|محكمة/i;
 const FIGURES = /\b(elon musk|musk|jensen huang|sam altman|tim cook|zuckerberg|jeff bezos|satya nadella|sundar pichai|lisa su|dario amodei|demis hassabis|bill gates|mark gurman|marques brownlee|mrbeast)\b|إيلون ماسك|ماسك|جينسن هوانغ|سام ألتمان|تيم كوك|زوكربيرغ|بيزوس|ساتيا ناديلا|سوندار بيتشاي|بيل غيتس/i;

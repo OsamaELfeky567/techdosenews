@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-01T19:15:05.580Z",
+    "status": "published",
+    "title": "نتفليكس تطرح الإعلان التشويقي الأول لفيلم السطو ذا تيك بطولة روبرت باتينسون ودينزل واشنطن",
+    "errors": [
+      "thin body 231w < 280",
+      "gate: near-duplicate title of art-1796140639553-lywzm1"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-01T18:57:06.261Z",
     "status": "published",
     "title": "تجربة تشغيل لعبة جي تي إيه 6 عبر البث المباشر على منصة ستيم ديك",
@@ -502,16 +512,6 @@
       "thin body 252w < 280",
       "thin body 252w < 280",
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-29T14:29:05.836Z",
-    "status": "published",
-    "title": "نسخ مزيفة من إضافات Claude Code تزرع برنامجاً لسرقة كلمات المرور",
-    "errors": [
-      "thin body 225w < 280",
-      "thin body 233w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

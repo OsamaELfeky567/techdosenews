@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-01T09:57:04.500Z",
+    "status": "published",
+    "title": "إنفيديا تدرس إعادة هيكلة مجلس إدارتها عقب أزمة الرئيس التنفيذي جنسن هوانغ",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-01T08:57:11.261Z",
     "status": "published",
     "title": "آبل تخفض حدود استخدام مساعدها الذكي للمستخدمين المجانيين بنسبة كبيرة",
@@ -511,15 +520,6 @@
     "errors": [
       "thin body 257w < 280",
       "thin body 256w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-29T00:57:04.233Z",
-    "status": "published",
-    "title": "تحديات الطاقة والتبريد تواجه مشاريع مراكز البيانات في الخليج",
-    "errors": [
-      "thin body 222w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

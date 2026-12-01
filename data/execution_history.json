@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-01T05:44:00.315Z",
+    "status": "published",
+    "title": "تسريبات جديدة تفصح عن مواصفات شاشة هاتف رائد من ريدمي",
+    "errors": [
+      "thin body 242w < 280",
+      "thin body 240w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-01T04:29:03.563Z",
     "status": "published",
     "title": "إلغاء فعالية ستيم القادمة بسبب التدفق الهائل للألعاب المدعومة بالذكاء الاصطناعي",
@@ -497,13 +507,6 @@
   },
   {
     "at": "2026-11-28T20:57:05.103Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-28T19:57:02.984Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

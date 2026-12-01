@@ -98,13 +98,16 @@ if len(pts) >= 2:
 B = g(T, "social", "reels_plan_baseline_1450", default={}) or {}
 cats = [("ig_reach_today", "وصول اليوم"), ("ig_views_today", "مشاهدات اليوم"), ("ig_reach_7d", "وصول 7 أيام"), ("ig_views_7d", "مشاهدات 7 أيام")]
 cats = [c for c in cats if g(T, "social", c[0]) is not None]
-fig, ax = fig_(); x = list(range(len(cats))); w = 0.32
-b1 = ax.bar([i-w/2 for i in x], [B.get(k, 0) or 0 for k, _ in cats], w, color=GREY, label=ar("قبل الخطة (29 نوفمبر 14:50)"))
-b2 = ax.bar([i+w/2 for i in x], [g(T, "social", k, default=0) or 0 for k, _ in cats], w, color=GREEN, label=ar("الآن"))
-for bars in (b1, b2):
-    for r in bars: ax.text(r.get_x()+r.get_width()/2, r.get_height()+0.2, str(int(r.get_height())), ha="center", fontsize=9, color=NAVY, fontproperties=fpb)
-ax.set_xticks(x); ax.set_xticklabels([ar(l) for _, l in cats], fontproperties=fp, fontsize=9)
-ax.set_title(ar("انستجرام: قبل وبعد خطة الريلز والستوريز"), fontproperties=fpb, fontsize=11, color=NAVY); ax.legend(prop=fp, fontsize=8, frameon=False); style(ax); save(fig, "ig")
+if not cats:
+    fig, ax = fig_(); ax.axis("off"); ax.text(0.5, 0.5, ar("مقاييس انستجرام غير متاحة اليوم من ميتا (لا تُعرض كصفر)"), ha="center", va="center", fontproperties=fp, fontsize=12, color=NAVY, transform=ax.transAxes); save(fig, "ig")
+else:
+    fig, ax = fig_(); x = list(range(len(cats))); w = 0.32
+    b1 = ax.bar([i-w/2 for i in x], [B.get(k, 0) or 0 for k, _ in cats], w, color=GREY, label=ar("قبل الخطة (29 نوفمبر 14:50)"))
+    b2 = ax.bar([i+w/2 for i in x], [g(T, "social", k, default=0) or 0 for k, _ in cats], w, color=GREEN, label=ar("الآن"))
+    for bars in (b1, b2):
+        for r in bars: ax.text(r.get_x()+r.get_width()/2, r.get_height()+0.2, str(int(r.get_height())), ha="center", fontsize=9, color=NAVY, fontproperties=fpb)
+    ax.set_xticks(x); ax.set_xticklabels([ar(l) for _, l in cats], fontproperties=fp, fontsize=9)
+    ax.set_title(ar("انستجرام: قبل وبعد خطة الريلز والستوريز"), fontproperties=fpb, fontsize=11, color=NAVY); ax.legend(prop=fp, fontsize=8, frameon=False); style(ax); save(fig, "ig")
 
 # ---- html ----
 d_ = dt.date.fromisoformat(date)

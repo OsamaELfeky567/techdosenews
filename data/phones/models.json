@@ -1,12 +1,173 @@
 [
- {"slug":"iphone-17-pro-max","brand":"Apple","name_ar":"آيفون 17 برو ماكس","name_en":"iPhone 17 Pro Max","launch":"سبتمبر 2025",
-  "keywords":["iphone 17 pro max","آيفون 17 برو ماكس","ايفون 17 برو ماكس"],
-  "specs_source":"https://support.apple.com/en-us/125091","specs_source_name":"Apple (صفحة المواصفات الرسمية)","specs_checked":"2026-12-01",
-  "specs":{"screen":"6.9 بوصة OLED (Super Retina XDR) بدقة 2868×1320 وتردد حتى 120Hz","chip":"A19 Pro","ram":"غير معلن رسميًا","storage":"256GB / 512GB / 1TB / 2TB","camera":"3 كاميرات 48MP: رئيسية وواسعة وتيليفوتو (تقريب بصري 4x)","front":"18MP","battery":"تشغيل فيديو حتى 39 ساعة (لا تعلن Apple السعة بالمللي أمبير)","charging":"شحن 50% في 20 دقيقة (محول 40W أو أكثر)","weight":"233 جرام","thickness":"8.75 مم","water":"IP68","os":"iOS 26"},
-  "prices":{"EG":{"type":"dream2000","handle":"iphone-17-pro-max-2-years-warranty"},"AE":{"type":"dubaiphone","path":"apple/iphone-17-pro-max"},"SA":{"type":"extra","urls":["https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-17-pro-max-5g-6-9-inch-256gb-silver/p/100462501","https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-17-pro-max-5g-6-9-inch-512gb-cosmic-orange/p/100462507","https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-17-pro-max-5g-6-9-inch-1-tb-silver/p/100462462","https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-17-pro-max-5g-6-9-inch-2-tb-silver/p/100462463"]}}},
- {"slug":"galaxy-s26-ultra","brand":"Samsung","name_ar":"سامسونج جالاكسي S26 ألترا","name_en":"Samsung Galaxy S26 Ultra","launch":"2026",
-  "keywords":["galaxy s26 ultra","جالاكسي s26 ألترا","جالاكسي اس 26 ألترا"],
-  "specs_source":"https://www.samsung.com/us/smartphones/galaxy-s26-ultra/","specs_source_name":"Samsung (صفحة المنتج الرسمية)","specs_checked":"2026-12-01",
-  "specs":{"screen":"6.9 بوصة مع شاشة خصوصية مدمجة","chip":"Snapdragon 8 Elite Gen 5 for Galaxy","ram":"12GB أو 16GB (حسب السعة)","storage":"256GB / 512GB / 1TB","camera":"رئيسية 200MP + واسعة 50MP + تيليفوتو 3x بدقة 10MP + تيليفوتو 5x بدقة 50MP","front":"12MP","battery":"5000 مللي أمبير","charging":"شحن سريع 3.0: حتى 75% في حوالي 30 دقيقة","weight":"214 جرام","thickness":"7.9 مم","water":"غير مذكور في الصفحة المرجعية","os":"Android مع One UI"},
-  "prices":{"EG":{"type":"dream2000","handle":"galaxy-s26-ultra"},"AE":{"type":"dubaiphone","path":"samsung/galaxy-s26-ultra"}}}
+ {
+  "slug": "iphone-17-pro-max",
+  "brand": "Apple",
+  "name_ar": "آيفون 17 برو ماكس",
+  "name_en": "iPhone 17 Pro Max",
+  "launch": "سبتمبر 2025",
+  "keywords": [
+   "iphone 17 pro max",
+   "آيفون 17 برو ماكس",
+   "ايفون 17 برو ماكس"
+  ],
+  "specs_source": "https://support.apple.com/en-us/125091",
+  "specs_source_name": "Apple (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-01",
+  "specs": {
+   "screen": "6.9 بوصة OLED (Super Retina XDR) بدقة 2868×1320 وتردد حتى 120Hz",
+   "chip": "A19 Pro",
+   "ram": "غير معلن رسميًا",
+   "storage": "256GB / 512GB / 1TB / 2TB",
+   "camera": "3 كاميرات 48MP: رئيسية وواسعة وتيليفوتو (تقريب بصري 4x)",
+   "front": "18MP",
+   "battery": "تشغيل فيديو حتى 39 ساعة (لا تعلن Apple السعة بالمللي أمبير)",
+   "charging": "شحن 50% في 20 دقيقة (محول 40W أو أكثر)",
+   "weight": "233 جرام",
+   "thickness": "8.75 مم",
+   "water": "IP68",
+   "os": "iOS 26"
+  },
+  "prices": {
+   "EG": {
+    "type": "dream2000",
+    "handle": "iphone-17-pro-max-2-years-warranty"
+   },
+   "AE": {
+    "type": "dubaiphone",
+    "path": "apple/iphone-17-pro-max"
+   },
+   "SA": {
+    "type": "extra",
+    "urls": [
+     "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-17-pro-max-5g-6-9-inch-256gb-silver/p/100462501",
+     "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-17-pro-max-5g-6-9-inch-512gb-cosmic-orange/p/100462507",
+     "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-17-pro-max-5g-6-9-inch-1-tb-silver/p/100462462",
+     "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-17-pro-max-5g-6-9-inch-2-tb-silver/p/100462463"
+    ]
+   }
+  }
+ },
+ {
+  "slug": "galaxy-s26-ultra",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي S26 ألترا",
+  "name_en": "Samsung Galaxy S26 Ultra",
+  "launch": "2026",
+  "keywords": [
+   "galaxy s26 ultra",
+   "جالاكسي s26 ألترا",
+   "جالاكسي اس 26 ألترا"
+  ],
+  "specs_source": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+  "specs_source_name": "Samsung (صفحة المنتج الرسمية)",
+  "specs_checked": "2026-12-01",
+  "specs": {
+   "screen": "6.9 بوصة مع شاشة خصوصية مدمجة",
+   "chip": "Snapdragon 8 Elite Gen 5 for Galaxy",
+   "ram": "12GB أو 16GB (حسب السعة)",
+   "storage": "256GB / 512GB / 1TB",
+   "camera": "رئيسية 200MP + واسعة 50MP + تيليفوتو 3x بدقة 10MP + تيليفوتو 5x بدقة 50MP",
+   "front": "12MP",
+   "battery": "5000 مللي أمبير",
+   "charging": "شحن سريع 3.0: حتى 75% في حوالي 30 دقيقة",
+   "weight": "214 جرام",
+   "thickness": "7.9 مم",
+   "water": "غير مذكور في الصفحة المرجعية",
+   "os": "Android مع One UI"
+  },
+  "prices": {
+   "EG": {
+    "type": "dream2000",
+    "handle": "galaxy-s26-ultra"
+   },
+   "AE": {
+    "type": "dubaiphone",
+    "path": "samsung/galaxy-s26-ultra"
+   }
+  }
+ },
+ {
+  "slug": "iphone-17",
+  "brand": "Apple",
+  "name_ar": "آيفون 17",
+  "name_en": "iPhone 17",
+  "launch": "سبتمبر 2025",
+  "keywords": [
+   "iphone 17",
+   "آيفون 17",
+   "ايفون 17"
+  ],
+  "specs_source": "https://support.apple.com/en-us/125089",
+  "specs_source_name": "Apple (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-01",
+  "specs": {
+   "screen": "6.3 بوصة OLED (Super Retina XDR) بدقة 2622×1206 وتردد حتى 120Hz",
+   "chip": "A19",
+   "ram": "غير معلن رسميًا",
+   "storage": "256GB / 512GB",
+   "camera": "كاميرتان 48MP: رئيسية وواسعة (تقريب بصري 2x)",
+   "front": "18MP",
+   "battery": "تشغيل فيديو حتى 30 ساعة (لا تعلن Apple السعة بالمللي أمبير)",
+   "charging": "شحن 50% في 20 دقيقة (محول 40W أو أكثر)",
+   "weight": "177 جرام",
+   "thickness": "7.95 مم",
+   "water": "IP68",
+   "os": "iOS"
+  },
+  "prices": {
+   "AE": {
+    "type": "dubaiphone",
+    "path": "apple/iphone-17"
+   },
+   "SA": {
+    "type": "extra",
+    "urls": [
+     "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-17-5g-6-3-inch-256gb-black/p/100460151",
+     "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-17-5g-6-3-inch-512gb-black/p/100460150"
+    ]
+   }
+  }
+ },
+ {
+  "slug": "galaxy-s26",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي S26",
+  "name_en": "Samsung Galaxy S26",
+  "launch": "2026",
+  "keywords": [
+   "galaxy s26",
+   "جالاكسي s26",
+   "جالاكسي اس 26"
+  ],
+  "specs_source": "https://www.samsung.com/us/smartphones/galaxy-s26/",
+  "specs_source_name": "Samsung (صفحة المنتج الرسمية)",
+  "specs_checked": "2026-12-01",
+  "specs": {
+   "screen": "6.3 بوصة",
+   "chip": "معالج مخصص لهواتف Galaxy (لم تذكر الصفحة اسمه)",
+   "ram": "12GB",
+   "storage": "256GB / 512GB",
+   "camera": "رئيسية 50MP + واسعة 12MP + تيليفوتو 3x بدقة 10MP",
+   "front": "12MP",
+   "battery": "4300 مللي أمبير",
+   "charging": "غير مذكور في الصفحة المرجعية",
+   "weight": "167 جرام",
+   "thickness": "7.2 مم",
+   "water": "غير مذكور في الصفحة المرجعية",
+   "os": "Android مع One UI"
+  },
+  "prices": {
+   "AE": {
+    "type": "dubaiphone",
+    "path": "samsung/galaxy-s26"
+   },
+   "SA": {
+    "type": "extra",
+    "urls": [
+     "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/samsung-galaxy-s26-5g-256-gb-black/p/100501232",
+     "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/samsung-galaxy-s26-5g-512-gb-black/p/100501237"
+    ]
+   }
+  }
+ }
 ]

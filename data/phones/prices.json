@@ -36,6 +36,42 @@
     "source": "dream2000.com",
     "date": "2026-12-01"
    }
+  },
+  "iphone-17": {
+   "AE": {
+    "currency": "AED",
+    "min": 3199,
+    "max": 4299,
+    "n": 3,
+    "source": "dubaiphone.ae",
+    "date": "2026-12-01"
+   },
+   "SA": {
+    "currency": "SAR",
+    "min": 3899,
+    "max": 4999,
+    "n": 2,
+    "source": "extra.com",
+    "date": "2026-12-01"
+   }
+  },
+  "galaxy-s26": {
+   "AE": {
+    "currency": "AED",
+    "min": 3099,
+    "max": 3499,
+    "n": 2,
+    "source": "dubaiphone.ae",
+    "date": "2026-12-01"
+   },
+   "SA": {
+    "currency": "SAR",
+    "min": 3149,
+    "max": 4399,
+    "n": 2,
+    "source": "extra.com",
+    "date": "2026-12-01"
+   }
   }
  }
 }

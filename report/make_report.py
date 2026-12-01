@@ -97,7 +97,8 @@ if len(pts) >= 2:
 # IG plan: baseline vs today
 B = g(T, "social", "reels_plan_baseline_1450", default={}) or {}
 cats = [("ig_reach_today", "وصول اليوم"), ("ig_views_today", "مشاهدات اليوم"), ("ig_reach_7d", "وصول 7 أيام"), ("ig_views_7d", "مشاهدات 7 أيام")]
-fig, ax = fig_(); x = list(range(4)); w = 0.32
+cats = [c for c in cats if g(T, "social", c[0]) is not None]
+fig, ax = fig_(); x = list(range(len(cats))); w = 0.32
 b1 = ax.bar([i-w/2 for i in x], [B.get(k, 0) or 0 for k, _ in cats], w, color=GREY, label=ar("قبل الخطة (29 نوفمبر 14:50)"))
 b2 = ax.bar([i+w/2 for i in x], [g(T, "social", k, default=0) or 0 for k, _ in cats], w, color=GREEN, label=ar("الآن"))
 for bars in (b1, b2):
@@ -135,6 +136,7 @@ if ds:
 # 2 search
 bT, bY = g(T, "bing", default={}), g(Y, "bing", default={})
 rows = [tr(["Google Search Console", "صفحات مفهرسة", n(g(Y, "gsc", "indexed")), n(g(T, "gsc", "indexed")), E(f"غير مفهرسة {n(g(T,'gsc','not_indexed'))}، بيانات بتاريخ {g(T,'gsc','data_dated',default='-')}")]),
+        *[tr(["Google Search Console", E(r[0]), E(r[1]), "", E(r[2])]) for r in (g(T, "gsc", "perf_rows", default=[]) or [])],
         tr(["Bing", "نقرات / ظهور", f"{n(bY.get('clicks'))} / {n(bY.get('impressions'))}", f"{n(bT.get('clicks'))} / {n(bT.get('impressions'))} {arrow(bT.get('impressions'), bY.get('impressions'))}", ""]),
         tr(["Bing", "صفحات مفهرسة", n(bY.get("indexed_pages")), f"{n(bT.get('indexed_pages'))} {arrow(bT.get('indexed_pages'), bY.get('indexed_pages'))}", f"مستبعدة {n(bT.get('excluded'))}، أخطاء {n(bT.get('errors'))}"]),
         tr(["Bing", "روابط مكتشفة", n(bY.get("urls_discovered")), f"{n(bT.get('urls_discovered'))} {arrow(bT.get('urls_discovered'), bY.get('urls_discovered'))}", f"{n(bT.get('sitemaps'))} خرائط موقع"]),
@@ -158,7 +160,7 @@ rows = [tr(["المشتركون", n(BF.get("yt")), n(YY.get("subscribers")), f"{
         tr(["فيديوهات مجدولة قادمة", "-", n(YY.get("scheduled_queue")), E(f"{n(Yt.get('scheduled_queue'))} - {Yt.get('scheduled_detail','')}")]),
         f'<tr><td class="r">ساعات المشاهدة الطويلة المؤهلة للربح</td><td colspan="3">{n(Yt.get("long_form_watch_hours"))} من أصل 4,000 (بيانات يوتيوب حتى {Yt.get("watch_hours_data_dated","-")}؛ الشورتس لا تُحتسب)</td></tr>']
 H.append('<div class="pagebreak"></div><h2>4) قناة يوتيوب - أخوكم stickman</h2>' + table(["البند", "أول يوم", "أمس", "اليوم"], rows))
-H.append("<h3>خط الإنتاج</h3>" + table(["المرحلة", "العدد"], [tr(["فيديوهات جديدة في Materials", n(Yt.get("materials_new_unproduced"))]), tr(["جاهزة في Production", n(Yt.get("produced_ready"))]), tr(["مجدولة على القناة", n(Yt.get("scheduled_queue"))])]))
+H.append("<h3>خط الإنتاج</h3>" + table(["المرحلة", "العدد"], [tr(["فيديوهات جديدة في Materials (فحص صباح اليوم)", n(Yt.get("materials_new_unproduced"))]), tr(["جاهزة في Production (آخر جرد، لم يُعاد العد اليوم)", E(Yt.get("production_note","غير متاح"))]), tr(["مجدولة على القناة", E(Yt.get("scheduled_detail",""))])]))
 if TX.get("top_videos"):
     H.append("<h3>أقوى فيديوهات القناة</h3>" + table(["الفيديو", "مشاهدات", "لايكات", "ساعات مشاهدة", "ملاحظة"], ["<tr>" + f'<td class="r">{E(v[0])}</td>' + "".join(f"<td>{E(str(c))}</td>" for c in v[1:4]) + f'<td class="r">{E(v[4])}</td></tr>' for v in TX["top_videos"]]))
 # 5 day one

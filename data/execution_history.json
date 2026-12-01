@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-01T01:29:03.552Z",
+    "status": "published",
+    "title": "تحديث لعبة جي تي إيه 6 الجديد قد يعطل خدعة معدل الإطارات على أجهزة إكس بوكس",
+    "errors": [
+      "thin body 273w < 280",
+      "thin body 268w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-01T00:29:11.485Z",
     "status": "published",
     "title": "رجل يدعي أنه بطل لعبة جي تي إيه 6 خلال سلسلة جرائم",
@@ -490,13 +500,6 @@
   },
   {
     "at": "2026-11-28T16:55:01.786Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-28T15:57:03.446Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

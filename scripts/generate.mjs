@@ -27,7 +27,15 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const TRACKED_RX = /\bgta\s?(6|vi)\b|grand theft auto\s?(6|vi)\b|\brockstar games\b|جي ?تي ?اي? ?(6|٦)|جاتا ?(6|٦)|جراند ثيفت أوتو/i;
 const GAMING_RX = /\b(gta|playstation|ps5|ps6|xbox|nintendo|switch 2|steam deck|steam|rockstar|esports|nvidia geforce|gpu|game pass|call of duty|fortnite|minecraft|elden ring|zelda|mario|battlefield|assassin's creed|resident evil|valve)\b|ألعاب|لعبة|بلايستيشن|إكس بوكس|نينتندو/i;
 const TRACKED_BOOST = 40;
-const TECH_KW = ['ai', 'artificial intelligence', 'machine learning', 'llm', 'gpt', 'openai', 'anthropic', 'claude', 'gemini', 'chatbot', 'software', 'startup', 'cyber', 'security', 'hack', 'breach', 'chip', 'processor', 'nvidia', 'amd', 'intel', 'qualcomm', 'smartphone', 'iphone', 'android', 'samsung', 'pixel', 'windows', 'linux', 'cloud', 'robot', 'tesla', 'electric vehicle', 'ev', 'gpu', 'laptop', 'app', 'google', 'apple', 'microsoft', 'meta', 'amazon', 'chatgpt',
+// Owner focus (1 Dec): phones (core), phone comparisons, EVs, AI companies/models, gaming companies, big tech. Score boosts only; quotas and quality gate unchanged.
+const FOCUS = [
+  [/\b(ev|evs|electric (car|vehicle|truck)s?|byd|rivian|lucid|xpeng|nio|polestar|tesla|ioniq|cybertruck|charging network|solid[- ]state battery)\b|سيارات? كهربائية|تسلا/i, 22],
+  [/\b(iphone|galaxy s?\d*|galaxy (z|a)\w*|pixel|oneplus|xiaomi|oppo|vivo|honor|realme|huawei|nothing phone|smartphone|snapdragon|exynos|dimensity|a\d\d chip)\b|هاتف|آيفون|سامسونج|شاومي|هواوي/i, 12],
+  [/\b(openai|anthropic|claude|gemini|chatgpt|gpt-?\d|llama|mistral|deepseek|grok|xai|copilot|sora|meta ai)\b|الذكاء الاصطناعي/i, 8],
+  [/\b(apple|google|samsung|microsoft|meta|amazon|nvidia|intel|amd|qualcomm|tsmc|sony|nintendo|valve|epic games|ea|ubisoft|activision|take-two|rockstar|xbox|playstation)\b/i, 6],
+];
+const focusBoost = h => FOCUS.reduce((m, [rx, b]) => rx.test(h) ? Math.max(m, b) : m, 0);
+const TECH_KW = ['ai', 'artificial intelligence', 'machine learning', 'llm', 'gpt', 'openai', 'anthropic', 'claude', 'gemini', 'chatbot', 'software', 'startup', 'cyber', 'security', 'byd', 'rivian', 'xpeng', 'polestar', 'lucid motors', 'electric car', 'electric truck', 'ev charging', 'oneplus', 'xiaomi', 'huawei', 'oppo', 'vivo', 'realme', 'snapdragon', 'hack', 'breach', 'chip', 'processor', 'nvidia', 'amd', 'intel', 'qualcomm', 'smartphone', 'iphone', 'android', 'samsung', 'pixel', 'windows', 'linux', 'cloud', 'robot', 'tesla', 'electric vehicle', 'ev', 'gpu', 'laptop', 'app', 'google', 'apple', 'microsoft', 'meta', 'amazon', 'chatgpt',
   'ذكاء اصطناعي', 'الذكاء الاصطناعي', 'تقنية', 'تكنولوجيا', 'هاتف', 'آيفون', 'أندرويد', 'سامسونج', 'جوجل', 'أبل', 'مايكروسوفت', 'ميتا', 'أمازون', 'إنفيديا', 'معالج', 'شريحة', 'برمجيات', 'تطبيق', 'سيبراني', 'اختراق', 'روبوت', 'سيارات كهربائية', 'ويندوز', 'لابتوب', 'بطارية'];
 const REJ_KW = ['election', 'president trump', 'senate', 'congress', 'nfl', 'nba', 'soccer', 'football match', 'celebrity', 'horoscope', 'recipe', 'best deals', 'deal alert', 'coupon', 'discount code', 'black friday', 'top 10', 'giveaway', 'review roundup',
   'انتخابات', 'رياضة', 'مباراة', 'كرة القدم', 'أبراج', 'وصفة', 'حرب', 'غزة', 'قصف'];
@@ -309,7 +317,7 @@ async function main() {
     if (seenLinks.has(it.link)) continue;
     if ([...recentSrcTitles, ...recentTitles].some(t => jaccard(t, it.title) > 0.55)) continue;
     if (it.text.length < 120) continue;
-    cands.push({ ...it, tracked, gaming: !!s.gaming_only, sourceId: s.id, sourceName: s.name, trust: s.trust_score || 50, ageH, score: (s.trust_score || 50) - ageH * 1.5 });
+    cands.push({ ...it, tracked, gaming: !!s.gaming_only, sourceId: s.id, sourceName: s.name, trust: s.trust_score || 50, ageH, score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) });
   }
   const hn = await hnFront();
   for (const c of cands) { const t = trendScore(c, pool, hn); c.trend = t.score; c.trendSources = t.sources; c.hnPoints = t.hn; c.score += t.score; if (c.tracked) { c.trend += TRACKED_BOOST; c.score += TRACKED_BOOST; } }

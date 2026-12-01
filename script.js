@@ -372,7 +372,7 @@ function appendGridItems() {
     card.innerHTML = '<img src="' + resolveImage(a) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async" width="400" height="210" onerror="this.onerror=null;this.src=\'" + ENTITY_IMAGES.default + "\'">' +
       '<div class="sb-card-body">' +
       (tagsHtml ? '<div class="sb-card-tags">' + tagsHtml + '</div>' : '') +
-      '<h3>' + esc(a.title) + '</h3>' +
+      '<h3><a class="sb-card-link" href="' + escAttr(a.path || ('article.html?id=' + escId(a.id))) + '">' + esc(a.title) + '</a></h3>' +
       (a.excerpt ? '<p>' + esc(a.excerpt) + '</p>' : '') +
       '<div class="sb-card-meta"><span>' + esc(a.source_name || a.source || 'TD بالعربي') + '</span><span>' + getRelativeTimeHtml(getPubDate(a)) + '</span></div></div>';
     frag.appendChild(card);

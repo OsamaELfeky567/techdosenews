@@ -284,8 +284,8 @@ function hubPage(items, page, pages, cat) {
   const H1 = cat ? 'أخبار ' + lab : 'آخر الأخبار';
   const TT = cat ? `أخبار ${lab} بالعربي${page > 1 ? ' - صفحة ' + page : ''} | ${site.site_name}` : `آخر أخبار التقنية والذكاء الاصطناعي${page > 1 ? ' - صفحة ' + page : ''} | ${site.site_name}`;
   const DD = cat ? `أحدث أخبار ${lab} بالعربية: ${items.length} خبراً من ${site.site_name}.` : `أحدث أخبار التقنية والذكاء الاصطناعي بالعربية من ${site.site_name}.`;
-  const catNav = cat !== undefined ? `<nav aria-label="الأقسام" style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px"><a href="/news/">الكل</a>${hubCats().map(c => `<a href="${catBase(c)}"${c === cat ? ' style="font-weight:800"' : ''}>${esc(catLabel(c))}</a>`).join('')}</nav>` : '';
-  const list = items.map(a => `<li style="margin-bottom:18px"><a href="${a.path}" style="font-weight:700;font-size:1.1rem">${esc(a.title)}</a><div style="font-size:.85rem;color:var(--muted)">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p style="margin:4px 0 0;font-size:.95rem">${esc(a.excerpt || '')}</p></li>`).join('');
+  const catNav = cat !== undefined ? `<nav aria-label="الأقسام" class="hub-chips"><a href="/news/">الكل</a>${hubCats().map(c => `<a href="${catBase(c)}"${c === cat ? ' style="font-weight:800"' : ''}>${esc(catLabel(c))}</a>`).join('')}</nav>` : '';
+  const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
   const nav = `<nav style="display:flex;gap:14px;margin-top:20px">${page > 1 ? `<a href="${pg(page - 1)}">الصفحة السابقة</a>` : ''}${page < pages ? `<a href="${pg(page + 1)}">الصفحة التالية</a>` : ''}</nav>`;
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -300,7 +300,7 @@ ${HEAD_COMMON}
 </head>
 <body>
 ${HEADER}
-<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>${esc(H1)}</h1>${catNav}<ul style="list-style:none;padding:0">${list}</ul>${nav}</div></div></main>
+<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>${esc(H1)}</h1>${catNav}<ul class="hub-list">${list}</ul>${nav}</div></div></main>
 ${FOOTER}
 </body>
 </html>

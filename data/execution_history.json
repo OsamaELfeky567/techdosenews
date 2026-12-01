@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-01T06:43:04.096Z",
+    "status": "published",
+    "title": "الإعلان عن ساعة Citizen CB1160-63E اللاسلكية بمواصفات متطورة",
+    "errors": [
+      "thin body 264w < 280",
+      "thin body 268w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-01T05:44:00.315Z",
     "status": "published",
     "title": "تسريبات جديدة تفصح عن مواصفات شاشة هاتف رائد من ريدمي",
@@ -500,13 +511,6 @@
   },
   {
     "at": "2026-11-28T21:57:03.263Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-28T20:57:05.103Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

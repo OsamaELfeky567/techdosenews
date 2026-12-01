@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-01T16:57:06.126Z",
+    "status": "published",
+    "title": "ابتكار طرق جديدة لتنفيذ عمليات السطو والهروب باحترافية في لعبة جي تي إيه 6",
+    "errors": [
+      "thin body 215w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-01T15:57:08.958Z",
     "status": "published",
     "title": "اكتشاف خلل تقني جديد يتيح منظور الشخص الأول في لعبة جي تي إيه 6",
@@ -507,18 +517,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-29T08:43:05.113Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 228w < 280",
-      "thin body 223w < 280",
-      "thin body 164w < 280",
-      "thin body 215w < 280",
-      "thin body 235w < 280"
-    ],
-    "provider": ""
   }
 ]

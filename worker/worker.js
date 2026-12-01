@@ -451,7 +451,7 @@ async function handleVideoPost(env, req) {
           else {
             await new Promise((r) => setTimeout(r, 15000));
             const f = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "finish", video_id: st.video_id, video_state: "PUBLISHED", description: meta.caption, access_token: env.FB_PAGE_TOKEN });
-            if (f.success) { res.fb = st.video_id; delete res.fb_error; } else res.fb_error = f.error?.message || "finish";
+            if (f.success) { res.fb = st.video_id; delete res.fb_error; try { const cv = await env.SUBS.get(`cover:${date}:${kind}`, { type: "arrayBuffer" }); if (cv) { await new Promise((r) => setTimeout(r, 8000)); const fd = new FormData(); fd.append("source", new Blob([cv], { type: "image/jpeg" }), "cover.jpg"); fd.append("is_preferred", "true"); fd.append("access_token", env.FB_PAGE_TOKEN); const tr = await (await fetch(`${igG}${st.video_id}/thumbnails`, { method: "POST", body: fd })).json().catch(() => ({})); res.fb_cover = tr.success ? "ok" : (tr.error?.message || "fail").slice(0, 80); } } catch (e) { res.fb_cover = "err"; } } else res.fb_error = f.error?.message || "finish";
           }
         }
       } else {

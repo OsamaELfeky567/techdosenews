@@ -1,0 +1,41 @@
+{
+ "as_of": "2026-12-01",
+ "models": {
+  "iphone-17-pro-max": {
+   "AE": {
+    "currency": "AED",
+    "min": 4249,
+    "max": 5799,
+    "n": 3,
+    "source": "dubaiphone.ae",
+    "date": "2026-12-01"
+   },
+   "SA": {
+    "currency": "SAR",
+    "min": 4999,
+    "max": 9699,
+    "n": 4,
+    "source": "extra.com",
+    "date": "2026-12-01"
+   }
+  },
+  "galaxy-s26-ultra": {
+   "EG": {
+    "currency": "EGP",
+    "min": 90900,
+    "max": 111111,
+    "n": 3,
+    "source": "dream2000.com",
+    "date": "2026-12-01"
+   },
+   "AE": {
+    "currency": "AED",
+    "min": 4699,
+    "max": 5999,
+    "n": 3,
+    "source": "dubaiphone.ae",
+    "date": "2026-12-01"
+   }
+  }
+ }
+}

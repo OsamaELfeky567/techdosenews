@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-01T06:54:54.580Z",
+    "status": "published",
+    "title": "مشروع TubeHaus الجديد لمشاهدة يوتيوب دون إعلانات أو تتبع",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-01T06:43:04.096Z",
     "status": "published",
     "title": "الإعلان عن ساعة Citizen CB1160-63E اللاسلكية بمواصفات متطورة",
@@ -504,13 +513,6 @@
   },
   {
     "at": "2026-11-28T22:49:15.402Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-28T21:57:03.263Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

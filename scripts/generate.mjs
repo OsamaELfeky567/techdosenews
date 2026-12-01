@@ -364,6 +364,41 @@ async function main() {
   log('candidates:', uniq.length);
   if (!uniq.length) return finish('no_candidates');
 
+  // Trend desk variety guard: at most TREND_TOPIC_MAX trend articles per tracked topic per day,
+  // so the desk does not flood the site with one story (thin/duplicate risk, indexing health).
+  if (TREND_DESK) {
+    const TOPIC_MAX = +(E.TREND_TOPIC_MAX || 3);
+    const TOPIC_RX = [
+      ['gta6', /\bgta\s?(6|vi)\b|grand theft auto|جي\s?تي\s?(?:إيه|اي|ايه|أي)?\s?(?:6|٦)|جراند ثيفت/i],
+      ['iphone', /\biphone\b|آيفون/i],
+      ['samsung', /\bsamsung\b|galaxy\b|سامسونج|جالكسي/i],
+      ['xiaomi', /\bxiaomi\b|\bredmi\b|شاومي|ريدمي/i],
+      ['pixel', /\bpixel\b|بكسل/i],
+      ['tesla', /\btesla\b|تسلا/i],
+      ['openai', /\bopenai\b|chatgpt|سام ألتمان/i],
+      ['nvidia', /\bnvidia\b|جيفورس/i],
+      ['apple', /\bapple\b|أبل/i],
+      ['google', /\bgoogle\b|جوجل/i],
+      ['microsoft', /\bmicrosoft\b|مايكروسوفت/i],
+      ['meta', /\bmeta\b|facebook|فيسبوك/i],
+      ['playstation', /\bplaystation\b|\bps5\b|بلايستيشن/i],
+      ['xbox', /\bxbox\b|إكس بوكس/i],
+      ['nintendo', /\bnintendo\b|نينتندو|سويتش/i],
+    ];
+    const keyOf = (t) => { const k = TOPIC_RX.find(([, rx]) => rx.test(String(t || ''))); return k ? k[0] : ''; };
+    const counts = {};
+    for (const a of index.filter(x => x.trend_desk && (x.date || '').startsWith(today))) {
+      const k = keyOf(a.title + ' ' + (a.source_title || '')); if (k) counts[k] = (counts[k] || 0) + 1;
+    }
+    const before = uniq.length;
+    for (let i = uniq.length - 1; i >= 0; i--) {
+      const k = keyOf(uniq[i].title);
+      if (k && (counts[k] || 0) >= TOPIC_MAX) uniq.splice(i, 1);
+    }
+    log('trend topic guard:', JSON.stringify(counts), 'dropped', before - uniq.length, 'of', before);
+    if (!uniq.length) return finish('trend_topic_saturation');
+  }
+
   // 3. try up to 5 candidates
   for (const c of uniq.slice(0, 5)) {
     log('try:', c.sourceName, '|', c.title);

@@ -12,6 +12,12 @@ const TREND_MIN = +(E.TREND_MIN || 25);          // trend score needed for artic
 const FRESH_HOURS = +(E.FRESH_HOURS || 36);
 const MIN_SCORE = +(E.MIN_SCORE || 60);
 const MIN_WORDS = +(E.MIN_WORDS || 280);
+const TREND_DESK = E.TREND_DESK === '1';           // hourly Google Trends desk (owner request 1 Dec): separate cap, quiet hours
+const TREND_DESK_MAX = +(E.TREND_DESK_MAX || 6);
+const HARD_BAN = /\b(bet|betting|casino|gambl\w*|poker|1xbet|lottery|odds|porn|quran|islam\w*|church|pope|prayer|fatwa)\b|مراهنات|رهان|قمار|كازينو|قرآن|فتوى|صلاة|كنيسة|الدين/i;
+const SOFT_BAN = /\b(election|vote|parliament|minister|president|war|israel|gaza|trump|biden|hezbollah|hamas|killed|shooting|court|police)\b|انتخابات|حرب|غزة|إسرائيل|وزير|رئيس|برلمان|حزب|اغتيال|سياس|نائب|سفير|هجوم|قصف|اعتقال|محكمة/i;
+const FIGURES = /\b(elon musk|musk|jensen huang|sam altman|tim cook|zuckerberg|jeff bezos|satya nadella|sundar pichai|lisa su|dario amodei|demis hassabis|bill gates|mark gurman|marques brownlee|mrbeast)\b|إيلون ماسك|ماسك|جينسن هوانغ|سام ألتمان|تيم كوك|زوكربيرغ|بيزوس|ساتيا ناديلا|سوندار بيتشاي|بيل غيتس/i;
+const TREND_GEOS = ['EG', 'SA', 'AE', 'KW', 'QA', 'JO', 'MA', 'US', 'GB', 'CA', 'AU', 'IN', 'DE', 'FR', 'TR', 'JP', 'KR', 'BR'];
 const BASE = 'https://td-arabi.com';
 const GEMINI_MODELS = (E.GEMINI_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash').split(',').map(s => s.trim()).filter(Boolean);
 const GROQ_MODEL = E.GROQ_MODEL || 'openai/gpt-oss-120b';
@@ -269,6 +275,27 @@ function trendScore(c, pool, hn) {
 
 // ---------- main ----------
 
+
+async function trendFeed(now) {
+  const items = []; const seen = new Set();
+  const xmls = await Promise.all(TREND_GEOS.map(async geo => { try { return [geo, await get('https://trends.google.com/trending/rss?geo=' + geo, 15000)]; } catch (e) { log('trends', geo, 'failed', e.message); return [geo, '']; } }));
+  for (const [geo, xml] of xmls) {
+    for (const b of xml.match(/<item>[\s\S]*?<\/item>/g) || []) {
+      const q = strip(tag(b, 'title')); const traffic = strip(tag(b, 'ht:approx_traffic'));
+      const news = (b.match(/<ht:news_item>[\s\S]*?<\/ht:news_item>/g) || []).map(n => ({ t: strip(tag(n, 'ht:news_item_title')), u: strip(tag(n, 'ht:news_item_url')), sn: strip(tag(n, 'ht:news_item_snippet')), src: strip(tag(n, 'ht:news_item_source')) })).filter(n => n.t && /^https?:/.test(n.u));
+      if (!q || !news.length) continue;
+      const hay = (q + ' ' + news.map(n => n.t).join(' ')).toLowerCase();
+      const qTech = TECH_RX.test(q) || FIGURES.test(q);
+      if (HARD_BAN.test(hay) || !(qTech || news.filter(x => TECH_RX.test(x.t) || FIGURES.test(x.t)).length >= 2)) continue;
+      if ((SOFT_BAN.test(hay) || REJ_RX.test(hay)) && !qTech) continue;
+      const key = q.toLowerCase(); if (seen.has(key)) continue; seen.add(key);
+      const n = news[0];
+      items.push({ title: n.t, link: n.u, text: (n.t + '. ' + n.sn + ' ' + news.slice(1, 4).map(x => x.t).join('. ')).trim(), img: '', date: now, trendQuery: q, traffic, geo });
+    }
+  }
+  log('trend candidates:', items.map(i => i.geo + ':' + i.trendQuery + ' (' + i.traffic + ')').join(' | '));
+  return items;
+}
 async function main() {
   fs.mkdirSync('.run', { recursive: true });
   const now = new Date();
@@ -283,8 +310,12 @@ async function main() {
   const index = rj(INDEX, []);
   const today = now.toISOString().slice(0, 10);
   const todayCount = index.filter(a => (a.date || '').startsWith(today)).length;
-  if (todayCount >= MAX_PER_DAY) return finish('skipped_daily_cap');
-  const trendOnly = todayCount >= BASE_PER_DAY; // beyond the base quota only trending stories pass
+  if (TREND_DESK) {
+    const cairoH = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(now);
+    if (cairoH < 7) return finish('trend_quiet_hours');
+    if (index.filter(a => a.trend_desk && (a.date || '').startsWith(today)).length >= TREND_DESK_MAX) return finish('trend_desk_cap');
+  } else if (todayCount >= MAX_PER_DAY) return finish('skipped_daily_cap');
+  const trendOnly = !TREND_DESK && todayCount >= BASE_PER_DAY; // beyond the base quota only trending stories pass
 
   const cats = rj('data/categories.json', []).map(c => c.id);
   if (!cats.length) cats.push('technology');
@@ -295,7 +326,8 @@ async function main() {
   const recentSrcTitles = recent.map(a => a.source_title).filter(Boolean);
 
   // 1. fetch all feeds in parallel (failures are only logged, sources are never auto-disabled)
-  const feeds = await Promise.all(sources.map(async s => {
+  const feeds = await Promise.all((TREND_DESK ? [{ id: 'gtrends', name: 'Google Trends', trust_score: 70, _trends: true }, ...sources] : sources).map(async s => {
+    if (s._trends) return { s, items: await trendFeed(now) };
     try { return { s, items: parseFeed(await get(s.url, 15000)) }; }
     catch (e) { res.errors.push('feed ' + s.id + ': ' + e.message); return { s, items: [] }; }
   }));
@@ -308,19 +340,21 @@ async function main() {
     const ageH = (now - it.date) / 36e5;
     if (ageH < -1 || ageH > FRESH_HOURS) continue;
     const hay = (it.title + ' ' + it.text.slice(0, 600)).toLowerCase();
-    if (REJ_RX.test(hay)) continue;
+    if (REJ_RX.test(hay) && !(TREND_DESK && FIGURES.test(hay))) continue;
+    if (TREND_DESK && HARD_BAN.test(hay)) continue;
     const tracked = TRACKED_RX.test(hay);
     if (s.gaming_only && !tracked && !GAMING_RX.test(hay)) continue;
-    const isTech = tracked || (s.gaming_only) || TECH_RX.test(hay);
+    const isTech = tracked || (TREND_DESK && FIGURES.test(hay)) || (s.gaming_only) || TECH_RX.test(hay);
     if (!isTech) continue;
     pool.push({ title: it.title, sourceId: s.id });
     if (seenLinks.has(it.link)) continue;
     if ([...recentSrcTitles, ...recentTitles].some(t => jaccard(t, it.title) > 0.55)) continue;
-    if (it.text.length < 120) continue;
+    if (!TREND_DESK && it.text.length < 120) continue;
     cands.push({ ...it, tracked, gaming: !!s.gaming_only, sourceId: s.id, sourceName: s.name, trust: s.trust_score || 50, ageH, score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) });
   }
   const hn = await hnFront();
   for (const c of cands) { const t = trendScore(c, pool, hn); c.trend = t.score; c.trendSources = t.sources; c.hnPoints = t.hn; c.score += t.score; if (c.tracked) { c.trend += TRACKED_BOOST; c.score += TRACKED_BOOST; } }
+  if (TREND_DESK) cands = cands.filter(c => c.sourceId === 'gtrends' || c.trend >= TREND_MIN);
   if (trendOnly) { cands = cands.filter(c => c.trend >= TREND_MIN); log('trend-only mode (' + todayCount + '/' + MAX_PER_DAY + ' today), trending candidates:', cands.length); }
   log('top trends:', cands.slice().sort((a, b) => b.trend - a.trend).slice(0, 5).map(c => c.trend + ' [' + c.trendSources + ' src, HN ' + c.hnPoints + '] ' + c.title.slice(0, 60)).join(' || '));
   // remove near-duplicates among candidates, best first
@@ -366,10 +400,10 @@ async function main() {
       seo_title: (a.seo_title || a.title).trim(), meta_description: (a.meta_description || a.excerpt).trim(), seo_slug: slug, focus_keyword: a.focus_keyword || '',
       secondary_keywords: [], primary_company: a.primary_company || '', secondary_company: '', products: [], devices: [], technologies: [], ai_models: [], os: [], chipsets: [], browsers: [], cloud_platforms: [], languages: [], opensource_projects: [], executives: [], markets: [], countries: [], people: [], stocks: [], investors: [], image_queries: [], internal_links: [],
       trend_score: c.trend || 0, trend_sources: c.trendSources || 1, is_rumor: isRumor(a), image_w: dims?.w || undefined, image_h: dims?.h || undefined,
-      quality_score: q.score, ai_provider: a._provider || '',
+      quality_score: q.score, ai_provider: a._provider || '', trend_desk: TREND_DESK || undefined, trend_query: c.trendQuery || undefined,
     };
     entry.techdose_link = articleUrl(entry); entry.path = entry.techdose_link.replace(BASE, '');
-    res.published = { id, title: entry.title, url: entry.techdose_link, telegram_summary: String(a.telegram_summary || entry.excerpt), image: entry.image };
+    res.published = { trend_desk: TREND_DESK, id, title: entry.title, url: entry.techdose_link, telegram_summary: String(a.telegram_summary || entry.excerpt), image: entry.image };
     res.provider = a._provider || '';
     if (DRY_RUN) { log('DRY RUN article:\n', JSON.stringify({ ...entry, body: entry.body.slice(0, 400) + '...' }, null, 2)); return finish('dry_run_ok'); }
 

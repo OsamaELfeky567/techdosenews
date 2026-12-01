@@ -1,0 +1,65 @@
+name: Trend desk (Google Trends, hourly)
+
+on:
+  schedule:
+    - cron: '41 * * * *'      # hourly; Google Trends niche stories, max 6/day, quiet 00-07 Cairo
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: false
+
+concurrency:
+  group: generate
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TREND_DESK: '1'
+      IS_MAIN: ${{ github.ref == 'refs/heads/main' }}
+      DRY_RUN: ${{ github.ref != 'refs/heads/main' || github.event.inputs.dry_run == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate article
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: node scripts/generate.mjs
+
+      - name: Build static pages, sitemaps and rss
+        if: env.DRY_RUN != 'true'
+        run: |
+          node scripts/build-site.mjs --all
+          node tools/generate-rss.mjs
+
+      - name: Commit and push
+        if: env.DRY_RUN != 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data news category phones compare index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
+          if git diff --staged --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "auto: trend desk article [bot]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Notify (Telegram + IndexNow)
+        if: env.DRY_RUN != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '-1003896125398' }}
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: |
+          node scripts/notify.mjs

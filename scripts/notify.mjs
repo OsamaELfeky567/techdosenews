@@ -51,8 +51,11 @@ if (live && E.ONESIGNAL_APP_ID && E.ONESIGNAL_API_KEY) {
   } catch (e) { console.log('onesignal error', e.message); }
 } else if (live) console.log('web push skipped (ONESIGNAL secrets not set)');
 
+// Trend desk limit: Facebook gets at most 2 trend articles per day so the page does not look spammy (site + Telegram get all of them)
+let fbAllowed = true;
+if (p.trend_desk) { try { const idx = JSON.parse(fs.readFileSync('data/articles/index.json', 'utf8')); const d = new Date().toISOString().slice(0, 10); fbAllowed = idx.filter(a => a.trend_desk && (a.date || '').startsWith(d)).length <= 2; } catch {} }
 // 2. Facebook page post (one per new article). The page token lives only in the Cloudflare worker; we send just the article URL.
-if (live) {
+if (live && fbAllowed) {
   try {
     const res = await fetch('https://td-bot.td-arabi.workers.dev/fbpost', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: p.url }) });
     console.log('facebook:', res.status, (await res.text()).slice(0, 200));

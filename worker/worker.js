@@ -428,7 +428,7 @@ async function handleVideoPost(env, req) {
   const save = () => env.SUBS.put(key, JSON.stringify(res), { expirationTtl: 60 * 60 * 24 * 14 });
   // Instagram
   if (!res.ig && env.IG_PAGE_TOKEN) {
-    try { await igPublishMedia(env, isReel ? { media_type: "REELS", video_url: mediaUrl, caption: meta.caption, share_to_feed: true } : { media_type: "STORIES", image_url: mediaUrl }, res); } catch (e) { res.ig_error = String(e.message).slice(0, 150); }
+    try { await igPublishMedia(env, isReel ? { media_type: "REELS", video_url: mediaUrl, thumb_offset: 4000, caption: meta.caption, share_to_feed: true } : { media_type: "STORIES", image_url: mediaUrl }, res); } catch (e) { res.ig_error = String(e.message).slice(0, 150); }
     await save();
   }
   // Facebook

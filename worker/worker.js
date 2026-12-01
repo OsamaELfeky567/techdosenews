@@ -559,14 +559,14 @@ async function dailyTools(env, force) {
 
 
 // ---------- self-dispatch: starts the article workflow when GitHub's own cron has not (needs GH_DISPATCH_TOKEN secret) ----------
-async function autoDispatch(env) {
+async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
   if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
   const repo = "OsamaELfeky567/techdosenews", H = { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" };
-  const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/generate.yml/runs?per_page=1`, { headers: H });
+  const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/runs?per_page=1`, { headers: H });
   if (!r.ok) return { error: "runs " + r.status };
   const run = (await r.json()).workflow_runs?.[0];
-  if (run && (Date.now() - new Date(run.created_at).getTime() < 55 * 60000 || run.status !== "completed")) return { skipped: "recent run" };
-  const d = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/generate.yml/dispatches`, { method: "POST", headers: H, body: JSON.stringify({ ref: "main" }) });
+  if (run && (Date.now() - new Date(run.created_at).getTime() < minMin * 60000 || run.status !== "completed")) return { skipped: "recent run" };
+  const d = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/dispatches`, { method: "POST", headers: H, body: JSON.stringify({ ref: "main" }) });
   return { dispatched: d.status };
 }
 
@@ -674,6 +674,7 @@ export default {
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));
     ctx.waitUntil(autoDispatch(env).then((r) => console.log('auto dispatch:', JSON.stringify(r))).catch((e) => console.log('auto dispatch failed:', e.message)));
+    ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 58).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     ctx.waitUntil(collectStats(env).catch((e) => console.log("stats failed:", e.message)));
     // keep the Modal container warm so users never wait on a cold start
     const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));

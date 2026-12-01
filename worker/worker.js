@@ -391,6 +391,12 @@ async function handleVideoStore(env, req, url) {
     await env.SUBS.put(`media:${date}:${kind}`, buf, { expirationTtl: 172800 });
     return json({ ok: true, size: buf.byteLength });
   }
+  if (url.pathname === "/videocover") {
+    const buf = await req.arrayBuffer();
+    if (buf.byteLength < 5000 || buf.byteLength > 2 * 1024 * 1024) return json({ ok: false, error: "bad size" }, 422);
+    await env.SUBS.put(`cover:${date}:${kind}`, buf, { expirationTtl: 172800 });
+    return json({ ok: true });
+  }
   if (url.pathname === "/videometa") {
     const b = await req.json().catch(() => ({}));
     await env.SUBS.put(`mmeta:${date}:${kind}`, JSON.stringify({ caption: String(b.caption || "").slice(0, 2000), stories: (b.stories || []).slice(0, 6) }), { expirationTtl: 172800 });
@@ -399,7 +405,9 @@ async function handleVideoStore(env, req, url) {
   return json({ ok: false }, 404);
 }
 async function handleMediaFile(env, url) {
-  let m = url.pathname.match(/^\/v\/(\d{4}-\d{2}-\d{2})-(\w+)\.(mp4|jpg)$/);
+  let m = url.pathname.match(/^\/c\/(\d{4}-\d{2}-\d{2})-(\w+)\.jpg$/);
+  if (m) { const v = await env.SUBS.get(`cover:${m[1]}:${m[2]}`, { type: "arrayBuffer" }); if (!v) return new Response("not found", { status: 404 }); return new Response(v, { headers: { "content-type": "image/jpeg", "cache-control": "no-store" } }); }
+  m = url.pathname.match(/^\/v\/(\d{4}-\d{2}-\d{2})-(\w+)\.(mp4|jpg)$/);
   if (m) { const v = await env.SUBS.get(`media:${m[1]}:${m[2]}`, { type: "arrayBuffer" }); if (!v) return new Response("not found", { status: 404 }); return new Response(v, { headers: { "content-type": m[3] === "mp4" ? "video/mp4" : "image/jpeg", "content-length": String(v.byteLength), "cache-control": "no-store" } }); }
   m = url.pathname.match(/^\/vmeta\/(\d{4}-\d{2}-\d{2})\/(\w+)$/);
   if (m) { const v = await env.SUBS.get(`mmeta:${m[1]}:${m[2]}`); if (!v) return new Response("not found", { status: 404 }); return new Response(v, { headers: { "content-type": "application/json" } }); }
@@ -428,7 +436,7 @@ async function handleVideoPost(env, req) {
   const save = () => env.SUBS.put(key, JSON.stringify(res), { expirationTtl: 60 * 60 * 24 * 14 });
   // Instagram
   if (!res.ig && env.IG_PAGE_TOKEN) {
-    try { await igPublishMedia(env, isReel ? { media_type: "REELS", video_url: mediaUrl, thumb_offset: 4000, caption: meta.caption, share_to_feed: true } : { media_type: "STORIES", image_url: mediaUrl }, res); } catch (e) { res.ig_error = String(e.message).slice(0, 150); }
+    try { await igPublishMedia(env, isReel ? { media_type: "REELS", video_url: mediaUrl, ...((await env.SUBS.get(`cover:${date}:${kind}`, { type: "stream" })) ? { cover_url: `${W}/c/${date}-${kind}.jpg` } : { thumb_offset: 4000 }), caption: meta.caption, share_to_feed: true } : { media_type: "STORIES", image_url: mediaUrl }, res); } catch (e) { res.ig_error = String(e.message).slice(0, 150); }
     await save();
   }
   // Facebook
@@ -651,8 +659,8 @@ export default {
     if (req.method === "GET" && url.pathname === "/fbtest") return json(JSON.parse((await env.SUBS.get("fbtest-log")) || "[]"));
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);
-    if (["/music", "/videoupload", "/videometa"].includes(url.pathname) && (req.method === "POST" || url.pathname === "/music")) return handleVideoStore(env, req, url);
-    if (req.method === "GET" && (url.pathname.startsWith("/v/") || url.pathname.startsWith("/vmeta/"))) return handleMediaFile(env, url);
+    if (["/music", "/videoupload", "/videometa", "/videocover"].includes(url.pathname) && (req.method === "POST" || url.pathname === "/music")) return handleVideoStore(env, req, url);
+    if (req.method === "GET" && (url.pathname.startsWith("/v/") || url.pathname.startsWith("/c/") || url.pathname.startsWith("/vmeta/"))) return handleMediaFile(env, url);
     if (req.method === "POST" && url.pathname === "/videopost") return handleVideoPost(env, req);
     if (req.method === "GET" && url.pathname === "/videolast") { const o = {}; for (const k of Object.keys(MEDIA)) o[k] = JSON.parse((await env.SUBS.get("vid-last:" + k)) || "null"); return json(o); }
     if (req.method === "POST" && url.pathname === "/tgdigest") return handleTgDigest(env, req);

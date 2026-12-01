@@ -193,6 +193,22 @@ ff(['-i', joined, '-i', amb, '-filter_complex', `[0:v]fade=t=in:d=0.5,fade=t=out
   '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-t', total.toFixed(2), outMp4]);
 ff(['-i', amb, '-t', '20', path.join(dir, 'ambient-sample.mp3')]);
 ff(['-i', outMp4, '-ss', '8', '-frames:v', '1', path.join(dir, 'thumb.jpg')]);
+// Unified brand cover (3:4 safe area centered in 9:16) used as the Reel cover_url.
+try {
+  const sc = picked[0].section || 'تقنية';
+  const COL = [[/ألعاب|gaming/i, '#f97316'], [/ذكاء|AI/i, '#8b5cf6'], [/هواتف|موبايل/, '#0ea5e9'], [/أمن|سيبراني/, '#ef4444'], [/شركات/, '#10b981']];
+  const col = (COL.find(([r]) => r.test(sc)) || [0, '#0ea5e9'])[1];
+  const ch = `<meta charset=utf-8><style>*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;background:radial-gradient(circle at 80% 20%,${col}55,transparent 45%),linear-gradient(160deg,#0b1530,#0f2347 60%,#0b1530);position:relative}
+.bar{position:absolute;right:0;top:240px;bottom:240px;width:26px;background:${col}}
+.in{position:absolute;left:0;right:0;top:240px;bottom:240px;padding:100px 100px 90px 90px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:54px;font-weight:800}.logo span{color:#38bdf8}.u{font-size:34px;color:#bae6fd;direction:ltr}
+.m{margin:auto 0}.tag{display:inline-block;background:${col};font-size:44px;font-weight:800;border-radius:40px;padding:6px 40px;margin-bottom:46px}
+h1{font-size:92px;font-weight:800;line-height:1.35}.f{display:flex;justify-content:space-between;font-size:36px;color:#bae6fd;direction:ltr}</style>
+<div class=bar></div><div class=in><div class=top><div class=logo>TD <span>بالعربي</span></div><div class=u>td-arabi.com</div></div><div class=m><div class=tag>${esc(sc)}</div><h1>${esc(short(picked[0].title, 80))}</h1></div><div class=f><span>t.me/td_arabi</span><span>@td_arabi</span></div></div>`;
+  render(ch, path.join(dir, 'cover.png'));
+  ff(['-i', path.join(dir, 'cover.png'), '-q:v', '3', path.join(dir, 'cover.jpg')]);
+} catch (e) { console.error('cover failed', String(e).slice(0, 200)); }
 const caption = KIND === 'midday' ? `${picked[0].title}\nالتفاصيل على td-arabi.com (الرابط في البايو)\n\n#تقنية #أخبار_التقنية\n\nMusic: "News Intro" by "Wavelayers" Licensed free through RouteNote Licensing https://licensing.routenote.com/track/news-intro` : `نشرة التقنية المسائية 🎧 ${AR_DIGITS(n)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية\n\nMusic: "News Intro" by "Wavelayers" Licensed free through RouteNote Licensing https://licensing.routenote.com/track/news-intro`;
 fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ date: today, duration: total, audio: process.env.MUSIC_FILE ? 'licensed-news-intro-wavelayers' : 'ambient-noise-only',caption, stories: picked.map(s => ({ url: s.url, title: s.title })) }, null, 1));
 fs.rmSync(work, { recursive: true, force: true });

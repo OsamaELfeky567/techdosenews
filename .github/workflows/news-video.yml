@@ -62,6 +62,7 @@ jobs:
           if [ -f $V/news.mp4 ]; then F=$V/news.mp4; CT=video/mp4; else F=$V/story.jpg; CT=image/jpeg; fi
           Q="date=$D&kind=$KIND&t=${{ inputs.token }}"
           curl -sf -X POST --data-binary @$F -H "content-type: $CT" "$W/videoupload?$Q"
+          [ -f $V/cover.jpg ] && curl -s -X POST --data-binary @$V/cover.jpg -H "content-type: image/jpeg" "$W/videocover?$Q" || true
           jq '{caption, stories}' $V/meta.json | curl -sf -X POST -H 'content-type: application/json' -d @- "$W/videometa?$Q"
           curl -s -X POST "$W/videopost" -H 'content-type: application/json' -d "{\"date\":\"$D\",\"kind\":\"$KIND\"}" | tee /tmp/post.out
           jq -e '.ok == true' /tmp/post.out

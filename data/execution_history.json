@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-01T15:57:08.958Z",
+    "status": "published",
+    "title": "اكتشاف خلل تقني جديد يتيح منظور الشخص الأول في لعبة جي تي إيه 6",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-01T14:57:06.772Z",
     "status": "published",
     "title": "صانع ألعاب شهير يفكر في التوقف عن لعبة جي تي إيه 6 بسبب سلوك السائقين",
@@ -513,17 +520,5 @@
       "thin body 235w < 280"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-11-29T07:43:06.429Z",
-    "status": "published",
-    "title": "تحديث جديد لهاتف vivo X500 Pro Max يرفع أداء المعالج متعدد الأنوية",
-    "errors": [
-      "thin body 242w < 280",
-      "thin body 242w < 280",
-      "thin body 248w < 280",
-      "expand gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 681"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

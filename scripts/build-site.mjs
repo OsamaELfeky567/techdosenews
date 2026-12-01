@@ -242,7 +242,7 @@ ${HEADER}
 <div id="td-progress"></div>
 <main class="td-main">
 <article class="td-article">
-<nav aria-label="مسار التنقل" style="font-size:.85rem;color:var(--muted);margin-bottom:8px"><a href="/">الرئيسية</a> › <a href="/news/">الأخبار</a> › <span>${esc(catLabel(a.category))}</span></nav>
+<nav aria-label="مسار التنقل" style="font-size:.85rem;color:var(--muted);margin-bottom:8px"><a href="/">الرئيسية</a> › <a href="/news/">الأخبار</a> › ${hubCats().includes(a.category) ? `<a href="${catBase(a.category)}">${esc(catLabel(a.category))}</a>` : `<span>${esc(catLabel(a.category))}</span>`}</nav>
 <h1>${esc(title)}</h1>
 ${a.is_rumor ? '<p style="display:inline-block;background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:8px;font-weight:700;font-size:.85rem;margin:0 0 10px">معلومات غير مؤكدة (تسريبات)</p>' : ''}
 <div class="td-meta"><b>${esc(site.author_name)}</b><time datetime="${published}">${fmtDate(a.date)}</time><span>${esc(catLabel(a.category))}</span><span>${esc(String(a.readTime || '').replace('min read', 'دقائق قراءة'))}</span></div>
@@ -274,24 +274,33 @@ ${FOOTER}
 `;
 }
 
-function hubPage(items, page, pages) {
-  const u = BASE + (page === 1 ? '/news/' : `/news/page/${page}/`);
+const HUB_MIN = 5;
+const hubCats = () => Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= HUB_MIN);
+const catBase = c => c ? `/category/${c}/` : '/news/';
+function hubPage(items, page, pages, cat) {
+  const root = catBase(cat), lab = cat ? catLabel(cat) : '';
+  const pg = p => p === 1 ? root : root + 'page/' + p + '/';
+  const u = BASE + pg(page);
+  const H1 = cat ? 'أخبار ' + lab : 'آخر الأخبار';
+  const TT = cat ? `أخبار ${lab} بالعربي${page > 1 ? ' - صفحة ' + page : ''} | ${site.site_name}` : `آخر أخبار التقنية والذكاء الاصطناعي${page > 1 ? ' - صفحة ' + page : ''} | ${site.site_name}`;
+  const DD = cat ? `أحدث أخبار ${lab} بالعربية: ${items.length} خبراً من ${site.site_name}.` : `أحدث أخبار التقنية والذكاء الاصطناعي بالعربية من ${site.site_name}.`;
+  const catNav = cat !== undefined ? `<nav aria-label="الأقسام" style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px"><a href="/news/">الكل</a>${hubCats().map(c => `<a href="${catBase(c)}"${c === cat ? ' style="font-weight:800"' : ''}>${esc(catLabel(c))}</a>`).join('')}</nav>` : '';
   const list = items.map(a => `<li style="margin-bottom:18px"><a href="${a.path}" style="font-weight:700;font-size:1.1rem">${esc(a.title)}</a><div style="font-size:.85rem;color:var(--muted)">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p style="margin:4px 0 0;font-size:.95rem">${esc(a.excerpt || '')}</p></li>`).join('');
-  const nav = `<nav style="display:flex;gap:14px;margin-top:20px">${page > 1 ? `<a href="${page === 2 ? '/news/' : '/news/page/' + (page - 1) + '/'}">الصفحة السابقة</a>` : ''}${page < pages ? `<a href="/news/page/${page + 1}/">الصفحة التالية</a>` : ''}</nav>`;
+  const nav = `<nav style="display:flex;gap:14px;margin-top:20px">${page > 1 ? `<a href="${pg(page - 1)}">الصفحة السابقة</a>` : ''}${page < pages ? `<a href="${pg(page + 1)}">الصفحة التالية</a>` : ''}</nav>`;
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 ${HEAD_COMMON}
-<title>آخر أخبار التقنية والذكاء الاصطناعي${page > 1 ? ' - صفحة ' + page : ''} | ${esc(site.site_name)}</title>
-<meta name="description" content="أحدث أخبار التقنية والذكاء الاصطناعي بالعربية من ${esc(site.site_name)}.">
+<title>${esc(TT)}</title>
+<meta name="description" content="${esc(DD)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${u}">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="${esc(site.site_name)}">
-<meta property="og:title" content="آخر أخبار التقنية والذكاء الاصطناعي"><meta property="og:url" content="${u}"><meta property="og:image" content="${esc(site.logo_url)}">
+<meta property="og:title" content="${esc(H1)}"><meta property="og:url" content="${u}"><meta property="og:image" content="${esc(site.logo_url)}">
 </head>
 <body>
 ${HEADER}
-<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>آخر الأخبار</h1><ul style="list-style:none;padding:0">${list}</ul>${nav}</div></div></main>
+<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>${esc(H1)}</h1>${catNav}<ul style="list-style:none;padding:0">${list}</ul>${nav}</div></div></main>
 ${FOOTER}
 </body>
 </html>
@@ -316,14 +325,18 @@ if (!SITEMAPS_ONLY) {
     if (pr) console.log('pruned ' + pr + ' stale article pages');
   }
   const PER = 40, pages = Math.max(1, Math.ceil(articles.length / PER));
-  for (let p = 1; p <= pages; p++) write(p === 1 ? 'news/index.html' : `news/page/${p}/index.html`, hubPage(articles.slice((p - 1) * PER, p * PER), p, pages));
-  console.log(`pages: ${n} article pages written, ${pages} hub pages`);
+  for (let p = 1; p <= pages; p++) write(p === 1 ? 'news/index.html' : `news/page/${p}/index.html`, hubPage(articles.slice((p - 1) * PER, p * PER), p, pages, ''));
+  for (const c of hubCats()) {
+    const items = articles.filter(a => a.category === c), cp = Math.max(1, Math.ceil(items.length / PER));
+    for (let p = 1; p <= cp; p++) write(p === 1 ? `category/${c}/index.html` : `category/${c}/page/${p}/index.html`, hubPage(items.slice((p - 1) * PER, p * PER), p, cp, c));
+  }
+  console.log(`pages: ${n} article pages written, ${pages} hub pages, ${hubCats().length} category hubs`);
 }
 
 // ---------- sitemaps ----------
 const xml = s => esc(s);
 const now = new Date();
-const staticPages = ['/', '/news/', '/free-tools/', '/free-tools/remove-background/', '/free-tools/compress-image/', '/free-tools/images-to-pdf/', '/free-tools/merge-pdf/', '/free-tools/split-pdf/', '/free-tools/qr-generator/', '/free-tools/arabic-ocr/', '/about.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/editorial-policy.html'];
+const staticPages = ['/', '/news/', '/free-tools/', '/free-tools/remove-background/', '/free-tools/compress-image/', '/free-tools/images-to-pdf/', '/free-tools/merge-pdf/', '/free-tools/split-pdf/', '/free-tools/qr-generator/', '/free-tools/arabic-ocr/', '/about.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/editorial-policy.html', ...hubCats().map(catBase)];
 const today = now.toISOString().slice(0, 10);
 write('sitemap-pages.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${staticPages.map(p => `  <url><loc>${BASE}${p}</loc><lastmod>${p === '/' || p === '/news/' ? isoClean(articles[0]?.date || now) : today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write('sitemap-articles.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${articles.map(a => `  <url><loc>${xml(url(a))}</loc><lastmod>${isoClean(a.modified || a.date)}</lastmod></url>`).join('\n')}\n</urlset>\n`);

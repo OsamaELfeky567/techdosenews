@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-01T14:57:06.772Z",
+    "status": "published",
+    "title": "صانع ألعاب شهير يفكر في التوقف عن لعبة جي تي إيه 6 بسبب سلوك السائقين",
+    "errors": [
+      "thin body 220w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-01T14:15:27.540Z",
     "status": "published",
     "title": "لعبة جي تي إيه 6 تستحوذ على نسبة ضخمة من أوقات اللعب على منصات الألعاب المنزلية",
@@ -514,13 +524,6 @@
       "thin body 248w < 280",
       "expand gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 681"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-29T06:43:04.963Z",
-    "status": "published",
-    "title": "تسريبات جديدة تكشف مواصفات هاتف ريلمي 17 ألترا القادم",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

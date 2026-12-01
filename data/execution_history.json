@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-01T21:57:05.096Z",
+    "status": "published",
+    "title": "قسم شرطة أمريكي يرصد انخفاضا في معدلات الجريمة تزامنا مع إطلاق لعبة جي تي إيه 6",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-01T21:43:07.250Z",
     "status": "published",
     "title": "مؤديتا أصوات الثنائي الغنائي في لعبة جي تي إيه 6 تقيمان حفلا خاصا",
@@ -517,13 +526,6 @@
   },
   {
     "at": "2026-11-29T21:29:02.988Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-29T20:29:04.417Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

@@ -4,6 +4,8 @@ import fs from 'fs';
 const UA = 'Mozilla/5.0 (compatible; TDArabi Bot/2.0; +https://td-arabi.com)';
 const BASE = 'https://td-arabi.com';
 const rj = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
+// Sanity: drop repeated-digit sentinel prices (e.g. 111111) and outliers far from the median of the same product's variants.
+const sane = arr => { let v = arr.filter(x => !/^(\d)\1{3,}$/.test(String(Math.round(x)))); if (v.length >= 3) { const s = [...v].sort((a, b) => a - b), med = s[Math.floor(s.length / 2)]; v = v.filter(x => x <= med * 2.2 && x >= med / 2.2); } return v; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const get = async u => { const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: '*/*' }, redirect: 'follow', signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); };
 const models = rj('data/phones/models.json', []);
@@ -12,7 +14,7 @@ const today = new Date(Date.now() + 2 * 36e5).toISOString().slice(0, 10); // Cai
 async function priceOne(spec) {
   if (spec.type === 'dream2000') {
     const j = JSON.parse(await get(`https://dream2000.com/products/${spec.handle}.js`));
-    const v = (j.variants || []).filter(x => x.available).map(x => x.price / 100).filter(x => x > 1000);
+    const v = sane((j.variants || []).filter(x => x.available).map(x => x.price / 100).filter(x => x > 1000));
     if (!v.length) return null;
     return { currency: 'EGP', min: Math.min(...v), max: Math.max(...v), n: v.length, source: 'dream2000.com' };
   }
@@ -40,6 +42,7 @@ async function priceOne(spec) {
       await sleep(1000);
     }
     if (!v.length) return null;
+    v.splice(0, v.length, ...sane(v)); if (!v.length) return null;
     return { currency: 'SAR', min: Math.min(...v), max: Math.max(...v), n: v.length, source: 'extra.com' };
   }
   return null;
@@ -82,7 +85,7 @@ const CSS = `<style>.pt{width:100%;border-collapse:collapse;margin:14px 0;font-s
 const SPEC_ROWS = [['screen', 'الشاشة'], ['chip', 'المعالج'], ['ram', 'الرام'], ['storage', 'السعات'], ['camera', 'الكاميرا الخلفية'], ['front', 'الكاميرا الأمامية'], ['battery', 'البطارية'], ['charging', 'الشحن'], ['weight', 'الوزن'], ['thickness', 'السماكة'], ['water', 'مقاومة الماء'], ['os', 'النظام']];
 const priceCell = (p, cc) => !p ? '<span style="color:#64748b">لا توجد بيانات موثوقة حاليًا</span>' : (p.min === p.max ? `${AR(fmt(p.min))} ${CT[cc][1]}` : `يتراوح من ${AR(fmt(p.min))} إلى ${AR(fmt(p.max))} ${CT[cc][1]}`);
 const ARD = d => { const [y, m, dd] = d.split('-').map(Number); return AR(dd) + ' ' + ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][m - 1] + ' ' + AR(y); };
-const NOTE = d => `<p class="pn">الأسعار من متاجر رئيسية في كل بلد، بتاريخ ${ARD(d)}، وهي تتغير حسب السعة واللون والعروض. تحقق من سعر الشراء النهائي قبل الدفع. المواصفات من الصفحة الرسمية للشركة المصنعة وقد تختلف بين الأسواق.</p>`;
+const NOTE = d => `<p class="pn">الأسعار من متجر رئيسي في كل بلد، بتاريخ ${ARD(d)}، وهي تتغير حسب السعة واللون والعروض. تحقق من سعر الشراء النهائي قبل الدفع. المواصفات من الصفحة الرسمية للشركة المصنعة وقد تختلف بين الأسواق.</p>`;
 const priceTable = (pr) => `<div class="pw"><table class="pt"><thead><tr><th>البلد</th><th>السعر</th></tr></thead><tbody>${['EG', 'SA', 'AE'].map(cc => `<tr><td>${CT[cc][0]}</td><td>${priceCell(pr?.[cc], cc)}</td></tr>`).join('')}</tbody></table></div>`;
 
 function phonePage(m, prices, related) {

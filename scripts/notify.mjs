@@ -51,6 +51,22 @@ if (live && E.ONESIGNAL_APP_ID && E.ONESIGNAL_API_KEY) {
   } catch (e) { console.log('onesignal error', e.message); }
 } else if (live) console.log('web push skipped (ONESIGNAL secrets not set)');
 
+// Trend desk: one Instagram + Facebook story per trend article (worker caps it at 3 a day, no music)
+if (live && p.trend_desk) {
+  let st = null;
+  try { st = JSON.parse(fs.readFileSync('.run/story.json', 'utf8')); } catch {}
+  if (st && st.ok && st.url) {
+    for (let i = 0; i < 12; i++) {
+      try { const h = await fetch(st.url + '?cb=' + Date.now(), { method: 'HEAD' }); if (h.ok) break; } catch {}
+      await sleep(10000);
+    }
+    try {
+      const res = await fetch('https://td-bot.td-arabi.workers.dev/igstory', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image_url: st.url, url: p.url }) });
+      console.log('story:', res.status, (await res.text()).slice(0, 240));
+    } catch (e) { console.log('story error', e.message); }
+  } else console.log('story skipped: no card');
+}
+
 // Trend desk limit: Facebook gets at most 2 trend articles per day so the page does not look spammy (site + Telegram get all of them)
 let fbAllowed = true;
 if (p.trend_desk) { try { const idx = JSON.parse(fs.readFileSync('data/articles/index.json', 'utf8')); const d = new Date().toISOString().slice(0, 10); fbAllowed = idx.filter(a => a.trend_desk && (a.date || '').startsWith(d)).length <= 2; } catch {} }

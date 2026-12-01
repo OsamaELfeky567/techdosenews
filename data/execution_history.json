@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-01T22:15:07.312Z",
+    "status": "published",
+    "title": "دليل سرقة سيارة غروتي إيتالي آر إس إكس في لعبة جي تي إيه 6",
+    "errors": [
+      "thin body 239w < 280",
+      "thin body 238w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-01T21:57:05.096Z",
     "status": "published",
     "title": "قسم شرطة أمريكي يرصد انخفاضا في معدلات الجريمة تزامنا مع إطلاق لعبة جي تي إيه 6",
@@ -519,13 +529,6 @@
   },
   {
     "at": "2026-11-29T21:47:28.785Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-29T21:29:02.988Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

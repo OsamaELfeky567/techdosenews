@@ -44,6 +44,20 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: node scripts/generate.mjs
 
+      - name: Install ImageMagick
+        if: env.DRY_RUN != 'true'
+        run: sudo apt-get install -y -qq imagemagick
+
+      - name: Story card for trend articles
+        if: env.DRY_RUN != 'true'
+        run: |
+          rm -f .run/story.json .run/story-args.json
+          node -e "const r=require('./.run/result.json'); if(!(r.published&&r.published.trend_desk)){console.log('not a trend article - no story');process.exit(0);} require('fs').writeFileSync('.run/story-args.json',JSON.stringify({url:r.published.url,id:r.published.id||''}));"
+          if [ -f .run/story-args.json ]; then
+            node scripts/ig-story.mjs "$(node -p "require('./.run/story-args.json').url")" "$(node -p "require('./.run/story-args.json').id")" > .run/story.json || echo '{"ok":false}' > .run/story.json
+            cat .run/story.json
+          fi
+
       - name: Build static pages, sitemaps and rss
         if: env.DRY_RUN != 'true'
         run: |
@@ -55,7 +69,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data news category phones compare index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
+          git add data news category phones compare stories index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "auto: publish article [bot]"
           # Two publishing runs can push at once. On a conflict, union-merge the
@@ -69,7 +83,7 @@ jobs:
               node scripts/build-site.mjs --all
               node tools/generate-rss.mjs
             fi
-            git add data news category phones compare index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
+            git add data news category phones compare stories index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
             if git diff --cached --name-only -z | xargs -0 grep -l '^<<<<<<<' 2>/dev/null; then
               echo "conflict markers left - aborting merge"
               git merge --abort || true

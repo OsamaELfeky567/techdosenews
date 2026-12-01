@@ -325,6 +325,50 @@ async function handleIgCarousel(env, req) {
   }
   return json({ ok: true, media_id: p.id, permalink, fb_native: fbNative });
 }
+// One Instagram + Facebook story for a trend-desk article. Max 3 stories per Cairo day.
+async function handleIgStory(env, req) {
+  const body = await req.json().catch(() => ({}));
+  const imageUrl = String(body.image_url || "");
+  const articleUrl = String(body.url || "");
+  if (!imageUrl) return json({ ok: false, error: "image_url required" }, 400);
+  if (!env.IG_PAGE_TOKEN || !env.IG_USER_ID) return json({ ok: false, error: "ig not configured" }, 503);
+  const { date, min } = cairoNow();
+  const dry = body.dry === true;
+  if (!dry && (min < 7 * 60 || min > 23 * 60)) return json({ ok: true, skipped: "outside story hours (07:00-23:00 Cairo)" });
+  const capKey = "igstory:" + date;
+  const posted = Number((await env.SUBS.get(capKey)) || 0);
+  if (posted >= 3) return json({ ok: true, skipped: "daily cap (3)" });
+  if (articleUrl && (await env.SUBS.get("igstory:u:" + articleUrl))) return json({ ok: true, skipped: "already posted" });
+  const res = { ok: false, image_url: imageUrl, url: articleUrl };
+  const c = await postJson(igG + env.IG_USER_ID + "/media", { image_url: imageUrl, media_type: "STORIES", access_token: env.IG_PAGE_TOKEN });
+  if (!c.id) res.ig_error = c.error?.message || "container error";
+  else {
+    const st = await igStatus(env, c.id);
+    res.ig_status = st;
+    if (dry) { res.ok = st === "FINISHED"; res.dry = true; return json(res); }
+    if (st !== "FINISHED") res.ig_error = "not ready: " + st;
+    else {
+      const p = await postJson(igG + env.IG_USER_ID + "/media_publish", { creation_id: c.id, access_token: env.IG_PAGE_TOKEN });
+      if (p.id) { res.ig_media_id = p.id; res.ok = true; } else res.ig_error = p.error?.message || "publish error";
+    }
+  }
+  if (env.FB_PAGE_TOKEN && env.FB_PAGE_ID) {
+    try {
+      const ph = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: imageUrl, published: "false", access_token: env.FB_PAGE_TOKEN });
+      if (!ph.id) res.fb_error = ph.error?.message || "fb upload error";
+      else {
+        const st = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photo_stories`, { photo_id: ph.id, access_token: env.FB_PAGE_TOKEN });
+        if (st.success || st.post_id) res.fb_story = st.post_id || "ok"; else res.fb_error = st.error?.message || "fb story error";
+      }
+    } catch (e) { res.fb_error = e.message; }
+  }
+  if (res.ok) {
+    await env.SUBS.put(capKey, String(posted + 1), { expirationTtl: 172800 });
+    if (articleUrl) await env.SUBS.put("igstory:u:" + articleUrl, "1", { expirationTtl: 172800 });
+    await env.SUBS.put("igstory-last", JSON.stringify({ ...res, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
+  }
+  return json(res, res.ok ? 200 : 502);
+}
 // Telegram evening digest: top 5 of the day's carousel stories (notification ON; article posts are silent)
 async function handleTgDigest(env, req) {
   const body = await req.json().catch(() => ({}));
@@ -659,6 +703,8 @@ export default {
     if (req.method === "GET" && url.pathname === "/fbtest") return json(JSON.parse((await env.SUBS.get("fbtest-log")) || "[]"));
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);
+    if (req.method === "POST" && url.pathname === "/igstory") return handleIgStory(env, req);
+    if (req.method === "GET" && url.pathname === "/igstorylast") return json(JSON.parse((await env.SUBS.get("igstory-last")) || "null"));
     if (["/music", "/videoupload", "/videometa", "/videocover"].includes(url.pathname) && (req.method === "POST" || url.pathname === "/music")) return handleVideoStore(env, req, url);
     if (req.method === "GET" && (url.pathname.startsWith("/v/") || url.pathname.startsWith("/c/") || url.pathname.startsWith("/vmeta/"))) return handleMediaFile(env, url);
     if (req.method === "POST" && url.pathname === "/videopost") return handleVideoPost(env, req);

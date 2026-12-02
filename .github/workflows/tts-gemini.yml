@@ -1,0 +1,41 @@
+name: Gemini TTS test
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        required: true
+        default: gemini-3.8-flash-tts
+      voices:
+        required: true
+        default: Charon
+      style:
+        required: true
+        default: calm, measured broadcast news anchor
+      lines_b64:
+        required: true
+permissions:
+  contents: read
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Gemini SDK
+        run: npm i --no-save @google/genai@latest
+      - name: Synthesize
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          VOICES: ${{ inputs.voices }}
+          STYLE: ${{ inputs.style }}
+          LINES_B64: ${{ inputs.lines_b64 }}
+        run: node scripts/tts-gemini.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tts
+          path: /tmp/tts

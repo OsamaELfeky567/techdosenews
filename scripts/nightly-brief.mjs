@@ -33,6 +33,10 @@ const metaOf = (html, p) => {
   return m ? dec(m[1]) : '';
 };
 const BANNED = /(\bcasino\b|betting|\bgambl|\bpoker\b|كازينو|مراهنات|قمار|رهان|مخدر|حشيش|\bdrugs?\b|cannabis|\belection|انتخابات|\bvote\b|تصويت|حزب|سياس|\bpolitic|\bwar\b|حرب|\bislam|إسلام|مسيح|\bchurch|كنيسة|دين\b|ديني|جماعة|houthi|الحوثي|\bmilitary|عسكري|\bsanction)/i;
+// the brief is a tech brief: drop sections and stories that are not technology news
+const NONTECH_SEC = /(عامة|اقتصاد|مالية|سياس|رياضة|صحة|مجتمع|دين|حوادث|تعليم|فن|ترفيه)/;
+const NONTECH_TITLE = /(الضمان الاجتماعي|مستحقات|معاش|دعم نقدي|تكلفة المعيشة|الحد الأدنى للأجور|أسعار الوقود)/;
+const TECH_HINT = /(تقني|ذكاء|هواتف|ألعاب|أمن|سيبراني|شركات|برمجيات|أجهزة|إنترنت|شبكات|كمبيوتر|تطبيق|روبوت|فضاء|شرائح|معالج|بيانات|سحابة|منصات)/;
 const short = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
 const AR_DIGITS = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const arDate = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
@@ -68,7 +72,9 @@ async function pickStories() {
         section: metaOf(h, 'article:section') || 'تقنية', pub: pub ? new Date(pub) : null });
     } catch (e) { console.error('skip', u, e.message); }
   }
-  const ok = i => i.title && i.pub && !BANNED.test(i.title + ' ' + i.desc) && !used.has(i.url);
+  const ok = i => i.title && i.pub && !BANNED.test(i.title + ' ' + i.desc) && !used.has(i.url)
+    && !NONTECH_SEC.test(i.section || '') && !NONTECH_TITLE.test(i.title + ' ' + i.desc)
+    && (TECH_HINT.test(i.section || '') || TECH_HINT.test(i.title + ' ' + i.desc));
   const win = WEEKLY ? 7 * 24 : 30;
   let pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - win * 3600e3));
   if (pool.length < WANT) pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - 72 * 3600e3));
@@ -261,8 +267,12 @@ if (picked.length < (WEEKLY ? 4 : 2)) { console.log(JSON.stringify({ ok: false, 
 const script = await writeScript(picked);
 const scenes = picked.map((p, i) => {
   const s = script[i] || {};
-  return { url: p.url, sec: s.sec || p.section, head: s.head || short(p.title, 60),
-    bullets: (s.bullets || []).filter(Boolean).slice(0, 2), cap: s.cap || '', vo: s.vo || '', img: p.imgData || '' };
+  const words = t => String(t || '').trim().split(/\s+/).filter(Boolean).length;
+  const okHead = s.head && words(s.head) >= 3 && words(s.head) <= 12 && s.head.length <= 70;
+  const bullets = (s.bullets || []).filter(b => b && words(b) >= 2 && words(b) <= 10).slice(0, 2);
+  return { url: p.url, sec: s.sec || p.section, head: okHead ? s.head : short(p.title, 60),
+    bullets: bullets.length ? bullets : [short(p.desc, 50), 'التفاصيل على الموقع'],
+    cap: s.cap && words(s.cap) <= 8 ? s.cap : 'الخبر كامل على td-arabi.com', vo: s.vo || '', img: p.imgData || '' };
 });
 const narr = await narration(scenes, path.join(work, 'narration.wav'));
 fs.writeFileSync(path.join(work, 'script.json'), JSON.stringify({ engine: narr.engine, scenes }, null, 1));

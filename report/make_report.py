@@ -98,8 +98,9 @@ if len(pts) >= 2:
 B = g(T, "social", "reels_plan_baseline_1450", default={}) or {}
 cats = [("ig_reach_today", "وصول اليوم"), ("ig_views_today", "مشاهدات اليوم"), ("ig_reach_7d", "وصول 7 أيام"), ("ig_views_7d", "مشاهدات 7 أيام")]
 cats = [c for c in cats if g(T, "social", c[0]) is not None]
-if not cats:
-    fig, ax = fig_(); ax.axis("off"); ax.text(0.5, 0.5, ar("مقاييس انستجرام غير متاحة اليوم من ميتا (لا تُعرض كصفر)"), ha="center", va="center", fontproperties=fp, fontsize=12, color=NAVY, transform=ax.transAxes); save(fig, "ig")
+IG_EMPTY = not cats
+if IG_EMPTY:
+    pass  # no chart: a slim note is rendered instead of an empty card
 else:
     fig, ax = fig_(); x = list(range(len(cats))); w = 0.32
     b1 = ax.bar([i-w/2 for i in x], [B.get(k, 0) or 0 for k, _ in cats], w, color=GREY, label=ar("قبل الخطة (29 نوفمبر 14:50)"))
@@ -151,7 +152,7 @@ rows = [tr([lab, n(BF.get(k2)), n(SY.get(k)), n(S.get(k)), arrow(S.get(k), SY.ge
 H.append('<div class="pagebreak"></div><h2>3) السوشيال ميديا</h2><h3>المتابعون</h3>' + table(["المنصة", "أول يوم قياس", "أمس", "اليوم", "التغير عن أمس"], rows))
 rows = [tr([lab, n(B.get(k)), n(S.get(k)), arrow(S.get(k), B.get(k))]) for lab, k in [("انستجرام - وصول اليوم", "ig_reach_today"), ("انستجرام - مشاهدات اليوم", "ig_views_today"), ("انستجرام - وصول آخر 7 أيام", "ig_reach_7d"), ("انستجرام - مشاهدات آخر 7 أيام", "ig_views_7d")]]
 rows.append(tr(["فيسبوك - تفاعلات / تعليقات (7 أيام)", "0 / 1", f"{n(S.get('facebook_reactions_7d'))} / {n(S.get('facebook_comments_7d'))}", ""]))
-H.append("<h3>خطة الريلز والستوريز: قبل الخطة (29 نوفمبر 14:50) مقابل الآن</h3>" + table(["المؤشر", "قبل الخطة", "الآن", "التغير"], rows) + '<div class="chart"><img src="../charts/ig.png"></div>')
+H.append("<h3>خطة الريلز والستوريز: قبل الخطة (29 نوفمبر 14:50) مقابل الآن</h3>" + table(["المؤشر", "قبل الخطة", "الآن", "التغير"], rows) + ('<div class="note">مقاييس انستجرام غير متاحة اليوم من ميتا، لذلك لا تُعرض كصفر.</div>' if IG_EMPTY else '<div class="chart"><img src="../charts/ig.png"></div>'))
 if TX.get("published_today"):
     H.append("<h3>ما نُشر اليوم</h3>" + table(["المرحلة", "الموعد", "النشر الفعلي", "الحالة"], [tr([E(a), E(b), E(c), f'<span class="{"up" if "تم" in d else "warn"}">{E(d)}</span>']) for a, b, c, d in TX["published_today"]]))
 for sec_title, key in [("تجارب جارية", "experiments")]:
@@ -165,7 +166,8 @@ rows = [tr(["المشتركون", n(BF.get("yt")), n(YY.get("subscribers")), f"{
 H.append('<div class="pagebreak"></div><h2>4) قناة يوتيوب - أخوكم stickman</h2>' + table(["البند", "أول يوم", "أمس", "اليوم"], rows))
 H.append("<h3>خط الإنتاج</h3>" + table(["المرحلة", "العدد"], [tr(["فيديوهات جديدة في Materials (فحص صباح اليوم)", n(Yt.get("materials_new_unproduced"))]), tr(["جاهزة في Production (آخر جرد، لم يُعاد العد اليوم)", E(Yt.get("production_note","غير متاح"))]), tr(["مجدولة على القناة", E(Yt.get("scheduled_detail",""))])]))
 if TX.get("top_videos"):
-    H.append("<h3>أقوى فيديوهات القناة</h3>" + table(["الفيديو", "مشاهدات", "لايكات", "ساعات مشاهدة", "ملاحظة"], ["<tr>" + f'<td class="r">{E(v[0])}</td>' + "".join(f"<td>{E(str(c))}</td>" for c in v[1:4]) + f'<td class="r">{E(v[4])}</td></tr>' for v in TX["top_videos"]]))
+    H.append(f"<h3>{E(TX.get('top_videos_title') or 'أقوى فيديوهات القناة')}</h3>" + table(["الفيديو", "مشاهدات", "لايكات", "ساعات مشاهدة", "ملاحظة"], ["<tr>" + f'<td class="r">{E(v[0])}</td>' + "".join(f"<td>{E(str(c))}</td>" for c in v[1:4]) + f'<td class="r">{E(v[4])}</td></tr>' for v in TX["top_videos"]]))
+    if TX.get("top_videos_note"): H.append(f'<div class="note">{E(TX["top_videos_note"])}</div>')
 # 5 day one
 H.append("<h2>5) مقارنة \"أول يوم\"</h2>")
 if TX.get("day_one_lines"): H.append("<ul>" + "".join(f"<li>{E(x)}</li>" for x in TX["day_one_lines"]) + "</ul>")

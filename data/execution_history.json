@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-02T05:29:05.103Z",
+    "status": "published",
+    "title": "بدء تشغيل أول شاحنة كهربائية مزودة بتقنية تبديل البطاريات في أمريكا",
+    "errors": [
+      "thin body 216w < 280",
+      "thin body 228w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T04:57:06.110Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -513,28 +523,6 @@
     "title": "عقوبات محتملة تمنع بيع هواتف سامسونج الجديدة في أمريكا بسبب براءة اختراع",
     "errors": [
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-30T07:29:09.087Z",
-    "status": "published",
-    "title": "تحذير رسمي في أستراليا من تصاعد الهجمات السيبرانية المدعومة بالذكاء الاصطناعي",
-    "errors": [
-      "thin body 255w < 280",
-      "thin body 240w < 280",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T04:57:30.624Z",
-    "status": "published",
-    "title": "مرسيدس تكشف عن سيارة الفئة سي الكهربائية الجديدة المصنوعة في الصين بسعر منافس",
-    "errors": [
-      "thin body 231w < 280",
-      "thin body 223w < 280",
-      "expand gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 1152"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

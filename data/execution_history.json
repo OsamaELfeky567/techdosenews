@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-02T04:15:13.498Z",
+    "status": "published",
+    "title": "كيف يستغل المطورون أسلوب التقطير العدائي لنسخ قدرات نماذج الذكاء الاصطناعي",
+    "errors": [
+      "feed aitnews: This operation was aborted",
+      "thin body 230w < 280",
+      "thin body 247w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T03:57:07.189Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -518,18 +530,5 @@
       "thin body 258w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-30T05:29:05.401Z",
-    "status": "published",
-    "title": "Asus تطلق حاسوباً مصغراً ExpertCenter PN55 بمعالج Ryzen AI 7 450 ودعم حتى 96 جيجابايت من الذاكرة",
-    "errors": [
-      "thin body 186w < 280",
-      "thin body 218w < 280",
-      "thin body 229w < 280",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "groq:openai/gpt-oss-120b"
   }
 ]

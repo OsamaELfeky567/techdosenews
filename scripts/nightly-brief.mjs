@@ -17,7 +17,7 @@ const KEY = process.env.GEMINI_API_KEY || '';
 const TTS_MODEL = process.env.TTS_MODEL || 'gemini-3.8-flash-tts';
 const TTS_VOICE = process.env.TTS_VOICE || 'Alnilam';
 const TEXT_MODELS = (process.env.TEXT_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash').split(',');
-const SPEED = parseFloat(process.env.BRIEF_SPEED || '1.25');
+const SPEED = parseFloat(process.env.BRIEF_SPEED || '1.2');
 const STYLE = 'calm and measured broadcast news anchor delivery: formal, authoritative, unhurried pace, clear articulation, natural breaths, no melodrama';
 const cairoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d);
 const today = process.env.VIDEO_DATE || cairoDate();

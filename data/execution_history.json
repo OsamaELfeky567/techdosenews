@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-02T15:01:07.317Z",
+    "status": "published",
+    "title": "تجربة غريبة لاختبار رد فعل السائقين عند قطع الطرق في لعبة جي تي إيه 6",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T14:43:08.789Z",
     "status": "published",
     "title": "إعلان المبالغ الجديدة لمستحقات الضمان الاجتماعي وتفاصيل صرف يناير 2027",
@@ -568,17 +575,6 @@
     "status": "published",
     "title": "مشروع TubeHaus الجديد لمشاهدة يوتيوب دون إعلانات أو تتبع",
     "errors": [
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-01T06:43:04.096Z",
-    "status": "published",
-    "title": "الإعلان عن ساعة Citizen CB1160-63E اللاسلكية بمواصفات متطورة",
-    "errors": [
-      "thin body 264w < 280",
-      "thin body 268w < 280",
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"

@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-02T08:57:10.517Z",
+    "status": "published",
+    "title": "تطوير تقنية ذكاء اصطناعي جديدة لتقدير مخاطر الوفاة من الصور الشخصية",
+    "errors": [
+      "thin body 191w < 280",
+      "thin body 155w < 280",
+      "thin body 217w < 280",
+      "thin body 245w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T08:29:07.477Z",
     "status": "published",
     "title": "لاعبو لعبة جي تي إيه 6 يلجؤون لأساليب عنيفة للحصول على النظارات",
@@ -525,13 +537,6 @@
   },
   {
     "at": "2026-11-30T15:30:44.961Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-30T15:29:06.718Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

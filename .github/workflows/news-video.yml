@@ -41,8 +41,8 @@ jobs:
           node-version: 20
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Fetch licensed track (Reels only)
-        if: inputs.kind == 'evening' || inputs.kind == 'midday'
+      - name: Fetch licensed track (music Reel only)
+        if: inputs.kind == 'midday'
         run: |
           curl -sf -o /tmp/news-intro.mp3 "$W/music?date=$D&kind=$KIND&t=${{ inputs.token }}"
           ls -l /tmp/news-intro.mp3
@@ -59,10 +59,8 @@ jobs:
           BRIEF_SPEED: '1.2'
         run: |
           if [ "$KIND" = midday ]; then export MUSIC_FILE=/tmp/news-intro.mp3; fi
-          # The narrated nightly brief replaces the music-only compiled video. If the brief fails
-          # for any reason, fall back to the old card video so the slot is never empty.
-          # The narrated brief is the evening slot. There is no music-only fallback: if it cannot be
-          # built properly, nothing is posted for that slot (his call, 2 Dec).
+          # The narrated brief is the evening and weekly slot. There is no music-only fallback:
+          # if the brief cannot be built properly, nothing is posted for that slot (his call, 2 Dec).
           if [ "$KIND" = evening ] || [ "$KIND" = weekly ]; then
             node scripts/nightly-brief.mjs --kind "$KIND" --out /tmp/vid | tee /tmp/vid.json
           else

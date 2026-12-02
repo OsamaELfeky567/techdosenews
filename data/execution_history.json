@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-02T09:43:11.780Z",
+    "status": "published",
+    "title": "إتاحة نماذج DeepSeek على شرائح هواوي عبر كود مفتوح المصدر",
+    "errors": [
+      "thin body 265w < 280",
+      "thin body 239w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T09:01:08.500Z",
     "status": "published",
     "title": "تسريبات حول هاتف Honor Power 3 وسعة بطاريته العملاقة بين 13000 و14000 mAh",
@@ -536,13 +547,6 @@
   },
   {
     "at": "2026-11-30T17:29:03.990Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-30T16:29:05.685Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

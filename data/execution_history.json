@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-02T01:57:06.657Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-02T01:51:26.049Z",
     "status": "published",
     "title": "تفاصيل مذهلة في لعبة جي تي إيه 6 تثير إعجاب خبراء العالم الحقيقي",
@@ -531,12 +538,5 @@
       "thin body 232w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-29T23:43:03.624Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

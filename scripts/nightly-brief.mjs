@@ -105,7 +105,8 @@ const PROMPT = (stories, weekly) => `أنت محرر نشرة تقنية عرب�
 - "cap": سطر ختامي قصير للشاشة (٤ إلى ٦ كلمات)، بلا تشكيل.
 - "vo": تعليق صوتي من جملتين، فصحى، مشكّل تشكيلاً كاملاً (كل الحركات: فتحة، ضمة، كسرة، سكون، شدة، تنوين). أسماء الشركات والمنتجات والألعاب والأعلام والمصطلحات التقنية تُكتب داخل هذا النص بالحروف الإنجليزية اللاتينية كما تُعرف عالمياً (مثال: OpenAI، Elon Musk، GTA 6، State of Decay 3، Apple Music، iPhone)، لأن محرك الصوت ينطقها بالإنجليزية بشكل صحيح، وباقي الجملة يبقى عربياً مشكّلاً. لا تكتب الأرقام بالحروف إذا كانت جزءاً من اسم لاتيني (اكتب GTA 6 لا جي تي إيه ستة)، وأي رقم آخر اكتبه بالحروف العربية (مثال: ثمانية وتسعون ألفاً). لا تكتب رموزاً أو إيموجي.
 - "sec": تصنيف الخبر بكلمتين.
-أعد JSON فقط بالشكل: {"stories":[{"sec":"","head":"","bullets":["",""],"cap":"","vo":""}]}
+وأخرج أيضاً مفتاح "cta": جملة ختامية واحدة تُقرأ بعد آخر خبر (١٠ إلى ١٤ كلمة)، فصحى مشكّلة تشكيلاً كاملاً، تدعو المستمع بلغة طبيعية غير إعلانية إلى قراءة الخبر كاملاً على موقع td-arabi.com والانضمام لقناة تليجرام t.me/td_arabi، مع كتابة أسماء المواقع بالحروف اللاتينية.
+أعد JSON فقط بالشكل: {"cta":"","stories":[{"sec":"","head":"","bullets":["",""],"cap":"","vo":""}]}
 الأخبار:
 ${stories.map((s, i) => `${i + 1}) ${s.title}\n${s.desc}\nرابط الخبر: ${s.url}`).join('\n')}`;
 
@@ -125,11 +126,11 @@ async function writeScript(stories) {
     try {
       const j = await callText(m, PROMPT(stories, WEEKLY));
       const out = (j.stories || []).filter(s => s && s.vo && s.head);
-      if (out.length >= Math.min(2, stories.length)) { console.error('script by', m, out.length); return out.slice(0, stories.length); }
+      if (out.length >= Math.min(2, stories.length)) { console.error('script by', m, out.length, 'cta', (j.cta || '').slice(0, 40)); return { stories: out.slice(0, stories.length), cta: j.cta || '' }; }
     } catch (e) { console.error('text model fail', String(e).slice(0, 160)); }
   }
   console.error('script fallback: derived from headlines, no vowelling');
-  return stories.map(s => ({ sec: s.section, head: short(s.title, 60), bullets: [short(s.desc, 50), 'التفاصيل على الموقع'], cap: 'الخبر كامل على td-arabi.com', vo: '' }));
+  return { stories: stories.map(s => ({ sec: s.section, head: short(s.title, 60), bullets: [short(s.desc, 50), 'التفاصيل على الموقع'], cap: 'الخبر كامل على td-arabi.com', vo: '' })), cta: '' };
 }
 
 /* ---------- 3. one TTS request for the whole brief ---------- */
@@ -158,7 +159,7 @@ async function geminiTts(text, out) {
 async function edgeTts(text, out) {
   const { execFileSync } = await import('node:child_process');
   const tmp = out.replace(/\.wav$/, '.mp3');
-  execFileSync('edge-tts', ['--voice', process.env.FALLBACK_VOICE || 'ar-AE-HamdanNeural', '--rate', '-5%', '--text', text, '--write-media', tmp], { stdio: 'ignore' });
+  execFileSync('edge-tts', ['--voice', process.env.FALLBACK_VOICE || 'ar-AE-HamdanNeural', '--rate=-5%', '--text', text, '--write-media', tmp], { stdio: 'ignore' });
   ff(['-i', tmp, '-ar', '24000', '-ac', '1', out]);
   return true;
 }
@@ -177,8 +178,11 @@ function splitSilences(wav) {
   const marks = [...log.matchAll(/silence_end: ([0-9.]+)/g)].map(m => parseFloat(m[1]));
   return marks;
 }
-async function narration(scenes, outWav) {
-  const texts = scenes.map(s => s.vo || '').filter(Boolean);
+async function narration(scenes, outWav, cta) {
+  const items = scenes.map((s, i) => ({ i, text: s.vo || '' })).filter(x => x.text);
+  if (cta) items.push({ i: scenes.length, text: cta });
+  const texts = items.map(x => x.text);
+  const byIdx = new Array(scenes.length + (cta ? 1 : 0)).fill(null);
   if (texts.length && KEY) {
     const joined = texts.join('\n\n');
     if (await geminiTts(joined, outWav)) {
@@ -202,18 +206,37 @@ async function narration(scenes, outWav) {
         segs.push(f);
       }
       const fast = segs.map(applySpeed);
-      if (fast.every(s => fs.existsSync(s) && probe(s) > 1.0)) { console.error('tts gemini ok', parts.map(p => (p[1] - p[0]).toFixed(1)).join(','), 'speed', SPEED); return { segs: fast, engine: 'gemini-' + TTS_VOICE + '@' + SPEED + 'x' }; }
+      if (fast.every(s => fs.existsSync(s) && probe(s) > 1.0)) {
+        console.error('tts gemini ok', parts.map(p => (p[1] - p[0]).toFixed(1)).join(','), 'speed', SPEED);
+        fast.forEach((f, k) => { byIdx[items[k].i] = f; });
+        return { byIdx, engine: 'gemini-' + TTS_VOICE + '@' + SPEED + 'x' };
+      }
       console.error('split failed, falling back');
     }
   }
-  const segs = [];
-  for (let i = 0; i < scenes.length; i++) {
-    const f = path.join(work, `seg${i}.wav`);
-    const txt = scenes[i].vo || scenes[i].head;
-    try { await edgeTts(txt, f); } catch (e) { console.error('edge tts fail', i, e.message); }
-    segs.push(applySpeed(f));
+  for (let k = 0; k < items.length; k++) {
+    const f = path.join(work, `seg${k}.wav`);
+    const txt = items[k].text || (scenes[items[k].i] && scenes[items[k].i].head) || '';
+    try { await edgeTts(txt, f); } catch (e) { console.error('edge tts fail', items[k].i, e.message); }
+    byIdx[items[k].i] = applySpeed(f);
   }
-  return { segs, engine: 'edge-fallback' };
+  return { byIdx, engine: 'edge-fallback' };
+}
+
+/* ---------- 3b. music: a free-licensed news sting plus a very quiet bed ---------- */
+// NewsSting by Kevin MacLeod (incompetech.com), CC BY 3.0, fetched from Wikimedia Commons.
+// MUSIC_FILE overrides with a local copy; MUSIC_URL overrides the source. Music never blocks a build.
+const MUSIC_URL = process.env.MUSIC_URL || 'https://upload.wikimedia.org/wikipedia/commons/7/7a/NewsSting_%28ISRC_USUAN1100361%29.mp3';
+const STING_D = 2.6;      // seconds of sting over the intro card
+const BED_VOL = 0.12;    // bed level under the voice (about -40 dB mean, almost inaudible)
+async function getMusic(out) {
+  try {
+    if (process.env.MUSIC_FILE && fs.existsSync(process.env.MUSIC_FILE)) { fs.copyFileSync(process.env.MUSIC_FILE, out); return probe(out) > 2; }
+    const r = await fetch(MUSIC_URL, { headers: { 'user-agent': 'td-arabi-brief/1.0' } });
+    if (!r.ok) throw new Error('music ' + r.status);
+    fs.writeFileSync(out, Buffer.from(await r.arrayBuffer()));
+    return probe(out) > 2;
+  } catch (e) { console.error('music skipped', String(e).slice(0, 140)); return false; }
 }
 
 /* ---------- 4. visuals ---------- */
@@ -267,7 +290,10 @@ ${bars(n, n)}<div class="center"><div class="big">الخبر كامل<br>على 
 const picked = await pickStories();
 console.error('stories', picked.length);
 if (picked.length < (WEEKLY ? 4 : 2)) { console.log(JSON.stringify({ ok: false, skipped: 'not enough stories', count: picked.length })); process.exit(0); }
-const script = await writeScript(picked);
+const written = await writeScript(picked);
+const script = written.stories;
+const CTA = written.cta || process.env.BRIEF_CTA || '';
+console.error('cta', CTA);
 script.forEach((s, i) => console.error('vo' + i, s.vo));
 const scenes = picked.map((p, i) => {
   const s = script[i] || {};
@@ -279,19 +305,21 @@ const scenes = picked.map((p, i) => {
     bullets: bullets.length ? bullets : [short(p.desc, 50), 'التفاصيل على الموقع'],
     cap: s.cap && words(s.cap) <= 8 ? s.cap : 'الخبر كامل على td-arabi.com', vo: s.vo || '', img: p.imgData || '' };
 });
-const narr = await narration(scenes, path.join(work, 'narration.wav'));
+const narr = await narration(scenes, path.join(work, 'narration.wav'), CTA);
 fs.writeFileSync(path.join(work, 'script.json'), JSON.stringify({ engine: narr.engine, scenes }, null, 1));
 
 const stills = [], clips = [];
-const intro = path.join(work, 'intro.png'); render(introHtml(scenes.length), intro); stills.push([intro, 2.2]); clips.push([null, 2.2]);
+const intro = path.join(work, 'intro.png'); render(introHtml(scenes.length), intro); stills.push([intro, STING_D]); clips.push([null, STING_D]);
 for (let i = 0; i < scenes.length; i++) {
-  const seg = narr.segs[i];
+  const seg = narr.byIdx[i];
   const d = (fs.existsSync(seg) && probe(seg) > 0.8) ? probe(seg) : 6;
   const a = path.join(work, `a${i}.png`), b = path.join(work, `b${i}.png`);
   render(sceneA(scenes[i], i, scenes.length), a); render(sceneB(scenes[i], i, scenes.length), b);
   stills.push([a, d / 2], [b, d / 2]); clips.push([seg, d]);
 }
-const outro = path.join(work, 'outro.png'); render(outroHtml(scenes.length), outro); stills.push([outro, 2.2]); clips.push([null, 2.2]);
+const ctaSeg = CTA ? narr.byIdx[scenes.length] : null;
+const outroD = (ctaSeg && fs.existsSync(ctaSeg) && probe(ctaSeg) > 0.8) ? probe(ctaSeg) : 2.6;
+const outro = path.join(work, 'outro.png'); render(outroHtml(scenes.length), outro); stills.push([outro, outroD]); clips.push([ctaSeg, outroD]);
 
 const list = path.join(work, 'vlist.txt');
 fs.writeFileSync(list, stills.map(([p, t]) => `file '${p}'\nduration ${t.toFixed(3)}`).join('\n') + `\nfile '${stills[stills.length - 1][0]}'\n`);
@@ -312,10 +340,21 @@ fs.writeFileSync(alist, alines.join('\n'));
 const voice = path.join(work, 'voice.wav');
 ff(['-f', 'concat', '-safe', '0', '-i', alist, '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', voice]);
 const vt = probe(silent);
+const mus = path.join(work, 'music.mp3');
+const hasMusic = await getMusic(mus);
+console.error('music', hasMusic ? 'yes' : 'no');
 fs.mkdirSync(dir, { recursive: true });
 const outMp4 = path.join(dir, 'news.mp4');
-ff(['-i', silent, '-i', voice, '-filter_complex',
-  `[0:v]fade=t=in:d=0.3,fade=t=out:st=${(vt - 0.5).toFixed(2)}:d=0.5[v];[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=0:${vt.toFixed(2)}[a]`,
+const vf = `[0:v]fade=t=in:d=0.3,fade=t=out:st=${(vt - 0.5).toFixed(2)}:d=0.5[v]`;
+const af = [`[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=0:${vt.toFixed(2)}[vox]`];
+const mixIn = ['-i', silent, '-i', voice];
+if (hasMusic) {
+  mixIn.push('-stream_loop', '-1', '-i', mus, '-i', mus);
+  af.push(`[2:a]volume=${BED_VOL},afade=t=in:st=0:d=1.4,afade=t=out:st=${Math.max(0, vt - 1.8).toFixed(2)}:d=1.8,atrim=0:${vt.toFixed(2)}[bed]`);
+  af.push(`[3:a]atrim=0:${STING_D.toFixed(2)},volume=0.9,afade=t=out:st=${(STING_D - 0.6).toFixed(2)}:d=0.6[sting]`);
+  af.push('[vox][bed][sting]amix=inputs=3:duration=first:normalize=0[a]');
+} else af.push('[vox]anull[a]');
+ff([...mixIn, '-filter_complex', [vf, ...af].join(';'),
   '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p',
   '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', vt.toFixed(2), outMp4]);
 ff(['-i', outMp4, '-ss', '2', '-frames:v', '1', path.join(dir, 'thumb.jpg')]);
@@ -336,7 +375,7 @@ h1{font-size:88px;font-weight:800;line-height:1.35}.f{display:flex;justify-conte
   ff(['-i', path.join(work, 'cover.png'), '-q:v', '3', path.join(dir, 'cover.jpg')]);
 } catch (e) { console.error('cover failed', String(e).slice(0, 160)); }
 
-const caption = `${WEEKLY ? 'حصاد الأسبوع' : 'موجز الليلة'} 🎧 ${AR_DIGITS(scenes.length)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية`;
+const caption = `${WEEKLY ? 'حصاد الأسبوع' : 'موجز الليلة'} 🎧 ${AR_DIGITS(scenes.length)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية\n\nموسيقى: NewsSting – Kevin MacLeod (incompetech.com) CC BY 3.0`;
 fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({
   date: today, kind: KIND, duration: vt, engine: narr.engine, style: 'kinetic-brief',
   caption, stories: scenes.map(s => ({ url: s.url, title: s.head, sec: s.sec })),

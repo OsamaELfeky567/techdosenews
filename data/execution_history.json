@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-02T09:57:10.778Z",
+    "status": "published",
+    "title": "تفاصيل غير مؤكدة حول ترقيات الإحصائيات الدائمة في لعبة جي تي إيه 6",
+    "errors": [
+      "thin body 223w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T09:43:11.780Z",
     "status": "published",
     "title": "إتاحة نماذج DeepSeek على شرائح هواوي عبر كود مفتوح المصدر",
@@ -540,13 +550,6 @@
   },
   {
     "at": "2026-11-30T18:29:06.316Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-30T17:29:03.990Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

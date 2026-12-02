@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-02T03:43:05.261Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 223w < 280",
+      "thin body 222w < 280",
+      "thin body 257w < 280",
+      "thin body 235w < 280",
+      "thin body 256w < 280"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-02T03:01:06.522Z",
     "status": "published",
     "title": "دليل العثور على الدب الأسود الفريد في عالم لعبة جي تي إيه 6 الجديد",
@@ -520,18 +533,6 @@
       "thin body 208w < 280",
       "thin body 242w < 280",
       "thin body 235w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-30T03:28:15.886Z",
-    "status": "published",
-    "title": "بيان مرتقب لخبراء التشفير وسط تكهنات حول الذكاء الاصطناعي",
-    "errors": [
-      "thin body 238w < 280",
-      "thin body 218w < 280",
-      "thin body 181w < 280",
-      "thin body 254w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

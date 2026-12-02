@@ -1,0 +1,40 @@
+name: Nightly brief (test build)
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        required: true
+        default: evening
+      date:
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install deps
+        run: |
+          npm i --no-save @google/genai@latest
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q edge-tts
+      - name: Build brief
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          VIDEO_DATE: ${{ inputs.date }}
+          CHROME: google-chrome
+        run: |
+          node scripts/nightly-brief.mjs --kind "${{ inputs.kind }}" --out /tmp/vid | tee /tmp/brief.json
+          cat /tmp/brief.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brief
+          path: /tmp/vid

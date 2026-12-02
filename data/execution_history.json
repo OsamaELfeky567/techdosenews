@@ -1,11 +1,11 @@
 [
   {
-    "at": "2026-12-02T12:44:58.303Z",
+    "at": "2026-12-02T12:43:03.363Z",
     "status": "published",
     "title": "حيرة في معهد كلاي حول أحقية جائزة المليون دولار بعد حل لغز رياضي بالذكاء الاصطناعي",
     "errors": [
-      "thin body 225w < 280",
-      "thin body 221w < 280"
+      "thin body 250w < 280",
+      "thin body 217w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   },
@@ -576,6 +576,16 @@
     "errors": [
       "thin body 273w < 280",
       "thin body 268w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-02T12:44:58.303Z",
+    "status": "published",
+    "title": "حيرة في معهد كلاي حول أحقية جائزة المليون دولار بعد حل لغز رياضي بالذكاء الاصطناعي",
+    "errors": [
+      "thin body 225w < 280",
+      "thin body 221w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

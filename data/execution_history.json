@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-02T19:43:09.031Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 197w < 280",
+      "thin body 211w < 280",
+      "thin body 192w < 280",
+      "thin body 240w < 280"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-02T19:15:12.554Z",
     "status": "published",
     "title": "تفاصيل مبيعات لعبة جي تي إيه 6 القياسية رغم غياب الأقراص المادية",
@@ -582,16 +594,6 @@
     "status": "published",
     "title": "اكتشاف خلل تقني جديد يتيح منظور الشخص الأول في لعبة جي تي إيه 6",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-01T14:57:06.772Z",
-    "status": "published",
-    "title": "صانع ألعاب شهير يفكر في التوقف عن لعبة جي تي إيه 6 بسبب سلوك السائقين",
-    "errors": [
-      "thin body 220w < 280",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

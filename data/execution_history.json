@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-02T13:15:08.200Z",
+    "status": "published",
+    "title": "شركة ناشئة تجمع تمويلا ضخما لتكييف مواقع الإنترنت مع وكلاء الذكاء الاصطناعي",
+    "errors": [
+      "thin body 259w < 280",
+      "thin body 275w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T12:43:03.363Z",
     "status": "published",
     "title": "حيرة في معهد كلاي حول أحقية جائزة المليون دولار بعد حل لغز رياضي بالذكاء الاصطناعي",
@@ -566,26 +576,6 @@
     "title": "مراقبة الطيور تصبح نشاطا واسع الانتشار بين لاعبي لعبة جي تي إيه 6",
     "errors": [
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-01T01:29:03.552Z",
-    "status": "published",
-    "title": "تحديث لعبة جي تي إيه 6 الجديد قد يعطل خدعة معدل الإطارات على أجهزة إكس بوكس",
-    "errors": [
-      "thin body 273w < 280",
-      "thin body 268w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T12:44:58.303Z",
-    "status": "published",
-    "title": "حيرة في معهد كلاي حول أحقية جائزة المليون دولار بعد حل لغز رياضي بالذكاء الاصطناعي",
-    "errors": [
-      "thin body 225w < 280",
-      "thin body 221w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

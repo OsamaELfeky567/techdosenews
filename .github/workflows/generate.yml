@@ -69,7 +69,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data news category phones compare stories index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
+          git add data news category phones compare index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
+          [ -d stories ] && git add stories || true
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "auto: publish article [bot]"
           # Two publishing runs can push at once. On a conflict, union-merge the
@@ -83,7 +84,8 @@ jobs:
               node scripts/build-site.mjs --all
               node tools/generate-rss.mjs
             fi
-            git add data news category phones compare stories index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
+            git add data news category phones compare index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
+          [ -d stories ] && git add stories || true
             if git diff --cached --name-only -z | xargs -0 grep -l '^<<<<<<<' 2>/dev/null; then
               echo "conflict markers left - aborting merge"
               git merge --abort || true

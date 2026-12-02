@@ -157,6 +157,8 @@ function related(a, n = 5) {
   return [...same, ...rest].slice(0, n);
 }
 
+let cleanBudget = Number(process.env.CLEAN_BUDGET || 60); // text-light Discover images are capped per build so a full --all run stays inside the workflow timeout
+
 function articlePage(a) {
   const u = url(a);
   const title = a.title.trim();
@@ -177,7 +179,7 @@ function articlePage(a) {
 
   // Text-light Discover image: photo + small logo, no headline text (og:image stays the branded card).
   let cleanImg = null;
-  if (realHero && !isWatermarked(a.image)) { const cOut = path.join(OUT, a.path.replace(/^\//, ''), 'og-clean.jpg'); if (ensureCleanCard(cOut, a.category, a.image)) cleanImg = u + 'og-clean.jpg'; }
+  if (cleanBudget > 0 && realHero && !isWatermarked(a.image)) { const cOut = path.join(OUT, a.path.replace(/^\//, ''), 'og-clean.jpg'); const had = fs.existsSync(cOut); if (ensureCleanCard(cOut, a.category, a.image)) { cleanImg = u + 'og-clean.jpg'; if (!had) cleanBudget--; } }
   const published = isoClean(a.date);
   const modified = isoClean(a.modified || a.date);
   const hasDims = cardOk || (a.image_w && a.image_h);

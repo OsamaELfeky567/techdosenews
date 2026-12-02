@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-02T16:15:12.454Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 251w < 280"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-02T15:43:07.951Z",
     "status": "published",
     "title": "حملة حقوقية مكثفة من تايك تو لإيقاف مشاريع نقل لعبة جي تي إيه 6 إلى الحواسيب",
@@ -570,26 +579,5 @@
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-01T07:57:04.755Z",
-    "status": "published",
-    "title": "المصرية للاتصالات تحجب خاصية التجديد المبكر لباقة الإنترنت الأرضي",
-    "errors": [
-      "thin body 218w < 280",
-      "thin body 236w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T15:45:35.750Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 196w < 280",
-      "thin body 237w < 280",
-      "thin body 213w < 280"
-    ],
-    "provider": ""
   }
 ]

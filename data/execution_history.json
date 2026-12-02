@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-02T10:57:11.082Z",
+    "status": "published",
+    "title": "تحديث نظام أندرويد الجديد يضيف مزايا تنبيه متقدمة لهواتف بكسل برو",
+    "errors": [
+      "thin body 263w < 280",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 400 {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\""
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T10:15:06.270Z",
     "status": "published",
     "title": "سامسونج تبدأ في إرسال تحديث One UI 9.0 لهواتف Galaxy M34 وF34",
@@ -549,13 +562,6 @@
   },
   {
     "at": "2026-11-30T20:29:03.628Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-30T19:29:04.868Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

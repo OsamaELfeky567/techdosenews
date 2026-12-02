@@ -216,9 +216,9 @@ async function narration(scenes, outWav) {
 
 /* ---------- 4. visuals ---------- */
 const CSS = `<meta charset="utf-8"><style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}
-body{font-family:'Noto Sans Arabic','Noto Naskh Arabic',sans-serif;direction:rtl;background:#080d18;color:#fff;position:relative}
+body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;background:#080d18;color:#fff;position:relative}
 .glow{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(220px);opacity:.30}
 .g1{background:#f97316;top:-520px;right:-420px}.g2{background:#1d4ed8;bottom:-620px;left:-460px;opacity:.35}
 .vig{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,transparent 30%,#050912 100%)}
@@ -318,7 +318,7 @@ ff(['-i', outMp4, '-ss', '2', '-frames:v', '1', path.join(dir, 'thumb.jpg')]);
 try {
   const s0 = scenes[0];
   const ch = `<meta charset=utf-8><style>*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}
-body{font-family:'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;background:radial-gradient(circle at 80% 20%,#f9731655,transparent 45%),linear-gradient(160deg,#080d18,#12213f 60%,#080d18);position:relative}
+body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;background:radial-gradient(circle at 80% 20%,#f9731655,transparent 45%),linear-gradient(160deg,#080d18,#12213f 60%,#080d18);position:relative}
 .bar{position:absolute;right:0;top:240px;bottom:240px;width:26px;background:#f97316}
 .in{position:absolute;left:0;right:0;top:240px;bottom:240px;padding:100px;display:flex;flex-direction:column}
 .top{display:flex;justify-content:space-between;font-size:50px;font-weight:800}.top span{color:#38bdf8}

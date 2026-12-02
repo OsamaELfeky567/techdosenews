@@ -1,9 +1,15 @@
 [
   {
-    "at": "2026-12-02T11:00:08.804Z",
+    "at": "2026-12-02T10:57:11.082Z",
     "status": "published",
-    "title": "تراجع إيرادات متجر ستيم لأول مرة في شهر نوفمبر بسبب لعبة جي تي إيه 6",
-    "errors": [],
+    "title": "تحديث نظام أندرويد الجديد يضيف مزايا تنبيه متقدمة لهواتف بكسل برو",
+    "errors": [
+      "thin body 263w < 280",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 400 {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\""
+    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   },
   {
@@ -560,5 +566,12 @@
     "title": "",
     "errors": [],
     "provider": ""
+  },
+  {
+    "at": "2026-12-02T11:00:08.804Z",
+    "status": "published",
+    "title": "تراجع إيرادات متجر ستيم لأول مرة في شهر نوفمبر بسبب لعبة جي تي إيه 6",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

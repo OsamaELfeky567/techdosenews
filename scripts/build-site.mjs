@@ -4,7 +4,7 @@
 //   sitemap.xml (index), sitemap-pages.xml, sitemap-articles.xml, news-sitemap.xml (last 48 h only)
 //   data/articles/url-map.json and entry.path / entry.techdose_link in index.json
 // Usage: node scripts/build-site.mjs [--all] [--sitemaps-only] [--out DIR]
-import { ensureCard, ensureCleanCard, isWatermarked } from './lib/og-card.mjs';
+import { ensureCard, ensureCleanCard, isWatermarked, lastCleanStatus, binAvailable } from './lib/og-card.mjs';
 import fs from 'fs';
 import path from 'path';
 import { slugify, shortId, articlePath } from './lib/urls.mjs';
@@ -157,7 +157,8 @@ function related(a, n = 5) {
   return [...same, ...rest].slice(0, n);
 }
 
-let cleanBudget = Number(process.env.CLEAN_BUDGET || 60); // text-light Discover images are capped per build so a full --all run stays inside the workflow timeout
+let cleanBudget = Number(process.env.CLEAN_BUDGET || 120); // text-light Discover images are capped per build so a full --all run stays inside the workflow timeout
+const cleanStats = {};
 
 function articlePage(a) {
   const u = url(a);
@@ -179,7 +180,7 @@ function articlePage(a) {
 
   // Text-light Discover image: photo + small logo, no headline text (og:image stays the branded card).
   let cleanImg = null;
-  if (cleanBudget > 0 && realHero && !isWatermarked(a.image)) { const cOut = path.join(OUT, a.path.replace(/^\//, ''), 'og-clean.jpg'); const had = fs.existsSync(cOut); if (ensureCleanCard(cOut, a.category, a.image)) { cleanImg = u + 'og-clean.jpg'; if (!had) cleanBudget--; } }
+  if (cleanBudget > 0 && realHero && !isWatermarked(a.image)) { const cOut = path.join(OUT, a.path.replace(/^\//, ''), 'og-clean.jpg'); const had = fs.existsSync(cOut); if (ensureCleanCard(cOut, a.category, a.image)) { cleanImg = u + 'og-clean.jpg'; if (!had) cleanBudget--; } cleanStats[lastCleanStatus] = (cleanStats[lastCleanStatus] || 0) + 1; }
   const published = isoClean(a.date);
   const modified = isoClean(a.modified || a.date);
   const hasDims = cardOk || (a.image_w && a.image_h);
@@ -337,6 +338,7 @@ if (!SITEMAPS_ONLY) {
     for (let p = 1; p <= cp; p++) write(p === 1 ? `category/${c}/index.html` : `category/${c}/page/${p}/index.html`, hubPage(items.slice((p - 1) * PER, p * PER), p, cp, c));
   }
   console.log(`pages: ${n} article pages written, ${pages} hub pages, ${hubCats().length} category hubs`);
+  if (OUT === '.') { try { fs.writeFileSync('data/articles/clean-report.json', JSON.stringify({ at: new Date().toISOString(), stats: cleanStats, chrome: binAvailable('google-chrome'), convert: binAvailable('convert'), magick: binAvailable('magick'), curl: binAvailable('curl') }, null, 1)); } catch (e) {} }
 }
 
 // ---------- sitemaps ----------

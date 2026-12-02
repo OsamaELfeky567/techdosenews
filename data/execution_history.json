@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-02T11:29:09.002Z",
+    "status": "published",
+    "title": "فيفو تعلن رسميا عن هاتف V80 FE ببطارية ضخمة وكاميرا بدقة 50 ميجابكسل",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin body 273w < 280",
+      "thin body 215w < 280",
+      "thin body 195w < 280",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-02T10:57:11.082Z",
     "status": "published",
     "title": "تحديث نظام أندرويد الجديد يضيف مزايا تنبيه متقدمة لهواتف بكسل برو",
@@ -559,19 +572,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-11-30T20:29:03.628Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-02T11:00:08.804Z",
-    "status": "published",
-    "title": "تراجع إيرادات متجر ستيم لأول مرة في شهر نوفمبر بسبب لعبة جي تي إيه 6",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

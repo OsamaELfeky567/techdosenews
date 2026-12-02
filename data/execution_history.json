@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-02T05:57:05.543Z",
+    "status": "published",
+    "title": "دليل إتمام مهمة ذا فاينل فلاش في لعبة جي تي إيه 6 للحصول على ترقية التحمل",
+    "errors": [
+      "thin body 260w < 280",
+      "thin body 235w < 280",
+      "thin body 245w < 280",
+      "thin body 222w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T05:29:05.103Z",
     "status": "published",
     "title": "بدء تشغيل أول شاحنة كهربائية مزودة بتقنية تبديل البطاريات في أمريكا",
@@ -516,14 +528,5 @@
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-11-30T08:29:05.601Z",
-    "status": "published",
-    "title": "عقوبات محتملة تمنع بيع هواتف سامسونج الجديدة في أمريكا بسبب براءة اختراع",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

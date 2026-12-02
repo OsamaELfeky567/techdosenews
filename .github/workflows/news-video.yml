@@ -61,15 +61,10 @@ jobs:
           if [ "$KIND" = midday ]; then export MUSIC_FILE=/tmp/news-intro.mp3; fi
           # The narrated nightly brief replaces the music-only compiled video. If the brief fails
           # for any reason, fall back to the old card video so the slot is never empty.
+          # The narrated brief is the evening slot. There is no music-only fallback: if it cannot be
+          # built properly, nothing is posted for that slot (his call, 2 Dec).
           if [ "$KIND" = evening ] || [ "$KIND" = weekly ]; then
-            if node scripts/nightly-brief.mjs --kind "$KIND" --out /tmp/vid > /tmp/vid.json 2>/tmp/brief.err; then
-              jq -e '.ok == true' /tmp/vid.json || echo 'brief returned ok=false'
-            else
-              echo 'brief failed, falling back to card video'; tail -20 /tmp/brief.err
-            fi
-            if ! jq -e '.ok == true' /tmp/vid.json >/dev/null 2>&1; then
-              node scripts/news-video.mjs --kind evening --out /tmp/vid | tee /tmp/vid.json
-            fi
+            node scripts/nightly-brief.mjs --kind "$KIND" --out /tmp/vid | tee /tmp/vid.json
           else
             node scripts/news-video.mjs --kind "$KIND" --out /tmp/vid | tee /tmp/vid.json
           fi

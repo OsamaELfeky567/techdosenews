@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-02T11:57:08.062Z",
+    "status": "published",
+    "title": "نقاشات حول موثوقية الذكاء الاصطناعي الطبي واعتماد المستشفيات",
+    "errors": [
+      "thin body 238w < 280",
+      "thin body 211w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T11:29:09.002Z",
     "status": "published",
     "title": "فيفو تعلن رسميا عن هاتف V80 FE ببطارية ضخمة وكاميرا بدقة 50 ميجابكسل",
@@ -561,13 +571,6 @@
   },
   {
     "at": "2026-11-30T22:29:05.869Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-30T21:29:08.131Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-02T18:01:08.535Z",
+    "status": "published",
+    "title": "الاعلان عن ناشر جديد وتحديد موعد للعبة ستيت أوف ديكي 3",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "thin body 274w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T17:43:14.295Z",
     "status": "ai_failed",
     "title": "",
@@ -578,16 +590,6 @@
     "status": "published",
     "title": "إصدار تحديثات طارئة لمعالجة مشاكل لعبة جي تي إيه 6 على أجهزة الألعاب",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-01T12:57:07.403Z",
-    "status": "published",
-    "title": "تسريبات جديدة تكشف عن تقارب مواصفات هاتف آبل آي فون ثمانية عشر مع النسخة الأرخص",
-    "errors": [
-      "thin body 267w < 280",
-      "thin body 271w < 280"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

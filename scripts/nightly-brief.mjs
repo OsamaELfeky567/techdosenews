@@ -103,7 +103,7 @@ const PROMPT = (stories, weekly) => `أنت محرر نشرة تقنية عرب�
 - "head": عنوان قصير جداً للشاشة (٥ إلى ٨ كلمات)، فصحى، بلا تشكيل، بلا علامات ترقيم. العنوان نفسه يبقى بالعربية الفصحى، وأسماء الألعاب والمنتجات والشركات والأجهزة فقط تُكتب داخل العنوان بالإنجليزية الأصلية كما هي معروفة عالمياً (كلمة إلى ثلاث كلمات، وليس العنوان كله) (مثال: GTA 6، State of Decay 3، Apple Music Replay، DeepSeek، iPhone)، وليس بالحروف العربية. إذا ظهر اسم الشركة أو المنتج في رابط الخبر بالإنجليزية فاكتبه كما هو في الرابط بالضبط.
 - "bullets": جملتان قصيرتان للشاشة (٤ إلى ٧ كلمات لكل واحدة)، فصحى، بلا تشكيل.
 - "cap": سطر ختامي قصير للشاشة (٤ إلى ٦ كلمات)، بلا تشكيل.
-- "vo": تعليق صوتي من جملتين، فصحى، مشكّل تشكيلاً كاملاً (كل الحركات: فتحة، ضمة، كسرة، سكون، شدة، تنوين). أسماء الشركات والمنتجات والألعاب والأعلام والمصطلحات التقنية تُكتب داخل هذا النص بالحروف الإنجليزية اللاتينية كما تُعرف عالمياً (مثال: OpenAI، Elon Musk، GTA 6، State of Decay 3، Apple Music، iPhone)، لأن محرك الصوت ينطقها بالإنجليزية بشكل صحيح، وباقي الجملة يبقى عربياً مشكّلاً. لا تكتب الأرقام بالحروف إذا كانت جزءاً من اسم لاتيني (اكتب GTA 6 لا جي تي إيه ستة)، وأي رقم آخر اكتبه بالحروف العربية (مثال: ثمانية وتسعون ألفاً). لا تكتب رموزاً أو إيموجي.
+- "vo": تعليق صوتي من جملتين قصيرتين لا يزيد عن ٢٢ كلمة إجمالاً (وإلا سيُقصّ)، فصحى، مشكّل تشكيلاً كاملاً (كل الحركات: فتحة، ضمة، كسرة، سكون، شدة، تنوين). أسماء الشركات والمنتجات والألعاب والأعلام والمصطلحات التقنية تُكتب داخل هذا النص بالحروف الإنجليزية اللاتينية كما تُعرف عالمياً (مثال: OpenAI، Elon Musk، GTA 6، State of Decay 3، Apple Music، iPhone)، لأن محرك الصوت ينطقها بالإنجليزية بشكل صحيح، وباقي الجملة يبقى عربياً مشكّلاً. لا تكتب الأرقام بالحروف إذا كانت جزءاً من اسم لاتيني (اكتب GTA 6 لا جي تي إيه ستة)، وأي رقم آخر اكتبه بالحروف العربية (مثال: ثمانية وتسعون ألفاً). لا تكتب رموزاً أو إيموجي.
 - "sec": تصنيف الخبر بكلمتين.
 وأخرج أيضاً مفتاح "cta": جملة ختامية واحدة تُقرأ بعد آخر خبر (١٠ إلى ١٤ كلمة)، فصحى مشكّلة تشكيلاً كاملاً، تدعو المستمع بلغة طبيعية غير إعلانية إلى قراءة الخبر كاملاً على موقع td-arabi.com والانضمام لقناة تليجرام t.me/td_arabi، مع كتابة أسماء المواقع بالحروف اللاتينية.
 أعد JSON فقط بالشكل: {"cta":"","stories":[{"sec":"","head":"","bullets":["",""],"cap":"","vo":""}]}
@@ -295,6 +295,13 @@ const script = written.stories;
 const CTA = written.cta || process.env.BRIEF_CTA || '';
 console.error('cta', CTA);
 script.forEach((s, i) => console.error('vo' + i, s.vo));
+// keep every narration line inside the ~14 second budget even when the model overshoots
+const trimVo = t => {
+  const parts = String(t || '').split(/(?<=[.؟!])\s+/).filter(Boolean);
+  let out = '';
+  for (const p of parts) { const next = (out ? out + ' ' : '') + p; if (out && next.trim().split(/\s+/).length > 30) break; out = next; }
+  return out || String(t || '');
+};
 const scenes = picked.map((p, i) => {
   const s = script[i] || {};
   const words = t => String(t || '').trim().split(/\s+/).filter(Boolean).length;
@@ -303,7 +310,7 @@ const scenes = picked.map((p, i) => {
   const bullets = (s.bullets || []).filter(b => b && words(b) >= 2 && words(b) <= 10).slice(0, 2);
   return { url: p.url, sec: s.sec || p.section, head: okHead ? s.head : short(p.title, 60),
     bullets: bullets.length ? bullets : [short(p.desc, 50), 'التفاصيل على الموقع'],
-    cap: s.cap && words(s.cap) <= 8 ? s.cap : 'الخبر كامل على td-arabi.com', vo: s.vo || '', img: p.imgData || '' };
+    cap: s.cap && words(s.cap) <= 8 ? s.cap : 'الخبر كامل على td-arabi.com', vo: trimVo(s.vo || ''), img: p.imgData || '' };
 });
 const narr = await narration(scenes, path.join(work, 'narration.wav'), CTA);
 fs.writeFileSync(path.join(work, 'script.json'), JSON.stringify({ engine: narr.engine, scenes }, null, 1));
@@ -324,7 +331,8 @@ const outro = path.join(work, 'outro.png'); render(outroHtml(scenes.length), out
 const list = path.join(work, 'vlist.txt');
 fs.writeFileSync(list, stills.map(([p, t]) => `file '${p}'\nduration ${t.toFixed(3)}`).join('\n') + `\nfile '${stills[stills.length - 1][0]}'\n`);
 const silent = path.join(work, 'silent.mp4');
-ff(['-f', 'concat', '-safe', '0', '-i', list, '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', silent]);
+const totalDur = stills.reduce((a, [, t]) => a + t, 0);
+ff(['-f', 'concat', '-safe', '0', '-i', list, '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-t', totalDur.toFixed(3), silent]);
 const alist = path.join(work, 'alist.txt'); const alines = [];
 for (let i = 0; i < clips.length; i++) {
   const [seg, d] = clips[i];

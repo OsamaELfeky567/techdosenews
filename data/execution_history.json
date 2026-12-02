@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-02T02:57:06.263Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-02T02:29:13.085Z",
     "status": "published",
     "title": "جوجل تبدأ إطلاق تحديث نظام وير أو إس سبعة وواحد للساعات الذكية",
@@ -531,13 +538,6 @@
       "thin body 271w < 280",
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-11-30T01:43:06.305Z",
-    "status": "published",
-    "title": "أبرز عروض حواسيب الألعاب المحمولة المزودة ببطاقات رسومية حديثة",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

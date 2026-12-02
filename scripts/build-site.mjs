@@ -180,7 +180,7 @@ function articlePage(a) {
   const imgW = cardOk ? 1200 : a.image_w, imgH = cardOk ? 630 : a.image_h;
   const author = { '@type': site.author_type || 'Organization', name: site.author_name, url: site.author_url };
   const ld = {
-    '@context': 'https://schema.org', '@type': 'NewsArticle', headline: title.slice(0, 110), description: desc, image: [img],
+    '@context': 'https://schema.org', '@type': 'NewsArticle', headline: title.slice(0, 110), description: desc, image: realHero ? [a.image, img] : [img],
     datePublished: published, dateModified: modified, author: [author], inLanguage: 'ar', isAccessibleForFree: true,
     articleSection: catLabel(a.category), keywords: (a.tags || []).join(', '),
     publisher: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url } },

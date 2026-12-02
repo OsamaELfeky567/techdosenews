@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   media:
@@ -76,6 +76,15 @@ jobs:
           jq -e '.ok == true' /tmp/vid.json
           [ "$(jq -r .date /tmp/vid.json)" = "$D" ]
           ls -l /tmp/vid/$D/$KIND
+      - name: Update the /videos library
+        if: always()
+        run: |
+          if [ ! -f /tmp/vid/$D/$KIND/meta.json ]; then echo 'no meta, skipping library'; exit 0; fi
+          node scripts/videos-library.mjs --meta /tmp/vid/$D/$KIND/meta.json
+          git config user.name "td-bot"; git config user.email "td-bot@td-arabi.com"
+          git add data/videos.json videos
+          git diff --cached --quiet || git commit -q -m "videos: add $D $KIND page and library entry"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break || sleep 6; done
       - name: Upload and post (via worker)
         run: |
           V=/tmp/vid/$D/$KIND

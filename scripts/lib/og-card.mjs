@@ -73,7 +73,7 @@ export function ensureCard(out, title, category, imgUrl) {
   const r = spawnSync(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--window-size=1200,630', '--virtual-time-budget=6000', '--screenshot=' + tmpPng, 'file://' + tmp], { encoding: 'utf8', timeout: 60000 });
   fs.rmSync(tmp, { force: true });
   let ok = r.status === 0 && fs.existsSync(tmpPng) && fs.statSync(tmpPng).size > 5000;
-  if (ok) { const c = spawnSync('convert', [tmpPng, '-quality', '85', '-sampling-factor', '4:2:0', out], { timeout: 30000 }); ok = c.status === 0 && fs.existsSync(out) && fs.statSync(out).size > 5000; }
+  if (ok) ok = toJpeg(tmpPng, out);
   fs.rmSync(tmpPng, { force: true });
   if (!ok) fs.rmSync(out, { force: true });
   return ok;
@@ -98,21 +98,49 @@ html{width:1200px;height:630px;overflow:hidden}body{position:absolute;left:0;top
 
 // Renders the article photo under a light brand tint with only the small logo: no headline, no chips.
 // Used for Discover / structured data only; the social og:image stays the branded card.
+export let lastCleanStatus = '';
+
+export function binAvailable(name) { const r = spawnSync(name, ['--version'], { encoding: 'utf8' }); return r.status === 0; }
+
+function toJpeg(png, out) {
+  const tries = ['convert', 'magick'];
+  for (let i = 0; i < tries.length; i++) { const c = spawnSync(tries[i], [png, '-quality', '85', '-sampling-factor', '4:2:0', out], { timeout: 30000 }); if (c.status === 0 && fs.existsSync(out) && fs.statSync(out).size > 5000) return true; }
+  fs.rmSync(out, { force: true });
+  return false;
+}
+
+// Text-light Discover image: the article photo at 1200x630, a light navy tint, and the small TD logo.
+// Rendered with ImageMagick (fast, no fonts); headless Chrome is only a fallback when IM is missing.
 export function ensureCleanCard(out, category, imgUrl) {
-  if (fs.existsSync(out) && fs.statSync(out).size > 5000) return true;
-  const bgData = WM.test(imgUrl || '') ? null : fetchBg(imgUrl);
-  if (!bgData) return false;
-  if (chrome === undefined) chrome = findChrome();
-  if (!chrome) return false;
-  const tmpPng = path.join(os.tmpdir(), 'ogclean-' + process.pid + '-' + Date.now() + '.png');
-  const tmp = path.join(os.tmpdir(), 'ogclean-' + process.pid + '-' + Date.now() + '.html');
-  fs.writeFileSync(tmp, cleanHtml(category, bgData));
+  if (fs.existsSync(out) && fs.statSync(out).size > 5000) { lastCleanStatus = 'exists'; return true; }
+  if (WM.test(imgUrl || '')) { lastCleanStatus = 'no-photo'; return false; }
+  const src = path.join(os.tmpdir(), 'ogclean-src-' + process.pid + '-' + Date.now() + '.img');
+  const dl = spawnSync('curl', ['-sL', '-m', '25', '-A', 'Mozilla/5.0', '-e', 'https://td-arabi.com/', '-o', src, imgUrl], { timeout: 40000 });
+  if (dl.status !== 0 || !fs.existsSync(src) || fs.statSync(src).size < 5000) { fs.rmSync(src, { force: true }); lastCleanStatus = 'no-photo'; return false; }
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  const r = spawnSync(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--window-size=1200,630', '--virtual-time-budget=6000', '--screenshot=' + tmpPng, 'file://' + tmp], { encoding: 'utf8', timeout: 60000 });
-  fs.rmSync(tmp, { force: true });
-  let ok = r.status === 0 && fs.existsSync(tmpPng) && fs.statSync(tmpPng).size > 5000;
-  if (ok) { const c = spawnSync('convert', [tmpPng, '-quality', '85', '-sampling-factor', '4:2:0', out], { timeout: 30000 }); ok = c.status === 0 && fs.existsSync(out) && fs.statSync(out).size > 5000; }
-  fs.rmSync(tmpPng, { force: true });
-  if (!ok) fs.rmSync(out, { force: true });
-  return ok;
+  const logo = path.join(process.cwd(), 'img', 'td-logo.png');
+  const args = [src, '-resize', '1200x630^', '-gravity', 'center', '-extent', '1200x630', '-fill', '#0b1530', '-colorize', '12%'];
+  if (fs.existsSync(logo)) args.push('(', logo, '-trim', '+repage', '-resize', 'x80', ')', '-gravity', 'southeast', '-geometry', '+36+28', '-composite');
+  args.push('-quality', '85', out);
+  const bins = ['convert', 'magick'];
+  let ok = false;
+  for (let i = 0; i < bins.length && !ok; i++) { const c = spawnSync(bins[i], args, { timeout: 60000 }); ok = c.status === 0 && fs.existsSync(out) && fs.statSync(out).size > 5000; }
+  fs.rmSync(src, { force: true });
+  if (!ok) { // fallback: render the HTML version with headless Chrome
+    if (chrome === undefined) chrome = findChrome();
+    if (!chrome) { fs.rmSync(out, { force: true }); lastCleanStatus = 'no-chrome'; return false; }
+    const bgData = fetchBg(imgUrl);
+    if (!bgData) { fs.rmSync(out, { force: true }); lastCleanStatus = 'no-photo'; return false; }
+    const tmpPng = path.join(os.tmpdir(), 'ogclean-' + process.pid + '-' + Date.now() + '.png');
+    const tmp = path.join(os.tmpdir(), 'ogclean-' + process.pid + '-' + Date.now() + '.html');
+    fs.writeFileSync(tmp, cleanHtml(category, bgData));
+    const r = spawnSync(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--window-size=1200,630', '--virtual-time-budget=6000', '--screenshot=' + tmpPng, 'file://' + tmp], { encoding: 'utf8', timeout: 60000 });
+    fs.rmSync(tmp, { force: true });
+    ok = r.status === 0 && fs.existsSync(tmpPng) && fs.statSync(tmpPng).size > 5000;
+    if (ok) ok = toJpeg(tmpPng, out);
+    fs.rmSync(tmpPng, { force: true });
+  }
+  if (!ok) { fs.rmSync(out, { force: true }); lastCleanStatus = 'render-fail'; return false; }
+  lastCleanStatus = 'made';
+  return true;
 }

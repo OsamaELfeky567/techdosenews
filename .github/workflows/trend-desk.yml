@@ -37,15 +37,15 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: node scripts/generate.mjs
 
+      - name: Install ImageMagick before the build (og cards and Discover images are rendered with it)
+        if: env.DRY_RUN != 'true'
+        run: sudo apt-get install -y -qq imagemagick
+
       - name: Build static pages, sitemaps and rss
         if: env.DRY_RUN != 'true'
         run: |
           node scripts/build-site.mjs --all
           node tools/generate-rss.mjs
-
-      - name: Install ImageMagick
-        if: env.DRY_RUN != 'true'
-        run: sudo apt-get install -y -qq imagemagick
 
       - name: Story card for trend articles
         if: env.DRY_RUN != 'true'

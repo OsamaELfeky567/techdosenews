@@ -17,6 +17,7 @@ const KEY = process.env.GEMINI_API_KEY || '';
 const TTS_MODEL = process.env.TTS_MODEL || 'gemini-3.8-flash-tts';
 const TTS_VOICE = process.env.TTS_VOICE || 'Alnilam';
 const TEXT_MODELS = (process.env.TEXT_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash').split(',');
+const SPEED = parseFloat(process.env.BRIEF_SPEED || '1.25');
 const STYLE = 'calm and measured broadcast news anchor delivery: formal, authoritative, unhurried pace, clear articulation, natural breaths, no melodrama';
 const cairoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d);
 const today = process.env.VIDEO_DATE || cairoDate();
@@ -153,6 +154,14 @@ async function edgeTts(text, out) {
   ff(['-i', tmp, '-ar', '24000', '-ac', '1', out]);
   return true;
 }
+
+// reading speed: Gemini TTS has no rate control, so apply an exact tempo change (pitch preserved)
+function applySpeed(f) {
+  if (!(SPEED > 1.01 || SPEED < 0.99)) return f;
+  const o = f.replace(/\.wav$/, '.sp.wav');
+  ff(['-i', f, '-filter:a', `atempo=${SPEED}`, '-ar', '48000', '-ac', '2', o]);
+  return o;
+}
 function splitSilences(wav) {
   let log = '';
   try { log = execFileSync('ffmpeg', ['-hide_banner', '-i', wav, '-af', 'silencedetect=noise=-38dB:d=0.28', '-f', 'null', '-'], { stdio: ['ignore', 'ignore', 'pipe'] }).toString(); }
@@ -184,7 +193,8 @@ async function narration(scenes, outWav) {
         ff(['-i', outWav, '-ss', parts[i][0].toFixed(2), '-to', parts[i][1].toFixed(2), '-ar', '48000', '-ac', '2', f]);
         segs.push(f);
       }
-      if (segs.every(s => fs.existsSync(s) && probe(s) > 1.2)) { console.error('tts gemini ok', parts.map(p => (p[1] - p[0]).toFixed(1)).join(',')); return { segs, engine: 'gemini-' + TTS_VOICE }; }
+      const fast = segs.map(applySpeed);
+      if (fast.every(s => fs.existsSync(s) && probe(s) > 1.0)) { console.error('tts gemini ok', parts.map(p => (p[1] - p[0]).toFixed(1)).join(','), 'speed', SPEED); return { segs: fast, engine: 'gemini-' + TTS_VOICE + '@' + SPEED + 'x' }; }
       console.error('split failed, falling back');
     }
   }
@@ -193,7 +203,7 @@ async function narration(scenes, outWav) {
     const f = path.join(work, `seg${i}.wav`);
     const txt = scenes[i].vo || scenes[i].head;
     try { await edgeTts(txt, f); } catch (e) { console.error('edge tts fail', i, e.message); }
-    segs.push(f);
+    segs.push(applySpeed(f));
   }
   return { segs, engine: 'edge-fallback' };
 }

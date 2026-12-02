@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-02T22:57:06.777Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-02T22:43:07.147Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -576,16 +583,6 @@
       "gate: near-duplicate title of art-1796140639553-lywzm1",
       "thin body 229w < 280",
       "thin body 254w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-01T19:15:05.580Z",
-    "status": "published",
-    "title": "نتفليكس تطرح الإعلان التشويقي الأول لفيلم السطو ذا تيك بطولة روبرت باتينسون ودينزل واشنطن",
-    "errors": [
-      "thin body 231w < 280",
-      "gate: near-duplicate title of art-1796140639553-lywzm1"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

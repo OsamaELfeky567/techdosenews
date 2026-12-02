@@ -46,13 +46,33 @@ jobs:
         run: |
           curl -sf -o /tmp/news-intro.mp3 "$W/music?date=$D&kind=$KIND&t=${{ inputs.token }}"
           ls -l /tmp/news-intro.mp3
+      - name: Install brief deps
+        if: inputs.kind == 'evening' || inputs.kind == 'weekly'
+        run: |
+          npm i --no-save @google/genai@latest
+          pip install -q edge-tts
       - name: Render
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CHROME: google-chrome
+          BRIEF_SPEED: '1.2'
         run: |
-          if [ "$KIND" = evening ] || [ "$KIND" = midday ]; then export MUSIC_FILE=/tmp/news-intro.mp3; fi
-          node scripts/news-video.mjs --kind "$KIND" --out /tmp/vid | tee /tmp/vid.json
+          if [ "$KIND" = midday ]; then export MUSIC_FILE=/tmp/news-intro.mp3; fi
+          # The narrated nightly brief replaces the music-only compiled video. If the brief fails
+          # for any reason, fall back to the old card video so the slot is never empty.
+          if [ "$KIND" = evening ] || [ "$KIND" = weekly ]; then
+            if node scripts/nightly-brief.mjs --kind "$KIND" --out /tmp/vid > /tmp/vid.json 2>/tmp/brief.err; then
+              jq -e '.ok == true' /tmp/vid.json || echo 'brief returned ok=false'
+            else
+              echo 'brief failed, falling back to card video'; tail -20 /tmp/brief.err
+            fi
+            if ! jq -e '.ok == true' /tmp/vid.json >/dev/null 2>&1; then
+              node scripts/news-video.mjs --kind evening --out /tmp/vid | tee /tmp/vid.json
+            fi
+          else
+            node scripts/news-video.mjs --kind "$KIND" --out /tmp/vid | tee /tmp/vid.json
+          fi
           jq -e '.ok == true' /tmp/vid.json
           [ "$(jq -r .date /tmp/vid.json)" = "$D" ]
           ls -l /tmp/vid/$D/$KIND

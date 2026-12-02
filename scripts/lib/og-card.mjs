@@ -78,3 +78,41 @@ export function ensureCard(out, title, category, imgUrl) {
   if (!ok) fs.rmSync(out, { force: true });
   return ok;
 }
+
+// ---------- text-light variant for Discover (no headline text) ----------
+export function isWatermarked(u) { return WM.test(u || ''); }
+
+export function cleanHtml(category0, bgData) {
+  const category = String(category0 || '').split('|')[0].trim().slice(0, 28);
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{width:1200px;height:630px;overflow:hidden}body{position:absolute;left:0;top:0;width:1200px;height:630px;font-family:'Cairo','Noto Sans Arabic',sans-serif;color:#fff;background:#0b1530;overflow:hidden}
+.bg{position:absolute;inset:0;background:#0b1530 ${bgData ? `url(${bgData}) center/cover no-repeat` : ''}}
+.ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,48,.14) 0%,rgba(14,60,110,.18) 55%,rgba(11,21,48,.32) 100%)}
+.in{position:absolute;inset:0;padding:34px 44px}
+.logo{display:inline-block;font-size:34px;font-weight:800;background:rgba(11,21,48,.5);border:2px solid rgba(255,255,255,.22);border-radius:18px;padding:2px 20px}.logo span{color:#38bdf8}
+</style></head><body><div class="bg"></div><div class="ov"></div><div class="in"><div class="logo">TD <span>بالعربي</span></div></div></body></html>`;
+}
+
+// Renders the article photo under a light brand tint with only the small logo: no headline, no chips.
+// Used for Discover / structured data only; the social og:image stays the branded card.
+export function ensureCleanCard(out, category, imgUrl) {
+  if (fs.existsSync(out) && fs.statSync(out).size > 5000) return true;
+  const bgData = WM.test(imgUrl || '') ? null : fetchBg(imgUrl);
+  if (!bgData) return false;
+  if (chrome === undefined) chrome = findChrome();
+  if (!chrome) return false;
+  const tmpPng = path.join(os.tmpdir(), 'ogclean-' + process.pid + '-' + Date.now() + '.png');
+  const tmp = path.join(os.tmpdir(), 'ogclean-' + process.pid + '-' + Date.now() + '.html');
+  fs.writeFileSync(tmp, cleanHtml(category, bgData));
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  const r = spawnSync(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--window-size=1200,630', '--virtual-time-budget=6000', '--screenshot=' + tmpPng, 'file://' + tmp], { encoding: 'utf8', timeout: 60000 });
+  fs.rmSync(tmp, { force: true });
+  let ok = r.status === 0 && fs.existsSync(tmpPng) && fs.statSync(tmpPng).size > 5000;
+  if (ok) { const c = spawnSync('convert', [tmpPng, '-quality', '85', '-sampling-factor', '4:2:0', out], { timeout: 30000 }); ok = c.status === 0 && fs.existsSync(out) && fs.statSync(out).size > 5000; }
+  fs.rmSync(tmpPng, { force: true });
+  if (!ok) fs.rmSync(out, { force: true });
+  return ok;
+}

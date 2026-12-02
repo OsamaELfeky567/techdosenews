@@ -12,7 +12,7 @@ const WORKER = 'https://td-bot.td-arabi.workers.dev';
 const OUT_ROOT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : 'video';
 const KIND = process.argv.includes('--kind') ? process.argv[process.argv.indexOf('--kind') + 1] : 'evening';
 const WEEKLY = KIND === 'weekly';
-const WANT = WEEKLY ? 5 : 3;
+const WANT = WEEKLY ? 6 : 4;
 const KEY = process.env.GEMINI_API_KEY || '';
 const TTS_MODEL = process.env.TTS_MODEL || 'gemini-3.8-flash-tts';
 const TTS_VOICE = process.env.TTS_VOICE || 'Alnilam';
@@ -27,6 +27,8 @@ fs.mkdirSync(work, { recursive: true });
 
 const dec = s => String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// English product and game names must not break across lines in the middle of the name
+const keepLtr = s => String(s || '').replace(/([A-Za-z][A-Za-z0-9.&+#\-]*(?:\s+[A-Za-z0-9][A-Za-z0-9.&+#\-]*)*)/g, m => `<span class="ltr">${m}</span>`);
 const metaOf = (html, p) => {
   const m = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${p}["'][^>]+content=["']([^"']*)["']`, 'i')) ||
             html.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+(?:property|name)=["']${p}["']`, 'i'));
@@ -98,14 +100,14 @@ async function pickStories() {
 const PROMPT = (stories, weekly) => `أنت محرر نشرة تقنية عربية في قناة TD بالعربي.
 حوّل الأخبار التالية إلى ${weekly ? 'حصاد أسبوعي' : 'موجز تقني ليلي'} من ${stories.length} فقرات، كل فقرة ${weekly ? '20' : '14'} ثانية تقريباً.
 لكل خبر أخرج:
-- "head": عنوان قصير جداً للشاشة (٥ إلى ٨ كلمات)، فصحى، بلا تشكيل، بلا علامات ترقيم. أسماء الألعاب والمنتجات والشركات والأجهزة تُكتب على الشاشة بالإنجليزية الأصلية كما هي معروفة عالمياً (مثال: GTA 6، State of Decay 3، Apple Music Replay، DeepSeek، iPhone)، وليس بالحروف العربية.
+- "head": عنوان قصير جداً للشاشة (٥ إلى ٨ كلمات)، فصحى، بلا تشكيل، بلا علامات ترقيم. أسماء الألعاب والمنتجات والشركات والأجهزة تُكتب على الشاشة بالإنجليزية الأصلية كما هي معروفة عالمياً (مثال: GTA 6، State of Decay 3، Apple Music Replay، DeepSeek، iPhone)، وليس بالحروف العربية. إذا ظهر اسم الشركة أو المنتج في رابط الخبر بالإنجليزية فاكتبه كما هو في الرابط بالضبط.
 - "bullets": جملتان قصيرتان للشاشة (٤ إلى ٧ كلمات لكل واحدة)، فصحى، بلا تشكيل.
 - "cap": سطر ختامي قصير للشاشة (٤ إلى ٦ كلمات)، بلا تشكيل.
 - "vo": تعليق صوتي من جملتين، فصحى، مشكّل تشكيلاً كاملاً، وفي نفس هذه الجملة تُكتب أسماء الألعاب والمنتجات والشركات بالحروف العربية كما تُنطق (مثال: جي تي إيه ستة، ستيت أوف ديكي ثلاثة، أبل ميوزيك)، لأن هذا النص سيُقرأ بصوت آلي (كل الحركات: فتحة، ضمة، كسرة، سكون، شدة، تنوين) لأن النص سيُقرأ بصوت آلي. لا تكتب أي أرقام كأرقام؛ اكتبها بالحروف (مثال: ثمانية وتسعون ألفاً). لا تكتب رموزاً أو إيموجي. اكتب أسماء الشركات والأعلام بالحروف العربية كما تُنطق.
 - "sec": تصنيف الخبر بكلمتين.
 أعد JSON فقط بالشكل: {"stories":[{"sec":"","head":"","bullets":["",""],"cap":"","vo":""}]}
 الأخبار:
-${stories.map((s, i) => `${i + 1}) ${s.title}\n${s.desc}`).join('\n')}`;
+${stories.map((s, i) => `${i + 1}) ${s.title}\n${s.desc}\nرابط الخبر: ${s.url}`).join('\n')}`;
 
 async function callText(model, prompt) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -235,6 +237,7 @@ body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;background:#0
 .cap{background:#0f172aee;border:2px solid #1e293b;border-radius:26px;padding:32px 34px;font-size:40px;font-weight:700;color:#cbd5e1;text-align:center}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:34px;font-size:28px;color:#64748b;font-weight:700}
 .logo{font-size:40px;font-weight:800;color:#fff}.logo b{color:#38bdf8}
+.ltr{white-space:nowrap;direction:ltr;unicode-bidi:isolate;display:inline-block}
 .center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:36px;text-align:center}
 .big{font-size:104px;font-weight:800;line-height:1.25}.big span{color:#f97316}
 .chip{background:#ffffff1f;border:2px solid #ffffff44;border-radius:40px;padding:12px 44px;font-size:40px;font-weight:700;color:#cbd5e1}
@@ -247,12 +250,12 @@ function render(html, png) {
 const bars = (idx, n) => `<div class="bar">${Array.from({ length: n }, (_, i) => `<i class="${i === idx ? 'cur' : i < idx ? 'on' : ''}"></i>`).join('')}</div>`;
 const sceneA = (s, idx, n) => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(idx, n)}<div class="badge">${esc(s.sec || 'تقنية')}</div>
-<div class="mid"><div class="head">${esc(s.head)}</div><div class="bul">${(s.bullets || []).slice(0, 1).map((t, i) => `<div class="b"><div class="n">${AR_DIGITS(i + 1)}</div><div class="t">${esc(t)}</div></div>`).join('')}</div></div>
-<div class="cap">${esc(s.cap || '')}</div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>td-arabi.com</div></div></div>`;
+<div class="mid"><div class="head">${keepLtr(esc(s.head))}</div><div class="bul">${(s.bullets || []).slice(0, 1).map((t, i) => `<div class="b"><div class="n">${AR_DIGITS(i + 1)}</div><div class="t">${keepLtr(esc(t))}</div></div>`).join('')}</div></div>
+<div class="cap">${keepLtr(esc(s.cap || ''))}</div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>td-arabi.com</div></div></div>`;
 const sceneB = (s, idx, n) => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(idx, n)}<div class="badge">${esc(s.sec || 'تقنية')}</div>
-<div class="mid"><div class="head">${esc(s.head)}</div><div class="bul">${(s.bullets || []).map((t, i) => `<div class="b"><div class="n">${AR_DIGITS(i + 1)}</div><div class="t">${esc(t)}</div></div>`).join('')}</div></div>
-<div class="cap">${esc(s.cap || '')}</div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>td-arabi.com</div></div></div>`;
+<div class="mid"><div class="head">${keepLtr(esc(s.head))}</div><div class="bul">${(s.bullets || []).map((t, i) => `<div class="b"><div class="n">${AR_DIGITS(i + 1)}</div><div class="t">${keepLtr(esc(t))}</div></div>`).join('')}</div></div>
+<div class="cap">${keepLtr(esc(s.cap || ''))}</div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>td-arabi.com</div></div></div>`;
 const introHtml = n => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(-1, n)}<div class="center"><div class="chip">${esc(arDate)}</div><div class="big">${WEEKLY ? 'حصاد<br><span>الأسبوع</span>' : 'موجز<br><span>الليلة</span>'}</div>
 <div class="chip">${AR_DIGITS(n)} أخبار في أقل من دقيقة</div></div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>t.me/td_arabi</div></div></div>`;
@@ -325,7 +328,7 @@ body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;ba
 .m{margin:auto 0}.tag{display:inline-block;background:#f97316;font-size:42px;font-weight:800;border-radius:40px;padding:6px 40px;margin-bottom:40px}
 h1{font-size:88px;font-weight:800;line-height:1.35}.f{display:flex;justify-content:space-between;font-size:34px;color:#94a3b8;direction:ltr}</style>
 <div class=bar></div><div class=in><div class=top><div>TD <span>بالعربي</span></div><div style="direction:ltr;color:#94a3b8">td-arabi.com</div></div>
-<div class=m><div class=tag>${esc(s0.sec || 'تقنية')}</div><h1>${esc(short(s0.head, 80))}</h1></div>
+<div class=m><div class=tag>${esc(s0.sec || 'تقنية')}</div><h1>${keepLtr(esc(short(s0.head, 80)))}</h1></div>
 <div class=f><span>t.me/td_arabi</span><span>@td_arabi</span></div></div>`;
   render(ch, path.join(work, 'cover.png'));
   ff(['-i', path.join(work, 'cover.png'), '-q:v', '3', path.join(dir, 'cover.jpg')]);

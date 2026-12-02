@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-02T21:43:40.884Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-02T21:01:11.341Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -580,17 +587,6 @@
     "status": "published",
     "title": "إمكانية توسيع عالم لعبة جي تي إيه 6 بشكل أسرع في المستقبل",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-01T18:01:10.250Z",
-    "status": "published",
-    "title": "حقيقة تقليل رسومات لعبة جي تي إيه 6 بعد التحديث الأخير",
-    "errors": [
-      "feed msai: This operation was aborted",
-      "thin body 200w < 280",
-      "thin body 195w < 280"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

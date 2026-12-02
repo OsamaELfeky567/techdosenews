@@ -44,6 +44,12 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: node scripts/generate.mjs
 
+      - name: Build static pages, sitemaps and rss
+        if: env.DRY_RUN != 'true'
+        run: |
+          node scripts/build-site.mjs --all
+          node tools/generate-rss.mjs
+
       - name: Install ImageMagick
         if: env.DRY_RUN != 'true'
         run: sudo apt-get install -y -qq imagemagick
@@ -52,17 +58,11 @@ jobs:
         if: env.DRY_RUN != 'true'
         run: |
           rm -f .run/story.json .run/story-args.json
-          node -e "const r=require('./.run/result.json'); if(!(r.published&&r.published.trend_desk)){console.log('not a trend article - no story');process.exit(0);} require('fs').writeFileSync('.run/story-args.json',JSON.stringify({url:r.published.url,id:r.published.id||''}));"
+          node -e "const r=require('./.run/result.json'); if(!(r.published&&r.published.trend_desk)){console.log('not a trend article - no story');process.exit(0);} require('fs').writeFileSync('.run/story-args.json',JSON.stringify({url:r.published.url,path:r.published.url.replace(/^https?:\/\/[^/]+/,'').replace(/^\//,'')+'index.html',id:r.published.id||''}));"
           if [ -f .run/story-args.json ]; then
-            node scripts/ig-story.mjs "$(node -p "require('./.run/story-args.json').url")" "$(node -p "require('./.run/story-args.json').id")" > .run/story.json || echo '{"ok":false}' > .run/story.json
+            node scripts/ig-story.mjs "$(node -p "require('./.run/story-args.json').path")" "$(node -p "require('./.run/story-args.json').id")" > .run/story.json || echo '{"ok":false}' > .run/story.json
             cat .run/story.json
           fi
-
-      - name: Build static pages, sitemaps and rss
-        if: env.DRY_RUN != 'true'
-        run: |
-          node scripts/build-site.mjs --all
-          node tools/generate-rss.mjs
 
       - name: Commit and push
         if: env.DRY_RUN != 'true'

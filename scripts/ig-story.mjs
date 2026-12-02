@@ -23,17 +23,30 @@ const cairoDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' })
 const outDir = path.join('stories', cairoDate);
 const out = path.join(outDir, `${slug}.jpg`);
 
-let title = '', section = 'تقنية', img = '';
+let title = '', section = 'تقنية', img = '', html = '';
 try {
-  const html = await (await fetch(url, { headers: { 'user-agent': 'td-arabi-story' } })).text();
+  // src is a local built page (preferred: the live URL is not published yet at render time) or an http URL
+  html = /^https?:/i.test(url)
+    ? await (await fetch(url, { headers: { 'user-agent': 'td-arabi-story' } })).text()
+    : fs.readFileSync(url, 'utf8');
   title = meta(html, 'og:title');
   section = meta(html, 'article:section') || 'تقنية';
   img = meta(html, 'og:image');
 } catch (e) { console.log(JSON.stringify({ ok: false, error: 'fetch failed: ' + e.message })); process.exit(1); }
 if (!title) { console.log(JSON.stringify({ ok: false, error: 'no title on page' })); process.exit(1); }
+if (/\b404\b|غير موجودة|Page not found/i.test(title)) { console.log(JSON.stringify({ ok: false, error: 'page looks like a 404, no story made', title })); process.exit(1); }
 
 let data = '';
-if (img && !WM.test(img)) {
+const OWN = /\/og-v3\.jpg|og-image\.png|\/og\.jpg/i; // our own branded fallback already carries the logo
+if (img && OWN.test(img)) {
+  // prefer the article's own inline photo over the pre-branded og card
+  const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  if (m) {
+    const cand = m[1].startsWith('http') ? m[1] : 'https://td-arabi.com' + (m[1].startsWith('/') ? '' : '/') + m[1];
+    if (!OWN.test(cand) && !WM.test(cand)) img = cand;
+  }
+}
+if (img && !WM.test(img) && !OWN.test(img)) {
   try {
     const r = await fetch(img, { headers: { 'user-agent': 'td-arabi-story' } });
     if (r.ok) data = `data:${r.headers.get('content-type') || 'image/jpeg'};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`;

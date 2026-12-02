@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-02T08:29:07.477Z",
+    "status": "published",
+    "title": "لاعبو لعبة جي تي إيه 6 يلجؤون لأساليب عنيفة للحصول على النظارات",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T07:57:07.900Z",
     "status": "published",
     "title": "مبيعات آيفون القابل للطي تتفوق على سلسلة غالاكسي في الأسبوع الثالث",
@@ -529,23 +536,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-11-30T14:29:04.477Z",
-    "status": "published",
-    "title": "شركة روكستار تطرح تحديثاً ضخماً للعبة جي تي إيه 6 لمعالجة الأخطاء التقنية",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T08:00:04.896Z",
-    "status": "published",
-    "title": "قائمة بأبرز تحديثات وإصدارات ألعاب الحاسب الشخصي لشهر ديسمبر 2026",
-    "errors": [
-      "thin body 258w < 280",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

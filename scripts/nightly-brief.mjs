@@ -1,0 +1,320 @@
+// Nightly brief (9:16, ~50 s): three stories narrated by Gemini TTS (voice Alnilam) in the kinetic
+// typography style, one TTS request per video, edge-tts fallback so a TTS failure never blocks the build.
+// Vowelled text goes to the TTS model only; everything drawn on screen is plain Arabic.
+// Output contract is identical to news-video.mjs: video/<date>/<kind>/{news.mp4,cover.jpg,thumb.jpg,meta.json}
+// Usage: node scripts/nightly-brief.mjs --kind evening|weekly [--out video]
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const SITE = 'https://td-arabi.com';
+const WORKER = 'https://td-bot.td-arabi.workers.dev';
+const OUT_ROOT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : 'video';
+const KIND = process.argv.includes('--kind') ? process.argv[process.argv.indexOf('--kind') + 1] : 'evening';
+const WEEKLY = KIND === 'weekly';
+const WANT = WEEKLY ? 5 : 3;
+const KEY = process.env.GEMINI_API_KEY || '';
+const TTS_MODEL = process.env.TTS_MODEL || 'gemini-3.8-flash-tts';
+const TTS_VOICE = process.env.TTS_VOICE || 'Alnilam';
+const TEXT_MODELS = (process.env.TEXT_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash').split(',');
+const STYLE = 'calm and measured broadcast news anchor delivery: formal, authoritative, unhurried pace, clear articulation, natural breaths, no melodrama';
+const cairoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d);
+const today = process.env.VIDEO_DATE || cairoDate();
+const dir = path.join(OUT_ROOT, today, KIND);
+const work = path.join(dir, '_w');
+fs.mkdirSync(work, { recursive: true });
+
+const dec = s => String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const metaOf = (html, p) => {
+  const m = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${p}["'][^>]+content=["']([^"']*)["']`, 'i')) ||
+            html.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+(?:property|name)=["']${p}["']`, 'i'));
+  return m ? dec(m[1]) : '';
+};
+const BANNED = /(\bcasino\b|betting|\bgambl|\bpoker\b|كازينو|مراهنات|قمار|رهان|مخدر|حشيش|\bdrugs?\b|cannabis|\belection|انتخابات|\bvote\b|تصويت|حزب|سياس|\bpolitic|\bwar\b|حرب|\bislam|إسلام|مسيح|\bchurch|كنيسة|دين\b|ديني|جماعة|houthi|الحوثي|\bmilitary|عسكري|\bsanction)/i;
+const short = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
+const AR_DIGITS = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const arDate = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+const probe = f => parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
+const ff = args => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args], { stdio: ['ignore', 'inherit', 'inherit'] });
+async function get(url) { const r = await fetch(url, { headers: { 'user-agent': 'td-arabi-brief' } }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); }
+
+/* ---------- 1. stories ---------- */
+const BAD_IMG = /gsmarena|wccftech|sammobile|phonearena/i;
+const PEX = { 'أمن سيبراني': 'cyber security', 'هواتف ذكية': 'smartphone', 'الذكاء الاصطناعي': 'artificial intelligence', 'ألعاب': 'video game', 'شركات': 'technology office', 'أجهزة': 'computer hardware', 'برمجيات': 'software code' };
+async function pexels(section) {
+  if (!process.env.PEXELS_API_KEY) return '';
+  try {
+    const j = await (await fetch('https://api.pexels.com/v1/search?per_page=15&orientation=landscape&query=' + encodeURIComponent(PEX[section] || 'technology'), { headers: { Authorization: process.env.PEXELS_API_KEY } })).json();
+    const ph = (j.photos || [])[Math.floor(Math.random() * Math.min(10, (j.photos || []).length))];
+    if (ph) { const r = await fetch(ph.src.large); const b = Buffer.from(await r.arrayBuffer()); return `data:image/jpeg;base64,${b.toString('base64')}`; }
+  } catch (e) { console.error('pexels fail', e.message); }
+  return '';
+}
+async function pickStories() {
+  const used = new Set();
+  for (const p of [`${SITE}/carousel/${today}/meta.json`, ...[ 'evening', 'midday', 'am', 'pm' ].filter(k => k !== KIND).map(k => `${WORKER}/vmeta/${today}/${k}`)]) {
+    try { const c = JSON.parse(await get(`${p}?c=${Date.now()}`)); (c.stories || []).forEach(s => used.add(s.url)); } catch {}
+  }
+  const sm = await get(SITE + '/news-sitemap.xml');
+  const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).slice(0, 45);
+  const items = [];
+  for (const u of urls) {
+    try {
+      const h = await get(u);
+      const pub = metaOf(h, 'article:published_time');
+      items.push({ url: u, title: metaOf(h, 'og:title'), desc: metaOf(h, 'og:description'), image: metaOf(h, 'og:image'),
+        section: metaOf(h, 'article:section') || 'تقنية', pub: pub ? new Date(pub) : null });
+    } catch (e) { console.error('skip', u, e.message); }
+  }
+  const ok = i => i.title && i.pub && !BANNED.test(i.title + ' ' + i.desc) && !used.has(i.url);
+  const win = WEEKLY ? 7 * 24 : 30;
+  let pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - win * 3600e3));
+  if (pool.length < WANT) pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - 72 * 3600e3));
+  pool.sort((a, b) => b.pub - a.pub);
+  const picked = [], sec = {};
+  for (const cap of [1, 2, 3]) for (const i of pool) { if (picked.length >= WANT) break; if (!picked.includes(i) && (sec[i.section] || 0) < cap) { sec[i.section] = (sec[i.section] || 0) + 1; picked.push(i); } }
+  for (const s of picked) {
+    try {
+      if (s.image && !BAD_IMG.test(s.image)) {
+        const r = await fetch(s.image); if (!r.ok) throw new Error(String(r.status));
+        const b = Buffer.from(await r.arrayBuffer());
+        s.imgData = `data:image/${/png/i.test(s.image) ? 'png' : /webp/i.test(s.image) ? 'webp' : 'jpeg'};base64,${b.toString('base64')}`;
+      }
+    } catch (e) { console.error('image skip', s.url, e.message); }
+    if (!s.imgData) s.imgData = await pexels(s.section);
+  }
+  return picked;
+}
+
+/* ---------- 2. script (Gemini text model): vowelled narration + plain on-screen lines ---------- */
+const PROMPT = (stories, weekly) => `أنت محرر نشرة تقنية عربية في قناة TD بالعربي.
+حوّل الأخبار التالية إلى ${weekly ? 'حصاد أسبوعي' : 'موجز تقني ليلي'} من ${stories.length} فقرات، كل فقرة ${weekly ? '20' : '14'} ثانية تقريباً.
+لكل خبر أخرج:
+- "head": عنوان قصير جداً للشاشة (٥ إلى ٨ كلمات)، فصحى، بلا تشكيل، بلا علامات ترقيم.
+- "bullets": جملتان قصيرتان للشاشة (٤ إلى ٧ كلمات لكل واحدة)، فصحى، بلا تشكيل.
+- "cap": سطر ختامي قصير للشاشة (٤ إلى ٦ كلمات)، بلا تشكيل.
+- "vo": تعليق صوتي من جملتين، فصحى، مشكّل تشكيلاً كاملاً (كل الحركات: فتحة، ضمة، كسرة، سكون، شدة، تنوين) لأن النص سيُقرأ بصوت آلي. لا تكتب أي أرقام كأرقام؛ اكتبها بالحروف (مثال: ثمانية وتسعون ألفاً). لا تكتب رموزاً أو إيموجي. اكتب أسماء الشركات والأعلام بالحروف العربية كما تُنطق.
+- "sec": تصنيف الخبر بكلمتين.
+أعد JSON فقط بالشكل: {"stories":[{"sec":"","head":"","bullets":["",""],"cap":"","vo":""}]}
+الأخبار:
+${stories.map((s, i) => `${i + 1}) ${s.title}\n${s.desc}`).join('\n')}`;
+
+async function callText(model, prompt) {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.5, responseMimeType: 'application/json' } }),
+  });
+  const t = await r.text();
+  if (!r.ok) throw new Error(`${model} ${r.status} ${t.slice(0, 200)}`);
+  const j = JSON.parse(t);
+  const txt = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+  return JSON.parse(txt);
+}
+async function writeScript(stories) {
+  if (KEY) for (const m of TEXT_MODELS) {
+    try {
+      const j = await callText(m, PROMPT(stories, WEEKLY));
+      const out = (j.stories || []).filter(s => s && s.vo && s.head);
+      if (out.length >= Math.min(2, stories.length)) { console.error('script by', m, out.length); return out.slice(0, stories.length); }
+    } catch (e) { console.error('text model fail', String(e).slice(0, 160)); }
+  }
+  console.error('script fallback: derived from headlines, no vowelling');
+  return stories.map(s => ({ sec: s.section, head: short(s.title, 60), bullets: [short(s.desc, 50), 'التفاصيل على الموقع'], cap: 'الخبر كامل على td-arabi.com', vo: '' }));
+}
+
+/* ---------- 3. one TTS request for the whole brief ---------- */
+const STRIP = s => String(s || '').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '');
+async function geminiTts(text, out) {
+  const { GoogleGenAI } = await import('@google/genai');
+  const ai = new GoogleGenAI({ apiKey: KEY, httpOptions: { apiVersion: 'v1beta' } });
+  for (let a = 0; a < 3; a++) {
+    try {
+      const res = await ai.interactions.create({
+        model: TTS_MODEL,
+        input: [{ type: 'user_input', content: [{ type: 'text', text, annotations: [{ type: 'speech_metadata', style: STYLE }] }] }],
+        response_format: { type: 'audio' },
+        generation_config: { speech_config: [{ voice: TTS_VOICE }] },
+      });
+      let best = null;
+      const walk = x => { if (!x || typeof x !== 'object') return; for (const [k, v] of Object.entries(x)) { if (typeof v === 'string' && v.length > 2000 && (k === 'data' || k === 'audio' || k === 'bytes')) { if (!best || v.length > best.length) best = v; } else walk(v); } };
+      walk(res);
+      if (!best) throw new Error('no audio in response');
+      fs.writeFileSync(out, Buffer.from(best, 'base64'));
+      return true;
+    } catch (e) { console.error('gemini tts retry', a, String(e.message).slice(0, 160)); await new Promise(r => setTimeout(r, 5000 * (a + 1))); }
+  }
+  return false;
+}
+async function edgeTts(text, out) {
+  const { execFileSync } = await import('node:child_process');
+  const tmp = out.replace(/\.wav$/, '.mp3');
+  execFileSync('edge-tts', ['--voice', process.env.FALLBACK_VOICE || 'ar-AE-HamdanNeural', '--rate', '-5%', '--text', text, '--write-media', tmp], { stdio: 'ignore' });
+  ff(['-i', tmp, '-ar', '24000', '-ac', '1', out]);
+  return true;
+}
+function splitSilences(wav) {
+  let log = '';
+  try { log = execFileSync('ffmpeg', ['-hide_banner', '-i', wav, '-af', 'silencedetect=noise=-38dB:d=0.28', '-f', 'null', '-'], { stdio: ['ignore', 'ignore', 'pipe'] }).toString(); }
+  catch (e) { log = (e.stderr || '').toString(); }
+  const marks = [...log.matchAll(/silence_end: ([0-9.]+)/g)].map(m => parseFloat(m[1]));
+  return marks;
+}
+async function narration(scenes, outWav) {
+  const texts = scenes.map(s => s.vo || '').filter(Boolean);
+  if (texts.length && KEY) {
+    const joined = texts.join('\n\n');
+    if (await geminiTts(joined, outWav)) {
+      const total = probe(outWav);
+      const cuts = splitSilences(outWav);
+      const weights = texts.map(t => t.length);
+      const sum = weights.reduce((a, b) => a + b, 0);
+      const parts = [];
+      let acc = 0, from = 0;
+      for (let i = 0; i < texts.length; i++) {
+        acc += weights[i];
+        const target = i === texts.length - 1 ? total : (acc / sum) * total;
+        const best = i === texts.length - 1 ? total : cuts.filter(c => c > from + 2 && Math.abs(c - target) < 4).sort((a, b) => Math.abs(a - target) - Math.abs(b - target))[0] || target;
+        parts.push([from, Math.min(best, total)]);
+        from = best;
+      }
+      const segs = [];
+      for (let i = 0; i < parts.length; i++) {
+        const f = path.join(work, `seg${i}.wav`);
+        ff(['-i', outWav, '-ss', parts[i][0].toFixed(2), '-to', parts[i][1].toFixed(2), '-ar', '48000', '-ac', '2', f]);
+        segs.push(f);
+      }
+      if (segs.every(s => fs.existsSync(s) && probe(s) > 1.2)) { console.error('tts gemini ok', parts.map(p => (p[1] - p[0]).toFixed(1)).join(',')); return { segs, engine: 'gemini-' + TTS_VOICE }; }
+      console.error('split failed, falling back');
+    }
+  }
+  const segs = [];
+  for (let i = 0; i < scenes.length; i++) {
+    const f = path.join(work, `seg${i}.wav`);
+    const txt = scenes[i].vo || scenes[i].head;
+    try { await edgeTts(txt, f); } catch (e) { console.error('edge tts fail', i, e.message); }
+    segs.push(f);
+  }
+  return { segs, engine: 'edge-fallback' };
+}
+
+/* ---------- 4. visuals ---------- */
+const CSS = `<meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Noto Sans Arabic','Noto Naskh Arabic',sans-serif;direction:rtl;background:#080d18;color:#fff;position:relative}
+.glow{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(220px);opacity:.30}
+.g1{background:#f97316;top:-520px;right:-420px}.g2{background:#1d4ed8;bottom:-620px;left:-460px;opacity:.35}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,transparent 30%,#050912 100%)}
+.wrap{position:absolute;inset:0;padding:96px 68px 120px;display:flex;flex-direction:column}
+.bar{display:flex;gap:8px;height:14px;margin-bottom:34px}.bar i{flex:1;background:#1e293b;border-radius:8px}
+.bar i.on{background:#f97316}.bar i.cur{background:#fb923c;box-shadow:0 0 24px #f97316aa}
+.badge{align-self:flex-start;background:#f9731622;border:2px solid #f97316;color:#fdba74;font-size:30px;font-weight:800;padding:10px 30px;border-radius:999px;margin-bottom:48px}
+.head{font-size:78px;font-weight:800;line-height:1.32;letter-spacing:-1px}.hl{color:#f97316}
+.bul{display:flex;flex-direction:column;gap:34px;margin-top:70px}
+.b{display:flex;align-items:flex-start;gap:26px;background:#111c2f;border-right:8px solid #f97316;border-radius:26px;padding:30px 34px}
+.b .n{color:#f97316;font-size:44px;font-weight:800;min-width:56px}
+.b .t{font-size:42px;font-weight:700;line-height:1.45;color:#e2e8f0}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.cap{background:#0f172aee;border:2px solid #1e293b;border-radius:26px;padding:32px 34px;font-size:40px;font-weight:700;color:#cbd5e1;text-align:center}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:34px;font-size:28px;color:#64748b;font-weight:700}
+.logo{font-size:40px;font-weight:800;color:#fff}.logo b{color:#38bdf8}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:36px;text-align:center}
+.big{font-size:104px;font-weight:800;line-height:1.25}.big span{color:#f97316}
+.chip{background:#ffffff1f;border:2px solid #ffffff44;border-radius:40px;padding:12px 44px;font-size:40px;font-weight:700;color:#cbd5e1}
+</style>`;
+function render(html, png) {
+  const f = path.resolve(work, '_f.html'); fs.writeFileSync(f, html);
+  execFileSync(process.env.CHROME || 'google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
+    '--force-device-scale-factor=1', '--window-size=1080,1920', '--virtual-time-budget=8000', `--screenshot=${path.resolve(png)}`, 'file://' + f], { stdio: 'ignore', timeout: 60000 });
+}
+const bars = (idx, n) => `<div class="bar">${Array.from({ length: n }, (_, i) => `<i class="${i === idx ? 'cur' : i < idx ? 'on' : ''}"></i>`).join('')}</div>`;
+const sceneA = (s, idx, n) => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
+${bars(idx, n)}<div class="badge">${esc(s.sec || 'تقنية')}</div>
+<div class="mid"><div class="head">${esc(s.head)}</div><div class="bul">${(s.bullets || []).slice(0, 1).map((t, i) => `<div class="b"><div class="n">${AR_DIGITS(i + 1)}</div><div class="t">${esc(t)}</div></div>`).join('')}</div></div>
+<div class="cap">${esc(s.cap || '')}</div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>td-arabi.com</div></div></div>`;
+const sceneB = (s, idx, n) => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
+${bars(idx, n)}<div class="badge">${esc(s.sec || 'تقنية')}</div>
+<div class="mid"><div class="head">${esc(s.head)}</div><div class="bul">${(s.bullets || []).map((t, i) => `<div class="b"><div class="n">${AR_DIGITS(i + 1)}</div><div class="t">${esc(t)}</div></div>`).join('')}</div></div>
+<div class="cap">${esc(s.cap || '')}</div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>td-arabi.com</div></div></div>`;
+const introHtml = n => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
+${bars(-1, n)}<div class="center"><div class="chip">${esc(arDate)}</div><div class="big">${WEEKLY ? 'حصاد<br><span>الأسبوع</span>' : 'موجز<br><span>الليلة</span>'}</div>
+<div class="chip">${AR_DIGITS(n)} أخبار في أقل من دقيقة</div></div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>t.me/td_arabi</div></div></div>`;
+const outroHtml = n => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
+${bars(n, n)}<div class="center"><div class="big">الخبر كامل<br>على <span>الموقع</span></div><div class="chip">td-arabi.com</div><div class="chip">t.me/td_arabi</div></div>
+<div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>td-arabi.com</div></div></div>`;
+
+/* ---------- 5. build ---------- */
+const picked = await pickStories();
+console.error('stories', picked.length);
+if (picked.length < (WEEKLY ? 4 : 2)) { console.log(JSON.stringify({ ok: false, skipped: 'not enough stories', count: picked.length })); process.exit(0); }
+const script = await writeScript(picked);
+const scenes = picked.map((p, i) => {
+  const s = script[i] || {};
+  return { url: p.url, sec: s.sec || p.section, head: s.head || short(p.title, 60),
+    bullets: (s.bullets || []).filter(Boolean).slice(0, 2), cap: s.cap || '', vo: s.vo || '', img: p.imgData || '' };
+});
+const narr = await narration(scenes, path.join(work, 'narration.wav'));
+fs.writeFileSync(path.join(work, 'script.json'), JSON.stringify({ engine: narr.engine, scenes }, null, 1));
+
+const stills = [], clips = [];
+const intro = path.join(work, 'intro.png'); render(introHtml(scenes.length), intro); stills.push([intro, 2.2]); clips.push([null, 2.2]);
+for (let i = 0; i < scenes.length; i++) {
+  const seg = narr.segs[i];
+  const d = (fs.existsSync(seg) && probe(seg) > 0.8) ? probe(seg) : 6;
+  const a = path.join(work, `a${i}.png`), b = path.join(work, `b${i}.png`);
+  render(sceneA(scenes[i], i, scenes.length), a); render(sceneB(scenes[i], i, scenes.length), b);
+  stills.push([a, d / 2], [b, d / 2]); clips.push([seg, d]);
+}
+const outro = path.join(work, 'outro.png'); render(outroHtml(scenes.length), outro); stills.push([outro, 2.2]); clips.push([null, 2.2]);
+
+const list = path.join(work, 'vlist.txt');
+fs.writeFileSync(list, stills.map(([p, t]) => `file '${p}'\nduration ${t.toFixed(3)}`).join('\n') + `\nfile '${stills[stills.length - 1][0]}'\n`);
+const silent = path.join(work, 'silent.mp4');
+ff(['-f', 'concat', '-safe', '0', '-i', list, '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', silent]);
+const alist = path.join(work, 'alist.txt'); const alines = [];
+for (let i = 0; i < clips.length; i++) {
+  const [seg, d] = clips[i];
+  const sil = path.join(work, `gap${i}.wav`);
+  ff(['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', d.toFixed(2), '-c:a', 'pcm_s16le', sil]);
+  if (seg && fs.existsSync(seg) && probe(seg) > 0.5) {
+    const w = path.join(work, `sw${i}.wav`);
+    ff(['-i', seg, '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', '-af', `apad,atrim=0:${d.toFixed(2)}`, w]);
+    alines.push(`file '${w}'`);
+  } else alines.push(`file '${sil}'`);
+}
+fs.writeFileSync(alist, alines.join('\n'));
+const voice = path.join(work, 'voice.wav');
+ff(['-f', 'concat', '-safe', '0', '-i', alist, '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', voice]);
+const vt = probe(silent);
+fs.mkdirSync(dir, { recursive: true });
+const outMp4 = path.join(dir, 'news.mp4');
+ff(['-i', silent, '-i', voice, '-filter_complex',
+  `[0:v]fade=t=in:d=0.3,fade=t=out:st=${(vt - 0.5).toFixed(2)}:d=0.5[v];[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=0:${vt.toFixed(2)}[a]`,
+  '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p',
+  '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', vt.toFixed(2), outMp4]);
+ff(['-i', outMp4, '-ss', '2', '-frames:v', '1', path.join(dir, 'thumb.jpg')]);
+// cover (3:4 safe area) from the first story
+try {
+  const s0 = scenes[0];
+  const ch = `<meta charset=utf-8><style>*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;background:radial-gradient(circle at 80% 20%,#f9731655,transparent 45%),linear-gradient(160deg,#080d18,#12213f 60%,#080d18);position:relative}
+.bar{position:absolute;right:0;top:240px;bottom:240px;width:26px;background:#f97316}
+.in{position:absolute;left:0;right:0;top:240px;bottom:240px;padding:100px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;font-size:50px;font-weight:800}.top span{color:#38bdf8}
+.m{margin:auto 0}.tag{display:inline-block;background:#f97316;font-size:42px;font-weight:800;border-radius:40px;padding:6px 40px;margin-bottom:40px}
+h1{font-size:88px;font-weight:800;line-height:1.35}.f{display:flex;justify-content:space-between;font-size:34px;color:#94a3b8;direction:ltr}</style>
+<div class=bar></div><div class=in><div class=top><div>TD <span>بالعربي</span></div><div style="direction:ltr;color:#94a3b8">td-arabi.com</div></div>
+<div class=m><div class=tag>${esc(s0.sec || 'تقنية')}</div><h1>${esc(short(s0.head, 80))}</h1></div>
+<div class=f><span>t.me/td_arabi</span><span>@td_arabi</span></div></div>`;
+  render(ch, path.join(work, 'cover.png'));
+  ff(['-i', path.join(work, 'cover.png'), '-q:v', '3', path.join(dir, 'cover.jpg')]);
+} catch (e) { console.error('cover failed', String(e).slice(0, 160)); }
+
+const caption = `${WEEKLY ? 'حصاد الأسبوع' : 'موجز الليلة'} 🎧 ${AR_DIGITS(scenes.length)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية`;
+fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({
+  date: today, kind: KIND, duration: vt, engine: narr.engine, style: 'kinetic-brief',
+  caption, stories: scenes.map(s => ({ url: s.url, title: s.head, sec: s.sec })),
+}, null, 1));
+fs.rmSync(work, { recursive: true, force: true });
+console.log(JSON.stringify({ ok: true, date: today, kind: KIND, duration: vt, count: scenes.length, engine: narr.engine }));

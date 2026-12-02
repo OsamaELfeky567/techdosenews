@@ -1,16 +1,17 @@
 {
-  "updated": "2026-12-01T21:24:00+02:00",
+  "updated": "2026-12-02T21:25:00+02:00",
   "bing": {
     "clicks": 0,
-    "impressions": 25,
+    "impressions": 24,
     "indexed_pages": 52,
     "sitemaps": 4,
     "sitemap_errors": 0,
-    "urls_discovered": 392,
-    "indexnow_submitted_total": 597,
+    "urls_discovered": 428,
+    "indexnow_submitted_19h": 585,
+    "indexnow_submitted_total": 970,
     "issues": [
-      "short meta descriptions (fixed 27 Nov)",
-      "few quality backlinks"
+      "meta descriptions on many pages are too short (Bing recommendation, open)",
+      "not enough inbound links from high quality domains (open)"
     ],
     "excluded_pages": 2
   },
@@ -20,10 +21,14 @@
     "pages_in_search": null,
     "site_problems": 0,
     "recommendations": [
-      "duplicate descriptions on article.html (fixed 27 Nov)",
-      "favicon (exists, stale check from June)"
+      "title and description duplicates: 2 duplicate descriptions (pending recrawl)"
     ],
+    "pages_in_search_changes": {
+      "added": 0,
+      "removed": 0,
+      "excluded": 0
+    },
     "reindex_sent_today": 0,
-    "note": "Yandex Summary data still not updating (Yandex side) on 1 Dec 21:24; search updates to 22 Nov; 2 duplicate descriptions pending recrawl; 56 unread notifications; crawler fetched our pages 30 Nov (200)"
+    "note": "Yandex Summary still not updating (Yandex-side maintenance banner, 2 Dec 21:25): clicks, SQI and search updates unavailable. Pages in Search shows no changes (0 added, 0 removed, 0 excluded), no site errors, 56 unread notifications, last crawl 30 Nov returned 200."
   }
 }

@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-02T14:43:08.789Z",
+    "status": "published",
+    "title": "إعلان المبالغ الجديدة لمستحقات الضمان الاجتماعي وتفاصيل صرف يناير 2027",
+    "errors": [
+      "thin body 197w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T14:29:08.072Z",
     "status": "published",
     "title": "دان هويسر يوقع عقد نشر مع شركة Smilegate لتطوير لعبة عالم مفتوح ساخرة",
@@ -571,16 +580,6 @@
       "thin body 264w < 280",
       "thin body 268w < 280",
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-01T05:44:00.315Z",
-    "status": "published",
-    "title": "تسريبات جديدة تفصح عن مواصفات شاشة هاتف رائد من ريدمي",
-    "errors": [
-      "thin body 242w < 280",
-      "thin body 240w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

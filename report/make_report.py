@@ -161,9 +161,42 @@ if TX.get("social_note"): H.append(f'<div class="note">{E(TX["social_note"])}</d
 # 4 youtube
 Yt, YY = T.get("youtube", {}), Y.get("youtube", {})
 rows = [tr(["المشتركون", n(BF.get("yt")), n(YY.get("subscribers")), f"{n(Yt.get('subscribers'))} (آخر قراءة: {Yt.get('subscribers_confirmed_at','-')})"]),
-        tr(["فيديوهات مجدولة قادمة", "-", n(YY.get("scheduled_queue")), E(f"{n(Yt.get('scheduled_queue'))} - {Yt.get('scheduled_detail','')}")]),
-        f'<tr><td class="r">ساعات المشاهدة الطويلة المؤهلة للربح</td><td colspan="3">{n(Yt.get("long_form_watch_hours"))} من أصل 4,000 (بيانات يوتيوب حتى {Yt.get("watch_hours_data_dated","-")}؛ الشورتس لا تُحتسب)</td></tr>']
+        tr(["فيديوهات مجدولة قادمة", "-", n(YY.get("scheduled_queue")), E(f"{n(Yt.get('scheduled_queue'))} - {Yt.get('scheduled_detail','')}")])]
 H.append('<div class="pagebreak"></div><h2>4) قناة يوتيوب - أخوكم stickman</h2>' + table(["البند", "أول يوم", "أمس", "اليوم"], rows))
+# 4b) خريطة الوصول للربح - المرحلة الحالية فقط (500 مشترك + 3 فيديوهات + واحد من: 3,000 ساعة أو 3 ملايين مشاهدة شورتس)
+M = Yt.get("milestone") or {}
+m_dated = M.get("data_dated") or Yt.get("earn_data_dated") or Yt.get("watch_hours_data_dated", "-")
+m_subs, m_subs_goal = M.get("subs", Yt.get("subscribers")), M.get("subs_goal", 500)
+m_up, m_up_goal = M.get("uploads_90d"), M.get("uploads_goal", 3)
+m_h, m_h_goal = M.get("watch_hours", Yt.get("long_form_watch_hours")), M.get("watch_hours_goal", 3000)
+m_s, m_s_goal = M.get("shorts_views"), M.get("shorts_views_goal", 3000000)
+def pct(a, b):
+    try: return f"{a / b * 100:.0f}%"
+    except Exception: return "-"
+def big(v):
+    if v is None: return "-"
+    return f"{v/1000000:.1f} مليون".replace(".0 ", " ") if v >= 1000000 else (f"{v/1000:.1f} ألف".replace(".0 ", " ") if v >= 1000 else n(v))
+rows = [tr(["المشتركون", n(m_subs_goal), n(m_subs), pct(m_subs, m_subs_goal)]),
+        tr(["فيديوهات مرفوعة آخر 90 يوماً", n(m_up_goal), n(m_up), "مكتمل" if (m_up or 0) >= m_up_goal else "غير مكتمل"]),
+        tr(["المسار أ: ساعات مشاهدة طويلة مؤهلة (365 يوماً)", n(m_h_goal), n(m_h), pct(m_h, m_h_goal)]),
+        tr(["المسار ب: مشاهدات شورتس مؤهلة (90 يوماً)", big(m_s_goal), big(m_s), pct(m_s, m_s_goal)])]
+H.append(f"<h3>خريطة الوصول للربح - المرحلة الحالية (بيانات يوتيوب حتى {E(str(m_dated))})</h3>"
+         + table(["المتطلب", "المطلوب", "لدينا", "النسبة"], rows))
+m_notes = [f"الشرط الحالي: 500 مشترك + 3 فيديوهات في 90 يوماً + واحد من: 3,000 ساعة مشاهدة طويلة في 365 يوماً أو 3 ملايين مشاهدة شورتس في 90 يوماً. "
+           f"رقم 4,000 ساعة يخص المرحلة التالية (1,000 مشترك و4,000 ساعة أو 10 ملايين مشاهدة شورتس) وليس الهدف الحالي."]
+wh_total, wh_shorts, wh_long = Yt.get("watch_hours_28d_total"), Yt.get("watch_hours_28d_shorts"), Yt.get("watch_hours_28d_long")
+if wh_total is not None:
+    m_notes.append(f"توزيع ساعات المشاهدة آخر 28 يوماً ({E(str(Yt.get('watch_hours_window', '3-30 نوفمبر')))}): {wh_total} ساعة إجمالاً، "
+                   f"منها {wh_shorts} ساعة شورتس و{wh_long} ساعة فيديو طويل. ساعات الشورتس لا تُحتسب ضمن الـ3,000.")
+    views28 = Yt.get("views_28d")
+    try:
+        s_req = m_s_goal / 90; s_now = (views28 or 0) / 28
+        h_req = m_h_goal / 365; h_now = (wh_long or 0) / 28
+        m_notes.append(f"المسار الذي نتبعه: ساعات المشاهدة الطويلة. مسار الشورتس يحتاج نحو {s_req:,.0f} مشاهدة يومياً مقابل {s_now:,.0f} الآن، "
+                       f"والطويل يحتاج نحو {h_req:,.1f} ساعة يومياً مقابل {h_now:,.2f} الآن. بهذه المعدلات: غير على المسار، والأولوية رفع إنتاج الفيديو الطويل.")
+    except Exception:
+        pass
+H.append('<div class="note">' + "<br>".join(E(x) for x in m_notes) + "</div>")
 H.append("<h3>خط الإنتاج</h3>" + table(["المرحلة", "العدد"], [tr(["فيديوهات جديدة في Materials (فحص صباح اليوم)", n(Yt.get("materials_new_unproduced"))]), tr(["جاهزة في Production (آخر جرد، لم يُعاد العد اليوم)", E(Yt.get("production_note","غير متاح"))]), tr(["مجدولة على القناة", E(Yt.get("scheduled_detail",""))])]))
 if TX.get("top_videos"):
     H.append(f"<h3>{E(TX.get('top_videos_title') or 'أقوى فيديوهات القناة')}</h3>" + table(["الفيديو", "مشاهدات", "لايكات", "ساعات مشاهدة", "ملاحظة"], ["<tr>" + f'<td class="r">{E(v[0])}</td>' + "".join(f"<td>{E(str(c))}</td>" for c in v[1:4]) + f'<td class="r">{E(v[4])}</td></tr>' for v in TX["top_videos"]]))

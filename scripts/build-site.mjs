@@ -4,7 +4,7 @@
 //   sitemap.xml (index), sitemap-pages.xml, sitemap-articles.xml, news-sitemap.xml (last 48 h only)
 //   data/articles/url-map.json and entry.path / entry.techdose_link in index.json
 // Usage: node scripts/build-site.mjs [--all] [--sitemaps-only] [--out DIR]
-import { ensureCard } from './lib/og-card.mjs';
+import { ensureCard, ensureCleanCard, isWatermarked } from './lib/og-card.mjs';
 import fs from 'fs';
 import path from 'path';
 import { slugify, shortId, articlePath } from './lib/urls.mjs';
@@ -174,13 +174,17 @@ function articlePage(a) {
   const realHero = !a.hero_card && a.image && /^https?:/.test(a.image) && !['fallback', 'default'].includes(a.image_source || '');
   const heroImg = realHero || !cardOk ? (a.image && /^https?:/.test(a.image) ? a.image : img) : img;
   const heroIsCard = !realHero && cardOk;
+
+  // Text-light Discover image: photo + small logo, no headline text (og:image stays the branded card).
+  let cleanImg = null;
+  if (realHero && !isWatermarked(a.image)) { const cOut = path.join(OUT, a.path.replace(/^\//, ''), 'og-clean.jpg'); if (ensureCleanCard(cOut, a.category, a.image)) cleanImg = u + 'og-clean.jpg'; }
   const published = isoClean(a.date);
   const modified = isoClean(a.modified || a.date);
   const hasDims = cardOk || (a.image_w && a.image_h);
   const imgW = cardOk ? 1200 : a.image_w, imgH = cardOk ? 630 : a.image_h;
   const author = { '@type': site.author_type || 'Organization', name: site.author_name, url: site.author_url };
   const ld = {
-    '@context': 'https://schema.org', '@type': 'NewsArticle', headline: title.slice(0, 110), description: desc, image: realHero ? [a.image, img] : [img],
+    '@context': 'https://schema.org', '@type': 'NewsArticle', headline: title.slice(0, 110), description: desc, image: cleanImg ? [cleanImg, img] : (realHero ? [a.image, img] : [img]),
     datePublished: published, dateModified: modified, author: [author], inLanguage: 'ar', isAccessibleForFree: true,
     articleSection: catLabel(a.category), keywords: (a.tags || []).join(', '),
     publisher: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url } },

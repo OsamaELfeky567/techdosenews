@@ -28,7 +28,7 @@ fs.mkdirSync(work, { recursive: true });
 const dec = s => String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // English product and game names must not break across lines in the middle of the name
-const keepLtr = s => String(s || '').replace(/([A-Za-z][A-Za-z0-9.&+#\-]*(?:\s+[A-Za-z0-9][A-Za-z0-9.&+#\-]*)*)/g, m => `<span class="ltr">${m}</span>`);
+const keepLtr = s => String(s || '').replace(/([A-Za-z][A-Za-z0-9.&+#\-]*(?:\s+[A-Za-z0-9][A-Za-z0-9.&+#\-]*){0,3})/g, m => `<span class="ltr">${m}</span>`);
 const metaOf = (html, p) => {
   const m = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${p}["'][^>]+content=["']([^"']*)["']`, 'i')) ||
             html.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+(?:property|name)=["']${p}["']`, 'i'));
@@ -100,7 +100,7 @@ async function pickStories() {
 const PROMPT = (stories, weekly) => `أنت محرر نشرة تقنية عربية في قناة TD بالعربي.
 حوّل الأخبار التالية إلى ${weekly ? 'حصاد أسبوعي' : 'موجز تقني ليلي'} من ${stories.length} فقرات، كل فقرة ${weekly ? '20' : '14'} ثانية تقريباً.
 لكل خبر أخرج:
-- "head": عنوان قصير جداً للشاشة (٥ إلى ٨ كلمات)، فصحى، بلا تشكيل، بلا علامات ترقيم. أسماء الألعاب والمنتجات والشركات والأجهزة تُكتب على الشاشة بالإنجليزية الأصلية كما هي معروفة عالمياً (مثال: GTA 6، State of Decay 3، Apple Music Replay، DeepSeek، iPhone)، وليس بالحروف العربية. إذا ظهر اسم الشركة أو المنتج في رابط الخبر بالإنجليزية فاكتبه كما هو في الرابط بالضبط.
+- "head": عنوان قصير جداً للشاشة (٥ إلى ٨ كلمات)، فصحى، بلا تشكيل، بلا علامات ترقيم. العنوان نفسه يبقى بالعربية الفصحى، وأسماء الألعاب والمنتجات والشركات والأجهزة فقط تُكتب داخل العنوان بالإنجليزية الأصلية كما هي معروفة عالمياً (كلمة إلى ثلاث كلمات، وليس العنوان كله) (مثال: GTA 6، State of Decay 3، Apple Music Replay، DeepSeek، iPhone)، وليس بالحروف العربية. إذا ظهر اسم الشركة أو المنتج في رابط الخبر بالإنجليزية فاكتبه كما هو في الرابط بالضبط.
 - "bullets": جملتان قصيرتان للشاشة (٤ إلى ٧ كلمات لكل واحدة)، فصحى، بلا تشكيل.
 - "cap": سطر ختامي قصير للشاشة (٤ إلى ٦ كلمات)، بلا تشكيل.
 - "vo": تعليق صوتي من جملتين، فصحى، مشكّل تشكيلاً كاملاً، وفي نفس هذه الجملة تُكتب أسماء الألعاب والمنتجات والشركات بالحروف العربية كما تُنطق (مثال: جي تي إيه ستة، ستيت أوف ديكي ثلاثة، أبل ميوزيك)، لأن هذا النص سيُقرأ بصوت آلي (كل الحركات: فتحة، ضمة، كسرة، سكون، شدة، تنوين) لأن النص سيُقرأ بصوت آلي. لا تكتب أي أرقام كأرقام؛ اكتبها بالحروف (مثال: ثمانية وتسعون ألفاً). لا تكتب رموزاً أو إيموجي. اكتب أسماء الشركات والأعلام بالحروف العربية كما تُنطق.
@@ -271,7 +271,8 @@ const script = await writeScript(picked);
 const scenes = picked.map((p, i) => {
   const s = script[i] || {};
   const words = t => String(t || '').trim().split(/\s+/).filter(Boolean).length;
-  const okHead = s.head && words(s.head) >= 3 && words(s.head) <= 12 && s.head.length <= 70;
+  const arabicRatio = t => { const all = String(t || '').replace(/\s/g, ''); if (!all) return 0; return (all.match(/[\u0600-\u06FF]/g) || []).length / all.length; };
+  const okHead = s.head && words(s.head) >= 3 && words(s.head) <= 12 && s.head.length <= 70 && arabicRatio(s.head) >= 0.45;
   const bullets = (s.bullets || []).filter(b => b && words(b) >= 2 && words(b) <= 10).slice(0, 2);
   return { url: p.url, sec: s.sec || p.section, head: okHead ? s.head : short(p.title, 60),
     bullets: bullets.length ? bullets : [short(p.desc, 50), 'التفاصيل على الموقع'],

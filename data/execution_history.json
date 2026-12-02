@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-02T10:15:06.270Z",
+    "status": "published",
+    "title": "سامسونج تبدأ في إرسال تحديث One UI 9.0 لهواتف Galaxy M34 وF34",
+    "errors": [
+      "thin body 255w < 280",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin body 274w < 280",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-02T09:57:10.778Z",
     "status": "published",
     "title": "تفاصيل غير مؤكدة حول ترقيات الإحصائيات الدائمة في لعبة جي تي إيه 6",
@@ -543,13 +556,6 @@
   },
   {
     "at": "2026-11-30T19:29:04.868Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-11-30T18:29:06.316Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

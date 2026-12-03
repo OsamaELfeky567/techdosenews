@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-03T01:15:07.866Z",
+    "status": "published",
+    "title": "تفاصيل جديدة حول دراسة روكستار إضافة شخصية رئيسية ثالثة في جي تي إيه 6",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-03T00:43:08.479Z",
     "status": "published",
     "title": "احتجاج منظمة حقوقية ضد مطعم واقعي مستوحى من سلسلة ألعاب جي تي إيه",
@@ -561,19 +568,5 @@
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-01T21:43:07.250Z",
-    "status": "published",
-    "title": "مؤديتا أصوات الثنائي الغنائي في لعبة جي تي إيه 6 تقيمان حفلا خاصا",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T00:44:53.299Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-03T12:43:14.959Z",
+    "status": "published",
+    "title": "سهم CrowdStrike يرتفع 10% خلال أسبوع بعد ربط الأمان بالذكاء الاصطناعي في AWS re:Invent",
+    "errors": [
+      "thin body 264w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input",
+      "no valid image (loads, >=560px, >=5KB)",
+      "thin body 270w < 280",
+      "thin body 257w < 280"
+    ],
+    "provider": "groq:openai/gpt-oss-120b"
+  },
+  {
     "at": "2026-12-03T12:29:06.911Z",
     "status": "published",
     "title": "موظفو GTA 6 يوضحون أسباب رفضهم الانضمام إلى نقابة روكستار",
@@ -540,16 +553,6 @@
     "status": "published",
     "title": "ملاحظة إعلانات راديو ترتبط بعيد الشكر داخل لعبة جي تي إيه 6",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T11:57:08.062Z",
-    "status": "published",
-    "title": "نقاشات حول موثوقية الذكاء الاصطناعي الطبي واعتماد المستشفيات",
-    "errors": [
-      "thin body 238w < 280",
-      "thin body 211w < 280"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

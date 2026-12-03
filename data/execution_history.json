@@ -1,14 +1,10 @@
 [
   {
-    "at": "2026-12-03T16:31:31.532Z",
-    "status": "published",
-    "title": "هبوط حاد لسعر بتكوين بنسبة 13 بالمئة إثر مخاوف أمنية مرتبطة بالحوسبة الكمية",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
+    "at": "2026-12-03T16:29:07.308Z",
+    "status": "no_candidates",
+    "title": "",
+    "errors": [],
+    "provider": ""
   },
   {
     "at": "2026-12-03T15:57:11.224Z",
@@ -554,6 +550,17 @@
     "status": "published",
     "title": "تجربة غريبة لاختبار رد فعل السائقين عند قطع الطرق في لعبة جي تي إيه 6",
     "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-03T16:31:31.532Z",
+    "status": "published",
+    "title": "هبوط حاد لسعر بتكوين بنسبة 13 بالمئة إثر مخاوف أمنية مرتبطة بالحوسبة الكمية",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input"
+    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

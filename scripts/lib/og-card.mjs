@@ -42,7 +42,7 @@ h1{margin-top:auto;font-size:${size}px;font-weight:800;line-height:1.35;text-sha
 </style></head><body><div class="bg"></div><div class="ov"></div><div class="in">
 <div class="top"><div class="logo">TD <span>بالعربي</span></div>${category ? `<div class="tag">${esc(category)}</div>` : '<div></div>'}</div>
 <h1>${esc(t)}</h1>
-<div class="row">${chip('web', 'td-arabi.com', 'rgba(255,255,255,.14)')}${chip('tg', 't.me/TDArabi_News', '#229ed9')}${chip('ig', '@td_arabi', 'linear-gradient(45deg,#f09433,#dc2743,#bc1888)')}${chip('fb', 'tdarabi', '#1877f2')}</div>
+<div class="row">${chip('web', 'td-arabi.com', 'rgba(255,255,255,.14)')}${chip('tg', 't.me/TDArabi_News', '#229ed9')}${chip('ig', 'instagram.com/td_arabi', 'linear-gradient(45deg,#f09433,#dc2743,#bc1888)')}${chip('fb', 'tdarabi', '#1877f2')}</div>
 </div></body></html>`;
 }
 

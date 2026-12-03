@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-03T17:29:07.964Z",
+    "status": "published",
+    "title": "مباحثات مشتركة لتطوير منظومة الابتعاث الداخلي ومواءمة التخصصات",
+    "errors": [
+      "feed msai: HTTP 504",
+      "thin body 217w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-03T17:01:12.441Z",
     "status": "no_candidates",
     "title": "",
@@ -540,16 +553,5 @@
       "thin body 251w < 280"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-02T15:43:07.951Z",
-    "status": "published",
-    "title": "حملة حقوقية مكثفة من تايك تو لإيقاف مشاريع نقل لعبة جي تي إيه 6 إلى الحواسيب",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 476",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

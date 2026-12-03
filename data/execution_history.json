@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-03T11:43:06.055Z",
+    "status": "published",
+    "title": "دليل إتمام مهمة Adventures in Babysitting في لعبة جي تي إيه 6",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-03T11:29:11.024Z",
     "status": "published",
     "title": "أمازون تسجل رقما قياسيا تاريخيا عبر عقد ضخم لإطلاق آلاف الأقمار الاصطناعية",
@@ -548,18 +557,5 @@
       "expand groq:openai/gpt-oss-120b: groq HTTP 400 {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\""
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T10:15:06.270Z",
-    "status": "published",
-    "title": "سامسونج تبدأ في إرسال تحديث One UI 9.0 لهواتف Galaxy M34 وF34",
-    "errors": [
-      "thin body 255w < 280",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin body 274w < 280",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

@@ -1,9 +1,14 @@
 [
   {
-    "at": "2026-12-03T03:44:18.263Z",
-    "status": "trend_quiet_hours",
+    "at": "2026-12-03T03:43:08.429Z",
+    "status": "no_article_passed",
     "title": "",
-    "errors": [],
+    "errors": [
+      "thin body 233w < 280",
+      "thin body 252w < 280",
+      "thin body 248w < 280",
+      "thin body 232w < 280"
+    ],
     "provider": ""
   },
   {
@@ -553,6 +558,13 @@
   },
   {
     "at": "2026-12-02T02:57:06.263Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-03T03:44:18.263Z",
     "status": "trend_quiet_hours",
     "title": "",
     "errors": [],

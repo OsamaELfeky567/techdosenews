@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-03T20:01:07.085Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 258w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 400 {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\""
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-03T19:29:08.785Z",
     "status": "no_article_passed",
     "title": "",
@@ -533,27 +546,6 @@
     "status": "no_article_passed",
     "title": "",
     "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-02T18:01:08.535Z",
-    "status": "published",
-    "title": "الاعلان عن ناشر جديد وتحديد موعد للعبة ستيت أوف ديكي 3",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
-      "thin body 274w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T19:30:33.426Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 183w < 280"
-    ],
     "provider": ""
   }
 ]

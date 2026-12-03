@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-03T06:43:06.398Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 278w < 280",
+      "thin body 250w < 280",
+      "thin body 253w < 280",
+      "thin body 267w < 280",
+      "thin body 208w < 280"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-03T06:01:08.381Z",
     "status": "published",
     "title": "تقنيات الطائرات المسيرة والذكاء الاصطناعي في مواجهة أزمات النفايات",
@@ -558,16 +571,6 @@
       "thin body 235w < 280",
       "thin body 245w < 280",
       "thin body 222w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T05:29:05.103Z",
-    "status": "published",
-    "title": "بدء تشغيل أول شاحنة كهربائية مزودة بتقنية تبديل البطاريات في أمريكا",
-    "errors": [
-      "thin body 216w < 280",
-      "thin body 228w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

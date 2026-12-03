@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-03T08:43:08.998Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 239w < 280",
+      "thin body 212w < 280",
+      "thin body 229w < 280",
+      "thin body 233w < 280",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2283"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-03T08:29:07.821Z",
     "status": "published",
     "title": "تسريبات جديدة تكشف تفاصيل تصميم آيفون الاحتفالي المرتقب",
@@ -552,16 +565,6 @@
       "thin body 208w < 280",
       "thin body 255w < 280",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T07:15:05.369Z",
-    "status": "published",
-    "title": "جينسن هوانغ ينفي أمام الكونغرس تسريب معلومات سرية",
-    "errors": [
-      "thin body 238w < 280",
-      "thin body 230w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

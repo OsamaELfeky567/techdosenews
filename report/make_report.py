@@ -123,7 +123,7 @@ def table(head, rows): return "<table><tr>" + "".join(f"<th>{h}</th>" for h in h
 sc = g(T, "site", "statcounter_today", default={}) or {}; sc7 = g(T, "site", "statcounter_7d", default={}) or {}
 kp = [(n(g(T, "site", "articles_total")), "مقالاً منشوراً على الموقع"), (n(sc7.get("visitors")), "زائراً حقيقياً آخر 7 أيام"),
       (f"{n(fb)} / {n(ig)} / {n(tgm)}", "متابعو فيسبوك / انستجرام / تليجرام"), (n(yt), "مشتركاً في يوتيوب"),
-      (n(g(T, "bing", "indexed_pages")), "صفحة مفهرسة في Bing"), (n(g(T, "youtube", "top_video_views")), "مشاهدة لأقوى فيديو بالقناة")]
+      (n(g(T, "bing", "indexed_pages")), "صفحة مفهرسة في Bing"), (n(g(T, "youtube", "top_video_views")), "مشاهدة لآخر شورت منشور")]
 H = []
 H.append(f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>{open(HERE+"/style.css").read()}</style></head><body>
 <div class="band"><h1>التقرير اليومي المنظم - TD بالعربي + قناة أخوكم stickman</h1><div class="sub">{title_when} - {rep_name}</div></div>

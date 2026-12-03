@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-03T00:01:10.096Z",
+    "status": "published",
+    "title": "تسريبات مالية تكشف تكاليف ترخيص الموسيقى في لعبة جي تي إيه 6",
+    "errors": [
+      "feed gsmarena: HTTP 503",
+      "thin body 250w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-02T23:43:06.709Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -564,16 +574,5 @@
       "thin body 235w < 280"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-01T20:57:10.907Z",
-    "status": "published",
-    "title": "لاعب يتمكن من انهاء سباق أيرون مان داخل عالم لعبة جي تي إيه 6",
-    "errors": [
-      "thin body 190w < 280",
-      "thin body 267w < 280",
-      "thin body 228w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

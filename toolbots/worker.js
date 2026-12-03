@@ -1,7 +1,7 @@
 // TD بالعربي tool bots: one Cloudflare Worker serves every tool bot (removebg, ocr, compress, img2pdf, merge, split, qr).
 // Secrets: TOKENS (JSON {key: botToken}), HOOK (webhook path secret). KV: SUBS (prefix tb:)
 const TG = "https://api.telegram.org";
-const FOOTER = "\n\n📢 قناة TD بالعربي: https://t.me/td_arabi\n🌐 https://td-arabi.com/free-tools/";
+const FOOTER = "\n\n📢 قناة TD بالعربي: https://t.me/TDArabi_News\n🌐 https://td-arabi.com/free-tools/";
 
 const BOTS = {
   removebg: { hello: "إزالة خلفية الصور", does: "ابعتلي أي صورة وأنا أشيل خلفيتها وأرجعهالك PNG شفاف.", want: "image" },

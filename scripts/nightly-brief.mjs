@@ -105,7 +105,7 @@ const PROMPT = (stories, weekly) => `أنت محرر نشرة تقنية عرب�
 - "cap": سطر ختامي قصير للشاشة (٤ إلى ٦ كلمات)، بلا تشكيل.
 - "vo": تعليق صوتي من جملتين قصيرتين جداً من ${weekly ? "١٥ إلى ١٨" : "١٨ إلى ٢١"} كلمة إجمالاً (وإلا سيُقصّ)، فصحى، مشكّل تشكيلاً كاملاً (كل الحركات: فتحة، ضمة، كسرة، سكون، شدة، تنوين). أسماء الشركات والمنتجات والألعاب والأعلام والمصطلحات التقنية تُكتب داخل هذا النص بالحروف الإنجليزية اللاتينية كما تُعرف عالمياً (مثال: OpenAI، Elon Musk، GTA 6، State of Decay 3، Apple Music، iPhone)، لأن محرك الصوت ينطقها بالإنجليزية بشكل صحيح، وباقي الجملة يبقى عربياً مشكّلاً. لا تكتب الأرقام بالحروف إذا كانت جزءاً من اسم لاتيني (اكتب GTA 6 لا جي تي إيه ستة)، وأي رقم آخر اكتبه بالحروف العربية (مثال: ثمانية وتسعون ألفاً). لا تكتب رموزاً أو إيموجي.
 - "sec": تصنيف الخبر بكلمتين.
-وأخرج أيضاً مفتاح "cta": جملة ختامية واحدة تُقرأ بعد آخر خبر (٩ إلى ١٢ كلمة)، فصحى مشكّلة تشكيلاً كاملاً، تدعو المستمع بلغة طبيعية غير إعلانية إلى قراءة الخبر كاملاً على موقع td-arabi.com والانضمام لقناة تليجرام t.me/td_arabi، مع كتابة أسماء المواقع بالحروف اللاتينية.
+وأخرج أيضاً مفتاح "cta": جملة ختامية واحدة تُقرأ بعد آخر خبر (٩ إلى ١٢ كلمة)، فصحى مشكّلة تشكيلاً كاملاً، تدعو المستمع بلغة طبيعية غير إعلانية إلى قراءة الخبر كاملاً على موقع td-arabi.com والانضمام لقناة تليجرام t.me/TDArabi_News، مع كتابة أسماء المواقع بالحروف اللاتينية.
 أعد JSON فقط بالشكل: {"cta":"","stories":[{"sec":"","head":"","bullets":["",""],"cap":"","vo":""}]}
 الأخبار:
 ${stories.map((s, i) => `${i + 1}) ${s.title}\n${s.desc}\nرابط الخبر: ${s.url}`).join('\n')}`;
@@ -281,9 +281,9 @@ ${bars(idx, n)}<div class="badge">${esc(s.sec || 'تقنية')}</div>
 <div class="cap">${keepLtr(esc(s.cap || ''))}</div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>td-arabi.com</div></div></div>`;
 const introHtml = n => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(-1, n)}<div class="center"><div class="chip">${esc(arDate)}</div><div class="big">${WEEKLY ? 'حصاد<br><span>الأسبوع</span>' : 'موجز<br><span>الليلة</span>'}</div>
-<div class="chip">${AR_DIGITS(n)} أخبار في أقل من دقيقة</div></div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>t.me/td_arabi</div></div></div>`;
+<div class="chip">${AR_DIGITS(n)} أخبار في أقل من دقيقة</div></div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>t.me/TDArabi_News</div></div></div>`;
 const outroHtml = n => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
-${bars(n, n)}<div class="center"><div class="big">الخبر كامل<br>على <span>الموقع</span></div><div class="chip">td-arabi.com</div><div class="chip">t.me/td_arabi</div></div>
+${bars(n, n)}<div class="center"><div class="big">الخبر كامل<br>على <span>الموقع</span></div><div class="chip">td-arabi.com</div><div class="chip">t.me/TDArabi_News</div></div>
 <div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>td-arabi.com</div></div></div>`;
 
 /* ---------- 5. build ---------- */
@@ -378,7 +378,7 @@ body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;ba
 h1{font-size:88px;font-weight:800;line-height:1.35}.f{display:flex;justify-content:space-between;font-size:34px;color:#94a3b8;direction:ltr}</style>
 <div class=bar></div><div class=in><div class=top><div>TD <span>بالعربي</span></div><div style="direction:ltr;color:#94a3b8">td-arabi.com</div></div>
 <div class=m><div class=tag>${esc(s0.sec || 'تقنية')}</div><h1>${keepLtr(esc(short(s0.head, 80)))}</h1></div>
-<div class=f><span>t.me/td_arabi</span><span>@td_arabi</span></div></div>`;
+<div class=f><span>t.me/TDArabi_News</span><span>@td_arabi</span></div></div>`;
   render(ch, path.join(work, 'cover.png'));
   ff(['-i', path.join(work, 'cover.png'), '-q:v', '3', path.join(dir, 'cover.jpg')]);
 } catch (e) { console.error('cover failed', String(e).slice(0, 160)); }

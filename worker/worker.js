@@ -7,7 +7,7 @@
 const TG = "https://api.telegram.org";
 const DEAPI = "https://api.deapi.ai";
 
-const FOOTER = "\n\n📢 قناة TD بالعربي: https://t.me/td_arabi\n🌐 أخبار التقنية: https://td-arabi.com";
+const FOOTER = "\n\n📢 قناة TD بالعربي: https://t.me/TDArabi_News\n🌐 أخبار التقنية: https://td-arabi.com";
 
 const MSG = {
   welcome:

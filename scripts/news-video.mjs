@@ -104,7 +104,7 @@ const INTRO = { evening: ['نشرة<br><span>التقنية</span><br>المسا
 const introHtml = n => `${CSS}<div class=bg></div><div class=ov></div><div class=in>
 <div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>td-arabi.com</div></div>
 <div class=c><div class=sub>${esc(arDate)}</div><div class=big>${(INTRO[KIND] || INTRO.evening)[0]}</div>
-<div class=chip>${(INTRO[KIND] || INTRO.evening)[1](n)}</div></div><div class=foot>t.me/td_arabi</div></div>`;
+<div class=chip>${(INTRO[KIND] || INTRO.evening)[1](n)}</div></div><div class=foot>t.me/TDArabi_News</div></div>`;
 const storyHtml = (s, i, n) => `${CSS}<div class=bg style="background-image:url('${s.imgData || ''}')"></div><div class=ov></div><div class=in>
 <div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>${i + 1} / ${n}</div></div>
 ${s.imgData ? `<div class=pic style="background-image:url('${s.imgData}')"></div>` : '<div style="height:120px"></div>'}
@@ -113,7 +113,7 @@ ${s.imgData ? `<div class=pic style="background-image:url('${s.imgData}')"></div
 const outroHtml = `${CSS}<div class=bg></div><div class=ov></div><div class=in>
 <div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg></div></div>
 <div class=c><div class=big style="font-size:100px">الخبر كامل<br>على الموقع</div><div class=pill>td-arabi.com</div>
-<div class=sub>تابعنا لأخبار التقنية كل يوم</div><div class=pill style="background:#229ed9;font-size:42px">t.me/td_arabi</div></div><div class=foot>TD بالعربي</div></div>`;
+<div class=sub>تابعنا لأخبار التقنية كل يوم</div><div class=pill style="background:#229ed9;font-size:42px">t.me/TDArabi_News</div></div><div class=foot>TD بالعربي</div></div>`;
 
 function render(html, png) {
   const f = path.resolve(work, '_f.html'); fs.writeFileSync(f, html);
@@ -141,7 +141,7 @@ const headHtml = (title, sub, items) => `${CSS}<div class=bg></div><div class=ov
 <div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>td-arabi.com</div></div>
 <div class=c style="margin-top:110px"><div class=big style="font-size:96px">${title}</div><div class=sub>${esc(sub)}</div></div>
 <div class=card style="margin:50px 0 auto">${items.map((t, i) => `<p style="color:#0b1530;font-size:44px;font-weight:800;line-height:1.5;margin:0 0 26px"><span style="color:#0ea5e9">${AR_DIGITS(i + 1)}.</span> ${esc(short(t, 85))}</p>`).join('')}</div>
-<div class=foot>td-arabi.com  |  t.me/td_arabi</div></div>`;
+<div class=foot>td-arabi.com  |  t.me/TDArabi_News</div></div>`;
 async function writeStory(html, caption, stories) {
   fs.mkdirSync(work, { recursive: true });
   const png = path.join(work, 's.png'); render(html, png);
@@ -205,7 +205,7 @@ body{font-family:'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;backgrou
 .top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:54px;font-weight:800}.logo span{color:#38bdf8}.u{font-size:34px;color:#bae6fd;direction:ltr}
 .m{margin:auto 0}.tag{display:inline-block;background:${col};font-size:44px;font-weight:800;border-radius:40px;padding:6px 40px;margin-bottom:46px}
 h1{font-size:92px;font-weight:800;line-height:1.35}.f{display:flex;justify-content:space-between;font-size:36px;color:#bae6fd;direction:ltr}</style>
-<div class=bar></div><div class=in><div class=top><div class=logo>TD <span>بالعربي</span></div><div class=u>td-arabi.com</div></div><div class=m><div class=tag>${esc(sc)}</div><h1>${esc(short(picked[0].title, 80))}</h1></div><div class=f><span>t.me/td_arabi</span><span>@td_arabi</span></div></div>`;
+<div class=bar></div><div class=in><div class=top><div class=logo>TD <span>بالعربي</span></div><div class=u>td-arabi.com</div></div><div class=m><div class=tag>${esc(sc)}</div><h1>${esc(short(picked[0].title, 80))}</h1></div><div class=f><span>t.me/TDArabi_News</span><span>@td_arabi</span></div></div>`;
   render(ch, path.join(dir, 'cover.png'));
   ff(['-i', path.join(dir, 'cover.png'), '-q:v', '3', path.join(dir, 'cover.jpg')]);
 } catch (e) { console.error('cover failed', String(e).slice(0, 200)); }

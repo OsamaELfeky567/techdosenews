@@ -13,5 +13,5 @@
 - Daily volume: BASE_PER_DAY 15, quality gate always on (MIN_WORDS 280, no Markdown leaks).
 
 ## Posting
-- Publish to our own Telegram channel (t.me/td_arabi) and Facebook page (tdarabi) only. Never post in channels or groups that are not ours. No betting, politics or religion content.
+- Publish to our own Telegram channel (t.me/TDArabi_News) and Facebook page (tdarabi) only. Never post in channels or groups that are not ours. No betting, politics or religion content.
 - Bot promo on the site stays off until the owner says yes.

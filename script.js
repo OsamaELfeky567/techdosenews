@@ -27,10 +27,10 @@ document.addEventListener('DOMContentLoaded', initTheme);
 let TELEGRAM_CONFIG = null;
 function getTelegramUrl() {
   const mode = TELEGRAM_CONFIG?.telegram_mode || 'redirect';
-  if (mode === 'direct') return TELEGRAM_CONFIG?.telegram_channel || 'https://t.me/td_arabi';
+  if (mode === 'direct') return TELEGRAM_CONFIG?.telegram_channel || 'https://t.me/TDArabi_News';
   if (TELEGRAM_CONFIG?.telegram_redirect) return TELEGRAM_CONFIG.telegram_redirect;
   if (TELEGRAM_CONFIG?.telegram_channel) return TELEGRAM_CONFIG.telegram_channel;
-  return 'https://t.me/td_arabi';
+  return 'https://t.me/TDArabi_News';
 }
 async function loadTelegramConfig() {
   try {
@@ -41,13 +41,13 @@ async function loadTelegramConfig() {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const cfg = await res.json();
     TELEGRAM_CONFIG = {
-      telegram_channel: cfg.telegram_channel || 'https://t.me/td_arabi',
+      telegram_channel: cfg.telegram_channel || 'https://t.me/TDArabi_News',
       telegram_redirect: cfg.telegram_redirect || cfg.telegram || '',
       telegram_mode: cfg.telegram_mode || 'redirect'
     };
   } catch (e) {
     TELEGRAM_CONFIG = {
-      telegram_channel: 'https://t.me/td_arabi',
+      telegram_channel: 'https://t.me/TDArabi_News',
       telegram_redirect: 'https://td-arabi-redirect.blogspot.com/',
       telegram_mode: 'redirect'
     };

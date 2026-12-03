@@ -2,7 +2,7 @@
 // Run: node scripts/build-tools.mjs   (output is committed; build-site.mjs lists these URLs in sitemap-pages.xml)
 import fs from 'fs';
 const rj = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
-const site = { base_url: 'https://td-arabi.com', telegram_url: 'https://t.me/td_arabi', ...rj('data/site.json', {}) };
+const site = { base_url: 'https://td-arabi.com', telegram_url: 'https://t.me/TDArabi_News', ...rj('data/site.json', {}) };
 const BASE = site.base_url;
 const SOCIAL_OK = site.social_verified === true; // set true in data/site.json once real channel/page URLs are confirmed
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -15,7 +15,7 @@ const HEADER = `<header class="sb-header"><div class="sb-container">
 const FOOTER = `<footer class="sb-footer"><div class="sb-container">
 <div class="sb-footer-grid"><div class="sb-footer-col"><div class="sb-footer-logo">TD <span>بالعربي</span></div>
 <p>منصة عربية متخصصة في تغطية أخبار التقنية والذكاء الاصطناعي، مع أدوات مجانية تعمل داخل متصفحك.</p></div></div>
-<div class="sb-footer-bottom"><p class="sb-social" style="margin:0 0 10px;font-size:.95rem">تابعنا: <a href="https://t.me/td_arabi" target="_blank" rel="noopener">تيليجرام</a> · <a href="https://www.facebook.com/tdarabi" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://www.instagram.com/td_arabi/" target="_blank" rel="noopener">إنستجرام</a></p><p>© ${new Date().getUTCFullYear()} TD بالعربي — جميع الحقوق محفوظة.</p>
+<div class="sb-footer-bottom"><p class="sb-social" style="margin:0 0 10px;font-size:.95rem">تابعنا: <a href="https://t.me/TDArabi_News" target="_blank" rel="noopener">تيليجرام</a> · <a href="https://www.facebook.com/tdarabi" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://www.instagram.com/td_arabi/" target="_blank" rel="noopener">إنستجرام</a></p><p>© ${new Date().getUTCFullYear()} TD بالعربي — جميع الحقوق محفوظة.</p>
 <p style="margin-top:8px;font-size:.8rem">${SOCIAL_OK ? `<a href="${esc(site.telegram_url)}" target="_blank" rel="noopener">تيليجرام</a> · ${site.facebook_url ? `<a href="${esc(site.facebook_url)}" target="_blank" rel="noopener">فيسبوك</a> · ` : ''}` : ''}<a href="/free-tools/">أدوات مجانية</a> · <a href="/about.html">من نحن</a> · <a href="/contact.html">اتصل بنا</a> · <a href="/privacy.html">سياسة الخصوصية</a> · <a href="/terms.html">شروط الاستخدام</a> · <a href="/disclaimer.html">إخلاء مسؤولية</a> · <a href="/editorial-policy.html">السياسة التحريرية</a></p></div>
 </div></footer>`;
 const HEAD_COMMON = `<meta charset="UTF-8">

@@ -35,7 +35,7 @@ h1{margin-top:auto;font-size:58px;font-weight:800;line-height:1.35;text-shadow:0
 </style><div class=bg></div><div class=ov></div><div class=in>
 <div class=top><div class=logo>TD <span>بالعربي</span></div><div class=tag>${esc(section)}</div></div>
 <h1>${esc(short(title, 100))}</h1>
-<div class=row>${chip('web', 'td-arabi.com', 'rgba(255,255,255,.14)')}${chip('tg', 't.me/td_arabi', '#229ed9')}${chip('ig', '@td_arabi', 'linear-gradient(45deg,#f09433,#dc2743,#bc1888)')}${chip('fb', 'tdarabi', '#1877f2')}</div></div>`;
+<div class=row>${chip('web', 'td-arabi.com', 'rgba(255,255,255,.14)')}${chip('tg', 't.me/TDArabi_News', '#229ed9')}${chip('ig', '@td_arabi', 'linear-gradient(45deg,#f09433,#dc2743,#bc1888)')}${chip('fb', 'tdarabi', '#1877f2')}</div></div>`;
 const tmp = path.resolve(path.dirname(out), '_card.html'), png = tmp.replace('.html', '.png');
 fs.writeFileSync(tmp, page);
 execFileSync(process.env.CHROME || 'google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,630', '--virtual-time-budget=12000', `--screenshot=${png}`, 'file://' + tmp], { stdio: 'ignore', timeout: 60000 });

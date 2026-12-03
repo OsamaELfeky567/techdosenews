@@ -87,7 +87,7 @@ h1{font-size:82px;font-weight:900;line-height:1.32;text-shadow:0 6px 34px rgba(0
     <div class="kicker">خبر تقني</div>
     <h1>${esc(short(title, 120))}</h1>
     <div class="cta"><div class="t">التفاصيل الكاملة</div><div class="u">td-arabi.com</div></div>
-    <div class="row">${chip('tg', 't.me/td_arabi', '#229ed9')}${chip('ig', '@td_arabi', 'linear-gradient(45deg,#f09433,#dc2743,#bc1888)')}${chip('fb', 'tdarabi', '#1877f2')}</div>
+    <div class="row">${chip('tg', 't.me/TDArabi_News', '#229ed9')}${chip('ig', '@td_arabi', 'linear-gradient(45deg,#f09433,#dc2743,#bc1888)')}${chip('fb', 'tdarabi', '#1877f2')}</div>
   </div>
 </div>`;
 

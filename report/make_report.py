@@ -148,7 +148,7 @@ rows = [tr(["Google Search Console", "صفحات مفهرسة", n(g(Y, "gsc", "i
 H.append("<h2>2) محركات البحث والفهرسة</h2>" + table(["المصدر", "المؤشر", f"أمس", f"اليوم", "ملاحظات"], rows))
 # 3 social
 S = T.get("social", {}); SY = Y.get("social", {})
-rows = [tr([lab, n(BF.get(k2)), n(SY.get(k)), n(S.get(k)), arrow(S.get(k), SY.get(k))]) for lab, k, k2 in [("فيسبوك (صفحة TD بالعربي)", "facebook_followers", "fb"), ("انستجرام td_arabi", "instagram_followers", "ig"), ("تليجرام t.me/td_arabi", "telegram_members", "tg")]]
+rows = [tr([lab, n(BF.get(k2)), n(SY.get(k)), n(S.get(k)), arrow(S.get(k), SY.get(k))]) for lab, k, k2 in [("فيسبوك (صفحة TD بالعربي)", "facebook_followers", "fb"), ("انستجرام td_arabi", "instagram_followers", "ig"), ("تليجرام t.me/TDArabi_News", "telegram_members", "tg")]]
 H.append('<div class="pagebreak"></div><h2>3) السوشيال ميديا</h2><h3>المتابعون</h3>' + table(["المنصة", "أول يوم قياس", "أمس", "اليوم", "التغير عن أمس"], rows))
 rows = [tr([lab, n(B.get(k)), n(S.get(k)), arrow(S.get(k), B.get(k))]) for lab, k in [("انستجرام - وصول اليوم", "ig_reach_today"), ("انستجرام - مشاهدات اليوم", "ig_views_today"), ("انستجرام - وصول آخر 7 أيام", "ig_reach_7d"), ("انستجرام - مشاهدات آخر 7 أيام", "ig_views_7d")]]
 rows.append(tr(["فيسبوك - تفاعلات / تعليقات (7 أيام)", "0 / 1", f"{n(S.get('facebook_reactions_7d'))} / {n(S.get('facebook_comments_7d'))}", ""]))

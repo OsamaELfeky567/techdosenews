@@ -90,7 +90,7 @@ for (const v of lib) {
 <h1>${esc(v.title)}</h1><div class="meta">${ar(v.duration)} ثانية · ${esc(v.date)}</div>
 <div class="player"><video controls preload="metadata" playsinline poster="${v.cover}" src="${v.video}"></video></div>
 ${v.stories.length ? `<ul class="stories">${v.stories.map(s => `<li><span class="tag">${esc(s.sec || 'تقنية')}</span>${s.url ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title)}</li>`).join('')}</ul>` : ''}
-<footer>TD بالعربي · <a href="${SITE}">td-arabi.com</a> · <a href="https://t.me/td_arabi">تيليجرام</a></footer></div></body></html>`;
+<footer>TD بالعربي · <a href="${SITE}">td-arabi.com</a> · <a href="https://t.me/TDArabi_News">تيليجرام</a></footer></div></body></html>`;
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
 

@@ -96,7 +96,7 @@ function coverHtml(stories) {
 <div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>td-arabi.com</div></div>
 <div class=c><div class=sub>${esc(arDate)}</div><div class=big>أهم <span>أخبار</span><br>التقنية اليوم</div>
 <div class=chip>${AR_DIGITS(stories.length)} أخبار في دقيقة واحدة</div><div class=sub>اسحب لقراءة الأخبار ←</div></div>
-<div class=foot>t.me/td_arabi</div></div>`;
+<div class=foot>t.me/TDArabi_News</div></div>`;
 }
 function storyHtml(s, i, total) {
   return `${CSS}<div class=bg style="background-image:url('${s.image || ''}')"></div><div class=ov></div><div class=in>
@@ -109,7 +109,7 @@ function ctaHtml(total, n) {
   return `${CSS}<div class=bg style="background:#0b1530"></div><div class=ov></div><div class=in>
 <div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>${total} / ${total}</div></div>
 <div class=c><div class=h2>الخبر كامل:<br>الرابط في البايو</div><div class=pill>td-arabi.com</div>
-<div class=sub>وتابعنا على تيليجرام للأدوات المجانية</div><div class="pill t">t.me/td_arabi</div></div><div class=foot style="direction:rtl">TD بالعربي</div></div>`;
+<div class=sub>وتابعنا على تيليجرام للأدوات المجانية</div><div class="pill t">t.me/TDArabi_News</div></div><div class=foot style="direction:rtl">TD بالعربي</div></div>`;
 }
 
 function render(html, jpgPath) {

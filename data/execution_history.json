@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-03T18:57:11.619Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 271w < 280",
+      "thin body 262w < 280"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-03T18:29:12.338Z",
     "status": "published",
     "title": "شهادة جينسن هوانغ أمام الكونغرس وسط اتهامات سياسية وضغوط متعلقة بالصين",
@@ -535,13 +545,6 @@
       "expand groq:openai/gpt-oss-120b: groq HTTP 400 {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\"",
       "thin body 180w < 280"
     ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-02T17:29:07.609Z",
-    "status": "no_candidates",
-    "title": "",
-    "errors": [],
     "provider": ""
   }
 ]

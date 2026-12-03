@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-03T06:01:08.381Z",
+    "status": "published",
+    "title": "تقنيات الطائرات المسيرة والذكاء الاصطناعي في مواجهة أزمات النفايات",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-03T05:43:08.321Z",
     "status": "no_article_passed",
     "title": "",
@@ -560,12 +570,5 @@
       "thin body 228w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T04:57:06.110Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

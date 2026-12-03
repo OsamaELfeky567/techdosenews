@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-03T05:43:08.321Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 246w < 280",
+      "gate: near-duplicate title of art-1796191076331-u2b1mt",
+      "thin body 247w < 280",
+      "thin body 255w < 280"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-03T05:29:06.162Z",
     "status": "published",
     "title": "هيونداي تعلن عن الجيل القادم من سانتا في بتقنية المدى الممتد عام 2027",
@@ -555,17 +567,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-02T04:15:13.498Z",
-    "status": "published",
-    "title": "كيف يستغل المطورون أسلوب التقطير العدائي لنسخ قدرات نماذج الذكاء الاصطناعي",
-    "errors": [
-      "feed aitnews: This operation was aborted",
-      "thin body 230w < 280",
-      "thin body 247w < 280",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

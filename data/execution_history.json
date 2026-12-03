@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-03T09:01:06.625Z",
+    "status": "published",
+    "title": "طرح سلسلة هواتف فيفو إكس 500 وساعة ووتش جي تي 2 رسميا للبيع في الهند",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-03T08:43:08.998Z",
     "status": "no_article_passed",
     "title": "",
@@ -554,18 +561,6 @@
     "status": "published",
     "title": "لاعبو لعبة جي تي إيه 6 يلجؤون لأساليب عنيفة للحصول على النظارات",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T07:57:07.900Z",
-    "status": "published",
-    "title": "مبيعات آيفون القابل للطي تتفوق على سلسلة غالاكسي في الأسبوع الثالث",
-    "errors": [
-      "thin body 210w < 280",
-      "thin body 208w < 280",
-      "thin body 255w < 280",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -637,7 +637,7 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
 
 // ---------- dashboard stats (aggregates only, refreshed by the cron; served at GET /stats) ----------
 const RAWREPO = "https://raw.githubusercontent.com/OsamaELfeky567/techdosenews/main/";
-const TGCHAT = "-1003896125398";
+const TGCHAT = "-1005865407809";
 async function gj(url, init) { try { const r = await fetch(url, init); return r.ok ? await r.json() : null; } catch { return null; } }
 async function gt(url) { try { const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0" } }); return r.ok ? await r.text() : null; } catch { return null; } }
 function parseCsv(t) {

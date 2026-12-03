@@ -176,26 +176,35 @@ def pct(a, b):
 def big(v):
     if v is None: return "-"
     return f"{v/1000000:.1f} مليون".replace(".0 ", " ") if v >= 1000000 else (f"{v/1000:.1f} ألف".replace(".0 ", " ") if v >= 1000 else n(v))
-rows = [tr(["المشتركون", n(m_subs_goal), n(m_subs), pct(m_subs, m_subs_goal)]),
-        tr(["فيديوهات مرفوعة آخر 90 يوماً", n(m_up_goal), n(m_up), "مكتمل" if (m_up or 0) >= m_up_goal else "غير مكتمل"]),
-        tr(["المسار أ: ساعات مشاهدة طويلة مؤهلة (365 يوماً)", n(m_h_goal), n(m_h), pct(m_h, m_h_goal)]),
+rows = [tr(["المشتركون", n(m_subs_goal), n(m_subs), pct(m_subs, m_subs_goal)])]
+if m_up is not None:
+    rows.append(tr(["فيديوهات مرفوعة آخر 90 يوماً", n(m_up_goal), n(m_up), "مكتمل" if m_up >= m_up_goal else "غير مكتمل"]))
+rows += [tr(["ساعات مشاهدة طويلة مؤهلة (12 شهراً)", n(m_h_goal), n(m_h), pct(m_h, m_h_goal)]),
         tr(["المسار ب: مشاهدات شورتس مؤهلة (90 يوماً)", big(m_s_goal), big(m_s), pct(m_s, m_s_goal)])]
 H.append(f"<h3>خريطة الوصول للربح - المرحلة الحالية (بيانات يوتيوب حتى {E(str(m_dated))})</h3>"
          + table(["المتطلب", "المطلوب", "لدينا", "النسبة"], rows))
-m_notes = [f"الشرط الحالي: 500 مشترك + 3 فيديوهات في 90 يوماً + واحد من: 3,000 ساعة مشاهدة طويلة في 365 يوماً أو 3 ملايين مشاهدة شورتس في 90 يوماً. "
-           f"رقم 4,000 ساعة يخص المرحلة التالية (1,000 مشترك و4,000 ساعة أو 10 ملايين مشاهدة شورتس) وليس الهدف الحالي."]
+m_notes = []
 wh_total, wh_shorts, wh_long = Yt.get("watch_hours_28d_total"), Yt.get("watch_hours_28d_shorts"), Yt.get("watch_hours_28d_long")
+line = (f"خريطة الوصول للربح: 1,000 مشترك و4,000 ساعة مشاهدة طويلة في 12 شهراً. "
+        f"لدينا {n(m_subs)} مشتركاً، والهدف 4,000 ساعة طويلة.")
 if wh_total is not None:
-    m_notes.append(f"توزيع ساعات المشاهدة آخر 28 يوماً ({E(str(Yt.get('watch_hours_window', '3-30 نوفمبر')))}): {wh_total} ساعة إجمالاً، "
-                   f"منها {wh_shorts} ساعة شورتس و{wh_long} ساعة فيديو طويل. ساعات الشورتس لا تُحتسب ضمن الـ3,000.")
+    line += f" القراءة الحالية: {wh_total} ساعة مشاهدة إجمالية آخر 28 يوماً"
+    if wh_long is not None:
+        line += f"، منها {wh_long} ساعة على الفيديو الطويل فقط، وساعات الشورتس لا تُحتسب."
+    else:
+        line += "، والجزء الخاص بالفيديو الطويل لم يكن متاحاً في هذه القراءة فلم يُقدَّر."
+    line += f" (نافذة {E(str(Yt.get('watch_hours_window','5 نوفمبر - 2 ديسمبر')))})."
+m_notes.append(line)
+try:
     views28 = Yt.get("views_28d")
-    try:
-        s_req = m_s_goal / 90; s_now = (views28 or 0) / 28
-        h_req = m_h_goal / 365; h_now = (wh_long or 0) / 28
-        m_notes.append(f"المسار الذي نتبعه: ساعات المشاهدة الطويلة. مسار الشورتس يحتاج نحو {s_req:,.0f} مشاهدة يومياً مقابل {s_now:,.0f} الآن، "
-                       f"والطويل يحتاج نحو {h_req:,.1f} ساعة يومياً مقابل {h_now:,.2f} الآن. بهذه المعدلات: غير على المسار، والأولوية رفع إنتاج الفيديو الطويل.")
-    except Exception:
-        pass
+    h_req = 4000 / 365
+    if wh_long is not None:
+        h_now = (wh_long or 0) / 28
+        m_notes.append(f"المطلوب نحو {h_req:,.1f} ساعة طويلة يومياً مقابل {h_now:,.2f} الآن، أي أن المسار يحتاج فيديو طويلاً منتظماً وليس شورتس.")
+    elif views28:
+        m_notes.append(f"المطلوب نحو {h_req:,.1f} ساعة طويلة يومياً. لا فيديو طويل مجدول حالياً، فالمسار متوقف حتى يُجدول واحد.")
+except Exception:
+    pass
 H.append('<div class="note">' + "<br>".join(E(x) for x in m_notes) + "</div>")
 H.append("<h3>خط الإنتاج</h3>" + table(["المرحلة", "العدد"], [tr(["فيديوهات جديدة في Materials (فحص صباح اليوم)", n(Yt.get("materials_new_unproduced"))]), tr(["جاهزة في Production (آخر جرد، لم يُعاد العد اليوم)", E(Yt.get("production_note","غير متاح"))]), tr(["مجدولة على القناة", E(Yt.get("scheduled_detail",""))])]))
 if TX.get("top_videos"):

@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-03T12:29:06.911Z",
+    "status": "published",
+    "title": "موظفو GTA 6 يوضحون أسباب رفضهم الانضمام إلى نقابة روكستار",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 98",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "groq:openai/gpt-oss-120b"
+  },
+  {
     "at": "2026-12-03T11:57:12.990Z",
     "status": "published",
     "title": "تقارير تكشف تأثير مكافآت لعبة جي تي إيه 6 على تصويت النقابة في روكستار",
@@ -540,18 +551,5 @@
       "thin body 211w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T11:29:09.002Z",
-    "status": "published",
-    "title": "فيفو تعلن رسميا عن هاتف V80 FE ببطارية ضخمة وكاميرا بدقة 50 ميجابكسل",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin body 273w < 280",
-      "thin body 215w < 280",
-      "thin body 195w < 280",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

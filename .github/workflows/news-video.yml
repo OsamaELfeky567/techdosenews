@@ -83,8 +83,16 @@ jobs:
           V=/tmp/vid/$D/$KIND
           if [ -f $V/news.mp4 ]; then F=$V/news.mp4; CT=video/mp4; else F=$V/story.jpg; CT=image/jpeg; fi
           Q="date=$D&kind=$KIND&t=${{ inputs.token }}"
-          curl -sf -X POST --data-binary @$F -H "content-type: $CT" "$W/videoupload?$Q"
-          [ -f $V/cover.jpg ] && curl -s -X POST --data-binary @$V/cover.jpg -H "content-type: image/jpeg" "$W/videocover?$Q" || true
-          jq '{caption, stories}' $V/meta.json | curl -sf -X POST -H 'content-type: application/json' -d @- "$W/videometa?$Q"
-          curl -s -X POST "$W/videopost" -H 'content-type: application/json' -d "{\"date\":\"$D\",\"kind\":\"$KIND\"}" | tee /tmp/post.out
-          jq -e '.ok == true' /tmp/post.out
+          # a transient network error on the post used to fail the whole slot (2 Dec 20:05 UTC, curl exit 92).
+          # retry the upload+meta+post sequence, and never post twice: /videolast is checked between attempts.
+          already() { curl -s --max-time 20 "$W/videolast" | jq -e --arg d "$D" --arg k "$KIND" '.[$k].date == $d' >/dev/null 2>&1; }
+          for try in 1 2 3; do
+            curl -sf --retry 3 --retry-delay 3 --max-time 180 -X POST --data-binary @$F -H "content-type: $CT" "$W/videoupload?$Q" || echo "upload attempt $try did not confirm"
+            if [ -f $V/cover.jpg ]; then curl -s --retry 2 --max-time 60 -X POST --data-binary @$V/cover.jpg -H "content-type: image/jpeg" "$W/videocover?$Q" || true; fi
+            jq '{caption, stories}' $V/meta.json | curl -sf --retry 3 --retry-delay 3 --max-time 60 -X POST -H 'content-type: application/json' -d @- "$W/videometa?$Q" || echo "meta attempt $try did not confirm"
+            curl -s --max-time 120 -X POST "$W/videopost" -H 'content-type: application/json' -d "{\"date\":\"$D\",\"kind\":\"$KIND\"}" -o /tmp/post.out || true
+            if jq -e '.ok == true' /tmp/post.out >/dev/null 2>&1; then echo "posted on attempt $try"; exit 0; fi
+            if already; then echo "already posted per /videolast, not retrying"; exit 0; fi
+            echo "attempt $try failed: $(head -c 300 /tmp/post.out 2>/dev/null)"; sleep 20
+          done
+          cat /tmp/post.out 2>/dev/null; exit 1

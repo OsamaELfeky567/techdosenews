@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-03T20:29:06.340Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 168w < 280"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-03T20:01:07.085Z",
     "status": "no_article_passed",
     "title": "",
@@ -540,12 +549,5 @@
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T18:43:09.285Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-03T16:29:07.308Z",
+    "status": "no_candidates",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-03T15:57:11.224Z",
     "status": "no_candidates",
     "title": "",
@@ -543,15 +550,6 @@
     "status": "published",
     "title": "تجربة غريبة لاختبار رد فعل السائقين عند قطع الطرق في لعبة جي تي إيه 6",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T14:43:08.789Z",
-    "status": "published",
-    "title": "إعلان المبالغ الجديدة لمستحقات الضمان الاجتماعي وتفاصيل صرف يناير 2027",
-    "errors": [
-      "thin body 197w < 280"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

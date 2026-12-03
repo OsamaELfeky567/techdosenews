@@ -13,8 +13,8 @@ const BOTS = {
   qr: { hello: "صانع QR كود", does: "ابعتلي أي رابط أو نص وأنا أعملهولك QR كود.", want: "text" },
 };
 const T = {
-  gate: (b) => `أهلاً بيك! 👋\nبوت «${b.hello}» من TD بالعربي.\n${b.does}\n\nعشان تستخدمه مجاناً:\n1) انضم لقناتنا على تيليجرام\n2) تابع صفحتنا على فيسبوك\nوبعدين دوس «تم ✅».`,
-  joinBtn: "📢 انضم للقناة", fbBtn: "👍 تابع صفحة فيسبوك", doneBtn: "تم ✅",
+  gate: (b) => `أهلاً بيك! 👋\nبوت «${b.hello}» من TD بالعربي.\n${b.does}\n\nعشان تستخدمه مجاناً:\n1) انضم لقناتنا على تيليجرام\n2) تابع صفحتنا على فيسبوك\n3) تابعنا على إنستجرام\nوبعدين دوس «تم ✅».`,
+  joinBtn: "📢 انضم للقناة", fbBtn: "👍 تابع صفحة فيسبوك", igBtn: "📸 تابعنا على إنستجرام", doneBtn: "تم ✅",
   notJoined: "لسه مش مشترك في القناة. انضم وبعدين دوس «تم ✅» تاني.",
   ready: (b) => `تمام! ✅\n${b.does}`,
   quota: "وصلت للحد المجاني النهاردة. ارجع بكرة، أو جرّب باقي أدواتنا: https://td-arabi.com/free-tools/",
@@ -62,6 +62,7 @@ async function gate(env, key, tok, chat) {
   return say(tok, chat, T.gate(BOTS[key]), { reply_markup: { inline_keyboard: [
     [{ text: T.joinBtn, url: `https://t.me/${env.CHANNEL.slice(1)}` }],
     [{ text: T.fbBtn, url: env.FB_URL }],
+    [{ text: T.igBtn, url: "https://www.instagram.com/td_arabi" }],
     [{ text: T.doneBtn, callback_data: "done" }],
   ] } });
 }

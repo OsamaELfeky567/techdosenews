@@ -1,10 +1,12 @@
 [
   {
-    "at": "2026-12-03T22:31:31.631Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
+    "at": "2026-12-03T22:29:11.303Z",
+    "status": "published",
+    "title": "تفاصيل واقعية جديدة حول قيادة الدراجات النارية في لعبة جي تي إيه 6",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 18"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
   },
   {
     "at": "2026-12-03T21:57:07.779Z",
@@ -549,6 +551,13 @@
   {
     "at": "2026-12-02T21:01:11.341Z",
     "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-03T22:31:31.631Z",
+    "status": "trend_quiet_hours",
     "title": "",
     "errors": [],
     "provider": ""

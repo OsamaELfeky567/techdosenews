@@ -1,9 +1,11 @@
 [
   {
-    "at": "2026-12-03T13:45:23.679Z",
+    "at": "2026-12-03T13:43:07.611Z",
     "status": "published",
-    "title": "إطلاق تحديث جديد لجهاز بلايستيشن 5 يركز على تحسين مستوى الحماية",
-    "errors": [],
+    "title": "التوازن بين الحب والتدمير في قصة لعبة جي تي إيه 6 الجديدة",
+    "errors": [
+      "thin body 231w < 280"
+    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   },
   {
@@ -555,6 +557,13 @@
       "thin body 250w < 280",
       "thin body 217w < 280"
     ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-03T13:45:23.679Z",
+    "status": "published",
+    "title": "إطلاق تحديث جديد لجهاز بلايستيشن 5 يركز على تحسين مستوى الحماية",
+    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

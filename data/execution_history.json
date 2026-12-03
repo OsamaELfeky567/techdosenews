@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-03T10:15:07.734Z",
+    "status": "published",
+    "title": "نقاشات لاعبي جي تي إيه 6 حول الشراء وأهداف القصة",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-03T09:43:07.138Z",
     "status": "published",
     "title": "كيف فكرت روكستار في تطوير أبطال لعبة جي تي إيه 6 قبل التغيير",
@@ -552,27 +561,5 @@
       "gemini:gemini-3.6-flash: Unexpected end of JSON input"
     ],
     "provider": "groq:openai/gpt-oss-120b"
-  },
-  {
-    "at": "2026-12-02T08:57:10.517Z",
-    "status": "published",
-    "title": "تطوير تقنية ذكاء اصطناعي جديدة لتقدير مخاطر الوفاة من الصور الشخصية",
-    "errors": [
-      "thin body 191w < 280",
-      "thin body 155w < 280",
-      "thin body 217w < 280",
-      "thin body 245w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T09:44:58.682Z",
-    "status": "published",
-    "title": "بدء إرسال تحديث ون يو آي 9 لنسخ جالاكسي إيه 25 5 جي المقفلة بالولايات المتحدة",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin body 231w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

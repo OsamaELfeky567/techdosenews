@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-03T03:01:08.354Z",
+    "status": "published",
+    "title": "إطلاق تحديث ديسمبر لهواتف بكسل مع إصلاحات برمجية وميزة جديدة",
+    "errors": [
+      "feed techxar: fetch failed",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-03T02:43:14.952Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -551,12 +561,5 @@
       "expand gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 160"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T01:57:06.657Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

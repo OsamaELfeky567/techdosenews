@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-03T04:57:07.562Z",
+    "status": "published",
+    "title": "تحالف تقني عالمي يدعم الانتقال إلى التشفير المضاد للحواسيب الكمية",
+    "errors": [
+      "thin body 222w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-03T04:43:07.479Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -550,19 +560,6 @@
     "status": "trend_quiet_hours",
     "title": "",
     "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-02T03:43:05.261Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 223w < 280",
-      "thin body 222w < 280",
-      "thin body 257w < 280",
-      "thin body 235w < 280",
-      "thin body 256w < 280"
-    ],
     "provider": ""
   }
 ]

@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-03T15:26:58.779Z",
+    "status": "published",
+    "title": "تفاصيل غامضة حول مخرجات إحدى أبرز مهمات لعبة جي تي إيه 6",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-03T14:57:06.403Z",
     "status": "published",
     "title": "دليل تفصيلي لسرقة سيارة بيتشيا فوريا في لعبة جي تي إيه 6",
@@ -544,14 +551,5 @@
       "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": "groq:openai/gpt-oss-120b"
-  },
-  {
-    "at": "2026-12-02T13:57:09.840Z",
-    "status": "published",
-    "title": "هواوي تستعد لإطلاق سلسلة هواتف نوفا 17 مع كاميرات متطورة",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-03T23:01:07.502Z",
+    "status": "published",
+    "title": "اكتشاف ثغرة تضاعف الأموال في لعبة جي تي إيه 6",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin body 275w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-03T22:29:11.303Z",
     "status": "published",
     "title": "تفاصيل واقعية جديدة حول قيادة الدراجات النارية في لعبة جي تي إيه 6",
@@ -544,20 +554,6 @@
   {
     "at": "2026-12-02T21:43:11.087Z",
     "status": "trend_desk_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-02T21:01:11.341Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-03T22:31:31.631Z",
-    "status": "trend_quiet_hours",
     "title": "",
     "errors": [],
     "provider": ""

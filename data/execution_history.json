@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-03T15:57:11.224Z",
+    "status": "no_candidates",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-03T15:19:53.385Z",
     "status": "no_article_passed",
     "title": "",
@@ -545,24 +552,6 @@
     "errors": [
       "thin body 197w < 280"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-02T14:29:08.072Z",
-    "status": "published",
-    "title": "دان هويسر يوقع عقد نشر مع شركة Smilegate لتطوير لعبة عالم مفتوح ساخرة",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "groq:openai/gpt-oss-120b"
-  },
-  {
-    "at": "2026-12-03T15:26:58.779Z",
-    "status": "published",
-    "title": "تفاصيل غامضة حول مخرجات إحدى أبرز مهمات لعبة جي تي إيه 6",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-04T22:29:07.906Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-04T22:01:08.525Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -562,16 +569,5 @@
       "thin body 174w < 280"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-03T21:29:07.422Z",
-    "status": "published",
-    "title": "تفاصيل المشاركين وقوائم الأغاني في برنامج ميوزيك ستيرشن ليوم الرابع من ديسمبر",
-    "errors": [
-      "thin body 255w < 280",
-      "thin body 269w < 280",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

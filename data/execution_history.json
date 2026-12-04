@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-04T05:01:08.422Z",
+    "status": "published",
+    "title": "مساهمو تسلا يثنون على إيلون ماسك ويتجنبون مناقشة الاندماج مع سبيس إكس",
+    "errors": [
+      "feed arabhd: fetch failed",
+      "thin body 265w < 280",
+      "thin body 267w < 280",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-04T04:29:12.639Z",
     "status": "no_article_passed",
     "title": "",
@@ -566,15 +578,5 @@
       "thin body 232w < 280"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-03T03:01:08.354Z",
-    "status": "published",
-    "title": "إطلاق تحديث ديسمبر لهواتف بكسل مع إصلاحات برمجية وميزة جديدة",
-    "errors": [
-      "feed techxar: fetch failed",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

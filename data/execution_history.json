@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-04T10:01:08.820Z",
+    "status": "published",
+    "title": "تسريبات جديدة غير مؤكدة تكشف عن الأسعار الأوروبية لهواتف سامسونج جالاكسي إس 27",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "gate: near-duplicate title of art-1796298203256-32popi",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-04T09:57:07.936Z",
     "status": "published",
     "title": "ميتا توسع سياسات الإفصاح عن المحتوى المولد بالذكاء الاصطناعي عبر منصاتها",
@@ -580,18 +592,5 @@
     "title": "طرح سلسلة هواتف فيفو إكس 500 وساعة ووتش جي تي 2 رسميا للبيع في الهند",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T08:43:08.998Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 239w < 280",
-      "thin body 212w < 280",
-      "thin body 229w < 280",
-      "thin body 233w < 280",
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2283"
-    ],
-    "provider": ""
   }
 ]

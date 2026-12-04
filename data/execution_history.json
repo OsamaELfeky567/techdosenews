@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-04T08:49:07.492Z",
+    "status": "published",
+    "title": "واشنطن تطلب تقييد أبحاث التشفير لدى شركتي OpenAI وأنثروبيك",
+    "errors": [
+      "gate: near-duplicate title of art-1796369540028-jrbv6x",
+      "thin body 257w < 280",
+      "thin body 270w < 280",
+      "thin body 256w < 280",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-04T08:43:08.770Z",
     "status": "published",
     "title": "تسريبات حول ميزات جديدة لتطبيق Gemini تشمل العمل دون إنترنت وفقاعات عائمة",
@@ -578,13 +591,6 @@
       "thin body 202w < 280",
       "thin body 229w < 280"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T07:43:07.902Z",
-    "status": "published",
-    "title": "توجيهات عاجلة بالانتقال إلى التشفير المضاد للحواسيب الكمية لحماية الأنظمة",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

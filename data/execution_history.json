@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-04T08:47:13.329Z",
+    "status": "published",
+    "title": "أوبن إيه آي تتخلف عن أهدافها الداخلية لزيادة الإيرادات وسط تراجع الأسهم",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-04T08:43:08.770Z",
     "status": "published",
     "title": "تسريبات حول ميزات جديدة لتطبيق Gemini تشمل العمل دون إنترنت وفقاعات عائمة",
@@ -578,13 +587,6 @@
       "thin body 202w < 280",
       "thin body 229w < 280"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T07:43:07.902Z",
-    "status": "published",
-    "title": "توجيهات عاجلة بالانتقال إلى التشفير المضاد للحواسيب الكمية لحماية الأنظمة",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

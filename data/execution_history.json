@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-04T16:43:07.791Z",
+    "status": "published",
+    "title": "بنوك أمريكية تشارك أرقام الضمان الاجتماعي لعملائها مع منصات إعلانية",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-04T16:01:08.878Z",
     "status": "published",
     "title": "موسيقى لعبة Grand Theft Auto 6 تحتل الصدارة في حفل جوائز الألعاب لعام 2026",
@@ -587,12 +599,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-03T14:57:06.403Z",
-    "status": "published",
-    "title": "دليل تفصيلي لسرقة سيارة بيتشيا فوريا في لعبة جي تي إيه 6",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

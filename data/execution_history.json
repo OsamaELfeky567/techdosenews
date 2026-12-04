@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-04T08:29:06.681Z",
+    "status": "published",
+    "title": "تراجع المؤشرات الرئيسية في بورصة هونغ كونغ وسط انخفاض قطاع التقنية",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-04T08:01:06.625Z",
     "status": "published",
     "title": "اختراق بيانات واسع يطال سجلات 14 مليون عميل في سلسلة متاجر وولورثس الأسترالية",
@@ -575,18 +582,5 @@
       "feed aitnews: This operation was aborted"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T06:43:06.398Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 278w < 280",
-      "thin body 250w < 280",
-      "thin body 253w < 280",
-      "thin body 267w < 280",
-      "thin body 208w < 280"
-    ],
-    "provider": ""
   }
 ]

@@ -1,34 +1,37 @@
 {
-  "updated": "2026-12-03T21:35:00+02:00",
-  "bing": {
-    "clicks": 0,
-    "impressions": 24,
-    "indexed_pages": 52,
-    "sitemaps": 4,
-    "sitemap_errors": 0,
-    "urls_discovered": 480,
-    "indexnow_submitted_19h": 585,
-    "indexnow_submitted_total": 970,
-    "issues": [
-      "meta descriptions on many pages are too short (Bing recommendation, open)",
-      "not enough inbound links from high quality domains (open)"
-    ],
-    "excluded_pages": 2
+ "updated": "2026-12-03T21:35:00+02:00",
+ "bing": {
+  "clicks": 0,
+  "impressions": 19,
+  "indexed_pages": 44,
+  "sitemaps": 4,
+  "sitemap_errors": 0,
+  "urls_discovered": 480,
+  "indexnow_submitted_19h": 585,
+  "indexnow_submitted_total": 970,
+  "issues": [
+   "meta descriptions on many pages are too short (Bing recommendation, open)",
+   "not enough inbound links from high quality domains (open)"
+  ],
+  "excluded_pages": 2,
+  "errors": 0,
+  "read_at": "2026-12-04 21:24 Cairo"
+ },
+ "yandex": {
+  "clicks": null,
+  "impressions": null,
+  "pages_in_search": null,
+  "site_problems": 0,
+  "recommendations": [
+   "title and description duplicates: 2 duplicate descriptions (pending recrawl)"
+  ],
+  "pages_in_search_changes": {
+   "added": 0,
+   "removed": 0,
+   "excluded": 0
   },
-  "yandex": {
-    "clicks": null,
-    "impressions": null,
-    "pages_in_search": null,
-    "site_problems": 0,
-    "recommendations": [
-      "title and description duplicates: 2 duplicate descriptions (pending recrawl)"
-    ],
-    "pages_in_search_changes": {
-      "added": 0,
-      "removed": 0,
-      "excluded": 0
-    },
-    "reindex_sent_today": 0,
-    "note": "Yandex Summary still not updating (Yandex-side maintenance banner, 3 Dec 21:34): clicks, SQI and search updates unavailable. Pages in Search shows no changes (0 added, 0 removed, 0 excluded), no site errors, 56 unread notifications, last crawl 30 Nov returned 200."
-  }
+  "reindex_sent_today": 0,
+  "note": "Yandex Summary still not updating (Yandex-side maintenance banner, read 4 Dec 21:24): clicks, SQI unavailable. Search updates 22 Nov - 2 Dec: 0 added, 0 removed. No site errors, 1 recommendation (2 duplicate descriptions), 56 unread notifications.",
+  "read_at": "2026-12-04 21:24 Cairo"
+ }
 }

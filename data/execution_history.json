@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-04T05:29:06.442Z",
+    "status": "published",
+    "title": "تفاصيل نظام كلمات السر في لعبة جي تي إيه 6 وكيفية فتحها",
+    "errors": [
+      "feed arabhd: fetch failed",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin body 262w < 280",
+      "thin body 242w < 280",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-04T05:01:08.422Z",
     "status": "published",
     "title": "مساهمو تسلا يثنون على إيلون ماسك ويتجنبون مناقشة الاندماج مع سبيس إكس",
@@ -566,17 +579,5 @@
       "thin body 197w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T03:43:08.429Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 233w < 280",
-      "thin body 252w < 280",
-      "thin body 248w < 280",
-      "thin body 232w < 280"
-    ],
-    "provider": ""
   }
 ]

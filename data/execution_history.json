@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-04T14:15:05.965Z",
+    "status": "published",
+    "title": "كيف تجعل لعبة جي تي إيه 6 قيمة المال مختلفة عن الأجزاء السابقة",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-04T13:57:10.366Z",
     "status": "published",
     "title": "تراجع خسائر المؤشرات الأمريكية بعد تقرير الوظائف وعودة مخاوف الذكاء الاصطناعي",
@@ -578,19 +587,6 @@
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
       "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
       "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "groq:openai/gpt-oss-120b"
-  },
-  {
-    "at": "2026-12-03T12:43:14.959Z",
-    "status": "published",
-    "title": "سهم CrowdStrike يرتفع 10% خلال أسبوع بعد ربط الأمان بالذكاء الاصطناعي في AWS re:Invent",
-    "errors": [
-      "thin body 264w < 280",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input",
-      "no valid image (loads, >=560px, >=5KB)",
-      "thin body 270w < 280",
-      "thin body 257w < 280"
     ],
     "provider": "groq:openai/gpt-oss-120b"
   }

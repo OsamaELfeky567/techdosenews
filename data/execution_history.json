@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-04T05:43:06.052Z",
+    "status": "published",
+    "title": "مخاطر خروج الذكاء الاصطناعي عن السيطرة وتهديده للبشرية",
+    "errors": [
+      "feed arabhd: This operation was aborted",
+      "thin body 181w < 280",
+      "thin body 275w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-04T05:29:06.442Z",
     "status": "published",
     "title": "تفاصيل نظام كلمات السر في لعبة جي تي إيه 6 وكيفية فتحها",
@@ -570,14 +581,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-03T04:15:07.707Z",
-    "status": "published",
-    "title": "تسريبات غير مؤكدة تكشف عن موعد إطلاق هاتف فيفو الجديد في السوق الهندية بلون فريد",
-    "errors": [
-      "thin body 197w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

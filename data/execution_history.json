@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-04T03:57:07.570Z",
+    "status": "published",
+    "title": "إطلاق هاتف نوبيا إس 3 الاقتصادي بمزايا لمتابعة الأطفال",
+    "errors": [
+      "thin body 279w < 280",
+      "thin body 247w < 280",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2307",
+      "thin body 274w < 280",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-04T03:29:10.860Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -557,12 +570,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-03T02:29:10.348Z",
-    "status": "published",
-    "title": "شركة بي أو إي تبدأ تصنيع شاشات أوبيد لأجهزة آي باد إير قبل الموافقة النهائية",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

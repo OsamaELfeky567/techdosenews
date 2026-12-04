@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-04T23:29:04.876Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-04T23:15:06.292Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -551,15 +558,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-03T23:01:07.502Z",
-    "status": "published",
-    "title": "اكتشاف ثغرة تضاعف الأموال في لعبة جي تي إيه 6",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin body 275w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -1,10 +1,11 @@
 [
   {
-    "at": "2026-12-04T07:31:58.238Z",
+    "at": "2026-12-04T07:29:11.109Z",
     "status": "published",
-    "title": "دليل تفصيلي لإتمام مهمة سرقة سيارة جاليڤانتر بالر في لعبة جي تي إيه 6",
+    "title": "تسريبات غير مؤكدة حول عدم طرح هاتف شاومي ثمانية عشر في الهند",
     "errors": [
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+      "thin body 266w < 280",
+      "gate: near-duplicate title of art-1796280255788-8slroo"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   },
@@ -586,5 +587,14 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
+    "at": "2026-12-04T07:31:58.238Z",
+    "status": "published",
+    "title": "دليل تفصيلي لإتمام مهمة سرقة سيارة جاليڤانتر بالر في لعبة جي تي إيه 6",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

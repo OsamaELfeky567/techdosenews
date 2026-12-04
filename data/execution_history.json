@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-04T09:29:10.605Z",
+    "status": "published",
+    "title": "تسريبات حول توجه شركة ميتا لتطوير جهاز يشبه الهاتف الذكي يعتمد على الذكاء الاصطناعي",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "gate: near-duplicate title of art-1796298203256-32popi",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-04T08:47:13.329Z",
     "status": "published",
     "title": "أوبن إيه آي تتخلف عن أهدافها الداخلية لزيادة الإيرادات وسط تراجع الأسهم",
@@ -576,30 +589,6 @@
     "status": "published",
     "title": "تسريبات جديدة تكشف تفاصيل تصميم آيفون الاحتفالي المرتقب",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T07:57:07.152Z",
-    "status": "published",
-    "title": "إطلاق تقنيات جيميني 4 لايف لاستجابات أسرع وترجمة فورية",
-    "errors": [
-      "thin body 277w < 280",
-      "thin body 202w < 280",
-      "thin body 229w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T08:49:07.492Z",
-    "status": "published",
-    "title": "واشنطن تطلب تقييد أبحاث التشفير لدى شركتي OpenAI وأنثروبيك",
-    "errors": [
-      "gate: near-duplicate title of art-1796369540028-jrbv6x",
-      "thin body 257w < 280",
-      "thin body 270w < 280",
-      "thin body 256w < 280",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

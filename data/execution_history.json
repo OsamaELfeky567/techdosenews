@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-04T11:58:42.303Z",
+    "status": "published",
+    "title": "إطلاق هاتف نانو برو بحجم بطاقة الائتمان وهيكل معدني",
+    "errors": [
+      "thin body 258w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-04T11:15:13.442Z",
     "status": "published",
     "title": "لاعبو جي تي إيه 6 يبدأون ابتكار فئات وأساليب مختلفة لاجتياز اللعبة بسرعة",
@@ -586,17 +596,5 @@
       "thin body 212w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T10:43:06.426Z",
-    "status": "published",
-    "title": "تسريبات تكشف عن محاولة لاعبين استخدام الذكاء الاصطناعي لإنشاء نسخة غير رسمية للكمبيوتر من GTA VI",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.1-flash-lite: fetch failed",
-      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "groq:openai/gpt-oss-120b"
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
-    "at": "2026-12-04T17:58:02.090Z",
-    "status": "trend_desk_cap",
+    "at": "2026-12-04T17:57:13.000Z",
+    "status": "no_candidates",
     "title": "",
     "errors": [],
     "provider": ""
@@ -595,5 +595,12 @@
       "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-04T17:58:02.090Z",
+    "status": "trend_desk_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
   }
 ]

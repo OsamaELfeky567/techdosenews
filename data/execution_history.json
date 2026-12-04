@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-04T07:29:11.109Z",
+    "status": "published",
+    "title": "تسريبات غير مؤكدة حول عدم طرح هاتف شاومي ثمانية عشر في الهند",
+    "errors": [
+      "thin body 266w < 280",
+      "gate: near-duplicate title of art-1796280255788-8slroo"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-04T06:57:05.498Z",
     "status": "published",
     "title": "أبل تعلن عن الفوائز في جوائز متجر التطبيقات لعام ألفين وستة وعشرين",
@@ -577,17 +587,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-03T05:43:08.321Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 246w < 280",
-      "gate: near-duplicate title of art-1796191076331-u2b1mt",
-      "thin body 247w < 280",
-      "thin body 255w < 280"
-    ],
-    "provider": ""
   }
 ]

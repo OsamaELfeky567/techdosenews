@@ -73,7 +73,7 @@ const CSS = `<style>
 @media(max-width:640px){.ft-card{padding:16px}.ft-wrap h1{font-size:1.45rem}.ft-grid2{grid-template-columns:1fr}}
 </style>`;
 
-const FOLLOW = !SOCIAL_OK ? '' : `<div class="ft-follow"><b>تابعنا ليصلك كل جديد</b><p>أخبار التقنية والذكاء الاصطناعي وأدوات جديدة أولا بأول.</p><a class="ft-btn" href="${esc(site.telegram_url)}" target="_blank" rel="noopener">قناتنا على تيليجرام</a> ${site.facebook_url ? `<a class="ft-btn sec" href="${esc(site.facebook_url)}" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>` : ''}</div>`;
+const FOLLOW = !SOCIAL_OK ? '' : `<div class="ft-follow"><b>تابعنا ليصلك كل جديد</b><p>أخبار التقنية والذكاء الاصطناعي وأدوات جديدة أولا بأول.</p><a class="ft-btn" href="${esc((site.telegram_links && site.telegram_links.tools) || site.telegram_url)}" target="_blank" rel="noopener">قناتنا على تيليجرام</a> ${site.facebook_url ? `<a class="ft-btn sec" href="${esc(site.facebook_url)}" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>` : ''}</div>`;
 const TOOLS = rj('free-tools/tools.json', []);
 const BOTS = rj('free-tools/bots.json', {});
 const botBox = slug => BOTS[slug] ? `<div class="ft-follow"><b>🤖 ${esc(BOTS[slug].name)} على تيليجرام</b><p>تفضّل تستخدم الأداة من تيليجرام مباشرة؟ ابعت الملف للبوت واستلم النتيجة في المحادثة. (البوت بيعالج الملف على خادم، عكس الأداة هنا اللي بتشتغل على جهازك.)</p><a class="ft-btn" href="https://t.me/${BOTS[slug].user}" target="_blank" rel="noopener">افتح @${BOTS[slug].user}</a></div>` : '';

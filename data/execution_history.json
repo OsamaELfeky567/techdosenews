@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-04T06:15:06.990Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 225w < 280",
+      "thin body 273w < 280",
+      "thin body 194w < 280",
+      "thin body 240w < 280",
+      "thin body 269w < 280"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-04T05:43:06.052Z",
     "status": "published",
     "title": "مخاطر خروج الذكاء الاصطناعي عن السيطرة وتهديده للبشرية",
@@ -574,12 +587,5 @@
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T04:43:07.479Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

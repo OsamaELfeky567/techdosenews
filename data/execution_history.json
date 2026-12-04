@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-04T08:43:08.770Z",
+    "status": "published",
+    "title": "تسريبات حول ميزات جديدة لتطبيق Gemini تشمل العمل دون إنترنت وفقاعات عائمة",
+    "errors": [
+      "thin body 277w < 280",
+      "thin body 254w < 280",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin body 223w < 280",
+      "thin body 230w < 280"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-04T08:29:06.681Z",
     "status": "published",
     "title": "تراجع المؤشرات الرئيسية في بورصة هونغ كونغ وسط انخفاض قطاع التقنية",
@@ -572,15 +585,6 @@
     "status": "published",
     "title": "توجيهات عاجلة بالانتقال إلى التشفير المضاد للحواسيب الكمية لحماية الأنظمة",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T07:15:11.145Z",
-    "status": "published",
-    "title": "تقرير حديث يتوقع ارتفاع أسعار الهواتف الذكية وانخفاض حاد في حجم الشحنات عالميا",
-    "errors": [
-      "feed aitnews: This operation was aborted"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

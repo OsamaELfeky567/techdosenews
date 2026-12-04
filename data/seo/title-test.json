@@ -1,0 +1,57 @@
+{
+ "started": "2026-12-05",
+ "window_before_days": 7,
+ "test": [
+  {
+   "path": "/news/gta-6-mission-replay-reasons-qfd7nj/",
+   "old_title": "أسباب غياب ميزة إعادة المهام في لعبة GTA 6 وتوجه الشركة المطورة",
+   "new_title": "لماذا لا يمكن إعادة المهام في GTA 6؟ الأسباب والتفسير",
+   "baseline_7d": {
+    "clicks": 1.0,
+    "impr": 434.0,
+    "ctr": 0.2,
+    "pos": 5.1
+   }
+  },
+  {
+   "path": "/news/gta-6-mandy-actor-reacts-mllk5h/",
+   "old_title": "من هي ماندي في GTA 6؟ الشخصية التي أشعلت الإنترنت ومن أدى صوتها",
+   "new_title": "ماندي في GTA 6: من هي مؤدية الصوت ولماذا أشعلت الإنترنت؟",
+   "baseline_7d": {
+    "clicks": 4.0,
+    "impr": 440.0,
+    "ctr": 0.9,
+    "pos": 7.0
+   }
+  }
+ ],
+ "control": [
+  {
+   "path": "/news/gta-6-kitty-litter-lab-locations-guide-16qpkz/",
+   "baseline_7d": {
+    "clicks": 1.0,
+    "impr": 159.0,
+    "ctr": 0.6,
+    "pos": 6.4
+   }
+  },
+  {
+   "path": "/news/earning-money-from-stealing-cars-in-gta-6-ayl8u7/",
+   "baseline_7d": {
+    "clicks": 0.0,
+    "impr": 129.0,
+    "ctr": 0.0,
+    "pos": 6.8
+   }
+  },
+  {
+   "path": "/news/gta-6-furry-rescue-mission-details-v4xvqs/",
+   "baseline_7d": {
+    "clicks": 0.0,
+    "impr": 56.0,
+    "ctr": 0.0,
+    "pos": 5.3
+   }
+  }
+ ]
+}

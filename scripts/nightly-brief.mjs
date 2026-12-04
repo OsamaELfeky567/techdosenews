@@ -383,7 +383,7 @@ h1{font-size:88px;font-weight:800;line-height:1.35}.f{display:flex;justify-conte
   ff(['-i', path.join(work, 'cover.png'), '-q:v', '3', path.join(dir, 'cover.jpg')]);
 } catch (e) { console.error('cover failed', String(e).slice(0, 160)); }
 
-const caption = `${WEEKLY ? 'حصاد الأسبوع' : 'موجز الليلة'} 🎧 ${AR_DIGITS(scenes.length)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية\n\nموسيقى: NewsSting – Kevin MacLeod (incompetech.com) CC BY 3.0`;
+const caption = `${WEEKLY ? 'حصاد الأسبوع' : 'موجز الليلة'} 🎧 ${AR_DIGITS(scenes.length)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية\n\nموسيقى: NewsSting – Kevin MacLeod (incompetech.com) CC BY 3.0\nالتعليق الصوتي في هذا الفيديو مولّد بالذكاء الاصطناعي.`;
 fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({
   date: today, kind: KIND, duration: vt, engine: narr.engine, style: 'kinetic-brief',
   caption, stories: scenes.map(s => ({ url: s.url, title: s.head, sec: s.sec })),

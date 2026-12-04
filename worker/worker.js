@@ -433,7 +433,7 @@ const MEDIA = {
   midday: { type: "reel", from: 12 * 60 + 30, to: 15 * 60, days: [0, 2, 4] },
   am: { type: "story", from: 9 * 60, to: 11 * 60 + 30, days: [0, 1, 2, 3, 4, 6] },
   pm: { type: "story", from: 16 * 60, to: 18 * 60 + 30, days: [0, 1, 2, 3, 4, 5] },
-  tease: { type: "story", from: 21 * 60 + 40, to: 23 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6], after: "evening" },
+  tease: { type: "story", from: 21 * 60 + 40, to: 23 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6], after: ["evening", "weekly"] },
 };
 const cairoDow = () => ({ Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 })[new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", weekday: "short" }).format(new Date())];
 async function vidToken(env, date, kind) {
@@ -549,7 +549,7 @@ async function mediaCron(env) {
     if (!cfg.days.includes(dow) || min < cfg.from || min > cfg.to) continue;
     const done = JSON.parse((await env.SUBS.get(`mpost:${date}:${kind}`)) || "{}");
     if (done.ig || done.fb) { out[kind] = "posted"; continue; }
-    if (cfg.after) { const pre = JSON.parse((await env.SUBS.get(`mpost:${date}:${cfg.after}`)) || "{}"); if (!pre.ig && !pre.fb) { out[kind] = "waiting for " + cfg.after; continue; } }
+    if (cfg.after) { const afters = Array.isArray(cfg.after) ? cfg.after : [cfg.after]; let ready = false; for (const a of afters) { const pre = JSON.parse((await env.SUBS.get(`mpost:${date}:${a}`)) || "{}"); if (pre.ig || pre.fb) { ready = true; break; } } if (!ready) { out[kind] = "waiting for " + afters.join(" or "); continue; } }
     const dk = `mdisp:${date}:${kind}`, d = JSON.parse((await env.SUBS.get(dk)) || '{"n":0,"t":0}');
     if (d.n >= 3 || Date.now() - d.t < 28 * 60000) { out[kind] = "wait " + d.n; continue; }
     const r = await fetch(`https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/news-video.yml/dispatches`, { method: "POST", headers: { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" }, body: JSON.stringify({ ref: "main", inputs: { token: await vidToken(env, date, kind), date, kind } }) });

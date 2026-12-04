@@ -408,6 +408,37 @@ async function handleTgDigest(env, req) {
   await env.SUBS.put(key, String(r.result?.message_id || 1), { expirationTtl: 172800 });
   return json({ ok: true, message_id: r.result?.message_id });
 }
+// Weekly phone-price post on the Telegram channel: Thursday 19:00-21:00 Cairo, once per week. Reads the site's own dated price data (no store names).
+const PRICE_CUR = { EG: "جنيه", SA: "ريال", AE: "درهم" };
+const PRICE_CTRY = { EG: "مصر", SA: "السعودية", AE: "الإمارات" };
+function buildPhonePriceText(models, prices, site) {
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const n = (x) => Number(x).toLocaleString("en-US");
+  const blocks = [];
+  for (const m of models) {
+    const pr = prices.models && prices.models[m.slug]; if (!pr) continue;
+    const lines = ["EG", "SA", "AE"].filter((c) => pr[c] && pr[c].min && pr[c].max).map((c) => `${PRICE_CTRY[c]}: ${n(pr[c].min)} - ${n(pr[c].max)} ${PRICE_CUR[c]}`);
+    if (!lines.length) continue;
+    blocks.push(`📱 <a href="${site}/phones/${m.slug}/">${esc(m.name_ar)}</a>\n` + lines.join("\n"));
+  }
+  if (blocks.length < 2) return null;
+  return `<b>💰 أسعار الهواتف الأسبوع ده</b>\nمدى الأسعار حسب المتاجر (آخر تحديث ${prices.as_of}):\n\n` + blocks.join("\n\n") + `\n\nالأسعار تقريبية وبتتغير، والتفاصيل والمقارنات: ${site}/phones/`;
+}
+async function weeklyPhonePrices(env) {
+  const { date, min } = cairoNow();
+  if (new Date(date + "T12:00:00Z").getUTCDay() !== 4 || min < 19 * 60 || min >= 21 * 60) return { skipped: "outside slot" };
+  const key = "phoneweek:" + date;
+  if (await env.SUBS.get(key)) return { skipped: "posted" };
+  const [pr, md] = await Promise.all([fetch(`${env.SITE}/data/phones/prices.json?c=${Date.now()}`), fetch(`${env.SITE}/data/phones/models.json?c=${Date.now()}`)]);
+  if (!pr.ok || !md.ok) return { error: "data not live" };
+  const prices = await pr.json(), models = await md.json();
+  if (!prices.as_of || (Date.now() - Date.parse(prices.as_of + "T00:00:00Z")) > 4 * 86400000) return { skipped: "prices stale", as_of: prices.as_of };
+  const text = buildPhonePriceText(models, prices, env.SITE); if (!text) return { skipped: "too few prices" };
+  const r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_web_page_preview: true });
+  if (!r?.ok) return { error: "telegram", detail: r?.description };
+  await env.SUBS.put(key, String(r.result?.message_id || 1), { expirationTtl: 60 * 60 * 24 * 8 });
+  return { ok: true, message_id: r.result?.message_id };
+}
 // cron: start the carousel workflow from 20:30 Cairo if today's carousel is not posted (retries every ~30 min, max 3 runs, until 22:30)
 async function igCarouselCron(env) {
   if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
@@ -744,6 +775,7 @@ export default {
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));
     ctx.waitUntil(autoDispatch(env).then((r) => console.log('auto dispatch:', JSON.stringify(r))).catch((e) => console.log('auto dispatch failed:', e.message)));
     ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 58).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
+    ctx.waitUntil(weeklyPhonePrices(env).then((r) => console.log('phone prices:', JSON.stringify(r))).catch((e) => console.log('phone prices failed:', e.message)));
     ctx.waitUntil(collectStats(env).catch((e) => console.log("stats failed:", e.message)));
     // keep the Modal container warm so users never wait on a cold start
     const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));

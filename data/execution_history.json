@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-04T22:43:04.026Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-04T22:29:07.906Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -556,18 +563,5 @@
       "expand gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 18"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T21:57:07.779Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
-      "expand groq:openai/gpt-oss-120b: groq HTTP 400 {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\"",
-      "thin body 174w < 280"
-    ],
-    "provider": ""
   }
 ]

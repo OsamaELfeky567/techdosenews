@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-04T04:29:12.639Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gate: near-duplicate title of art-1796280255788-8slroo",
+      "thin body 247w < 280",
+      "thin body 249w < 280",
+      "thin body 176w < 280"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-04T03:57:07.570Z",
     "status": "published",
     "title": "إطلاق هاتف نوبيا إس 3 الاقتصادي بمزايا لمتابعة الأطفال",
@@ -563,12 +576,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T02:43:14.952Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

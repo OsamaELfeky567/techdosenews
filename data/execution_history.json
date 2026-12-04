@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-04T06:57:05.498Z",
+    "status": "published",
+    "title": "أبل تعلن عن الفوائز في جوائز متجر التطبيقات لعام ألفين وستة وعشرين",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gate: near-duplicate title of art-1796280255788-8slroo",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1983",
+      "thin body 265w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-04T06:29:05.337Z",
     "status": "published",
     "title": "تفاصيل ومراحل إتمام مهمة كاش إنكشنز في لعبة جي تي إيه 6",
@@ -577,18 +589,5 @@
       "thin body 255w < 280"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-03T05:29:06.162Z",
-    "status": "published",
-    "title": "هيونداي تعلن عن الجيل القادم من سانتا في بتقنية المدى الممتد عام 2027",
-    "errors": [
-      "thin body 272w < 280",
-      "thin body 246w < 280",
-      "thin body 218w < 280",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin body 264w < 280"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

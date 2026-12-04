@@ -44,7 +44,7 @@ const GH_API = "https://api.github.com/repos/osamaelfeky567/techdosenews/content
 const GH_H = { "Authorization": "token " + GH_TOKEN, "Accept": "application/vnd.github.v3+json" };
 
 const TG_TOKEN = "" || "";
-const TG_CHAT_ID = "-1003896125398" || "-1003896125398";
+const TG_CHAT_ID = "-1005865407809" || "-1005865407809";
 const FRONTEND_URL = "https://osamaelfeky567.github.io/techdosenews";
 
 const GROQ_API_KEY = "" || "";

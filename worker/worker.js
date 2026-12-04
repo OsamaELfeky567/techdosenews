@@ -1,7 +1,7 @@
 // TD بالعربي Telegram bot - Cloudflare Worker
 // Week 1 tool: AI background removal (deAPI Ben2). Weekly tools plug into TOOLS below.
 // Env secrets: BOT_TOKEN, DEAPI_KEY, BROADCAST_SECRET
-// Env vars: CHANNEL (@td_arabi), SITE (https://td-arabi.com), DAILY_QUOTA (3), WEBHOOK_PATH
+// Env vars: CHANNEL (@TDArabi_News), SITE (https://td-arabi.com), DAILY_QUOTA (3), WEBHOOK_PATH
 // KV binding: SUBS (subscriber ids + per-user daily counters)
 
 const TG = "https://api.telegram.org";

@@ -44,6 +44,8 @@ for (const a of articles) {
   used.set(p, a.id); a.path = p;
 }
 const url = a => BASE + a.path;
+const guides = rj('data/guides.json', []);
+const guideMatch = a => { const t = ((a.title||'')+' '+(a.tags||[]).join(' ')+' '+(a.excerpt||'')).toLowerCase(); return guides.find(g => (g.match||[]).some(m => t.includes(String(m).toLowerCase()))); };
 
 // write path/techdose_link back into index.json entries (so the front end and feeds can use them)
 let changed = false;
@@ -105,7 +107,7 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 const HEADER = `<header class="sb-header"><div class="sb-container">
 <button class="sb-menu-btn" aria-label="القائمة" aria-expanded="false" onclick="var n=document.querySelector('.sb-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
 <div class="sb-logo-wrap" style="margin:0;font-size:inherit;font-weight:inherit"><a href="/" class="sb-logo">TD <span>بالعربي</span></a></div>
-<nav class="sb-nav" aria-label="القائمة الرئيسية"><a href="/">الرئيسية</a><a href="/news/">كل الأخبار</a><a href="/free-tools/">أدوات</a>${Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= 5).map(c => `<a href="/category/${c}/">${esc(catLabel(c))}</a>`).join('')}<a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a>${site.social_verified === true ? `<a href="${esc(site.telegram_url)}" class="sb-telegram-btn" target="_blank" rel="noopener">تيليجرام</a>` : ''}</nav>
+<nav class="sb-nav" aria-label="القائمة الرئيسية"><a href="/">الرئيسية</a><a href="/news/">كل الأخبار</a><a href="/guides/">أدلة</a><a href="/free-tools/">أدوات</a>${Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= 5).map(c => `<a href="/category/${c}/">${esc(catLabel(c))}</a>`).join('')}<a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a>${site.social_verified === true ? `<a href="${esc(site.telegram_url)}" class="sb-telegram-btn" target="_blank" rel="noopener">تيليجرام</a>` : ''}</nav>
 </div></header>`;
 const FOOTER = `<footer class="sb-footer"><div class="sb-container">
 <div class="sb-footer-grid"><div class="sb-footer-col"><div class="sb-footer-logo">TD <span>بالعربي</span></div>
@@ -207,6 +209,7 @@ function articlePage(a) {
     const body = sanitize(a.body); const parts = body.split('</p>'); const out = [];
     parts.forEach((p, i) => { if (!p.trim()) return; out.push(p + '</p>');
       if (i === 1) out.push(adSlot('300x250', 'td-ad-m'));
+      if (i === 2) { const gd = guideMatch(a); if (gd) out.push(`<div class="td-inline-rel">دليل كامل: <a href="/guides/${gd.slug}/">${esc(gd.h1)}</a></div>`); }
       if (i === 2 && relList[0]) out.push(`<div class="td-inline-rel">اقرأ أيضا: <a href="${relList[0].path}">${esc(relList[0].title)}</a></div>`);
       if (i === 4) out.push(adSlot('300x250', 'td-ad-m') + (relList[1] ? `<div class="td-inline-rel">قد يهمك: <a href="${relList[1].path}">${esc(relList[1].title)}</a></div>` : '')); });
     return out.join('');
@@ -281,6 +284,50 @@ ${FOOTER}
 `;
 }
 
+function guidePage(g) {
+  const u = BASE + '/guides/' + g.slug + '/';
+  const matched = articles.filter(a => (!g.categories || g.categories.includes(a.category)) && (g.match || []).some(m => ((a.title || '') + ' ' + (a.tags || []).join(' ') + ' ' + (a.excerpt || '')).toLowerCase().includes(String(m).toLowerCase())));
+  const items = matched.slice(0, 40);
+  const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
+  const secs = (g.sections || []).map(x => `<h2>${esc(x.h2)}</h2>${x.html || ''}`).join('');
+  const modified = isoClean(items[0]?.date || new Date());
+  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: g.h1, description: g.description, url: u, inLanguage: 'ar', dateModified: modified, isPartOf: { '@type': 'WebSite', name: site.site_name, url: BASE }, publisher: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url } } };
+  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: site.site_name, item: BASE + '/' },
+    { '@type': 'ListItem', position: 2, name: 'أدلة', item: BASE + '/guides/' },
+    { '@type': 'ListItem', position: 3, name: g.h1, item: u }] };
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+${HEAD_COMMON}
+<title>${esc((g.seo_title || g.h1).slice(0, 70))} | ${esc(site.site_name)}</title>
+<meta name="description" content="${esc(g.description)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${u}">
+<link rel="alternate" hreflang="ar" href="${u}">
+<meta property="og:type" content="article"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="${esc(site.site_name)}">
+<meta property="og:title" content="${esc(g.h1)}"><meta property="og:description" content="${esc(g.description)}"><meta property="og:url" content="${u}">
+<meta property="og:image" content="${esc(site.logo_url)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(g.h1)}"><meta name="twitter:description" content="${esc(g.description)}">
+<script type="application/ld+json">${jsonLd(ld)}</script>
+<script type="application/ld+json">${jsonLd(crumbs)}</script>
+</head>
+<body>
+${HEADER}
+<main class="sb-article-main"><div class="sb-container" style="display:block"><article class="sb-article" style="max-width:860px;margin:0 auto">
+<nav aria-label="مسار التنقل" style="font-size:.85rem;color:var(--muted);margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/guides/">أدلة</a></nav>
+<h1>${esc(g.h1)}</h1>
+<div class="sb-article-body">${g.intro || ''}${secs}</div>
+<h2 id="latest">أحدث ما نشرناه</h2>
+<ul class="hub-list">${list}</ul>
+<div class="td-tg"><strong>تابعنا على تيليجرام</strong><br>أهم الأخبار في دقيقة كل يوم<br><a href="https://t.me/TDArabi_News" target="_blank" rel="noopener">تيليجرام TD بالعربي</a></div>
+</article></div></main>
+${FOOTER}
+</body>
+</html>
+`;
+}
+
 const HUB_MIN = 5;
 const hubCats = () => Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= HUB_MIN);
 const catBase = c => c ? `/category/${c}/` : '/news/';
@@ -337,6 +384,29 @@ if (!SITEMAPS_ONLY) {
     const items = articles.filter(a => a.category === c), cp = Math.max(1, Math.ceil(items.length / PER));
     for (let p = 1; p <= cp; p++) write(p === 1 ? `category/${c}/index.html` : `category/${c}/page/${p}/index.html`, hubPage(items.slice((p - 1) * PER, p * PER), p, cp, c));
   }
+  for (const g of guides) write(`guides/${g.slug}/index.html`, guidePage(g));
+  {
+    const items = guides.map(g => `<li class="hub-item"><a class="hub-title" href="/guides/${g.slug}/">${esc(g.h1)}</a><p class="hub-ex">${esc(g.description)}</p></li>`).join('');
+    const u = BASE + '/guides/';
+    write('guides/index.html', `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+${HEAD_COMMON}
+<title>أدلة TD بالعربي | ${esc(site.site_name)}</title>
+<meta name="description" content="أدلة عربية محدّثة باستمرار: GTA 6، شراء الهواتف، وأدوات الذكاء الاصطناعي المجانية.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${u}">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="${esc(site.site_name)}">
+<meta property="og:title" content="أدلة TD بالعربي"><meta property="og:url" content="${u}"><meta property="og:image" content="${esc(site.logo_url)}">
+</head>
+<body>
+${HEADER}
+<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>أدلة</h1><p>أدلة عربية محدّثة باستمرار تجمع كل ما نشرناه عن موضوع واحد في صفحة واحدة.</p><ul class="hub-list">${items}</ul></div></div></main>
+${FOOTER}
+</body>
+</html>
+`);
+  }
   console.log(`pages: ${n} article pages written, ${pages} hub pages, ${hubCats().length} category hubs`);
   if (OUT === '.') { try { fs.writeFileSync('data/articles/clean-report.json', JSON.stringify({ at: new Date().toISOString(), stats: cleanStats, chrome: binAvailable('google-chrome'), convert: binAvailable('convert'), magick: binAvailable('magick'), curl: binAvailable('curl') }, null, 1)); } catch (e) {} }
 }
@@ -344,7 +414,7 @@ if (!SITEMAPS_ONLY) {
 // ---------- sitemaps ----------
 const xml = s => esc(s);
 const now = new Date();
-const staticPages = ['/', '/news/', '/free-tools/', '/free-tools/remove-background/', '/free-tools/compress-image/', '/free-tools/images-to-pdf/', '/free-tools/merge-pdf/', '/free-tools/split-pdf/', '/free-tools/qr-generator/', '/free-tools/arabic-ocr/', '/about.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/editorial-policy.html', ...hubCats().map(catBase), ...Array.from({ length: Math.max(0, Math.ceil(articles.length / 40) - 1) }, (_, i) => `/news/page/${i + 2}/`), ...hubCats().flatMap(c => { const n = Math.ceil(articles.filter(a => a.category === c).length / 40); return Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/category/${c}/page/${i + 2}/`); }), ...(() => { try { return JSON.parse(fs.readFileSync('data/phones/pages.json', 'utf8')); } catch { return []; } })()];
+const staticPages = ['/', '/news/', '/guides/', ...guides.map(g => '/guides/' + g.slug + '/'), '/free-tools/', '/free-tools/remove-background/', '/free-tools/compress-image/', '/free-tools/images-to-pdf/', '/free-tools/merge-pdf/', '/free-tools/split-pdf/', '/free-tools/qr-generator/', '/free-tools/arabic-ocr/', '/about.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/editorial-policy.html', ...hubCats().map(catBase), ...Array.from({ length: Math.max(0, Math.ceil(articles.length / 40) - 1) }, (_, i) => `/news/page/${i + 2}/`), ...hubCats().flatMap(c => { const n = Math.ceil(articles.filter(a => a.category === c).length / 40); return Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/category/${c}/page/${i + 2}/`); }), ...(() => { try { return JSON.parse(fs.readFileSync('data/phones/pages.json', 'utf8')); } catch { return []; } })()];
 const today = now.toISOString().slice(0, 10);
 write('sitemap-pages.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${staticPages.map(p => `  <url><loc>${BASE}${p}</loc><lastmod>${p === '/' || p === '/news/' ? isoClean(articles[0]?.date || now) : today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write('sitemap-articles.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${articles.map(a => `  <url><loc>${xml(url(a))}</loc><lastmod>${isoClean(a.modified || a.date)}</lastmod></url>`).join('\n')}\n</urlset>\n`);

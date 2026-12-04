@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-04T12:29:11.660Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 272w < 280",
+      "thin body 273w < 280",
+      "thin body 279w < 280",
+      "thin body 258w < 280",
+      "thin body 274w < 280"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-04T11:57:05.602Z",
     "status": "published",
     "title": "تسلا تحصل على موافقة جزئية في الصين لنظام مساعدة السائق المتقدم",
@@ -585,25 +598,6 @@
       "thin body 264w < 280",
       "thin body 245w < 280",
       "expand gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 499"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T10:57:08.793Z",
-    "status": "published",
-    "title": "هيونداي تفتتح مصنعها الجديد للسيارات الكهربائية في كوريا الجنوبية بتكلفة ملياري دولار",
-    "errors": [
-      "thin body 212w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T11:58:42.303Z",
-    "status": "published",
-    "title": "إطلاق هاتف نانو برو بحجم بطاقة الائتمان وهيكل معدني",
-    "errors": [
-      "thin body 258w < 280",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

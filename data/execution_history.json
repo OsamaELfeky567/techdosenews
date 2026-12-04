@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-04T20:57:06.900Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-04T20:29:11.170Z",
     "status": "trend_desk_cap",
     "title": "",
@@ -568,15 +575,6 @@
       "thin body 264w < 280",
       "thin body 261w < 280",
       "thin body 253w < 280"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-03T20:29:06.340Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 168w < 280"
     ],
     "provider": ""
   }

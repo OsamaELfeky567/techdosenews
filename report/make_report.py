@@ -137,6 +137,8 @@ if ds:
     H.append("<h3>الزيارات اليومية (StatCounter، بشر حقيقيون فقط)</h3>" + table(["اليوم"] + [dlabel(d) for d in ds],
         [tr([lab] + [str(daily[d].get(k, "-")) for d in ds]) for lab, k in [("مشاهدات الصفحات", "views"), ("الجلسات", "sessions"), ("الزوار", "visitors")]]))
     H.append(f'<div class="note">آخر 7 أيام: {n(sc7.get("views"))} مشاهدة، {n(sc7.get("sessions"))} جلسة، {n(sc7.get("visitors"))} زائراً. {E(TX.get("traffic_note",""))}</div><div class="chart"><img src="../charts/site.png"></div>')
+    if TX.get("ga_rows"):
+        H.append("<h3>Google Analytics مقابل StatCounter (نفس الفترة)</h3>" + table(["المقياس", "Google Analytics", "StatCounter", "ملاحظات"], ["<tr>" + "".join(f'<td class="r">{E(c)}</td>' for c in r) + "</tr>" for r in TX["ga_rows"]]) + (f'<div class="note">{E(TX["ga_note"])}</div>' if TX.get("ga_note") else ""))
 # 2 search
 bT, bY = g(T, "bing", default={}), g(Y, "bing", default={})
 rows = [tr(["Google Search Console", "صفحات مفهرسة", n(g(Y, "gsc", "indexed")), n(g(T, "gsc", "indexed")), E(f"غير مفهرسة {n(g(T,'gsc','not_indexed'))}، بيانات بتاريخ {g(T,'gsc','data_dated',default='-')}")]),

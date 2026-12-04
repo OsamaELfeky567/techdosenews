@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-04T20:15:07.762Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-04T19:43:06.397Z",
     "status": "published",
     "title": "لاعبو جي تي إيه 6 يكتشفون خريطة مصغرة للزومبي تشبه ليبرتي سيتي",
@@ -576,19 +583,6 @@
       "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
       "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
       "expand groq:openai/gpt-oss-120b: groq HTTP 400 {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\""
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-03T19:29:08.785Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
-      "thin body 257w < 280",
-      "thin body 234w < 280"
     ],
     "provider": ""
   }

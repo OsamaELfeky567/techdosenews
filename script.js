@@ -474,6 +474,93 @@ function clearTagFilter() {
   window.location.hash = '';
 }
 
+/* ── Smart search: Arabic/English normalization, aliases, partial and typo-tolerant matching, ranked ── */
+const SB_ALIASES = [
+  ['gta','جي تي ايه','جي تي اي','جتا','جي تي اى'],['ps5','بلايستيشن 5','بلاي ستيشن 5','بي اس 5'],['ps4','بلايستيشن 4'],['playstation','بلايستيشن','بلاي ستيشن'],
+  ['iphone','ايفون'],['ipad','ايباد'],['apple','ابل'],['samsung','سامسونج','سامسونغ'],['google','جوجل','غوغل'],['openai','اوبن ايه اي','اوبن اي اي'],
+  ['chatgpt','شات جي بي تي','شات جبت'],['nvidia','انفيديا','نفيديا'],['xbox','اكس بوكس','اكسبوكس'],['android','اندرويد'],['rockstar','روكستار'],
+  ['microsoft','مايكروسوفت','ميكروسوفت'],['whatsapp','واتساب','واتس اب'],['tesla','تسلا'],['huawei','هواوي'],['xiaomi','شاومي'],['nintendo','نينتندو'],
+  ['steam','ستيم'],['meta','ميتا'],['windows','ويندوز'],['intel','انتل'],['amazon','امازون'],['sony','سوني'],['youtube','يوتيوب'],['facebook','فيسبوك','فيس بوك'],
+  ['instagram','انستجرام','انستغرام'],['telegram','تيليجرام','تلجرام','تليجرام'],['tiktok','تيك توك'],['ai','ذكاء اصطناعي','الذكاء الاصطناعي'],['elon musk','ايلون ماسك'],
+  ['bitcoin','بيتكوين'],['anthropic','انثروبيك'],['claude','كلود'],['gemini','جيميني'],['deepseek','ديب سيك'],['switch','سويتش'],['oppo','اوبو'],['vivo','فيفو'],['honor','هونر']
+];
+function sbNorm(s) {
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[\u0622\u0623\u0625\u0671]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, d => d.charCodeAt(0) - 0x6F0)
+    .replace(/[^a-z0-9\u0621-\u064A\s]/g, ' ').replace(/(\d)([a-z\u0621-\u064A])/g, '$1 $2').replace(/([a-z\u0621-\u064A])(\d)/g, '$1 $2').replace(/\s+/g, ' ').trim();
+}
+const SB_ALIAS_N = SB_ALIASES.map(g => g.map(sbNorm));
+function sbForms(nq) {
+  const forms = new Set([nq]);
+  const wrap = ' ' + nq + ' ';
+  SB_ALIAS_N.forEach(g => g.forEach(v => {
+    if (wrap.indexOf(' ' + v + ' ') >= 0) g.forEach(o => { if (o !== v) forms.add(wrap.replace(' ' + v + ' ', ' ' + o + ' ').trim()); });
+  }));
+  return Array.from(forms);
+}
+function sbLev(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let min = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (cur[j] < min) min = cur[j];
+    }
+    if (min > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function sbIndex(a) {
+  if (a._s) return a._s;
+  const t = sbNorm(a.title), ex = sbNorm(a.excerpt + ' ' + (a.meta_description || '')), bd = sbNorm(a.body),
+    tg = (Array.isArray(a.tags) ? a.tags : []).map(sbNorm), kw = sbNorm((a.focus_keyword || '') + ' ' + (a.secondary_keywords || []).join(' '));
+  const words = new Set((t + ' ' + tg.join(' ') + ' ' + kw).split(' ').filter(w => w.length > 2));
+  return (a._s = { t, tc: t.replace(/ /g, ''), ex, exc: ex.replace(/ /g, ''), bd, bdc: bd.replace(/ /g, ''), tg, tgc: tg.map(x => x.replace(/ /g, '')), kw, kwc: kw.replace(/ /g, ''), words: Array.from(words) });
+}
+function sbHas(h, hc, f, fc) {
+  if (!f) return false;
+  if (/^[a-z0-9 ]+$/.test(f) && fc.length <= 4 && !/\d/.test(f)) return (' ' + h + ' ').indexOf(' ' + f + ' ') >= 0 || (fc.length === 4 && h.indexOf(f) >= 0);
+  if (h.indexOf(f) >= 0) return true;
+  return (f.indexOf(' ') >= 0 || /\d/.test(f)) && hc.indexOf(fc) >= 0;
+}
+function sbScoreForm(s, f, loose) {
+  const fc = f.replace(/ /g, ''); if (!fc) return 0;
+  let sc = 0;
+  if (sbHas(s.t, s.tc, f, fc)) sc = Math.max(sc, 100 + (s.t.indexOf(f) === 0 ? 20 : 0));
+  s.tg.forEach((x, i) => { if (x === f) sc = Math.max(sc, 95); else if (sbHas(x, s.tgc[i], f, fc)) sc = Math.max(sc, 70); });
+  if (sbHas(s.kw, s.kwc, f, fc)) sc = Math.max(sc, 60);
+  if (sbHas(s.ex, s.exc, f, fc)) sc = Math.max(sc, 40);
+  if (sbHas(s.bd, s.bdc, f, fc)) sc = Math.max(sc, 20);
+  if (!sc && loose) { // all words present somewhere (any order)
+    const toks = f.split(' ');
+    if (toks.length > 1 && toks.every(w => s.t.indexOf(w) >= 0 || s.ex.indexOf(w) >= 0 || s.bd.indexOf(w) >= 0 || s.tg.some(x => x.indexOf(w) >= 0))) sc = 15 + toks.filter(w => s.t.indexOf(w) >= 0).length * 5;
+  }
+  return sc;
+}
+function sbFuzzy(s, nq) {
+  const all = nq.split(' '), toks = all.filter(w => w.length >= 4); if (!toks.length) return 0;
+  let total = 0;
+  for (const w of all.filter(w => w.length < 4)) { if (!(' ' + s.t + ' ' + s.tg.join(' ') + ' ').includes(w)) return 0; }
+  for (const w of toks) {
+    const max = w.length >= 8 ? 2 : 1; let ok = false;
+    for (const x of s.words) { if (sbLev(w, x, max) <= max || (x.length > w.length && sbLev(w, x.slice(0, w.length), 1) <= 1 && w.length >= 5)) { ok = true; break; } }
+    if (!ok) return 0; total += 1;
+  }
+  return 10 + total;
+}
+function sbSearch(list, query) {
+  const nq = sbNorm(query); if (!nq) return list.slice();
+  const forms = sbForms(nq), res = [];
+  list.forEach((a, i) => { const s = sbIndex(a); let sc = 0; forms.forEach(f => { sc = Math.max(sc, sbScoreForm(s, f, f === nq)); }); if (sc) res.push([a, sc, i]); });
+  if (!res.length) list.forEach((a, i) => { const sc = sbFuzzy(sbIndex(a), nq); if (sc) res.push([a, sc, i]); });
+  res.sort((x, y) => y[1] - x[1] || x[2] - y[2]); // ties keep newest-first order of the list
+  return res.map(r => r[0]);
+}
+
 let searchTimer;
 function filterSearch(query) {
   clearTimeout(searchTimer);
@@ -483,11 +570,7 @@ function filterSearch(query) {
       else { filteredArticles = [...allArticles]; }
     } else {
       const q = query.trim().toLowerCase();
-      filteredArticles = allArticles.filter(a =>
-        (a.title && a.title.toLowerCase().includes(q)) ||
-        (a.excerpt && a.excerpt.toLowerCase().includes(q)) ||
-        (Array.isArray(a.tags) && a.tags.some(t => t.toLowerCase().includes(q)))
-      );
+      filteredArticles = sbSearch(allArticles, q);
       if (typeof gtag === 'function') gtag('event', 'search_used', { search_term: q });
     }
     renderGrid();

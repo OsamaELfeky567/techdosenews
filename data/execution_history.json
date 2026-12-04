@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-04T09:57:07.936Z",
+    "status": "published",
+    "title": "ميتا توسع سياسات الإفصاح عن المحتوى المولد بالذكاء الاصطناعي عبر منصاتها",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-04T09:29:10.605Z",
     "status": "published",
     "title": "تسريبات حول توجه شركة ميتا لتطوير جهاز يشبه الهاتف الذكي يعتمد على الذكاء الاصطناعي",
@@ -583,12 +593,5 @@
       "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2283"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-03T08:29:07.821Z",
-    "status": "published",
-    "title": "تسريبات جديدة تكشف تفاصيل تصميم آيفون الاحتفالي المرتقب",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

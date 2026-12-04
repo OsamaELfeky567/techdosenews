@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-04T21:29:06.646Z",
+    "status": "trend_desk_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-04T20:57:06.900Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -566,16 +573,5 @@
     "title": "سوني تتيح طلبات مسبقة لأجهزة بلايستيشن 5 سليم المجددة بأسعار مخفضة",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T20:43:12.872Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 264w < 280",
-      "thin body 261w < 280",
-      "thin body 253w < 280"
-    ],
-    "provider": ""
   }
 ]

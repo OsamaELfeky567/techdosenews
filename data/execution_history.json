@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-04T10:57:12.147Z",
+    "status": "published",
+    "title": "تحديث جديد لتطبيق بنك كايكسا يسهل الوصول إلى أرصدة صندوق ضمان العمال",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin body 244w < 280",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-04T10:43:09.826Z",
     "status": "published",
     "title": "إدارة التعرض للمخاطر وتوجيه تركيز فرق الأمن السيبراني نحو الأعمال",
@@ -585,15 +596,6 @@
     "at": "2026-12-03T10:15:07.734Z",
     "status": "published",
     "title": "نقاشات لاعبي جي تي إيه 6 حول الشراء وأهداف القصة",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T09:43:07.138Z",
-    "status": "published",
-    "title": "كيف فكرت روكستار في تطوير أبطال لعبة جي تي إيه 6 قبل التغيير",
     "errors": [
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],

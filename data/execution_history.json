@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-04T17:15:06.760Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 98"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-04T16:57:07.123Z",
     "status": "trend_desk_cap",
     "title": "",
@@ -582,13 +591,6 @@
   },
   {
     "at": "2026-12-03T16:29:07.308Z",
-    "status": "no_candidates",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-03T15:57:11.224Z",
     "status": "no_candidates",
     "title": "",
     "errors": [],

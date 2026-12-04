@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-04T15:29:07.729Z",
+    "status": "published",
+    "title": "كيفية الحصول على النهاية المثالية لمهمة البنك في الفصل الثالث من GTA 6",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 400 {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\"",
+      "thin body 161w < 280"
+    ],
+    "provider": "groq:openai/gpt-oss-120b"
+  },
+  {
     "at": "2026-12-04T14:57:08.336Z",
     "status": "published",
     "title": "شركة هيونداي موتور تفتتح مصنعا جديدا للسيارات الكهربائية في كوريا الجنوبية",
@@ -578,27 +591,5 @@
     "title": "تفاصيل مفاجئة في قصة لعبة جي تي إيه 6 لم يلاحظها أحد",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T13:43:07.611Z",
-    "status": "published",
-    "title": "التوازن بين الحب والتدمير في قصة لعبة جي تي إيه 6 الجديدة",
-    "errors": [
-      "thin body 231w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T14:59:40.488Z",
-    "status": "published",
-    "title": "دليل الحصول على سيارة Ascot Paragon في GTA 6",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
-      "thin body 263w < 280",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "groq:openai/gpt-oss-120b"
   }
 ]

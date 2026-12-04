@@ -1,14 +1,10 @@
 [
   {
-    "at": "2026-12-04T08:49:07.492Z",
+    "at": "2026-12-04T08:47:13.329Z",
     "status": "published",
-    "title": "واشنطن تطلب تقييد أبحاث التشفير لدى شركتي OpenAI وأنثروبيك",
+    "title": "أوبن إيه آي تتخلف عن أهدافها الداخلية لزيادة الإيرادات وسط تراجع الأسهم",
     "errors": [
-      "gate: near-duplicate title of art-1796369540028-jrbv6x",
-      "thin body 257w < 280",
-      "thin body 270w < 280",
-      "thin body 256w < 280",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   },
@@ -590,6 +586,19 @@
       "thin body 277w < 280",
       "thin body 202w < 280",
       "thin body 229w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-04T08:49:07.492Z",
+    "status": "published",
+    "title": "واشنطن تطلب تقييد أبحاث التشفير لدى شركتي OpenAI وأنثروبيك",
+    "errors": [
+      "gate: near-duplicate title of art-1796369540028-jrbv6x",
+      "thin body 257w < 280",
+      "thin body 270w < 280",
+      "thin body 256w < 280",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

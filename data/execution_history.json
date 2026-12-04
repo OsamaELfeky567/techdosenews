@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-04T22:01:08.525Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-04T21:29:06.646Z",
     "status": "trend_desk_cap",
     "title": "",
@@ -566,19 +573,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-03T21:15:09.942Z",
-    "status": "published",
-    "title": "سوني تتيح طلبات مسبقة لأجهزة بلايستيشن 5 سليم المجددة بأسعار مخفضة",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T21:29:36.498Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

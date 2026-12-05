@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-05T09:43:07.471Z",
+    "status": "published",
+    "title": "هاتف أوبو فايند إكس 10 يحصل على خلون لون جديد في المملكة المتحدة الأسبوع القادم",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-05T09:29:05.079Z",
     "status": "published",
     "title": "عرض أول فيلم سينمائي طويل تم إنتاجه بالكامل عبر تقنيات الذكاء الاصطناعي",
@@ -529,19 +538,6 @@
     "status": "published",
     "title": "ميتا توسع سياسات الإفصاح عن المحتوى المولد بالذكاء الاصطناعي عبر منصاتها",
     "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-04T09:29:10.605Z",
-    "status": "published",
-    "title": "تسريبات حول توجه شركة ميتا لتطوير جهاز يشبه الهاتف الذكي يعتمد على الذكاء الاصطناعي",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "gate: near-duplicate title of art-1796298203256-32popi",
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],

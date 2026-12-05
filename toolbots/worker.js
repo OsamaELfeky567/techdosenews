@@ -5,6 +5,10 @@ import { buildImagePdf } from "./pdf.js";
 const TG = "https://api.telegram.org";
 const FOOTER = "\n\n📢 قناة TD بالعربي: https://t.me/TDArabi_News\n🌐 https://td-arabi.com/free-tools/";
 
+const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); };
+const OCR_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
+const OCR_PROMPT = "استخرج كل النص الموجود في الصورة حرفياً كما هو، بنفس اللغة، سطراً بسطر، بدون أي تعليق أو إضافة أو ترجمة. لو مفيش نص واضح اكتب: لا يوجد نص.";
+
 const BOTS = {
   removebg: { hello: "إزالة خلفية الصور", does: "ابعتلي أي صورة وأنا أشيل خلفيتها وأرجعهالك PNG شفاف.", want: "image" },
   ocr: { hello: "تحويل الصورة إلى نص (OCR عربي)", does: "ابعتلي صورة فيها كلام عربي أو إنجليزي وأنا أطلعهولك نص تقدر تنسخه.", want: "image" },
@@ -20,7 +24,7 @@ const T = {
   notJoined: "لسه مش مشترك في القناة. انضم وبعدين دوس «تم ✅» تاني.",
   ready: (b) => `تمام! ✅\n${b.does}`,
   quota: "وصلت للحد المجاني النهاردة. ارجع بكرة، أو جرّب باقي أدواتنا: https://td-arabi.com/free-tools/",
-  working: "شغال… ⏳", fail: "حصلت مشكلة. جرّب ملف أو صورة تانية (أقل من 15MB).",
+  working: "شغال… ⏳", fail: "في مشكلة مؤقتة عندنا في الخدمة، مش في ملفك. جرّب تاني بعد شوية 🙏", down: "الأداة دي مش شغالة دلوقتي عندنا. بنصلحها. جرّب باقي الأدوات: https://td-arabi.com/free-tools/",
   wrong: (b) => ({ image: "ابعتلي صورة (Photo أو Document).", pdf: "ابعتلي ملف PDF.", text: "ابعتلي نص أو رابط." }[b.want]),
 };
 
@@ -80,21 +84,21 @@ async function run(env, key, tok, chat, uid, kind, payload) {
   await say(tok, chat, T.working);
   try {
     if (key === "removebg") {
-      const img = await download(tok, payload);
-      const f = new FormData(); f.append("file", new Blob([img]), "photo.jpg");
-      const r = await fetch(env.BG_URL, { method: "POST", body: f }); if (!r.ok) throw new Error("bg");
-      await sendFile(tok, chat, "document", new Uint8Array(await r.arrayBuffer()), "no-bg.png", "image/png", "خلصت! ✅ PNG شفاف من غير خلفية." + FOOTER);
+      return say(tok, chat, T.down + FOOTER);
     } else if (key === "ocr") {
-      const r = await modal(env, "ocr", [["file", await download(tok, payload)]]);
-      const t = (await r.text()).trim();
-      if (!t) return say(tok, chat, "ما لقيتش نص واضح في الصورة. جرّب صورة أوضح." + FOOTER);
+      const bytes = await download(tok, payload);
+      if (bytes.length > 4 * 1024 * 1024) return say(tok, chat, "الصورة كبيرة على القراءة. ابعت نسخة أصغر (أقل من 4 ميجا) وهقراها." + FOOTER);
+      const mime = bytes[0] === 0xff && bytes[1] === 0xd8 ? "image/jpeg" : "image/png";
+      const r = await env.AI.run(OCR_MODEL, { messages: [{ role: "user", content: [
+        { type: "text", text: OCR_PROMPT },
+        { type: "image_url", image_url: { url: `data:${mime};base64,${b64(bytes)}` } },
+      ] }], max_tokens: 2048 });
+      const t = (r.response || "").trim();
+      if (!t || /لا يوجد نص/.test(t)) return say(tok, chat, "ما لقيتش نص واضح في الصورة. جرّب صورة أوضح." + FOOTER);
       if (t.length > 3800) await sendFile(tok, chat, "document", new TextEncoder().encode(t), "text.txt", "text/plain", "النص كامل في الملف." + FOOTER);
       else await say(tok, chat, t + FOOTER);
     } else if (key === "compress") {
-      const r = await modal(env, "compress", [["file", await download(tok, payload)], ["quality", "70"]]);
-      const o = +r.headers.get("x-orig-size"), n = +r.headers.get("x-new-size");
-      const kb = (x) => Math.round(x / 1024) + "KB";
-      await sendFile(tok, chat, "document", new Uint8Array(await r.arrayBuffer()), "compressed.jpg", "image/jpeg", `خلصت! ✅ من ${kb(o)} إلى ${kb(n)}` + FOOTER);
+      return say(tok, chat, T.down + FOOTER);
     } else if (key === "img2pdf") {
       // Built inside the worker: no external service, no cost.
       const files = []; for (const id of payload) files.push(await download(tok, id));
@@ -181,6 +185,57 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url); const parts = url.pathname.split("/").filter(Boolean);
     if (url.pathname === "/health") return J({ ok: true, bots: Object.keys(BOTS) });
+    // OCR probe (guarded by the HOOK secret): try a Workers AI vision model on a real image.
+    if (req.method === "POST" && parts[0] === "ocrprobe" && parts[1] === env.HOOK) {
+      const form = await req.formData();
+      const f = form.get("file");
+      const model = form.get("model") || "@cf/meta/llama-3.2-11b-vision-instruct";
+      const prompt = form.get("prompt") || "استخرج كل النص الموجود في الصورة حرفياً كما هو، سطراً بسطر، بدون أي تعليق أو إضافة.";
+      if (!f || typeof f === "string") return new Response("no file", { status: 400 });
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const style = form.get("style") || "bytes";
+      const mime = form.get("mime") || "image/png";
+      const t0 = Date.now();
+      const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); };
+      const img = style === "dataurl"
+        ? { type: "image_url", image_url: { url: `data:${mime};base64,${b64(bytes)}` } }
+        : { type: "image", image: [...bytes] };
+      try {
+        const r = await env.AI.run(model, {
+          messages: [{ role: "user", content: [{ type: "text", text: prompt }, img] }],
+          max_tokens: 1024,
+        });
+        return J({ model, ms: Date.now() - t0, bytes: bytes.length, out: (r.response || r.description || JSON.stringify(r)).slice(0, 4000), neurons: r.usage?.neurons });
+      } catch (e) { return J({ model, ms: Date.now() - t0, error: String(e.message || e).slice(0, 500) }); }
+    }
+    // Capability probe (guarded by the HOOK secret): what image/AI primitives this runtime has.
+    if (req.method === "POST" && parts[0] === "probe" && parts[1] === env.HOOK) {
+      const form = await req.formData();
+      const out = { offscreen: typeof OffscreenCanvas, bitmap: typeof createImageBitmap, ai: !!env.AI };
+      const f = form.get("file");
+      if (f && typeof f !== "string") {
+        const bytes = new Uint8Array(await f.arrayBuffer());
+        out.inBytes = bytes.length;
+        try {
+          const bmp = await createImageBitmap(new Blob([bytes]));
+          out.dim = [bmp.width, bmp.height];
+          const max = 1600, scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+          const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+          const canvas = new OffscreenCanvas(w, h);
+          canvas.getContext("2d").drawImage(bmp, 0, 0, w, h);
+          for (const q of [0.8, 0.7, 0.6]) {
+            try { out["jpeg" + q] = (await canvas.convertToBlob({ type: "image/jpeg", quality: q })).size; }
+            catch (e) { out["jpeg" + q] = "err " + e.message; }
+          }
+          try { out.webp = (await canvas.convertToBlob({ type: "image/webp", quality: 0.7 })).size; } catch (e) { out.webp = "err " + e.message; }
+        } catch (e) { out.bitmapErr = e.message; }
+      }
+      if (form.get("ai")) {
+        try { const r = await env.AI.run("@cf/meta/llama-3.2-3b-instruct", { messages: [{ role: "user", content: "reply with the single word: ok" }], max_tokens: 8 }); out.aiRun = r; }
+        catch (e) { out.aiRun = "err " + e.message; }
+      }
+      return J(out);
+    }
     // Internal self-test for the in-worker PDF builder (guarded by the HOOK secret). No Telegram, no cost.
     if (req.method === "POST" && parts[0] === "selftest" && parts[1] === env.HOOK) {
       const form = await req.formData();

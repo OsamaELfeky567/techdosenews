@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-05T15:01:05.503Z",
+    "status": "no_candidates",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-05T14:57:06.773Z",
     "status": "no_article_passed",
     "title": "",
@@ -522,14 +529,5 @@
       "thin body 161w < 280"
     ],
     "provider": "groq:openai/gpt-oss-120b"
-  },
-  {
-    "at": "2026-12-04T14:57:08.336Z",
-    "status": "published",
-    "title": "شركة هيونداي موتور تفتتح مصنعا جديدا للسيارات الكهربائية في كوريا الجنوبية",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

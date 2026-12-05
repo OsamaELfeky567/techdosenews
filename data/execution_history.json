@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-05T09:01:07.665Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 259w < 280",
+      "thin body 258w < 280",
+      "thin body 224w < 280",
+      "thin body 221w < 280",
+      "thin body 241w < 280"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-05T08:29:07.385Z",
     "status": "published",
     "title": "دليل العثور على حيوان النمر الفريد في لعبة جي تي إيه 6",
@@ -530,27 +543,5 @@
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T08:43:08.770Z",
-    "status": "published",
-    "title": "تسريبات حول ميزات جديدة لتطبيق Gemini تشمل العمل دون إنترنت وفقاعات عائمة",
-    "errors": [
-      "thin body 277w < 280",
-      "thin body 254w < 280",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin body 223w < 280",
-      "thin body 230w < 280"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-05T08:32:03.808Z",
-    "status": "published",
-    "title": "انطباعات حول تجربة اللعب في GTA 6 وMonster Hunter Wilds",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

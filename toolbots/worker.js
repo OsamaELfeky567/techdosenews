@@ -11,9 +11,9 @@ const OCR_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
 const OCR_PROMPT = "استخرج كل النص الموجود في الصورة حرفياً كما هو، بنفس اللغة، سطراً بسطر، بدون أي تعليق أو إضافة أو ترجمة. لو مفيش نص واضح اكتب: لا يوجد نص.";
 
 const BOTS = {
-  removebg: { hello: "إزالة خلفية الصور", does: "ابعتلي أي صورة وأنا أشيل خلفيتها وأرجعهالك PNG شفاف.", want: "image" },
+  removebg: { hello: "إزالة خلفية الصور", does: "الأداة دي متوقفة مؤقتاً.", want: "image", down: true },
   ocr: { hello: "تحويل الصورة إلى نص (OCR عربي)", does: "ابعتلي صورة فيها كلام عربي أو إنجليزي وأنا أطلعهولك نص تقدر تنسخه.", want: "image" },
-  compress: { hello: "ضغط الصور وتقليل الحجم", does: "ابعتلي أي صورة وأنا أصغّر حجمها مع الحفاظ على الجودة.", want: "image" },
+  compress: { hello: "ضغط الصور وتقليل الحجم", does: "الأداة دي متوقفة مؤقتاً.", want: "image", down: true },
   img2pdf: { hello: "تحويل الصور إلى PDF", does: "ابعتلي صورة أو أكتر (لحد 12) وبعدين دوس زرار «اعمل PDF».", want: "image" },
   merge: { hello: "دمج ملفات PDF", does: "ابعتلي ملفين PDF أو أكتر (لحد 10) بالترتيب اللي عايزه، وبعدين دوس زرار «ادمج».", want: "pdf" },
   split: { hello: "تقسيم PDF واستخراج صفحات", does: "ابعتلي ملف PDF وبعدين اكتب أرقام الصفحات اللي عايزها (مثال: 1-3 أو 2,5) أو اكتب «كل» عشان كل صفحة في ملف.", want: "pdf" },
@@ -59,6 +59,7 @@ const putS = (env, key, uid, s) => env.SUBS.put(`tb:s:${key}:${uid}`, JSON.strin
 const delS = (env, key, uid) => env.SUBS.delete(`tb:s:${key}:${uid}`);
 
 async function gate(env, key, tok, chat) {
+  if (BOTS[key].down) return say(tok, chat, T.down + FOOTER);
   return say(tok, chat, T.gate(BOTS[key]), { reply_markup: { inline_keyboard: [
     [{ text: T.joinBtn, url: `https://t.me/${env.CHANNEL.slice(1)}` }],
     [{ text: T.fbBtn, url: env.FB_URL }],
@@ -67,6 +68,7 @@ async function gate(env, key, tok, chat) {
   ] } });
 }
 async function allowed(env, key, tok, uid, chat) {
+  if (BOTS[key].down) { await say(tok, chat, T.down + FOOTER); return false; }
   if ((await env.SUBS.get(`tb:fb:${key}:${uid}`)) && (await isMember(env, tok, uid))) return true;
   await gate(env, key, tok, chat); return false;
 }

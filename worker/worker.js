@@ -1,28 +1,22 @@
 // TD بالعربي Telegram bot - Cloudflare Worker
-// Week 1 tool: AI background removal (deAPI Ben2). Weekly tools plug into TOOLS below.
-// Env secrets: BOT_TOKEN, DEAPI_KEY, BROADCAST_SECRET
-// Env vars: CHANNEL (@TDArabi_News), SITE (https://td-arabi.com), DAILY_QUOTA (3), WEBHOOK_PATH
-// KV binding: SUBS (subscriber ids + per-user daily counters)
+// News bot: channel news, /start subscribe, broadcast, photos point to the tools bots.
+// Env secrets: BOT_TOKEN, BROADCAST_SECRET
+// Env vars: CHANNEL (@TDArabi_News), SITE (https://td-arabi.com), WEBHOOK_PATH
+// KV binding: SUBS (subscriber ids, post markers)
 
 const TG = "https://api.telegram.org";
 const JOINS_URL = "https://td-joins.td-arabi.workers.dev/h/ibjtccmo43iv"; // join counter for the channel
-const DEAPI = "https://api.deapi.ai";
 
 const FOOTER = "\n\n📢 قناة TD بالعربي: https://t.me/TDArabi_News\n🌐 أخبار التقنية: https://td-arabi.com";
 
 const MSG = {
   welcome:
-    "أهلاً بيك! 👋\nأنا بوت TD بالعربي: أدوات ذكاء اصطناعي مجانية.\nالأداة الحالية: إزالة خلفية أي صورة 🖼\n\nعشان تستخدم البوت، لازم تكون مشترك في قناة TD بالعربي الأول 👇",
+    "أهلاً بيك! 👋\nأنا بوت TD بالعربي — أخبار التقنية بالعربي أول بأول من td-arabi.com.\n\n📢 القناة: https://t.me/TDArabi_News\n🌐 الموقع: https://td-arabi.com\n\nوعندنا كمان أدوات مجانية على تيليجرام:\n\n📄 صور → PDF\n@TDArabi_ImgToPDF_Bot\n\n🔤 نص من صورة (OCR عربي)\n@TDArabi_OCR_Bot\n\nعشان تتابع الأخبار وتستخدم الأدوات، انضم للقناة الأول 👇",
   joinBtn: "📢 انضم للقناة",
   checkBtn: "✅ اشتركت، تحقق",
-  notJoined: "لسه مش مشترك في القناة. اشترك وبعدين دوس ✅ اشتركت، تحقق.",
-  joined: "تمام! ✅ اشتراكك اتأكد.\nابعتلي أي صورة وأنا أشيل الخلفية وأرجعهالك PNG شفاف 🖼" ,
-  quota:
-    "وصلت للحد المجاني النهاردة (3 صور). ارجع بكرة، أو تابع القناة لأننا بنزود الأدوات كل أسبوع 😉",
-  working: "شغال على الصورة… ⏳",
-  done: "خلصت! ✅ دي صورتك من غير خلفية (PNG شفاف). ابعت صورة تانية أي وقت.",
-  fail: "حصلت مشكلة في معالجة الصورة. جرّب صورة تانية أو حجم أصغر (أقل من 10MB).",
-  askPhoto: "ابعتلي صورة (Photo أو Document) وأنا أشيل خلفيتها 🖼",
+  notJoined: "لسه مش مشترك في القناة. اشترك وبعدين دوس «✅ اشتركت، تحقق».",
+  joined: "تمام! ✅ اشتراكك اتأكد.\nهيوصلك هنا أخبار التقنية بالعربي أول بأول، وأي أداة جديدة أول ما تنزل.",
+  photoText: "الصور مش شغلي هنا 🙏\nلو عايز تقرأ نص من صورة:\n@TDArabi_OCR_Bot\nولو عايز تحوّل صور لـ PDF:\n@TDArabi_ImgToPDF_Bot",
   stop: "اتشلت من قائمة المشتركين. ممكن ترجع أي وقت بـ /start.",
 };
 
@@ -65,15 +59,6 @@ async function addSub(env, id) {
 }
 async function removeSub(env, id) { await env.SUBS.delete(`sub:${id}`); }
 
-async function takeQuota(env, id) {
-  const day = new Date().toISOString().slice(0, 10);
-  const key = `q:${day}:${id}`;
-  const used = parseInt((await env.SUBS.get(key)) || "0", 10);
-  if (used >= parseInt(env.DAILY_QUOTA || "3", 10)) return false;
-  await env.SUBS.put(key, String(used + 1), { expirationTtl: 60 * 60 * 48 });
-  return true;
-}
-
 async function listSubs(env) {
   const out = [];
   let cursor;
@@ -97,119 +82,11 @@ async function sendGate(env, chat) {
   });
 }
 
-// ---- Background removal (Modal primary, deAPI fallback) ----
-const MODAL_URL = "https://omarassistant10--td-bg-removal-remove.us-east.modal.run";
-
-async function removeViaModal(imageBytes, filename) {
-  const form = new FormData();
-  form.append("file", new Blob([imageBytes]), filename || "photo.jpg");
-  const r = await fetch(MODAL_URL, { method: "POST", body: form });
-  if (!r.ok) throw new Error(`modal ${r.status}`);
-  const buf = await r.arrayBuffer();
-  if (buf.byteLength < 1000) throw new Error("modal empty result");
-  return new Uint8Array(buf);
-}
-
-async function removeViaDeapi(env, imageBytes, filename) {
-  const form = new FormData();
-  form.append("image", new Blob([imageBytes]), filename || "photo.jpg");
-  form.append("model", "Ben2");
-  const submit = await fetch(`${DEAPI}/api/v2/images/background-removals`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.DEAPI_KEY}`, Accept: "application/json" },
-    body: form,
-  });
-  if (!submit.ok) throw new Error(`deapi submit ${submit.status}`);
-  const sj = await submit.json();
-  const reqId = sj?.data?.request_id || sj?.data?.job_request || sj?.request_id;
-  if (!reqId) throw new Error("deapi no request_id");
-  const deadline = Date.now() + 25000;
-  while (Date.now() < deadline) {
-    await new Promise((r) => setTimeout(r, 2500));
-    const st = await fetch(`${DEAPI}/api/v2/jobs/${reqId}`, {
-      headers: { Authorization: `Bearer ${env.DEAPI_KEY}`, Accept: "application/json" },
-    }).then((r) => r.json());
-    const s = st?.data?.status;
-    if (s === "done") {
-      const url = st.data.result_url;
-      if (!url) throw new Error("deapi done no url");
-      const img = await fetch(url);
-      if (!img.ok) throw new Error(`result fetch ${img.status}`);
-      return new Uint8Array(await img.arrayBuffer());
-    }
-    if (s === "error") throw new Error("deapi job error");
-  }
-  throw new Error("deapi timeout");
-}
-
-async function removeBackground(env, imageBytes, filename) {
-  try {
-    return await removeViaModal(imageBytes, filename);
-  } catch (e) {
-    console.log("modal failed, trying deapi:", e.message);
-    return await removeViaDeapi(env, imageBytes, filename);
-  }
-}
-
-async function handlePhoto(env, msg, fileId, filename) {
+async function handlePhoto(env, msg) {
   const chat = msg.chat.id;
-  const uid = msg.from.id;
-  await addSub(env, uid);
-  if (!(await isMember(env, uid))) return sendGate(env, chat);
-  if (!(await takeQuota(env, uid))) return sendMsg(env, chat, MSG.quota + FOOTER);
-  await sendMsg(env, chat, MSG.working);
-  try {
-    const f = await tg(env, "getFile", { file_id: fileId });
-    const path = f?.result?.file_path;
-    if (!path) throw new Error("no file_path");
-    const bytes = new Uint8Array(
-      await (await fetch(`${TG}/file/bot${env.BOT_TOKEN}/${path}`)).arrayBuffer()
-    );
-    if (bytes.length > 10 * 1024 * 1024) throw new Error("too big");
-    const png = await removeBackground(env, bytes, filename);
-    const form = new FormData();
-    form.append("chat_id", String(chat));
-    form.append("document", new Blob([png], { type: "image/png" }), "no-bg.png");
-    form.append("caption", MSG.done + FOOTER);
-    await tg(env, "sendDocument", form, true);
-  } catch (e) {
-    await sendMsg(env, chat, MSG.fail + FOOTER);
-  }
-}
-
-// ---- Update handling ----
-async function handleUpdate(env, update) {
-  const cb = update.callback_query;
-  if (cb) {
-    const chat = cb.message.chat.id;
-    const uid = cb.from.id;
-    await tg(env, "answerCallbackQuery", { callback_query_id: cb.id });
-    if (cb.data === "check_sub") {
-      if (await isMember(env, uid)) {
-        await addSub(env, uid);
-        await sendMsg(env, chat, MSG.joined + FOOTER);
-      } else {
-        await sendMsg(env, chat, MSG.notJoined);
-      }
-    }
-    return;
-  }
-  const msg = update.message;
-  if (!msg) return;
-  const chat = msg.chat.id;
-  const uid = msg.from?.id;
-  const text = (msg.text || "").trim();
-  if (text.startsWith("/start")) {
-    await addSub(env, uid);
-    if (await isMember(env, uid)) await sendMsg(env, chat, MSG.joined + FOOTER);
-    else await sendGate(env, chat);
-    return;
-  }
-  if (text.startsWith("/stop")) { await removeSub(env, uid); return sendMsg(env, chat, MSG.stop); }
-  if (msg.photo?.length) return handlePhoto(env, msg, msg.photo[msg.photo.length - 1].file_id, "photo.jpg");
-  if (msg.document && /^image\//.test(msg.document.mime_type || ""))
-    return handlePhoto(env, msg, msg.document.file_id, msg.document.file_name);
-  if (text) return sendMsg(env, chat, MSG.askPhoto + FOOTER);
+  await addSub(env, msg.from.id);
+  if (!(await isMember(env, msg.from.id))) return sendGate(env, chat);
+  return sendMsg(env, chat, MSG.photoText + FOOTER);
 }
 
 // ---- Broadcast (pipeline -> channel + subscribers) ----
@@ -798,10 +675,5 @@ export default {
     ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 58).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     ctx.waitUntil(weeklyPhonePrices(env).then((r) => console.log('phone prices:', JSON.stringify(r))).catch((e) => console.log('phone prices failed:', e.message)));
     ctx.waitUntil(collectStats(env).catch((e) => console.log("stats failed:", e.message)));
-    // keep the Modal container warm so users never wait on a cold start
-    const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));
-    ctx.waitUntil(
-      removeViaModal(png, "ping.png").catch((e) => console.log("warm ping failed:", e.message))
-    );
   },
 };

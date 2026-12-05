@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-05T05:29:08.056Z",
+    "status": "published",
+    "title": "تفاصيل جديدة ودليل غير مؤكد لمهمة سائق الصحراء في لعبة جي تي إيه 6",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-05T04:57:08.239Z",
     "status": "published",
     "title": "تسريبات غير مؤكدة تكشف تفاصيل كاميرا هاتف هواوي القادم",
@@ -533,19 +542,6 @@
       "feed arabhd: This operation was aborted",
       "thin body 181w < 280",
       "thin body 275w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T05:29:06.442Z",
-    "status": "published",
-    "title": "تفاصيل نظام كلمات السر في لعبة جي تي إيه 6 وكيفية فتحها",
-    "errors": [
-      "feed arabhd: fetch failed",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin body 262w < 280",
-      "thin body 242w < 280",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

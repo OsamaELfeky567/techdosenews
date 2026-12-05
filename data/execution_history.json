@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-05T08:32:03.808Z",
+    "status": "published",
+    "title": "انطباعات حول تجربة اللعب في GTA 6 وMonster Hunter Wilds",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-05T07:52:09.267Z",
     "status": "published",
     "title": "تفاصيل الجدول الزمني الجديد لإصدار نظام أندرويد 18 من جوجل",
@@ -532,12 +541,5 @@
       "thin body 230w < 280"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-04T08:29:06.681Z",
-    "status": "published",
-    "title": "تراجع المؤشرات الرئيسية في بورصة هونغ كونغ وسط انخفاض قطاع التقنية",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

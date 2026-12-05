@@ -102,16 +102,16 @@ p{font-size:38px;font-weight:600;line-height:1.6;color:#334155}
 </style>`;
 const INTRO = { evening: ['نشرة<br><span>التقنية</span><br>المسائية', n => `${AR_DIGITS(n)} أخبار في أقل من دقيقة`], midday: ['خبر<br><span>الظهيرة</span>', () => 'خبر تقني في ثواني'] };
 const introHtml = n => `${CSS}<div class=bg></div><div class=ov></div><div class=in>
-<div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>td-arabi.com</div></div>
+<div class=top><div class=pg>td-arabi.com</div></div>
 <div class=c><div class=sub>${esc(arDate)}</div><div class=big>${(INTRO[KIND] || INTRO.evening)[0]}</div>
 <div class=chip>${(INTRO[KIND] || INTRO.evening)[1](n)}</div></div><div class=foot>t.me/TDArabi_News</div></div>`;
 const storyHtml = (s, i, n) => `${CSS}<div class=bg style="background-image:url('${s.imgData || ''}')"></div><div class=ov></div><div class=in>
-<div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>${i + 1} / ${n}</div></div>
+<div class=top><div class=pg>${i + 1} / ${n}</div></div>
 ${s.imgData ? `<div class=pic style="background-image:url('${s.imgData}')"></div>` : '<div style="height:120px"></div>'}
 <div class=card><span class=tag>${esc(s.section)}</span><h1>${esc(short(s.title, 90))}</h1><p>${esc(short(s.desc, 130))}</p></div>
 <div class=dots>${Array.from({ length: n }, (_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><div class=foot>td-arabi.com</div></div>`;
 const outroHtml = `${CSS}<div class=bg></div><div class=ov></div><div class=in>
-<div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg></div></div>
+<div class=top><div class=pg></div></div>
 <div class=c><div class=big style="font-size:100px">الخبر كامل<br>على الموقع</div><div class=pill>td-arabi.com</div>
 <div class=sub>تابعنا لأخبار التقنية كل يوم</div><div class=pill style="background:#229ed9;font-size:42px">t.me/TDArabi_News</div></div><div class=foot>TD بالعربي</div></div>`;
 
@@ -138,7 +138,7 @@ function makeAmbient(seconds, out) {
 if (process.argv.includes('--ambient-only')) { fs.mkdirSync(work, { recursive: true }); makeAmbient(20, path.join(dir, 'ambient-sample.wav')); process.exit(0); }
 
 const headHtml = (title, sub, items) => `${CSS}<div class=bg></div><div class=ov></div><div class=in>
-<div class=top><div class=logo>TD <span>بالعربي</span></div><div class=pg>td-arabi.com</div></div>
+<div class=top><div class=pg>td-arabi.com</div></div>
 <div class=c style="margin-top:110px"><div class=big style="font-size:96px">${title}</div><div class=sub>${esc(sub)}</div></div>
 <div class=card style="margin:50px 0 auto">${items.map((t, i) => `<p style="color:#0b1530;font-size:44px;font-weight:800;line-height:1.5;margin:0 0 26px"><span style="color:#0ea5e9">${AR_DIGITS(i + 1)}.</span> ${esc(short(t, 85))}</p>`).join('')}</div>
 <div class=foot>td-arabi.com  |  t.me/TDArabi_News</div></div>`;
@@ -171,9 +171,9 @@ for (const s of picked) {
 }
 const n = picked.length;
 if (KIND === 'pm') { await writeStory(storyHtml(picked[0], 0, 1), '', picked.map(x => ({ url: x.url, title: x.title }))); process.exit(0); }
-const frames = [introHtml(n), ...picked.map((s, i) => storyHtml(s, i, n)), outroHtml];
+const frames = [...picked.map((s, i) => storyHtml(s, i, n)), outroHtml];   // no intro bumper (owner rule, 5 Dec)
 const clips = [];
-const SEG = [KIND === 'midday' ? 3 : 4, ...picked.map(() => 9), 4]; // seconds per card: intro, stories (time to read), outro
+const SEG = [...picked.map(() => 9), 4]; // seconds per card: stories, outro
 for (let i = 0; i < frames.length; i++) {
   const png = path.join(work, `f${i}.png`), clip = path.join(work, `c${i}.mp4`), dur = SEG[i], fr = dur * 30;
   render(frames[i], png);

@@ -2,7 +2,7 @@ name: Generate and publish article
 
 on:
   schedule:
-    - cron: '17 7,10,13,16,19,21 * * *'   # six runs a day: quality over quantity (owner, 5 Dec). Hard ceiling MAX_PER_DAY below.
+    - cron: '17 5,8,11,14,17,20 * * *'   # UTC: 07,10,13,16,19,22 Cairo   # six runs a day: quality over quantity (owner, 5 Dec). Hard ceiling MAX_PER_DAY below.
   workflow_dispatch:
     inputs:
       dry_run:

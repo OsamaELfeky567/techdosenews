@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-05T06:43:07.153Z",
+    "status": "published",
+    "title": "تعليقات إيلون ماسك في اجتماع المساهمين تثير قلق محامي تسلا",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-05T06:29:06.908Z",
     "status": "published",
     "title": "دليل الحصول على سيارة أوسيلوت جوغلار في لعبة جي تي إيه 6",
@@ -527,19 +536,6 @@
       "gate: near-duplicate title of art-1796280255788-8slroo",
       "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1983",
       "thin body 265w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T06:29:05.337Z",
-    "status": "published",
-    "title": "تفاصيل ومراحل إتمام مهمة كاش إنكشنز في لعبة جي تي إيه 6",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "gate: near-duplicate title of art-1796165586837-ks1y5h",
-      "thin body 275w < 280",
-      "thin body 254w < 280",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

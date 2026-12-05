@@ -1,11 +1,56 @@
 {
  "started": "2026-12-05",
+ "updated": "2026-12-05",
  "window_before_days": 7,
  "test": [
   {
+   "path": "/news/citizen-cb1160-63e-watch-announced-7kgdvs/",
+   "old_title": "الإعلان عن ساعة Citizen CB1160-63E اللاسلكية بمواصفات متطورة",
+   "new_title": "Citizen CB1160-63E: مواصفات الساعة اللاسلكية الجديدة",
+   "baseline_7d": {
+    "clicks": 0.0,
+    "impr": 47.0,
+    "ctr": 0.0,
+    "pos": 7.0
+   }
+  },
+  {
+   "path": "/news/gta-6-suspect-claims-to-be-jason-f6iy2m/",
+   "old_title": "رجل يدعي أنه بطل لعبة جي تي إيه 6 خلال سلسلة جرائم",
+   "new_title": "بطل جي تي اي 6: رجل يدعي أنه جيسون في سلسلة جرائم",
+   "baseline_7d": {
+    "clicks": 0.0,
+    "impr": 34.0,
+    "ctr": 0.0,
+    "pos": 6.9
+   }
+  },
+  {
+   "path": "/news/realme-17-ultra-leaks-84eeco/",
+   "old_title": "تسريبات جديدة تكشف مواصفات هاتف ريلمي 17 ألترا القادم",
+   "new_title": "ريلمي 17 ألترا: أبرز التسريبات عن الكاميرا والبطارية",
+   "baseline_7d": {
+    "clicks": 1.0,
+    "impr": 28.0,
+    "ctr": 3.6,
+    "pos": 6.2
+   }
+  },
+  {
+   "path": "/news/samsung-lowers-2027-smartphone-shipment-target-yidok6/",
+   "old_title": "سامسونج تخفض مستهدف شحنات هواتفها الذكية لعام 2027 إلى 210 ملايين وحدة",
+   "new_title": "سامسونج تخفض مستهدف شحنات هواتف 2027 إلى 210 ملايين وحدة",
+   "baseline_7d": {
+    "clicks": 0.0,
+    "impr": 71.0,
+    "ctr": 0.0,
+    "pos": 5.7
+   }
+  },
+  {
    "path": "/news/gta-6-mission-replay-reasons-qfd7nj/",
-   "old_title": "أسباب غياب ميزة إعادة المهام في لعبة GTA 6 وتوجه الشركة المطورة",
-   "new_title": "لماذا لا يمكن إعادة المهام في GTA 6؟ الأسباب والتفسير",
+   "old_title": "لماذا لا يمكن إعادة المهام في GTA 6؟ الأسباب والتفسير",
+   "new_title": "إعادة المهام في جي تي اي 6: لماذا لا توجد هذه الميزة؟",
    "baseline_7d": {
     "clicks": 1.0,
     "impr": 434.0,
@@ -15,13 +60,57 @@
   },
   {
    "path": "/news/gta-6-mandy-actor-reacts-mllk5h/",
-   "old_title": "من هي ماندي في GTA 6؟ الشخصية التي أشعلت الإنترنت ومن أدى صوتها",
-   "new_title": "ماندي في GTA 6: من هي مؤدية الصوت ولماذا أشعلت الإنترنت؟",
+   "old_title": "ماندي في GTA 6: من هي مؤدية الصوت ولماذا أشعلت الإنترنت؟",
+   "new_title": "ماندي جي تي اي 6: من هي مؤدية الصوت ولماذا أشعلت الإنترنت؟",
    "baseline_7d": {
     "clicks": 4.0,
     "impr": 440.0,
     "ctr": 0.9,
     "pos": 7.0
+   }
+  },
+  {
+   "path": "/news/earning-money-from-stealing-cars-in-gta-6-ayl8u7/",
+   "old_title": "دليل اللاعبين لكسب المال من سرقة السيارات في لعبة GTA 6",
+   "new_title": "كسب المال في جي تي اي 6: دليل سرقة السيارات",
+   "baseline_7d": {
+    "clicks": 0.0,
+    "impr": 129.0,
+    "ctr": 0.0,
+    "pos": 6.8
+   }
+  },
+  {
+   "path": "/news/gta-6-furry-rescue-mission-details-v4xvqs/",
+   "old_title": "تفاصيل مهمة لإنقاذ شخصية تعود لمجتمع في لعبة جي تي إيه 6",
+   "new_title": "مهمة إنقاذ الشخصية في جي تي اي 6: التفاصيل والمكافآت",
+   "baseline_7d": {
+    "clicks": 0.0,
+    "impr": 56.0,
+    "ctr": 0.0,
+    "pos": 5.3
+   }
+  },
+  {
+   "path": "/news/gta-6-kitty-litter-lab-locations-guide-16qpkz/",
+   "old_title": "أماكن معامل المخدرات الخفية في لعبة جي تي إيه 6 وطريقة فتحها",
+   "new_title": "أماكن معامل جي تي اي 6 الخفية وطريقة فتحها",
+   "baseline_7d": {
+    "clicks": 1.0,
+    "impr": 159.0,
+    "ctr": 0.6,
+    "pos": 6.4
+   }
+  },
+  {
+   "path": "/news/gta-vi-different-ending-details-75o1vn/",
+   "old_title": "نهاية قراند 6: هل تستبعد روكستار النهايات التقليدية؟",
+   "new_title": "نهايات قراند 6: هل تستبعد روكستار النهايات التقليدية؟",
+   "baseline_7d": {
+    "clicks": 1.0,
+    "impr": 288.0,
+    "ctr": 0.3,
+    "pos": 6.2
    }
   }
  ],

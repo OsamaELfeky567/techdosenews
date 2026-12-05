@@ -1,5 +1,7 @@
 // TD بالعربي tool bots: one Cloudflare Worker serves every tool bot (removebg, ocr, compress, img2pdf, merge, split, qr).
 // Secrets: TOKENS (JSON {key: botToken}), HOOK (webhook path secret). KV: SUBS (prefix tb:)
+import { buildImagePdf } from "./pdf.js";
+
 const TG = "https://api.telegram.org";
 const FOOTER = "\n\n📢 قناة TD بالعربي: https://t.me/TDArabi_News\n🌐 https://td-arabi.com/free-tools/";
 
@@ -93,10 +95,18 @@ async function run(env, key, tok, chat, uid, kind, payload) {
       const o = +r.headers.get("x-orig-size"), n = +r.headers.get("x-new-size");
       const kb = (x) => Math.round(x / 1024) + "KB";
       await sendFile(tok, chat, "document", new Uint8Array(await r.arrayBuffer()), "compressed.jpg", "image/jpeg", `خلصت! ✅ من ${kb(o)} إلى ${kb(n)}` + FOOTER);
-    } else if (key === "img2pdf" || key === "merge") {
+    } else if (key === "img2pdf") {
+      // Built inside the worker: no external service, no cost.
+      const files = []; for (const id of payload) files.push(await download(tok, id));
+      const total = files.reduce((n, f) => n + f.length, 0);
+      if (total > 45 * 1024 * 1024) throw new Error("toolarge");
+      const pdf = await buildImagePdf(files);
+      await sendFile(tok, chat, "document", pdf, "images.pdf", "application/pdf", `خلصت! ✅ ${files.length} صورة في ${files.length} صفحة` + FOOTER);
+      await delS(env, key, uid);
+    } else if (key === "merge") {
       const fields = []; for (const id of payload) fields.push(["files", await download(tok, id)]);
-      const r = await modal(env, key === "merge" ? "merge" : "imgs2pdf", fields);
-      await sendFile(tok, chat, "document", new Uint8Array(await r.arrayBuffer()), key === "merge" ? "merged.pdf" : "images.pdf", "application/pdf", "خلصت! ✅" + FOOTER);
+      const r = await modal(env, "merge", fields);
+      await sendFile(tok, chat, "document", new Uint8Array(await r.arrayBuffer()), "merged.pdf", "application/pdf", "خلصت! ✅" + FOOTER);
       await delS(env, key, uid);
     } else if (key === "split") {
       const r = await modal(env, "split", [["file", await download(tok, payload.file)], ["pages", payload.pages]]);
@@ -109,7 +119,11 @@ async function run(env, key, tok, chat, uid, kind, payload) {
     }
   } catch (e) {
     console.log("run fail", key, e.message);
-    await say(tok, chat, e.message.includes("split") || e.message.includes("400") ? "أرقام الصفحات مش مظبوطة. اكتب مثلاً 1-3 أو 2,5 أو «كل»." : T.fail);
+    const msg = e.message === "img2pdf unsupported" ? "الصور لازم تكون JPG أو PNG. حوّل الصورة لـ JPG وابعت تاني."
+      : e.message === "toolarge" ? "الصور كبيرة أوي مع بعض (أكتر من 45 ميجا). ابعت أقل في المرة."
+      : e.message.includes("split") || e.message.includes("400") ? "أرقام الصفحات مش مظبوطة. اكتب مثلاً 1-3 أو 2,5 أو «كل»."
+      : T.fail;
+    await say(tok, chat, msg);
   }
 }
 
@@ -167,6 +181,15 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url); const parts = url.pathname.split("/").filter(Boolean);
     if (url.pathname === "/health") return J({ ok: true, bots: Object.keys(BOTS) });
+    // Internal self-test for the in-worker PDF builder (guarded by the HOOK secret). No Telegram, no cost.
+    if (req.method === "POST" && parts[0] === "selftest" && parts[1] === env.HOOK) {
+      const form = await req.formData();
+      const files = [];
+      for (const f of form.getAll("files")) if (f && typeof f !== "string") files.push(new Uint8Array(await f.arrayBuffer()));
+      if (!files.length) return new Response("no files", { status: 400 });
+      try { return new Response(await buildImagePdf(files), { headers: { "content-type": "application/pdf" } }); }
+      catch (e) { return new Response("err: " + e.message, { status: 500 }); }
+    }
     if (req.method === "POST" && parts[0] === "h" && parts[2] === env.HOOK) {
       const key = parts[1]; const toks = JSON.parse(env.TOKENS); const tok = toks[key];
       if (!tok || !BOTS[key]) return new Response("no", { status: 404 });

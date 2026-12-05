@@ -23,7 +23,9 @@ async function waitLive() {
 const live = await waitLive();
 if (!live) console.log('WARNING: page not live after wait; skipping Telegram/IndexNow so no dead link is shared');
 
-if (live) {
+if (live && process.env.TG_PER_ARTICLE === '1') {
+  // Per-article Telegram posting is OFF by default (main, 5 Dec): the channel now gets one daily digest
+  // via /tgdigest (see .github/workflows/tg-digest.yml). Set TG_PER_ARTICLE=1 to restore per-article posts.
   // Telegram channel post goes through the worker (bot token lives only there; it posts to our channel only, once per URL)
   try {
     const res = await fetch('https://td-bot.td-arabi.workers.dev/tgpost', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: p.url }) });

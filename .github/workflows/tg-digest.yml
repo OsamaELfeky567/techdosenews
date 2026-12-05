@@ -1,0 +1,38 @@
+name: Telegram daily digest
+
+# One digest per day on @TDArabi_News instead of a post per article (main, 5 Dec 2026).
+# The worker builds it from the day's carousel top 5 stories (/tgdigest), so it runs after the 20:30 carousel.
+
+on:
+  schedule:
+    - cron: '15 18 * * *'   # 21:15 Cairo (EET, UTC+2) — after the 20:30 carousel
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Post the digest (retry until the carousel meta is live)
+        run: |
+          set -u
+          DATE=$(TZ=Africa/Cairo date +%F)
+          echo "digest date: $DATE"
+          for i in $(seq 1 12); do
+            BODY=$(curl -s -m 30 -X POST -H 'Content-Type: application/json' \
+              --data "{\"date\":\"$DATE\"}" \
+              https://td-bot.td-arabi.workers.dev/tgdigest || true)
+            echo "try $i: $BODY"
+            case "$BODY" in
+              *'"ok":true'*) echo "digest posted"; exit 0;;
+            esac
+            case "$BODY" in
+              *'already posted'*) echo "digest already posted today"; exit 0;;
+            esac
+            sleep 300
+          done
+          echo "digest did not post after 12 tries (carousel meta missing or Telegram error) — see output above"
+          exit 1

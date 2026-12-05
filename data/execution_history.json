@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-05T06:29:06.908Z",
+    "status": "published",
+    "title": "دليل الحصول على سيارة أوسيلوت جوغلار في لعبة جي تي إيه 6",
+    "errors": [
+      "thin body 208w < 280",
+      "thin body 273w < 280",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-05T06:01:07.689Z",
     "status": "published",
     "title": "تسريبات غير مؤكدة تكشف أسباب تأخر إنتاج هاتف آيفون 18 الجديد",
@@ -531,18 +542,5 @@
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T06:15:06.990Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 225w < 280",
-      "thin body 273w < 280",
-      "thin body 194w < 280",
-      "thin body 240w < 280",
-      "thin body 269w < 280"
-    ],
-    "provider": ""
   }
 ]

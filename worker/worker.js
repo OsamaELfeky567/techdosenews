@@ -11,7 +11,7 @@ const FOOTER = "\n\n📢 قناة TD بالعربي: https://t.me/TDArabi_News\n
 
 const MSG = {
   welcome:
-    "أهلاً بيك! 👋\nأنا بوت TD بالعربي — أخبار التقنية بالعربي أول بأول من td-arabi.com.\n\n📢 القناة: https://t.me/TDArabi_News\n🌐 الموقع: https://td-arabi.com\n\nوعندنا كمان أدوات مجانية على تيليجرام:\n\n📄 صور → PDF\n@TDArabi_ImgToPDF_Bot\n\n🔤 نص من صورة (OCR عربي)\n@TDArabi_OCR_Bot\n\nعشان تتابع الأخبار وتستخدم الأدوات، انضم للقناة الأول 👇",
+    "أهلاً بيك! 👋\nأنا بوت TD بالعربي — أخبار التقنية بالعربي أول بأول من td-arabi.com.\n\n📢 القناة: https://t.me/TDArabi_News\n🌐 الموقع: https://td-arabi.com\n\nوعندنا كمان أدوات مجانية على تيليجرام:\n\n📄 صور → PDF، دمج PDF، تقسيم PDF، QR كود\n@TDArabi_ImgToPDF_Bot\n\n🔤 نص من صورة (OCR عربي)\n@TDArabi_OCR_Bot\n\nعشان تتابع الأخبار وتستخدم الأدوات، انضم للقناة الأول 👇",
   joinBtn: "📢 انضم للقناة",
   checkBtn: "✅ اشتركت، تحقق",
   notJoined: "لسه مش مشترك في القناة. اشترك وبعدين دوس «✅ اشتركت، تحقق».",

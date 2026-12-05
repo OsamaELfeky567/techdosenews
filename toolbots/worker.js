@@ -4,7 +4,7 @@ import { buildImagePdf } from "./pdf.js";
 import { mergePdfs, splitPdf, makeQrPng } from "./pdfops.js";
 
 const TG = "https://api.telegram.org";
-const FOOTER = "\n\n📢 قناة TD بالعربي: https://t.me/TDArabi_News\n🌐 https://td-arabi.com/free-tools/";
+const FOOTER = "\n\n🛠 أدواتنا المجانية:\n📄 PDF و QR\n@TDArabi_ImgToPDF_Bot\n🔤 نص من صورة\n@TDArabi_OCR_Bot\n📢 https://t.me/TDArabi_News\n🌐 https://td-arabi.com/free-tools/";
 
 const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); };
 const OCR_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
@@ -14,7 +14,7 @@ const BOTS = {
   removebg: { hello: "إزالة خلفية الصور", does: "الأداة دي متوقفة مؤقتاً.", want: "image", down: true },
   ocr: { hello: "تحويل الصورة إلى نص (OCR عربي)", does: "ابعتلي صورة فيها كلام عربي أو إنجليزي وأنا أطلعهولك نص تقدر تنسخه.", want: "image" },
   compress: { hello: "ضغط الصور وتقليل الحجم", does: "الأداة دي متوقفة مؤقتاً.", want: "image", down: true },
-  img2pdf: { hello: "تحويل الصور إلى PDF", does: "ابعتلي صورة أو أكتر (لحد 12) وبعدين دوس زرار «اعمل PDF».", want: "image" },
+  img2pdf: { hello: "أدوات PDF و QR", does: "صور → PDF، دمج ملفات PDF، تقسيم PDF، وQR كود. اختار الأداة من القائمة 👇", want: "image" },
   merge: { hello: "دمج ملفات PDF", does: "ابعتلي ملفين PDF أو أكتر (لحد 10) بالترتيب اللي عايزه، وبعدين دوس زرار «ادمج».", want: "pdf" },
   split: { hello: "تقسيم PDF واستخراج صفحات", does: "ابعتلي ملف PDF وبعدين اكتب أرقام الصفحات اللي عايزها (مثال: 1-3 أو 2,5) أو اكتب «كل» عشان كل صفحة في ملف.", want: "pdf" },
   qr: { hello: "صانع QR كود", does: "ابعتلي أي رابط أو نص وأنا أعملهولك QR كود.", want: "text" },
@@ -28,6 +28,19 @@ const T = {
   working: "شغال… ⏳", fail: "في مشكلة مؤقتة عندنا في الخدمة، مش في ملفك. جرّب تاني بعد شوية 🙏", down: "الأداة دي مش شغالة دلوقتي عندنا. بنصلحها. جرّب باقي الأدوات: https://td-arabi.com/free-tools/",
   wrong: (b) => ({ image: "ابعتلي صورة (Photo أو Document).", pdf: "ابعتلي ملف PDF.", text: "ابعتلي نص أو رابط." }[b.want]),
 };
+
+const MENU = { inline_keyboard: [
+  [{ text: "📄 صور → PDF", callback_data: "mode:pdf" }, { text: "🔗 دمج PDF", callback_data: "mode:merge" }],
+  [{ text: "✂️ تقسيم PDF", callback_data: "mode:split" }, { text: "🔳 QR كود", callback_data: "mode:qr" }],
+  [{ text: "📢 القناة", url: "https://t.me/TDArabi_News" }],
+] };
+const MODE_TEXT = {
+  pdf: "📄 صور → PDF\nابعت الصور (لحد 12) وبعدين دوس «اعمل PDF».",
+  merge: "🔗 دمج PDF\nابعت ملفين PDF أو أكتر بالترتيب (لحد 10)، وبعدين دوس «ادمج».",
+  split: "✂️ تقسيم PDF\nابعت ملف PDF، وبعدين اكتب أرقام الصفحات (مثال: 1-3 أو 2,5) أو «كل».",
+  qr: "🔳 QR كود\nابعت أي رابط أو نص وأنا أعملهولك QR.",
+};
+const OTHER_MENU = { inline_keyboard: [[{ text: "🛠 كل الأدوات", url: "https://t.me/TDArabi_ImgToPDF_Bot" }]] };
 
 // ---- helpers ----
 const J = (o) => new Response(JSON.stringify(o), { headers: { "content-type": "application/json" } });
@@ -131,7 +144,80 @@ async function run(env, key, tok, chat, uid, kind, payload) {
 const imgId = (m) => m.photo?.length ? m.photo[m.photo.length - 1].file_id : /^image\//.test(m.document?.mime_type || "") && !/webp|gif/.test(m.document.mime_type) ? m.document.file_id : null;
 const pdfId = (m) => (m.document?.mime_type === "application/pdf" ? m.document.file_id : null);
 
+// The PDF bot: images->PDF, merge, split and QR behind one menu, no extra bots.
+async function onTool(env, tok, u) {
+  const b = BOTS.img2pdf;
+  if (u.callback_query) {
+    const cb = u.callback_query, chat = cb.message.chat.id, uid = cb.from.id;
+    await tg(tok, "answerCallbackQuery", { callback_query_id: cb.id });
+    if (cb.data === "done") {
+      if (!(await isMember(env, tok, uid))) return say(tok, chat, T.notJoined);
+      await env.SUBS.put(`tb:fb:img2pdf:${uid}`, "1");
+      return say(tok, chat, T.ready(b) + FOOTER, { reply_markup: MENU });
+    }
+    if (cb.data === "menu") return say(tok, chat, T.ready(b), { reply_markup: MENU });
+    if (cb.data.startsWith("mode:")) {
+      if (!(await allowed(env, "img2pdf", tok, uid, chat))) return;
+      const mode = cb.data.slice(5);
+      const st = (await getS(env, "img2pdf", uid)) || {};
+      st.mode = mode; st.files = []; delete st.file;
+      await putS(env, "img2pdf", uid, st);
+      const kb = mode === "merge" ? { inline_keyboard: [[{ text: "ادمج 📎", callback_data: "make" }]] }
+        : mode === "pdf" ? { inline_keyboard: [[{ text: "اعمل PDF 📄", callback_data: "make" }]] } : MENU;
+      return say(tok, chat, MODE_TEXT[mode] + FOOTER, { reply_markup: kb });
+    }
+    if (cb.data === "make") {
+      if (!(await allowed(env, "img2pdf", tok, uid, chat))) return;
+      const st = (await getS(env, "img2pdf", uid)) || {};
+      const mode = st.mode || "pdf", files = st.files || [];
+      if (mode === "merge") {
+        if (files.length < 2) return say(tok, chat, "ابعت ملفين PDF على الأقل.");
+        await delS(env, "img2pdf", uid);
+        return run(env, "merge", tok, chat, uid, "files", files);
+      }
+      if (!files.length) return say(tok, chat, "ابعت الصور الأول.");
+      await delS(env, "img2pdf", uid);
+      return run(env, "img2pdf", tok, chat, uid, "files", files);
+    }
+    return;
+  }
+  const m = u.message; if (!m || m.chat.type !== "private") return;
+  const chat = m.chat.id, uid = m.from.id, text = (m.text || "").trim();
+  await env.SUBS.put(`tb:u:img2pdf:${uid}`, String(Date.now()));
+  if (text.startsWith("/start") || text.startsWith("/help")) {
+    if (await allowed(env, "img2pdf", tok, uid, chat)) await say(tok, chat, T.ready(b) + FOOTER, { reply_markup: MENU });
+    return;
+  }
+  if (!(await allowed(env, "img2pdf", tok, uid, chat))) return;
+  const st = (await getS(env, "img2pdf", uid)) || {};
+  const mode = st.mode || "pdf";
+  if (text) {
+    if (mode === "qr") { await delS(env, "img2pdf", uid); return run(env, "qr", tok, chat, uid, "text", text); }
+    if (mode === "split" && st.file) { const f = st.file; await delS(env, "img2pdf", uid); return run(env, "split", tok, chat, uid, "split", { file: f, pages: text }); }
+    return say(tok, chat, "اختار الأداة الأول من القائمة 👇", { reply_markup: MENU });
+  }
+  if (mode === "merge") {
+    const id = pdfId(m); if (!id) return say(tok, chat, "ابعت ملفات PDF (Document).");
+    st.files = st.files || [];
+    if (st.files.length >= 10) return say(tok, chat, "وصلت للحد الأقصى (10). دوس «ادمج».");
+    st.files.push(id); await putS(env, "img2pdf", uid, st);
+    return say(tok, chat, `استلمت ${st.files.length} ملف ✅\nابعت تاني أو دوس «ادمج».`, { reply_markup: { inline_keyboard: [[{ text: "ادمج 📎", callback_data: "make" }]] } });
+  }
+  if (mode === "split") {
+    const id = pdfId(m); if (!id) return say(tok, chat, "ابعت ملف PDF (Document).");
+    st.file = id; st.files = []; await putS(env, "img2pdf", uid, st);
+    return say(tok, chat, "استلمت الملف ✅\nاكتب أرقام الصفحات (مثال: 1-3 أو 2,5) أو «كل» لكل صفحة في ملف.");
+  }
+  if (mode === "qr") return say(tok, chat, "ابعت أي رابط أو نص وأنا أعملهولك QR.");
+  const id = imgId(m); if (!id) return say(tok, chat, "ابعت صور (Photo أو Document).");
+  st.files = st.files || [];
+  if (st.files.length >= 12) return say(tok, chat, "وصلت للحد الأقصى (12). دوس «اعمل PDF».");
+  st.files.push(id); await putS(env, "img2pdf", uid, st);
+  return say(tok, chat, `استلمت ${st.files.length} صورة ✅\nابعت تاني أو دوس «اعمل PDF».`, { reply_markup: { inline_keyboard: [[{ text: "اعمل PDF 📄", callback_data: "make" }]] } });
+}
+
 async function onUpdate(env, key, tok, u) {
+  if (key === "img2pdf") return onTool(env, tok, u);
   const b = BOTS[key];
   if (u.callback_query) {
     const cb = u.callback_query, chat = cb.message.chat.id, uid = cb.from.id;
@@ -154,7 +240,7 @@ async function onUpdate(env, key, tok, u) {
   const chat = m.chat.id, uid = m.from.id, text = (m.text || "").trim();
   await env.SUBS.put(`tb:u:${key}:${uid}`, String(Date.now()));
   if (text.startsWith("/start") || text.startsWith("/help")) {
-    if (await allowed(env, key, tok, uid, chat)) await say(tok, chat, T.ready(b) + FOOTER);
+    if (await allowed(env, key, tok, uid, chat)) await say(tok, chat, T.ready(b) + FOOTER, { reply_markup: OTHER_MENU });
     return;
   }
   if (!(await allowed(env, key, tok, uid, chat))) return;

@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-05T13:15:07.018Z",
+    "status": "no_candidates",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-05T12:57:05.863Z",
     "status": "published",
     "title": "يوتيوب يطلق أدوات جديدة لحماية الفنانين من محتوى الذكاء الاصطناعي",
@@ -524,15 +531,5 @@
     "title": "مطورون يكشفون أسباب تميز لعبة جي تي إيه 6 وأهمية الابتكار التقني فيها",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T13:01:06.042Z",
-    "status": "published",
-    "title": "سوني تفتح باب الطلب المسبق على أجهزة بلايستيشن 5 المجددة لمواجهة نقص المخزون",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

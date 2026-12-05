@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-05T04:15:12.122Z",
+    "status": "published",
+    "title": "تسريبات غير مؤكدة حول الإيرادات السنوية لشركة أوبن إيه آي",
+    "errors": [
+      "thin body 236w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-05T03:43:05.676Z",
     "status": "published",
     "title": "مقارنة بين هاتفي سامسونج جالاكسي إس 26 بلس وإس 26 إف إي",
@@ -548,18 +557,5 @@
       "thin body 176w < 280"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-04T03:57:07.570Z",
-    "status": "published",
-    "title": "إطلاق هاتف نوبيا إس 3 الاقتصادي بمزايا لمتابعة الأطفال",
-    "errors": [
-      "thin body 279w < 280",
-      "thin body 247w < 280",
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2307",
-      "thin body 274w < 280",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

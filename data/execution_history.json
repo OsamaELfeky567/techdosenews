@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-05T07:15:05.820Z",
+    "status": "published",
+    "title": "اختبار واقعي لمدى خمس سيارات كهربائية بشحنة واحدة",
+    "errors": [
+      "thin body 279w < 280",
+      "thin body 229w < 280",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin body 252w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-05T06:43:07.153Z",
     "status": "published",
     "title": "تعليقات إيلون ماسك في اجتماع المساهمين تثير قلق محامي تسلا",
@@ -524,18 +536,6 @@
     "errors": [
       "thin body 266w < 280",
       "gate: near-duplicate title of art-1796280255788-8slroo"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T06:57:05.498Z",
-    "status": "published",
-    "title": "أبل تعلن عن الفوائز في جوائز متجر التطبيقات لعام ألفين وستة وعشرين",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gate: near-duplicate title of art-1796280255788-8slroo",
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1983",
-      "thin body 265w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

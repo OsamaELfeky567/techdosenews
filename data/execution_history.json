@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-05T12:01:06.350Z",
+    "status": "published",
+    "title": "جوجل توفر ميزة جديدة لهواتف شاومي الذكية",
+    "errors": [
+      "thin body 249w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-05T11:57:07.009Z",
     "status": "published",
     "title": "تحذير عاجل من واتساب لمستخدمي آيفون لتفادي ثغرات الاختراق",
@@ -526,15 +536,5 @@
       "thin body 274w < 280"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-04T11:57:05.602Z",
-    "status": "published",
-    "title": "تسلا تحصل على موافقة جزئية في الصين لنظام مساعدة السائق المتقدم",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

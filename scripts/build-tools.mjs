@@ -85,7 +85,7 @@ const jsonLd = o => `<script type="application/ld+json">${JSON.stringify(o).repl
 const write = (rel, c) => { fs.mkdirSync(rel.split('/').slice(0, -1).join('/') || '.', { recursive: true }); fs.writeFileSync(rel, c, 'utf8'); };
 const ads = (second) => adSlot('728x90', 'td-ad-d') + adSlot(second ? '300x250' : '320x50', 'td-ad-m');
 
-function page({ active, path, title, desc, h1, body, ld }) {
+function page({ active, path, title, desc, h1, body, ld, robots }) {
   const url = BASE + path;
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -93,7 +93,7 @@ function page({ active, path, title, desc, h1, body, ld }) {
 ${HEAD_COMMON}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="${robots || 'index,follow,max-image-preview:large'}">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="ar" href="${url}">
 <meta property="og:locale" content="ar_AR"><meta property="og:type" content="website"><meta property="og:site_name" content="TD بالعربي">
@@ -153,7 +153,7 @@ ${ads(true)}
 ${others.length ? `<h2>أدوات أخرى قد تهمك</h2><div class="ft-tools">${others.map(o => `<a class="ft-tool" href="/free-tools/${o.slug}/"><b>${esc(o.name)}</b><span>${esc(o.blurb)}</span></a>`).join('')}</div>` : ''}
 <script src="${t.script}" defer></script>`;
   write(`free-tools/${t.slug}/index.html`, page({
-    active: t.slug, path: `/free-tools/${t.slug}/`, title: t.title, desc: t.desc, h1: t.h1, body,
+    active: t.slug, path: `/free-tools/${t.slug}/`, title: t.title, desc: t.desc, h1: t.h1, body, robots: t.hidden ? 'noindex,follow' : 'index,follow,max-image-preview:large',
     ld: [
       { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: t.h1, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', inLanguage: 'ar', url: `${BASE}/free-tools/${t.slug}/`, description: t.desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },

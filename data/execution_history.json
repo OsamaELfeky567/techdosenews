@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-05T19:57:05.986Z",
+    "status": "trend_desk_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-05T19:29:08.206Z",
     "status": "published",
     "title": "كشف ثغرات في تشفرات الإنترنت وتحديثات أمنية عاجلة من شركات التقنية",
@@ -511,15 +518,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-04T19:01:07.940Z",
-    "status": "published",
-    "title": "تسريبات وتوقعات حول موعد إصدار لعبة GTA 6 على منصات الحاسب الشخصي",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

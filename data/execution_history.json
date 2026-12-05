@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-05T07:29:06.920Z",
+    "status": "published",
+    "title": "خطط شركة بي واي دي الصينية للتوسع وصناعة السيارات الكهربائية في أوروبا",
+    "errors": [
+      "thin body 187w < 280",
+      "thin body 226w < 280",
+      "thin body 260w < 280",
+      "thin body 278w < 280",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-05T07:15:05.820Z",
     "status": "published",
     "title": "اختبار واقعي لمدى خمس سيارات كهربائية بشحنة واحدة",
@@ -528,15 +541,5 @@
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-04T07:29:11.109Z",
-    "status": "published",
-    "title": "تسريبات غير مؤكدة حول عدم طرح هاتف شاومي ثمانية عشر في الهند",
-    "errors": [
-      "thin body 266w < 280",
-      "gate: near-duplicate title of art-1796280255788-8slroo"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

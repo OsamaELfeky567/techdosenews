@@ -1,6 +1,7 @@
 // TD بالعربي tool bots: one Cloudflare Worker serves every tool bot (removebg, ocr, compress, img2pdf, merge, split, qr).
 // Secrets: TOKENS (JSON {key: botToken}), HOOK (webhook path secret). KV: SUBS (prefix tb:)
 import { buildImagePdf } from "./pdf.js";
+import { mergePdfs, splitPdf, makeQrPng } from "./pdfops.js";
 
 const TG = "https://api.telegram.org";
 const FOOTER = "\n\n📢 قناة TD بالعربي: https://t.me/TDArabi_News\n🌐 https://td-arabi.com/free-tools/";
@@ -47,13 +48,6 @@ async function download(tok, fileId) {
   const p = f?.result?.file_path; if (!p) throw new Error("nofile");
   const r = await fetch(`${TG}/file/bot${tok}/${p}`); if (!r.ok) throw new Error("dl");
   const b = new Uint8Array(await r.arrayBuffer()); if (b.length > 15 * 1024 * 1024) throw new Error("big"); return b;
-}
-async function modal(env, name, fields) {
-  const f = new FormData();
-  for (const [k, v] of fields) f.append(k, v instanceof Uint8Array ? new Blob([v]) : v, v instanceof Uint8Array ? (k === "file" || k === "files" ? "f.bin" : k) : undefined);
-  const r = await fetch(`${env.MODAL}-${name}.us-east.modal.run`, { method: "POST", body: f });
-  if (!r.ok) throw new Error(`modal ${name} ${r.status}`);
-  return r;
 }
 async function quota(env, key, uid) {
   const k = `tb:q:${key}:${new Date().toISOString().slice(0, 10)}:${uid}`;
@@ -108,24 +102,25 @@ async function run(env, key, tok, chat, uid, kind, payload) {
       await sendFile(tok, chat, "document", pdf, "images.pdf", "application/pdf", `خلصت! ✅ ${files.length} صورة في ${files.length} صفحة` + FOOTER);
       await delS(env, key, uid);
     } else if (key === "merge") {
-      const fields = []; for (const id of payload) fields.push(["files", await download(tok, id)]);
-      const r = await modal(env, "merge", fields);
-      await sendFile(tok, chat, "document", new Uint8Array(await r.arrayBuffer()), "merged.pdf", "application/pdf", "خلصت! ✅" + FOOTER);
+      const files = []; for (const id of payload) files.push(await download(tok, id));
+      const merged = await mergePdfs(files);
+      await sendFile(tok, chat, "document", merged, "merged.pdf", "application/pdf", `خلصت! ✅ ${files.length} ملف في PDF واحد` + FOOTER);
       await delS(env, key, uid);
     } else if (key === "split") {
-      const r = await modal(env, "split", [["file", await download(tok, payload.file)], ["pages", payload.pages]]);
-      const zip = (r.headers.get("content-type") || "").includes("zip");
-      await sendFile(tok, chat, "document", new Uint8Array(await r.arrayBuffer()), zip ? "pages.zip" : "pages.pdf", zip ? "application/zip" : "application/pdf", "خلصت! ✅" + FOOTER);
+      const r = await splitPdf(await download(tok, payload.file), payload.pages);
+      if (r.mode === "zip") await sendFile(tok, chat, "document", r.data, "pages.zip", "application/zip", `خلصت! ✅ ${r.count} صفحة، كل صفحة في ملف (الأصل ${r.total})` + FOOTER);
+      else await sendFile(tok, chat, "document", r.data, "pages.pdf", "application/pdf", `خلصت! ✅ ${r.count} صفحة من ${r.total}` + FOOTER);
       await delS(env, key, uid);
     } else if (key === "qr") {
-      const r = await modal(env, "qr", [["text", payload]]);
-      await sendFile(tok, chat, "photo", new Uint8Array(await r.arrayBuffer()), "qr.png", "image/png", "QR كود جاهز ✅" + FOOTER);
+      const png = await makeQrPng(payload);
+      await sendFile(tok, chat, "photo", png, "qr.png", "image/png", "QR كود جاهز ✅" + FOOTER);
     }
   } catch (e) {
     console.log("run fail", key, e.message);
     const msg = e.message === "img2pdf unsupported" ? "الصور لازم تكون JPG أو PNG. حوّل الصورة لـ JPG وابعت تاني."
       : e.message === "toolarge" ? "الصور كبيرة أوي مع بعض (أكتر من 45 ميجا). ابعت أقل في المرة."
-      : e.message.includes("split") || e.message.includes("400") ? "أرقام الصفحات مش مظبوطة. اكتب مثلاً 1-3 أو 2,5 أو «كل»."
+      : e.message === "qrlong" ? "النص طويل على QR. قصّره شوية."
+      : e.message === "pages" || e.message.includes("split") || e.message.includes("400") ? "أرقام الصفحات مش مظبوطة. اكتب مثلاً 1-3 أو 2,5 أو «كل»."
       : T.fail;
     await say(tok, chat, msg);
   }
@@ -185,6 +180,33 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url); const parts = url.pathname.split("/").filter(Boolean);
     if (url.pathname === "/health") return J({ ok: true, bots: Object.keys(BOTS) });
+    if (req.method === "POST" && parts[0] === "mergeprobe" && parts[1] === env.HOOK) {
+      const form = await req.formData();
+      const files = [];
+      for (const f of form.getAll("files")) if (f && typeof f !== "string") files.push(new Uint8Array(await f.arrayBuffer()));
+      if (files.length < 2) return new Response("need 2+", { status: 400 });
+      const t0 = Date.now();
+      try { const out = await mergePdfs(files); return new Response(out, { headers: { "content-type": "application/pdf", "x-in": String(files.length), "x-ms": String(Date.now() - t0) } }); }
+      catch (e) { return new Response("err: " + e.message, { status: 500 }); }
+    }
+    if (req.method === "POST" && parts[0] === "splitprobe" && parts[1] === env.HOOK) {
+      const form = await req.formData();
+      const f = form.get("file"), spec = form.get("pages") || "all";
+      if (!f || typeof f === "string") return new Response("no file", { status: 400 });
+      const t0 = Date.now();
+      try {
+        const r = await splitPdf(new Uint8Array(await f.arrayBuffer()), String(spec));
+        return new Response(r.data, { headers: { "content-type": r.mode === "zip" ? "application/zip" : "application/pdf", "x-count": String(r.count), "x-total": String(r.total), "x-mode": r.mode, "x-ms": String(Date.now() - t0) } });
+      } catch (e) { return new Response("err: " + e.message, { status: 500 }); }
+    }
+    if (req.method === "POST" && parts[0] === "qrprobe" && parts[1] === env.HOOK) {
+      const form = await req.formData();
+      const text = String(form.get("text") || "");
+      if (!text) return new Response("no text", { status: 400 });
+      const t0 = Date.now();
+      const png = await makeQrPng(text);
+      return new Response(png, { headers: { "content-type": "image/png", "x-ms": String(Date.now() - t0), "x-size": String(png.length) } });
+    }
     // OCR probe (guarded by the HOOK secret): try a Workers AI vision model on a real image.
     if (req.method === "POST" && parts[0] === "ocrprobe" && parts[1] === env.HOOK) {
       const form = await req.formData();

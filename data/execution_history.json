@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-05T09:46:50.041Z",
+    "status": "published",
+    "title": "عرض مالي ضخم لطالب من معهد الهندسة بمرتب سنوي غير مسبوق",
+    "errors": [
+      "thin body 240w < 280",
+      "thin body 235w < 280",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-05T09:43:07.471Z",
     "status": "published",
     "title": "هاتف أوبو فايند إكس 10 يحصل على خلون لون جديد في المملكة المتحدة الأسبوع القادم",
@@ -532,15 +543,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T09:57:07.936Z",
-    "status": "published",
-    "title": "ميتا توسع سياسات الإفصاح عن المحتوى المولد بالذكاء الاصطناعي عبر منصاتها",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

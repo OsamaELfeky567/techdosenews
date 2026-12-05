@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-05T03:29:06.680Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-05T03:01:05.171Z",
     "status": "published",
     "title": "كومودور تطلق خدمة اتصالات وتبدأ شحن هاتفها الذكي الصدفي الجديد",
@@ -549,14 +556,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-04T03:15:06.288Z",
-    "status": "published",
-    "title": "دليل اختيار وحدة التخزين المناسبة للألعاب والتصوير والاستخدام اليومي",
-    "errors": [
-      "thin body 263w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

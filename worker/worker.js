@@ -37,6 +37,16 @@ async function tg(env, method, payload, isForm) {
 const sendMsg = (env, chat, text, extra = {}) =>
   tg(env, "sendMessage", { chat_id: chat, text, disable_web_page_preview: true, ...extra });
 
+// Telegram rejects the whole message when HTML does not parse, so a caption is only ever built
+// from whole lines (never sliced inside a tag or an entity), and anything that still fails is resent as plain text.
+const plainOf = (t) => String(t).replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+const capText = (head, lines, tail, limit) => {
+  const full = (ls) => head + "\n\n" + ls.join("\n") + "\n\n" + tail;
+  const out = [];
+  for (const line of lines) { if (full([...out, line]).length > limit) break; out.push(line); }
+  return full(out);
+};
+
 async function isMember(env, userId) {
   try {
     const r = await tg(env, "getChatMember", { chat_id: env.CHANNEL, user_id: userId });
@@ -403,7 +413,8 @@ async function handleTgDigest(env, req) {
   const items = (meta.stories || []).slice(0, 5);
   if (items.length < 3) return json({ ok: false, error: "too few stories" }, 422);
   const text = `<b>🗞 أهم ${items.length} أخبار التقنية اليوم</b>\n\n` + items.map((s, i) => `${i + 1}. <a href="${s.url}">${esc(s.title)}</a>`).join("\n\n") + `\n\n🌐 ${env.SITE}`;
-  const r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_web_page_preview: true });
+  let r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_web_page_preview: true });
+  if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_web_page_preview: true });
   if (!r?.ok) return json({ ok: false, error: "telegram error", detail: r?.description }, 502);
   await env.SUBS.put(key, String(r.result?.message_id || 1), { expirationTtl: 172800 });
   return json({ ok: true, message_id: r.result?.message_id });
@@ -562,8 +573,12 @@ async function handleVideoPost(env, req) {
   if (cfg.tg && !res.tg) {
     try {
       const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      const cap = "<b>🎧 نشرة التقنية المسائية</b>\n\n" + (meta.stories || []).map((s, i) => `${i + 1}. <a href="${s.url}">${esc(s.title)}</a>`).join("\n").slice(0, 700) + "\n\n🌐 " + env.SITE + "\n\nMusic: \"News Intro\" by \"Wavelayers\" Licensed free through RouteNote Licensing";
-      const r = await tg(env, "sendVideo", { chat_id: env.CHANNEL, video: mediaUrl, caption: cap.slice(0, 1024), parse_mode: "HTML", supports_streaming: true });
+      const capHead = "<b>🎧 نشرة التقنية المسائية</b>";
+      const capTail = "🌐 " + env.SITE + "\n\nMusic: \"News Intro\" by \"Wavelayers\" Licensed free through RouteNote Licensing";
+      const capLines = (meta.stories || []).map((s, i) => `${i + 1}. <a href="${esc(s.url)}">${esc(s.title)}</a>`);
+      const cap = capText(capHead, capLines, capTail, 1024);
+      let r = await tg(env, "sendVideo", { chat_id: env.CHANNEL, video: mediaUrl, caption: cap, parse_mode: "HTML", supports_streaming: true });
+      if (!r?.ok) r = await tg(env, "sendVideo", { chat_id: env.CHANNEL, video: mediaUrl, caption: plainOf(cap).slice(0, 1024), supports_streaming: true });
       if (r?.ok) res.tg = r.result?.message_id || 1; else res.tg_error = r?.description || "tg";
     } catch (e) { res.tg_error = String(e.message).slice(0, 150); }
     await save();
@@ -606,6 +621,7 @@ async function handleTgPost(env, req) {
   const text = `<b>${esc(title)}</b>\n\n${esc(desc.slice(0, 220))}\n\n🔗 ${link}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: ${env.SITE}`;
   let r = img && !/og-image\.png$/.test(img) ? await tg(env, "sendPhoto", { chat_id: env.CHANNEL, photo: img, caption: text, parse_mode: "HTML", disable_notification: true }) : null;
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_notification: true });
+  if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_notification: true });
   if (!r?.ok) return json({ ok: false, error: "telegram error", detail: r?.description }, 502);
   await env.SUBS.put(key, String(r.result?.message_id || 1), { expirationTtl: 60 * 60 * 24 * 90 });
   return json({ ok: true, message_id: r.result?.message_id });

@@ -16,3 +16,7 @@ IG_USER_ID = "17841414476167218"
 
 [triggers]
 crons = ["*/14 * * * *"]
+
+[[services]]
+binding = "JOINS"
+service = "td-joins"

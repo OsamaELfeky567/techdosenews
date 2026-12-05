@@ -5,6 +5,7 @@
 // KV binding: SUBS (subscriber ids + per-user daily counters)
 
 const TG = "https://api.telegram.org";
+const JOINS_URL = "https://td-joins.td-arabi.workers.dev/h/ibjtccmo43iv"; // join counter for the channel
 const DEAPI = "https://api.deapi.ai";
 
 const FOOTER = "\n\n📢 قناة TD بالعربي: https://t.me/TDArabi_News\n🌐 أخبار التقنية: https://td-arabi.com";
@@ -763,7 +764,11 @@ export default {
     const url = new URL(req.url);
     if (req.method === "POST" && url.pathname === `/tg/${env.WEBHOOK_PATH}`) {
       const update = await req.json().catch(() => null);
-      if (update) ctx.waitUntil(handleUpdate(env, update));
+      if (update) {
+        // Channel joins are counted by the td-joins worker; this bot owns messages, /start and photos.
+        if (update.chat_member) ctx.waitUntil(env.JOINS.fetch(JOINS_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(update) }).catch(() => {}));
+        ctx.waitUntil(handleUpdate(env, update));
+      }
       return json({ ok: true });
     }
     if (req.method === "POST" && url.pathname === `/broadcast/${env.BROADCAST_SECRET}`)

@@ -21,6 +21,8 @@ const TREND_GEOS = ['EG', 'SA', 'AE', 'KW', 'QA', 'JO', 'MA', 'US', 'GB', 'CA', 
 const BASE = 'https://td-arabi.com';
 const GEMINI_MODELS = (E.GEMINI_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash').split(',').map(s => s.trim()).filter(Boolean);
 const GROQ_MODEL = E.GROQ_MODEL || 'openai/gpt-oss-120b';
+const KW = rj('data/keywords.json', []).map(k => (typeof k === 'string' ? k : (k && k.q) || '')).filter(Boolean).map(s => String(s).toLowerCase());
+const KW_BOOST = +(E.KW_BOOST || 30);   // a story that matches a real search query outranks a fresher one
 const INDEX = 'data/articles/index.json';
 const UA = 'Mozilla/5.0 (compatible; TDArabiBot/2.0; +https://td-arabi.com)';
 
@@ -89,7 +91,8 @@ const SYSTEM = `أنت محرر أخبار تقنية عربي محترف في �
 - بنية المقال بالترتيب: (1) ماذا حدث في فقرة افتتاحية واضحة، (2) لماذا يهم القارئ العربي (استنتاج مبني فقط على وقائع المصدر، بدون اختلاق تأثير على مصر أو الأسواق العربية)، (3) أبرز النقاط في قائمة <ul>، (4) ما الذي لم يتأكد بعد أو ما الخطوة التالية.
 - إن كان الخبر تسريبا أو إشاعة أو معلومات غير رسمية: ضع is_rumor=true، واستخدم صياغة مثل "بحسب تسريبات" و"غير مؤكد رسميا"، ولا تذكر أي مواصفة مسربة كحقيقة، وضع كلمة "تسريبات" أو "غير مؤكد" في العنوان.
 - لا تقدم رأيا ولا توقعات من عندك. إن لم يضف الخبر معلومة جديدة ذات قيمة للقارئ ضع is_duplicate=true.
-- طول المقال إلزامي: لا يقل أبداً عن 300 كلمة ولا يزيد عن 450 كلمة. هذا أهم شرط؛ راجع عدد الكلمات قبل الرد. بصيغة HTML بسيطة فقط: <p> و <h2> و <ul><li> و <strong>. أضف من 2 إلى 3 عناوين فرعية <h2> قصيرة وواضحة داخل المقال (إلزامي)، وكل فقرة من 2 إلى 4 جمل. اختم المقال بجملة كاملة تنتهي بنقطة. بدون <h1> وبدون روابط وبدون صور.
+- طول المقال إلزامي: لا يقل أبداً عن 650 كلمة ولا يزيد عن 950 كلمة. هذا أهم شرط؛ راجع عدد الكلمات قبل الرد. بصيغة HTML بسيطة فقط: <p> و <h2> و <ul><li> و <strong>. أضف من 3 إلى 5 عناوين فرعية <h2> قصيرة وواضحة داخل المقال (إلزامي)، وكل فقرة من 3 إلى 5 جمل. اختم المقال بجملة كاملة تنتهي بنقطة. بدون <h1> وبدون روابط وبدون صور.
+- اكتب للقارئ الذي وصل من بحث جوجل: أول فقرة تجيب على السؤال الأساسي مباشرة في جملتين، ثم التفاصيل، ثم خطوة عملية واحدة واضحة يفعلها القارئ إن كانت المعلومة تسمح. لا حشو ولا تكرار ولا جمل إنشائية.
 - إن كان الخبر نفسه منشورا سابقا في قائمة العناوين المعطاة، ضع is_duplicate=true.
 - الرد JSON فقط بدون أي نص آخر.`;
 
@@ -110,7 +113,7 @@ async function callGemini(model, sys, user) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': E.GEMINI_API_KEY },
-    body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: user }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.4, maxOutputTokens: 4096 } }),
+    body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: user }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.4, maxOutputTokens: 8192 } }),
   });
   if (!r.ok) throw new Error('gemini ' + model + ' HTTP ' + r.status + ' ' + (await r.text()).slice(0, 160));
   const j = await r.json();
@@ -122,7 +125,7 @@ async function callGroq(sys, user) {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + E.GROQ_API_KEY },
-    body: JSON.stringify({ model: GROQ_MODEL, temperature: 0.4, max_tokens: 4096, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] }),
+    body: JSON.stringify({ model: GROQ_MODEL, temperature: 0.4, max_tokens: 8192, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] }),
   });
   if (!r.ok) throw new Error('groq HTTP ' + r.status + ' ' + (await r.text()).slice(0, 160));
   const j = await r.json();
@@ -151,7 +154,7 @@ async function generate(c, recentTitles, cats, errors) {
 // One expansion retry when a draft body lands under the word floor: same providers, asks the model to
 // lengthen the same article to 320-450 words using only the source text. Returns a new body or null.
 async function expandBody(c, body, errors) {
-  const user = `المصدر: ${c.sourceName}\nنص المصدر الأصلي:\n${c.fullText}\n\nمسودة المقال الحالية (أقصر من الحد المطلوب):\n${body}\n\nأعد كتابة المقال ليصبح بين 320 و 450 كلمة مع الالتزام بكل القواعد السابقة: لا معلومة أو رقم أو اسم خارج نص المصدر، نفس البنية المطلوبة، واذكر اسم المصدر في الفقرة الأخيرة.\nالرد JSON فقط بهذا الشكل: {"body":"<p>..</p>"}`;
+  const user = `المصدر: ${c.sourceName}\nنص المصدر الأصلي:\n${c.fullText}\n\nمسودة المقال الحالية (أقصر من الحد المطلوب):\n${body}\n\nأعد كتابة المقال ليصبح بين 650 و 950 كلمة مع الالتزام بكل القواعد السابقة: لا معلومة أو رقم أو اسم خارج نص المصدر، نفس البنية المطلوبة، واذكر اسم المصدر في الفقرة الأخيرة.\nالرد JSON فقط بهذا الشكل: {"body":"<p>..</p>"}`;
   const tries = [];
   if (E.GEMINI_API_KEY) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
   if (E.GROQ_API_KEY) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
@@ -351,6 +354,8 @@ async function main() {
     if ([...recentSrcTitles, ...recentTitles].some(t => jaccard(t, it.title) > 0.55)) continue;
     if (!TREND_DESK && it.text.length < 120) continue;
     cands.push({ ...it, tracked, gaming: !!s.gaming_only, sourceId: s.id, sourceName: s.name, trust: s.trust_score || 50, ageH, score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) });
+    const kwHit = KW.find(k => k.length > 3 && hay.includes(k));
+    if (kwHit) { const last = cands[cands.length - 1]; last.kw = kwHit; last.score += KW_BOOST; }
   }
   const hn = await hnFront();
   for (const c of cands) { const t = trendScore(c, pool, hn); c.trend = t.score; c.trendSources = t.sources; c.hnPoints = t.hn; c.score += t.score; if (c.tracked) { c.trend += TRACKED_BOOST; c.score += TRACKED_BOOST; } }

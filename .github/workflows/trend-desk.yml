@@ -2,7 +2,7 @@ name: Trend desk (Google Trends, hourly)
 
 on:
   schedule:
-    - cron: '41 * * * *'      # hourly; Google Trends niche stories, max 12/day, quiet 00-07 Cairo
+    - cron: '41 8,12,16,20 * * *'   # four trend runs a day instead of hourly (quality over quantity, 5 Dec)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -32,6 +32,8 @@ jobs:
 
       - name: Generate article
         env:
+          TREND_DESK_MAX: '4'
+          MIN_WORDS: '650'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}

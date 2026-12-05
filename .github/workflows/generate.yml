@@ -2,7 +2,7 @@ name: Generate and publish article
 
 on:
   schedule:
-    - cron: '17,47 * * * *'      # every 30 min; caps: 30 base, 40 max per day, trend desk up to 12 more per day via trend-desk.yml
+    - cron: '17 7,10,13,16,19,21 * * *'   # six runs a day: quality over quantity (owner, 5 Dec). Hard ceiling MAX_PER_DAY below.
   workflow_dispatch:
     inputs:
       dry_run:
@@ -39,6 +39,9 @@ jobs:
 
       - name: Generate article
         env:
+          MAX_PER_DAY: '10'
+          BASE_PER_DAY: '8'
+          MIN_WORDS: '650'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}

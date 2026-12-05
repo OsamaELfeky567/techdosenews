@@ -1,6 +1,22 @@
 {
- "remove-background": {"user": "TDArabi_RemoveBG_Bot", "name": "بوت إزالة خلفية الصور"},
- "arabic-ocr": {"user": "TDArabi_OCR_Bot", "name": "بوت تحويل الصورة إلى نص (OCR عربي)"},
- "compress-image": {"user": "TDArabi_Compress_Bot", "name": "بوت ضغط الصور"},
- "images-to-pdf": {"user": "TDArabi_ImgToPDF_Bot", "name": "بوت تحويل الصور إلى PDF"}
+ "images-to-pdf": {
+  "user": "TDArabi_ImgToPDF_Bot",
+  "name": "بوت تحويل الصور إلى PDF"
+ },
+ "merge-pdf": {
+  "user": "TDArabi_ImgToPDF_Bot",
+  "name": "بوت دمج ملفات PDF"
+ },
+ "split-pdf": {
+  "user": "TDArabi_ImgToPDF_Bot",
+  "name": "بوت تقسيم صفحات PDF"
+ },
+ "qr-generator": {
+  "user": "TDArabi_ImgToPDF_Bot",
+  "name": "بوت مولد رمز QR"
+ },
+ "arabic-ocr": {
+  "user": "TDArabi_OCR_Bot",
+  "name": "بوت استخراج النص من الصور (OCR عربي)"
+ }
 }

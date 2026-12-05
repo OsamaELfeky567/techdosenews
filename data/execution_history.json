@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-05T19:29:08.206Z",
+    "status": "published",
+    "title": "كشف ثغرات في تشفرات الإنترنت وتحديثات أمنية عاجلة من شركات التقنية",
+    "errors": [
+      "thin body 262w < 280"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-05T18:57:07.432Z",
     "status": "no_article_passed",
     "title": "",
@@ -512,21 +521,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-04T18:29:06.933Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 264w < 280"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-05T18:57:57.027Z",
-    "status": "trend_desk_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

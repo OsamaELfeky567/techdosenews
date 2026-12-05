@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-05T13:59:43.118Z",
+    "status": "no_candidates",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-05T13:15:07.018Z",
     "status": "no_candidates",
     "title": "",
@@ -523,13 +530,6 @@
     "errors": [
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T13:43:07.566Z",
-    "status": "published",
-    "title": "مطورون يكشفون أسباب تميز لعبة جي تي إيه 6 وأهمية الابتكار التقني فيها",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

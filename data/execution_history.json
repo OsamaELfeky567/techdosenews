@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-05T09:29:05.079Z",
+    "status": "published",
+    "title": "عرض أول فيلم سينمائي طويل تم إنتاجه بالكامل عبر تقنيات الذكاء الاصطناعي",
+    "errors": [
+      "thin body 241w < 280",
+      "thin body 279w < 280",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-05T09:01:07.665Z",
     "status": "no_article_passed",
     "title": "",
@@ -534,14 +546,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-04T08:47:13.329Z",
-    "status": "published",
-    "title": "أوبن إيه آي تتخلف عن أهدافها الداخلية لزيادة الإيرادات وسط تراجع الأسهم",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-05T17:14:35.625Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 271w < 280"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-05T16:57:07.809Z",
     "status": "published",
     "title": "كيفية تشغيل لعبة أپكس ليجيندز على أجهزة كروم بوك عبر التخزين السحابي",
@@ -509,20 +518,6 @@
     "errors": [
       "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 98"
     ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-04T16:57:07.123Z",
-    "status": "trend_desk_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-05T16:58:45.941Z",
-    "status": "no_candidates",
-    "title": "",
-    "errors": [],
     "provider": ""
   }
 ]

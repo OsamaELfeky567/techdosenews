@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-05T04:29:04.464Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-05T04:15:12.122Z",
     "status": "published",
     "title": "تسريبات غير مؤكدة حول الإيرادات السنوية لشركة أوبن إيه آي",
@@ -544,18 +551,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T04:29:12.639Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gate: near-duplicate title of art-1796280255788-8slroo",
-      "thin body 247w < 280",
-      "thin body 249w < 280",
-      "thin body 176w < 280"
-    ],
-    "provider": ""
   }
 ]

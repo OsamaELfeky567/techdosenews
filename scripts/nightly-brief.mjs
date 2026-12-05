@@ -103,7 +103,7 @@ const PROMPT = (stories, weekly) => `أنت محرر نشرة تقنية عرب�
 - "head": عنوان قصير جداً للشاشة (٥ إلى ٨ كلمات)، فصحى، بلا تشكيل، بلا علامات ترقيم. العنوان نفسه يبقى بالعربية الفصحى، وأسماء الألعاب والمنتجات والشركات والأجهزة فقط تُكتب داخل العنوان بالإنجليزية الأصلية كما هي معروفة عالمياً (كلمة إلى ثلاث كلمات، وليس العنوان كله) (مثال: GTA 6، State of Decay 3، Apple Music Replay، DeepSeek، iPhone)، وليس بالحروف العربية. إذا ظهر اسم الشركة أو المنتج في رابط الخبر بالإنجليزية فاكتبه كما هو في الرابط بالضبط.
 - "bullets": جملتان قصيرتان للشاشة (٤ إلى ٧ كلمات لكل واحدة)، فصحى، بلا تشكيل.
 - "cap": سطر ختامي قصير للشاشة (٤ إلى ٦ كلمات)، بلا تشكيل.
-- "vo": تعليق صوتي من جملتين قصيرتين جداً من ${weekly ? "١٥ إلى ١٨" : "١٨ إلى ٢١"} كلمة إجمالاً (وإلا سيُقصّ)، فصحى، مشكّل تشكيلاً كاملاً (كل الحركات: فتحة، ضمة، كسرة، سكون، شدة، تنوين). أسماء الشركات والمنتجات والألعاب والأعلام والمصطلحات التقنية تُكتب داخل هذا النص بالحروف الإنجليزية اللاتينية كما تُعرف عالمياً (مثال: OpenAI، Elon Musk، GTA 6، State of Decay 3، Apple Music، iPhone)، لأن محرك الصوت ينطقها بالإنجليزية بشكل صحيح، وباقي الجملة يبقى عربياً مشكّلاً. لا تكتب الأرقام بالحروف إذا كانت جزءاً من اسم لاتيني (اكتب GTA 6 لا جي تي إيه ستة)، وأي رقم آخر اكتبه بالحروف العربية (مثال: ثمانية وتسعون ألفاً). لا تكتب رموزاً أو إيموجي.
+- "vo": أول جملة في التعليق هي الخبر نفسه مباشرة، بدون ترحيب ولا "أهلاً" ولا "مرحباً" ولا اسم القناة ولا أي مقدمة. تعليق صوتي من جملتين قصيرتين جداً من ${weekly ? "١٥ إلى ١٨" : "١٨ إلى ٢١"} كلمة إجمالاً (وإلا سيُقصّ)، فصحى، مشكّل تشكيلاً كاملاً (كل الحركات: فتحة، ضمة، كسرة، سكون، شدة، تنوين). أسماء الشركات والمنتجات والألعاب والأعلام والمصطلحات التقنية تُكتب داخل هذا النص بالحروف الإنجليزية اللاتينية كما تُعرف عالمياً (مثال: OpenAI، Elon Musk، GTA 6، State of Decay 3، Apple Music، iPhone)، لأن محرك الصوت ينطقها بالإنجليزية بشكل صحيح، وباقي الجملة يبقى عربياً مشكّلاً. لا تكتب الأرقام بالحروف إذا كانت جزءاً من اسم لاتيني (اكتب GTA 6 لا جي تي إيه ستة)، وأي رقم آخر اكتبه بالحروف العربية (مثال: ثمانية وتسعون ألفاً). لا تكتب رموزاً أو إيموجي.
 - "sec": تصنيف الخبر بكلمتين.
 وأخرج أيضاً مفتاح "cta": جملة ختامية واحدة تُقرأ بعد آخر خبر (٩ إلى ١٢ كلمة)، فصحى مشكّلة تشكيلاً كاملاً، تدعو المستمع بلغة طبيعية غير إعلانية إلى قراءة الخبر كاملاً على موقع td-arabi.com والانضمام لقناة تليجرام t.me/TDArabi_News، مع كتابة أسماء المواقع بالحروف اللاتينية.
 أعد JSON فقط بالشكل: {"cta":"","stories":[{"sec":"","head":"","bullets":["",""],"cap":"","vo":""}]}
@@ -274,17 +274,17 @@ const bars = (idx, n) => `<div class="bar">${Array.from({ length: n }, (_, i) =>
 const sceneA = (s, idx, n) => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(idx, n)}<div class="badge">${esc(s.sec || 'تقنية')}</div>
 <div class="mid"><div class="head">${keepLtr(esc(s.head))}</div><div class="bul">${(s.bullets || []).slice(0, 1).map((t, i) => `<div class="b"><div class="n">${AR_DIGITS(i + 1)}</div><div class="t">${keepLtr(esc(t))}</div></div>`).join('')}</div></div>
-<div class="cap">${keepLtr(esc(s.cap || ''))}</div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>td-arabi.com</div></div></div>`;
+<div class="cap">${keepLtr(esc(s.cap || ''))}</div><div class="foot"><div>td-arabi.com</div></div></div>`;
 const sceneB = (s, idx, n) => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(idx, n)}<div class="badge">${esc(s.sec || 'تقنية')}</div>
 <div class="mid"><div class="head">${keepLtr(esc(s.head))}</div><div class="bul">${(s.bullets || []).map((t, i) => `<div class="b"><div class="n">${AR_DIGITS(i + 1)}</div><div class="t">${keepLtr(esc(t))}</div></div>`).join('')}</div></div>
-<div class="cap">${keepLtr(esc(s.cap || ''))}</div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>td-arabi.com</div></div></div>`;
+<div class="cap">${keepLtr(esc(s.cap || ''))}</div><div class="foot"><div>td-arabi.com</div></div></div>`;
 const introHtml = n => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(-1, n)}<div class="center"><div class="chip">${esc(arDate)}</div><div class="big">${WEEKLY ? 'حصاد<br><span>الأسبوع</span>' : 'موجز<br><span>الليلة</span>'}</div>
-<div class="chip">${AR_DIGITS(n)} أخبار في أقل من دقيقة</div></div><div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>t.me/TDArabi_News</div></div></div>`;
+<div class="chip">${AR_DIGITS(n)} أخبار في أقل من دقيقة</div></div><div class="foot"><div>t.me/TDArabi_News</div></div></div>`;
 const outroHtml = n => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(n, n)}<div class="center"><div class="big">الخبر كامل<br>على <span>الموقع</span></div><div class="chip">td-arabi.com</div><div class="chip">t.me/TDArabi_News</div></div>
-<div class="foot"><div class="logo">TD <b>بالعربي</b></div><div>td-arabi.com</div></div></div>`;
+<div class="foot"><div>td-arabi.com</div></div></div>`;
 
 /* ---------- 5. build ---------- */
 const picked = await pickStories();

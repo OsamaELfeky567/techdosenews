@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-05T03:01:05.171Z",
+    "status": "published",
+    "title": "كومودور تطلق خدمة اتصالات وتبدأ شحن هاتفها الذكي الصدفي الجديد",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-05T02:29:07.339Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -551,25 +558,5 @@
       "thin body 263w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T02:43:06.318Z",
-    "status": "published",
-    "title": "إيلون ماسك يعترف بأن مبيعات سيارات سايبركاب الأولى ترتبط بتحد شخصي",
-    "errors": [
-      "feed techxar: fetch failed",
-      "thin body 224w < 280",
-      "thin body 195w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T02:29:44.699Z",
-    "status": "published",
-    "title": "سامسونج SDI تبدأ شحن بطاريات الليثيوم المصنعة محلياً في الولايات المتحدة",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

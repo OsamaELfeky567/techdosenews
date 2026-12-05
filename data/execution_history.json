@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-05T12:43:05.624Z",
+    "status": "published",
+    "title": "إطلاق نظام أندرويد 18 النسخة التجريبية الأولى لهواتف بكسل",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-05T12:01:06.350Z",
     "status": "published",
     "title": "جوجل توفر ميزة جديدة لهواتف شاومي الذكية",
@@ -523,18 +530,5 @@
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T12:29:11.660Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 272w < 280",
-      "thin body 273w < 280",
-      "thin body 279w < 280",
-      "thin body 258w < 280",
-      "thin body 274w < 280"
-    ],
-    "provider": ""
   }
 ]

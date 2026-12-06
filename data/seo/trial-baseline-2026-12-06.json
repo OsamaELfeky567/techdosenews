@@ -1,0 +1,111 @@
+{
+ "trial": "quality over quantity: fewer, deeper, keyword-first articles",
+ "approved_by": "owner via main, 2026-12-06 06:07 Cairo; trial ends 2026-12-13",
+ "baseline_taken": "2026-12-06 06:08 Cairo",
+ "plan_from": "2026-12-06 07:17 Cairo (first scheduled run)",
+ "traffic_statcounter": {
+  "source": "StatCounter project p13370055, humans only, read from td-bot /stats",
+  "daily": {
+   "2026-11-29": {
+    "pv": 13,
+    "sessions": 12,
+    "visitors": 8
+   },
+   "2026-11-30": {
+    "pv": 12,
+    "sessions": 9,
+    "visitors": 6
+   },
+   "2026-12-01": {
+    "pv": 16,
+    "sessions": 7,
+    "visitors": 6
+   },
+   "2026-12-02": {
+    "pv": 21,
+    "sessions": 13,
+    "visitors": 9
+   },
+   "2026-12-03": {
+    "pv": 7,
+    "sessions": 6,
+    "visitors": 5
+   },
+   "2026-12-04": {
+    "pv": 25,
+    "sessions": 16,
+    "visitors": 16
+   },
+   "2026-12-05": {
+    "pv": 91,
+    "sessions": 28,
+    "visitors": 16
+   }
+  },
+  "seven_day_totals": {
+   "pv": 185,
+   "sessions": 91,
+   "visitors": 66
+  },
+  "average_per_day_7d": {
+   "pv": 26.4,
+   "sessions": 13.0,
+   "visitors": 9.4
+  }
+ },
+ "search_console": {
+  "property": "sc-domain:td-arabi.com",
+  "window": "28 days ending 2026-12-05",
+  "clicks": 52,
+  "impressions": 3990,
+  "ctr": "1.3%",
+  "average_position": 8,
+  "last_update": "3 hours before the 06:08 read",
+  "indexed_pages": 225,
+  "not_indexed_pages": 167,
+  "not_indexed_reasons": 6,
+  "pages_report_last_update": "2026-11-30"
+ },
+ "bing": {
+  "indexed_pages": 44,
+  "excluded_pages": 2,
+  "urls_discovered": 851,
+  "clicks_28d": 0,
+  "impressions_28d": 19,
+  "read": "2026-12-05 21:24 Cairo"
+ },
+ "yandex": {
+  "pages_in_search": null,
+  "note": "Summary page frozen on Yandex's side; pages-in-search not readable"
+ },
+ "production_before": {
+  "schedule": "every 30 minutes",
+  "daily_ceiling": 40,
+  "base_quota": 30,
+  "trend_desk_per_day": 12,
+  "min_words": 280,
+  "prompt_target_words": "320-450",
+  "articles_on_2026_12_05": 37,
+  "articles_total": 200
+ },
+ "production_after": {
+  "schedule_cairo": [
+   "07:17",
+   "10:17",
+   "13:17",
+   "16:17",
+   "19:17",
+   "22:17"
+  ],
+  "daily_ceiling": 10,
+  "base_quota": 8,
+  "trend_desk_per_day": 4,
+  "min_words": 650,
+  "prompt_target_words": "650-950",
+  "keyword_file": "data/keywords.json (seeded from Search Console queries; keyword match worth +30 score)",
+  "first_paragraph_rule": "answers the search question in two sentences"
+ },
+ "compare_on": "2026-12-13",
+ "compare_windows": "same 7-day StatCounter totals and the same 28-day Search Console window, plus indexed pages and clicks",
+ "known_limits": "StatCounter counts humans only and resets per Cairo day; Search Console lags about 2-3 days, so the 13 Dec read covers roughly 10-11 Dec as its last complete day"
+}

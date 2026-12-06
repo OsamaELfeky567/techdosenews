@@ -13,6 +13,7 @@ const TREND_MIN = +(E.TREND_MIN || 25);          // trend score needed for artic
 const FRESH_HOURS = +(E.FRESH_HOURS || 36);
 const MIN_SCORE = +(E.MIN_SCORE || 60);
 const MIN_WORDS = +(E.MIN_WORDS || 280);
+const MULTI_MIN_CHARS = +(E.MULTI_MIN_CHARS || 5000); // a source shorter than this is combined with related sources
 const TREND_DESK = E.TREND_DESK === '1';           // hourly Google Trends desk (owner request 1 Dec): separate cap, quiet hours
 const TREND_DESK_MAX = +(E.TREND_DESK_MAX || 12);
 const HARD_BAN = /\b(bet|betting|casino|gambl\w*|poker|1xbet|lottery|odds|porn|quran|islam\w*|church|pope|prayer|fatwa)\b|مراهنات|رهان|قمار|كازينو|قرآن|فتوى|صلاة|كنيسة|الدين/i;
@@ -24,6 +25,10 @@ const GEMINI_MODELS = (E.GEMINI_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flas
 const GROQ_MODEL = E.GROQ_MODEL || 'openai/gpt-oss-120b';
 const INDEX = 'data/articles/index.json';
 const UA = 'Mozilla/5.0 (compatible; TDArabiBot/2.0; +https://td-arabi.com)';
+// two sources may feed one article only when their headlines are about the same story
+const TITLE_STOP = new Set(['the', 'and', 'for', 'with', 'from', 'that', 'this', 'you', 'your', 'new', 'how', 'why', 'what', 'when', 'about', 'after', 'into', 'over', 'more', 'than', 'will', 'can', 'not', 'its', 'has', 'have', 'was', 'were', 'are', 'all', 'but', 'out', 'now', 'one', 'two', 'get', 'gets', 'first', 'here', 'just', 'said', 'says', 'says', 'this', 'they', 'their', 'could', 'would', 'should', 'best', 'every', 'make', 'made', 'back', 'been', 'being', 'only', 'even', 'than', 'then', 'there', 'these', 'those', 'which', 'while', 'where', 'who', 'whom', 'very', 'much', 'many', 'most', 'some', 'such', 'into', 'onto', 'upon', 'also']);
+const titleTokens = (t) => new Set(String(t || '').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').split(/\s+/).filter(w => w.length >= 4 && !TITLE_STOP.has(w)));
+const sameStory = (a, b) => { const A = titleTokens(a), B = titleTokens(b); if (!A.size || !B.size) return false; let n = 0; for (const w of A) if (B.has(w)) n++; return n >= 2; };
 
 const rj = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
 const wj = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n', 'utf8');
@@ -104,7 +109,7 @@ function userPrompt(c, recentTitles, cats) {
 عنوان الخبر الأصلي: ${c.title}
 النص:
 ${c.fullText}
-${(c.tracked || c.gaming) ? '\nتنبيه تحريري: خبر ألعاب/GTA. اعتمد فقط على ما ورد في المصدر. لو الخبر إشاعة أو ادعاء لاعب أو تسريب غير مؤكد من Rockstar فاكتبه صراحة كادعاء غير مؤكد ولا تذكر تواريخ إصدار أو ميزات كحقائق. لا تخترع تفاصيل.\n' : ''}
+${(c.extra && c.extra.length) ? '\nتنبيه: هذا المقال مبني على أكثر من مصدر (مذكورة تحت «مصدر إضافي»). اجمع المعلومات من كل المصادر المذكورة فقط، واذكر أسماء المصادر في الفقرة الأخيرة.\n' : ''}${(c.tracked || c.gaming) ? '\nتنبيه تحريري: خبر ألعاب/GTA. اعتمد فقط على ما ورد في المصدر. لو الخبر إشاعة أو ادعاء لاعب أو تسريب غير مؤكد من Rockstar فاكتبه صراحة كادعاء غير مؤكد ولا تذكر تواريخ إصدار أو ميزات كحقائق. لا تخترع تفاصيل.\n' : ''}
 عناوين منشورة حديثا (لتجنب التكرار):
 ${recentTitles.map(t => '- ' + t).join('\n')}
 
@@ -369,6 +374,16 @@ async function main() {
     Object.assign(res, { status }, extra);
     wj('.run/result.json', res);
     if (!DRY_RUN) { const h = rj('data/execution_history.json', []); h.unshift({ at: res.at, status, title: res.published?.title || '', errors: res.errors.slice(0, 5), provider: res.provider || '' }); wj('data/execution_history.json', h.slice(0, 60)); }
+    // trial log: every empty slot is a data point, keep the reason
+    if (!DRY_RUN && ['no_article_passed', 'ai_failed', 'no_candidates', 'trend_topic_saturation'].includes(status)) {
+      try {
+        const p = 'data/seo/trial-misses.json';
+        const m = rj(p, []);
+        const words = res.errors.map(e => (String(e).match(/thin body (\d+)w/) || [])[1]).filter(Boolean).map(Number);
+        m.unshift({ at: res.at, status, words_tried: words, sources_tried: res.tried || [], reasons: res.errors.slice(0, 8).map(e => String(e).slice(0, 200)) });
+        wj(p, m.slice(0, 300));
+      } catch (e) { log('trial log failed', e.message); }
+    }
     log('RESULT', status, res.published?.title || '', res.errors.join(' | '));
   };
 
@@ -466,11 +481,30 @@ async function main() {
     if (!uniq.length) return finish('trend_topic_saturation');
   }
 
-  // 3. try up to 5 candidates
+  // 3. try up to 5 candidates, longest source first: a short source cannot carry a 650-word piece
+  uniq.sort((a, b) => ((b.text || '').length) - ((a.text || '').length));
+  log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
   for (const c of uniq.slice(0, 5)) {
     log('try:', c.sourceName, '|', c.title);
+    c._used = true;
+    (res.tried = res.tried || []).push(c.sourceName);
     c.fullText = c.text;
     try { const t = strip(await get('https://r.jina.ai/' + c.link, 15000, { Accept: 'text/plain' })); if (t.length > c.text.length) c.fullText = t.slice(0, 7000); } catch {}
+    // short source: combine it with up to two related sources instead of publishing a thin article
+    if ((c.fullText || '').length < MULTI_MIN_CHARS) {
+      const extra = [];
+      for (const x of uniq) {
+        if (x === c || x._used || (x.text || '').length < 1200) continue;
+        if (!sameStory(c.title, x.title)) continue;
+        extra.push(x); x._used = true;
+        if (extra.length >= 2) break;
+      }
+      if (extra.length) {
+        c.extra = extra.map(x => ({ name: x.sourceName, title: x.title }));
+        c.fullText = [c.fullText, ...extra.map(x => '\n\n--- مصدر إضافي: ' + x.sourceName + ' | ' + x.title + '\n' + (x.text || '').slice(0, 6000))].join('');
+        log('  multi-source:', extra.map(x => x.sourceName).join(' + '), 'total chars', c.fullText.length);
+      }
+    }
     const a = await generate(c, recentTitles.slice(0, 25), cats, res.errors);
     if (!a) { if (!E.MOCK_AI) { return finish('ai_failed'); } continue; } // all providers failed: stop the run, do not burn quota
     if (a.is_duplicate === true || a.is_duplicate === 'true') { log('  duplicate per AI'); seenLinks.add(c.link); if (!DRY_RUN) { const pl = rj('data/published_links.json', []); pl.push(c.link); wj('data/published_links.json', pl); } continue; }

@@ -1,0 +1,28 @@
+[
+  {
+    "at": "2026-12-06T14:47:45.906Z",
+    "status": "no_article_passed",
+    "words_tried": [
+      627,
+      485,
+      614,
+      557,
+      497
+    ],
+    "sources_tried": [
+      "IGN",
+      "The Verge",
+      "PC Gamer",
+      "TECHx Arabic",
+      "TECHx Arabic"
+    ],
+    "reasons": [
+      "thin body 627w < 650",
+      "thin body 485w < 650",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input",
+      "thin body 614w < 650",
+      "thin body 557w < 650",
+      "thin body 497w < 650"
+    ]
+  }
+]

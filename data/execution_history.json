@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-06T14:47:45.906Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 627w < 650",
+      "thin body 485w < 650",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input",
+      "thin body 614w < 650",
+      "thin body 557w < 650"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-06T11:47:45.918Z",
     "status": "published",
     "title": "تفاصيل طرح نموذج جوجل الجديد في محرك البحث",
@@ -552,16 +565,6 @@
     "status": "published",
     "title": "تسجيل خمسة عشر ألف سطر حواري لشخصية براين في لعبة جي تي إيه 6",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T00:43:08.545Z",
-    "status": "published",
-    "title": "تحديث تطبيق سونوس لهواتف آيفون يضيف أدوات الشاشة الرئيسية الجديدة",
-    "errors": [
-      "thin body 269w < 280",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

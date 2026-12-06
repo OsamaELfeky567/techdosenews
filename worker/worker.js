@@ -602,6 +602,30 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
   return { dispatched: d.status };
 }
 
+// ---------- layer 2: slot+15 dispatcher. Own cron trigger; dispatches only when the slot is empty ----------
+const SLOT_HOURS_UTC = [5, 8, 11, 14, 17, 20]; // Cairo 07:17, 10:17, 13:17, 16:17, 19:17, 22:17
+async function slotDispatch(env) {
+  if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
+  const repo = "OsamaELfeky567/techdosenews";
+  const H = { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" };
+  const now = Date.now();
+  const d = new Date(now);
+  let slot = null;
+  for (const h of SLOT_HOURS_UTC) { const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h, 17); if (t <= now && (slot === null || t > slot)) slot = t; }
+  if (slot === null) slot = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - 1, 20, 17);
+  const iso = new Date(slot).toISOString();
+  const rec = async (o) => { try { await env.SUBS.put("slot-dispatch-last", JSON.stringify(Object.assign({ slot: iso, at: new Date().toISOString() }, o)), { expirationTtl: 86400 }); } catch (e) {} return o; };
+  const idx = await gj(RAWREPO + "data/articles/index.json?t=" + now);
+  const arts = Array.isArray(idx) ? idx : [];
+  const newest = arts.reduce((m, a) => Math.max(m, new Date(a.date).getTime() || 0), 0);
+  if (newest >= slot - 5 * 60e3) return rec({ skipped: "slot already published" });
+  const runs = await gj(`https://api.github.com/repos/${repo}/actions/workflows/generate.yml/runs?per_page=5`, { headers: H });
+  const live = (runs?.workflow_runs || []).filter((r) => r.status !== "completed" && new Date(r.created_at).getTime() >= slot - 5 * 60e3);
+  if (live.length) return rec({ skipped: "run already queued or running" });
+  const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/generate.yml/dispatches`, { method: "POST", headers: H, body: JSON.stringify({ ref: "main", inputs: { via: "dispatcher" } }) });
+  return rec({ dispatched: res.status });
+}
+
 // ---------- dashboard stats (aggregates only, refreshed by the cron; served at GET /stats) ----------
 const RAWREPO = "https://raw.githubusercontent.com/OsamaELfeky567/techdosenews/main/";
 const TGCHAT = "-1005865407809";
@@ -710,6 +734,11 @@ export default {
     return new Response("not found", { status: 404 });
   },
   async scheduled(event, env, ctx) {
+    const cron = (event && event.cron) || "";
+    if (cron === "32 5,8,11,14,17,20 * * *") {
+      ctx.waitUntil(slotDispatch(env).then((r) => console.log('slot dispatch:', JSON.stringify(r))).catch((e) => console.log('slot dispatch failed:', e.message)));
+      return;
+    }
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));

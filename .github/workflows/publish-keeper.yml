@@ -1,11 +1,11 @@
 name: Publish keeper (fallback dispatcher)
 
-# Layer 4: a GitHub-side dispatcher that does not depend on td-bot and does not depend on the
-# generate.yml schedule firing. It checks the article index (single source of truth) and dispatches
-# generate.yml only when the current slot has no article and no run is queued or running.
+# Layer 4 in the per-slot chain: fires at slot+45 (Cairo slots are at :17, so :02 of the next hour).
+# Its first action is the shared check: has this slot produced a published article, or is a run for it
+# already queued or running? If yes it exits silently. It dispatches only when the slot is still empty.
 on:
   schedule:
-    - cron: '37 5,8,11,14,17,20 * * *'   # 20 minutes after each Cairo slot (07:17-22:17)
+    - cron: '2 6,9,12,15,18,21 * * *'    # slot+45 for the Cairo slots 07:17,10:17,13:17,16:17,19:17,22:17
   workflow_dispatch:
 
 permissions:

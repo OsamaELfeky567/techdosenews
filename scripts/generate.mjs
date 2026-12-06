@@ -306,7 +306,7 @@ const SLOT_HOURS_UTC = (E.SLOT_HOURS_UTC || '5,8,11,14,17,20').split(',').map(Nu
 const utcHour = new Date().getUTCHours();
 let lastPubMin = Infinity;
 try { const _a = rj(INDEX, []).map((a) => new Date(a.date || 0).getTime()).filter((t) => t > 0); if (_a.length) lastPubMin = (Date.now() - Math.max(..._a)) / 60000; } catch {}
-if (!DRY_RUN && !['1', 'true'].includes(String(E.FORCE || '')) && (!SLOT_HOURS_UTC.includes(utcHour) || lastPubMin < 100)) {
+if (!DRY_RUN && !['1', 'true'].includes(String(E.FORCE || '')) && (!SLOT_HOURS_UTC.includes(utcHour) || lastPubMin < 60)) {
   try {
     fs.mkdirSync('.run', { recursive: true });
     fs.writeFileSync('.run/skip', 'outside scheduled slot\n');

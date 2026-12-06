@@ -6,6 +6,7 @@ import { cleanBody, hasMarkdownLeak } from './lib/clean-body.mjs';
 
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
+
 const MAX_PER_DAY = +(E.MAX_PER_DAY || 40);      // hard ceiling approved by the owner
 const BASE_PER_DAY = +(E.BASE_PER_DAY || 30);     // up to this many/day on normal quality; above it only real trends
 const TREND_MIN = +(E.TREND_MIN || 25);          // trend score needed for articles beyond BASE_PER_DAY
@@ -299,6 +300,22 @@ async function trendFeed(now) {
   log('trend candidates:', items.map(i => i.geo + ':' + i.trendQuery + ' (' + i.traffic + ')').join(' | '));
   return items;
 }
+// Slot gate (kept below the const definitions on purpose: rj and INDEX are consts, not hoisted): the GitHub cron fires at 05,08,11,14,17,20 UTC, but td-bot also pings this workflow every ~28 minutes
+// to cover a missed cron run. Without this gate those pings would publish all day past the six approved slots.
+const SLOT_HOURS_UTC = (E.SLOT_HOURS_UTC || '5,8,11,14,17,20').split(',').map(Number).filter((n) => !Number.isNaN(n));
+const utcHour = new Date().getUTCHours();
+let lastPubMin = Infinity;
+try { const _a = rj(INDEX, []).map((a) => new Date(a.date || 0).getTime()).filter((t) => t > 0); if (_a.length) lastPubMin = (Date.now() - Math.max(..._a)) / 60000; } catch {}
+if (!DRY_RUN && !['1', 'true'].includes(String(E.FORCE || '')) && (!SLOT_HOURS_UTC.includes(utcHour) || lastPubMin < 100)) {
+  try {
+    fs.mkdirSync('.run', { recursive: true });
+    fs.writeFileSync('.run/skip', 'outside scheduled slot\n');
+    fs.writeFileSync('.run/result.json', JSON.stringify({ skipped: 'outside_slot', utcHour, published: null }, null, 2) + '\n');
+  } catch {}
+  console.log('skip: outside the six scheduled slots or too soon after the last article (UTC hour ' + utcHour + ', last ' + Math.round(lastPubMin) + 'm ago)');
+  process.exit(0);
+}
+
 async function main() {
   fs.mkdirSync('.run', { recursive: true });
   const now = new Date();

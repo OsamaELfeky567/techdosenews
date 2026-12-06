@@ -33,3 +33,28 @@
 })();
 window.sc_project=13370055;window.sc_invisible=1;window.sc_security="c8318a65";window.sc_remove_link=1;
 var tdnSc=document.createElement("script");tdnSc.async=true;tdnSc.src="https://www.statcounter.com/counter/counter.js";document.head.appendChild(tdnSc);
+
+/* Meta Pixel - dataset "TD Arabi Site" (1168579639366653). Loaded async; PageView also fires on SPA navigation. */
+(function () {
+  'use strict';
+  var PIXEL_ID = '1168579639366653';
+  if (window.tdnPixelLoaded) return;
+  window.tdnPixelLoaded = true;
+  !function (f, b, e, v, n, t, s) {
+    if (f.fbq) return;
+    n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!f._fbq) f._fbq = n;
+    n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+    t = b.createElement(e); t.async = !0; t.src = v;
+    s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+  }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init', PIXEL_ID);
+  window.fbq('track', 'PageView');
+  var lastPixelUrl = location.href;
+  function pixelNav() {
+    if (location.href !== lastPixelUrl) { lastPixelUrl = location.href; window.fbq('track', 'PageView'); }
+  }
+  window.addEventListener('popstate', pixelNav);
+  var pixelPush = history.pushState;
+  history.pushState = function () { pixelPush.apply(this, arguments); setTimeout(pixelNav, 100); };
+})();

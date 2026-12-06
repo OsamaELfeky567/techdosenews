@@ -94,6 +94,8 @@ const SYSTEM = `أنت محرر أخبار تقنية عربي محترف في �
 - لا تقدم رأيا ولا توقعات من عندك. إن لم يضف الخبر معلومة جديدة ذات قيمة للقارئ ضع is_duplicate=true.
 - طول المقال إلزامي: لا يقل أبداً عن 650 كلمة ولا يزيد عن 950 كلمة. هذا أهم شرط؛ راجع عدد الكلمات قبل الرد. بصيغة HTML بسيطة فقط: <p> و <h2> و <ul><li> و <strong>. أضف من 3 إلى 5 عناوين فرعية <h2> قصيرة وواضحة داخل المقال (إلزامي)، وكل فقرة من 3 إلى 5 جمل. اختم المقال بجملة كاملة تنتهي بنقطة. بدون <h1> وبدون روابط وبدون صور.
 - اكتب للقارئ الذي وصل من بحث جوجل: أول فقرة تجيب على السؤال الأساسي مباشرة في جملتين، ثم التفاصيل، ثم خطوة عملية واحدة واضحة يفعلها القارئ إن كانت المعلومة تسمح. لا حشو ولا تكرار ولا جمل إنشائية.
+- اللغة إلزامية: العربية الفصحى فقط. أي كلمة عامية مصرية أو خليجية في المتن تعتبر خطأ يرفض المقال، ومنها: مفيش، مافيش، مش، كده، كدة، بتاع، بتاعة، بتوع، عشان، اللي، دلوقتي، حاجة، حاجات، برضه، يعني، خلاص، كمان، زي، بس، أكتر، مهما، عايز، بيقول، دي، دول.
+- راجع القواعد وصيغ الكلمات قبل التسليم: مطابقة الجمع والصفة والفعل، وصيغة كل اسم (مثال صحيح: «واحدة من ثلاثة كتّاب كتبوا القصة»، ومثال خاطئ: «واحدة من ثلاثة كتابة لـ القصة»).
 - إن كان الخبر نفسه منشورا سابقا في قائمة العناوين المعطاة، ضع is_duplicate=true.
 - الرد JSON فقط بدون أي نص آخر.`;
 
@@ -166,9 +168,33 @@ async function expandBody(c, body, errors) {
   return null;
 }
 
+// Proofread pass before publish: fixes grammar, word forms and any Egyptian dialect while keeping every fact.
+async function proofread(body, errors) {
+  if (E.MOCK_AI === '1') return null;
+  const user = `هذا متن مقال منشور على موقع تقني عربي. أعد كتابته بالفصحى فقط مع تصحيح الأخطاء النحوية وصيغ الكلمات ومطابقة الجمع والصفة، واستبدال أي كلمة عامية مصرية بالفصحى (مفيش، مش، كده، بتاع، عشان، اللي، دلوقتي، حاجة، برضه، يعني، خلاص، كمان، زي، بس، أكتر، مهما، عايز، بيقول، دي، دول).
+ممنوع: إضافة أي معلومة أو رقم أو اسم أو حذف أي معلومة، أو تغيير العناوين الفرعية، أو تغيير الترتيب. حافظ على نفس الطول تقريبا (فرق 10% كحد أقصى) وعلى وسوم HTML المسموحة فقط: <p> <h2> <ul> <li> <strong>.
+المتن:
+${body}
+الرد JSON فقط بهذا الشكل: {"body":"<p>..</p>"}`;
+  const tries = [];
+  if (E.GEMINI_API_KEY) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
+  if (E.GROQ_API_KEY) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
+  for (const [name, fn] of tries) {
+    try { const out = parseJSON(await fn()); if (out && typeof out.body === 'string' && out.body.length > 100) { log('  proofread via', name); return out.body; } }
+    catch (e) { errors.push('proofread ' + name + ': ' + String(e.message).slice(0, 160)); await sleep(1500); }
+  }
+  return null;
+}
+
 // ---------- quality ----------
 function sanitize(html) {
   return html.replace(/<(script|style|iframe|object|embed)[\s\S]*?<\/\1>/gi, '').replace(/\son\w+="[^"]*"/gi, '').replace(/\son\w+='[^']*'/gi, '').replace(/javascript:/gi, '').replace(/<h1/gi, '<h2').replace(/<\/h1>/gi, '</h2>');
+}
+// A colloquial word in the body is a defect, not a style choice: published articles are MSA only.
+const DIALECT = /(?:^|[\s>«"'،.:؛])(مفيش|مافيش|مش|كده|كدة|بتاع|بتاعة|بتوع|عشان|اللي|دلوقتي|دلوقت|حاجة|حاجات|برضه|يعني|خلاص|كمان|أكتر|اكتر|زي|بس|مهما|عايز|عاوز|بيقول|بتقول|دي|دول|مابقاش)(?=[\s<.,،:؛!?»"']|$)/;
+function dialectHit(html) {
+  const m = String(html || '').replace(/<[^>]+>/g, ' ').match(DIALECT);
+  return m ? m[1] : null;
 }
 function check(a, cats) {
   const reasons = []; let score = 100;
@@ -182,6 +208,7 @@ function check(a, cats) {
   if (!Array.isArray(a.tags) || a.tags.length < 2) { reasons.push('tags'); score -= 5; }
   if (!a.meta_description) { reasons.push('meta'); score -= 5; }
   if (/\b(lorem|as an ai|language model)\b/i.test(a.body || '')) { reasons.push('ai artifacts'); score -= 50; }
+  { const dw = dialectHit(a.body); if (dw) { reasons.push('dialect: ' + dw); score -= 30; } }
   return { score, reasons, words };
 }
 
@@ -436,6 +463,11 @@ async function main() {
       const ex = await expandBody(c, a.body, res.errors);
       if (ex) { a.body = cleanBody(cleanBody(sanitize(ex))); q = check(a, cats); log('  after expand: quality', q.score, q.reasons.join(','), 'words', q.words); }
     }
+    // proofread: grammar, word forms and MSA only. Never adds facts; a rewrite that drifts too far is dropped.
+    { const pf = await proofread(a.body, res.errors);
+      if (pf) { const nw = pf.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
+        if (nw >= q.words * 0.7 && nw <= q.words * 1.2) { a.body = cleanBody(cleanBody(sanitize(pf))); q = check(a, cats); log('  after proofread: quality', q.score, q.reasons.join(','), 'words', q.words); }
+        else log('  proofread dropped: length drift', q.words, '->', nw); } }
     if (q.words < MIN_WORDS) { res.errors.push('thin body ' + q.words + 'w < ' + MIN_WORDS); log('  thin body', q.words, '<', MIN_WORDS, '- trying next candidate'); continue; }
     if (q.score < MIN_SCORE) { res.errors.push('quality ' + q.score + ': ' + q.reasons.join(',')); continue; }
 

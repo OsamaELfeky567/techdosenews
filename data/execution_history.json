@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-06T20:47:43.811Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 582w < 650",
+      "thin body 538w < 650",
+      "thin body 520w < 650",
+      "thin body 495w < 650",
+      "thin body 532w < 650"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-06T20:32:20.682Z",
     "status": "no_article_passed",
     "title": "",
@@ -565,15 +578,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-05T01:57:07.559Z",
-    "status": "published",
-    "title": "استخدام الهاتف أثناء القيادة في لعبة جي تي إيه 6 يفرض تحديات واقعية جديدة",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

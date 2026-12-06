@@ -21,13 +21,13 @@ const TREND_GEOS = ['EG', 'SA', 'AE', 'KW', 'QA', 'JO', 'MA', 'US', 'GB', 'CA', 
 const BASE = 'https://td-arabi.com';
 const GEMINI_MODELS = (E.GEMINI_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash').split(',').map(s => s.trim()).filter(Boolean);
 const GROQ_MODEL = E.GROQ_MODEL || 'openai/gpt-oss-120b';
-const KW = rj('data/keywords.json', []).map(k => (typeof k === 'string' ? k : (k && k.q) || '')).filter(Boolean).map(s => String(s).toLowerCase());
-const KW_BOOST = +(E.KW_BOOST || 30);   // a story that matches a real search query outranks a fresher one
 const INDEX = 'data/articles/index.json';
 const UA = 'Mozilla/5.0 (compatible; TDArabiBot/2.0; +https://td-arabi.com)';
 
 const rj = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
 const wj = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n', 'utf8');
+const KW = rj('data/keywords.json', []).map(k => (typeof k === 'string' ? k : (k && k.q) || '')).filter(Boolean).map(s => String(s).toLowerCase());
+const KW_BOOST = +(E.KW_BOOST || 30);   // a story that matches a real search query outranks a fresher one
 const log = (...a) => console.log(...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -152,7 +152,7 @@ async function generate(c, recentTitles, cats, errors) {
 }
 
 // One expansion retry when a draft body lands under the word floor: same providers, asks the model to
-// lengthen the same article to 320-450 words using only the source text. Returns a new body or null.
+// lengthen the same article to 650-950 words using only the source text. Returns a new body or null.
 async function expandBody(c, body, errors) {
   const user = `المصدر: ${c.sourceName}\nنص المصدر الأصلي:\n${c.fullText}\n\nمسودة المقال الحالية (أقصر من الحد المطلوب):\n${body}\n\nأعد كتابة المقال ليصبح بين 650 و 950 كلمة مع الالتزام بكل القواعد السابقة: لا معلومة أو رقم أو اسم خارج نص المصدر، نفس البنية المطلوبة، واذكر اسم المصدر في الفقرة الأخيرة.\nالرد JSON فقط بهذا الشكل: {"body":"<p>..</p>"}`;
   const tries = [];
@@ -175,7 +175,7 @@ function check(a, cats) {
   if (!a.title || a.title.length < 20 || a.title.length > 120) { reasons.push('title length'); score -= 25; }
   if (!/[\u0600-\u06FF]/.test(a.title || '')) { reasons.push('title not Arabic'); score -= 40; }
   if (words < 180) { reasons.push('body too short ' + words); score -= 40; }
-  if (words > 700) { reasons.push('body too long'); score -= 10; }
+  if (words > 1000) { reasons.push('body too long'); score -= 10; }
   if (!a.excerpt || a.excerpt.length < 40) { reasons.push('excerpt'); score -= 10; }
   if (!cats.includes(a.category)) { reasons.push('category'); score -= 10; }
   if (!Array.isArray(a.tags) || a.tags.length < 2) { reasons.push('tags'); score -= 5; }

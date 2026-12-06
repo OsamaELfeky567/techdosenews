@@ -39,7 +39,7 @@ jobs:
       DRY_RUN: ${{ github.ref != 'refs/heads/main' || github.event.inputs.dry_run == 'true' }}
       FORCE: ${{ github.event.inputs.force }}
       VIA: ${{ github.event.inputs.via }}
-      KEEPER_ONLY: '1'   # test switch: '1' makes every layer except td-publish-keeper skip
+      KEEPER_ONLY: '0'   # test switch: '1' makes every layer except td-publish-keeper skip
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

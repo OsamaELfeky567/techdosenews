@@ -11,12 +11,11 @@
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
   document.head.appendChild(s);
-  gtag('event', 'page_view', { page_title: document.title, page_location: location.href });
   var lastUrl = location.href;
   function handleNav() {
     if (location.href !== lastUrl) {
       lastUrl = location.href;
-      gtag('config', id, { page_path: location.pathname + location.search });
+      gtag('config', id, { page_path: location.pathname + location.search, send_page_view: false });
       gtag('event', 'page_view', { page_title: document.title, page_location: location.href });
     }
   }

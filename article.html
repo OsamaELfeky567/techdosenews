@@ -34,7 +34,7 @@ var TD_URL_MAP = {"art-1796534656700-yyn81m":"/news/gta-6-writer-x-account-delet
 (function(){var id=new URLSearchParams(location.search).get('id');if(!id)return;
 var target=TD_URL_MAP[id];
 if(target){var link=document.querySelector('link[rel="canonical"]');if(link)link.href='https://td-arabi.com'+target;location.replace(target);return;}
-function noindex(){var r=document.querySelector('meta[name="robots"]');if(r)r.content='noindex,nofollow';}
+function noindex(){var r=document.querySelector('meta[name="robots"]');if(r)r.content='noindex,follow';}
 function gone(){noindex();location.replace('/not-found');}            // id is not a real article -> real 404 (GitHub Pages answers 404 for /not-found)
 function unavailable(){noindex();location.replace('/news/');}         // map could not be read -> never 404 a page we could not check
 fetch('/data/articles/url-map.json').then(function(r){return r.json()}).then(function(m){if(m[id])location.replace(m[id]);else gone();}).catch(unavailable);})();

@@ -206,7 +206,7 @@ async function handleIgCarousel(env, req) {
   const date = String(body.date || "");
   if (date !== cairoNow().date) return json({ ok: false, error: "date is not today (Cairo)" }, 400);
   const key = "igcar:" + date;
-  if (!body.test_skip_kv && (await env.SUBS.get(key))) return json({ ok: true, skipped: "already posted" });
+  if (await env.SUBS.get(key)) return json({ ok: true, skipped: "already posted" });
   const base = `${env.SITE}/carousel/${date}/`;
   const mr = await fetch(base + "meta.json?c=" + Date.now());
   if (!mr.ok) return json({ ok: false, error: "meta not live", status: mr.status }, 404);
@@ -215,15 +215,12 @@ async function handleIgCarousel(env, req) {
   if (slides.length < 5) return json({ ok: false, error: "too few slides" }, 422);
   const fail = async (error, detail) => { await env.SUBS.put("igcar-last", JSON.stringify({ date, ok: false, error, detail: String(detail || "").slice(0, 200), at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 }); return json({ ok: false, error, detail }, 502); };
   const caption = String(meta.caption || "").slice(0, 2000);
-  const testBypass = body.test_bypass_guard === true;
   // hard guard: never publish the same caption twice inside one hour, whatever the API told us last time
-  if (!testBypass) {
-    const dup = await igFindPosted(env, caption, 60 * 60 * 1000);
-    if (dup) {
-      await env.SUBS.put(key, dup.id, { expirationTtl: 60 * 60 * 24 * 30 });
-      await env.SUBS.put("igcar-last", JSON.stringify({ date, ok: true, media_id: dup.id, permalink: dup.permalink || "", slides: slides.length, guard: "duplicate caption within 1h", at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
-      return json({ ok: true, skipped: "duplicate caption within 1h", media_id: dup.id, permalink: dup.permalink || "" });
-    }
+  const dup = await igFindPosted(env, caption, 60 * 60 * 1000);
+  if (dup) {
+    await env.SUBS.put(key, dup.id, { expirationTtl: 60 * 60 * 24 * 30 });
+    await env.SUBS.put("igcar-last", JSON.stringify({ date, ok: true, media_id: dup.id, permalink: dup.permalink || "", slides: slides.length, guard: "duplicate caption within 1h", at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
+    return json({ ok: true, skipped: "duplicate caption within 1h", media_id: dup.id, permalink: dup.permalink || "" });
   }
   const kids = await Promise.all(slides.map((s) => postJson(igG + env.IG_USER_ID + "/media", { image_url: base + s, is_carousel_item: true, access_token: env.IG_PAGE_TOKEN })));
   if (kids.some((k) => !k.id)) return fail("child container error", kids.find((k) => !k.id)?.error?.message);
@@ -233,8 +230,7 @@ async function handleIgCarousel(env, req) {
   const st = await igStatus(env, c.id);
   if (st !== "FINISHED") return fail("carousel not ready", st);
   const publishBody = { creation_id: c.id, access_token: env.IG_PAGE_TOKEN };
-  const simulated = body.simulate_publish_error === true;
-  let p = simulated ? { error: { message: "Application request limit reached (simulated)" } } : await postJson(igG + env.IG_USER_ID + "/media_publish", publishBody);
+  let p = await postJson(igG + env.IG_USER_ID + "/media_publish", publishBody);
   if (!p.id) {
     // check the account before believing the error: the post often lands anyway
     const landed = await igFindPosted(env, caption, 20 * 60 * 1000);

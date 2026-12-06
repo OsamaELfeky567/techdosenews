@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-06T17:32:20.521Z",
+    "status": "published",
+    "title": "إعلان رسمي عن تفاصيل حدث نهاية الوقت وبداية لعبة فورتنايت إنفنت الجديدة",
+    "errors": [
+      "proofread gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 897",
+      "thin body 620w < 650",
+      "thin body 637w < 650"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-06T14:47:45.906Z",
     "status": "no_article_passed",
     "title": "",
@@ -559,12 +570,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-05T01:15:07.645Z",
-    "status": "published",
-    "title": "تسجيل خمسة عشر ألف سطر حواري لشخصية براين في لعبة جي تي إيه 6",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

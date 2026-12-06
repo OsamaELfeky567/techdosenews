@@ -157,7 +157,7 @@ async function generate(c, recentTitles, cats, errors) {
 // One expansion retry when a draft body lands under the word floor: same providers, asks the model to
 // lengthen the same article to 650-950 words using only the source text. Returns a new body or null.
 async function expandBody(c, body, errors) {
-  const user = `المصدر: ${c.sourceName}\nنص المصدر الأصلي:\n${c.fullText}\n\nمسودة المقال الحالية (أقصر من الحد المطلوب):\n${body}\n\nأعد كتابة المقال ليصبح بين 650 و 950 كلمة مع الالتزام بكل القواعد السابقة: لا معلومة أو رقم أو اسم خارج نص المصدر، نفس البنية المطلوبة، واذكر اسم المصدر في الفقرة الأخيرة.\nالرد JSON فقط بهذا الشكل: {"body":"<p>..</p>"}`;
+  const user = `المصدر: ${c.sourceName}\nنص المصدر الأصلي:\n${c.fullText}\n\nمسودة المقال الحالية (أقصر من الحد المطلوب):\n${body}\n\nأعد كتابة المقال ليصبح بين 700 و 950 كلمة (لا تقل عن 700 بأي حال) مع الالتزام بكل القواعد السابقة: لا معلومة أو رقم أو اسم خارج نص المصدر، نفس البنية المطلوبة، واذكر اسم المصدر في الفقرة الأخيرة.\nالرد JSON فقط بهذا الشكل: {"body":"<p>..</p>"}`;
   const tries = [];
   if (E.GEMINI_API_KEY) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
   if (E.GROQ_API_KEY) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
@@ -327,19 +327,37 @@ async function trendFeed(now) {
   log('trend candidates:', items.map(i => i.geo + ':' + i.trendQuery + ' (' + i.traffic + ')').join(' | '));
   return items;
 }
-// Slot gate (kept below the const definitions on purpose: rj and INDEX are consts, not hoisted): the GitHub cron fires at 05,08,11,14,17,20 UTC, but td-bot also pings this workflow every ~28 minutes
-// to cover a missed cron run. Without this gate those pings would publish all day past the six approved slots.
+// Slot gate (kept below the const definitions on purpose: rj and INDEX are consts, not hoisted).
+// One article per scheduled slot, whoever dispatches: the GitHub cron, the td-bot dispatcher, the
+// td-publish-keeper worker or a manual run. The article index is the single source of truth.
 const SLOT_HOURS_UTC = (E.SLOT_HOURS_UTC || '5,8,11,14,17,20').split(',').map(Number).filter((n) => !Number.isNaN(n));
 const utcHour = new Date().getUTCHours();
-let lastPubMin = Infinity;
-try { const _a = rj(INDEX, []).map((a) => new Date(a.date || 0).getTime()).filter((t) => t > 0); if (_a.length) lastPubMin = (Date.now() - Math.max(..._a)) / 60000; } catch {}
-if (!DRY_RUN && !['1', 'true'].includes(String(E.FORCE || '')) && (!SLOT_HOURS_UTC.includes(utcHour) || lastPubMin < 60)) {
+function lastSlotStart() {
+  const n = new Date();
+  const cands = [];
+  for (const d of [0, -1]) {
+    for (const h of SLOT_HOURS_UTC) cands.push(new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + d, h, 17)).getTime());
+  }
+  return Math.max(...cands.filter((t) => t <= n.getTime()));
+}
+const slotStart = lastSlotStart();
+let newestArticleTs = 0;
+try { const _a = rj(INDEX, []).map((a) => new Date(a.date || 0).getTime()).filter((t) => t > 0); if (_a.length) newestArticleTs = Math.max(..._a); } catch {}
+const slotFilled = newestArticleTs >= slotStart - 5 * 60000;
+// Test switch: when KEEPER_ONLY=1 the workflow ignores every dispatcher except td-publish-keeper,
+// which lets the layers be proven in isolation. Off by default.
+if (!DRY_RUN && String(E.KEEPER_ONLY || '') === '1' && String(E.VIA || '') !== 'keeper') {
+  try { fs.mkdirSync('.run', { recursive: true }); fs.writeFileSync('.run/skip', 'keeper-only test mode\n'); fs.writeFileSync('.run/result.json', JSON.stringify({ skipped: 'keeper_only_mode', published: null }, null, 2) + '\n'); } catch {}
+  console.log('skip: keeper-only test mode, this run is not from td-publish-keeper');
+  process.exit(0);
+}
+if (!DRY_RUN && !['1', 'true'].includes(String(E.FORCE || '')) && (!SLOT_HOURS_UTC.includes(utcHour) || slotFilled)) {
   try {
     fs.mkdirSync('.run', { recursive: true });
-    fs.writeFileSync('.run/skip', 'outside scheduled slot\n');
-    fs.writeFileSync('.run/result.json', JSON.stringify({ skipped: 'outside_slot', utcHour, published: null }, null, 2) + '\n');
+    fs.writeFileSync('.run/skip', 'slot already filled or outside slot hours\n');
+    fs.writeFileSync('.run/result.json', JSON.stringify({ skipped: slotFilled ? 'slot_filled' : 'outside_slot', utcHour, slotStart: new Date(slotStart).toISOString(), newestArticle: newestArticleTs ? new Date(newestArticleTs).toISOString() : null, published: null }, null, 2) + '\n');
   } catch {}
-  console.log('skip: outside the six scheduled slots or too soon after the last article (UTC hour ' + utcHour + ', last ' + Math.round(lastPubMin) + 'm ago)');
+  console.log('skip: ' + (slotFilled ? 'slot already published (' + new Date(newestArticleTs).toISOString() + ')' : 'outside the six scheduled slots (UTC hour ' + utcHour + ')'));
   process.exit(0);
 }
 
@@ -460,8 +478,9 @@ async function main() {
     let q = check(a, cats);
     log('  quality', q.score, q.reasons.join(','), 'words', q.words);
     if (q.words < MIN_WORDS) {
-      const ex = await expandBody(c, a.body, res.errors);
+      let ex = await expandBody(c, a.body, res.errors);
       if (ex) { a.body = cleanBody(cleanBody(sanitize(ex))); q = check(a, cats); log('  after expand: quality', q.score, q.reasons.join(','), 'words', q.words); }
+      if (q.words < MIN_WORDS) { ex = await expandBody(c, a.body, res.errors); if (ex) { a.body = cleanBody(cleanBody(sanitize(ex))); q = check(a, cats); log('  after expand 2: quality', q.score, q.reasons.join(','), 'words', q.words); } }
     }
     // proofread: grammar, word forms and MSA only. Never adds facts; a rewrite that drifts too far is dropped.
     { const pf = await proofread(a.body, res.errors);

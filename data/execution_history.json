@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-06T08:29:07.283Z",
+    "status": "published",
+    "title": "تجربة استثنائية لصناعة الفوضى في لعبة جي تي إيه 6 عبر سلسلة جديدة",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-06T05:31:52.611Z",
     "status": "no_article_passed",
     "title": "",
@@ -548,12 +555,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-04T23:57:05.316Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

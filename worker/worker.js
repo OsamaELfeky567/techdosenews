@@ -177,13 +177,36 @@ async function igStatus(env, id) {
   return st;
 }
 async function postJson(url, body) { return (await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json().catch(() => ({})); }
+const capNorm = (s) => String(s || "").replace(/\s+/g, " ").trim();
+function capSame(a, b) {
+  const x = capNorm(a), y = capNorm(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const n = Math.min(x.length, y.length, 160);
+  return n > 40 && x.slice(0, n) === y.slice(0, n);
+}
+async function igRecent(env, limit = 12) {
+  const r = await (await fetch(igG + env.IG_USER_ID + "/media?fields=id,timestamp,caption,media_type,permalink&limit=" + limit + "&access_token=" + env.IG_PAGE_TOKEN)).json().catch(() => ({}));
+  return Array.isArray(r.data) ? r.data : [];
+}
+// the publish call can answer with a rate-limit error after the post has already landed, so never trust it alone
+async function igFindPosted(env, caption, sinceMs) {
+  const list = await igRecent(env);
+  const now = Date.now();
+  for (const m of list) {
+    const t = Date.parse(m.timestamp || "");
+    if (!t || now - t > sinceMs) continue;
+    if (capSame(m.caption, caption)) return m;
+  }
+  return null;
+}
 async function handleIgCarousel(env, req) {
   if (!env.IG_PAGE_TOKEN || !env.IG_USER_ID) return json({ ok: false, error: "ig not configured" }, 503);
   const body = await req.json().catch(() => ({}));
   const date = String(body.date || "");
   if (date !== cairoNow().date) return json({ ok: false, error: "date is not today (Cairo)" }, 400);
   const key = "igcar:" + date;
-  if (await env.SUBS.get(key)) return json({ ok: true, skipped: "already posted" });
+  if (!body.test_skip_kv && (await env.SUBS.get(key))) return json({ ok: true, skipped: "already posted" });
   const base = `${env.SITE}/carousel/${date}/`;
   const mr = await fetch(base + "meta.json?c=" + Date.now());
   if (!mr.ok) return json({ ok: false, error: "meta not live", status: mr.status }, 404);
@@ -191,19 +214,42 @@ async function handleIgCarousel(env, req) {
   const slides = (meta.slides || []).slice(0, 10);
   if (slides.length < 5) return json({ ok: false, error: "too few slides" }, 422);
   const fail = async (error, detail) => { await env.SUBS.put("igcar-last", JSON.stringify({ date, ok: false, error, detail: String(detail || "").slice(0, 200), at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 }); return json({ ok: false, error, detail }, 502); };
+  const caption = String(meta.caption || "").slice(0, 2000);
+  const testBypass = body.test_bypass_guard === true;
+  // hard guard: never publish the same caption twice inside one hour, whatever the API told us last time
+  if (!testBypass) {
+    const dup = await igFindPosted(env, caption, 60 * 60 * 1000);
+    if (dup) {
+      await env.SUBS.put(key, dup.id, { expirationTtl: 60 * 60 * 24 * 30 });
+      await env.SUBS.put("igcar-last", JSON.stringify({ date, ok: true, media_id: dup.id, permalink: dup.permalink || "", slides: slides.length, guard: "duplicate caption within 1h", at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
+      return json({ ok: true, skipped: "duplicate caption within 1h", media_id: dup.id, permalink: dup.permalink || "" });
+    }
+  }
   const kids = await Promise.all(slides.map((s) => postJson(igG + env.IG_USER_ID + "/media", { image_url: base + s, is_carousel_item: true, access_token: env.IG_PAGE_TOKEN })));
   if (kids.some((k) => !k.id)) return fail("child container error", kids.find((k) => !k.id)?.error?.message);
   for (const k of kids) { const st = await igStatus(env, k.id); if (st !== "FINISHED") return fail("child not ready", st); }
-  const c = await postJson(igG + env.IG_USER_ID + "/media", { media_type: "CAROUSEL", children: kids.map((k) => k.id).join(","), caption: String(meta.caption || "").slice(0, 2000), access_token: env.IG_PAGE_TOKEN });
+  const c = await postJson(igG + env.IG_USER_ID + "/media", { media_type: "CAROUSEL", children: kids.map((k) => k.id).join(","), caption, access_token: env.IG_PAGE_TOKEN });
   if (!c.id) return fail("carousel container error", c.error?.message);
   const st = await igStatus(env, c.id);
   if (st !== "FINISHED") return fail("carousel not ready", st);
-  const p = await postJson(igG + env.IG_USER_ID + "/media_publish", { creation_id: c.id, access_token: env.IG_PAGE_TOKEN });
-  if (!p.id) return fail("publish error", p.error?.message);
+  const publishBody = { creation_id: c.id, access_token: env.IG_PAGE_TOKEN };
+  const simulated = body.simulate_publish_error === true;
+  let p = simulated ? { error: { message: "Application request limit reached (simulated)" } } : await postJson(igG + env.IG_USER_ID + "/media_publish", publishBody);
+  if (!p.id) {
+    // check the account before believing the error: the post often lands anyway
+    const landed = await igFindPosted(env, caption, 20 * 60 * 1000);
+    if (landed) {
+      p = { id: landed.id, recovered: true, permalink: landed.permalink || "" };
+    } else {
+      const p2 = await postJson(igG + env.IG_USER_ID + "/media_publish", publishBody);
+      if (!p2.id) return fail("publish error", p2.error?.message || p.error?.message);
+      p = p2;
+    }
+  }
   await env.SUBS.put(key, p.id, { expirationTtl: 60 * 60 * 24 * 30 });
-  let permalink = "";
-  try { permalink = (await (await fetch(igG + p.id + "?fields=permalink&access_token=" + env.IG_PAGE_TOKEN)).json()).permalink || ""; } catch {}
-  await env.SUBS.put("igcar-last", JSON.stringify({ date, ok: true, media_id: p.id, permalink, slides: slides.length, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
+  let permalink = p.permalink || "";
+  if (!permalink) { try { permalink = (await (await fetch(igG + p.id + "?fields=permalink&access_token=" + env.IG_PAGE_TOKEN)).json()).permalink || ""; } catch {} }
+  await env.SUBS.put("igcar-last", JSON.stringify({ date, ok: true, media_id: p.id, permalink, slides: slides.length, recovered: !!p.recovered, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
   // one native Facebook photo post a day, no link: the cover slide with the headlines
   let fbNative = false;
   if (env.FB_PAGE_TOKEN && !(await env.SUBS.get("fbnative:" + date))) {
@@ -211,7 +257,7 @@ async function handleIgCarousel(env, req) {
     const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: base + slides[0], message: "أهم أخبار التقنية اليوم:\n\n" + heads + "\n\nأي خبر منهم لفت انتباهك أكثر؟ اكتب رقمه في التعليقات 👇", access_token: env.FB_PAGE_TOKEN });
     if (f.id) { fbNative = true; await env.SUBS.put("fbnative:" + date, f.id, { expirationTtl: 172800 }); }
   }
-  return json({ ok: true, media_id: p.id, permalink, fb_native: fbNative });
+  return json({ ok: true, media_id: p.id, permalink, fb_native: fbNative, recovered: !!p.recovered });
 }
 // Read back one IG media item (used to verify a story that was just published)
 async function handleIgCheck(env, url) {

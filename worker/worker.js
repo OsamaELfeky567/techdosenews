@@ -626,6 +626,36 @@ async function slotDispatch(env) {
   return rec({ dispatched: res.status });
 }
 
+// ---------- token health: how long the Meta tokens have left (needs FB_APP_ID + FB_APP_SECRET) ----------
+// Sanitised on purpose: no token strings, no app id, no full scope list leave this endpoint.
+async function tokenHealth(env) {
+  const out = { checked_at: new Date().toISOString(), configured: !!(env.FB_APP_ID && env.FB_APP_SECRET), tokens: {} };
+  if (!out.configured) { out.note = "FB_APP_ID/FB_APP_SECRET not set"; return out; }
+  const appTok = env.FB_APP_ID + "|" + env.FB_APP_SECRET;
+  const now = Math.floor(Date.now() / 1000);
+  const need = { page: "pages_manage_posts", ig: "instagram_content_publish" };
+  for (const name of ["page", "ig"]) {
+    const tok = name === "page" ? env.FB_PAGE_TOKEN : env.IG_PAGE_TOKEN;
+    if (!tok) { out.tokens[name] = { present: false }; continue; }
+    let d = {};
+    try {
+      const r = await fetch("https://graph.facebook.com/v21.0/debug_token?input_token=" + encodeURIComponent(tok) + "&access_token=" + encodeURIComponent(appTok));
+      d = (await r.json()).data || {};
+    } catch (e) { out.tokens[name] = { present: true, valid: false, error: "debug failed" }; continue; }
+    const exp = d.expires_at;
+    out.tokens[name] = {
+      present: true,
+      valid: !!d.is_valid,
+      type: d.type || null,
+      expires_at: exp === undefined ? null : exp,
+      days_left: exp === 0 ? "never" : (exp ? Math.round((exp - now) / 86400) : null),
+      can_publish: Array.isArray(d.scopes) ? d.scopes.includes(need[name]) : null,
+      error: d.error ? "invalid token" : null,
+    };
+  }
+  return out;
+}
+
 // ---------- dashboard stats (aggregates only, refreshed by the cron; served at GET /stats) ----------
 const RAWREPO = "https://raw.githubusercontent.com/OsamaELfeky567/techdosenews/main/";
 const TGCHAT = "-1005865407809";
@@ -730,6 +760,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/tgdigest") return handleTgDigest(env, req);
     if (req.method === "POST" && url.pathname === "/tgpost") return handleTgPost(env, req);
     if (req.method === "GET" && url.pathname === "/stats") return handleStats(env, ctx);
+    if (req.method === "GET" && url.pathname === "/tokenhealth") return json(await tokenHealth(env));
     if (url.pathname === "/health") return json({ ok: true });
     return new Response("not found", { status: 404 });
   },

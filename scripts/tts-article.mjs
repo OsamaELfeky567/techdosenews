@@ -258,17 +258,25 @@ async function release(tag) {
   if (!post.ok) throw new Error(`release create ${post.status} ${(await post.text()).slice(0, 200)}`);
   return post.json();
 }
+async function listAssets(rel) {
+  const out = [];
+  for (let page = 1; page <= 15; page++) {
+    const r = await api(`/repos/${OWNER}/${REPO}/releases/${rel.id}/assets?per_page=100&page=${page}`);
+    if (!r.ok) break;
+    const j = await r.json();
+    out.push(...(j.assets || []));
+    if ((j.assets || []).length < 100) break;
+  }
+  return out;
+}
 async function findAsset(rel, name) {
-  const r = await api(`/repos/${OWNER}/${REPO}/releases/${rel.id}/assets?name=${encodeURIComponent(name)}`);
-  if (!r.ok) return null;
-  const j = await r.json();
-  return (j.assets || []).find(a => a.name === name) || null;
+  return (await listAssets(rel)).find(a => a.name === name) || null;
 }
 async function upload(rel, file, name) {
   const existing = await findAsset(rel, name);
   if (existing && FORCE) {
     const d = await api(`/repos/${OWNER}/${REPO}/releases/assets/${existing.id}`, { method: 'DELETE' });
-    log('deleted old asset', name, d.status);
+    log('replaced old asset', name, d.status);
   } else if (existing) return existing;
   const buf = fs.readFileSync(file);
   const r = await fetch(`https://uploads.github.com/repos/${OWNER}/${REPO}/releases/${rel.id}/assets?name=${encodeURIComponent(name)}`, {
@@ -276,8 +284,13 @@ async function upload(rel, file, name) {
     headers: { authorization: `Bearer ${GH}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'td-arabi-tts', 'content-type': 'audio/mpeg', 'content-length': String(buf.length) },
     body: buf,
   });
-  if (!r.ok) throw new Error(`asset upload ${r.status} ${(await r.text()).slice(0, 200)}`);
-  return r.json();
+  if (r.ok) return r.json();
+  const txt = await r.text();
+  if (r.status === 422) { // already uploaded by an earlier run
+    const have = await findAsset(rel, name);
+    if (have) return have;
+  }
+  throw new Error(`asset upload ${r.status} ${txt.slice(0, 200)}`);
 }
 
 // ---------- main ----------

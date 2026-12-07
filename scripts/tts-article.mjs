@@ -279,14 +279,15 @@ async function listAssets(rel) {
 async function findAsset(rel, name) {
   return (await listAssets(rel)).find(a => a.name === name) || null;
 }
-async function upload(rel, file, name) {
+async function upload(rel, file, name, label) {
   const existing = await findAsset(rel, name);
   if (existing && FORCE) {
     const d = await api(`/repos/${OWNER}/${REPO}/releases/assets/${existing.id}`, { method: 'DELETE' });
     log('replaced old asset', name, d.status);
   } else if (existing) return existing;
   const buf = fs.readFileSync(file);
-  const r = await fetch(`https://uploads.github.com/repos/${OWNER}/${REPO}/releases/${rel.id}/assets?name=${encodeURIComponent(name)}`, {
+  const q = `name=${encodeURIComponent(name)}` + (label ? `&label=${encodeURIComponent(label)}` : '');
+  const r = await fetch(`https://uploads.github.com/repos/${OWNER}/${REPO}/releases/${rel.id}/assets?${q}`, {
     method: 'POST',
     headers: { authorization: `Bearer ${GH}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'td-arabi-tts', 'content-type': 'audio/mpeg', 'content-length': String(buf.length) },
     body: buf,
@@ -324,7 +325,8 @@ async function main() {
       if (rel) { // already uploaded by an earlier run: just re-link it
         const have = await findAsset(rel, name);
         if (have && !FORCE) {
-          a.audio = { url: have.browser_download_url, dur: a.audio && a.audio.dur || 0, size: have.size, voice: TTS_VOICE, model: TTS_MODEL, speed: TTS_SPEED, at: new Date().toISOString() };
+          const d = /dur=([\d.]+)/.exec(have.label || '');
+          a.audio = { url: have.browser_download_url, dur: d ? Number(d[1]) : (a.audio && a.audio.dur) || 0, size: have.size, voice: TTS_VOICE, model: TTS_MODEL, speed: TTS_SPEED, at: new Date().toISOString() };
           results.push({ id: a.id, reused: have.browser_download_url });
           log('reused', name);
           continue;
@@ -343,7 +345,7 @@ async function main() {
       const dur = Math.round(probe(mp3) * 10) / 10;
       const size = fs.statSync(mp3).size;
       let url = '';
-      if (rel) url = (await upload(rel, mp3, name)).browser_download_url;
+      if (rel) url = (await upload(rel, mp3, name, 'dur=' + dur)).browser_download_url;
       a.audio = { url, dur, size, voice: TTS_VOICE, model: TTS_MODEL, speed: TTS_SPEED, at: new Date().toISOString() };
       results.push({ id: a.id, dur, size, url, words: w });
       log('ok', a.id, dur + 's', Math.round(size / 1024) + 'KB');

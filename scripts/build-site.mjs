@@ -286,7 +286,7 @@ function setPct(f){f=Math.max(0,Math.min(1,f||0));fill.style.width=(f*100)+'%';b
 function idle(){ico.textContent='▶';lab.textContent=label;}
 btn.addEventListener('click',function(){
  if(!a){a=new Audio();a.preload='auto';a.src=el.dataset.src;
-  a.addEventListener('loadedmetadata',function(){if(!total&&a.duration){total=a.duration;}});
+  a.addEventListener('loadedmetadata',function(){if(!total&&a.duration){total=a.duration;tm.textContent=fmt(total);}});
   a.addEventListener('timeupdate',function(){setPct(total?a.currentTime/total:0);tm.textContent=fmt(a.currentTime);});
   a.addEventListener('ended',function(){setPct(0);tm.textContent=fmt(total);idle();});
   a.addEventListener('error',function(){ico.textContent='▶';lab.textContent='الصوت غير متاح';btn.disabled=true;});

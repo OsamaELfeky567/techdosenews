@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-07T08:29:06.790Z",
+    "status": "published",
+    "title": "معدل تقني يتمكن من الدخول إلى خريطة لعبة مصغرة داخل جي تي إيه 6",
+    "errors": [
+      "thin body 638w < 650"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-07T05:47:46.584Z",
     "status": "published",
     "title": "تعرف على أسعار أجهزة ألعاب بلايستيشن 5 وإكس بوكس وسويتش 2 في الأسواق",
@@ -576,17 +585,5 @@
       "thin body 236w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T03:43:05.676Z",
-    "status": "published",
-    "title": "مقارنة بين هاتفي سامسونج جالاكسي إس 26 بلس وإس 26 إف إي",
-    "errors": [
-      "thin body 249w < 280",
-      "thin body 267w < 280",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

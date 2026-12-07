@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>جاري التحميل — TD بالعربي</title>
 <script>const theme=localStorage.getItem('td-theme');if(theme==='dark'||(!theme&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark')</script>
+<meta name="color-scheme" content="light dark">
+<title>جاري التحميل — TD بالعربي</title>
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="اقرأ المقال كاملاً على TD بالعربي: أخبار التقنية والذكاء الاصطناعي والألعاب والهواتف بالعربية، مع شرح مبسط وروابط للمصادر.">
 <meta name="author" content="TD بالعربي">
@@ -25,6 +26,10 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TD بالعربي">
 <script>
 // Old query URLs (article.html?id=...) -> new static page. GitHub Pages cannot 301, so redirect early.
 // The map is injected inline by build-site.mjs so the redirect needs zero network (Googlebot-safe).
@@ -89,6 +94,7 @@ fetch('/data/articles/url-map.json').then(function(r){return r.json()}).then(fun
 <style>.sb-toast{position:fixed;bottom:-80px;left:50%;transform:translateX(-50%);background:var(--bg-card,#1e293b);color:var(--text,#fff);padding:12px 28px;border-radius:12px;font-size:.9rem;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9999;transition:all .35s cubic-bezier(.22,1,.36,1);opacity:0;pointer-events:none;white-space:nowrap}.sb-toast.show{bottom:32px;opacity:1;pointer-events:auto}.sb-toast svg{display:inline-block;vertical-align:middle;margin-left:8px;width:18px;height:18px}</style>
 <script src="/js/analytics.js" async></script>
 <script src="/js/push.js" defer></script>
+<script src="/js/pwa.js" defer></script>
 <link rel="alternate" type="application/rss+xml" title="TD بالعربي - RSS Feed" href="https://td-arabi.com/rss.xml">
 </head>
 <body>

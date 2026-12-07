@@ -1,0 +1,25 @@
+{
+  "name": "TD بالعربي — أخبار التقنية",
+  "short_name": "TD بالعربي",
+  "description": "أخبار التقنية والذكاء الاصطناعي والهواتف والسيارات الكهربائية والألعاب والأمن السيبراني بالعربية، مع أدلة شراء ومقارنات وأدوات مجانية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#c81e1e",
+  "categories": ["news", "technology"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "آخر الأخبار", "url": "/news/" },
+    { "name": "أسعار الهواتف", "url": "/phones/" },
+    { "name": "الأدوات المجانية", "url": "/free-tools/" }
+  ]
+}

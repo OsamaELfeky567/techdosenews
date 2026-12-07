@@ -3,10 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>const theme=localStorage.getItem('td-theme');if(theme==='dark'||(!theme&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark')</script>
+<meta name="color-scheme" content="light dark">
+<script>!function(){var d=document.documentElement,s=localStorage.getItem('td-theme');if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme:dark)').matches))d.setAttribute('data-theme','dark');window.tdSetTheme=function(m){if(m==='dark'){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}var b=document.getElementById('sbThemeToggle');if(b){var k=m==='dark';b.textContent=k?'☀️':'🌙';b.setAttribute('aria-label',k?'الوضع النهاري':'الوضع الليلي');b.setAttribute('aria-pressed',k?'true':'false')}var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',m==='dark'?'#0a0e17':'#ffffff')};window.tdToggleTheme=function(){var k=d.getAttribute('data-theme')==='dark';try{localStorage.setItem('td-theme',k?'light':'dark')}catch(e){}tdSetTheme(k?'light':'dark')};document.addEventListener('DOMContentLoaded',function(){tdSetTheme(d.getAttribute('data-theme')==='dark'?'dark':'light')})}()</script>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TD بالعربي">
+<script src="/js/pwa.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
@@ -30,6 +38,7 @@
 <button class="sb-menu-btn" aria-label="القائمة" aria-expanded="false" onclick="var n=document.querySelector('.sb-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
 <div class="sb-logo-wrap" style="margin:0;font-size:inherit;font-weight:inherit"><a href="/" class="sb-logo">TD <span>بالعربي</span></a></div>
 <nav class="sb-nav" aria-label="القائمة الرئيسية"><a href="/">الرئيسية</a><a href="/news/">كل الأخبار</a><a href="/guides/">أدلة</a><a href="/free-tools/">أدوات</a><a href="/category/ai/">الذكاء الاصطناعي</a><a href="/category/cybersecurity/">أمن سيبراني</a><a href="/category/companies/">شركات</a><a href="/category/phones/">هواتف ذكية</a><a href="/category/ev/">سيارات كهربائية</a><a href="/category/gaming/">ألعاب</a><a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a><a href="https://t.me/TDArabi_News" class="sb-telegram-btn" target="_blank" rel="noopener">تيليجرام</a></nav>
+<button class="sb-theme-toggle" id="sbThemeToggle" type="button" onclick="tdToggleTheme()" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button>
 </div></header>
 <main class="sb-article-main"><div class="sb-container" style="display:block"><article class="sb-article" style="max-width:860px;margin:0 auto">
 <nav aria-label="مسار التنقل" style="font-size:.85rem;color:var(--muted);margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/guides/">أدلة</a></nav>

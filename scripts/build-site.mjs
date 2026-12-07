@@ -96,13 +96,38 @@ if (OUT === '.' && globalThis.__lightList) {
   fs.writeFileSync(ih, h, 'utf8');
 }
 
+// home-page numbers block: refreshed on every build so it never shows stale counts
+if (OUT === '.') {
+  const ar = n => Number(n || 0).toLocaleString('ar-EG');
+  const models = rj('data/phones/models.json', []);
+  const modelCount = Array.isArray(models) ? models.length : 0;
+  let toolCount = 0;
+  try { toolCount = fs.readdirSync('free-tools', { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join('free-tools', d.name, 'index.html'))).length; } catch (e) {}
+  const lastDate = articles[0] ? fmtDate(articles[0].date) : '';
+  const stats = `<div class="sb-statbar" aria-label="أرقام الموقع"><div><b>${ar(articles.length)}</b><small>خبر منشور</small></div><div><b>${ar(modelCount)}</b><small>هاتف بأسعاره</small></div><div><b>${ar(toolCount)}</b><small>أداة مجانية</small></div><div><b>${ar(Object.keys(CATS).length)}</b><small>أقسام</small></div><div><b style="font-size:1rem">${esc(lastDate)}</b><small>آخر تحديث</small></div></div>`;
+  const sh = 'index.html';
+  let hs = fs.readFileSync(sh, 'utf8');
+  if (/<!--STATS-START-->[\s\S]*?<!--STATS-END-->/.test(hs)) {
+    hs = hs.replace(/<!--STATS-START-->[\s\S]*?<!--STATS-END-->/, () => '<!--STATS-START-->' + stats + '<!--STATS-END-->');
+    fs.writeFileSync(sh, hs, 'utf8');
+  }
+}
+
 // ---------- shared layout ----------
 const HEAD_COMMON = `<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>const theme=localStorage.getItem('td-theme');if(theme==='dark'||(!theme&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark')</script>
+<meta name="color-scheme" content="light dark">
+<script>!function(){var d=document.documentElement,s=localStorage.getItem('td-theme');if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme:dark)').matches))d.setAttribute('data-theme','dark');window.tdSetTheme=function(m){if(m==='dark'){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}var b=document.getElementById('sbThemeToggle');if(b){var k=m==='dark';b.textContent=k?'\u2600\ufe0f':'\ud83c\udf19';b.setAttribute('aria-label',k?'الوضع النهاري':'الوضع الليلي');b.setAttribute('aria-pressed',k?'true':'false')}var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',m==='dark'?'#0a0e17':'#ffffff')};window.tdToggleTheme=function(){var k=d.getAttribute('data-theme')==='dark';try{localStorage.setItem('td-theme',k?'light':'dark')}catch(e){}tdSetTheme(k?'light':'dark')};document.addEventListener('DOMContentLoaded',function(){tdSetTheme(d.getAttribute('data-theme')==='dark'?'dark':'light')})}()</script>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TD بالعربي">
+<script src="/js/pwa.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
@@ -113,6 +138,7 @@ const HEADER = `<header class="sb-header"><div class="sb-container">
 <button class="sb-menu-btn" aria-label="القائمة" aria-expanded="false" onclick="var n=document.querySelector('.sb-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
 <div class="sb-logo-wrap" style="margin:0;font-size:inherit;font-weight:inherit"><a href="/" class="sb-logo">TD <span>بالعربي</span></a></div>
 <nav class="sb-nav" aria-label="القائمة الرئيسية"><a href="/">الرئيسية</a><a href="/news/">كل الأخبار</a><a href="/guides/">أدلة</a><a href="/free-tools/">أدوات</a>${Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= 5).map(c => `<a href="/category/${c}/">${esc(catLabel(c))}</a>`).join('')}<a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a>${site.social_verified === true ? `<a href="${esc(site.telegram_url)}" class="sb-telegram-btn" target="_blank" rel="noopener">تيليجرام</a>` : ''}</nav>
+<button class="sb-theme-toggle" id="sbThemeToggle" type="button" onclick="tdToggleTheme()" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button>
 </div></header>`;
 const FOOTER = `<footer class="sb-footer"><div class="sb-container">
 <div class="sb-footer-grid"><div class="sb-footer-col"><div class="sb-footer-logo">TD <span>بالعربي</span></div>
@@ -179,10 +205,38 @@ const PAGE_CSS = `<style>
 @media(min-width:961px){.td-ad-m{display:none}}
 </style>`;
 
+// related articles: same category first, then shared tags, then shared title words, then recency.
+// Never the current article; when there are not enough real matches, fall back to the newest of the same category,
+// then to the newest overall (articles[] is already newest-first).
+const STOP_WORDS = new Set(['من', 'في', 'على', 'عن', 'إلى', 'الى', 'مع', 'هذا', 'هذه', 'ذلك', 'التي', 'الذي', 'الذين', 'ما', 'لا', 'أن', 'إن', 'او', 'أو', 'و', 'ثم', 'قد', 'كان', 'كانت', 'هو', 'هي', 'كما', 'بعد', 'قبل', 'بين', 'حتى', 'كل', 'بعض', 'عند', 'لدى', 'هل', 'لم', 'لن', 'يا', 'اي', 'أي', 'هناك', 'جدا', 'جداً', 'the', 'a', 'an', 'of', 'and', 'or', 'to', 'in', 'on', 'for', 'with', 'is', 'are', 'was', 'were', 'be', 'by', 'at', 'as', 'it', 'this', 'that', 'from', 'new', 'after', 'before', 'its', 'his', 'her', 'their']);
+const kw = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP_WORDS.has(w));
 function related(a, n = 5) {
-  const same = articles.filter(x => x.id !== a.id && x.category === a.category);
-  const rest = articles.filter(x => x.id !== a.id && x.category !== a.category);
-  return [...same, ...rest].slice(0, n);
+  const baseTags = new Set((a.tags || []).map(t => String(t).toLowerCase().trim()).filter(Boolean));
+  const baseWords = new Set(kw((a.title || '') + ' ' + (a.excerpt || '') + ' ' + (a.tags || []).join(' ')));
+  const now = Date.now();
+  const scored = articles.filter(x => x.id !== a.id).map(x => {
+    let s = 0;
+    if (x.category === a.category) s += 6;
+    const xt = (x.tags || []).map(t => String(t).toLowerCase().trim());
+    s += 4 * xt.filter(t => baseTags.has(t)).length;
+    const xw = new Set(kw((x.title || '') + ' ' + (x.excerpt || '')));
+    let shared = 0;
+    baseWords.forEach(w => { if (xw.has(w)) shared++; });
+    s += Math.min(shared, 10) * 1.1;
+    const days = (now - new Date(x.date)) / 864e5;
+    s += Math.max(0, 3 - days / 90);
+    return { x, s };
+  }).sort((p, q) => q.s - p.s || new Date(q.x.date) - new Date(p.x.date));
+  const out = scored.filter(p => p.s >= 6).map(p => p.x).slice(0, n);
+  if (out.length < n) {
+    const seen = new Set(out.map(x => x.id));
+    for (const x of articles) { if (out.length >= n) break; if (x.id === a.id || seen.has(x.id) || x.category !== a.category) continue; out.push(x); seen.add(x.id); }
+  }
+  if (out.length < n) {
+    const seen = new Set(out.map(x => x.id));
+    for (const x of articles) { if (out.length >= n) break; if (x.id === a.id || seen.has(x.id)) continue; out.push(x); seen.add(x.id); }
+  }
+  return out;
 }
 
 let cleanBudget = Number(process.env.CLEAN_BUDGET || 120); // text-light Discover images are capped per build so a full --all run stays inside the workflow timeout
@@ -321,7 +375,7 @@ ${HEADER}
 <article class="td-article">
 <nav aria-label="مسار التنقل" style="font-size:.85rem;color:var(--muted);margin-bottom:8px"><a href="/">الرئيسية</a> › <a href="/news/">الأخبار</a> › ${hubCats().includes(a.category) ? `<a href="${catBase(a.category)}">${esc(catLabel(a.category))}</a>` : `<span>${esc(catLabel(a.category))}</span>`}</nav>
 <h1>${esc(title)}</h1>
-${a.is_rumor ? '<p style="display:inline-block;background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:8px;font-weight:700;font-size:.85rem;margin:0 0 10px">معلومات غير مؤكدة (تسريبات)</p>' : ''}
+${a.is_rumor ? '<p class="td-rumor" style="display:inline-block;background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:8px;font-weight:700;font-size:.85rem;margin:0 0 10px">معلومات غير مؤكدة (تسريبات)</p>' : ''}
 <div class="td-meta"><a href="${AUTHOR_PATH}" rel="author" style="color:inherit;font-weight:700;text-decoration:none">${esc(site.author_name)}</a><time datetime="${published}">${fmtDate(a.date)}</time><span>${esc(catLabel(a.category))}</span><span>${esc(String(a.readTime || '').replace('min read', 'دقائق قراءة'))}</span></div>
 <figure class="td-fig">${imgTag}${credit}</figure>
 ${audioPlayer(a)}
@@ -335,9 +389,13 @@ ${variant === 1 ? quickChips : ''}
 <div class="td-source"><b>المصدر الأصلي</b><p style="margin:0">نشر الخبر أول مرة على <a href="${esc(a.link)}" rel="noopener nofollow" target="_blank">${esc(a.source)}</a>${a.source_title ? ' — ' + esc(decodeEnt(a.source_title)) : ''}</p><p class="td-ai-note" style="margin:8px 0 0">ننسب كل خبر إلى مصدره، ونضيف عليه قراءة تحريرية بالعربية. ${esc(site.ai_disclosure || '')}</p></div>
 ${site.social_verified === true ? `<div class="td-tg"><b style="font-size:1.15rem">📲 وصلك الخبر؟ خلي الباقي يوصلك لوحده</b><br><span style="opacity:.92;font-size:.95rem;display:block;margin:6px 0 4px">أهم أخبار التقنية والهواتف والذكاء الاصطناعي على تيليجرام، ومعاها أدوات مجانية: استخراج النص من الصور، تحويل الصور إلى PDF، ودمج الملفات.</span><a href="${esc((site.telegram_links && site.telegram_links.article) || site.telegram_url)}" target="_blank" rel="noopener">انضم للقناة مجانًا</a>${site.facebook_url ? ` <a href="${esc(site.facebook_url)}" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>` : ''}</div>` : ''}
 <div>${tags}</div>
-<p style="margin-top:18px;font-size:.9rem">شارك: <a href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://t.me/share/url?url=${enc}&text=${encT}" target="_blank" rel="noopener">تيليجرام</a> · <a href="https://wa.me/?text=${encT}%20${enc}" target="_blank" rel="noopener">واتساب</a> · <a href="https://x.com/intent/post?url=${enc}&text=${encT}" target="_blank" rel="noopener">X</a></p>
+<div class="td-sharebox">
+<div class="td-share-label">عجبك الخبر؟<small>ابعته لأصحابك على واتساب في ثانية</small></div>
+<a class="td-wa" href="https://wa.me/?text=${encT}%20${enc}" target="_blank" rel="noopener" aria-label="مشاركة المقال على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.298.347-.497.116-.198.058-.371-.058-.52-.116-.148-.66-1.59-.905-2.177-.238-.573-.48-.494-.66-.503l-.562-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.695.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>مشاركة على واتساب</a>
+<div class="td-share-alt"><span>أو عبر:</span><a href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener">فيسبوك</a><a href="https://t.me/share/url?url=${enc}&text=${encT}" target="_blank" rel="noopener">تيليجرام</a><a href="https://x.com/intent/post?url=${enc}&text=${encT}" target="_blank" rel="noopener">X</a><button type="button" onclick="tdCopyLink(this)" data-url="${u}">نسخ الرابط</button></div>
+</div>
 <div style="margin:26px 0;padding:16px 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2,#f1f5f9)"><b style="display:block;margin-bottom:8px">🛠️ أدوات مجانية قد تفيدك</b><a href="/free-tools/images-to-pdf/">تحويل الصور إلى PDF</a> · <a href="/free-tools/merge-pdf/">دمج ملفات PDF</a> · <a href="/free-tools/arabic-ocr/">استخراج النص من الصورة</a> · <a href="/free-tools/qr-generator/">مولد رمز QR</a> · <a href="/free-tools/">كل الأدوات</a></div>
-<h2 style="font-size:1.2rem;margin:28px 0 10px">اقرأ أيضا</h2>
+<h2 style="font-size:1.2rem;margin:28px 0 10px">اقرأ كمان</h2>
 <div class="td-cards">${relCards}</div>
 </article>
 <aside class="td-side">

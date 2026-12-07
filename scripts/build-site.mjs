@@ -378,6 +378,7 @@ if (!SITEMAPS_ONLY) {
     let pr = 0;
     for (const d of fs.readdirSync('news', { withFileTypes: true })) {
       if (!d.isDirectory() || d.name === 'page' || keep.has(d.name)) continue;
+      if (fs.existsSync(path.join('news', d.name, '.redirect'))) continue; // redirect stub of a deleted duplicate: never prune
       if (fs.existsSync(path.join('news', d.name, 'index.html')) && articles.length > 20) { fs.rmSync(path.join('news', d.name), { recursive: true, force: true }); pr++; }
     }
     if (pr) console.log('pruned ' + pr + ' stale article pages');

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-07T05:32:27.276Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 630w < 650",
+      "thin body 488w < 650",
+      "thin body 596w < 650",
+      "thin body 496w < 650",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-07T05:01:12.368Z",
     "status": "published",
     "title": "قائمة أبرز ألعاب شهر ديسمبر 2026 وأهم الإصدارات الجديدة",
@@ -571,21 +584,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-05T03:01:05.171Z",
-    "status": "published",
-    "title": "كومودور تطلق خدمة اتصالات وتبدأ شحن هاتفها الذكي الصدفي الجديد",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-07T05:03:42.943Z",
-    "status": "published",
-    "title": "قائمة أبرز ألعاب شهر ديسمبر 2026 وأبرز العناوين الجديدة المتوفرة",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

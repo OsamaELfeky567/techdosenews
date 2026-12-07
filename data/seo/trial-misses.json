@@ -1,5 +1,31 @@
 [
   {
+    "at": "2026-12-07T05:32:27.276Z",
+    "status": "no_article_passed",
+    "words_tried": [
+      630,
+      488,
+      596,
+      496,
+      412
+    ],
+    "sources_tried": [
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "عرب هاردوير"
+    ],
+    "reasons": [
+      "thin body 630w < 650",
+      "thin body 488w < 650",
+      "thin body 596w < 650",
+      "thin body 496w < 650",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "thin body 412w < 650"
+    ]
+  },
+  {
     "at": "2026-12-06T20:47:43.811Z",
     "status": "no_article_passed",
     "words_tried": [

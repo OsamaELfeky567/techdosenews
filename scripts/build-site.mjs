@@ -237,11 +237,14 @@ const PAGE_CSS = `<style>
 // then to the newest overall (articles[] is already newest-first).
 const STOP_WORDS = new Set(['من', 'في', 'على', 'عن', 'إلى', 'الى', 'مع', 'هذا', 'هذه', 'ذلك', 'التي', 'الذي', 'الذين', 'ما', 'لا', 'أن', 'إن', 'او', 'أو', 'و', 'ثم', 'قد', 'كان', 'كانت', 'هو', 'هي', 'كما', 'بعد', 'قبل', 'بين', 'حتى', 'كل', 'بعض', 'عند', 'لدى', 'هل', 'لم', 'لن', 'يا', 'اي', 'أي', 'هناك', 'جدا', 'جداً', 'the', 'a', 'an', 'of', 'and', 'or', 'to', 'in', 'on', 'for', 'with', 'is', 'are', 'was', 'were', 'be', 'by', 'at', 'as', 'it', 'this', 'that', 'from', 'new', 'after', 'before', 'its', 'his', 'her', 'their']);
 const kw = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP_WORDS.has(w));
+const liveIds = new Set(live.map(x => x.id));
 function related(a, n = 5) {
   const baseTags = new Set((a.tags || []).map(t => String(t).toLowerCase().trim()).filter(Boolean));
   const baseWords = new Set(kw((a.title || '') + ' ' + (a.excerpt || '') + ' ' + (a.tags || []).join(' ')));
   const now = Date.now();
-  const scored = articles.filter(x => x.id !== a.id).map(x => {
+  // only live articles get internal links: an archived page is out of the sitemap and, once marked
+  // noindex, must not keep receiving links (or leaking its source photo into a live page's cards)
+  const scored = articles.filter(x => x.id !== a.id && liveIds.has(x.id)).map(x => {
     let s = 0;
     if (x.category === a.category) s += 6;
     const xt = (x.tags || []).map(t => String(t).toLowerCase().trim());
@@ -340,7 +343,14 @@ function articlePage(a) {
   const imgTag = `<img src="${esc(heroImg)}" alt="${esc(title)}" fetchpriority="high" decoding="async"${heroIsCard ? ' width="1200" height="630"' : (a.image_w && a.image_h ? ` width="${a.image_w}" height="${a.image_h}"` : '')} style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover">`;
   const credit = heroIsCard ? '' : a.image_source && !['default', 'pexels'].includes(a.image_source) ? `<figcaption style="font-size:.8rem;color:var(--muted);margin-top:6px">الصورة من موقع المصدر: ${esc(a.source)}</figcaption>` : (a.image_source === 'pexels' ? '<figcaption style="font-size:.8rem;color:var(--muted);margin-top:6px">الصورة: Pexels</figcaption>' : '');
   const relList = related(a, 6);
-  const thumb = r => (r.image && /^https?:/.test(r.image) ? r.image : BASE + '/img/og-image.png');
+  // a card thumbnail never hotlinks a source site's photo: Pexels and our own files are fine,
+  // anything else falls back to the article's own generated card
+  const thumb = r => {
+    const u = String(r.image || '');
+    if (/^https?:\/\/(images\.)?pexels\.com\//.test(u) || u.startsWith(BASE + '/')) return u;
+    try { if (fs.existsSync(path.join(OUT, r.path.replace(/^\//, ''), 'og-v3.jpg'))) return BASE + r.path + 'og-v3.jpg'; } catch (e) {}
+    return BASE + '/img/og-image.png';
+  };
   const relCards = relList.slice(0, 3).map(r => `<a class="td-rc" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="320" height="180"><span>${esc(r.title)}</span></a>`).join('');
   const sideItems = related(a, 12).slice(3, 10).map(r => `<a class="td-side-item" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="72" height="54"><span>${esc(r.title)}</span></a>`).join('');
   const analysis = String(a.analysis || '').trim();

@@ -432,6 +432,7 @@ async function main() {
     if (!isTech) continue;
     pool.push({ title: it.title, sourceId: s.id });
     if (seenLinks.has(it.link)) continue;
+    seenLinks.add(it.link); // a feed can repeat the same URL; without this the same source link published twice in one run (7 Dec duplicate)
     if ([...recentSrcTitles, ...recentTitles].some(t => jaccard(t, it.title) > 0.55)) continue;
     if (!TREND_DESK && it.text.length < 120) continue;
     cands.push({ ...it, tracked, gaming: !!s.gaming_only, sourceId: s.id, sourceName: s.name, trust: s.trust_score || 50, ageH, score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) });
@@ -561,6 +562,7 @@ async function main() {
     if (idx.length > KEEP) { const arch = rj('data/articles/archive.json', []); wj('data/articles/archive.json', [...arch, ...idx.slice(KEEP)]); }
     wj(INDEX, idx.slice(0, KEEP));
     const pl = rj('data/published_links.json', []); pl.push(c.link); wj('data/published_links.json', pl.slice(-3000));
+    seenLinks.add(c.link); // and never let the same link publish twice in the same run
     const tp = rj('data/published_topics.json', []); tp.unshift({ title: entry.title, source: c.sourceName, timestamp: entry.date, topic_fp: '' }); wj('data/published_topics.json', tp.slice(0, 300));
     wj('.run/new-urls.json', [entry.techdose_link]);
     return finish('published');

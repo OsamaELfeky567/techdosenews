@@ -137,7 +137,7 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 const HEADER = `<header class="sb-header"><div class="sb-container">
 <button class="sb-menu-btn" aria-label="القائمة" aria-expanded="false" onclick="var n=document.querySelector('.sb-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
 <div class="sb-logo-wrap" style="margin:0;font-size:inherit;font-weight:inherit"><a href="/" class="sb-logo">TD <span>بالعربي</span></a></div>
-<nav class="sb-nav" aria-label="القائمة الرئيسية"><a href="/">الرئيسية</a><a href="/news/">كل الأخبار</a><a href="/guides/">أدلة</a><a href="/prices/">أسعار الموبايلات</a><a href="/free-tools/">أدوات</a>${Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= 5).map(c => `<a href="/category/${c}/">${esc(catLabel(c))}</a>`).join('')}<a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a>${site.social_verified === true ? `<a href="${esc(site.telegram_url)}" class="sb-telegram-btn" target="_blank" rel="noopener">تيليجرام</a>` : ''}</nav>
+<nav class="sb-nav" aria-label="القائمة الرئيسية"><a href="/">الرئيسية</a><a href="/news/">كل الأخبار</a><a href="/guides/">أدلة</a><a href="/reviews/">مراجعات</a><a href="/free-tools/">أدوات</a>${Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= 5).map(c => `<a href="/category/${c}/">${esc(catLabel(c))}</a>`).join('')}<a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a>${site.social_verified === true ? `<a href="${esc(site.telegram_url)}" class="sb-telegram-btn" target="_blank" rel="noopener">تيليجرام</a>` : ''}</nav>
 <button class="sb-theme-toggle" id="sbThemeToggle" type="button" onclick="tdToggleTheme()" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button>
 </div></header>`;
 const FOOTER = `<footer class="sb-footer"><div class="sb-container">
@@ -504,6 +504,56 @@ ${FOOTER}
 const HUB_MIN = 5;
 const hubCats = () => Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= HUB_MIN);
 const catBase = c => c ? `/category/${c}/` : '/news/';
+// Reviews hub (/reviews/): every review, hands-on and comparison article in one crawlable page.
+const REVIEW_RE = /(مراجعة|مراجعه|تجربة|تجربتنا|اختبار|review|hands-on|مقارنة)/i;
+function reviewArticles() {
+  return articles.filter(a => REVIEW_RE.test(a.title || '') || (a.tags || []).some(t => /مراجعة|review/i.test(String(t))));
+}
+function reviewsPage() {
+  const u = BASE + '/reviews/';
+  const items = reviewArticles();
+  const list = items.slice(0, 80).map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
+  const TT = 'مراجعات وتجارب التقنية بالعربي | ' + site.site_name;
+  const DD = `مراجعات وتجارب ${site.site_name}: ${items.length} مراجعة وتجربة عملية للهواتف والألعاب والسماعات وأجهزة التقنية بالعربية، مع المواصفات والأسعار والانطباع النهائي.`;
+  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'مراجعات وتجارب', url: u, inLanguage: 'ar',
+    description: DD, isPartOf: { '@type': 'WebSite', name: site.site_name, url: BASE },
+    mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.slice(0, 40).map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: url(a), name: a.title })) } };
+  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: site.site_name, item: BASE + '/' },
+    { '@type': 'ListItem', position: 2, name: 'مراجعات وتجارب', item: u }] };
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+${HEAD_COMMON}
+<title>${esc(TT)}</title>
+<meta name="description" content="${esc(DD)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${u}">
+<link rel="alternate" hreflang="ar" href="${u}">
+${AD_CSS}
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="${esc(site.site_name)}">
+<meta property="og:title" content="مراجعات وتجارب"><meta property="og:url" content="${u}"><meta property="og:image" content="${esc(site.logo_url)}">
+<script type="application/ld+json">${jsonLd(ld)}</script>
+<script type="application/ld+json">${jsonLd(crumbs)}</script>
+</head>
+<body>
+${HEADER}
+<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto">
+<nav aria-label="مسار التنقل" style="font-size:.85rem;color:var(--muted);margin-bottom:8px"><a href="/">الرئيسية</a> › <span>مراجعات وتجارب</span></nav>
+<h1>مراجعات وتجارب</h1>
+<p style="font-size:1.05rem;line-height:1.9;color:var(--text-2)">كل مراجعات ${esc(site.site_name)} وتجاربها العملية في مكان واحد: هواتف وسماعات وألعاب وأجهزة، مع المواصفات والأسعار والانطباع النهائي بعد الاستخدام. المراجعات مرتبة من الأحدث للأقدم.</p>
+<nav aria-label="أقسام ذات صلة" class="hub-chips"><a href="/news/">كل الأخبار</a><a href="/phones/">أسعار الهواتف</a><a href="/compare/">مقارنات الهواتف</a><a href="/guides/">أدلة الشراء</a></nav>
+${AD_HUB_TOP}
+<ul class="hub-list">${list || '<li class="hub-item"><p class="hub-ex">لا توجد مراجعات منشورة بعد.</p></li>'}</ul>
+${AD_HUB_BOTTOM}
+</div></div></main>
+${FOOTER}
+<script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
+</body>
+</html>
+`;
+}
+
 function hubPage(items, page, pages, cat) {
   const root = catBase(cat), lab = cat ? catLabel(cat) : '';
   const pg = p => p === 1 ? root : root + 'page/' + p + '/';
@@ -513,7 +563,7 @@ function hubPage(items, page, pages, cat) {
   const DD = cat
     ? `أحدث أخبار ${lab} بالعربية${page > 1 ? ' - صفحة ' + page : ''}: ${items.length} خبراً مختاراً من ${site.site_name} عن الهواتف والذكاء الاصطناعي والألعاب والأمن السيبراني.`
     : `آخر أخبار التقنية والذكاء الاصطناعي بالعربية${page > 1 ? ' - صفحة ' + page : ''}: ${items.length} خبراً عن الهواتف والشركات والألعاب والسيارات الكهربائية من ${site.site_name}.`;
-  const catNav = cat !== undefined ? `<nav aria-label="الأقسام" class="hub-chips"><a href="/news/">الكل</a>${hubCats().map(c => `<a href="${catBase(c)}"${c === cat ? ' style="font-weight:800"' : ''}>${esc(catLabel(c))}</a>`).join('')}${cat === 'phones' ? `<a href="/phones/">دليل الهواتف</a><a href="/compare/">مقارنات</a><a href="/prices/">أسعار الموبايلات في مصر</a>` : ''}</nav>` : '';
+  const catNav = cat !== undefined ? `<nav aria-label="الأقسام" class="hub-chips"><a href="/news/">الكل</a>${hubCats().map(c => `<a href="${catBase(c)}"${c === cat ? ' style="font-weight:800"' : ''}>${esc(catLabel(c))}</a>`).join('')}${cat === 'phones' ? `<a href="/phones/">دليل الهواتف</a><a href="/compare/">مقارنات</a>` : ''}</nav>` : '';
   const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
   const nav = `<nav style="display:flex;gap:14px;margin-top:20px">${page > 1 ? `<a href="${pg(page - 1)}">الصفحة السابقة</a>` : ''}${page < pages ? `<a href="${pg(page + 1)}">الصفحة التالية</a>` : ''}</nav>`;
   return `<!DOCTYPE html>
@@ -567,6 +617,7 @@ if (!SITEMAPS_ONLY) {
   {
     const items = guides.map(g => `<li class="hub-item"><a class="hub-title" href="/guides/${g.slug}/">${esc(g.h1)}</a><p class="hub-ex">${esc(g.description)}</p></li>`).join('');
     const u = BASE + '/guides/';
+    write('reviews/index.html', reviewsPage());
     write('guides/index.html', `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -593,7 +644,7 @@ ${FOOTER}
 // ---------- sitemaps ----------
 const xml = s => esc(s);
 const now = new Date();
-const staticPages = ['/', '/news/', '/guides/', ...guides.map(g => '/guides/' + g.slug + '/'), '/author/' + AUTHOR_SLUG + '/', '/free-tools/', '/free-tools/images-to-pdf/', '/free-tools/merge-pdf/', '/free-tools/split-pdf/', '/free-tools/qr-generator/', '/free-tools/arabic-ocr/', '/about.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/editorial-policy.html', ...hubCats().map(catBase), ...Array.from({ length: Math.max(0, Math.ceil(articles.length / 40) - 1) }, (_, i) => `/news/page/${i + 2}/`), ...hubCats().flatMap(c => { const n = Math.ceil(articles.filter(a => a.category === c).length / 40); return Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/category/${c}/page/${i + 2}/`); }), ...(() => { try { return JSON.parse(fs.readFileSync('data/phones/pages.json', 'utf8')); } catch { return []; } })()];
+const staticPages = ['/', '/news/', '/guides/', '/reviews/', ...guides.map(g => '/guides/' + g.slug + '/'), '/author/' + AUTHOR_SLUG + '/', '/free-tools/', '/free-tools/images-to-pdf/', '/free-tools/merge-pdf/', '/free-tools/split-pdf/', '/free-tools/qr-generator/', '/free-tools/arabic-ocr/', '/about.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/editorial-policy.html', ...hubCats().map(catBase), ...Array.from({ length: Math.max(0, Math.ceil(articles.length / 40) - 1) }, (_, i) => `/news/page/${i + 2}/`), ...hubCats().flatMap(c => { const n = Math.ceil(articles.filter(a => a.category === c).length / 40); return Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/category/${c}/page/${i + 2}/`); }), ...(() => { try { return JSON.parse(fs.readFileSync('data/phones/pages.json', 'utf8')); } catch { return []; } })()];
 const today = now.toISOString().slice(0, 10);
 write('sitemap-pages.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${staticPages.map(p => `  <url><loc>${BASE}${p}</loc><lastmod>${p === '/' || p === '/news/' ? isoClean(articles[0]?.date || now) : today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 // The sitemap lists only the articles we want indexed: the live index. Older archived articles stay

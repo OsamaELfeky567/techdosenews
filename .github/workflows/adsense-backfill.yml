@@ -26,6 +26,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -51,18 +53,23 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/articles/index.json data/articles/archive.json data/seo/adsense-backfill.json
-          [ -d news ] && git add -A news || true
+          git add -A
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "auto: adsense backfill (analysis + own images) [bot]"
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5; do
             git fetch -q origin main
-            git merge --no-commit --no-ff origin/main || true
-            git add data/articles/index.json data/articles/archive.json data/seo/adsense-backfill.json
-            [ -d news ] && git add -A news || true
-            git commit -m "auto: adsense backfill (analysis + own images) [bot]" || true
+            if ! git rebase -X theirs origin/main; then
+              git rebase --abort || true
+              echo "rebase attempt $i failed; retrying"
+              sleep 20
+              continue
+            fi
+            node scripts/build-site.mjs --all
+            git add -A
+            git commit -m "auto: rebuild after adsense backfill [bot]" || true
             if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
-            sleep 10
+            echo "push rejected on attempt $i; retrying"
+            sleep 20
           done
-          echo "push failed after 3 attempts"
+          echo "push failed after 5 attempts"
           exit 1

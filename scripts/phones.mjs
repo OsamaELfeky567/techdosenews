@@ -80,6 +80,9 @@ function page({ title, desc, path, body }) {
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${BASE}${path}">`)
     .replace(/<meta property="og:title"[^>]*><meta property="og:url"[^>]*>/, `<meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${BASE}${path}">`);
+  // PWA + dark-mode bootstrap, kept here so a shell change can never drop it from phone pages
+  if (!/js\/pwa\.js/.test(h)) h = h.replace('</head>', '<script src="/js/pwa.js" defer></script>\n</head>');
+  if (!/rel="manifest"/.test(h)) h = h.replace('</head>', '<link rel="manifest" href="/manifest.webmanifest">\n<meta name="theme-color" content="#ffffff">\n<meta name="color-scheme" content="light dark">\n</head>');
   return h + `<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto">${body}<div style="margin:26px 0;padding:18px;border-radius:12px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;text-align:center"><b style="font-size:1.1rem">📲 تابع أسعار الهواتف وأخبارها على تيليجرام</b><br><span style="font-size:.92rem;opacity:.92">أسعار محدثة وأحدث الإطلاقات في قناة واحدة.</span><br><a href="${(site.telegram_links && site.telegram_links.phones) || 'https://t.me/TDArabi_News'}" target="_blank" rel="noopener" style="display:inline-block;background:#fff;color:#1d4ed8;font-weight:800;padding:10px 26px;border-radius:8px;margin-top:8px">انضم للقناة مجانًا</a></div></div></div></main>\n` + footPart;
 }
 const CSS = `<style>.pt{width:100%;border-collapse:collapse;margin:14px 0;font-size:1rem}.pt th,.pt td{border:1px solid #cbd5e1;padding:10px;text-align:right;vertical-align:top}.pt th{background:#0b1530;color:#fff}.pt td:first-child{font-weight:700;background:rgba(14,165,233,.08);width:26%}.pn{font-size:.85rem;color:#64748b;margin:6px 0 18px}.pw{overflow-x:auto}</style>`;
@@ -138,7 +141,6 @@ function hubPhonesPage(prices, cmps) {
   const body = `${CSS}<nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/category/phones/">هواتف ذكية</a> › دليل الهواتف</nav>
 <h1>دليل الهواتف الذكية: الأسعار والمواصفات في مصر والسعودية والإمارات</h1>
 <p>صفحات مخصصة لكل هاتف: المواصفات الكاملة من الصفحة الرسمية للشركة المصنعة، ونطاق السعر الحالي في مصر والسعودية والإمارات، ومقارنات مباشرة بين الهواتف المتقاربة في الفئة.</p>
-<p style="margin:14px 0;padding:14px 16px;border-radius:12px;background:#f1f5f9;border-right:4px solid #c62828"><b>أسعار الموبايلات في مصر:</b> جدول يومي بأسعار كل موديل وسعته في المتاجر الرسمية — <a href="/prices/">افتح جدول الأسعار</a></p>
 <h2>الهواتف في الدليل</h2><div class="pw"><table class="pt"><thead><tr><th>الهاتف</th><th>نطاق السعر</th></tr></thead><tbody>${rows}</tbody></table></div>${NOTE(prices.as_of)}
 ${cmps.length ? `<h2>مقارنات مباشرة</h2><ul>${cmps.map(c => `<li><a href="${c.path}">${esc(c.title)}</a></li>`).join('')}</ul>` : ''}`;
   return page({ title: 'أسعار ومواصفات الهواتف في مصر والسعودية والإمارات | TD بالعربي', desc: `دليل هواتف TD بالعربي: مواصفات كاملة وأسعار في مصر والسعودية والإمارات بتاريخ ${ARD(prices.as_of)}، ومقارنات بين الهواتف.`, path: '/phones/', body });

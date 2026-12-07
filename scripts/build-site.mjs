@@ -25,17 +25,7 @@ const isoClean = d => new Date(d).toISOString().replace(/\.\d{3}Z$/, 'Z');
 const sanitize = h => String(h || '').replace(/<(script|style|iframe|object|embed|form)[\s\S]*?<\/\1>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '').replace(/javascript:/gi, '').replace(/<h1/gi, '<h2').replace(/<\/h1>/gi, '</h2>');
 const strip = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 // RSS titles often carry numeric entities (&#8217;): decode them so the source block reads naturally
-const decodeEnt = s => {
-  let t = String(s || '');
-  for (let i = 0; i < 3; i++) {   // three passes so double-encoded values (&amp;#8217;) come out right
-    const before = t;
-    t = t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-         .replace(/&#(\d+);/g, (m, d) => String.fromCharCode(+d))
-         .replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCharCode(parseInt(h, 16)));
-    if (t === before) break;
-  }
-  return t;
-};
+const decodeEnt = s => String(s || '').replace(/&#(\d+);/g, (m, d) => String.fromCharCode(+d)).replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCharCode(parseInt(h, 16))).replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const CATS = Object.fromEntries(rj('data/categories.json', []).map(c => [c.id, c.name]));
 const catLabel = c => { if (CATS[c]) return CATS[c]; const parts = String(c || '').split('|').map(x => x.trim()).filter(Boolean); if (parts.length === 0 || parts.length > 3) return 'تقنية'; return CATS[parts[0]] || parts[0]; };
 const BAD_TAGS = new Set(['تاغ ذو صلة', 'تاغ ثاني', 'تاغ ثالث']);
@@ -114,7 +104,7 @@ if (OUT === '.') {
   let toolCount = 0;
   try { toolCount = fs.readdirSync('free-tools', { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join('free-tools', d.name, 'index.html'))).length; } catch (e) {}
   const lastDate = articles[0] ? fmtDate(articles[0].date) : '';
-  const stats = `<div class="sb-statbar" aria-label="أرقام الموقع"><div><b>${ar(articles.length)}</b><small>خبر منشور</small></div><div><b>${ar(modelCount)}</b><small>هاتف بأسعاره</small></div><div><b>${ar(toolCount)}</b><small>أداة مجانية</small></div><div><b>${ar(Object.keys(CATS).length)}</b><small>أقسام</small></div><div><b style="font-size:1rem">${esc(lastDate)}</b><small>آخر تحديث</small></div></div>`;
+  const stats = `${ar(articles.length)} خبر · ${ar(modelCount)} هواتف بأسعارها · ${ar(toolCount)} أدوات مجانية · ${ar(Object.keys(CATS).length)} أقسام · آخر تحديث ${esc(lastDate)}`;
   const sh = 'index.html';
   let hs = fs.readFileSync(sh, 'utf8');
   if (/<!--STATS-START-->[\s\S]*?<!--STATS-END-->/.test(hs)) {
@@ -285,7 +275,7 @@ bar.addEventListener('keydown',function(e){if(!a)return;var d=a.duration||total;
 
 function articlePage(a) {
   const u = url(a);
-  const title = decodeEnt(a.title).trim();
+  const title = a.title.trim();
   let desc = (a.meta_description || a.excerpt || strip(a.body).slice(0, 155)).trim();
   if (desc.length < 120) { // short meta descriptions are flagged by Bing: extend with the start of the body, cut at a word boundary
     const bt = strip(a.body);
@@ -324,8 +314,8 @@ function articlePage(a) {
   const credit = heroIsCard ? '' : a.image_source && !['default', 'pexels'].includes(a.image_source) ? `<figcaption style="font-size:.8rem;color:var(--muted);margin-top:6px">الصورة من موقع المصدر: ${esc(a.source)}</figcaption>` : (a.image_source === 'pexels' ? '<figcaption style="font-size:.8rem;color:var(--muted);margin-top:6px">الصورة: Pexels</figcaption>' : '');
   const relList = related(a, 6);
   const thumb = r => (r.image && /^https?:/.test(r.image) ? r.image : BASE + '/img/og-image.png');
-  const relCards = relList.slice(0, 3).map(r => `<a class="td-rc" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="320" height="180"><span>${esc(decodeEnt(r.title))}</span></a>`).join('');
-  const sideItems = related(a, 12).slice(3, 10).map(r => `<a class="td-side-item" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="72" height="54"><span>${esc(decodeEnt(r.title))}</span></a>`).join('');
+  const relCards = relList.slice(0, 3).map(r => `<a class="td-rc" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="320" height="180"><span>${esc(r.title)}</span></a>`).join('');
+  const sideItems = related(a, 12).slice(3, 10).map(r => `<a class="td-side-item" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="72" height="54"><span>${esc(r.title)}</span></a>`).join('');
   const analysis = String(a.analysis || '').trim();
   // three layout variants so article pages are not all one template (owner request, 8 Dec)
   const variant = Math.abs(Number(a.no) || 0) % 3;
@@ -396,7 +386,7 @@ ${variant === 1 ? quickChips : ''}
 <div class="sb-article-body">${bodyWithSlots(a)}</div>
 <div class="td-ad-d">${adSlot('728x90')}</div>
 <div class="td-ad-m">${adSlot('300x250')}</div>
-<div class="td-source"><b>المصدر الأصلي</b><p style="margin:0">نشر الخبر أول مرة على <a href="${esc(a.link)}" rel="noopener nofollow" target="_blank">${esc(decodeEnt(a.source))}</a>${a.source_title ? ' — ' + esc(decodeEnt(a.source_title)) : ''}</p><p class="td-ai-note" style="margin:8px 0 0">ننسب كل خبر إلى مصدره، ونضيف عليه قراءة تحريرية بالعربية. ${esc(site.ai_disclosure || '')}</p></div>
+<div class="td-source"><b>المصدر الأصلي</b><p style="margin:0">نشر الخبر أول مرة على <a href="${esc(a.link)}" rel="noopener nofollow" target="_blank">${esc(a.source)}</a>${a.source_title ? ' — ' + esc(decodeEnt(a.source_title)) : ''}</p><p class="td-ai-note" style="margin:8px 0 0">ننسب كل خبر إلى مصدره، ونضيف عليه قراءة تحريرية بالعربية. ${esc(site.ai_disclosure || '')}</p></div>
 ${site.social_verified === true ? `<div class="td-tg"><b style="font-size:1.15rem">📲 وصلك الخبر؟ خلي الباقي يوصلك لوحده</b><br><span style="opacity:.92;font-size:.95rem;display:block;margin:6px 0 4px">أهم أخبار التقنية والهواتف والذكاء الاصطناعي على تيليجرام، ومعاها أدوات مجانية: استخراج النص من الصور، تحويل الصور إلى PDF، ودمج الملفات.</span><a href="${esc((site.telegram_links && site.telegram_links.article) || site.telegram_url)}" target="_blank" rel="noopener">انضم للقناة مجانًا</a>${site.facebook_url ? ` <a href="${esc(site.facebook_url)}" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>` : ''}</div>` : ''}
 <div>${tags}</div>
 <div class="td-sharebox">
@@ -427,7 +417,7 @@ function guidePage(g) {
   const u = BASE + '/guides/' + g.slug + '/';
   const matched = articles.filter(a => (!g.categories || g.categories.includes(a.category)) && (g.match || []).some(m => ((a.title || '') + ' ' + (a.tags || []).join(' ') + ' ' + (a.excerpt || '')).toLowerCase().includes(String(m).toLowerCase())));
   const items = matched.slice(0, 40);
-  const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(decodeEnt(a.title))}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
+  const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
   const secs = (g.sections || []).map(x => `<h2>${esc(x.h2)}</h2>${x.html || ''}`).join('');
   const modified = isoClean(items[0]?.date || new Date());
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: g.h1, description: g.description, url: u, inLanguage: 'ar', dateModified: modified, isPartOf: { '@type': 'WebSite', name: site.site_name, url: BASE }, publisher: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url } } };
@@ -473,7 +463,7 @@ function authorPage() {
   const bio = String(site.author_bio || '').split('\n').filter(Boolean);
   const role = site.author_title || 'محرر';
   const mine = articles.slice(0, 24);
-  const list = mine.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(decodeEnt(a.title))}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
+  const list = mine.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
   const ld = { '@context': 'https://schema.org', '@type': 'Person', name, url: u, jobTitle: role, description: bio.join(' '), worksFor: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url } }, mainEntityOfPage: { '@type': 'WebPage', '@id': u } };
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: site.site_name, item: BASE + '/' },
@@ -524,7 +514,7 @@ function hubPage(items, page, pages, cat) {
     ? `أحدث أخبار ${lab} بالعربية${page > 1 ? ' - صفحة ' + page : ''}: ${items.length} خبراً مختاراً من ${site.site_name} عن الهواتف والذكاء الاصطناعي والألعاب والأمن السيبراني.`
     : `آخر أخبار التقنية والذكاء الاصطناعي بالعربية${page > 1 ? ' - صفحة ' + page : ''}: ${items.length} خبراً عن الهواتف والشركات والألعاب والسيارات الكهربائية من ${site.site_name}.`;
   const catNav = cat !== undefined ? `<nav aria-label="الأقسام" class="hub-chips"><a href="/news/">الكل</a>${hubCats().map(c => `<a href="${catBase(c)}"${c === cat ? ' style="font-weight:800"' : ''}>${esc(catLabel(c))}</a>`).join('')}${cat === 'phones' ? `<a href="/phones/">دليل الهواتف</a><a href="/compare/">مقارنات</a>` : ''}</nav>` : '';
-  const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(decodeEnt(a.title))}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
+  const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
   const nav = `<nav style="display:flex;gap:14px;margin-top:20px">${page > 1 ? `<a href="${pg(page - 1)}">الصفحة السابقة</a>` : ''}${page < pages ? `<a href="${pg(page + 1)}">الصفحة التالية</a>` : ''}</nav>`;
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">

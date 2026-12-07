@@ -546,26 +546,33 @@ a.sb-latest-item{color:inherit;text-decoration:none}
   .td-share-alt{justify-content:center}
 }
 
-/* ══ Home page: features grid + site stats ══ */
-.sb-features{margin:var(--spacing-xl,32px) 0 8px}
-.sb-feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
-.sb-feat{display:flex;flex-direction:column;gap:8px;padding:15px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition)}
-.sb-feat:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-md);color:var(--text)}
-.sb-feat .sb-feat-ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--accent-glass);color:var(--accent);flex:none}
-.sb-feat .sb-feat-ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sb-feat b{font-size:.97rem;font-weight:800;line-height:1.4}
-.sb-feat span{font-size:.78rem;color:var(--muted);line-height:1.5}
-.sb-feat.sb-feat-hot{border-color:var(--accent)}
-.sb-statbar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:center;margin:16px 0 0;padding:14px 18px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border)}
-.sb-statbar div{text-align:center;min-width:74px}
-.sb-statbar b{display:block;font-size:1.2rem;font-weight:900;color:var(--accent);line-height:1.2}
-.sb-statbar small{display:block;font-size:.76rem;color:var(--muted)}
+/* ══ Home page: features slider (CSS scroll-snap + a few lines of JS, no library) ══ */
+.sb-hslider{margin:var(--spacing-lg,24px) 0 6px}
+.sb-hs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sb-hs-head h2{font-size:1.15rem;font-weight:800;margin:0}
+.sb-hs-nav{display:none;gap:6px}
+.sb-hs-arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.25rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 2px;transition:border-color var(--transition),color var(--transition)}
+.sb-hs-arrow:hover{border-color:var(--accent);color:var(--accent)}
+.sb-hs-track{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 10px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.sb-hs-track::-webkit-scrollbar{display:none}
+.sb-hs-card{flex:0 0 clamp(210px,25%,290px);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.sb-hs-card:hover,.sb-hs-card:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-md);color:var(--text)}
+.sb-hs-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-glass);color:var(--accent);flex:none}
+.sb-hs-ico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sb-hs-card b{font-size:.97rem;font-weight:800;line-height:1.4}
+.sb-hs-card .sb-hs-desc{font-size:.8rem;color:var(--muted);line-height:1.55}
+.sb-hs-dots{display:flex;justify-content:center;gap:6px;margin-top:2px}
+.sb-hs-dot{width:7px;height:7px;border-radius:99px;border:0;background:var(--border);cursor:pointer;padding:0;transition:background var(--transition),width var(--transition)}
+.sb-hs-dot.on{background:var(--accent);width:18px}
+@media(min-width:901px){.sb-hs-nav{display:flex}}
 @media(max-width:600px){
-  .sb-feat-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .sb-feat{padding:13px}
-  .sb-feat b{font-size:.9rem}
-  .sb-statbar{gap:10px 16px;padding:12px}
-  .sb-statbar b{font-size:1.05rem}
+  .sb-hs-card{flex-basis:80%}
+  .sb-hs-head h2{font-size:1.05rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .sb-hs-track{scroll-behavior:auto}
+  .sb-hs-card{transition:none}
+  .sb-hs-card:hover{transform:none}
 }
 
 /* ══ Dark mode: pieces that carry their own colours ══ */

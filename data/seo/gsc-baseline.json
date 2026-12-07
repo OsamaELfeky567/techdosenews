@@ -1,0 +1,27 @@
+{
+  "captured_at": "2026-12-07T20:30:00+02:00",
+  "source": "Google Search Console UI, property sc-domain:td-arabi.com, read while signed in as the property owner",
+  "performance_28d": {
+    "range": "2026-11-08..2026-12-05",
+    "clicks": 63,
+    "impressions": 4720,
+    "ctr": "1.3%",
+    "avg_position": 7.8,
+    "queries": 339
+  },
+  "index_coverage": {
+    "report_last_update": "2026-12-04",
+    "indexed": 392,
+    "not_indexed": 189,
+    "reasons": {
+      "crawled_currently_not_indexed": 129,
+      "duplicate_google_chose_different_canonical": 34,
+      "alternative_page_with_proper_canonical_tag": 17,
+      "not_found_404": 4,
+      "page_with_redirect": 3,
+      "excluded_by_noindex": 1,
+      "discovered_currently_not_indexed": 1
+    }
+  },
+  "note": "Owner instruction 7 Dec 2026: every morning report compares against these numbers. Pull fresh figures from Search Console before comparing."
+}

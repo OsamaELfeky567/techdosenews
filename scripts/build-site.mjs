@@ -337,7 +337,9 @@ function hubPage(items, page, pages, cat) {
   const u = BASE + pg(page);
   const H1 = cat ? 'أخبار ' + lab : 'آخر الأخبار';
   const TT = cat ? `أخبار ${lab} بالعربي${page > 1 ? ' - صفحة ' + page : ''} | ${site.site_name}` : `آخر أخبار التقنية والذكاء الاصطناعي${page > 1 ? ' - صفحة ' + page : ''} | ${site.site_name}`;
-  const DD = cat ? `أحدث أخبار ${lab} بالعربية: ${items.length} خبراً من ${site.site_name}.` : `أحدث أخبار التقنية والذكاء الاصطناعي بالعربية من ${site.site_name}.`;
+  const DD = cat
+    ? `أحدث أخبار ${lab} بالعربية${page > 1 ? ' - صفحة ' + page : ''}: ${items.length} خبراً مختاراً من ${site.site_name} عن الهواتف والذكاء الاصطناعي والألعاب والأمن السيبراني.`
+    : `آخر أخبار التقنية والذكاء الاصطناعي بالعربية${page > 1 ? ' - صفحة ' + page : ''}: ${items.length} خبراً عن الهواتف والشركات والألعاب والسيارات الكهربائية من ${site.site_name}.`;
   const catNav = cat !== undefined ? `<nav aria-label="الأقسام" class="hub-chips"><a href="/news/">الكل</a>${hubCats().map(c => `<a href="${catBase(c)}"${c === cat ? ' style="font-weight:800"' : ''}>${esc(catLabel(c))}</a>`).join('')}${cat === 'phones' ? `<a href="/phones/">دليل الهواتف</a><a href="/compare/">مقارنات</a>` : ''}</nav>` : '';
   const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
   const nav = `<nav style="display:flex;gap:14px;margin-top:20px">${page > 1 ? `<a href="${pg(page - 1)}">الصفحة السابقة</a>` : ''}${page < pages ? `<a href="${pg(page + 1)}">الصفحة التالية</a>` : ''}</nav>`;

@@ -526,6 +526,55 @@ async function mediaCron(env) {
   return out;
 }
 
+// ---- Daily discussion question (owner, 7 Dec 2026) ----
+// The worker dispatches daily-question.yml at 12:45 Cairo with a one-day token; the workflow builds the
+// question with Gemini and posts it back here. One post per Cairo day, no link inside the question text.
+async function qToken(env, date) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.BROADCAST_SECRET + ":fbq"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(date)));
+  return [...sig].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 40);
+}
+async function handleFbQuestion(env, req) {
+  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
+  const b = await req.json().catch(() => ({}));
+  const date = String(b.date || ""), token = String(b.token || "");
+  const question = String(b.question || "").replace(/\s+/g, " ").trim();
+  const link = String(b.link || "");
+  if (!date || date !== cairoNow().date) return json({ ok: false, error: "bad date", today: cairoNow().date }, 403);
+  if (!env.BROADCAST_SECRET || token !== (await qToken(env, date))) return json({ ok: false, error: "bad token" }, 403);
+  if (question.length < 18 || question.length > 200) return json({ ok: false, error: "bad question", length: question.length }, 422);
+  if (/https?:|#/.test(question)) return json({ ok: false, error: "question must be plain text" }, 422);
+  if (!link.startsWith(env.SITE + "/news/") || link.length > 300) return json({ ok: false, error: "bad link" }, 400);
+  const key = "fbq:" + date;
+  const prev = JSON.parse((await env.SUBS.get(key)) || "null");
+  if (prev && prev.post_id) return json({ ok: true, skipped: "already posted today", post_id: prev.post_id });
+  const r = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: question, link, access_token: env.FB_PAGE_TOKEN }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.id) return json({ ok: false, error: "graph error", detail: j.error?.message || r.status }, 502);
+  await env.SUBS.put(key, JSON.stringify({ post_id: j.id, question, link, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 30 });
+  return json({ ok: true, post_id: j.id, question, link });
+}
+async function questionToday(env) {
+  const q = JSON.parse((await env.SUBS.get("fbq:" + cairoNow().date)) || "null");
+  return q ? { date: cairoNow().date, question: q.question, link: q.link, post_id: q.post_id } : { date: cairoNow().date, question: null };
+}
+async function questionCron(env) {
+  if (!env.GH_DISPATCH_TOKEN || !env.BROADCAST_SECRET) return { skipped: "no token" };
+  const { date, min } = cairoNow();
+  if (min < 12 * 60 + 45 || min > 14 * 60 + 30) return { skipped: "outside the 12:45-14:30 window" };
+  const posted = JSON.parse((await env.SUBS.get("fbq:" + date)) || "null");
+  if (posted && posted.post_id) return { posted: "already" };
+  const dk = "qdisp:" + date, d = JSON.parse((await env.SUBS.get(dk)) || '{"n":0,"t":0}');
+  if (d.n >= 3 || Date.now() - d.t < 28 * 60000) return { wait: d.n };
+  const r = await fetch(`https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/daily-question.yml/dispatches`, { method: "POST", headers: { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" }, body: JSON.stringify({ ref: "main", inputs: { token: await qToken(env, date), date } }) });
+  await env.SUBS.put(dk, JSON.stringify({ n: d.n + 1, t: Date.now() }), { expirationTtl: 172800 });
+  return { dispatched: r.status };
+}
+
 // ---- Telegram channel auto-post (same safety rules as /fbpost) ----
 async function handleTgPost(env, req) {
   const body = await req.json().catch(() => ({}));
@@ -748,6 +797,8 @@ export default {
       return handleBroadcast(env, req);
     if (req.method === "GET" && url.pathname === "/fbtest") return json(JSON.parse((await env.SUBS.get("fbtest-log")) || "[]"));
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
+    if (req.method === "POST" && url.pathname === "/fbquestion") return handleFbQuestion(env, req);
+    if (req.method === "GET" && url.pathname === "/questiontoday") return json(await questionToday(env));
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/igstory") return handleIgStory(env, req);
     if (req.method === "POST" && url.pathname === "/storydelete") return handleStoryDelete(env, req);
@@ -773,6 +824,7 @@ export default {
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));
+    ctx.waitUntil(questionCron(env).then((r) => console.log('question cron:', JSON.stringify(r))).catch((e) => console.log('question cron failed:', e.message)));
     // self-dispatch only covers a MISSED scheduled run: the article workflow runs six times a day (07:17-22:17 Cairo),
     // so a 200-minute gap means a slot was missed, and nothing is dispatched overnight.
     const cairoH = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date());

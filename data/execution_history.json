@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-07T20:32:25.463Z",
+    "status": "published",
+    "title": "تجربة تفصيلية للعبة الرماية الجديدة جنز أوف إيشاتون وأسلوب لعبها الفريد",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-07T17:32:23.706Z",
     "status": "published",
     "title": "انطلاق قمة جيتكس غلوبال 2026 في دبي لمناقشة مستقبل الذكاء الاصطناعي والأمن السيبراني",
@@ -586,15 +593,6 @@
       "thin body 195w < 280",
       "thin body 221w < 280",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T05:29:08.056Z",
-    "status": "published",
-    "title": "تفاصيل جديدة ودليل غير مؤكد لمهمة سائق الصحراء في لعبة جي تي إيه 6",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

@@ -131,7 +131,12 @@ const NAMES_PROMPT = t => `من هذا الخبر التقني، استخرج ف
 قواعد: لا تُدرج كلمات عامة ولا صفات ولا أفعالاً. "en" اسم علم لاتيني فقط. إن لم تجد شيئاً أعد {"names":[]}.
 النص:
 ${t}`;
-async function nameMap(text) {
+async function nameMap(text, a) {
+  // a Latin name is only trusted when the article itself carries it (title, tags, source link),
+  // so the narration never says a product name the model invented.
+  const hay = [a.title, a.excerpt, a.source_title, a.link, (a.tags || []).join(' '), String(a.body || '').replace(/<[^>]+>/g, ' ')]
+    .filter(Boolean).join(' \n ').toLowerCase();
+  const known = en => hay.includes(en.toLowerCase()) || hay.includes(en.toLowerCase().replace(/\s+/g, '-')) || hay.includes(en.toLowerCase().replace(/\s+/g, ''));
   const seen = new Set();
   const out = [];
   for (const m of TEXT_MODELS) {
@@ -143,6 +148,7 @@ async function nameMap(text) {
         if (ar.length < 4 || seen.has(ar)) continue;
         if (!/^[A-Z][A-Za-z0-9 .&+#\-']*$/.test(en)) continue; // proper nouns only
         if (!text.includes(ar)) continue;
+        if (!known(en)) { log('name not in the article, kept as written:', ar, '->', en); continue; }
         seen.add(ar); out.push({ ar, en });
       }
       break;
@@ -327,7 +333,7 @@ async function main() {
       const { text, words: w } = articleText(a.body);
       if (!text || w < MIN_WORDS) { results.push({ id: a.id, skipped: 'too short' }); continue; }
       log(`narrating ${a.id} (${w} words)`);
-      const map = await nameMap(text);
+      const map = await nameMap(text, a);
       if (map.length) log('names', map.map(m => `${m.ar}=${m.en}`).join(', '));
       const spoken = (a.title ? String(a.title).replace(/[\r\n]+/g, ' ').trim() + '.\n' : '') + applyNames(text, map);
       const vowelled = await diacritize(spoken);

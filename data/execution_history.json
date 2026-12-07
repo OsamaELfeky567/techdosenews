@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-07T05:47:46.584Z",
+    "status": "published",
+    "title": "تعرف على أسعار أجهزة ألعاب بلايستيشن 5 وإكس بوكس وسويتش 2 في الأسواق",
+    "errors": [
+      "thin body 519w < 650",
+      "thin body 605w < 650",
+      "thin body 620w < 650"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-07T05:32:27.276Z",
     "status": "no_article_passed",
     "title": "",
@@ -577,12 +588,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-05T03:29:06.680Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

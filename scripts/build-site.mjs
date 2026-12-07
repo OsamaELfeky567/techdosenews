@@ -63,6 +63,11 @@ const seen = new Set();
 const articles = [...live, ...archive].filter(a => a && a.id && a.status === 'published' && a.title && !seen.has(a.id) && seen.add(a.id))
   .sort((a, b) => new Date(b.date) - new Date(a.date));
 
+// some RSS enclosure URLs were stored with HTML entities (&#038;strip=all): decode them so every
+// image URL we emit is a valid URL, not one carrying a stray fragment.
+const cleanUrl = u => { let s = String(u || ''); for (let i = 0; i < 3; i++) { const n = s.replace(/&(?:amp;)?#(\d+);/g, (m, d) => String.fromCharCode(+d)).replace(/&(?:amp;)?#x([0-9a-f]+);/gi, (m, h) => String.fromCharCode(parseInt(h, 16))).replace(/&amp;/g, '&'); if (n === s) break; s = n; } return s; };
+for (const a of articles) { if (a.image) a.image = cleanUrl(a.image); if (Array.isArray(a.image_queries)) a.image_queries = a.image_queries.map(cleanUrl); }
+
 // unique paths
 const used = new Map();
 for (const a of articles) {

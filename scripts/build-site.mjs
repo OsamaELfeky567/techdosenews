@@ -122,8 +122,10 @@ const adSlot = (size, cls = '') => {
   const [w, h] = size.split('x');
   return `<div class="td-ad ${cls}" style="min-height:${+h + 24}px"><div class="td-ad-label">إعلان</div><div class="td-ad-box"><script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};</script><script src="https://www.highperformanceformat.com/${key}/invoke.js"></script></div></div>`;
 };
+const NATIVE_ID = '5a8e96f7f589c7a6be9c50d6b2c532ea';
+const nativeSlot = (cls = '') => `<div class="td-ad td-native ${cls}" style="min-height:150px"><div class="td-ad-label">إعلان</div><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/${NATIVE_ID}"></script><div id="container-${NATIVE_ID}"></div></div>`;
 const AD_CSS = `<style>.td-ad{margin:14px auto;text-align:center;max-width:100%;overflow:hidden}.td-ad-label{font-size:.65rem;color:var(--muted);margin-bottom:4px}.td-ad-box{display:flex;justify-content:center;overflow:hidden}@media(max-width:960px){.td-ad-d{display:none}}@media(min-width:961px){.td-ad-m{display:none}}</style>`;
-const AD_HUB_TOP = `<div class="td-ad-d">${adSlot('728x90')}</div><div class="td-ad-m">${adSlot('320x50')}</div>`;
+const AD_HUB_TOP = `<div class="td-ad-d">${adSlot('728x90')}</div><div class="td-ad-m">${adSlot('320x50')}</div>${nativeSlot()}`;
 const AD_HUB_BOTTOM = `<div class="td-ad-d">${adSlot('300x250')}</div><div class="td-ad-m">${adSlot('300x250')}</div>`;
 const PAGE_CSS = `<style>
 .td-main{max-width:1160px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:minmax(0,760px) 300px;gap:32px;justify-content:center;align-items:start}
@@ -214,6 +216,7 @@ function articlePage(a) {
       if (i === 1) out.push(adSlot('300x250', 'td-ad-m'));
       if (i === 2) { const gd = guideMatch(a); if (gd) out.push(`<div class="td-inline-rel">دليل كامل: <a href="/guides/${gd.slug}/">${esc(gd.h1)}</a></div>`); }
       if (i === 2 && relList[0]) out.push(`<div class="td-inline-rel">اقرأ أيضا: <a href="${relList[0].path}">${esc(relList[0].title)}</a></div>`);
+      if (i === 2) out.push(nativeSlot());
       if (i === 4) out.push(adSlot('300x250', 'td-ad-m') + (relList[1] ? `<div class="td-inline-rel">قد يهمك: <a href="${relList[1].path}">${esc(relList[1].title)}</a></div>` : '')); });
     return out.join('');
   };
@@ -283,7 +286,7 @@ ${adSlot('160x600', 'td-ad-d')}${adSlot('300x250', 'td-ad-d')}
 </main>
 <script>(function(){var b=document.getElementById('td-progress');addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);b.style.width=Math.min(100,p*100)+'%'},{passive:true})})();</script>
 ${FOOTER}
-<script>setTimeout(function(){document.querySelectorAll('.td-ad').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
+<script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 </body>
 </html>
 `;
@@ -364,7 +367,7 @@ ${AD_CSS}
 ${HEADER}
 <main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>${esc(H1)}</h1>${catNav}${AD_HUB_TOP}<ul class="hub-list">${list}</ul>${AD_HUB_BOTTOM}${nav}</div></div></main>
 ${FOOTER}
-<script>setTimeout(function(){document.querySelectorAll('.td-ad').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
+<script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 </body>
 </html>
 `;

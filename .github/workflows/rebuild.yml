@@ -1,0 +1,41 @@
+name: Rebuild static pages
+# Renders every page from data/articles/*.json without publishing anything. Use after a data-only
+# change (robots flags, template fixes) so the committed HTML matches the data.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: generate
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install ImageMagick
+        run: sudo apt-get install -y -qq imagemagick
+      - name: Rebuild
+        run: |
+          node scripts/build-site.mjs --all
+          node scripts/generate-sitemap.js
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --staged --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "auto: rebuild static pages [bot]"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            if ! git rebase -X theirs origin/main; then git rebase --abort || true; sleep 15; continue; fi
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 15
+          done
+          echo "push failed"; exit 1

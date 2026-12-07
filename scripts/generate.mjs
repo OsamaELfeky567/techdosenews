@@ -179,6 +179,28 @@ async function expandBody(c, body, errors) {
   return null;
 }
 
+// A publish is never allowed to go out without the original analysis (AdSense standard), so a draft
+// whose analysis was dropped gets one focused retry before the candidate is abandoned.
+async function analysisRetry(c, errors) {
+  if (E.MOCK_AI === '1') return null;
+  const user = `المصدر: ${c.sourceName}
+عنوان الخبر: ${c.title}
+نص المصدر:
+${String(c.fullText || '').slice(0, 5000)}
+
+اكتب «قراءة تحريرية» أصلية من 3 إلى 5 جمل (من 45 إلى 110 كلمة) بصوت محرر موقع تقني عربي، تشرح معنى الخبر للقارئ في مصر والمنطقة العربية.
+ممنوع أي رقم أو سعر أو تاريخ أو مواصفة أو اسم منتج غير موجود حرفيا في نص المصدر، وممنوع تحويل عملات أو تقدير سعر. لا تكرر نص المقال ولا تعيد صياغة فقرته الأولى.
+الرد JSON فقط بهذا الشكل: {"analysis":"..."}`;
+  const tries = [];
+  if (E.GEMINI_API_KEY) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
+  if (E.GROQ_API_KEY) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
+  for (const [name, fn] of tries) {
+    try { const out = parseJSON(await fn()); if (out && typeof out.analysis === 'string' && out.analysis.trim()) { log('  analysis retry via', name); return out.analysis.replace(/\s+/g, ' ').trim(); } }
+    catch (e) { errors.push('analysis retry ' + name + ': ' + String(e.message).slice(0, 160)); await sleep(1500); }
+  }
+  return null;
+}
+
 // Proofread pass before publish: fixes grammar, word forms and any Egyptian dialect while keeping every fact.
 async function proofread(body, errors) {
   if (E.MOCK_AI === '1') return null;
@@ -550,6 +572,13 @@ async function main() {
     // Original analysis is required for AdSense; an analysis that invents a number is dropped, never published.
     let analysis = String(a.analysis || '').replace(/\s+/g, ' ').trim();
     { const ap = analysisProblem(analysis, c); if (ap) { res.errors.push('analysis dropped: ' + ap); log('  analysis dropped:', ap); analysis = ''; } }
+    if (!analysis) {
+      const retry = await analysisRetry(c, res.errors);
+      const rp = retry ? analysisProblem(retry, c) : 'retry failed';
+      if (retry && !rp) { analysis = retry; log('  analysis recovered on retry'); }
+      else { log('  analysis retry rejected:', rp); }
+    }
+    if (!analysis) { res.errors.push('no analysis for ' + c.sourceName + ' - not publishing without it'); log('  skipping candidate: no analysis'); continue; }
     const ctr = rj('data/article-counter.json', null) || { next: Math.max(0, ...index.map(x => x.no || 0)) + 1 };
     const no = ctr.next;
     const id = 'art-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
@@ -576,7 +605,7 @@ async function main() {
     wj('data/article-counter.json', { next: no + 1 });
     const idx = [entry, ...index];
     const KEEP = 200;
-    if (idx.length > KEEP) { const arch = rj('data/articles/archive.json', []); wj('data/articles/archive.json', [...arch, ...idx.slice(KEEP)]); }
+    if (idx.length > KEEP) { const arch = rj('data/articles/archive.json', []); wj('data/articles/archive.json', [...arch, ...idx.slice(KEEP).map(x => ({ ...x, noindex: true }))]); }
     wj(INDEX, idx.slice(0, KEEP));
     const pl = rj('data/published_links.json', []); pl.push(c.link); wj('data/published_links.json', pl.slice(-3000));
     seenLinks.add(c.link); // and never let the same link publish twice in the same run

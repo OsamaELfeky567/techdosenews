@@ -1,0 +1,32 @@
+name: IndexNow bulk submit
+
+# Manual only. No push/schedule trigger: it never runs by itself after a publish.
+# The normal publish pipeline already pings IndexNow with the new article's /news/ URL.
+on:
+  workflow_dispatch:
+    inputs:
+      sitemap_url:
+        description: Sitemap to read URLs from
+        required: false
+        default: https://td-arabi.com/sitemap-articles.xml
+      dry_run:
+        description: List URLs only, do not submit
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read sitemap and submit to IndexNow
+        env:
+          SITEMAP_URL: ${{ inputs.sitemap_url }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: node scripts/indexnow-bulk.mjs

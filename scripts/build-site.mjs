@@ -137,7 +137,7 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 const HEADER = `<header class="sb-header"><div class="sb-container">
 <button class="sb-menu-btn" aria-label="القائمة" aria-expanded="false" onclick="var n=document.querySelector('.sb-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
 <div class="sb-logo-wrap" style="margin:0;font-size:inherit;font-weight:inherit"><a href="/" class="sb-logo">TD <span>بالعربي</span></a></div>
-<nav class="sb-nav" aria-label="القائمة الرئيسية"><a href="/">الرئيسية</a><a href="/news/">كل الأخبار</a><a href="/guides/">أدلة</a><a href="/free-tools/">أدوات</a>${Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= 5).map(c => `<a href="/category/${c}/">${esc(catLabel(c))}</a>`).join('')}<a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a>${site.social_verified === true ? `<a href="${esc(site.telegram_url)}" class="sb-telegram-btn" target="_blank" rel="noopener">تيليجرام</a>` : ''}</nav>
+<nav class="sb-nav" aria-label="القائمة الرئيسية"><a href="/">الرئيسية</a><a href="/news/">كل الأخبار</a><a href="/guides/">أدلة</a><a href="/prices/">أسعار الموبايلات</a><a href="/free-tools/">أدوات</a>${Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= 5).map(c => `<a href="/category/${c}/">${esc(catLabel(c))}</a>`).join('')}<a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a>${site.social_verified === true ? `<a href="${esc(site.telegram_url)}" class="sb-telegram-btn" target="_blank" rel="noopener">تيليجرام</a>` : ''}</nav>
 <button class="sb-theme-toggle" id="sbThemeToggle" type="button" onclick="tdToggleTheme()" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button>
 </div></header>`;
 const FOOTER = `<footer class="sb-footer"><div class="sb-container">
@@ -513,7 +513,7 @@ function hubPage(items, page, pages, cat) {
   const DD = cat
     ? `أحدث أخبار ${lab} بالعربية${page > 1 ? ' - صفحة ' + page : ''}: ${items.length} خبراً مختاراً من ${site.site_name} عن الهواتف والذكاء الاصطناعي والألعاب والأمن السيبراني.`
     : `آخر أخبار التقنية والذكاء الاصطناعي بالعربية${page > 1 ? ' - صفحة ' + page : ''}: ${items.length} خبراً عن الهواتف والشركات والألعاب والسيارات الكهربائية من ${site.site_name}.`;
-  const catNav = cat !== undefined ? `<nav aria-label="الأقسام" class="hub-chips"><a href="/news/">الكل</a>${hubCats().map(c => `<a href="${catBase(c)}"${c === cat ? ' style="font-weight:800"' : ''}>${esc(catLabel(c))}</a>`).join('')}${cat === 'phones' ? `<a href="/phones/">دليل الهواتف</a><a href="/compare/">مقارنات</a>` : ''}</nav>` : '';
+  const catNav = cat !== undefined ? `<nav aria-label="الأقسام" class="hub-chips"><a href="/news/">الكل</a>${hubCats().map(c => `<a href="${catBase(c)}"${c === cat ? ' style="font-weight:800"' : ''}>${esc(catLabel(c))}</a>`).join('')}${cat === 'phones' ? `<a href="/phones/">دليل الهواتف</a><a href="/compare/">مقارنات</a><a href="/prices/">أسعار الموبايلات في مصر</a>` : ''}</nav>` : '';
   const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
   const nav = `<nav style="display:flex;gap:14px;margin-top:20px">${page > 1 ? `<a href="${pg(page - 1)}">الصفحة السابقة</a>` : ''}${page < pages ? `<a href="${pg(page + 1)}">الصفحة التالية</a>` : ''}</nav>`;
   return `<!DOCTYPE html>

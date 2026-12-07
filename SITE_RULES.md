@@ -21,3 +21,9 @@
 ## Posting
 - Publish to our own Telegram channel (t.me/TDArabi_News) and Facebook page (tdarabi) only. Never post in channels or groups that are not ours. No betting, politics or religion content.
 - Bot promo on the site stays off until the owner says yes.
+
+## Egypt phone prices (/prices/) — owner request 8 Dec 2026
+- The page lists real, currently listed prices only: model, storage, price in EGP, the store and the date it was read. A model with no published price in a source is never shown and no price is estimated, converted or rounded from another market.
+- Sources are stores that publish prices themselves: Dream 2000 (retailer, product JSON) and the Samsung Egypt official store (schema.org ItemList). Amazon Egypt and Noon Egypt block datacenter requests, so they are not scraped; nothing is ever copied from an aggregator or a comparison site.
+- Update runs once a day (04:17 UTC) inside phone-prices.yml. A price that moves more than 30% in one day is rejected and the previous price is kept (marked "مُعلَّق") and reported as a GitHub issue. If a source returns under half its usual rows, or every source fails, the page keeps its last good data and the run fails loudly.
+- Nothing is paid for: no API keys, no paid data provider.

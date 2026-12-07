@@ -138,6 +138,7 @@ function hubPhonesPage(prices, cmps) {
   const body = `${CSS}<nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/category/phones/">هواتف ذكية</a> › دليل الهواتف</nav>
 <h1>دليل الهواتف الذكية: الأسعار والمواصفات في مصر والسعودية والإمارات</h1>
 <p>صفحات مخصصة لكل هاتف: المواصفات الكاملة من الصفحة الرسمية للشركة المصنعة، ونطاق السعر الحالي في مصر والسعودية والإمارات، ومقارنات مباشرة بين الهواتف المتقاربة في الفئة.</p>
+<p style="margin:14px 0;padding:14px 16px;border-radius:12px;background:#f1f5f9;border-right:4px solid #c62828"><b>أسعار الموبايلات في مصر:</b> جدول يومي بأسعار كل موديل وسعته في المتاجر الرسمية — <a href="/prices/">افتح جدول الأسعار</a></p>
 <h2>الهواتف في الدليل</h2><div class="pw"><table class="pt"><thead><tr><th>الهاتف</th><th>نطاق السعر</th></tr></thead><tbody>${rows}</tbody></table></div>${NOTE(prices.as_of)}
 ${cmps.length ? `<h2>مقارنات مباشرة</h2><ul>${cmps.map(c => `<li><a href="${c.path}">${esc(c.title)}</a></li>`).join('')}</ul>` : ''}`;
   return page({ title: 'أسعار ومواصفات الهواتف في مصر والسعودية والإمارات | TD بالعربي', desc: `دليل هواتف TD بالعربي: مواصفات كاملة وأسعار في مصر والسعودية والإمارات بتاريخ ${ARD(prices.as_of)}، ومقارنات بين الهواتف.`, path: '/phones/', body });

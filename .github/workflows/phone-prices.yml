@@ -5,12 +5,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: phone-prices
   cancel-in-progress: false
 jobs:
   prices:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,11 +20,20 @@ jobs:
           node-version: 20
       - name: Fetch prices (light, one request per second) and rebuild phone pages
         run: node scripts/phones.mjs --prices --build
+      - name: Egypt price table - fetch, validate, rebuild /prices/ and the home page block
+        run: node scripts/egypt-prices.mjs --fetch --build
+      - name: Rebuild sitemaps (adds /prices/)
+        run: node scripts/build-site.mjs --sitemaps-only
+      - name: Report rejected prices and failed sources
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/prices-alert.mjs
       - name: Commit and push
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/phones phones compare
+          git add data/phones phones compare prices index.html sitemap-pages.xml
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "auto: phone prices [bot]"
           for i in 1 2 3; do
@@ -32,8 +43,9 @@ jobs:
               echo "conflicts on attempt $i - resolving"
               node tools/resolve_conflicts.mjs
               node scripts/phones.mjs --build
+              node scripts/egypt-prices.mjs --build
             fi
-            git add data/phones phones compare
+            git add data/phones phones compare prices index.html sitemap-pages.xml
             if git diff --cached --name-only -z | xargs -0 grep -l '^<<<<<<<' 2>/dev/null; then
               echo "conflict markers left - aborting merge"
               git merge --abort || true

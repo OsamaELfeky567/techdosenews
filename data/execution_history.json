@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-07T11:32:22.440Z",
+    "status": "published",
+    "title": "تفاصيل أسعار كروت الشاشة في مصر والإمارات وأسباب ارتفاعها في عام 2026",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-07T08:29:06.790Z",
     "status": "published",
     "title": "معدل تقني يتمكن من الدخول إلى خريطة لعبة مصغرة داخل جي تي إيه 6",
@@ -576,14 +589,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-05T04:15:12.122Z",
-    "status": "published",
-    "title": "تسريبات غير مؤكدة حول الإيرادات السنوية لشركة أوبن إيه آي",
-    "errors": [
-      "thin body 236w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

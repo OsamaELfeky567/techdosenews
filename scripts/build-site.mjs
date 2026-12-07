@@ -368,7 +368,7 @@ function articlePage(a) {
 ${HEAD_COMMON}
 <title>${esc((a.seo_title || title).slice(0, 70))} | ${esc(site.site_name)}</title>
 <meta name="description" content="${esc(desc.slice(0, 200))}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="${a.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
 <meta name="author" content="${esc(site.author_name)}">
 <link rel="canonical" href="${u}">
 <link rel="alternate" hreflang="ar" href="${u}">

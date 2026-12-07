@@ -58,3 +58,19 @@ var tdnSc=document.createElement("script");tdnSc.async=true;tdnSc.src="https://w
   var pixelPush = history.pushState;
   history.pushState = function () { pixelPush.apply(this, arguments); setTimeout(pixelNav, 100); };
 })();
+
+/* Adsterra Social Bar zone 32725627 (td-arabi.com): appended to the document once per page. */
+(function () {
+  if (window.__tdSocialBar) return;
+  window.__tdSocialBar = true;
+  function load() {
+    try {
+      var s = document.createElement("script");
+      s.setAttribute("data-cfasync", "false");
+      s.async = true;
+      s.src = "https://bauval.org/14/5d124486f6475971c29e248f3a8010cf";
+      (document.body || document.documentElement).appendChild(s);
+    } catch (e) {}
+  }
+  if (document.body) load(); else document.addEventListener("DOMContentLoaded", load);
+})();

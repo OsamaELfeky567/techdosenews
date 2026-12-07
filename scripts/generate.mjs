@@ -113,8 +113,12 @@ ${(c.extra && c.extra.length) ? '\nتنبيه: هذا المقال مبني عل
 عناوين منشورة حديثا (لتجنب التكرار):
 ${recentTitles.map(t => '- ' + t).join('\n')}
 
+قواعد إضافية للسوشيال (مهمة):
+- social_title: أول سطر لبوست السوشيال. لو الخبر عن شركة أو منتج أو لعبة معروفة، ابدأ بالاسم المعروف نفسه (بالإنجليزي زي ما هو: OpenAI، Samsung، GTA 6) وبعده الخبر. ممنوع تبدأ بـ«شركة» أو «منصة» أو «مطور» أو أي وصف وظيفي. أقصى 100 حرف.
+- saves: لو الخبر أداة أو تطبيق أو خدمة أو إضافة أو موقع، اكتب جملة واحدة تبدأ بـ«ده بيوفرلك» وتقول صراحةً بيوفر وقت إيه، أو فلوس قد إيه، أو كام خطوة. من 8 لـ 18 كلمة، بالمصري، بدون إيموجي ولا هاشتاجات ولا روابط. لو الخبر مش أداة/تطبيق/خدمة سيبها "".
+
 أعد JSON بهذه الحقول بالضبط:
-{"is_duplicate":false,"title":"","excerpt":"جملتان","body":"<p>..</p>","category":"واحد من: ${cats.join(', ')}","tags":["3 إلى 6 كلمات"],"seo_title":"","meta_description":"140 إلى 160 حرف","seo_slug":"english-lowercase-slug","focus_keyword":"","primary_company":"","telegram_summary":"سطران بدون وسوم","image_query":"English search words for a stock photo","hasEgyptImpact":false,"is_rumor":false}`;
+{"is_duplicate":false,"title":"","excerpt":"جملتان","body":"<p>..</p>","category":"واحد من: ${cats.join(', ')}","tags":["3 إلى 6 كلمات"],"seo_title":"","meta_description":"140 إلى 160 حرف","seo_slug":"english-lowercase-slug","focus_keyword":"","primary_company":"","telegram_summary":"سطران بدون وسوم","image_query":"English search words for a stock photo","hasEgyptImpact":false,"is_rumor":false,"social_title":"","saves":""}`;
 }
 
 async function callGemini(model, sys, user) {
@@ -540,6 +544,7 @@ async function main() {
       readTime: Math.max(2, Math.round(q.words / 200)) + ' min read', views: 0, hasEgyptImpact: !!a.hasEgyptImpact,
       source: c.sourceName, link: c.link, source_title: c.title, techdose_link: '', status: 'published',
       seo_title: (a.seo_title || a.title).trim(), meta_description: (a.meta_description || a.excerpt).trim(), seo_slug: slug, focus_keyword: a.focus_keyword || '',
+      social_title: String(a.social_title || '').trim().slice(0, 110), saves: String(a.saves || '').trim().slice(0, 140),
       secondary_keywords: [], primary_company: a.primary_company || '', secondary_company: '', products: [], devices: [], technologies: [], ai_models: [], os: [], chipsets: [], browsers: [], cloud_platforms: [], languages: [], opensource_projects: [], executives: [], markets: [], countries: [], people: [], stocks: [], investors: [], image_queries: [], internal_links: [],
       trend_score: c.trend || 0, trend_sources: c.trendSources || 1, is_rumor: isRumor(a), image_w: dims?.w || undefined, image_h: dims?.h || undefined,
       quality_score: q.score, ai_provider: a._provider || '', trend_desk: TREND_DESK || undefined, trend_query: c.trendQuery || undefined,

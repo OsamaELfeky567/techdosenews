@@ -237,6 +237,8 @@ ${hasDims ? `<meta property="og:image:width" content="${imgW}">\n<meta property=
 <meta property="article:published_time" content="${published}">
 <meta property="article:modified_time" content="${modified}">
 <meta property="article:section" content="${esc(catLabel(a.category))}">
+${a.social_title ? `<meta name="td:social_title" content="${esc(a.social_title)}">` : ''}
+${a.saves ? `<meta name="td:saves" content="${esc(a.saves)}">` : ''}
 ${(a.tags || []).slice(0, 5).map(t => `<meta property="article:tag" content="${esc(t)}">`).join('\n')}
 ${site.social_verified === true && site.facebook_url ? `<meta property="article:publisher" content="${esc(site.facebook_url)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">

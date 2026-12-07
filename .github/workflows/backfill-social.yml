@@ -1,0 +1,68 @@
+name: Backfill social fields
+
+# One-off / repeatable: fills social_title (known name first) and saves (the "ده بيوفرلك" line)
+# on articles that were published before those fields existed (owner, 7 Dec 2026).
+# Shares the publishing concurrency group so it never pushes at the same moment as a publish run.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'How many articles to fill in this run'
+        default: '25'
+      dry:
+        description: 'Dry run (write nothing)'
+        default: '0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fill the fields
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ inputs.dry }}" = "1" ]; then
+            node scripts/backfill-social.mjs --limit "${{ inputs.limit }}" --dry
+          else
+            node scripts/backfill-social.mjs --limit "${{ inputs.limit }}"
+          fi
+
+      - name: Rebuild the pages that carry the new tags
+        if: inputs.dry != '1'
+        run: |
+          sudo apt-get install -y -qq imagemagick || true
+          node scripts/build-site.mjs --all
+          node tools/generate-rss.mjs
+
+      - name: Commit and push
+        if: inputs.dry != '1'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/articles/index.json news category index.html sitemap.xml sitemap-articles.xml news-sitemap.xml rss.xml
+          [ -d stories ] && git add stories || true
+          if git diff --staged --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "auto: social fields backfill [bot]"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            git merge --no-commit --no-ff origin/main || true
+            if git diff --name-only --diff-filter=U | grep -q .; then node tools/resolve_conflicts.mjs; node scripts/build-site.mjs --all; node tools/generate-rss.mjs; fi
+            git add data/articles/index.json news category index.html sitemap.xml sitemap-articles.xml news-sitemap.xml rss.xml
+            git commit -m "auto: social fields backfill [bot]" || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 10
+          done
+          exit 1

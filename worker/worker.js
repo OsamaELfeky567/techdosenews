@@ -127,6 +127,8 @@ async function handleFbPost(env, req) {
   if (!page.ok) return json({ ok: false, error: "page not live", status: page.status }, 404);
   const html = await page.text();
   const title = metaOf(html, "og:title"), desc = metaOf(html, "og:description"), img = metaOf(html, "og:image");
+  // Known name first + the saving line before the link (owner, 7 Dec 2026).
+  const sTitle = metaOf(html, "td:social_title") || title, saves = metaOf(html, "td:saves");
   const dIdx = Math.max(0, Math.round((Date.parse(dayKey.slice(6)) - Date.parse("2026-11-29")) / 86400e3));
   const photoSlot = [0, 1, 2, 0, 1, 2, 0][dIdx % 7];
   const WM = /gsmarena|wccftech|sammobile|phonearena|gettyimages|shutterstock|alamy|youtube|ytimg|twitter|twimg|fbcdn|instagram/i; // hosts whose images usually carry another site/app logo or watermark
@@ -134,7 +136,7 @@ async function handleFbPost(env, req) {
   const logT = async (entry) => { const k = "fbtest-log"; const a = JSON.parse((await env.SUBS.get(k)) || "[]"); a.push({ ...entry, day: dayKey.slice(6), at: new Date().toISOString() }); await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 }); };
   const done = async (id) => { await env.SUBS.put(key, id, { expirationTtl: 60 * 60 * 24 * 90 }); await env.SUBS.put(dayKey, String(dayCount + 1), { expirationTtl: 172800 }); await env.SUBS.put(tKey, String(tCount + 1), { expirationTtl: 172800 }); await env.SUBS.put("fblast", String(Date.now()), { expirationTtl: 172800 }); };
   if (wantPhoto) {
-    const message = [title, desc && desc.slice(0, 220), "الرابط في أول تعليق 👇"].filter(Boolean).join("\n\n");
+    const message = [sTitle, desc && desc.slice(0, 220), saves, "الرابط في أول تعليق 👇"].filter(Boolean).join("\n\n");
     const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: img, message, access_token: env.FB_PAGE_TOKEN });
     if (f.id) {
       const postId = f.post_id || f.id;
@@ -146,7 +148,7 @@ async function handleFbPost(env, req) {
     // photo failed (image not fetchable): fall through to a normal link post, the slot is not counted as photo
   }
   // keep the message short and link-free (Facebook limits reach of posts with extra external links)
-  const message = [title, desc && desc.slice(0, 220)].filter(Boolean).join("\n\n");
+  const message = [sTitle, desc && desc.slice(0, 220), saves].filter(Boolean).join("\n\n");
   const r = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, {
     method: "POST",
     headers: { "content-type": "application/json" },

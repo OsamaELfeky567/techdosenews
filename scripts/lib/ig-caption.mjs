@@ -104,18 +104,25 @@ export function buildCaption(story, opts = {}) {
   const others = Math.max(0, Number(opts.others) || 0);
   const full = `${(story && story.title) || ''} ${(story && story.desc) || ''} ${(story && story.section) || ''}`;
   const brand = brandOf(full);
-  const title = String((story && story.title) || '').replace(/\s+/g, ' ').trim();
+  const rawTitle = String((story && story.title) || '').replace(/\s+/g, ' ').trim();
+  const social = String((story && story.social_title) || '').replace(/\s+/g, ' ').trim();
+  // Known name first (owner, 7 Dec 2026): never open with the function, open with the name people know.
+  const GENERIC = /^(?:شركة|منصة|مطور|مطوّر|مصنع|مصنّع|موقع|تطبيق|خدمة|باحثون|فريق|مجموعة|استوديو|مطورو)\s/;
+  let title = social || rawTitle;
+  if (!social && brand && GENERIC.test(rawTitle)) title = `${brand.en}: ${rawTitle}`;
   const latinBrand = brand && !new RegExp(brand.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(title);
   const suffix = latinBrand ? ` | ${brand.en}` : '';
   const head = clip(title, Math.max(60, 125 - suffix.length)) + suffix;
   const detail = sentences(story && story.desc, 220)
     || 'التفاصيل كاملة على td-arabi.com (الرابط في البايو).';
+  const saves = String((story && story.saves) || '').replace(/\s+/g, ' ').trim();
   const benefit = benefitOf(full)
     + (others ? ` وفيه ${others} أخبار تانية ${kind === 'post' ? 'في الشرائح' : 'في الفيديو'}.` : '');
   let fifth = (brand && brand.tag) || sectionTagOf(story && story.section);
   if (!fifth || FIXED_TAGS.includes(fifth)) fifth = '#أخبار_اليوم';
   const tags = [...FIXED_TAGS, fifth, '#TD_بالعربي'];
-  return [head, detail, benefit, SEND_LINE[kind], '', tags.join(' ')].filter((l, i) => i > 0 || l).join('\n');
+  // The saving line sits right before the send line, which is where the link would go.
+  return [head, detail, benefit, saves, SEND_LINE[kind], '', tags.join(' ')].filter(l => l !== '').join('\n');
 }
 
 export function hashtagsOf(caption) {

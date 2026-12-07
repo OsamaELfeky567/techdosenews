@@ -66,7 +66,7 @@ async function pickStories() {
     try {
       const h = await get(u);
       const pub = meta(h, 'article:published_time');
-      items.push({ url: u, title: meta(h, 'og:title'), desc: meta(h, 'og:description'), image: meta(h, 'og:image'),
+      items.push({ url: u, title: meta(h, 'og:title'), desc: meta(h, 'og:description'), image: meta(h, 'og:image'), social_title: meta(h, 'td:social_title'), saves: meta(h, 'td:saves'),
         section: meta(h, 'article:section') || 'تقنية', pub: pub ? new Date(pub) : null });
     } catch (e) { console.error('skip', u, e.message); }
   }

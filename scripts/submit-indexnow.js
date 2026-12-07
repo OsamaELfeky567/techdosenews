@@ -54,7 +54,12 @@ function submitBatch(urls) {
   const index = JSON.parse(fs.readFileSync(INDEX_PATH, 'utf8'));
   console.log(`IndexNow: ${index.length} articles loaded`);
 
-  const urls = index.map((a) => `${BASE}/article.html?id=${a.id}`);
+  // Submit the canonical article URLs (/news/<slug>-<id>/), never the legacy
+  // article.html?id= URLs: those are noindex duplicates and teaching Bing/Yandex
+  // to crawl them is what kept the real pages out of the index.
+  const urls = index
+    .filter((a) => a && a.status === 'published')
+    .map((a) => (a.path ? `${BASE}${a.path}` : `${BASE}/article.html?id=${a.id}`));
   console.log(`Submitting ${urls.length} URLs in batches of ${BATCH_SIZE}...`);
 
   let success = 0;

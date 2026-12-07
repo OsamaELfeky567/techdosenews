@@ -24,6 +24,8 @@ const pathOf = articlePath;
 const isoClean = d => new Date(d).toISOString().replace(/\.\d{3}Z$/, 'Z');
 const sanitize = h => String(h || '').replace(/<(script|style|iframe|object|embed|form)[\s\S]*?<\/\1>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '').replace(/javascript:/gi, '').replace(/<h1/gi, '<h2').replace(/<\/h1>/gi, '</h2>');
 const strip = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+// RSS titles often carry numeric entities (&#8217;): decode them so the source block reads naturally
+const decodeEnt = s => String(s || '').replace(/&#(\d+);/g, (m, d) => String.fromCharCode(+d)).replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCharCode(parseInt(h, 16))).replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const CATS = Object.fromEntries(rj('data/categories.json', []).map(c => [c.id, c.name]));
 const catLabel = c => { if (CATS[c]) return CATS[c]; const parts = String(c || '').split('|').map(x => x.trim()).filter(Boolean); if (parts.length === 0 || parts.length > 3) return 'تقنية'; return CATS[parts[0]] || parts[0]; };
 const BAD_TAGS = new Set(['تاغ ذو صلة', 'تاغ ثاني', 'تاغ ثالث']);
@@ -290,7 +292,7 @@ ${variant === 1 ? quickChips : ''}
 <div class="sb-article-body">${bodyWithSlots(a)}</div>
 <div class="td-ad-d">${adSlot('728x90')}</div>
 <div class="td-ad-m">${adSlot('300x250')}</div>
-<div class="td-source"><b>المصدر الأصلي</b><p style="margin:0">نشر الخبر أول مرة على <a href="${esc(a.link)}" rel="noopener nofollow" target="_blank">${esc(a.source)}</a>${a.source_title ? ' — ' + esc(a.source_title) : ''}</p><p class="td-ai-note" style="margin:8px 0 0">ننسب كل خبر إلى مصدره، ونضيف عليه قراءة تحريرية بالعربية. ${esc(site.ai_disclosure || '')}</p></div>
+<div class="td-source"><b>المصدر الأصلي</b><p style="margin:0">نشر الخبر أول مرة على <a href="${esc(a.link)}" rel="noopener nofollow" target="_blank">${esc(a.source)}</a>${a.source_title ? ' — ' + esc(decodeEnt(a.source_title)) : ''}</p><p class="td-ai-note" style="margin:8px 0 0">ننسب كل خبر إلى مصدره، ونضيف عليه قراءة تحريرية بالعربية. ${esc(site.ai_disclosure || '')}</p></div>
 ${site.social_verified === true ? `<div class="td-tg"><b style="font-size:1.15rem">📲 وصلك الخبر؟ خلي الباقي يوصلك لوحده</b><br><span style="opacity:.92;font-size:.95rem;display:block;margin:6px 0 4px">أهم أخبار التقنية والهواتف والذكاء الاصطناعي على تيليجرام، ومعاها أدوات مجانية: استخراج النص من الصور، تحويل الصور إلى PDF، ودمج الملفات.</span><a href="${esc((site.telegram_links && site.telegram_links.article) || site.telegram_url)}" target="_blank" rel="noopener">انضم للقناة مجانًا</a>${site.facebook_url ? ` <a href="${esc(site.facebook_url)}" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>` : ''}</div>` : ''}
 <div>${tags}</div>
 <p style="margin-top:18px;font-size:.9rem">شارك: <a href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://t.me/share/url?url=${enc}&text=${encT}" target="_blank" rel="noopener">تيليجرام</a> · <a href="https://wa.me/?text=${encT}%20${enc}" target="_blank" rel="noopener">واتساب</a> · <a href="https://x.com/intent/post?url=${enc}&text=${encT}" target="_blank" rel="noopener">X</a></p>

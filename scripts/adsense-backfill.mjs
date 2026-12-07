@@ -11,6 +11,7 @@ const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k +
 const LIMIT = +(arg('limit', '30')) || 30;
 const DRY = process.argv.includes('--dry') || String(E.DRY || '') === '1';
 const INDEX = 'data/articles/index.json';
+const ARCHIVE = 'data/articles/archive.json';
 const REPORT = 'data/seo/adsense-backfill.json';
 const BASE = 'https://td-arabi.com';
 const GEMINI_MODELS = (E.GEMINI_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash').split(',').map(s => s.trim()).filter(Boolean);
@@ -102,10 +103,16 @@ async function pexels(query) {
 async function main() {
   if (!E.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY missing');
   const index = rj(INDEX, []);
-  const live = index.filter(a => a.status === 'published').slice(0, LIMIT);
-  const report = { at: new Date().toISOString(), limit: LIMIT, dry: DRY, done: [], skipped: [], failed: [] };
+  const archive = rj(ARCHIVE, []);
+  // every published article, newest first: the live index then the archive (whose pages are still live)
+  const all = [...index, ...archive].filter(a => a && a.id && a.status === 'published');
+  const needs = a => !String(a.analysis || '').trim() || !(['pexels', 'card'].includes(String(a.image_source || '')) || a.hero_card === true);
+  const pending = all.filter(needs);
+  const batch = pending.slice(0, LIMIT);
+  const report = { at: new Date().toISOString(), limit: LIMIT, dry: DRY, pending_before: pending.length, done: [], skipped: [], failed: [] };
+  console.log('pending before this round:', pending.length, 'processing:', batch.length);
   let n = 0;
-  for (const a of live) {
+  for (const a of batch) {
     n++;
     const tag = '#' + (a.no || '?') + ' ' + String(a.title || '').slice(0, 50);
     const bodyText = strip(a.body).slice(0, 6000);
@@ -137,7 +144,7 @@ async function main() {
       const dir = '.' + String(a.path || articleUrl(a).replace(BASE, ''));
       for (const f of ['og-v3.jpg', 'og-clean.jpg']) { const p = dir + f; try { if (fs.existsSync(p)) fs.unlinkSync(p); } catch {} }
       report.done.push(tag + ' -> ' + changes.join(', '));
-      console.log(n + '/' + live.length, 'updated', tag, changes.join(', '));
+      console.log(n + '/' + batch.length, 'updated', tag, changes.join(', '));
     } else {
       report.skipped.push(tag + ' (no change)');
     }
@@ -145,9 +152,10 @@ async function main() {
   }
   if (!DRY) {
     wj(INDEX, index);
+    wj(ARCHIVE, archive);
     const hist = rj(REPORT, []); hist.unshift(report); wj(REPORT, hist.slice(0, 20));
   }
-  console.log('SUMMARY done=' + report.done.length + ' skipped=' + report.skipped.length + ' failed=' + report.failed.length);
+  console.log('SUMMARY pending_before=' + report.pending_before + ' done=' + report.done.length + ' skipped=' + report.skipped.length + ' failed=' + report.failed.length);
   for (const f of report.failed) console.log('  failed:', f);
 }
 

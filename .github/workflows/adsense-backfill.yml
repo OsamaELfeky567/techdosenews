@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: 'How many of the newest published articles to process'
-        default: '30'
+        description: 'How many articles to process in this round (newest first)'
+        default: '40'
       dry:
         description: 'Dry run (write nothing)'
         default: '0'
@@ -38,19 +38,27 @@ jobs:
           DRY: ${{ inputs.dry }}
         run: node scripts/adsense-backfill.mjs
 
+      - name: Install ImageMagick (og cards and Discover images are rendered with it)
+        if: ${{ inputs.dry != '1' }}
+        run: sudo apt-get install -y -qq imagemagick
+
+      - name: Rebuild pages for the updated articles
+        if: ${{ inputs.dry != '1' }}
+        run: node scripts/build-site.mjs --all
+
       - name: Commit and push
         if: ${{ inputs.dry != '1' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/articles/index.json data/seo/adsense-backfill.json
+          git add data/articles/index.json data/articles/archive.json data/seo/adsense-backfill.json
           [ -d news ] && git add -A news || true
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "auto: adsense backfill (analysis + own images) [bot]"
           for i in 1 2 3; do
             git fetch -q origin main
             git merge --no-commit --no-ff origin/main || true
-            git add data/articles/index.json data/seo/adsense-backfill.json
+            git add data/articles/index.json data/articles/archive.json data/seo/adsense-backfill.json
             [ -d news ] && git add -A news || true
             git commit -m "auto: adsense backfill (analysis + own images) [bot]" || true
             if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi

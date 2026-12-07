@@ -6,7 +6,7 @@ name: Narrate articles (TTS)
 # drained in one go. Runs by hand for tests with commit=no (mp3 is uploaded as an artifact).
 on:
   schedule:
-    - cron: '41 3,11,19 * * *'
+    - cron: '41 3,15 * * *'
   workflow_dispatch:
     inputs:
       limit:
@@ -86,10 +86,11 @@ jobs:
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           node scripts/build-site.mjs --all
           node tools/generate-rss.mjs > /dev/null
-          git add data news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
+          git add -A
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "auto: article narration [bot]"
           for i in 1 2 3; do
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
             git fetch -q origin main
             git merge --no-commit --no-ff origin/main || true
             if git diff --name-only --diff-filter=U | grep -q .; then
@@ -98,7 +99,7 @@ jobs:
               node scripts/build-site.mjs --all
               node tools/generate-rss.mjs > /dev/null
             fi
-            git add data news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
+            git add -A
             if git diff --cached --name-only -z | xargs -0 grep -l '^<<<<<<<' 2>/dev/null; then
               echo "conflict markers left - aborting merge"
               git merge --abort || true
@@ -106,7 +107,6 @@ jobs:
               continue
             fi
             git commit -m "auto: article narration [bot]" || true
-            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
             sleep 10
           done
           echo "push failed after 3 attempts"

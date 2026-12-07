@@ -25,6 +25,11 @@ on:
         type: choice
         options: ['yes', 'no']
         default: 'yes'
+      force:
+        description: 'Re-narrate even if audio already exists'
+        type: choice
+        options: ['no', 'yes']
+        default: 'no'
 
 permissions:
   contents: write
@@ -63,6 +68,7 @@ jobs:
           ARGS="--limit $LIMIT"
           if [ -n "$IDS" ]; then ARGS="$ARGS --ids $IDS"; fi
           if [ "$UP" = "no" ]; then ARGS="$ARGS --no-upload"; fi
+          if [ '${{ github.event.inputs.force }}' = "yes" ]; then ARGS="$ARGS --force"; fi
           echo "node scripts/tts-article.mjs $ARGS"
           node scripts/tts-article.mjs $ARGS
 

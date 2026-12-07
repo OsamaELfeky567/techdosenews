@@ -123,6 +123,39 @@ function chunks(text, max = 1600) {
   return out;
 }
 
+// Arabic-transliterated brand/game/person names are swapped for their Latin form before the TTS
+// (the brief does the same) so the engine pronounces them the way the world knows them. The swap is
+// a plain string replacement, so the narration stays word-for-word the article.
+const NAMES_PROMPT = t => `من هذا الخبر التقني، استخرج فقط أسماء الشركات والمنتجات والألعاب والأجهزة والخدمات والأشخاص المكتوبة بالحروف العربية، وأعطني مقابلها بالحروف اللاتينية كما تُعرف عالمياً.
+أعد JSON فقط بالشكل: {"names":[{"ar":"","en":""}]}
+قواعد: لا تُدرج كلمات عامة ولا صفات ولا أفعالاً. "en" اسم علم لاتيني فقط. إن لم تجد شيئاً أعد {"names":[]}.
+النص:
+${t}`;
+async function nameMap(text) {
+  const seen = new Set();
+  const out = [];
+  for (const m of TEXT_MODELS) {
+    try {
+      const raw = await callText(m, NAMES_PROMPT(text));
+      const j = JSON.parse(raw.replace(/^```[\s\S]*?\n|```$/g, '').trim());
+      for (const n of (j.names || [])) {
+        const ar = String(n.ar || '').trim(), en = String(n.en || '').trim();
+        if (ar.length < 4 || seen.has(ar)) continue;
+        if (!/^[A-Z][A-Za-z0-9 .&+#\-']*$/.test(en)) continue; // proper nouns only
+        if (!text.includes(ar)) continue;
+        seen.add(ar); out.push({ ar, en });
+      }
+      break;
+    } catch (e) { log('name map fail', String(e.message).slice(0, 120)); }
+  }
+  return out.sort((a, b) => b.ar.length - a.ar.length);
+}
+function applyNames(text, map) {
+  let out = text;
+  for (const { ar, en } of map) out = out.split(ar).join(en);
+  return out;
+}
+
 async function diacritize(text) {
   const pieces = chunks(text);
   const out = [];
@@ -233,7 +266,10 @@ async function findAsset(rel, name) {
 }
 async function upload(rel, file, name) {
   const existing = await findAsset(rel, name);
-  if (existing) return existing;
+  if (existing && FORCE) {
+    const d = await api(`/repos/${OWNER}/${REPO}/releases/assets/${existing.id}`, { method: 'DELETE' });
+    log('deleted old asset', name, d.status);
+  } else if (existing) return existing;
   const buf = fs.readFileSync(file);
   const r = await fetch(`https://uploads.github.com/repos/${OWNER}/${REPO}/releases/${rel.id}/assets?name=${encodeURIComponent(name)}`, {
     method: 'POST',
@@ -277,7 +313,10 @@ async function main() {
       const { text, words: w } = articleText(a.body);
       if (!text || w < MIN_WORDS) { results.push({ id: a.id, skipped: 'too short' }); continue; }
       log(`narrating ${a.id} (${w} words)`);
-      const vowelled = await diacritize(text);
+      const map = await nameMap(text);
+      if (map.length) log('names', map.map(m => `${m.ar}=${m.en}`).join(', '));
+      const spoken = (a.title ? String(a.title).replace(/[\r\n]+/g, ' ').trim() + '.\n' : '') + applyNames(text, map);
+      const vowelled = await diacritize(spoken);
       fs.writeFileSync(path.join(OUT_DIR, a.id + '.txt'), vowelled, 'utf8');
       const wav = await tts(vowelled, path.join(OUT_DIR, a.id + '.wav'));
       encode(wav, mp3);

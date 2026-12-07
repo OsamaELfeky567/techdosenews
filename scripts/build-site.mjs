@@ -122,6 +122,9 @@ const adSlot = (size, cls = '') => {
   const [w, h] = size.split('x');
   return `<div class="td-ad ${cls}" style="min-height:${+h + 24}px"><div class="td-ad-label">إعلان</div><div class="td-ad-box"><script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};</script><script src="https://www.highperformanceformat.com/${key}/invoke.js"></script></div></div>`;
 };
+const AD_CSS = `<style>.td-ad{margin:14px auto;text-align:center;max-width:100%;overflow:hidden}.td-ad-label{font-size:.65rem;color:var(--muted);margin-bottom:4px}.td-ad-box{display:flex;justify-content:center;overflow:hidden}@media(max-width:960px){.td-ad-d{display:none}}@media(min-width:961px){.td-ad-m{display:none}}</style>`;
+const AD_HUB_TOP = `<div class="td-ad-d">${adSlot('728x90')}</div><div class="td-ad-m">${adSlot('320x50')}</div>`;
+const AD_HUB_BOTTOM = `<div class="td-ad-d">${adSlot('300x250')}</div><div class="td-ad-m">${adSlot('300x250')}</div>`;
 const PAGE_CSS = `<style>
 .td-main{max-width:1160px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:minmax(0,760px) 300px;gap:32px;justify-content:center;align-items:start}
 .td-article{background:var(--surface);border:1px solid var(--border-light,#e5e7eb);border-radius:12px;padding:36px;min-width:0}
@@ -353,12 +356,13 @@ ${HEAD_COMMON}
 <meta name="description" content="${esc(DD)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${u}">
+${AD_CSS}
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="${esc(site.site_name)}">
 <meta property="og:title" content="${esc(H1)}"><meta property="og:url" content="${u}"><meta property="og:image" content="${esc(site.logo_url)}">
 </head>
 <body>
 ${HEADER}
-<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>${esc(H1)}</h1>${catNav}<ul class="hub-list">${list}</ul>${nav}</div></div></main>
+<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>${esc(H1)}</h1>${catNav}${AD_HUB_TOP}<ul class="hub-list">${list}</ul>${AD_HUB_BOTTOM}${nav}</div></div></main>
 ${FOOTER}
 </body>
 </html>

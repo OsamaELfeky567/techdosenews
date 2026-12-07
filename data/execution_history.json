@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-07T17:32:23.706Z",
+    "status": "published",
+    "title": "انطلاق قمة جيتكس غلوبال 2026 في دبي لمناقشة مستقبل الذكاء الاصطناعي والأمن السيبراني",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.6-flash"
+  },
+  {
     "at": "2026-12-07T14:32:23.216Z",
     "status": "published",
     "title": "أسعار آيفون في مصر والسعودية والإمارات لعام 2026 حسب المتاجر الرسمية والمحلية",
@@ -582,15 +593,6 @@
     "at": "2026-12-05T05:29:08.056Z",
     "status": "published",
     "title": "تفاصيل جديدة ودليل غير مؤكد لمهمة سائق الصحراء في لعبة جي تي إيه 6",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T04:57:08.239Z",
-    "status": "published",
-    "title": "تسريبات غير مؤكدة تكشف تفاصيل كاميرا هاتف هواوي القادم",
     "errors": [
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],

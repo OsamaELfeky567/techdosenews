@@ -1,11 +1,9 @@
 [
   {
-    "at": "2026-12-07T05:03:42.943Z",
+    "at": "2026-12-07T05:01:12.368Z",
     "status": "published",
-    "title": "قائمة أبرز ألعاب شهر ديسمبر 2026 وأبرز العناوين الجديدة المتوفرة",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
+    "title": "قائمة أبرز ألعاب شهر ديسمبر 2026 وأهم الإصدارات الجديدة",
+    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   },
   {
@@ -579,6 +577,15 @@
     "status": "published",
     "title": "كومودور تطلق خدمة اتصالات وتبدأ شحن هاتفها الذكي الصدفي الجديد",
     "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-07T05:03:42.943Z",
+    "status": "published",
+    "title": "قائمة أبرز ألعاب شهر ديسمبر 2026 وأبرز العناوين الجديدة المتوفرة",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -364,6 +364,7 @@ ${AD_CSS}
 ${HEADER}
 <main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>${esc(H1)}</h1>${catNav}${AD_HUB_TOP}<ul class="hub-list">${list}</ul>${AD_HUB_BOTTOM}${nav}</div></div></main>
 ${FOOTER}
+<script>setTimeout(function(){document.querySelectorAll('.td-ad').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 </body>
 </html>
 `;

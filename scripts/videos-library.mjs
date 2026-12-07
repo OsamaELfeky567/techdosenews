@@ -18,15 +18,21 @@ const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const iso = s => `PT${Math.max(1, Math.round(s))}S`;
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const KIND_AR = { evening: 'موجز الليلة', weekly: 'حصاد الأسبوع', midday: 'ريل الظهيرة' };
+// The library is the narrated briefs and reels only. Stories/teasers (am, pm, tease) carry no narration and
+// no cover, so they used to land here as blank "٠ ثانية" cards and made the page look stale (owner report, 7 Dec 2026).
+const LIBRARY_KINDS = new Set(Object.keys(KIND_AR));
 
 let lib = [];
 try { lib = JSON.parse(fs.readFileSync(DATA, 'utf8')); } catch { lib = []; }
 if (!Array.isArray(lib)) lib = [];
 
+lib = lib.filter(v => LIBRARY_KINDS.has(v.kind) && v.duration > 0 && v.cover);
+
 for (const m of metas) {
   if (!m || !fs.existsSync(m)) continue;
   const j = JSON.parse(fs.readFileSync(m, 'utf8'));
   if (!j.date || !j.kind) continue;
+  if (!LIBRARY_KINDS.has(j.kind) || !(j.duration > 0)) { console.log('library: skipped', j.date, j.kind, '(no narration/duration)'); continue; }
   const slug = `${j.date}-${j.kind}`;
   const entry = {
     slug, date: j.date, kind: j.kind,
@@ -87,7 +93,7 @@ for (const v of lib) {
   };
   const html = `${HEAD(v.title, desc, `<link rel="canonical" href="${SITE}/videos/${v.slug}/">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>`)}
-<h1>${esc(v.title)}</h1><div class="meta">${ar(v.duration)} ثانية · ${esc(v.date)}</div>
+<h1>${esc(v.title)}</h1><div class="meta">${v.duration > 0 ? ar(v.duration) + " ثانية · " : ""}${esc(v.date)}</div>
 <div class="player"><video controls preload="metadata" playsinline poster="${v.cover}" src="${v.video}"></video></div>
 ${v.stories.length ? `<ul class="stories">${v.stories.map(s => `<li><span class="tag">${esc(s.sec || 'تقنية')}</span>${s.url ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title)}</li>`).join('')}</ul>` : ''}
 <footer>TD بالعربي · <a href="${SITE}">td-arabi.com</a> · <a href="https://t.me/TDArabi_News">تيليجرام</a></footer></div></body></html>`;
@@ -97,7 +103,7 @@ ${v.stories.length ? `<ul class="stories">${v.stories.map(s => `<li><span class=
 const indexLd = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'فيديوهات TD بالعربي', url: `${SITE}/videos/` };
 const index = `${HEAD('فيديوهات TD بالعربي', 'موجز تقني يومي بصوت مذيع: أهم أخبار التقنية في أقل من دقيقة.', `<link rel="canonical" href="${SITE}/videos/"><script type="application/ld+json">${JSON.stringify(indexLd)}</script>`)}
 <h1>فيديوهات TD بالعربي</h1><div class="meta">موجز يومي بصوت مذيع · ${ar(lib.length)} فيديو</div>
-<div class="grid">${lib.map(v => `<a class="card" href="/videos/${v.slug}/"><img src="${v.cover}" alt="${esc(v.title)}" loading="lazy"><div class="t">${esc(v.title)}</div><div class="d">${ar(v.duration)} ثانية</div></a>`).join('')}</div>
+<div class="grid">${lib.map(v => `<a class="card" href="/videos/${v.slug}/"><img src="${v.cover}" alt="${esc(v.title)}" loading="lazy"><div class="t">${esc(v.title)}</div><div class="d">${v.duration > 0 ? ar(v.duration) + " ثانية" : ""}</div></a>`).join('')}</div>
 <footer>TD بالعربي · <a href="${SITE}">td-arabi.com</a></footer></div></body></html>`;
 fs.writeFileSync(path.join(OUT, 'index.html'), index);
 console.log(JSON.stringify({ ok: true, videos: lib.length }));

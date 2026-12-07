@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-06",
+ "as_of": "2026-12-07",
  "models": {
   "iphone-17-pro-max": {
    "AE": {
@@ -8,23 +8,23 @@
     "max": 5999,
     "n": 3,
     "source": "dubaiphone.ae",
-    "date": "2026-12-06"
+    "date": "2026-12-07"
    },
    "SA": {
     "currency": "SAR",
-    "min": 5249,
-    "max": 9699,
+    "min": 4999,
+    "max": 8599,
     "n": 4,
     "source": "extra.com",
-    "date": "2026-12-06"
+    "date": "2026-12-07"
    },
    "EG": {
     "currency": "EGP",
     "min": 93900,
-    "max": 162900,
-    "n": 4,
+    "max": 117900,
+    "n": 2,
     "source": "dream2000.com",
-    "date": "2026-12-06"
+    "date": "2026-12-07"
    }
   },
   "galaxy-s26-ultra": {
@@ -34,15 +34,15 @@
     "max": 4513,
     "n": 3,
     "source": "dubaiphone.ae",
-    "date": "2026-12-06"
+    "date": "2026-12-07"
    },
    "EG": {
     "currency": "EGP",
     "min": 78888,
     "max": 104990,
-    "n": 9,
+    "n": 6,
     "source": "dream2000.com",
-    "date": "2026-12-06"
+    "date": "2026-12-07"
    }
   },
   "iphone-17": {
@@ -52,15 +52,15 @@
     "max": 4169,
     "n": 2,
     "source": "dubaiphone.ae",
-    "date": "2026-12-06"
+    "date": "2026-12-07"
    },
    "SA": {
     "currency": "SAR",
     "min": 3999,
-    "max": 5299,
+    "max": 4999,
     "n": 2,
     "source": "extra.com",
-    "date": "2026-12-06"
+    "date": "2026-12-07"
    }
   },
   "galaxy-s26": {
@@ -70,15 +70,15 @@
     "max": 3029,
     "n": 2,
     "source": "dubaiphone.ae",
-    "date": "2026-12-06"
+    "date": "2026-12-07"
    },
    "SA": {
     "currency": "SAR",
-    "min": 2999,
-    "max": 4299,
+    "min": 3299,
+    "max": 4399,
     "n": 2,
     "source": "extra.com",
-    "date": "2026-12-06"
+    "date": "2026-12-07"
    }
   }
  }

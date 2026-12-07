@@ -86,7 +86,7 @@ jobs:
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           node scripts/build-site.mjs --all
           node tools/generate-rss.mjs > /dev/null
-          git add data news
+          git add data news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "auto: article narration [bot]"
           for i in 1 2 3; do
@@ -98,7 +98,7 @@ jobs:
               node scripts/build-site.mjs --all
               node tools/generate-rss.mjs > /dev/null
             fi
-            git add data news
+            git add data news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
             if git diff --cached --name-only -z | xargs -0 grep -l '^<<<<<<<' 2>/dev/null; then
               echo "conflict markers left - aborting merge"
               git merge --abort || true

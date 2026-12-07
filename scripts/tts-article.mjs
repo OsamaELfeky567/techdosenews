@@ -264,8 +264,9 @@ async function listAssets(rel) {
     const r = await api(`/repos/${OWNER}/${REPO}/releases/${rel.id}/assets?per_page=100&page=${page}`);
     if (!r.ok) break;
     const j = await r.json();
-    out.push(...(j.assets || []));
-    if ((j.assets || []).length < 100) break;
+    const arr = Array.isArray(j) ? j : (j.assets || []); // this endpoint answers with a bare array
+    out.push(...arr);
+    if (arr.length < 100) break;
   }
   return out;
 }

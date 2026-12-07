@@ -38,7 +38,30 @@
 <script src="/js/push.js" defer></script>
 <script src="/js/pwa.js" defer></script>
 <link rel="alternate" type="application/rss+xml" title="TD بالعربي - RSS Feed" href="https://td-arabi.com/rss.xml">
-</head>
+<!--PRICES-CSS-START--><style>
+.eg-home{margin:22px 0;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;background:#fff}
+.eg-home-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(135deg,#0b1530,#1e293b);color:#fff}
+.eg-home-h h2{margin:0;font-size:1.15rem;color:#fff}
+.eg-home-h span{font-size:.82rem;opacity:.85}
+.eg-home-h a{background:#fff;color:#0b1530;font-weight:800;padding:7px 16px;border-radius:8px;font-size:.9rem;text-decoration:none}
+.eg-hl{display:block}
+.eg-hr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid #eef2f7;text-decoration:none;color:inherit}
+.eg-hr:last-child{border-bottom:0}
+.eg-hr:hover{background:#f8fafc}
+.eg-hn{font-weight:700;font-size:.97rem;line-height:1.5}
+.eg-hn i{display:block;font-style:normal;font-size:.8rem;color:#64748b;font-weight:600}
+.eg-hp{font-weight:800;font-size:1.02rem;white-space:nowrap;color:#0f172a}
+.eg-hp small{font-weight:600;font-size:.78rem;color:#64748b}
+.eg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.eg-stat{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px;text-align:center}
+.eg-stat b{display:block;font-size:1.45rem;color:#c62828}
+.eg-stat span{font-size:.82rem;color:#64748b}
+.eg-rev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.eg-rev a{display:block;border:1px solid #e5e7eb;border-radius:12px;padding:14px;background:#fff;text-decoration:none;color:inherit}
+.eg-rev b{display:block;font-size:.98rem;line-height:1.6;margin-bottom:6px}
+.eg-rev span{font-size:.8rem;color:#64748b}
+@media(max-width:700px){.eg-stats{grid-template-columns:repeat(2,1fr)}.eg-rev{grid-template-columns:1fr}}
+</style><!--PRICES-CSS-END--></head>
 <body>
 <div id="loading-spinner" style="display:none;text-align:center;padding:80px 0;">
   <div style="border:3px solid var(--border,#e2e8f0);border-top:3px solid var(--accent,#2563eb);border-radius:50%;width:45px;height:45px;animation:spin .8s linear infinite;margin:0 auto 15px"></div>
@@ -57,7 +80,7 @@
     <nav class="sb-nav" id="sbNav" aria-label="القائمة الرئيسية">
       <a href="index.html" class="active">الرئيسية</a>
       <a href="index.html#all">آخر الأخبار</a>
-      <a href="/free-tools/">أدوات</a>
+      <a href="/prices/">أسعار الموبايلات</a> <a href="/free-tools/">أدوات</a>
       <a href="about.html">من نحن</a>
       <a href="contact.html">تواصل معنا</a>
       <a href="https://t.me/TDArabi_News" class="sb-telegram-btn" target="_blank" rel="noopener">تيليجرام</a>
@@ -135,12 +158,29 @@ if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.
 t.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(i+1);e.preventDefault()}else if(e.key==='ArrowRight'){go(i-1);e.preventDefault()}});
 go(0,false);})();</script>
 
+    <!--PRICES-HOME-START--><section class="eg-home" id="prices-home" aria-label="أسعار الموبايلات في مصر">
+<div class="eg-home-h"><div><h2>أسعار الموبايلات في مصر</h2><span>محدّثة ٨ ديسمبر ٢٠٢٦ · ١٤٩ سعرًا لـ ١١ ماركة</span></div><a href="/prices/">كل الأسعار ←</a></div>
+<div class="eg-hl"><a class="eg-hr" href="/prices/"><span class="eg-hn">آبل آيفون 15<i>128GB · دريم 2000</i></span><b class="eg-hp">٥٩,٩٩٠ <small>جنيه</small></b></a><a class="eg-hr" href="/prices/"><span class="eg-hn">سامسونج جالاكسي S25 FE<i>256GB · دريم 2000</i></span><b class="eg-hp">٤٢,٩٩٠ <small>جنيه</small></b></a><a class="eg-hr" href="/prices/"><span class="eg-hn">سامسونج جالاكسي A07s<i>64GB · سامسونج مصر</i></span><b class="eg-hp">٩,٢٧٠ <small>جنيه</small></b></a><a class="eg-hr" href="/prices/"><span class="eg-hn">أوبو رينو 15F 5G<i>256GB · دريم 2000</i></span><b class="eg-hp">٢٩,٩٩٠ <small>جنيه</small></b></a><a class="eg-hr" href="/prices/"><span class="eg-hn">إنفينكس هوت 70<i>128GB · دريم 2000</i></span><b class="eg-hp">١٣,٩٩٠ <small>جنيه</small></b></a><a class="eg-hr" href="/prices/"><span class="eg-hn">شاومي ريدمي A7 4G<i>64GB · دريم 2000</i></span><b class="eg-hp">٨,٦٦٠ <small>جنيه</small></b></a></div>
+</section><!--PRICES-HOME-END-->
     <section class="tb-sec" aria-label="أدوات مجانية على تيليجرام">
       <div class="tb-head"><h2>🤖 أدوات مجانية على تيليجرام</h2><p>أدوات TD بالعربي متاحة كبوتات على تيليجرام: مجانًا، بدون برامج وبدون تسجيل. اشترك في القناة مرة واحدة وابدأ.</p></div>
       <div class="tb-grid"><a class="tb-card" href="https://t.me/TDArabi_ImgToPDF_Bot" target="_blank" rel="noopener"><img src="/img/tb/img2pdf.jpg" alt="" loading="lazy" width="700" height="440"><b>صور إلى PDF، ودمج وتقسيم ملفات PDF، ومولد QR داخل البوت نفسه</b></a><a class="tb-card" href="https://t.me/TDArabi_OCR_Bot" target="_blank" rel="noopener"><img src="/img/tb/ocr.jpg" alt="" loading="lazy" width="700" height="440"><b>استخراج النص العربي من الصور (OCR) ونسخه في ثانية</b></a><a class="tb-card tb-ch" href="https://t.me/TDArabi_News" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#229ED9,#1a6fa0)"><b>📣 قناة TD بالعربي: كل الأخبار والأدوات الجديدة — انضم مجانًا</b></a></div>
       <a class="tb-more" href="/free-tools/">كل الأدوات المجانية على الموقع ←</a> <small class="tb-credit">الصور: Pexels</small>
     </section>
 
+    <!--STATS-HOME-START--><section id="stats" aria-label="إحصائيات الموقع">
+<div class="sb-section-header"><h2>الإحصائيات</h2></div>
+<div class="eg-stats">
+<div class="eg-stat"><b>١٩٦</b><span>مقال منشور</span></div>
+<div class="eg-stat"><b>١٤٩</b><span>سعر موبايل متابع</span></div>
+<div class="eg-stat"><b>٢</b><span>مصدر أسعار</span></div>
+<div class="eg-stat"><b>٨ ديسمبر ٢٠٢٦</b><span>آخر تحديث للأسعار</span></div>
+</div></section><!--STATS-HOME-END-->
+    <!--REVIEWS-HOME-START--><section id="reviews" aria-label="المراجعات والتجارب">
+<div class="sb-section-header"><h2>المراجعات والتجارب</h2><a href="/reviews/" class="sb-view-all">كل المراجعات</a></div>
+<div class="eg-rev"><a href="/news/guns-of-eschaton-review-or80p1/"><b>تجربة تفصيلية للعبة الرماية الجديدة جنز أوف إيشاتون وأسلوب لعبها الفريد</b><span>تجمع لعبة جنز أوف إيشاتون بين القتال الصعب من نوع سولزلايك وألعاب التصويب من منظور الشخص ا</span></a><a href="/news/gta-6-leonida-man-chaos-gameplay-6fek9s/"><b>تجربة استثنائية لصناعة الفوضى في لعبة جي تي إيه 6 عبر سلسلة جديدة</b><span>انطلقت سلسلة جديدة تستعرض صناعة الفوضى والشغب داخل ولاية ليونيدا في لعبة جي تي إيه 6. تهدف</span></a><a href="/news/xiaomi-clip-earbuds-hands-on-nmqkji/"><b>تجربة واختبار سماعات شاومي كليب الجديدة بتصميمها الفريد وخصائصها العملية</b><span>نشر موقع التقنية تجربة عملية لسماعات شاومي كليب الجديدة التي تأتي بتصميم مشبك أذن وميكروفو</span></a></div>
+<p style="font-size:.88rem;margin:10px 0 0"><a href="/reviews/">كل المراجعات</a> · <a href="/phones/">مواصفات وأسعار الهواتف</a> · <a href="/compare/">مقارنات مباشرة</a> · <a href="/guides/">الأدلة</a></p>
+</section><!--REVIEWS-HOME-END-->
     <div class="sb-content-row">
       <section class="sb-latest" id="sbLatest">
         <div class="sb-section-header">

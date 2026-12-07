@@ -554,7 +554,7 @@ ${jsonLd(items, data.as_of)}
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${BASE}/prices/">`)
     .replace(/<meta property="og:title"[^>]*><meta property="og:url"[^>]*>/, `<meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${BASE}/prices/">`);
-  if (!h.includes('href="/prices/"')) h = h.replace('<a href="/free-tools/">أدوات</a>', '<a href="/prices/">أسعار الموبايلات</a><a href="/free-tools/">أدوات</a>');
+  if (!h.includes('>أسعار الموبايلات</a>')) h = h.replace('<a href="/free-tools/">أدوات</a>', '<a href="/prices/">أسعار الموبايلات</a> <a href="/free-tools/">أدوات</a>');
   const html = h + `<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:1000px;margin:0 auto">${body}</div></div></main>\n` + footPart;
   fs.mkdirSync('prices', { recursive: true });
   fs.writeFileSync('prices/index.html', html);
@@ -630,9 +630,9 @@ function reviewsBlock(articles) {
   const picks = articles.filter(a => RE.test(a.title)).slice(0, 3);
   const cards = picks.map(a => `<a href="${esc(a.path)}"><b>${esc(a.title)}</b><span>${esc((a.excerpt || '').slice(0, 90))}</span></a>`).join('');
   return `<!--REVIEWS-HOME-START--><section id="reviews" aria-label="المراجعات والتجارب">
-<div class="sb-section-header"><h2>المراجعات والتجارب</h2><a href="/phones/" class="sb-view-all">دليل الهواتف</a></div>
+<div class="sb-section-header"><h2>المراجعات والتجارب</h2><a href="/reviews/" class="sb-view-all">كل المراجعات</a></div>
 <div class="eg-rev">${cards || '<a href="/phones/"><b>دليل الهواتف: المواصفات والأسعار</b><span>مواصفات كاملة وأسعار محدثة لكل هاتف</span></a>'}</div>
-<p style="font-size:.88rem;margin:10px 0 0"><a href="/phones/">مواصفات وأسعار الهواتف</a> · <a href="/compare/">مقارنات مباشرة</a> · <a href="/guides/">الأدلة</a></p>
+<p style="font-size:.88rem;margin:10px 0 0"><a href="/reviews/">كل المراجعات</a> · <a href="/phones/">مواصفات وأسعار الهواتف</a> · <a href="/compare/">مقارنات مباشرة</a> · <a href="/guides/">الأدلة</a></p>
 </section><!--REVIEWS-HOME-END-->`;
 }
 
@@ -650,7 +650,7 @@ function patchHome(data, articles) {
   put('<!--PRICES-HOME-START-->', '<!--PRICES-HOME-END-->', homeBlock(data), '<section class="tb-sec" aria-label="أدوات مجانية على تيليجرام">');
   put('<!--STATS-HOME-START-->', '<!--STATS-HOME-END-->', statsBlock(data, articles), '<div class="sb-content-row">');
   put('<!--REVIEWS-HOME-START-->', '<!--REVIEWS-HOME-END-->', reviewsBlock(articles), '<div class="sb-content-row">');
-  if (!h.includes('href="/prices/"')) h = h.replace('<a href="/free-tools/">أدوات</a>', '<a href="/prices/">أسعار الموبايلات</a><a href="/free-tools/">أدوات</a>');
+  if (!h.includes('>أسعار الموبايلات</a>')) h = h.replace('<a href="/free-tools/">أدوات</a>', '<a href="/prices/">أسعار الموبايلات</a> <a href="/free-tools/">أدوات</a>');
   const cssTag = '<!--PRICES-CSS-START-->' + HOME_CSS + '<!--PRICES-CSS-END-->';
   if (/<!--PRICES-CSS-START-->[\s\S]*?<!--PRICES-CSS-END-->/.test(h)) h = h.replace(/<!--PRICES-CSS-START-->[\s\S]*?<!--PRICES-CSS-END-->/, () => cssTag);
   else h = h.replace('</head>', () => cssTag + '</head>');

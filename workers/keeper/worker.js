@@ -2,7 +2,7 @@
 // Cron fires every 10 minutes. Inside a slot window it checks the repo (the single source of truth) and
 // dispatches generate.yml only when that slot has no published article and no run is queued or running.
 const REPO = 'OsamaELfeky567/techdosenews';
-const SLOT_HOURS = [7, 10, 13, 16, 19, 22];   // Cairo
+const SLOT_HOURS = [7, 13, 19];   // Cairo publish slots (three a day since 8 Dec)
 const SLOT_MIN = 17;                          // slots start at :17
 const WINDOW_MIN = 35;                        // act only inside slot+30..slot+35
 

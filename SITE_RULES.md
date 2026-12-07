@@ -1,16 +1,22 @@
 # TD-Arabi working rules (owner standing rules, do not change without the owner)
 
 ## Images
-1. Article hero image priority: (1) the source's own image (RSS media / og:image) > (2) a free, licensed Pexels photo that is relevant to the topic > (3) the branded card, as the LAST resort only (nothing usable or nothing relevant).
-2. Gaming/GTA articles search Pexels with "video game" prepended. If the photo found is clearly irrelevant, set `hero_card: true` on the article to use the card.
-3. The branded card never carries a source caption.
-4. Caption always matches the real image: source image -> "الصورة من موقع المصدر: <source>"; Pexels -> "الصورة: Pexels"; card -> no caption.
-5. Social previews (og:image, twitter:image, Telegram/Facebook) use news/<slug>/og-v2.jpg: the article real image as background under a light (about 16%) brand tint with the title, logo and category; the plain branded card only when the article has no real image. Never a bare raw copy of the source image.
+1. Every article uses one of OUR OWN images only: (a) a free, licensed Pexels photo that matches the story, or (b) the branded TD card rendered from the headline. A photo taken from a source site is never used again (owner decision 8 Dec 2026, AdSense readiness: no reused third-party imagery).
+2. The generator decides which: the AI sets `image_fit: generic` when a general photo of the category fits the story, and `image_fit: none` when the story is about a specific product and a generic photo would mislead the reader. `none` means the branded card.
+3. Caption: Pexels -> "الصورة: Pexels"; branded card -> no caption.
+4. Social previews (og:image, twitter:image, Telegram/Facebook) use news/<slug>/og-v3.jpg: the branded card (a stock photo may sit behind a light brand tint).
+5. Older articles are migrated newest-first by scripts/adsense-backfill.mjs (the workflow `adsense-backfill.yml`).
+
+## Sourcing and value-add (owner decision 8 Dec 2026, AdSense readiness)
+- Every article ends with a clear, polite source block: the outlet name, the original headline and a link with rel="nofollow noopener".
+- Every article carries an original `analysis` paragraph with an Egypt/Arab-reader angle: price only if the source states it, availability, quick comparison. Strictly no number, price or date that is not in the source, and no EGP conversion or invented local price. If the source has no price, the analysis carries no number.
+- Byline: one named editor (pen name "أحمد سمير"), author page at /author/ahmed-samir/. No anonymous "team" byline.
+- Volume: 3 generated articles a day (07:17, 13:17, 19:17 Cairo) plus at most 1 Google Trends article (16:41 Cairo) — 3-4 a day total. Quality gate unchanged.
 
 ## Trending topics
 - GTA 6 is a tracked topic (boost, bypasses the tech filter). Gaming is a standing category ("ألعاب") with GameSpot and VGC feeds, gated to gaming keywords.
 - Verification: rely only on the source text. Rumors, player claims and unconfirmed leaks are written as unconfirmed claims, never as fact; no invented dates or features. Official sources (Rockstar) and credible outlets only.
-- Daily volume: BASE_PER_DAY 15, quality gate always on (MIN_WORDS 280, no Markdown leaks).
+- Quality gate always on (MIN_WORDS 650, no Markdown leaks, no dialect).
 
 ## Posting
 - Publish to our own Telegram channel (t.me/TDArabi_News) and Facebook page (tdarabi) only. Never post in channels or groups that are not ours. No betting, politics or religion content.

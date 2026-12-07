@@ -102,6 +102,8 @@ const SYSTEM = `أنت محرر أخبار تقنية عربي محترف في �
 - اللغة إلزامية: العربية الفصحى فقط. أي كلمة عامية مصرية أو خليجية في المتن تعتبر خطأ يرفض المقال، ومنها: مفيش، مافيش، مش، كده، كدة، بتاع، بتاعة، بتوع، عشان، اللي، دلوقتي، حاجة، حاجات، برضه، يعني، خلاص، كمان، زي، بس، أكتر، مهما، عايز، بيقول، دي، دول.
 - راجع القواعد وصيغ الكلمات قبل التسليم: مطابقة الجمع والصفة والفعل، وصيغة كل اسم (مثال صحيح: «واحدة من ثلاثة كتّاب كتبوا القصة»، ومثال خاطئ: «واحدة من ثلاثة كتابة لـ القصة»).
 - إن كان الخبر نفسه منشورا سابقا في قائمة العناوين المعطاة، ضع is_duplicate=true.
+- أضف حقل analysis: قراءة تحريرية أصلية من 3 إلى 5 جمل (من 45 إلى 110 كلمة) بصوت محرر الموقع، تشرح ما يعنيه الخبر للقارئ في مصر والمنطقة العربية: هل يخص الهواتف أو الأسعار أو التوفر في السوق المحلي، ومقارنة سريعة بما ذكره المصدر من بدائل، وما الذي يهم القارئ أن يعرفه قبل أن يقرر. هذا الحقل تحليل لا خبر، لكنه ملتزم بوقائع المصدر وحدها: ممنوع فيه أي رقم أو سعر أو تاريخ أو مواصفة أو اسم منتج غير موجود حرفيا في نص المصدر، وممنوع تحويل العملات أو تقدير سعر بالجنيه أو ادعاء معرفة سعر أو موعد توفر في مصر. لو المصدر لا يذكر السعر فاكتب التحليل بدون أي رقم. لا تكرر نص المقال ولا تعيد صياغة الفقرة الأولى، وابدأ مباشرة بالمعنى.
+- image_fit: اكتب "generic" لو صورة فوتوغرافية عامة من الفئة تناسب الخبر (هاتف على مكتب، خوادم، سيارة كهربائية، لوحة مفاتيح، سماعات)، و"none" لو الخبر عن منتج أو جهاز أو لعبة محددة بالاسم وصورة عامة ستضلل القارئ. وimage_query: من كلمتين إلى أربع كلمات إنجليزية تصف المشهد العام المطلوب من مكتبة صور مجانية، بدون أسماء شركات أو موديلات.
 - الرد JSON فقط بدون أي نص آخر.`;
 
 function userPrompt(c, recentTitles, cats) {
@@ -118,7 +120,7 @@ ${recentTitles.map(t => '- ' + t).join('\n')}
 - saves: لو الخبر أداة أو تطبيق أو خدمة أو إضافة أو موقع، اكتب جملة واحدة تبدأ بـ«ده بيوفرلك» وتقول صراحةً بيوفر وقت إيه، أو فلوس قد إيه، أو كام خطوة. من 8 لـ 18 كلمة، بالمصري، بدون إيموجي ولا هاشتاجات ولا روابط. لو الخبر مش أداة/تطبيق/خدمة سيبها "".
 
 أعد JSON بهذه الحقول بالضبط:
-{"is_duplicate":false,"title":"","excerpt":"جملتان","body":"<p>..</p>","category":"واحد من: ${cats.join(', ')}","tags":["3 إلى 6 كلمات"],"seo_title":"","meta_description":"140 إلى 160 حرف","seo_slug":"english-lowercase-slug","focus_keyword":"","primary_company":"","telegram_summary":"سطران بدون وسوم","image_query":"English search words for a stock photo","hasEgyptImpact":false,"is_rumor":false,"social_title":"","saves":""}`;
+{"is_duplicate":false,"title":"","excerpt":"جملتان","body":"<p>..</p>","category":"واحد من: ${cats.join(', ')}","tags":["3 إلى 6 كلمات"],"seo_title":"","meta_description":"140 إلى 160 حرف","seo_slug":"english-lowercase-slug","focus_keyword":"","primary_company":"","telegram_summary":"سطران بدون وسوم","image_query":"English search words for a stock photo","image_fit":"generic","analysis":"القراءة التحريرية الأصلية","hasEgyptImpact":false,"is_rumor":false,"social_title":"","saves":""}`;
 }
 
 async function callGemini(model, sys, user) {
@@ -243,6 +245,22 @@ function gate(a, c, index) {
 }
 
 const isRumor = a => a.is_rumor === true || a.is_rumor === 'true';
+// Original editorial value-add: a short analysis with an Egypt/Arab-reader angle.
+// It may not introduce a single number, price or date that is not in the source text.
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const toLatinDigits = s => String(s || '').replace(/[٠-٩]/g, d => String(AR_DIGITS.indexOf(d)));
+function analysisProblem(analysis, c) {
+  const t = String(analysis || '').trim();
+  if (!t) return 'missing';
+  const words = t.split(/\s+/).filter(Boolean).length;
+  if (words < 30) return 'too short (' + words + 'w)';
+  if (words > 140) return 'too long (' + words + 'w)';
+  if (/https?:|<|>/.test(t)) return 'markup or link';
+  const src = toLatinDigits((c.fullText || '') + ' ' + (c.title || ''));
+  const nums = toLatinDigits(t).match(/\d+(?:[.,]\d+)?/g) || [];
+  for (const n of nums) if (!src.includes(n)) return 'number not in source: ' + n;
+  return '';
+}
 // ---------- image ----------
 const BAD_IMG = /logo|avatar|icon|favicon|sprite|badge|pixel|spacer|placeholder|\.svg|\.gif/i;
 function imgSize(buf) {
@@ -279,21 +297,17 @@ async function measure(url) {
 const MIN_IMG_W = 560;
 // an image passes only if it loads with our Referer, is a real image of reasonable size and width
 async function imgOk(url) { const d = await measure(url); return d && d.w >= MIN_IMG_W ? d : null; }
+// AdSense-safe imagery only: our own licensed stock photo when a generic scene fits the story,
+// otherwise our own branded card rendered from the headline. A source site's photo is never used.
 async function pickImage(c, a) {
-  const ok = u => u && /^https?:\/\//.test(u) && !BAD_IMG.test(u);
-  if (ok(c.img)) { const d = await imgOk(c.img); if (d) return { url: c.img, source: 'rss', dims: d }; }
-  try {
-    const html = await get(c.link, 12000);
-    const og = (html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)/i) || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) || [])[1];
-    if (ok(og)) { const u = decode(og), d = await imgOk(u); if (d) return { url: u, source: 'og', dims: d }; }
-  } catch {}
-  if (E.PEXELS_API_KEY && a.image_query && !isRumor(a)) {
+  const generic = String(a.image_fit || '').toLowerCase() !== 'none';
+  if (E.PEXELS_API_KEY && generic && a.image_query && !isRumor(a)) {
     try {
-      const j = JSON.parse(await get('https://api.pexels.com/v1/search?per_page=3&orientation=landscape&query=' + encodeURIComponent((c.gaming || c.tracked ? 'video game ' : '') + a.image_query), 12000, { Authorization: E.PEXELS_API_KEY }));
+      const j = JSON.parse(await get('https://api.pexels.com/v1/search?per_page=5&orientation=landscape&query=' + encodeURIComponent((c.gaming || c.tracked ? 'video game ' : '') + a.image_query), 12000, { Authorization: E.PEXELS_API_KEY }));
       for (const p of (j.photos || [])) { const u = p.src.large2x || p.src.original || p.src.large, d = await imgOk(u); if (d) return { url: u, source: 'pexels', dims: d }; }
     } catch {}
   }
-  return { url: BASE + '/img/og-image.png', source: 'default' };
+  return { url: '', source: 'card' };
 }
 
 // ---------- trend signal ----------
@@ -339,7 +353,7 @@ async function trendFeed(now) {
 // Slot gate (kept below the const definitions on purpose: rj and INDEX are consts, not hoisted).
 // One article per scheduled slot, whoever dispatches: the GitHub cron, the td-bot dispatcher, the
 // td-publish-keeper worker or a manual run. The article index is the single source of truth.
-const SLOT_HOURS_UTC = (E.SLOT_HOURS_UTC || '5,8,11,14,17,20').split(',').map(Number).filter((n) => !Number.isNaN(n));
+const SLOT_HOURS_UTC = (E.SLOT_HOURS_UTC || '5,11,17').split(',').map(Number).filter((n) => !Number.isNaN(n));
 const utcHour = new Date().getUTCHours();
 function lastSlotStart() {
   const n = new Date();
@@ -533,14 +547,15 @@ async function main() {
     if (gp.length) { res.errors.push('gate: ' + gp.join('; ')); log('  gate rejected:', gp.join('; ')); continue; }
     const img = await pickImage(c, a);
     const dims = img.dims || null;
-    if (img.source === 'default') { res.errors.push('no valid image (loads, >=' + MIN_IMG_W + 'px, >=5KB)'); log('  no valid image, skipping'); continue; }
-    if (false && isRumor(a) && img.source === 'default') { res.errors.push('rumor without source image'); log('  rumor has no source image, skipping'); continue; }
+    // Original analysis is required for AdSense; an analysis that invents a number is dropped, never published.
+    let analysis = String(a.analysis || '').replace(/\s+/g, ' ').trim();
+    { const ap = analysisProblem(analysis, c); if (ap) { res.errors.push('analysis dropped: ' + ap); log('  analysis dropped:', ap); analysis = ''; } }
     const ctr = rj('data/article-counter.json', null) || { next: Math.max(0, ...index.map(x => x.no || 0)) + 1 };
     const no = ctr.next;
     const id = 'art-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
     const slug = String(a.seo_slug || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70);
     const entry = {
-      id, no, title: a.title.trim(), excerpt: a.excerpt.trim(), body: a.body, category: a.category, tags: (a.tags || []).slice(0, 6),
+      id, no, title: a.title.trim(), excerpt: a.excerpt.trim(), body: a.body, analysis, category: a.category, tags: (a.tags || []).slice(0, 6), image_fit: String(a.image_fit || 'generic'),
       image: img.url, image_source: img.source, image_query: a.image_query || '', date: now.toISOString(),
       readTime: Math.max(2, Math.round(q.words / 200)) + ' min read', views: 0, hasEgyptImpact: !!a.hasEgyptImpact,
       source: c.sourceName, link: c.link, source_title: c.title, techdose_link: '', status: 'published',
@@ -551,6 +566,8 @@ async function main() {
       quality_score: q.score, ai_provider: a._provider || '', trend_desk: TREND_DESK || undefined, trend_query: c.trendQuery || undefined,
     };
     entry.techdose_link = articleUrl(entry); entry.path = entry.techdose_link.replace(BASE, '');
+    // our own branded card is the article image when no licensed stock photo fits
+    if (img.source === 'card') { entry.image = entry.techdose_link + 'og-v3.jpg'; entry.hero_card = true; }
     res.published = { trend_desk: TREND_DESK, id, title: entry.title, url: entry.techdose_link, telegram_summary: String(a.telegram_summary || entry.excerpt), image: entry.image };
     res.provider = a._provider || '';
     if (DRY_RUN) { log('DRY RUN article:\n', JSON.stringify({ ...entry, body: entry.body.slice(0, 400) + '...' }, null, 2)); return finish('dry_run_ok'); }

@@ -1,14 +1,13 @@
 {
-  "_note": "PLACEHOLDERS: author and contact values below are NOT final. Replace when the owner confirms them.",
   "site_name": "TD بالعربي",
   "base_url": "https://td-arabi.com",
   "telegram_url": "https://t.me/TDArabi_News",
   "facebook_url": "https://www.facebook.com/tdarabi",
-  "author_name": "فريق تحرير TD بالعربي",
-  "author_type": "Organization",
-  "author_url": "https://td-arabi.com/about.html",
+  "author_name": "أحمد سمير",
+  "author_type": "Person",
+  "author_url": "https://td-arabi.com/author/ahmed-samir/",
   "contact_email": "techdose.online@gmail.com",
-  "ai_disclosure": "كُتب هذا الخبر بمساعدة الذكاء الاصطناعي اعتمادا على المصدر المذكور أدناه، ويراجع آليا قبل النشر. إن وجدت خطأ، راسلنا من صفحة اتصل بنا.",
+  "ai_disclosure": "أُعد هذا الخبر بمساعدة أدوات تحرير آلية اعتمادا على المصدر المذكور، وراجعه محرر الموقع قبل النشر. إن وجدت خطأ راسلنا من صفحة اتصل بنا وسنصححه.",
   "logo_url": "https://td-arabi.com/img/og-image.png",
   "ads": {
     "_note": "Adsterra banner keys per size. null = slot is not rendered. Fill after creating zones in Adsterra.",
@@ -25,5 +24,8 @@
     "phones": "https://t.me/+g6RqwRn70_k2NmU0",
     "tools": "https://t.me/+IKYmdXqDrkBjYTM0",
     "home": "https://t.me/+VZ3FKkl2rIUxODFk"
-  }
+  },
+  "author_slug": "ahmed-samir",
+  "author_title": "محرر أخبار التقنية",
+  "author_bio": "أحمد سمير محرر أخبار تقنية في TD بالعربي. يكتب ويتابع أخبار الهواتف الذكية والذكاء الاصطناعي والسيارات الكهربائية وشركات التقنية الكبرى، ويراجع ما ينشر على الموقع قبل نشره.\nيهتم في كل خبر بما يعنيه للقارئ في مصر والمنطقة العربية: هل يخص جهازا متاحا في السوق، وهل يستحق الانتظار، وما البدائل، وما الذي لم يتأكد بعد. ولا يكتب سعرا أو موعدا لم يرد في المصدر الأصلي.\nTD بالعربي موقع عربي مستقل لأخبار التقنية. ننسب كل خبر إلى مصدره، ونضيف عليه قراءة تحريرية بالعربية، ونصحح الأخطاء فور اكتشافها. للتواصل أو التصحيح: صفحة اتصل بنا."
 }

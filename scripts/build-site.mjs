@@ -28,6 +28,9 @@ const CATS = Object.fromEntries(rj('data/categories.json', []).map(c => [c.id, c
 const catLabel = c => { if (CATS[c]) return CATS[c]; const parts = String(c || '').split('|').map(x => x.trim()).filter(Boolean); if (parts.length === 0 || parts.length > 3) return 'تقنية'; return CATS[parts[0]] || parts[0]; };
 const BAD_TAGS = new Set(['تاغ ذو صلة', 'تاغ ثاني', 'تاغ ثالث']);
 const fmtDate = d => new Date(d).toLocaleDateString('ar-EG', { timeZone: 'Africa/Cairo', year: 'numeric', month: 'long', day: 'numeric' });
+// byline: one named editor (pen name) with a real author page, not an anonymous "team"
+const AUTHOR_SLUG = String(site.author_slug || 'ahmed-samir');
+const AUTHOR_PATH = '/author/' + AUTHOR_SLUG + '/';
 
 // ---------- data ----------
 const live = rj(INDEX, []);
@@ -113,7 +116,7 @@ const FOOTER = `<footer class="sb-footer"><div class="sb-container">
 <div class="sb-footer-grid"><div class="sb-footer-col"><div class="sb-footer-logo">TD <span>بالعربي</span></div>
 <p>منصة عربية متخصصة في تغطية أخبار التقنية والذكاء الاصطناعي والشركات الناشئة.</p></div></div>
 <div class="sb-footer-bottom"><p class="sb-social" style="margin:0 0 10px;font-size:.95rem">تابعنا: <a href="https://t.me/TDArabi_News" target="_blank" rel="noopener">تيليجرام</a> · <a href="https://www.facebook.com/tdarabi" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://www.instagram.com/td_arabi/" target="_blank" rel="noopener">إنستجرام</a></p><p>© ${new Date().getUTCFullYear()} TD بالعربي — جميع الحقوق محفوظة.</p>
-<p style="margin-top:8px;font-size:.8rem"><a href="/free-tools/">أدوات مجانية</a> · <a href="/about.html">من نحن</a> · <a href="/contact.html">اتصل بنا</a> · <a href="/privacy.html">سياسة الخصوصية</a> · <a href="/terms.html">شروط الاستخدام</a> · <a href="/disclaimer.html">إخلاء مسؤولية</a> · <a href="/editorial-policy.html">السياسة التحريرية</a></p></div>
+<p style="margin-top:8px;font-size:.8rem"><a href="/free-tools/">أدوات مجانية</a> · <a href="/about.html">من نحن</a> · <a href="${AUTHOR_PATH}">فريق التحرير</a> · <a href="/contact.html">اتصل بنا</a> · <a href="/privacy.html">سياسة الخصوصية</a> · <a href="/terms.html">شروط الاستخدام</a> · <a href="/disclaimer.html">إخلاء مسؤولية</a> · <a href="/editorial-policy.html">السياسة التحريرية</a></p></div>
 </div></footer>`;
 
 const adSlot = (size, cls = '') => {
@@ -154,6 +157,14 @@ const PAGE_CSS = `<style>
 .td-tg a{display:inline-block;background:#fff;color:#1d4ed8;font-weight:800;padding:10px 26px;border-radius:8px;margin-top:8px}
 #td-progress{position:fixed;top:0;right:0;height:3px;width:0;background:var(--accent);z-index:999}
 .td-share{position:sticky;bottom:0;display:none}
+.td-analysis{margin:20px 0;padding:16px 18px;border-radius:12px;background:var(--surface-2,#f1f5f9);border-right:4px solid var(--accent);font-size:1.02rem;line-height:1.95}
+.td-analysis b{display:block;margin-bottom:6px;color:var(--accent);font-size:.92rem;font-weight:800}
+.td-analysis p{margin:0}
+.td-source{margin:26px 0 18px;padding:16px 18px;border-radius:12px;border:1px solid var(--border-light,#e5e7eb);background:var(--surface-2,#f8fafc);font-size:.95rem;line-height:1.9}
+.td-source b{display:block;margin-bottom:6px;font-size:1rem}
+.td-source .td-ai-note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+.td-quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:.8rem}
+.td-quick span{background:var(--surface-2,#eef2f7);border-radius:20px;padding:3px 12px;color:var(--muted)}
 @media(max-width:960px){.td-main{grid-template-columns:minmax(0,1fr);padding:12px}.td-side{position:static}.td-article{padding:18px}.td-article h1{font-size:1.5rem}.td-article .sb-article-body{font-size:1.08rem}.td-cards{grid-template-columns:1fr}.td-ad-d{display:none}}
 @media(min-width:961px){.td-ad-m{display:none}}
 </style>`;
@@ -181,7 +192,7 @@ function articlePage(a) {
   let cardOk = false;
   { const out = path.join(OUT, a.path.replace(/^\//, ''), 'og-v3.jpg'); const bgSrc = (a.image && /^https?:/.test(a.image) && !['fallback', 'default'].includes(a.image_source || '') && !a.hero_card) ? a.image : null; cardOk = ensureCard(out, a.title, a.category, bgSrc); if (cardOk) img = u + 'og-v3.jpg'; }
   // Hero: real image from the source when we have one; otherwise (stock/fallback) the branded card. Social previews always use the card.
-  const realHero = !a.hero_card && a.image && /^https?:/.test(a.image) && !['fallback', 'default'].includes(a.image_source || '');
+  const realHero = !a.hero_card && a.image_source !== 'card' && a.image && /^https?:/.test(a.image) && !['fallback', 'default', 'card'].includes(a.image_source || '');
   const heroImg = realHero || !cardOk ? (a.image && /^https?:/.test(a.image) ? a.image : img) : img;
   const heroIsCard = !realHero && cardOk;
 
@@ -210,9 +221,16 @@ function articlePage(a) {
   const thumb = r => (r.image && /^https?:/.test(r.image) ? r.image : BASE + '/img/og-image.png');
   const relCards = relList.slice(0, 3).map(r => `<a class="td-rc" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="320" height="180"><span>${esc(r.title)}</span></a>`).join('');
   const sideItems = related(a, 12).slice(3, 10).map(r => `<a class="td-side-item" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="72" height="54"><span>${esc(r.title)}</span></a>`).join('');
+  const analysis = String(a.analysis || '').trim();
+  // three layout variants so article pages are not all one template (owner request, 8 Dec)
+  const variant = Math.abs(Number(a.no) || 0) % 3;
+  const analysisBox = analysis ? `<div class="td-analysis"><b>قراءة تحريرية من ${esc(site.site_name)}</b><p>${esc(analysis)}</p></div>` : '';
+  const quickChips = `<div class="td-quick"><span>${esc(catLabel(a.category))}</span><span>${esc(String(a.readTime || '').replace('min read', 'دقائق قراءة'))}</span><span>المصدر: ${esc(a.source || '')}</span></div>`;
   const bodyWithSlots = a => {
     const body = sanitize(a.body); const parts = body.split('</p>'); const out = [];
     parts.forEach((p, i) => { if (!p.trim()) return; out.push(p + '</p>');
+      if (i === 0 && variant === 1 && analysisBox) out.push(analysisBox);
+      if (i === 1 && variant === 2 && analysisBox) out.push(analysisBox);
       if (i === 1) out.push(adSlot('300x250', 'td-ad-m'));
       if (i === 2) { const gd = guideMatch(a); if (gd) out.push(`<div class="td-inline-rel">دليل كامل: <a href="/guides/${gd.slug}/">${esc(gd.h1)}</a></div>`); }
       if (i === 2 && relList[0]) out.push(`<div class="td-inline-rel">اقرأ أيضا: <a href="${relList[0].path}">${esc(relList[0].title)}</a></div>`);
@@ -263,14 +281,16 @@ ${HEADER}
 <nav aria-label="مسار التنقل" style="font-size:.85rem;color:var(--muted);margin-bottom:8px"><a href="/">الرئيسية</a> › <a href="/news/">الأخبار</a> › ${hubCats().includes(a.category) ? `<a href="${catBase(a.category)}">${esc(catLabel(a.category))}</a>` : `<span>${esc(catLabel(a.category))}</span>`}</nav>
 <h1>${esc(title)}</h1>
 ${a.is_rumor ? '<p style="display:inline-block;background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:8px;font-weight:700;font-size:.85rem;margin:0 0 10px">معلومات غير مؤكدة (تسريبات)</p>' : ''}
-<div class="td-meta"><b>${esc(site.author_name)}</b><time datetime="${published}">${fmtDate(a.date)}</time><span>${esc(catLabel(a.category))}</span><span>${esc(String(a.readTime || '').replace('min read', 'دقائق قراءة'))}</span></div>
+<div class="td-meta"><a href="${AUTHOR_PATH}" rel="author" style="color:inherit;font-weight:700;text-decoration:none">${esc(site.author_name)}</a><time datetime="${published}">${fmtDate(a.date)}</time><span>${esc(catLabel(a.category))}</span><span>${esc(String(a.readTime || '').replace('min read', 'دقائق قراءة'))}</span></div>
 <figure class="td-fig">${imgTag}${credit}</figure>
+${variant === 0 ? analysisBox : ''}
+${variant === 1 ? quickChips : ''}
 <div class="td-ad-d">${adSlot('728x90')}</div>
 <div class="td-ad-m">${adSlot('320x50')}</div>
 <div class="sb-article-body">${bodyWithSlots(a)}</div>
 <div class="td-ad-d">${adSlot('728x90')}</div>
 <div class="td-ad-m">${adSlot('300x250')}</div>
-<div style="margin:24px 0;padding:14px 18px;border-radius:12px;background:var(--surface-2,#f1f5f9);font-size:.95rem">المصدر: <a href="${esc(a.link)}" rel="noopener nofollow" target="_blank">${esc(a.source)}</a>${a.source_title ? ' — ' + esc(a.source_title) : ''}<br><span style="color:var(--muted);font-size:.85rem">${esc(site.ai_disclosure || '')}</span></div>
+<div class="td-source"><b>المصدر الأصلي</b><p style="margin:0">نشر الخبر أول مرة على <a href="${esc(a.link)}" rel="noopener nofollow" target="_blank">${esc(a.source)}</a>${a.source_title ? ' — ' + esc(a.source_title) : ''}</p><p class="td-ai-note" style="margin:8px 0 0">ننسب كل خبر إلى مصدره، ونضيف عليه قراءة تحريرية بالعربية. ${esc(site.ai_disclosure || '')}</p></div>
 ${site.social_verified === true ? `<div class="td-tg"><b style="font-size:1.15rem">📲 وصلك الخبر؟ خلي الباقي يوصلك لوحده</b><br><span style="opacity:.92;font-size:.95rem;display:block;margin:6px 0 4px">أهم أخبار التقنية والهواتف والذكاء الاصطناعي على تيليجرام، ومعاها أدوات مجانية: استخراج النص من الصور، تحويل الصور إلى PDF، ودمج الملفات.</span><a href="${esc((site.telegram_links && site.telegram_links.article) || site.telegram_url)}" target="_blank" rel="noopener">انضم للقناة مجانًا</a>${site.facebook_url ? ` <a href="${esc(site.facebook_url)}" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>` : ''}</div>` : ''}
 <div>${tags}</div>
 <p style="margin-top:18px;font-size:.9rem">شارك: <a href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://t.me/share/url?url=${enc}&text=${encT}" target="_blank" rel="noopener">تيليجرام</a> · <a href="https://wa.me/?text=${encT}%20${enc}" target="_blank" rel="noopener">واتساب</a> · <a href="https://x.com/intent/post?url=${enc}&text=${encT}" target="_blank" rel="noopener">X</a></p>
@@ -329,6 +349,50 @@ ${HEADER}
 <h2 id="latest">أحدث ما نشرناه</h2>
 <ul class="hub-list">${list}</ul>
 <div class="td-tg"><strong>تابعنا على تيليجرام</strong><br>أهم الأخبار في دقيقة كل يوم<br><a href="https://t.me/TDArabi_News" target="_blank" rel="noopener">تيليجرام TD بالعربي</a></div>
+</article></div></main>
+${FOOTER}
+</body>
+</html>
+`;
+}
+
+function authorPage() {
+  const name = site.author_name;
+  const u = BASE + AUTHOR_PATH;
+  const bio = String(site.author_bio || '').split('\n').filter(Boolean);
+  const role = site.author_title || 'محرر';
+  const mine = articles.slice(0, 24);
+  const list = mine.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
+  const ld = { '@context': 'https://schema.org', '@type': 'Person', name, url: u, jobTitle: role, description: bio.join(' '), worksFor: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url } }, mainEntityOfPage: { '@type': 'WebPage', '@id': u } };
+  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: site.site_name, item: BASE + '/' },
+    { '@type': 'ListItem', position: 2, name: 'فريق التحرير', item: u }] };
+  const initials = String(name).trim().split(/\s+/).slice(0, 2).map(w => w[0]).join(' ');
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+${HEAD_COMMON}
+<title>${esc(name)} — ${esc(role)} | ${esc(site.site_name)}</title>
+<meta name="description" content="${esc(name)}، ${esc(role)} في ${esc(site.site_name)}. ${esc(bio[0] || '').slice(0, 120)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="${esc(name)}">
+<link rel="canonical" href="${u}">
+<link rel="alternate" hreflang="ar" href="${u}">
+<meta property="og:type" content="profile"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="${esc(site.site_name)}">
+<meta property="og:title" content="${esc(name)} — ${esc(role)}"><meta property="og:description" content="${esc(bio[0] || '')}"><meta property="og:url" content="${u}"><meta property="og:image" content="${esc(site.logo_url)}">
+<script type="application/ld+json">${jsonLd(ld)}</script>
+<script type="application/ld+json">${jsonLd(crumbs)}</script>
+</head>
+<body>
+${HEADER}
+<main class="sb-article-main"><div class="sb-container" style="display:block"><article class="sb-article" style="max-width:860px;margin:0 auto">
+<nav aria-label="مسار التنقل" style="font-size:.85rem;color:var(--muted);margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/about.html">من نحن</a> › فريق التحرير</nav>
+<div style="display:flex;gap:16px;align-items:center;margin:6px 0 18px"><div aria-hidden="true" style="width:74px;height:74px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.5rem;flex:none">${esc(initials)}</div><div><h1 style="margin:0">${esc(name)}</h1><p style="margin:4px 0 0;color:var(--muted)">${esc(role)} — ${esc(site.site_name)}</p></div></div>
+<div class="sb-article-body">${bio.map(p => `<p>${esc(p)}</p>`).join('')}
+<p>للتواصل مع فريق التحرير، أو للإبلاغ عن خطأ في خبر، أو لطلب تصحيح: <a href="/contact.html">صفحة اتصل بنا</a> أو البريد <a href="mailto:${esc(site.contact_email || '')}">${esc(site.contact_email || '')}</a>.</p></div>
+<h2 id="latest" style="font-size:1.2rem;margin:26px 0 10px">أحدث ما كتبه</h2>
+<ul class="hub-list">${list}</ul>
+<p style="margin-top:20px;font-size:.9rem">اقرأ أيضا: <a href="/about.html">من نحن</a> · <a href="/editorial-policy.html">السياسة التحريرية</a> · <a href="/privacy.html">سياسة الخصوصية</a></p>
 </article></div></main>
 ${FOOTER}
 </body>
@@ -398,6 +462,7 @@ if (!SITEMAPS_ONLY) {
     for (let p = 1; p <= cp; p++) write(p === 1 ? `category/${c}/index.html` : `category/${c}/page/${p}/index.html`, hubPage(items.slice((p - 1) * PER, p * PER), p, cp, c));
   }
   for (const g of guides) write(`guides/${g.slug}/index.html`, guidePage(g));
+  write(`author/${AUTHOR_SLUG}/index.html`, authorPage());
   {
     const items = guides.map(g => `<li class="hub-item"><a class="hub-title" href="/guides/${g.slug}/">${esc(g.h1)}</a><p class="hub-ex">${esc(g.description)}</p></li>`).join('');
     const u = BASE + '/guides/';
@@ -427,7 +492,7 @@ ${FOOTER}
 // ---------- sitemaps ----------
 const xml = s => esc(s);
 const now = new Date();
-const staticPages = ['/', '/news/', '/guides/', ...guides.map(g => '/guides/' + g.slug + '/'), '/free-tools/', '/free-tools/images-to-pdf/', '/free-tools/merge-pdf/', '/free-tools/split-pdf/', '/free-tools/qr-generator/', '/free-tools/arabic-ocr/', '/about.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/editorial-policy.html', ...hubCats().map(catBase), ...Array.from({ length: Math.max(0, Math.ceil(articles.length / 40) - 1) }, (_, i) => `/news/page/${i + 2}/`), ...hubCats().flatMap(c => { const n = Math.ceil(articles.filter(a => a.category === c).length / 40); return Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/category/${c}/page/${i + 2}/`); }), ...(() => { try { return JSON.parse(fs.readFileSync('data/phones/pages.json', 'utf8')); } catch { return []; } })()];
+const staticPages = ['/', '/news/', '/guides/', ...guides.map(g => '/guides/' + g.slug + '/'), '/author/' + AUTHOR_SLUG + '/', '/free-tools/', '/free-tools/images-to-pdf/', '/free-tools/merge-pdf/', '/free-tools/split-pdf/', '/free-tools/qr-generator/', '/free-tools/arabic-ocr/', '/about.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/editorial-policy.html', ...hubCats().map(catBase), ...Array.from({ length: Math.max(0, Math.ceil(articles.length / 40) - 1) }, (_, i) => `/news/page/${i + 2}/`), ...hubCats().flatMap(c => { const n = Math.ceil(articles.filter(a => a.category === c).length / 40); return Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/category/${c}/page/${i + 2}/`); }), ...(() => { try { return JSON.parse(fs.readFileSync('data/phones/pages.json', 'utf8')); } catch { return []; } })()];
 const today = now.toISOString().slice(0, 10);
 write('sitemap-pages.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${staticPages.map(p => `  <url><loc>${BASE}${p}</loc><lastmod>${p === '/' || p === '/news/' ? isoClean(articles[0]?.date || now) : today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 // The sitemap lists only the articles we want indexed: the live index. Older archived articles stay

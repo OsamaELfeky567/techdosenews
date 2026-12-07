@@ -1,0 +1,60 @@
+name: AdSense backfill (analysis + own images)
+
+# One-off / repeatable: brings older published articles up to the editorial standard the AdSense review
+# looks for — an original analysis paragraph with an Egypt/Arab-reader angle, and our own image instead of
+# a photo taken from the source site. Newest articles first. Owner decision 8 Dec 2026.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'How many of the newest published articles to process'
+        default: '30'
+      dry:
+        description: 'Dry run (write nothing)'
+        default: '0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Backfill analysis and images
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          LIMIT: ${{ inputs.limit }}
+          DRY: ${{ inputs.dry }}
+        run: node scripts/adsense-backfill.mjs
+
+      - name: Commit and push
+        if: ${{ inputs.dry != '1' }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/articles/index.json data/seo/adsense-backfill.json
+          [ -d news ] && git add -A news || true
+          if git diff --staged --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "auto: adsense backfill (analysis + own images) [bot]"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            git merge --no-commit --no-ff origin/main || true
+            git add data/articles/index.json data/seo/adsense-backfill.json
+            [ -d news ] && git add -A news || true
+            git commit -m "auto: adsense backfill (analysis + own images) [bot]" || true
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 10
+          done
+          echo "push failed after 3 attempts"
+          exit 1

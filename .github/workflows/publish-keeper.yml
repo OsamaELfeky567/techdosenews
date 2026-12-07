@@ -5,7 +5,7 @@ name: Publish keeper (fallback dispatcher)
 # already queued or running? If yes it exits silently. It dispatches only when the slot is still empty.
 on:
   schedule:
-    - cron: '2 6,9,12,15,18,21 * * *'    # slot+45 for the Cairo slots 07:17,10:17,13:17,16:17,19:17,22:17
+    - cron: '2 6,12,18 * * *'    # slot+45 for the Cairo slots 07:17,13:17,19:17
   workflow_dispatch:
 
 permissions:

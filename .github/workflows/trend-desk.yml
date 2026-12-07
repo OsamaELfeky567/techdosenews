@@ -2,7 +2,7 @@ name: Trend desk (Google Trends, hourly)
 
 on:
   schedule:
-    - cron: '41 6,10,14,18 * * *'   # UTC: 08,12,16,20 Cairo   # four trend runs a day instead of hourly (quality over quantity, 5 Dec)
+    - cron: '41 14 * * *'   # UTC: 16:41 Cairo   # one trend run a day: the site publishes 3-4 articles a day total (8 Dec)
   workflow_dispatch:
     inputs:
       dry_run:

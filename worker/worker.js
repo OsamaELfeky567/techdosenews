@@ -605,7 +605,7 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
 }
 
 // ---------- layer 2: slot+15 dispatcher. Own cron trigger; dispatches only when the slot is empty ----------
-const SLOT_HOURS_UTC = [5, 8, 11, 14, 17, 20]; // Cairo 07:17, 10:17, 13:17, 16:17, 19:17, 22:17
+const SLOT_HOURS_UTC = [5, 11, 17]; // Cairo 07:17, 13:17, 19:17 (three publish slots since 8 Dec)
 async function slotDispatch(env) {
   if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
   const repo = "OsamaELfeky567/techdosenews";

@@ -6,6 +6,7 @@
 // Usage: node scripts/build-site.mjs [--all] [--sitemaps-only] [--out DIR]
 import { ensureCard, ensureCleanCard, isWatermarked, lastCleanStatus, binAvailable } from './lib/og-card.mjs';
 import fs from 'fs';
+import crypto from 'node:crypto';
 import path from 'path';
 import { slugify, shortId, articlePath } from './lib/urls.mjs';
 
@@ -33,6 +34,27 @@ const fmtDate = d => new Date(d).toLocaleDateString('ar-EG', { timeZone: 'Africa
 // byline: one named editor (pen name) with a real author page, not an anonymous "team"
 const AUTHOR_SLUG = String(site.author_slug || 'ahmed-samir');
 const AUTHOR_PATH = '/author/' + AUTHOR_SLUG + '/';
+// cache-buster for the stylesheet: a CSS deploy must never render the site half-styled behind the
+// 10-minute GitHub Pages CDN cache, so the URL changes whenever style.css does.
+const CSS_V = (() => { try { return crypto.createHash('sha1').update(fs.readFileSync(new URL('../style.css', import.meta.url))).digest('hex').slice(0, 8); } catch { return ''; } })();
+function syncCssVersion() {
+  const files = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (e.name === '.git' || e.name === 'node_modules' || e.name.startsWith('.')) continue;
+      const q = d + '/' + e.name;
+      if (e.isDirectory()) walk(q); else if (e.name.endsWith('.html')) files.push(q);
+    }
+  };
+  walk('.');
+  let n = 0;
+  for (const f of files) {
+    const t = fs.readFileSync(f, 'utf8');
+    const o = t.replace(/style\.css(?:\?v=[0-9a-f]{0,8})?/g, 'style.css?v=' + CSS_V);
+    if (o !== t) { fs.writeFileSync(f, o); n++; }
+  }
+  if (n) console.log('css version synced on ' + n + ' pages');
+}
 
 // ---------- data ----------
 const live = rj(INDEX, []);
@@ -130,7 +152,7 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 <script src="/js/pwa.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${CSS_V}">
 <link rel="alternate" type="application/rss+xml" title="TD بالعربي - RSS Feed" href="${BASE}/rss.xml">
 <script src="/js/analytics.js" async></script>
 <script src="/js/push.js" defer></script>`;
@@ -654,3 +676,4 @@ const recent = articles.filter(a => now - new Date(a.date) < 48 * 36e5).slice(0,
 write('news-sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${recent.map(a => `  <url>\n    <loc>${xml(url(a))}</loc>\n    <news:news>\n      <news:publication><news:name>${xml(site.site_name)}</news:name><news:language>ar</news:language></news:publication>\n      <news:publication_date>${isoClean(a.date)}</news:publication_date>\n      <news:title>${xml(a.title)}</news:title>\n    </news:news>\n  </url>`).join('\n')}\n</urlset>\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['sitemap-pages.xml', 'sitemap-articles.xml', 'news-sitemap.xml'].map(f => `  <sitemap><loc>${BASE}/${f}</loc><lastmod>${isoClean(now)}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 console.log(`sitemaps: ${live.length} live articles in sitemap-articles (${articles.length - live.length} archived pages stay live but out of it), ${recent.length} in news sitemap`);
+syncCssVersion();

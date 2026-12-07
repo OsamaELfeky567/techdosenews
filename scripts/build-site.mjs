@@ -167,6 +167,14 @@ const PAGE_CSS = `<style>
 .td-source .td-ai-note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
 .td-quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:.8rem}
 .td-quick span{background:var(--surface-2,#eef2f7);border-radius:20px;padding:3px 12px;color:var(--muted)}
+.td-audio{display:flex;align-items:center;gap:12px;margin:0 0 20px;padding:10px 14px;border:1px solid var(--border-light,#e5e7eb);border-radius:12px;background:var(--surface-2,#f8fafc)}
+.td-audio-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-family:inherit;font-weight:800;font-size:.95rem;line-height:1;cursor:pointer;flex:none;min-height:40px}
+.td-audio-btn:disabled{opacity:.55;cursor:default}
+.td-audio-ico{font-size:.78rem;min-width:1.1em;text-align:center}
+.td-audio-bar{flex:1;height:8px;border-radius:99px;background:#e2e8f0;cursor:pointer;position:relative;overflow:hidden;min-width:56px}
+.td-audio-bar i{position:absolute;top:0;right:0;bottom:0;width:0;background:var(--accent);border-radius:99px}
+.td-audio-time{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;flex:none;direction:ltr}
+@media(max-width:400px){.td-audio{gap:8px;padding:10px 10px}.td-audio-btn{padding:10px 12px;font-size:.85rem}.td-audio-time{font-size:.75rem}}
 @media(max-width:960px){.td-main{grid-template-columns:minmax(0,1fr);padding:12px}.td-side{position:static}.td-article{padding:18px}.td-article h1{font-size:1.5rem}.td-article .sb-article-body{font-size:1.08rem}.td-cards{grid-template-columns:1fr}.td-ad-d{display:none}}
 @media(min-width:961px){.td-ad-m{display:none}}
 </style>`;
@@ -179,6 +187,37 @@ function related(a, n = 5) {
 
 let cleanBudget = Number(process.env.CLEAN_BUDGET || 120); // text-light Discover images are capped per build so a full --all run stays inside the workflow timeout
 const cleanStats = {};
+
+function audioPlayer(a) {
+  const au = a && a.audio;
+  if (!au || !au.url) return '';
+  const d = Number(au.dur) || 0;
+  const mm = Math.floor(d / 60), ss = String(Math.round(d % 60)).padStart(2, '0');
+  return `<div class="td-audio" data-src="${esc(au.url)}" data-dur="${d}">
+<button class="td-audio-btn" type="button" aria-label="اسمع المقال بصوت قارئ"><span class="td-audio-ico" aria-hidden="true">▶</span><span class="td-audio-lab">اسمع المقال</span></button>
+<div class="td-audio-bar" role="slider" tabindex="0" aria-label="شريط التقدم في الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<span class="td-audio-time">${mm}:${ss}</span></div>`;
+}
+const AUDIO_JS = `<script>(function(){var el=document.querySelector('.td-audio');if(!el||!el.dataset.src)return;
+var btn=el.querySelector('.td-audio-btn'),ico=el.querySelector('.td-audio-ico'),lab=el.querySelector('.td-audio-lab'),bar=el.querySelector('.td-audio-bar'),fill=bar.querySelector('i'),tm=el.querySelector('.td-audio-time'),total=parseFloat(el.dataset.dur)||0,a=null,label='اسمع المقال';
+function fmt(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x;}
+function setPct(f){f=Math.max(0,Math.min(1,f||0));fill.style.width=(f*100)+'%';bar.setAttribute('aria-valuenow',Math.round(f*100));}
+function idle(){ico.textContent='▶';lab.textContent=label;}
+btn.addEventListener('click',function(){
+ if(!a){a=new Audio();a.preload='auto';a.src=el.dataset.src;
+  a.addEventListener('loadedmetadata',function(){if(!total&&a.duration){total=a.duration;}});
+  a.addEventListener('timeupdate',function(){setPct(total?a.currentTime/total:0);tm.textContent=fmt(a.currentTime);});
+  a.addEventListener('ended',function(){setPct(0);tm.textContent=fmt(total);idle();});
+  a.addEventListener('error',function(){ico.textContent='▶';lab.textContent='الصوت غير متاح';btn.disabled=true;});
+  ico.textContent='❚❚';lab.textContent='إيقاف مؤقت';
+  var p=a.play();if(p&&p.catch)p.catch(function(){idle();});
+  return;}
+ if(a.paused){ico.textContent='❚❚';lab.textContent='إيقاف مؤقت';var q=a.play();if(q&&q.catch)q.catch(function(){idle();});}
+ else{a.pause();ico.textContent='▶';lab.textContent='متابعة الاستماع';}
+});
+bar.addEventListener('click',function(e){if(!a)return;var r=bar.getBoundingClientRect();var f=(r.right-e.clientX)/r.width;var d=a.duration||total;setPct(f);if(d){a.currentTime=Math.max(0,Math.min(d,f*d));tm.textContent=fmt(a.currentTime);}});
+bar.addEventListener('keydown',function(e){if(!a)return;var d=a.duration||total;if(!d)return;if(e.key==='ArrowLeft'){a.currentTime=Math.min(d,a.currentTime+5);}else if(e.key==='ArrowRight'){a.currentTime=Math.max(0,a.currentTime-5);}else if(e.key===' '){e.preventDefault();btn.click();}});
+})();</script>`;
 
 function articlePage(a) {
   const u = url(a);
@@ -285,6 +324,7 @@ ${HEADER}
 ${a.is_rumor ? '<p style="display:inline-block;background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:8px;font-weight:700;font-size:.85rem;margin:0 0 10px">معلومات غير مؤكدة (تسريبات)</p>' : ''}
 <div class="td-meta"><a href="${AUTHOR_PATH}" rel="author" style="color:inherit;font-weight:700;text-decoration:none">${esc(site.author_name)}</a><time datetime="${published}">${fmtDate(a.date)}</time><span>${esc(catLabel(a.category))}</span><span>${esc(String(a.readTime || '').replace('min read', 'دقائق قراءة'))}</span></div>
 <figure class="td-fig">${imgTag}${credit}</figure>
+${audioPlayer(a)}
 ${variant === 0 ? analysisBox : ''}
 ${variant === 1 ? quickChips : ''}
 <div class="td-ad-d">${adSlot('728x90')}</div>
@@ -307,6 +347,7 @@ ${adSlot('160x600', 'td-ad-d')}${adSlot('300x250', 'td-ad-d')}
 </aside>
 </main>
 <script>(function(){var b=document.getElementById('td-progress');addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);b.style.width=Math.min(100,p*100)+'%'},{passive:true})})();</script>
+${a.audio && a.audio.url ? AUDIO_JS : ''}
 ${FOOTER}
 <script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 </body>

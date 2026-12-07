@@ -57,6 +57,17 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: node scripts/generate.mjs
 
+      - name: Narrate the article (Gemini TTS, free tier)
+        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm i --no-save @google/genai@latest
+          node scripts/tts-article.mjs --limit 2
+
       - name: Install ImageMagick before the build (og cards and Discover images are rendered with it)
         if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''
         run: sudo apt-get install -y -qq imagemagick

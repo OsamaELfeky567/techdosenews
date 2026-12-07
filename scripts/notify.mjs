@@ -42,11 +42,14 @@ if (live) {
 
 
 // Web push (OneSignal): one notification per new article to all subscribers. Needs ONESIGNAL_APP_ID (public id) + ONESIGNAL_API_KEY (secret).
+// idempotency_key is the article id, so a retried/re-dispatched run can never send the same article twice.
 if (live && E.ONESIGNAL_APP_ID && E.ONESIGNAL_API_KEY) {
   try {
+    const firstLine = String(p.telegram_summary || '').split(/\n+/)[0];
     const body = { app_id: E.ONESIGNAL_APP_ID, target_channel: 'push', included_segments: ['Subscribed Users'],
-      headings: { en: p.title, ar: p.title }, contents: { en: p.telegram_summary.slice(0, 180), ar: p.telegram_summary.slice(0, 180) },
-      url: p.url, chrome_web_icon: 'https://td-arabi.com/favicon.png', ttl: 43200 };
+      idempotency_key: 'td-push-' + p.id,
+      headings: { en: p.title, ar: p.title }, contents: { en: firstLine.slice(0, 180), ar: firstLine.slice(0, 180) },
+      url: p.url, chrome_web_icon: 'https://td-arabi.com/img/push-icon-256.png', chrome_web_badge: 'https://td-arabi.com/img/push-icon-256.png', ttl: 43200 };
     if (p.image && !/og-image\.png$/.test(p.image)) body.chrome_web_image = p.image;
     const res = await fetch('https://api.onesignal.com/notifications?c=push', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8', Authorization: 'Key ' + E.ONESIGNAL_API_KEY }, body: JSON.stringify(body) });
     console.log('onesignal:', res.status, (await res.text()).slice(0, 160));

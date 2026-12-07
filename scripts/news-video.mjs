@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { buildCaption } from './lib/ig-caption.mjs';
 
 const SITE = 'https://td-arabi.com';
 const OUT_ROOT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : 'video';
@@ -209,7 +210,9 @@ h1{font-size:92px;font-weight:800;line-height:1.35}.f{display:flex;justify-conte
   render(ch, path.join(dir, 'cover.png'));
   ff(['-i', path.join(dir, 'cover.png'), '-q:v', '3', path.join(dir, 'cover.jpg')]);
 } catch (e) { console.error('cover failed', String(e).slice(0, 200)); }
-const caption = KIND === 'midday' ? `${picked[0].title}\nالتفاصيل على td-arabi.com (الرابط في البايو)\n\n#تقنية #أخبار_التقنية\n\nMusic: "News Intro" by "Wavelayers" Licensed free through RouteNote Licensing https://licensing.routenote.com/track/news-intro` : `نشرة التقنية المسائية 🎧 ${AR_DIGITS(n)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية\n\nMusic: "News Intro" by "Wavelayers" Licensed free through RouteNote Licensing https://licensing.routenote.com/track/news-intro`;
+// Caption: owner format 7 Dec 2026 — searchable first line, real detail, one benefit, send line, five hashtags.
+const caption = buildCaption(picked[0], { kind: 'video', others: KIND === 'midday' ? 0 : Math.max(0, n - 1) })
+  + '\n\nMusic: "News Intro" by "Wavelayers" Licensed free through RouteNote Licensing https://licensing.routenote.com/track/news-intro';
 fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ date: today, duration: total, audio: process.env.MUSIC_FILE ? 'licensed-news-intro-wavelayers' : 'ambient-noise-only',caption, stories: picked.map(s => ({ url: s.url, title: s.title })) }, null, 1));
 fs.rmSync(work, { recursive: true, force: true });
 console.log(JSON.stringify({ ok: true, date: today, duration: total, count: n }));

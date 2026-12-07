@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { buildCaption } from './lib/ig-caption.mjs';
 
 const SITE = 'https://td-arabi.com';
 const OUT_ROOT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : 'carousel';
@@ -132,8 +133,7 @@ const slides = [];
 render(coverHtml(stories), path.join(dir, 's1.jpg')); slides.push('s1.jpg');
 stories.forEach((s, i) => { const f = `s${i + 2}.jpg`; render(storyHtml(s, i + 1, stories.length + 2), path.join(dir, f)); slides.push(f); });
 const last = `s${stories.length + 2}.jpg`; render(ctaHtml(stories.length + 2, stories.length), path.join(dir, last)); slides.push(last);
-const QS = ['أي خبر فيهم لفت انتباهك أكثر؟', 'إيه رأيك في أهم خبر النهارده؟', 'أي خبر تحب نتوسع فيه بكرة؟', 'شاركنا رأيك في التعليقات 👇', 'أي تقنية منهم هتجربها أول؟', 'خبر اليوم المفضل عندك؟', 'عايزين نغطي إيه بكرة؟'];
-const q = QS[new Date(today).getUTCDay()];
-const caption = `أهم أخبار التقنية والذكاء الاصطناعي اليوم في ${AR_DIGITS(stories.length)} شرائح 👆\n${q}\nاحفظ المنشور وتابعنا لأخبار كل يوم.\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية`;
+// Caption: owner format 7 Dec 2026 — searchable first line, real detail, one benefit, send line, five hashtags.
+const caption = buildCaption(stories[0], { kind: 'post', others: stories.length - 1 });
 fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ date: today, slides, caption, stories: stories.map(s => ({ url: s.url, title: s.title })) }, null, 1));
 console.log(JSON.stringify({ ok: true, date: today, slides, count: stories.length }));

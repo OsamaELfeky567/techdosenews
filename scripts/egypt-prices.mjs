@@ -624,7 +624,7 @@ const cap = v => !v ? '—' : (v >= 1024 ? (v % 1024 === 0 ? (v / 1024) + 'TB' :
 function rowsHtml(items) {
   return items.map(r => {
     const store = STORES[r.store] || { short: r.store };
-    return `<tr class="eg-row" data-brand="${esc(r.brand)}" data-q="${esc((r.name_ar + ' ' + (r.name_en || '')).toLowerCase())}">
+    return `<tr class="eg-row" data-brand="${esc(r.brand)}" data-p="${r.low}" data-q="${esc((r.name_ar + ' ' + (r.name_en || '')).toLowerCase())}">
 <td data-label="الهاتف"><b>${esc(r.name_ar)}</b>${r.name_en && r.name_en !== r.name_ar ? `<span class="eg-en">${esc(r.name_en)}</span>` : ''}${CMPLINKS[r.key] ? `<a href="${CMPLINKS[r.key]}" style="display:inline-block;margin-top:4px;font-size:.85rem;font-weight:700;color:#1d4ed8;text-decoration:none">⚖️ قارن مع منافسه</a>` : ''}</td>
 <td data-label="الذاكرة">${r.storage ? esc(cap(r.storage)) : '—'}${r.ram ? `<span class="eg-ram">رام ${esc(cap(r.ram))}</span>` : ''}</td>
 <td data-label="السعر" class="eg-price">${AR(fmt(r.price))} <small>جنيه</small></td>
@@ -696,7 +696,7 @@ const CSS = `<style>
 
 
 function bsRows(rows) {
-  return rows.map(r => `<tr class="eg-row" data-brand="${esc(r.brand)}" data-q="${esc((r.name_ar + ' ' + (r.name_en || '')).toLowerCase())}">
+  return rows.map(r => `<tr class="eg-row" data-brand="${esc(r.brand)}" data-p="${r.low}" data-q="${esc((r.name_ar + ' ' + (r.name_en || '')).toLowerCase())}">
 <td data-label="الهاتف"><b>${esc(r.name_ar)}</b>${r.name_en && r.name_en !== r.name_ar ? `<span class="eg-en">${esc(r.name_en)}</span>` : ''}${CMPLINKS[r.key] ? `<a href="${CMPLINKS[r.key]}" style="display:inline-block;margin-top:4px;font-size:.85rem;font-weight:700;color:#1d4ed8;text-decoration:none">⚖️ قارن مع منافسه</a>` : ''}</td>
 <td data-label="الذاكرة">${r.storage ? esc(cap(r.storage)) : '—'}${r.ram ? `<span class="eg-ram">رام ${esc(cap(r.ram))}</span>` : ''}</td>
 <td data-label="أعلى سعر" class="eg-price">${AR(fmt(r.high))} <small>جنيه</small></td>
@@ -745,6 +745,7 @@ function buildPage(data, articles) {
 <p class="eg-note">الأسعار بتتغير باستمرار، واللي في الجدول هو اللي كان معلن يوم التحديث. أعلى سعر وأقل سعر هما أعلى وأقل سعر للموديل بين المتاجر، والمتوسط هو متوسط الاتنين. السعر بيختلف حسب اللون والسعة والعروض والتقسيط، والسعر النهائي هو اللي يظهر وقت الشراء.</p>
 <div class="eg-top">${chips}</div>
 <div class="eg-top"><input class="eg-search" id="egSearch" type="search" placeholder="ابحث عن موديل (مثال: آيفون 17، ريدمي، A37)" aria-label="بحث في الأسعار"><span class="eg-count" id="egCount"></span></div>
+<div class="eg-top" id="egRanges"><button class="eg-chip eg-rchip" aria-pressed="true" data-r="">أي سعر</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="0-5000">تحت ٥ آلاف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="5000-10000">٥–١٠ آلاف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="10000-20000">١٠–٢٠ ألف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="20000-40000">٢٠–٤٠ ألف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="40000-99999999">فوق ٤٠ ألف</button></div>
 <div id="egList">${sections}</div>
 <p class="eg-note" id="egEmpty" style="display:none">لا يوجد موديل مطابق. جرّب كلمة أخرى أو اضغط «الكل».</p>
 <h2>إزاي بنحدّث الأسعار؟</h2>
@@ -759,13 +760,15 @@ ${jsonLdBest(bs)}
 <script>
 (function(){
  var rows=[].slice.call(document.querySelectorAll('.eg-row')),heads=[].slice.call(document.querySelectorAll('.eg-brand-h'));
- var q=document.getElementById('egSearch'),cnt=document.getElementById('egCount'),empty=document.getElementById('egEmpty'),brand='';
+ var q=document.getElementById('egSearch'),cnt=document.getElementById('egCount'),empty=document.getElementById('egEmpty'),brand='',range='';
  function apply(){
   var term=(q.value||'').trim().toLowerCase(),shown=0;
   rows.forEach(function(r){
    var okB=!brand||r.getAttribute('data-brand')===brand;
    var okQ=!term||r.getAttribute('data-q').indexOf(term)>-1;
-   var on=okB&&okQ;r.classList.toggle('eg-hide',!on);if(on)shown++;
+   var okR=true;
+   if(range){var pr=Number(r.getAttribute('data-p')||0),bb=range.split('-');okR=pr>=Number(bb[0])&&pr<Number(bb[1]);}
+   var on=okB&&okQ&&okR;r.classList.toggle('eg-hide',!on);if(on)shown++;
   });
   heads.forEach(function(h){
    var b=h.getAttribute('data-brand'),any=rows.some(function(r){return r.getAttribute('data-brand')===b&&!r.classList.contains('eg-hide')});
@@ -774,10 +777,17 @@ ${jsonLdBest(bs)}
   cnt.textContent=shown+' سعر';
   empty.style.display=shown?'none':'block';
  }
- document.querySelectorAll('.eg-chip').forEach(function(c){
+ document.querySelectorAll('.eg-chip:not(.eg-rchip)').forEach(function(c){
   c.addEventListener('click',function(){
    brand=c.getAttribute('data-brand')||'';
-   document.querySelectorAll('.eg-chip').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+   document.querySelectorAll('.eg-chip:not(.eg-rchip)').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+   apply();
+  });
+ });
+ document.querySelectorAll('.eg-rchip').forEach(function(c){
+  c.addEventListener('click',function(){
+   range=c.getAttribute('data-r')||'';
+   document.querySelectorAll('.eg-rchip').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
    apply();
   });
  });

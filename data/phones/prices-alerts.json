@@ -1,11 +1,11 @@
 {
- "at": "2026-12-08T12:03:24.911Z",
+ "at": "2026-12-08T15:35:05.229Z",
  "alerts": [],
  "sources": [
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 135,
+   "rows": 134,
    "held": 0
   },
   {
@@ -16,9 +16,10 @@
   },
   {
    "id": "elhashimstore",
-   "ok": true,
-   "rows": 164,
-   "held": 0
+   "ok": false,
+   "rows": 162,
+   "carried": true,
+   "error": "The operation was aborted due to timeout"
   },
   {
    "id": "elavocatomobile",

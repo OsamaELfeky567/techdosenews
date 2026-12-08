@@ -1,12 +1,11 @@
 {
  "as_of": "2026-12-08",
- "generated_at": "2026-12-08T12:03:24.911Z",
- "count": 693,
+ "generated_at": "2026-12-08T15:35:05.229Z",
+ "count": 692,
  "brands": 16,
  "stores": [
   "dream2000",
   "miamicenter",
-  "elhashimstore",
   "elavocatomobile",
   "smartkoshk",
   "gadedly",
@@ -16,7 +15,7 @@
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 135,
+   "rows": 134,
    "held": 0
   },
   {
@@ -27,9 +26,10 @@
   },
   {
    "id": "elhashimstore",
-   "ok": true,
-   "rows": 164,
-   "held": 0
+   "ok": false,
+   "rows": 162,
+   "carried": true,
+   "error": "The operation was aborted due to timeout"
   },
   {
    "id": "elavocatomobile",
@@ -571,6 +571,18 @@
    "storage": 256,
    "price": 79990,
    "url": "https://smartkoshk.com/products/apple-iphone-18-pro-max-6-9-ltpo-super-retina-xdr-oled-120hz-apple-a20-pro-2-nm-48-mp-f-1-5-camera-ip68",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "dream2000|apple|آبل آيفون 18 برو ماكس||512",
+   "store": "dream2000",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو ماكس",
+   "name_en": "Apple iPhone 18 Pro Max",
+   "ram": null,
+   "storage": 512,
+   "price": 136900,
+   "url": "https://dream2000.com/products/iphone-18-pro-max-pre-order-copy",
    "date": "2026-12-08"
   },
   {
@@ -1121,7 +1133,7 @@
    "name_en": "Samsung Galaxy A08",
    "ram": 6,
    "storage": 128,
-   "price": 14760,
+   "price": 14400,
    "url": "https://miamicenters.com/product/samsung-galaxy-a08-128-6gb-green/",
    "date": "2026-12-08"
   },
@@ -1133,7 +1145,7 @@
    "name_en": "Samsung Galaxy A08",
    "ram": 4,
    "storage": 128,
-   "price": 12620,
+   "price": 12300,
    "url": "https://miamicenters.com/product/samsung-galaxy-a08-128-4gb-green/",
    "date": "2026-12-08"
   },
@@ -3557,7 +3569,7 @@
    "name_en": "Xiaomi Note 17 5G",
    "ram": 8,
    "storage": 256,
-   "price": 19569,
+   "price": 19150,
    "url": "https://miamicenters.com/product/xiaomi-redmi-note-17-5g-256-8gb-black/",
    "date": "2026-12-08"
   },
@@ -4061,7 +4073,7 @@
    "name_en": "OPPO Reno 15F 5G",
    "ram": 8,
    "storage": 256,
-   "price": 32959,
+   "price": 32950,
    "url": "https://miamicenters.com/product/oppo-reno-15f-256-8gb-5g-aurora-blue-g/",
    "date": "2026-12-08"
   },
@@ -4385,7 +4397,7 @@
    "name_en": "OPPO A6",
    "ram": 4,
    "storage": 128,
-   "price": 14419,
+   "price": 14150,
    "url": "https://miamicenters.com/product/oppo-a6-128-4gb-aurora-gold-g/",
    "date": "2026-12-08"
   },
@@ -4589,7 +4601,7 @@
    "name_en": "OPPO A6 Sapphire",
    "ram": 4,
    "storage": 128,
-   "price": 14419,
+   "price": 14150,
    "url": "https://miamicenters.com/product/oppo-a6-128-4gb-sapphire-blue-g/",
    "date": "2026-12-08"
   },
@@ -4613,7 +4625,7 @@
    "name_en": "OPPO A6 Sapphire",
    "ram": 8,
    "storage": 256,
-   "price": 18539,
+   "price": 18150,
    "url": "https://miamicenters.com/product/oppo-a6-256-8gb-sapphire-blue-g/",
    "date": "2026-12-08"
   },
@@ -4757,7 +4769,7 @@
    "name_en": "OPPO A6X",
    "ram": 4,
    "storage": 128,
-   "price": 13905,
+   "price": 12450,
    "url": "https://miamicenters.com/product/oppo-a6x-128-4gb-ice-blue-g/",
    "date": "2026-12-08"
   },
@@ -5626,6 +5638,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|honor|هونر ماجيك BOOK ART 14 32 بلس SSD EMERALD GREEN||1024",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر ماجيك BOOK ART 14 32 بلس SSD EMERALD",
+   "name_en": "HONOR Magic BOOK ART 14 32 Plus SSD EMERALD",
+   "ram": null,
+   "storage": 1024,
+   "price": 89999,
+   "url": "https://www.ehabgroup.com/shop/honor-magic-book-art-14-321tb-ssd-emerald-green/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "miamicenter|honor|هونر ماجيكPad 4 WIFI Gray YLE W09|12|256",
    "store": "miamicenter",
    "brand": "honor",
@@ -5645,7 +5669,7 @@
    "name_en": "HONOR Choice T10",
    "ram": 4,
    "storage": 64,
-   "price": 7518,
+   "price": 7150,
    "url": "https://miamicenters.com/product/honor-choice-t10-64-4gb-silver/",
    "date": "2026-12-08"
   },
@@ -5657,7 +5681,7 @@
    "name_en": "HONOR CHOICE T10",
    "ram": null,
    "storage": null,
-   "price": 7440,
+   "price": 7170,
    "url": "https://www.ehabgroup.com/shop/honor-choice-t10/",
    "date": "2026-12-08"
   },
@@ -5693,7 +5717,7 @@
    "name_en": "HONOR PAD X7 WI FI",
    "ram": 4,
    "storage": 128,
-   "price": 8137,
+   "price": 7950,
    "url": "https://miamicenters.com/product/honor-pad-x7-128-4gb-gray/",
    "date": "2026-12-08"
   },
@@ -5801,7 +5825,7 @@
    "name_en": "HONOR Play 20A",
    "ram": 4,
    "storage": 64,
-   "price": 8570,
+   "price": 8100,
    "url": "https://miamicenters.com/product/honor-play-20a-64gb-4gb-light-blue/",
    "date": "2026-12-08"
   },
@@ -5825,7 +5849,7 @@
    "name_en": "HONOR Play 20A",
    "ram": 4,
    "storage": 128,
-   "price": 9909,
+   "price": 9900,
    "url": "https://miamicenters.com/product/honor-play-20a-128gb-4gb-midnight-black/",
    "date": "2026-12-08"
   },
@@ -5849,7 +5873,7 @@
    "name_en": "HONOR PLAY 20A",
    "ram": null,
    "storage": null,
-   "price": 9490,
+   "price": 7990,
    "url": "https://www.ehabgroup.com/shop/honor-play-20a/",
    "date": "2026-12-08"
   },
@@ -5957,7 +5981,7 @@
    "name_en": "HONOR X6e",
    "ram": null,
    "storage": null,
-   "price": 11990,
+   "price": 11490,
    "url": "https://www.ehabgroup.com/shop/honor-x6e/",
    "date": "2026-12-08"
   },
@@ -6149,7 +6173,7 @@
    "name_en": "HONOR X7E",
    "ram": null,
    "storage": null,
-   "price": 14349,
+   "price": 13660,
    "url": "https://www.ehabgroup.com/shop/honor-x7e/",
    "date": "2026-12-08"
   },
@@ -6533,7 +6557,7 @@
    "name_en": "HONOR X9e Pro 5G",
    "ram": 8,
    "storage": 256,
-   "price": 29869,
+   "price": 28850,
    "url": "https://miamicenters.com/product/honor-x9e-pro-5g-256-8gb-deep-purple/",
    "date": "2026-12-08"
   },
@@ -6593,7 +6617,7 @@
    "name_en": "Infinix Smart 20",
    "ram": null,
    "storage": null,
-   "price": 9990,
+   "price": 9890,
    "url": "https://www.ehabgroup.com/shop/infinix-smart-20/",
    "date": "2026-12-08"
   },
@@ -6665,7 +6689,7 @@
    "name_en": "Infinix Note 60",
    "ram": null,
    "storage": null,
-   "price": 22390,
+   "price": 21990,
    "url": "https://www.ehabgroup.com/shop/infinix-note-60/",
    "date": "2026-12-08"
   },
@@ -6701,7 +6725,7 @@
    "name_en": "Infinix Note 60 Pro 5G",
    "ram": null,
    "storage": null,
-   "price": 27555,
+   "price": 26990,
    "url": "https://www.ehabgroup.com/shop/infinix-note-60-pro-5g/",
    "date": "2026-12-08"
   },
@@ -6778,18 +6802,6 @@
    "date": "2026-12-08"
   },
   {
-   "key": "dream2000|infinix|إنفينكس هوت 60i|8|256",
-   "store": "dream2000",
-   "brand": "infinix",
-   "name_ar": "إنفينكس هوت 60i",
-   "name_en": "Infinix Hot 60i",
-   "ram": 8,
-   "storage": 256,
-   "price": 12990,
-   "url": "https://dream2000.com/products/infinix-hot-60i",
-   "date": "2026-12-08"
-  },
-  {
    "key": "elavocatomobile|infinix|إنفينكس هوت 60i 4G RAM Storage Best Price in Egypt|6|128",
    "store": "elavocatomobile",
    "brand": "infinix",
@@ -6821,7 +6833,7 @@
    "name_en": "Infinix Hot 70",
    "ram": null,
    "storage": null,
-   "price": 13490,
+   "price": 13290,
    "url": "https://www.ehabgroup.com/shop/infinix-hot-70/",
    "date": "2026-12-08"
   },
@@ -7942,18 +7954,6 @@
    "date": "2026-12-08"
   },
   {
-   "key": "dream2000|hmd|HMD 150 موسيقى||",
-   "store": "dream2000",
-   "brand": "hmd",
-   "name_ar": "HMD 150 موسيقى",
-   "name_en": "HMD 150",
-   "ram": null,
-   "storage": null,
-   "price": 1850,
-   "url": "https://dream2000.com/products/hmd-150-music",
-   "date": "2026-12-08"
-  },
-  {
    "key": "dream2000|hmd|HMD Skyline 5G|12|256",
    "store": "dream2000",
    "brand": "hmd",
@@ -8093,7 +8093,7 @@
    "name_en": "OnePlus Plus 16",
    "ram": null,
    "storage": 256,
-   "price": 51990,
+   "price": 51490,
    "url": "https://smartkoshk.com/products/oneplus-16-6-78-ltpo-amoled-1b-colors-185hz-200-mp-f-1-6-camera-snapdragon-8-elite-extreme-gen-6-2-nm-ip68-ip69k",
    "date": "2026-12-08"
   },

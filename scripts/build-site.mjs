@@ -62,7 +62,7 @@ const live = rj(INDEX, []);
 const archive = rj('data/articles/archive.json', []);
 const seen = new Set();
 const articles = [...live, ...archive].filter(a => a && a.id && a.status === 'published' && a.title && !seen.has(a.id) && seen.add(a.id))
-  .sort((a, b) => new Date(b.date) - new Date(a.date));
+  .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) || String(b.date || '').localeCompare(String(a.date || '')));
 
 // some RSS enclosure URLs were stored with HTML entities (&#038;strip=all): decode them so every
 // image URL we emit is a valid URL, not one carrying a stray fragment.
@@ -117,7 +117,7 @@ if (OUT === '.') write('data/articles/url-map.json', JSON.stringify(urlMap));
 {
   const KEEP = ['id','no','title','excerpt','category','tags','image','date','readTime','path','status','source','views'];
   const light = live.filter(a => a.status === 'published').map(a => { const o = {}; for (const k of KEEP) if (a[k] !== undefined && a[k] !== null && a[k] !== '') o[k] = a[k]; if (o.excerpt && o.excerpt.length > 150) o.excerpt = o.excerpt.slice(0, 147) + '...'; if (!o.path && urlMap[a.id]) o.path = urlMap[a.id]; return o; })
-    .sort((x, y) => new Date(y.date || 0) - new Date(x.date || 0));
+    .sort((x, y) => (Date.parse(y.date) || 0) - (Date.parse(x.date) || 0) || String(y.date || '').localeCompare(String(x.date || '')));
   if (OUT === '.') write('data/articles/list.json', JSON.stringify(light));
   globalThis.__lightList = light;
 }

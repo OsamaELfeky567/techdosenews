@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-08T17:47:45.997Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-08T17:36:04.712Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -577,16 +584,5 @@
       "thin body 241w < 280"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-05T08:29:07.385Z",
-    "status": "published",
-    "title": "دليل العثور على حيوان النمر الفريد في لعبة جي تي إيه 6",
-    "errors": [
-      "thin body 275w < 280",
-      "thin body 225w < 280",
-      "thin body 278w < 280"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

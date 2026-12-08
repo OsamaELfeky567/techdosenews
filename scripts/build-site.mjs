@@ -213,6 +213,19 @@ const NATIVE_ID = '5a8e96f7f589c7a6be9c50d6b2c532ea';
 // AdSense policy rejects, so no page carries it. Re-enable by restoring this slot and the loader below.
 const nativeSlot = (cls = '') => '';
 const AD_CSS = `<style>.td-ad{margin:14px auto;text-align:center;max-width:100%;overflow:hidden}.td-ad-label{font-size:.65rem;color:var(--muted);margin-bottom:4px}.td-ad-box{display:flex;justify-content:center;overflow:hidden}@media(max-width:960px){.td-ad-d{display:none}}@media(min-width:961px){.td-ad-m{display:none}}</style>`;
+// Ad-network switch (8 Dec 2026): while the AdSense review is running no other ad network may be requested.
+// The switch is data/site.json "ads_disabled": any entry pauses every Adsterra slot, generated and hand-written.
+// Remove the entries and rerun the build to restore the slots (the hand-written markup is kept, commented).
+const ADS_PAUSED = (site.ads_disabled || []).length > 0;
+const AD_PAIR_RE = /<script>\s*atOptions=[\s\S]*?<\/script>\s*<script[^>]*highperformanceformat\.com[^>]*><\/script>/g;
+function adState(html) {
+  if (typeof html !== 'string') return html;
+  if (ADS_PAUSED) {
+    if (html.indexOf('ADPAUSED') !== -1) return html;
+    return html.replace(AD_PAIR_RE, m => '<!--ADPAUSED ' + m + ' -->');
+  }
+  return html.replace(/<!--ADPAUSED ([\s\S]*?) -->/g, '$1');
+}
 const AD_HUB_TOP = `<div class="td-ad-d">${adSlot('728x90')}</div><div class="td-ad-m">${adSlot('320x50')}</div>${nativeSlot()}`;
 const AD_HUB_BOTTOM = `<div class="td-ad-d">${adSlot('300x250')}</div><div class="td-ad-m">${adSlot('300x250')}</div>`;
 const PAGE_CSS = `<style>
@@ -703,6 +716,23 @@ ${FOOTER}
 </body>
 </html>
 `);
+  }
+  {
+    // Hand-written pages carry their own Adsterra markup; keep them in the same ad state as generated ones.
+    const handWritten = ['index.html', 'free-tools/index.html'];
+    try {
+      for (const d of fs.readdirSync('free-tools', { withFileTypes: true })) {
+        if (d.isDirectory() && fs.existsSync(path.join('free-tools', d.name, 'index.html'))) handWritten.push(`free-tools/${d.name}/index.html`);
+      }
+    } catch (e) {}
+    for (const rel of handWritten) {
+      try {
+        const f = path.join(OUT, rel);
+        const before = fs.readFileSync(f, 'utf8');
+        const after = adState(before);
+        if (after !== before) { fs.writeFileSync(f, after, 'utf8'); console.log('ad state applied: ' + rel); }
+      } catch (e) {}
+    }
   }
   console.log(`pages: ${n} article pages written, ${pages} hub pages, ${hubCats().length} category hubs`);
   if (OUT === '.') { try { fs.writeFileSync('data/articles/clean-report.json', JSON.stringify({ at: new Date().toISOString(), stats: cleanStats, chrome: binAvailable('google-chrome'), convert: binAvailable('convert'), magick: binAvailable('magick'), curl: binAvailable('curl') }, null, 1)); } catch (e) {} }

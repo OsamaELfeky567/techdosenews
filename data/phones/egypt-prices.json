@@ -1,9 +1,10 @@
 {
  "as_of": "2026-12-08",
- "generated_at": "2026-12-08T09:36:32.857Z",
- "count": 558,
+ "generated_at": "2026-12-08T09:46:46.291Z",
+ "count": 557,
  "brands": 14,
  "stores": [
+  "dream2000",
   "miamicenter",
   "elhashimstore",
   "elavocatomobile"
@@ -11,10 +12,9 @@
  "sources": [
   {
    "id": "dream2000",
-   "ok": false,
-   "rows": 131,
-   "carried": true,
-   "error": "HTTP 429"
+   "ok": true,
+   "rows": 132,
+   "held": 0
   },
   {
    "id": "miamicenter",
@@ -47,7 +47,7 @@
    "key": "elhashimstore|apple|آبل آيفون 13 RAM 5G TAX|4|128",
    "store": "elhashimstore",
    "brand": "apple",
-   "name_ar": "آبل آيفون 13 5G TAX",
+   "name_ar": "آبل آيفون 13 5G",
    "name_en": "Apple iPhone 13 RAM 5G TAX",
    "ram": 4,
    "storage": 128,
@@ -59,7 +59,7 @@
    "key": "elhashimstore|apple|آبل آيفون 13 RAM 5G Midnight TAX|4|128",
    "store": "elhashimstore",
    "brand": "apple",
-   "name_ar": "آبل آيفون 13 5G TAX",
+   "name_ar": "آبل آيفون 13 5G",
    "name_en": "Apple iPhone 13 RAM 5G Midnight TAX",
    "ram": 4,
    "storage": 128,
@@ -200,6 +200,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "elhashimstore|apple|آبل آيفون 17 برو ماكس Deep||256",
+   "store": "elhashimstore",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس",
+   "name_en": "Apple iPhone 17 Pro Max Deep",
+   "ram": null,
+   "storage": 256,
+   "price": 92610,
+   "url": "https://elhashimstore.com/product/apple-iphone-17-pro-max-256gb-deep-blue-2-years-warranty/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|apple|آبل آيفون 17 برو ماكس|12|512",
    "store": "dream2000",
    "brand": "apple",
@@ -224,18 +236,6 @@
    "date": "2026-12-08"
   },
   {
-   "key": "elhashimstore|apple|آبل آيفون 17 برو ماكس Deep||256",
-   "store": "elhashimstore",
-   "brand": "apple",
-   "name_ar": "آبل آيفون 17 برو ماكس Deep",
-   "name_en": "Apple iPhone 17 Pro Max Deep",
-   "ram": null,
-   "storage": 256,
-   "price": 92610,
-   "url": "https://elhashimstore.com/product/apple-iphone-17-pro-max-256gb-deep-blue-2-years-warranty/",
-   "date": "2026-12-08"
-  },
-  {
    "key": "elhashimstore|apple|آبل آيفون 17 برو ماكس Orange 2 year warranty||256",
    "store": "elhashimstore",
    "brand": "apple",
@@ -251,7 +251,7 @@
    "key": "elavocatomobile|apple|آبل آيفون 17 برو A19 برو 3nm 6.3″ 120Hz XDR Display Triple 48MP Cameras Best Price inEgypt||256",
    "store": "elavocatomobile",
    "brand": "apple",
-   "name_ar": "آبل آيفون 17 برو A19 برو 3nm 6.3″ 120Hz XDR Display Triple 48MP Cameras inEgypt",
+   "name_ar": "آبل آيفون 17 برو A19 برو 3nm 6.3″ XDR Display Triple 48MP Cameras inEgypt",
    "name_en": "Apple iPhone 17 Pro A19 3nm 120Hz XDR Display Triple 48MP Cameras Best Price inEgypt",
    "ram": null,
    "storage": 256,
@@ -971,7 +971,7 @@
    "key": "elavocatomobile|samsung|سامسونج جالاكسي A17 5G Super AMOLED 90Hz Best Price in Egypt|8|256",
    "store": "elavocatomobile",
    "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A17 5G Super AMOLED 90Hz",
+   "name_ar": "سامسونج جالاكسي A17 5G",
    "name_en": "Samsung Galaxy A17 5G Super AMOLED 90Hz Best Price in Egypt",
    "ram": 8,
    "storage": 256,
@@ -1268,6 +1268,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "elavocatomobile|samsung|سامسونج جالاكسي A27 5G Super AMOLED 120Hz Best Price in Egypt|8|256",
+   "store": "elavocatomobile",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A27 5G",
+   "name_en": "Samsung Galaxy A27 5G Super AMOLED 120Hz Best Price in Egypt",
+   "ram": 8,
+   "storage": 256,
+   "price": 20750,
+   "url": "https://elavocatomobile.net/product/samsung-galaxy-a27-5g-8gb-256gb-super-amoled-120hz-best-price-in-egypt/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elavocatomobile|samsung|سامسونج جالاكسي A27 5G RAM Local Warranty|8|128",
    "store": "elavocatomobile",
    "brand": "samsung",
@@ -1277,18 +1289,6 @@
    "storage": 128,
    "price": 17600,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a27-5g-8-128/",
-   "date": "2026-12-08"
-  },
-  {
-   "key": "elavocatomobile|samsung|سامسونج جالاكسي A27 5G Super AMOLED 120Hz Best Price in Egypt|8|256",
-   "store": "elavocatomobile",
-   "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A27 5G Super AMOLED 120Hz",
-   "name_en": "Samsung Galaxy A27 5G Super AMOLED 120Hz Best Price in Egypt",
-   "ram": 8,
-   "storage": 256,
-   "price": 20750,
-   "url": "https://elavocatomobile.net/product/samsung-galaxy-a27-5g-8gb-256gb-super-amoled-120hz-best-price-in-egypt/",
    "date": "2026-12-08"
   },
   {
@@ -1379,7 +1379,7 @@
    "key": "elavocatomobile|samsung|سامسونج جالاكسي A37 5G AMOLED 120Hz Best Price in Egypt|12|256",
    "store": "elavocatomobile",
    "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A37 5G AMOLED 120Hz",
+   "name_ar": "سامسونج جالاكسي A37 5G",
    "name_en": "Samsung Galaxy A37 5G AMOLED 120Hz Best Price in Egypt",
    "ram": 12,
    "storage": 256,
@@ -1667,7 +1667,7 @@
    "key": "elavocatomobile|samsung|سامسونج جالاكسي A57 5G RAM Best Performance Mid Range Phone with AMOLED 120Hz Display|12|256",
    "store": "elavocatomobile",
    "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A57 5G Best Performance Mid Range Phone with AMOLED 120Hz Display",
+   "name_ar": "سامسونج جالاكسي A57 5G Best Performance Mid Range Phone with Display",
    "name_en": "Samsung Galaxy A57 5G RAM Best Performance Mid Range Phone with AMOLED 120Hz Display",
    "ram": 12,
    "storage": 256,
@@ -2627,7 +2627,7 @@
    "key": "elavocatomobile|xiaomi|شاومي ريدمي نوت 17 5G RAM 7700mAh AMOLED Price in Egypt|8|256",
    "store": "elavocatomobile",
    "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي نوت 17 5G 7700mAh AMOLED",
+   "name_ar": "شاومي ريدمي نوت 17 5G 7700mAh",
    "name_en": "Xiaomi Note 17 5G RAM 7700mAh AMOLED Price in Egypt",
    "ram": 8,
    "storage": 256,
@@ -2771,7 +2771,7 @@
    "key": "elavocatomobile|xiaomi|شاومي ريدمي A7 RAM Storage 6.88 120Hz Display|3|64",
    "store": "elavocatomobile",
    "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي A7 6.88 120Hz Display",
+   "name_ar": "شاومي ريدمي A7 6.88 Display",
    "name_en": "Xiaomi A7 RAM Storage 6.88 120Hz Display",
    "ram": 3,
    "storage": 64,
@@ -2927,7 +2927,7 @@
    "key": "elhashimstore|xiaomi|شاومي ريدمي Pad SE 11 RAM Wi Fi Snapdragon 680 8000mAh Grey|8|256",
    "store": "elhashimstore",
    "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي Pad SE 11 Wi Fi Snapdragon 680 8000mAh",
+   "name_ar": "شاومي ريدمي Pad SE 11 Wi Fi 8000mAh",
    "name_en": "Xiaomi Pad SE 11 RAM Wi Fi Snapdragon 680 8000mAh Grey",
    "ram": 8,
    "storage": 256,
@@ -3287,7 +3287,7 @@
    "key": "elavocatomobile|oppo|أوبو رينو16 F 5G 7000mAh 120Hz AMOLED Lowest Price in Egypt|12|256",
    "store": "elavocatomobile",
    "brand": "oppo",
-   "name_ar": "أوبو رينو16 F 5G 7000mAh 120Hz AMOLED Lowest",
+   "name_ar": "أوبو رينو16 F 5G 7000mAh Lowest",
    "name_en": "OPPO F 5G 7000mAh 120Hz AMOLED Lowest Price in Egypt",
    "ram": 12,
    "storage": 256,
@@ -4007,7 +4007,7 @@
    "key": "elavocatomobile|realme|ريلمي نوت 70 RAM Storage Obsidian Best Price in Egypt|4|128",
    "store": "elavocatomobile",
    "brand": "realme",
-   "name_ar": "ريلمي نوت 70 Obsidian",
+   "name_ar": "ريلمي نوت 70",
    "name_en": "realme Note 70 RAM Storage Obsidian Best Price in Egypt",
    "ram": 4,
    "storage": 128,
@@ -4223,7 +4223,7 @@
    "key": "elavocatomobile|realme|ريلمي C85 برو 7000mAh AMOLED 120Hz Best Price in Egypt||",
    "store": "elavocatomobile",
    "brand": "realme",
-   "name_ar": "ريلمي C85 برو 7000mAh AMOLED 120Hz",
+   "name_ar": "ريلمي C85 برو 7000mAh",
    "name_en": "realme C85 Pro 7000mAh AMOLED 120Hz Best Price in Egypt",
    "ram": null,
    "storage": null,
@@ -4415,7 +4415,7 @@
    "key": "miamicenter|honor|هونر 600 لايت 5G Desert G|8|128",
    "store": "miamicenter",
    "brand": "honor",
-   "name_ar": "هونر 600 لايت 5G Desert",
+   "name_ar": "هونر 600 لايت 5G",
    "name_en": "HONOR 600 Lite 5G Desert G",
    "ram": 8,
    "storage": 128,
@@ -4535,7 +4535,7 @@
    "key": "miamicenter|honor|هونر ماجيكPad 4 WIFI Gray YLE W09|12|256",
    "store": "miamicenter",
    "brand": "honor",
-   "name_ar": "هونر ماجيكPad 4 WIFI YLE W09",
+   "name_ar": "هونر ماجيكPad 4 YLE W09",
    "name_en": "HONOR 4 WIFI Gray YLE W09",
    "ram": 12,
    "storage": 256,
@@ -4619,7 +4619,7 @@
    "key": "elavocatomobile|honor|هونر Pad X9a 11.5″ 2.5K 120Hz RAM 8300mAh 35W Best Price in Egypt|8|128",
    "store": "elavocatomobile",
    "brand": "honor",
-   "name_ar": "هونر Pad X9a 11.5″ 2.5K 120Hz 8300mAh 35W",
+   "name_ar": "هونر Pad X9a 11.5″ 2.5K 8300mAh 35W",
    "name_en": "HONOR Pad X9a 2.5K 120Hz RAM 8300mAh 35W Best Price in Egypt",
    "ram": 8,
    "storage": 128,
@@ -4772,6 +4772,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "miamicenter|honor|هونر X7d 5G Desert G|8|256",
+   "store": "miamicenter",
+   "brand": "honor",
+   "name_ar": "هونر X7d 5G",
+   "name_en": "HONOR X7d 5G Desert G",
+   "ram": 8,
+   "storage": 256,
+   "price": 16161,
+   "url": "https://miamicenters.com/product/honor-x7d-8gb-256gb-5g-desert-gold/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elhashimstore|honor|هونر X7D 5G RAM|8|256",
    "store": "elhashimstore",
    "brand": "honor",
@@ -4781,18 +4793,6 @@
    "storage": 256,
    "price": 17251,
    "url": "https://elhashimstore.com/product/honor-x7d-5g-8gb-ram-256gb-black/",
-   "date": "2026-12-08"
-  },
-  {
-   "key": "miamicenter|honor|هونر X7d 5G Desert G|8|256",
-   "store": "miamicenter",
-   "brand": "honor",
-   "name_ar": "هونر X7d 5G Desert",
-   "name_en": "HONOR X7d 5G Desert G",
-   "ram": 8,
-   "storage": 256,
-   "price": 16161,
-   "url": "https://miamicenters.com/product/honor-x7d-8gb-256gb-5g-desert-gold/",
    "date": "2026-12-08"
   },
   {
@@ -4817,18 +4817,6 @@
    "storage": 256,
    "price": 16161,
    "url": "https://miamicenters.com/product/honor-x7d-8gb-256gb-5g-velvet-black/",
-   "date": "2026-12-08"
-  },
-  {
-   "key": "miamicenter|honor|هونر X7d Desert G|8|256",
-   "store": "miamicenter",
-   "brand": "honor",
-   "name_ar": "هونر X7d Desert",
-   "name_en": "HONOR X7d Desert G",
-   "ram": 8,
-   "storage": 256,
-   "price": 15708,
-   "url": "https://miamicenters.com/product/honor-x7d-8gb-256gb-desert-gold-4g/",
    "date": "2026-12-08"
   },
   {
@@ -4940,6 +4928,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "miamicenter|honor|هونر X7e بلس 5G Desert G|6|128",
+   "store": "miamicenter",
+   "brand": "honor",
+   "name_ar": "هونر X7e بلس 5G",
+   "name_en": "HONOR X7e Plus 5G Desert G",
+   "ram": 6,
+   "storage": 128,
+   "price": 17715,
+   "url": "https://miamicenters.com/product/honor-x7e-plus-5g-128-6gb-desert-gold-g/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elhashimstore|honor|هونر X7e بلس 5G RAM Storage|6|128",
    "store": "elhashimstore",
    "brand": "honor",
@@ -4952,6 +4952,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "miamicenter|honor|هونر X7e بلس 5G Desert G|8|256",
+   "store": "miamicenter",
+   "brand": "honor",
+   "name_ar": "هونر X7e بلس 5G",
+   "name_en": "HONOR X7e Plus 5G Desert G",
+   "ram": 8,
+   "storage": 256,
+   "price": 21629,
+   "url": "https://miamicenters.com/product/honor-x7e-plus-5g-256-8gb-desert-gold-g/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elhashimstore|honor|هونر X7e بلس 5G RAM Storage|8|256",
    "store": "elhashimstore",
    "brand": "honor",
@@ -4961,30 +4973,6 @@
    "storage": 256,
    "price": 21000,
    "url": "https://elhashimstore.com/product/honor-x7e-plus-5g-8gb-ram-256gb-storage-dual-sim/",
-   "date": "2026-12-08"
-  },
-  {
-   "key": "miamicenter|honor|هونر X7e بلس 5G Desert G|6|128",
-   "store": "miamicenter",
-   "brand": "honor",
-   "name_ar": "هونر X7e بلس 5G Desert",
-   "name_en": "HONOR X7e Plus 5G Desert G",
-   "ram": 6,
-   "storage": 128,
-   "price": 17715,
-   "url": "https://miamicenters.com/product/honor-x7e-plus-5g-128-6gb-desert-gold-g/",
-   "date": "2026-12-08"
-  },
-  {
-   "key": "miamicenter|honor|هونر X7e بلس 5G Desert G|8|256",
-   "store": "miamicenter",
-   "brand": "honor",
-   "name_ar": "هونر X7e بلس 5G Desert",
-   "name_en": "HONOR X7e Plus 5G Desert G",
-   "ram": 8,
-   "storage": 256,
-   "price": 21629,
-   "url": "https://miamicenters.com/product/honor-x7e-plus-5g-256-8gb-desert-gold-g/",
    "date": "2026-12-08"
   },
   {
@@ -5240,6 +5228,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "miamicenter|honor|هونر X9e برو 5G Deep Purple|8|256",
+   "store": "miamicenter",
+   "brand": "honor",
+   "name_ar": "هونر X9e برو 5G",
+   "name_en": "HONOR X9e Pro 5G Deep Purple",
+   "ram": 8,
+   "storage": 256,
+   "price": 29869,
+   "url": "https://miamicenters.com/product/honor-x9e-pro-5g-256-8gb-deep-purple/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "miamicenter|honor|هونر X9e برو 5G Midnight|8|256",
    "store": "miamicenter",
    "brand": "honor",
@@ -5261,18 +5261,6 @@
    "storage": 256,
    "price": 27100,
    "url": "https://elhashimstore.com/product/honor-x9e-pro-dual-sim-256gb-8gb-ram-5g/",
-   "date": "2026-12-08"
-  },
-  {
-   "key": "miamicenter|honor|هونر X9e برو 5G Deep Purple|8|256",
-   "store": "miamicenter",
-   "brand": "honor",
-   "name_ar": "هونر X9e برو 5G Deep",
-   "name_en": "HONOR X9e Pro 5G Deep Purple",
-   "ram": 8,
-   "storage": 256,
-   "price": 29869,
-   "url": "https://miamicenters.com/product/honor-x9e-pro-5g-256-8gb-deep-purple/",
    "date": "2026-12-08"
   },
   {
@@ -5351,7 +5339,7 @@
    "key": "elavocatomobile|infinix|إنفينكس سمارت 20 RAM بلس Storage Helio G81 120Hz Display Best Price in Egypt Local Warranty|4|128",
    "store": "elavocatomobile",
    "brand": "infinix",
-   "name_ar": "إنفينكس سمارت 20 بلس Helio G81 120Hz Display Local Warranty",
+   "name_ar": "إنفينكس سمارت 20 بلس Helio G81 Display Local Warranty",
    "name_en": "Infinix Smart 20 RAM Plus Storage Helio G81 120Hz Display Best Price in Egypt Local Warranty",
    "ram": 4,
    "storage": 128,
@@ -6587,7 +6575,7 @@
    "key": "miamicenter|redmi|شاومي ريدمي 17 4 Deep G||256",
    "store": "miamicenter",
    "brand": "redmi",
-   "name_ar": "شاومي ريدمي 17 4 Deep",
+   "name_ar": "شاومي ريدمي 17 4",
    "name_en": "Xiaomi 17 4 Deep G",
    "ram": null,
    "storage": 256,
@@ -6635,7 +6623,7 @@
    "key": "miamicenter|redmi|شاومي ريدمي 17 5G 6 Deep||256",
    "store": "miamicenter",
    "brand": "redmi",
-   "name_ar": "شاومي ريدمي 17 5G 6 Deep",
+   "name_ar": "شاومي ريدمي 17 5G 6",
    "name_en": "Xiaomi 17 5G 6 Deep",
    "ram": null,
    "storage": 256,
@@ -6659,7 +6647,7 @@
    "key": "miamicenter|redmi|شاومي ريدمي 17 6 Deep G||256",
    "store": "miamicenter",
    "brand": "redmi",
-   "name_ar": "شاومي ريدمي 17 6 Deep",
+   "name_ar": "شاومي ريدمي 17 6",
    "name_en": "Xiaomi 17 6 Deep G",
    "ram": null,
    "storage": 256,
@@ -6695,7 +6683,7 @@
    "key": "elavocatomobile|redmi|شاومي ريدمي نوت 15 5G RAM Storage Snapdragon 6 Gen 3 120Hz AMOLED|8|256",
    "store": "elavocatomobile",
    "brand": "redmi",
-   "name_ar": "شاومي ريدمي نوت 15 5G Snapdragon 6 Gen 3 120Hz AMOLED",
+   "name_ar": "شاومي ريدمي نوت 15 5G",
    "name_en": "Xiaomi Note 15 5G RAM Storage Snapdragon 6 Gen 3 120Hz AMOLED",
    "ram": 8,
    "storage": 256,
@@ -6731,7 +6719,7 @@
    "key": "miamicenter|redmi|شاومي ريدمي PAD SE 8.7 WIFI GRAY G 24075RP89G|6|128",
    "store": "miamicenter",
    "brand": "redmi",
-   "name_ar": "شاومي ريدمي PAD SE 8.7 WIFI G 24075RP89G",
+   "name_ar": "شاومي ريدمي PAD SE 8.7 G 24075RP89G",
    "name_en": "Xiaomi PAD SE 8.7 WIFI GRAY G 24075RP89G",
    "ram": 6,
    "storage": 128,

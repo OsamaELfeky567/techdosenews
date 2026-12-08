@@ -304,7 +304,7 @@ async function handleIgStory(env, req) {
       if (p.id) { res.ig_media_id = p.id; res.ok = true; } else res.ig_error = p.error?.message || "publish error";
     }
   }
-  if (env.FB_PAGE_TOKEN && env.FB_PAGE_ID) {
+  if (want("facebook") && env.FB_PAGE_TOKEN && env.FB_PAGE_ID) {
     try {
       const ph = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: imageUrl, published: "false", access_token: env.FB_PAGE_TOKEN });
       if (!ph.id) res.fb_error = ph.error?.message || "fb upload error";
@@ -560,9 +560,10 @@ async function handleAnnounce(env, req) {
   const body = await req.json().catch(() => ({}));
   const id = String(body.id || "").slice(0, 40);
   if (!id) return json({ ok: false, error: "id required" }, 400);
+  const only = String(body.only || "").split(",").map((x) => x.trim()).filter(Boolean); // retry one network without re-posting the others
   const key = "ann:" + id;
   const prev = await env.SUBS.get(key);
-  if (prev) return json({ ok: true, skipped: "already announced", at: prev });
+  if (prev && !only.length) return json({ ok: true, skipped: "already announced", at: prev });
   const sr = await fetch(`${env.SITE}/data/sections.json?ts=${Date.now()}`, { headers: { "user-agent": "td-arabi-announcer" } });
   if (!sr.ok) return json({ ok: false, error: "sections.json not readable", status: sr.status }, 502);
   const data = await sr.json().catch(() => ({}));
@@ -580,20 +581,23 @@ async function handleAnnounce(env, req) {
   const out = {};
 
   // Telegram channel
+  const want = (t) => !only.length || only.includes(t);
   const text = `<b>${esc(title)}</b>\n\n${esc(desc)}\n\n🔗 ${full}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: ${env.SITE}`;
-  let r = await tg(env, "sendPhoto", { chat_id: env.CHANNEL, photo: image, caption: text, parse_mode: "HTML", disable_notification: true });
-  if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_notification: true });
-  if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_notification: true });
-  out.telegram = r?.ok ? { ok: true, message_id: r.result?.message_id } : { ok: false, error: r?.description };
+  if (want("telegram")) {
+    let r = await tg(env, "sendPhoto", { chat_id: env.CHANNEL, photo: image, caption: text, parse_mode: "HTML", disable_notification: true });
+    if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_notification: true });
+    if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_notification: true });
+    out.telegram = r?.ok ? { ok: true, message_id: r.result?.message_id } : { ok: false, error: r?.description };
+  }
 
   // Facebook page (page token only)
-  if (env.FB_PAGE_TOKEN && env.FB_PAGE_ID) {
+  if (want("facebook") && env.FB_PAGE_TOKEN && env.FB_PAGE_ID) {
     const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, { message: `${title}\n\n${desc}`, link: full, access_token: env.FB_PAGE_TOKEN });
     out.facebook = f.id ? { ok: true, id: f.id } : { ok: false, error: f.error?.message };
-  } else out.facebook = { ok: false, error: "fb not configured" };
+  } else if (want("facebook")) out.facebook = { ok: false, error: "fb not configured" };
 
   // Instagram (image required by the API)
-  if (env.IG_PAGE_TOKEN && env.IG_USER_ID) {
+  if (want("instagram") && env.IG_PAGE_TOKEN && env.IG_USER_ID) {
     const caption = `${title}\n\n${desc}\n\nالتفاصيل: ${full}`.slice(0, 2000);
     const c = await postJson(igG + env.IG_USER_ID + "/media", { image_url: image, caption, access_token: env.IG_PAGE_TOKEN });
     if (!c.id) out.instagram = { ok: false, error: c.error?.message };
@@ -605,7 +609,7 @@ async function handleAnnounce(env, req) {
         out.instagram = pub.id ? { ok: true, id: pub.id } : { ok: false, error: pub.error?.message };
       }
     }
-  } else out.instagram = { ok: false, error: "ig not configured" };
+  } else if (want("instagram")) out.instagram = { ok: false, error: "ig not configured" };
 
   const anyOk = !!(out.telegram?.ok || out.facebook?.ok || out.instagram?.ok);
   if (anyOk) await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 60 * 60 * 24 * 365 });
@@ -771,7 +775,7 @@ async function collectStats(env) {
     if (!Object.keys(ins).length) out.notes.push("ملاحظة: Meta لا توفر بعد إحصائيات الوصول والمشاهدات لصفحة فيسبوك الجديدة. المتابعون والبوستات والتعليقات والتفاعلات حية.");
   }
   out.facebook = fb;
-  if (env.IG_PAGE_TOKEN && env.IG_USER_ID) {
+  if (want("instagram") && env.IG_PAGE_TOKEN && env.IG_USER_ID) {
     const ig = await gj(`https://graph.facebook.com/v21.0/${env.IG_USER_ID}?fields=username,followers_count,media_count&access_token=${env.IG_PAGE_TOKEN}`);
     out.instagram = { ...(ig && !ig.error ? { username: ig.username, followers: ig.followers_count, media_count: ig.media_count } : { error: "ig read failed" }), last_carousel: JSON.parse((await env.SUBS.get("igcar-last")) || "null") };
   }

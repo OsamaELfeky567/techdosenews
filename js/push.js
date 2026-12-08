@@ -6,9 +6,10 @@
   var standalone = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
   // iOS in a browser tab cannot subscribe at all: web push there needs the site added to the Home Screen.
   // Only Safari can add a web app to the Home Screen, and an in-app browser (Facebook, Instagram, ...) cannot.
-  // Those visitors get the tiniest possible line instead of a multi-step tutorial, or nothing at all.
+  // On those, web push is impossible, so stay quiet instead of offering a button that cannot work.
   var iosOther = /(CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|TikTok|musical_ly|Twitter)/i.test(ua);
-  var iosHint = iOS && !iosOther && !standalone;
+  if (iOS && iosOther) return;
+  var iosHint = iOS && !standalone;
   if (!iosHint && (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window))) return;
   if (!iosHint && Notification.permission === 'denied' && !debug) return; // the visitor blocked notifications at browser level
 

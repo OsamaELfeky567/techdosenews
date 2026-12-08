@@ -411,7 +411,7 @@ function buildBestSellers(items, rankLists) {
     const high = Math.max(...vals), low = Math.min(...vals);
     const rep = prices.find(p => p.price === low) || prices[0];
     rows.push({
-      key: mk, brand: rep.brand, name_ar: rep.name_ar, name_en: rep.name_en,
+      key: mk, brand: rep.brand, name_ar: tidyName(rep.name_ar), name_en: tidyName(rep.name_en || ''),
       ram: rep.ram, storage: rep.storage,
       high, low, avg: Math.round((high + low) / 2),
       stores: new Set(prices.map(p => p.store)).size,
@@ -494,7 +494,10 @@ async function fetchAll() {
     process.exit(1);
   }
 
-  for (const r of items) { r.name_ar = tidyName(r.name_ar); }
+  for (const r of items) {
+    r.name_ar = tidyName(r.name_ar);
+    if (r.name_en) { r.name_en = tidyName(r.name_en); if (r.name_en.length < 4) r.name_en = ''; }
+  }
   for (let i = items.length - 1; i >= 0; i--) if (EN_JUNK.test(items[i].name_ar)) items.splice(i, 1);
   const deduped = dropUntagged(items);
   items.length = 0;

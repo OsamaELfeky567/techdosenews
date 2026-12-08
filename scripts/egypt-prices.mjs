@@ -477,6 +477,14 @@ const CSS = `<style>
 .eg-en,.eg-ram{text-align:right}
 .eg-price{font-size:1.05rem}
 }
+[data-theme=dark] .eg-chip{background:#17181d;border-color:#2a2c34;color:#ececef}
+[data-theme=dark] .eg-search{background:#17181d;border-color:#2a2c34;color:#ececef}
+[data-theme=dark] .eg-count,[data-theme=dark] .eg-en,[data-theme=dark] .eg-ram,[data-theme=dark] .eg-price small,[data-theme=dark] .eg-note,[data-theme=dark] .eg-t td::before{color:#94a3b8}
+[data-theme=dark] .eg-t td{border-bottom-color:#2a2c34}
+[data-theme=dark] .eg-t tbody tr:nth-child(even){background:#1a1c22}
+[data-theme=dark] .eg-t tr{background:#17181d!important;border-color:#2a2c34}
+[data-theme=dark] .eg-price{color:#f1f5f9}
+[data-theme=dark] .eg-brand-h{color:#ececef}
 </style>`;
 
 function buildPage(data, articles) {
@@ -585,6 +593,13 @@ const HOME_CSS = `<style>
 .eg-rev b{display:block;font-size:.98rem;line-height:1.6;margin-bottom:6px}
 .eg-rev span{font-size:.8rem;color:#64748b}
 @media(max-width:700px){.eg-stats{grid-template-columns:repeat(2,1fr)}.eg-rev{grid-template-columns:1fr}}
+[data-theme=dark] .eg-home{background:#17181d;border-color:#2a2c34}
+[data-theme=dark] .eg-hr{border-bottom-color:#2a2c34;color:#ececef}
+[data-theme=dark] .eg-hr:hover{background:#202229}
+[data-theme=dark] .eg-hn i,[data-theme=dark] .eg-hp small,[data-theme=dark] .eg-stat span,[data-theme=dark] .eg-rev span{color:#94a3b8}
+[data-theme=dark] .eg-hp,[data-theme=dark] .eg-rev b{color:#f1f5f9}
+[data-theme=dark] .eg-stat,[data-theme=dark] .eg-rev a{background:#17181d;border-color:#2a2c34}
+[data-theme=dark] .eg-stat b{color:#f87171}
 </style>`;
 
 function homeBlock(data) {

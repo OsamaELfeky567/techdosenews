@@ -727,7 +727,7 @@ function buildPage(data, articles) {
 
   const bs = rj(BS, { as_of: today, items: [] });
   const bsItems = Array.isArray(bs.items) ? bs.items : [];
-  const sections = `<h2 style="font-size:1.1rem;margin:16px 0 10px">الأكثر مبيعًا</h2>
+  const sections = `<h2 style="font-size:1.1rem;margin:16px 0 10px">الأكثر مبيعًا في مصر دلوقتي</h2>
 <div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>أعلى سعر</th><th>أقل سعر</th><th>المتوسط</th></tr></thead><tbody>${bsRows(bsItems)}</tbody></table></div>`;
 
   const storeList = (data.sources || []).map(s => `${esc((STORES[s.id] || {}).name || s.id)}`).filter(Boolean).join(' · ');
@@ -736,8 +736,8 @@ function buildPage(data, articles) {
   const body = `${CSS}
 <div class="eg-wrap">
 <nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/category/phones/">هواتف ذكية</a> › أسعار الموبايلات</nav>
-<h1>أسعار الموبايلات في مصر</h1>
-<p>أكثر الموبايلات مبيعًا في مصر، بأسعارها من أكبر المتاجر، محدّثة تلقائيًا كل يوم. آخر تحديث: <b>${arDate(bs.as_of || data.as_of)}</b> — ${AR(bsItems.length)} موديل.</p>
+<h1>أسعار الموبايلات في مصر — الأكثر مبيعًا</h1>
+<p>دي أكتر الموبايلات مبيعًا في مصر دلوقتي وأسعارها: أعلى سعر وأقل سعر والمتوسط لكل موديل بين المتاجر، محدّثة تلقائيًا كل يوم. آخر تحديث: <b>${arDate(bs.as_of || data.as_of)}</b> — ${AR(bsItems.length)} موديل.</p>
 <p class="eg-note">الأسعار بتتغير باستمرار، واللي في الجدول هو اللي كان معلن يوم التحديث. أعلى سعر وأقل سعر هما أعلى وأقل سعر للموديل بين المتاجر، والمتوسط هو متوسط الاتنين. السعر بيختلف حسب اللون والسعة والعروض والتقسيط، والسعر النهائي هو اللي يظهر وقت الشراء.</p>
 <div class="eg-top">${chips}</div>
 <div class="eg-top"><input class="eg-search" id="egSearch" type="search" placeholder="ابحث عن موديل (مثال: آيفون 17، ريدمي، A37)" aria-label="بحث في الأسعار"><span class="eg-count" id="egCount"></span></div>
@@ -837,8 +837,8 @@ function homeBlock(data) {
   if (!items.length) return '';
   const pick = items.slice(0, 6);
   const rows = pick.map(r => `<a class="eg-hr" href="/prices/"><span class="eg-hn">${esc(r.name_ar)}<i>${r.storage ? esc(cap(r.storage)) + ' · ' : ''}متوسط ${AR(fmt(r.avg))} جنيه</i></span><b class="eg-hp">${AR(fmt(r.low))} <small>جنيه</small></b></a>`).join('');
-  return `<!--PRICES-HOME-START--><section class="eg-home" id="prices-home" aria-label="أسعار الموبايلات في مصر">
-<div class="eg-home-h"><div><h2>أسعار الموبايلات في مصر</h2><span>محدّثة ${arDate(bs.as_of || data.as_of)} · ${AR(items.length)} موديل من الأكثر مبيعًا</span></div><a href="/prices/">كل الأسعار ←</a></div>
+  return `<!--PRICES-HOME-START--><section class="eg-home" id="prices-home" aria-label="أسعار الموبايلات في مصر — الأكثر مبيعًا">
+<div class="eg-home-h"><div><h2>أسعار الموبايلات في مصر — الأكثر مبيعًا</h2><span>أكتر الموبايلات مبيعًا في مصر دلوقتي وأسعارها · محدّثة ${arDate(bs.as_of || data.as_of)} · ${AR(items.length)} موديل</span></div><a href="/prices/">كل الأسعار ←</a></div>
 <div class="eg-hl">${rows}</div>
 </section><!--PRICES-HOME-END-->`;
 }

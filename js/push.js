@@ -4,9 +4,11 @@
   var debug = location.search.indexOf('tdpush=debug') > -1;
   var ua = navigator.userAgent, iOS = /iPad|iPhone|iPod/.test(ua);
   var standalone = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-  // iOS Safari in a tab cannot subscribe at all: web push there needs the site added to the Home Screen.
-  // Those visitors get a short "add to home screen" hint instead of a silent dead end.
-  var iosHint = iOS && !standalone && !debug;
+  // iOS in a browser tab cannot subscribe at all: web push there needs the site added to the Home Screen.
+  // Only Safari can add a web app to the Home Screen, and an in-app browser (Facebook, Instagram, ...) cannot.
+  // Those visitors get the tiniest possible line instead of a multi-step tutorial, or nothing at all.
+  var iosOther = /(CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|TikTok|musical_ly|Twitter)/i.test(ua);
+  var iosHint = iOS && !iosOther && !standalone;
   if (!iosHint && (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window))) return;
   if (!iosHint && Notification.permission === 'denied' && !debug) return; // the visitor blocked notifications at browser level
 
@@ -38,14 +40,18 @@
     if (shown) return; shown = true;
     var d = document.createElement('div');
     d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'تفعيل الإشعارات'); d.dir = 'rtl';
-    d.style.cssText = 'position:fixed;z-index:1200;bottom:76px;right:14px;left:14px;max-width:400px;margin:0 0 0 auto;background:var(--surface,#fff);color:var(--text,#111);border:1px solid var(--border,#e2e8f0);border-top:3px solid var(--accent,#c81e1e);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font-family:inherit;font-size:.92rem;line-height:1.6;animation:tdp .35s ease';
-    d.innerHTML = '<style>@keyframes tdp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}</style><button id="tdp-x" aria-label="إغلاق" style="position:absolute;top:6px;left:8px;background:transparent;border:0;color:var(--muted,#64748b);font-size:1.15rem;line-height:1;padding:4px 6px;cursor:pointer">×</button>' + (iosHint
-      ? '<b style="display:block;margin-bottom:2px">🔔 فعّل الإشعارات على الآيفون</b><span style="color:var(--muted,#64748b)">اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية»، وبعدها افتح الموقع من الأيقونة وفعّل الإشعارات.</span><div style="display:flex;gap:8px;margin-top:10px"><button id="tdp-no" style="flex:1;background:var(--accent,#c81e1e);color:#fff;border:0;border-radius:8px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer">تمام</button></div>'
-      : '<b style="display:block;margin-bottom:2px">🔔 لا يفوتك أي خبر جديد</b><span style="color:var(--muted,#64748b)">فعّل الإشعارات ويوصلك كل خبر تقني أول بأول. تقدر تلغيها في أي وقت.</span><div style="display:flex;gap:8px;margin-top:10px"><button id="tdp-yes" style="flex:1;background:var(--accent,#c81e1e);color:#fff;border:0;border-radius:8px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer">تفعيل</button><button id="tdp-no" style="background:transparent;color:var(--muted,#64748b);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer">إغلاق</button></div>');
+    d.style.cssText = iosHint
+      // iPhone: one line, one small button. No steps, no paragraph.
+      ? 'position:fixed;z-index:1200;bottom:76px;right:12px;left:12px;max-width:370px;margin:0 0 0 auto;display:flex;align-items:center;gap:10px;background:var(--surface,#fff);color:var(--text,#111);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.14);padding:10px 12px;font-family:inherit;font-size:.84rem;line-height:1.45;animation:tdp .3s ease'
+      : 'position:fixed;z-index:1200;bottom:76px;right:14px;left:14px;max-width:400px;margin:0 0 0 auto;background:var(--surface,#fff);color:var(--text,#111);border:1px solid var(--border,#e2e8f0);border-top:3px solid var(--accent,#c81e1e);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font-family:inherit;font-size:.92rem;line-height:1.6;animation:tdp .35s ease';
+    d.innerHTML = '<style>@keyframes tdp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}</style>' + (iosHint
+      ? '<span style="flex:1;min-width:0">🔔 أضف الموقع للشاشة الرئيسية لتصلك الإشعارات</span><button id="tdp-no" style="flex:0 0 auto;background:var(--accent,#c81e1e);color:#fff;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer">تمام</button>'
+      : '<button id="tdp-x" aria-label="إغلاق" style="position:absolute;top:6px;left:8px;background:transparent;border:0;color:var(--muted,#64748b);font-size:1.15rem;line-height:1;padding:4px 6px;cursor:pointer">×</button><b style="display:block;margin-bottom:2px">🔔 لا يفوتك أي خبر جديد</b><span style="color:var(--muted,#64748b)">فعّل الإشعارات ويوصلك كل خبر تقني أول بأول. تقدر تلغيها في أي وقت.</span><div style="display:flex;gap:8px;margin-top:10px"><button id="tdp-yes" style="flex:1;background:var(--accent,#c81e1e);color:#fff;border:0;border-radius:8px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer">تفعيل</button><button id="tdp-no" style="background:transparent;color:var(--muted,#64748b);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer">إغلاق</button></div>');
     document.body.appendChild(d);
     function close() { snooze(180); d.remove(); }
     d.querySelector('#tdp-no').onclick = close;
-    d.querySelector('#tdp-x').onclick = close;
+    var x = d.querySelector('#tdp-x');
+    if (x) x.onclick = close;
     if (!d.querySelector('#tdp-yes')) return;
     d.querySelector('#tdp-yes').onclick = function () {
       d.remove(); snooze(3650);
@@ -65,7 +71,7 @@
       } catch (e) { after(); }
     };
   }
-  // Polite trigger: after 25 s AND scrolled 35%, or on the 2nd+ page view after 12 s. Never in the first seconds.
+  // Polite trigger: after 15 s AND scrolled 35%, or on the 2nd+ page view after 10 s. Never in the first seconds.
   var t0 = Date.now(), scrolled = false;
   addEventListener('scroll', function () { var h = document.documentElement; if (h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1) > .35) scrolled = true; }, { passive: true });
   var iv = setInterval(function () {

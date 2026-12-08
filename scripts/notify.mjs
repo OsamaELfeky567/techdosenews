@@ -1,6 +1,10 @@
 // After the commit is pushed: wait until the new page is LIVE, then Telegram (photo + caption), IndexNow.
 // Hook for Facebook: see the postFacebook() stub at the bottom (enabled only when secrets exist).
 import fs from 'fs';
+import crypto from 'crypto';
+// OneSignal wants the idempotency key to be a UUID: derive a stable one from the article id so a retried
+// or re-dispatched run can never send the same article twice.
+const idemUUID = (s) => { const h = crypto.createHash('sha1').update(s).digest('hex'); return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`; };
 const E = process.env;
 const r = JSON.parse(fs.readFileSync('.run/result.json', 'utf8'));
 if (r.status !== 'published' || !r.published) { console.log('nothing to notify:', r.status); process.exit(0); }
@@ -47,7 +51,7 @@ if (live && E.ONESIGNAL_APP_ID && E.ONESIGNAL_API_KEY) {
   try {
     const firstLine = String(p.telegram_summary || '').split(/\n+/)[0];
     const body = { app_id: E.ONESIGNAL_APP_ID, target_channel: 'push', included_segments: ['Subscribed Users'],
-      idempotency_key: 'td-push-' + p.id,
+      idempotency_key: idemUUID('td-push-' + p.id),
       headings: { en: p.title, ar: p.title }, contents: { en: firstLine.slice(0, 180), ar: firstLine.slice(0, 180) },
       url: p.url, chrome_web_icon: 'https://td-arabi.com/img/push-icon-256.png', chrome_web_badge: 'https://td-arabi.com/img/push-icon-256.png', ttl: 43200 };
     if (p.image && !/og-image\.png$/.test(p.image)) body.chrome_web_image = p.image;

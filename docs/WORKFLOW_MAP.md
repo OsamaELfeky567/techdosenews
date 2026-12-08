@@ -177,6 +177,7 @@ gh workflow run phone-prices.yml   --repo OsamaELfeky567/techdosenews   # refres
 gh workflow run carousel.yml       --repo OsamaELfeky567/techdosenews   # nightly Instagram carousel
 gh workflow run publish-keeper.yml --repo OsamaELfeky567/techdosenews   # slot+45 safety publish
 gh workflow run trend-desk.yml     --repo OsamaELfeky567/techdosenews   # 16:41 Cairo trend run
+gh workflow run tg-digest.yml      --repo OsamaELfeky567/techdosenews   # Telegram digest from today's carousel
 ```
 
 | Workflow | GitHub cron | Also dispatched by |
@@ -188,4 +189,4 @@ gh workflow run trend-desk.yml     --repo OsamaELfeky567/techdosenews   # 16:41 
 | publish-keeper.yml | `2 6,12,18 * * *` | worker autoDispatch (5 h gap, 07–23 Cairo) |
 | carousel.yml | none | worker igCarouselCron (20:30 Cairo) |
 | news-video.yml | none | worker mediaCron |
-| tg-digest.yml | `15 18 * * *` | GitHub cron only — dispatch by hand if it misses |
+| tg-digest.yml | `15 18 * * *` | worker tgDigestCron (20:45–23:20 Cairo, once a day, only after the carousel is posted) + the carousel workflow posts it right after the carousel |

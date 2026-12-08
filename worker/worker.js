@@ -322,24 +322,30 @@ async function handleIgStory(env, req) {
   return json(res, res.ok ? 200 : 502);
 }
 // Telegram evening digest: top 5 of the day's carousel stories (notification ON; article posts are silent)
+async function postTgDigest(env, date) {
+  const key = "tgdigest:" + date;
+  if (await env.SUBS.get(key)) return { ok: true, skipped: "already posted" };
+  const mr = await fetch(`${env.SITE}/carousel/${date}/meta.json?c=${Date.now()}`);
+  if (!mr.ok) return { ok: false, error: "meta not live" };
+  const meta = await mr.json();
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const items = (meta.stories || []).slice(0, 5);
+  if (items.length < 3) return { ok: false, error: "too few stories" };
+  const text = `<b>🗞 أهم ${items.length} أخبار التقنية اليوم</b>\n\n` + items.map((s, i) => `${i + 1}. <a href="${s.url}">${esc(s.title)}</a>`).join("\n\n") + `\n\n🌐 ${env.SITE}`;
+  let r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_web_page_preview: true });
+  if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_web_page_preview: true });
+  if (!r?.ok) return { ok: false, error: "telegram error", detail: r?.description };
+  await env.SUBS.put(key, String(r.result?.message_id || 1), { expirationTtl: 172800 });
+  await env.SUBS.put("tgdigest-last", JSON.stringify({ date, ok: true, message_id: r.result?.message_id || 1, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
+  return { ok: true, message_id: r.result?.message_id };
+}
 async function handleTgDigest(env, req) {
   const body = await req.json().catch(() => ({}));
   const date = String(body.date || "");
   if (date !== cairoNow().date) return json({ ok: false, error: "date is not today (Cairo)" }, 400);
-  const key = "tgdigest:" + date;
-  if (await env.SUBS.get(key)) return json({ ok: true, skipped: "already posted" });
-  const mr = await fetch(`${env.SITE}/carousel/${date}/meta.json?c=${Date.now()}`);
-  if (!mr.ok) return json({ ok: false, error: "meta not live" }, 404);
-  const meta = await mr.json();
-  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const items = (meta.stories || []).slice(0, 5);
-  if (items.length < 3) return json({ ok: false, error: "too few stories" }, 422);
-  const text = `<b>🗞 أهم ${items.length} أخبار التقنية اليوم</b>\n\n` + items.map((s, i) => `${i + 1}. <a href="${s.url}">${esc(s.title)}</a>`).join("\n\n") + `\n\n🌐 ${env.SITE}`;
-  let r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_web_page_preview: true });
-  if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_web_page_preview: true });
-  if (!r?.ok) return json({ ok: false, error: "telegram error", detail: r?.description }, 502);
-  await env.SUBS.put(key, String(r.result?.message_id || 1), { expirationTtl: 172800 });
-  return json({ ok: true, message_id: r.result?.message_id });
+  const out = await postTgDigest(env, date);
+  if (out.ok) return json(out);
+  return json(out, out.error === "meta not live" ? 404 : out.error === "too few stories" ? 422 : 502);
 }
 // Weekly phone-price post on the Telegram channel: Thursday 19:00-21:00 Cairo, once per week. Reads the site's own dated price data (no store names).
 const PRICE_CUR = { EG: "جنيه", SA: "ريال", AE: "درهم" };
@@ -387,6 +393,21 @@ async function igCarouselCron(env) {
   return { dispatched: r.status, n: d.n + 1 };
 }
 
+
+// cron: the Telegram daily digest, once per Cairo day, built from the day's carousel meta.
+// The carousel workflow posts it right after the carousel; this is the safety net for a day that workflow did
+// not run (GitHub's own cron is dead in this repo). The marker makes a second post impossible, and the 6-minute
+// wait after the carousel lets the workflow's own call go first.
+async function tgDigestCron(env) {
+  const { date, min } = cairoNow();
+  if (min < 20 * 60 + 45 || min > 23 * 60 + 20) return { skipped: "outside slot" };
+  if (await env.SUBS.get("tgdigest:" + date)) return { skipped: "posted" };
+  const car = JSON.parse((await env.SUBS.get("igcar-last")) || "null");
+  if (!car || car.date !== date || !car.ok) return { skipped: "carousel not posted" };
+  if (car.at && Date.now() - Date.parse(car.at) < 6 * 60000) return { skipped: "waiting for the workflow" };
+  const r = await postTgDigest(env, date);
+  return r.ok ? { posted: r.message_id || true } : { error: r.error, detail: r.detail };
+}
 
 // ---- Daily Reels and Stories (built by .github/workflows/news-video.yml, stored in KV, posted to IG/FB/Telegram). ----
 // kinds: evening (21:30 Reel + Telegram), midday (12:30 Reel, Sun/Tue/Thu), am (09:00 story, not Fri), pm (16:00 story, not Sat), tease (21:35 story).
@@ -519,7 +540,7 @@ async function mediaCron(env) {
     if (done.ig || done.fb) { out[kind] = "posted"; continue; }
     if (cfg.after) { const afters = Array.isArray(cfg.after) ? cfg.after : [cfg.after]; let ready = false; for (const a of afters) { const pre = JSON.parse((await env.SUBS.get(`mpost:${date}:${a}`)) || "{}"); if (pre.ig || pre.fb) { ready = true; break; } } if (!ready) { out[kind] = "waiting for " + afters.join(" or "); continue; } }
     const dk = `mdisp:${date}:${kind}`, d = JSON.parse((await env.SUBS.get(dk)) || '{"n":0,"t":0}');
-    if (d.n >= 3 || Date.now() - d.t < 28 * 60000) { out[kind] = "wait " + d.n; continue; }
+    if (d.n >= 4 || Date.now() - d.t < 28 * 60000) { out[kind] = "wait " + d.n; continue; }
     const r = await fetch(`https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/news-video.yml/dispatches`, { method: "POST", headers: { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" }, body: JSON.stringify({ ref: "main", inputs: { token: await vidToken(env, date, kind), date, kind } }) });
     await env.SUBS.put(dk, JSON.stringify({ n: d.n + 1, t: Date.now() }), { expirationTtl: 172800 });
     if (r.status !== 204) await env.SUBS.put("vid-last:" + kind, JSON.stringify({ date, ok: false, error: "dispatch " + r.status, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
@@ -841,6 +862,7 @@ export default {
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));
+    ctx.waitUntil(tgDigestCron(env).then((r) => console.log('tg digest cron:', JSON.stringify(r))).catch((e) => console.log('tg digest cron failed:', e.message)));
     // self-dispatch only covers a MISSED scheduled run: the article workflow runs three times a day
     // (07:17 / 13:17 / 19:17 Cairo), so the net only acts inside a slot hour and nothing is dispatched overnight.
     const cairoH = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date());

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-08T05:32:26.816Z",
+    "status": "published",
+    "title": "نڤيديا وموردوها يشرعون في استخدام الذكاء الاصطناعي لإعادة بناء التصنيع",
+    "errors": [
+      "feed techxar: fetch failed",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "proofread gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.6-flash"
+  },
+  {
     "at": "2026-12-08T04:46:42.160Z",
     "status": "published",
     "title": "نڤيديا تُطلق نماذج مفتوحة للباحثين لتسريع الابتكار في مجالات الذكاء الاصطناعي",
@@ -584,17 +597,6 @@
     "title": "تعليقات إيلون ماسك في اجتماع المساهمين تثير قلق محامي تسلا",
     "errors": [
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T06:29:06.908Z",
-    "status": "published",
-    "title": "دليل الحصول على سيارة أوسيلوت جوغلار في لعبة جي تي إيه 6",
-    "errors": [
-      "thin body 208w < 280",
-      "thin body 273w < 280",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

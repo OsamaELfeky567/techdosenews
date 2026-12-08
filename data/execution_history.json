@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-08T12:13:56.595Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-08T11:32:26.445Z",
     "status": "published",
     "title": "تفاصيل إطلاق هاتف Xiaomi 18 المرتقب في الصين مع كاميرتين بدقة 200 ميجابكسل",
@@ -587,18 +594,6 @@
       "thin body 260w < 280",
       "thin body 278w < 280",
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T07:15:05.820Z",
-    "status": "published",
-    "title": "اختبار واقعي لمدى خمس سيارات كهربائية بشحنة واحدة",
-    "errors": [
-      "thin body 279w < 280",
-      "thin body 229w < 280",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin body 252w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

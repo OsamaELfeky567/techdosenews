@@ -79,6 +79,44 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
+  /* Empty ad slots: when an ad script never fills its slot, the reserved box stays as blank
+     space labelled "إعلان". Hide it instead (and reveal it again if it fills late).
+     Only the wrapper is hidden; nothing else on the page moves. */
+  (function () {
+    var SEL = '.td-ad,.ad-container';
+    function filled(el) {
+      var list = el.querySelectorAll('iframe,ins,[id^="container-"] img,[id^="container-"] a,[id^="container-"] div');
+      for (var i = 0; i < list.length; i++) if (list[i].offsetHeight >= 20) return true;
+      return false;
+    }
+    function pass() {
+      var els = document.querySelectorAll(SEL);
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i], ok = filled(el);
+        if (ok) {
+          if (el.getAttribute('data-ad-empty') === '1') { el.removeAttribute('data-ad-empty'); el.style.display = ''; }
+        } else if (el.getAttribute('data-ad-empty') !== '1') {
+          el.setAttribute('data-ad-empty', '1');
+          el.style.display = 'none';
+        }
+      }
+    }
+    function start() {
+      if (!document.querySelector(SEL)) return;
+      pass();
+      [700, 2000, 5000, 9000].forEach(function (ms) { setTimeout(pass, ms); });
+      if (!window.MutationObserver) return;
+      var t = null;
+      var mo = new MutationObserver(function () {
+        if (t) return;
+        t = setTimeout(function () { t = null; pass(); }, 400);
+      });
+      try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) { return; }
+      setTimeout(function () { mo.disconnect(); }, 20000);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       try {

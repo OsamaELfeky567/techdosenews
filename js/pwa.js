@@ -84,10 +84,17 @@
      Only the wrapper is hidden; nothing else on the page moves. */
   (function () {
     var SEL = '.td-ad,.ad-container';
+    // Presence, not height: a slot we already hid measures 0, so measuring would keep it
+    // hidden forever if the ad arrives late.
     function filled(el) {
-      var list = el.querySelectorAll('iframe,ins,[id^="container-"] img,[id^="container-"] a,[id^="container-"] div');
-      for (var i = 0; i < list.length; i++) if (list[i].offsetHeight >= 20) return true;
-      return false;
+      if (el.querySelector('iframe,ins')) return true;
+      var box = el.querySelector('.td-ad-box');
+      if (box) {
+        var kids = box.children;
+        for (var i = 0; i < kids.length; i++) if (kids[i].tagName !== 'SCRIPT') return true;
+      }
+      var c = el.querySelector('[id^="container-"]');
+      return !!(c && c.children.length);
     }
     function pass() {
       var els = document.querySelectorAll(SEL);

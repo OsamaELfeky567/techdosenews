@@ -768,10 +768,21 @@ async function collectStats(env) {
     Object.assign(out.site, { runs_24h: r.length, runs_ok_24h: r.filter((x) => x.conclusion === "success").length, runs_failed_24h: r.filter((x) => x.conclusion === "failure").length, last_run: r[0]?.created_at || null });
   }
   const cairo = new Date(now + 2 * 36e5), fmt = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
-  const daily = parseCsv(await gt(`https://statcounter.com/p13370055/csv/stats/?download&granularity=daily&guest=1&graph-sig=${fmt(new Date(cairo - 29 * 864e5))}_${fmt(cairo)}`));
   const tdy = cairo.toISOString().slice(0, 10), yst = new Date(cairo - 864e5).toISOString().slice(0, 10);
   const sm = (rows) => ({ pv: rows.reduce((a, x) => a + x.pv, 0), sessions: rows.reduce((a, x) => a + x.sessions, 0), visitors_sum: rows.reduce((a, x) => a + x.visitors, 0) });
-  out.traffic = { source: "StatCounter (guest)", daily, today: sm(daily.filter((x) => x.date === tdy)), yesterday: sm(daily.filter((x) => x.date === yst)), last_7d: sm(daily.slice(-7)), last_30d: sm(daily) };
+  const prev = JSON.parse((await env.SUBS.get("stats:latest")) || "null") || {};
+  try {
+    const daily = parseCsv(await gt(`https://statcounter.com/p13370055/csv/stats/?download&granularity=daily&guest=1&graph-sig=${fmt(new Date(cairo - 29 * 864e5))}_${fmt(cairo)}`));
+    if (!daily.length) throw new Error("empty statcounter csv");
+    out.traffic = { source: "StatCounter (guest)", daily, today: sm(daily.filter((x) => x.date === tdy)), yesterday: sm(daily.filter((x) => x.date === yst)), last_7d: sm(daily.slice(-7)), last_30d: sm(daily) };
+  } catch (e) {
+    // the StatCounter guest link expires and starts redirecting to its login page: keep the last good
+    // numbers, dated, instead of throwing away the whole snapshot (articles, runs, followers)
+    out.traffic = prev.traffic
+      ? { ...prev.traffic, stale: true, as_of: prev.updated || null }
+      : { source: "StatCounter (guest)", stale: true, as_of: null, error: String((e && e.message) || e).slice(0, 120), daily: [], today: { pv: null, sessions: null, visitors_sum: null }, yesterday: { pv: null, sessions: null, visitors_sum: null }, last_7d: { pv: null, sessions: null, visitors_sum: null }, last_30d: { pv: null, sessions: null, visitors_sum: null } };
+    out.notes.push("أرقام الزيارات آخر قراءة " + (prev.updated || "غير متاحة") + " — رابط ستاتكونتر الضيف بيحوّل لتسجيل الدخول");
+  }
   // facebook
   const G = "https://graph.facebook.com/v19.0/", P = env.FB_PAGE_ID, T = env.FB_PAGE_TOKEN, fb = { available: !!T };
   if (T) {

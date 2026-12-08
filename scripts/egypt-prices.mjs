@@ -628,16 +628,11 @@ function homeBlock(data) {
 </section><!--PRICES-HOME-END-->`;
 }
 
-function statsBlock(data, articles) {
-  const sources = (data.sources || []).filter(s => s.ok).length || (data.stores || []).length;
-  return `<!--STATS-HOME-START--><section id="stats" aria-label="إحصائيات الموقع">
-<div class="sb-section-header"><h2>الإحصائيات</h2></div>
-<div class="eg-stats">
-<div class="eg-stat"><b>${AR(fmt(articles.length))}</b><span>مقال منشور</span></div>
-<div class="eg-stat"><b>${AR(fmt((data.items || []).length))}</b><span>سعر موبايل متابع</span></div>
-<div class="eg-stat"><b>${AR(fmt(sources))}</b><span>مصدر أسعار</span></div>
-<div class="eg-stat"><b>${arDate(data.as_of)}</b><span>آخر تحديث للأسعار</span></div>
-</div></section><!--STATS-HOME-END-->`;
+// The owner asked for the site-statistics block to go (8 Dec 2026): article counts and source
+// counts are not worth a homepage section. The block is removed, and the CSS stays for anything
+// that reuses .eg-stats later.
+function statsBlock() {
+  return '';
 }
 
 function reviewsBlock(articles) {

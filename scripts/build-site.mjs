@@ -84,6 +84,25 @@ let changed = false;
 for (const a of live) { const m = articles.find(x => x.id === a.id); if (m && (a.path !== m.path || a.techdose_link !== BASE + m.path)) { a.path = m.path; a.techdose_link = BASE + m.path; changed = true; } }
 if (changed && OUT === '.') fs.writeFileSync(INDEX, JSON.stringify(live, null, 2) + '\n');
 const urlMap = Object.fromEntries(articles.map(a => [a.id, a.path]));
+for (const a of articles) if (!a.path && urlMap[a.id]) a.path = urlMap[a.id];
+// ---------- Search Console rule (owner, 8 Dec 2026) ----------
+// An archived page gets noindex and drops out of the sitemap only when its URL has zero impressions in
+// the last 28 days. The numbers come from data/seo/gsc-pages-28d.json (full URL -> impressions).
+// Fail-open: a missing, unreadable or empty file means every page stays indexable.
+const gscNorm = u => String(u).split('#')[0].split('?')[0].replace(/\/+$/, '') + '/';
+let gscPages = null;
+try { const raw = JSON.parse(fs.readFileSync('data/seo/gsc-pages-28d.json', 'utf8')); if (raw && typeof raw === 'object' && !Array.isArray(raw) && Object.keys(raw).length) gscPages = new Set(Object.keys(raw).map(gscNorm)); } catch (e) {}
+if (!gscPages) console.log('WARNING: data/seo/gsc-pages-28d.json missing or unreadable - no archive page is blocked (fail-open)');
+const archiveIds = new Set(archive.map(a => a && a.id));
+let archCount = 0, archBlocked = 0;
+for (const a of articles) {
+  if (!archiveIds.has(a.id)) continue;
+  archCount++;
+  const hasImpressions = gscPages ? gscPages.has(gscNorm(url(a))) : true;
+  a.noindex = !hasImpressions;
+  if (!hasImpressions) archBlocked++;
+}
+if (gscPages) console.log(`gsc rule: ${archCount} archived pages, ${archCount - archBlocked} keep index, ${archBlocked} noindex (zero impressions in 28 days)`);
 const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content, 'utf8'); };
 if (OUT === '.') write('data/articles/url-map.json', JSON.stringify(urlMap));
 // light list for the home page and category pages (no article bodies), newest first
@@ -684,13 +703,11 @@ const now = new Date();
 const staticPages = ['/', '/news/', '/guides/', '/reviews/', ...guides.map(g => '/guides/' + g.slug + '/'), '/author/' + AUTHOR_SLUG + '/', '/free-tools/', '/free-tools/images-to-pdf/', '/free-tools/merge-pdf/', '/free-tools/split-pdf/', '/free-tools/qr-generator/', '/free-tools/arabic-ocr/', '/about.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/editorial-policy.html', ...hubCats().map(catBase), ...Array.from({ length: Math.max(0, Math.ceil(articles.length / 40) - 1) }, (_, i) => `/news/page/${i + 2}/`), ...hubCats().flatMap(c => { const n = Math.ceil(articles.filter(a => a.category === c).length / 40); return Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/category/${c}/page/${i + 2}/`); }), ...(() => { try { return JSON.parse(fs.readFileSync('data/phones/pages.json', 'utf8')); } catch { return []; } })()];
 const today = now.toISOString().slice(0, 10);
 write('sitemap-pages.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${staticPages.map(p => `  <url><loc>${BASE}${p}</loc><lastmod>${p === '/' || p === '/news/' ? isoClean(articles[0]?.date || now) : today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-// The sitemap lists every published article, live and archived (owner decision 8 Dec 2026, reversing the
-// 7 Dec change: Search Console showed 53 of 109 sampled archive pages still get impressions, so they are
-// not dead weight). Noindex is off for the archive too; a narrower rule (zero impressions in 28 days) is
-// waiting on the owner's gsc-pages-28d.json file.
-write('sitemap-articles.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${articles.map(a => `  <url><loc>${xml(url(a))}</loc><lastmod>${isoClean(a.modified || a.date)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// The sitemap lists every published article that should be indexed: all live articles plus every archived
+// page with impressions in the last 28 days (owner rule, 8 Dec 2026).
+write('sitemap-articles.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${articles.filter(a => !a.noindex).map(a => `  <url><loc>${xml(url(a))}</loc><lastmod>${isoClean(a.modified || a.date)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 const recent = articles.filter(a => now - new Date(a.date) < 48 * 36e5).slice(0, 1000);
 write('news-sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${recent.map(a => `  <url>\n    <loc>${xml(url(a))}</loc>\n    <news:news>\n      <news:publication><news:name>${xml(site.site_name)}</news:name><news:language>ar</news:language></news:publication>\n      <news:publication_date>${isoClean(a.date)}</news:publication_date>\n      <news:title>${xml(a.title)}</news:title>\n    </news:news>\n  </url>`).join('\n')}\n</urlset>\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['sitemap-pages.xml', 'sitemap-articles.xml', 'news-sitemap.xml'].map(f => `  <sitemap><loc>${BASE}/${f}</loc><lastmod>${isoClean(now)}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
-console.log(`sitemaps: ${articles.length} published articles in sitemap-articles (${articles.length - live.length} of them archived), ${recent.length} in news sitemap`);
+console.log(`sitemaps: ${articles.filter(a => !a.noindex).length} indexed articles in sitemap-articles (${articles.filter(a => a.noindex).length} archived pages held out), ${recent.length} in news sitemap`);
 syncCssVersion();

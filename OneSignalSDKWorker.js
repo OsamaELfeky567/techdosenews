@@ -5,7 +5,7 @@ importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
    So this worker caches ONLY static assets (stylesheet, scripts, icons, fonts).
    HTML, JSON, feeds, sitemaps and everything else go straight to the network, untouched.
    There is no offline page and no full-site offline cache on purpose. */
-var TD_CACHE = 'td-static-v4';
+var TD_CACHE = 'td-static-v5';
 var TD_STATIC = [
   /^\/style\.css$/,
   /^\/script\.js$/,

@@ -807,7 +807,7 @@ async function collectStats(env) {
     if (!Object.keys(ins).length) out.notes.push("ملاحظة: Meta لا توفر بعد إحصائيات الوصول والمشاهدات لصفحة فيسبوك الجديدة. المتابعون والبوستات والتعليقات والتفاعلات حية.");
   }
   out.facebook = fb;
-  if (want("instagram") && env.IG_PAGE_TOKEN && env.IG_USER_ID) {
+  if (env.IG_PAGE_TOKEN && env.IG_USER_ID) {
     const ig = await gj(`https://graph.facebook.com/v21.0/${env.IG_USER_ID}?fields=username,followers_count,media_count&access_token=${env.IG_PAGE_TOKEN}`);
     out.instagram = { ...(ig && !ig.error ? { username: ig.username, followers: ig.followers_count, media_count: ig.media_count } : { error: "ig read failed" }), last_carousel: JSON.parse((await env.SUBS.get("igcar-last")) || "null") };
   }

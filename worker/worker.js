@@ -304,7 +304,7 @@ async function handleIgStory(env, req) {
       if (p.id) { res.ig_media_id = p.id; res.ok = true; } else res.ig_error = p.error?.message || "publish error";
     }
   }
-  if (want("facebook") && env.FB_PAGE_TOKEN && env.FB_PAGE_ID) {
+  if (env.FB_PAGE_TOKEN && env.FB_PAGE_ID) {
     try {
       const ph = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: imageUrl, published: "false", access_token: env.FB_PAGE_TOKEN });
       if (!ph.id) res.fb_error = ph.error?.message || "fb upload error";

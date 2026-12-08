@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-08",
- "generated_at": "2026-12-08T10:23:13.759Z",
- "count": 638,
+ "generated_at": "2026-12-08T12:03:24.911Z",
+ "count": 693,
  "brands": 16,
  "stores": [
   "dream2000",
@@ -9,13 +9,14 @@
   "elhashimstore",
   "elavocatomobile",
   "smartkoshk",
-  "gadedly"
+  "gadedly",
+  "ehabgroup"
  ],
  "sources": [
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 132,
+   "rows": 135,
    "held": 0
   },
   {
@@ -23,13 +24,6 @@
    "ok": true,
    "rows": 232,
    "held": 0
-  },
-  {
-   "id": "mobilaty",
-   "ok": false,
-   "rows": 0,
-   "carried": true,
-   "error": "no rows"
   },
   {
    "id": "elhashimstore",
@@ -53,6 +47,12 @@
    "id": "gadedly",
    "ok": true,
    "rows": 35,
+   "held": 0
+  },
+  {
+   "id": "ehabgroup",
+   "ok": true,
+   "rows": 60,
    "held": 0
   }
  ],
@@ -1793,7 +1793,7 @@
    "name_en": "Samsung Galaxy A37 5G Plus 5000mAh 12",
    "ram": 8,
    "storage": 256,
-   "price": 23500,
+   "price": 23200,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a37-5g-8gb-ram-256gb-storage-super-amoled-120hz-50mp-camera-5000mah-12-month-local-warranty/",
    "date": "2026-12-08"
   },
@@ -2081,7 +2081,7 @@
    "name_en": "Samsung Galaxy A57 5G Best Performance Mid Range Phone with",
    "ram": 12,
    "storage": 256,
-   "price": 31300,
+   "price": 31500,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a57-5g-12gb-256gb-egypt/",
    "date": "2026-12-08"
   },
@@ -2093,7 +2093,7 @@
    "name_en": "Samsung Galaxy A57 5G OIS Plus",
    "ram": 8,
    "storage": 256,
-   "price": 28000,
+   "price": 29400,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a57-5g-8gb-256gb/",
    "date": "2026-12-08"
   },
@@ -2203,6 +2203,18 @@
    "storage": 256,
    "price": 39500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s25fe-256-8gb-jetblack-g/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "dream2000|samsung|سامسونج جالاكسي S26|12|256",
+   "store": "dream2000",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26",
+   "name_en": "Samsung Galaxy S26",
+   "ram": 12,
+   "storage": 256,
+   "price": 56666,
+   "url": "https://dream2000.com/products/galaxy-s26",
    "date": "2026-12-08"
   },
   {
@@ -2758,6 +2770,42 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|samsung|سامسونج A07||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج A07",
+   "name_en": "Samsung A07",
+   "ram": null,
+   "storage": null,
+   "price": 12990,
+   "url": "https://www.ehabgroup.com/shop/samsung-a07/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج A07S||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج A07S",
+   "name_en": "Samsung A07S",
+   "ram": null,
+   "storage": null,
+   "price": 9549,
+   "url": "https://www.ehabgroup.com/shop/samsung-a07s/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج A08||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج A08",
+   "name_en": "Samsung A08",
+   "ram": null,
+   "storage": null,
+   "price": 10890,
+   "url": "https://www.ehabgroup.com/shop/samsung-a08/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elhashimstore|samsung|سامسونج A08 RAM 4G|4|64",
    "store": "elhashimstore",
    "brand": "samsung",
@@ -2794,6 +2842,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|samsung|سامسونج A16||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج A16",
+   "name_en": "Samsung A16",
+   "ram": null,
+   "storage": null,
+   "price": 12777,
+   "url": "https://www.ehabgroup.com/shop/samsung-a16/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج A16|4|128",
    "store": "miamicenter",
    "brand": "samsung",
@@ -2806,6 +2866,150 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|samsung|سامسونج A17 5G||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج A17 5G",
+   "name_en": "Samsung A17 5G",
+   "ram": null,
+   "storage": null,
+   "price": 22990,
+   "url": "https://www.ehabgroup.com/shop/samsung-a17-5g/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج A18||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج A18",
+   "name_en": "Samsung A18",
+   "ram": null,
+   "storage": null,
+   "price": 14440,
+   "url": "https://www.ehabgroup.com/shop/samsung-a18/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج A26 5G||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج A26 5G",
+   "name_en": "Samsung A26 5G",
+   "ram": null,
+   "storage": null,
+   "price": 22499,
+   "url": "https://www.ehabgroup.com/shop/samsung-a26-5g/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج A27 5G||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج A27 5G",
+   "name_en": "Samsung A27 5G",
+   "ram": null,
+   "storage": null,
+   "price": 22399,
+   "url": "https://www.ehabgroup.com/shop/samsung-a27-5g/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج A37 5G||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج A37 5G",
+   "name_en": "Samsung A37 5G",
+   "ram": null,
+   "storage": null,
+   "price": 30490,
+   "url": "https://www.ehabgroup.com/shop/samsung-a37-5g/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج A56 5G||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج A56 5G",
+   "name_en": "Samsung A56 5G",
+   "ram": null,
+   "storage": null,
+   "price": 28999,
+   "url": "https://www.ehabgroup.com/shop/samsung-a56-5g/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج A57 5G||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج A57 5G",
+   "name_en": "Samsung A57 5G",
+   "ram": null,
+   "storage": null,
+   "price": 34899,
+   "url": "https://www.ehabgroup.com/shop/samsung-a57-5g/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج S25 ألترا||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج S25 ألترا",
+   "name_en": "Samsung S25 Ultra",
+   "ram": null,
+   "storage": null,
+   "price": 70999,
+   "url": "https://www.ehabgroup.com/shop/samsung-s25-ultra-2/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج S26||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج S26",
+   "name_en": "Samsung S26",
+   "ram": null,
+   "storage": null,
+   "price": 56490,
+   "url": "https://www.ehabgroup.com/shop/samsung-s26/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج S26 ألترا||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج S26 ألترا",
+   "name_en": "Samsung S26 Ultra",
+   "ram": null,
+   "storage": null,
+   "price": 78999,
+   "url": "https://www.ehabgroup.com/shop/samsung-s26-ultra/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج S26 بلس||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج S26 بلس",
+   "name_en": "Samsung S26 Plus",
+   "ram": null,
+   "storage": null,
+   "price": 64890,
+   "url": "https://www.ehabgroup.com/shop/samsung-s26-plus/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج S26 FE||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج S26 FE",
+   "name_en": "Samsung S26 FE",
+   "ram": null,
+   "storage": null,
+   "price": 45490,
+   "url": "https://www.ehabgroup.com/shop/samsung-s26-fe/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج TAB A7|3|32",
    "store": "miamicenter",
    "brand": "samsung",
@@ -2815,6 +3019,30 @@
    "storage": 32,
    "price": 7652,
    "url": "https://miamicenters.com/product/samsung-tab-a7-black-32-3gb/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج Z FOLD 8||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج Z FOLD 8",
+   "name_en": "Samsung Z FOLD 8",
+   "ram": null,
+   "storage": null,
+   "price": 128999,
+   "url": "https://www.ehabgroup.com/shop/samsung-z-fold-8/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|samsung|سامسونج Z FOLD 8 ألترا||",
+   "store": "ehabgroup",
+   "brand": "samsung",
+   "name_ar": "سامسونج Z FOLD 8 ألترا",
+   "name_en": "Samsung Z FOLD 8 Ultra",
+   "ram": null,
+   "storage": null,
+   "price": 142999,
+   "url": "https://www.ehabgroup.com/shop/samsung-z-fold-8-ultra/",
    "date": "2026-12-08"
   },
   {
@@ -2887,6 +3115,30 @@
    "storage": 256,
    "price": 11800,
    "url": "https://elavocatomobile.net/product/xiaomi-poco-c85-4g-8gb-256gb/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "dream2000|xiaomi|شاومي بوكو C95 برو|6|128",
+   "store": "dream2000",
+   "brand": "xiaomi",
+   "name_ar": "شاومي بوكو C95 برو",
+   "name_en": "Xiaomi POCO C95 Pro",
+   "ram": 6,
+   "storage": 128,
+   "price": 12799,
+   "url": "https://dream2000.com/products/xiaomi-poco-c95-pro",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "dream2000|xiaomi|شاومي بوكو C95 برو|8|256",
+   "store": "dream2000",
+   "brand": "xiaomi",
+   "name_ar": "شاومي بوكو C95 برو",
+   "name_en": "Xiaomi POCO C95 Pro",
+   "ram": 8,
+   "storage": 256,
+   "price": 14999,
+   "url": "https://dream2000.com/products/xiaomi-poco-c95-pro",
    "date": "2026-12-08"
   },
   {
@@ -3634,6 +3886,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|oppo|أوبو رينو 13F 4G 120Hz AMOLED Display & 50MP Camera||",
+   "store": "ehabgroup",
+   "brand": "oppo",
+   "name_ar": "أوبو رينو 13F 4G",
+   "name_en": "OPPO Reno 13F 4G",
+   "ram": null,
+   "storage": null,
+   "price": 20999,
+   "url": "https://www.ehabgroup.com/shop/oppo-reno-13f/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "miamicenter|oppo|أوبو رينو 15 5G Aurora G|12|256",
    "store": "miamicenter",
    "brand": "oppo",
@@ -3739,6 +4003,18 @@
    "storage": 512,
    "price": 48719,
    "url": "https://miamicenters.com/product/oppo-reno15-pro-5g-512-12gb-dusk-brown/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|oppo|أوبو رينو 15F 5G||",
+   "store": "ehabgroup",
+   "brand": "oppo",
+   "name_ar": "أوبو رينو 15F 5G",
+   "name_en": "OPPO Reno 15F 5G",
+   "ram": null,
+   "storage": null,
+   "price": 30999,
+   "url": "https://www.ehabgroup.com/shop/oppo-reno-15f-5g/",
    "date": "2026-12-08"
   },
   {
@@ -4090,6 +4366,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|oppo|أوبو A6||",
+   "store": "ehabgroup",
+   "brand": "oppo",
+   "name_ar": "أوبو A6",
+   "name_en": "OPPO A6",
+   "ram": null,
+   "storage": null,
+   "price": 13999,
+   "url": "https://www.ehabgroup.com/shop/oppo-a6/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "miamicenter|oppo|أوبو A6 Aurora G|4|128",
    "store": "miamicenter",
    "brand": "oppo",
@@ -4375,6 +4663,18 @@
    "storage": 128,
    "price": 13143,
    "url": "https://miamicenters.com/product/oppo-a6t-128gb-6gb-5g-crystal-violeti-g/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|oppo|أوبو A6X||",
+   "store": "ehabgroup",
+   "brand": "oppo",
+   "name_ar": "أوبو A6X",
+   "name_en": "OPPO A6X",
+   "ram": null,
+   "storage": null,
+   "price": 11549,
+   "url": "https://www.ehabgroup.com/shop/oppo-a6x/",
    "date": "2026-12-08"
   },
   {
@@ -4786,6 +5086,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|realme|ريلمي C100i||",
+   "store": "ehabgroup",
+   "brand": "realme",
+   "name_ar": "ريلمي C100i",
+   "name_en": "realme C100i",
+   "ram": null,
+   "storage": null,
+   "price": 11490,
+   "url": "https://www.ehabgroup.com/shop/realme-c100i/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|realme|ريلمي C100i|4|64",
    "store": "dream2000",
    "brand": "realme",
@@ -4966,6 +5278,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|honor|هونر 600||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر 600",
+   "name_en": "HONOR 600",
+   "ram": null,
+   "storage": null,
+   "price": 31490,
+   "url": "https://www.ehabgroup.com/shop/honor-600/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elavocatomobile|honor|هونر 600 RAM Storage 200MP Camera Best Price in Egypt|8|256",
    "store": "elavocatomobile",
    "brand": "honor",
@@ -5110,6 +5434,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|honor|هونر 600 برو||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر 600 برو",
+   "name_en": "HONOR 600 Pro",
+   "ram": null,
+   "storage": null,
+   "price": 53490,
+   "url": "https://www.ehabgroup.com/shop/honor-600-pro/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elhashimstore|honor|هونر 600 برو RAM 5G|12|512",
    "store": "elhashimstore",
    "brand": "honor",
@@ -5155,6 +5491,18 @@
    "storage": 256,
    "price": 23330,
    "url": "https://dream2000.com/products/honor-600-lite-velvet-free-earbuds-x7e-active-cover-metal",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|honor|هونر 600 لايت 5G||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر 600 لايت 5G",
+   "name_en": "HONOR 600 Lite 5G",
+   "ram": null,
+   "storage": null,
+   "price": 23490,
+   "url": "https://www.ehabgroup.com/shop/honor-600-lite-5g/",
    "date": "2026-12-08"
   },
   {
@@ -5302,6 +5650,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|honor|هونر CHOICE T10||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر CHOICE T10",
+   "name_en": "HONOR CHOICE T10",
+   "ram": null,
+   "storage": null,
+   "price": 7440,
+   "url": "https://www.ehabgroup.com/shop/honor-choice-t10/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "miamicenter|honor|هونر PAD 10 GRAY WI FI G|8|256",
    "store": "miamicenter",
    "brand": "honor",
@@ -5314,6 +5674,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|honor|هونر PAD X7 WIFI||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر PAD X7",
+   "name_en": "HONOR PAD X7",
+   "ram": null,
+   "storage": null,
+   "price": 8149,
+   "url": "https://www.ehabgroup.com/shop/honor-pad-x7-wifi/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "miamicenter|honor|هونر PAD X7 GRAY WI FI G|4|128",
    "store": "miamicenter",
    "brand": "honor",
@@ -5323,6 +5695,30 @@
    "storage": 128,
    "price": 8137,
    "url": "https://miamicenters.com/product/honor-pad-x7-128-4gb-gray/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|honor|هونر PAD X8b KIDS WIFI EDITION||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر PAD X8b KIDS EDITION",
+   "name_en": "HONOR PAD X8b KIDS EDITION",
+   "ram": null,
+   "storage": null,
+   "price": 11499,
+   "url": "https://www.ehabgroup.com/shop/honor-pad-x8d-kids-wifi-edition/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|honor|هونر PAD X8B LTE||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر PAD X8B LTE",
+   "name_en": "HONOR PAD X8B LTE",
+   "ram": null,
+   "storage": null,
+   "price": 14666,
+   "url": "https://www.ehabgroup.com/shop/honor-pad-x8d-lte/",
    "date": "2026-12-08"
   },
   {
@@ -5371,6 +5767,18 @@
    "storage": 128,
    "price": 16400,
    "url": "https://elavocatomobile.net/product/honor-pad-x9a-best-price-egypt/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|honor|هونر PAD X9A LTE||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر PAD X9A LTE",
+   "name_en": "HONOR PAD X9A LTE",
+   "ram": null,
+   "storage": null,
+   "price": 16333,
+   "url": "https://www.ehabgroup.com/shop/honor-pad-x9a-lte/",
    "date": "2026-12-08"
   },
   {
@@ -5431,6 +5839,18 @@
    "storage": 128,
    "price": 9909,
    "url": "https://miamicenters.com/product/honor-play-20a-128gb-4gb-light-blue/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|honor|هونر PLAY 20A||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر PLAY 20A",
+   "name_en": "HONOR PLAY 20A",
+   "ram": null,
+   "storage": null,
+   "price": 9490,
+   "url": "https://www.ehabgroup.com/shop/honor-play-20a/",
    "date": "2026-12-08"
   },
   {
@@ -5530,6 +5950,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|honor|هونر X6e||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر X6e",
+   "name_en": "HONOR X6e",
+   "ram": null,
+   "storage": null,
+   "price": 11990,
+   "url": "https://www.ehabgroup.com/shop/honor-x6e/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|honor|هونر X6E|4|128",
    "store": "dream2000",
    "brand": "honor",
@@ -5539,6 +5971,18 @@
    "storage": 128,
    "price": 11880,
    "url": "https://dream2000.com/products/honor-x6e-4gb-ram-128gb",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|honor|هونر X7d||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر X7d",
+   "name_en": "HONOR X7d",
+   "ram": null,
+   "storage": null,
+   "price": 15690,
+   "url": "https://www.ehabgroup.com/shop/honor-x7d/",
    "date": "2026-12-08"
   },
   {
@@ -5698,6 +6142,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|honor|هونر X7E||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر X7E",
+   "name_en": "HONOR X7E",
+   "ram": null,
+   "storage": null,
+   "price": 14349,
+   "url": "https://www.ehabgroup.com/shop/honor-x7e/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|honor|هونر X7e بلس|6|128",
    "store": "dream2000",
    "brand": "honor",
@@ -5755,6 +6211,18 @@
    "storage": 256,
    "price": 21000,
    "url": "https://elhashimstore.com/product/honor-x7e-plus-5g-8gb-ram-256gb-storage-dual-sim/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|honor|هونر X7E بلس 5G||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر X7E بلس 5G",
+   "name_en": "HONOR X7E Plus 5G",
+   "ram": null,
+   "storage": null,
+   "price": 21490,
+   "url": "https://www.ehabgroup.com/shop/honor-x7e-plus-5g/",
    "date": "2026-12-08"
   },
   {
@@ -5938,6 +6406,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|honor|هونر X9D 5G||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر X9D 5G",
+   "name_en": "HONOR X9D 5G",
+   "ram": null,
+   "storage": null,
+   "price": 25990,
+   "url": "https://www.ehabgroup.com/shop/honor-x9d-5g/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elhashimstore|honor|هونر X9D 5G RAM|8|256",
    "store": "elhashimstore",
    "brand": "honor",
@@ -5947,6 +6427,30 @@
    "storage": 256,
    "price": 22575,
    "url": "https://elhashimstore.com/product/honor-x9d-5g-8gb-ram-256gb-black/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|honor|هونر X9d 5G 12 بلس MIDNIGHT||256",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر X9d 5G 12 بلس",
+   "name_en": "HONOR X9d 5G 12 Plus",
+   "ram": null,
+   "storage": 256,
+   "price": 25990,
+   "url": "https://www.ehabgroup.com/shop/honor-x9d-5g-12256-midnight-black/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|honor|هونر X9d 5G RAM بلس SUNRISE|12|256",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر X9d 5G بلس SUNRISE",
+   "name_en": "HONOR X9d 5G Plus SUNRISE",
+   "ram": 12,
+   "storage": 256,
+   "price": 25990,
+   "url": "https://www.ehabgroup.com/shop/honor-x9d-5g-12gb-ram-256gb-sunrise-gold/",
    "date": "2026-12-08"
   },
   {
@@ -5995,6 +6499,18 @@
    "storage": 256,
    "price": 26729,
    "url": "https://miamicenters.com/product/honor-x9d-5g-12gb-256gb-sunrise-gold-g/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|honor|هونر X9e برو 5G||",
+   "store": "ehabgroup",
+   "brand": "honor",
+   "name_ar": "هونر X9e برو 5G",
+   "name_en": "HONOR X9e Pro 5G",
+   "ram": null,
+   "storage": null,
+   "price": 28490,
+   "url": "https://www.ehabgroup.com/shop/honor-x9e-pro-5g/",
    "date": "2026-12-08"
   },
   {
@@ -6070,6 +6586,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|infinix|إنفينكس سمارت 20||",
+   "store": "ehabgroup",
+   "brand": "infinix",
+   "name_ar": "إنفينكس سمارت 20",
+   "name_en": "Infinix Smart 20",
+   "ram": null,
+   "storage": null,
+   "price": 9990,
+   "url": "https://www.ehabgroup.com/shop/infinix-smart-20/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|infinix|إنفينكس سمارت 20 4G|4|64",
    "store": "dream2000",
    "brand": "infinix",
@@ -6130,6 +6658,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|infinix|إنفينكس نوت 60||",
+   "store": "ehabgroup",
+   "brand": "infinix",
+   "name_ar": "إنفينكس نوت 60",
+   "name_en": "Infinix Note 60",
+   "ram": null,
+   "storage": null,
+   "price": 22390,
+   "url": "https://www.ehabgroup.com/shop/infinix-note-60/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elhashimstore|infinix|إنفينكس نوت 60|8|256",
    "store": "elhashimstore",
    "brand": "infinix",
@@ -6151,6 +6691,18 @@
    "storage": 256,
    "price": 25515,
    "url": "https://elhashimstore.com/product/infinix-note-60-pro-12gb-ram-256gb-orange-2/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|infinix|إنفينكس نوت 60 برو 5G||",
+   "store": "ehabgroup",
+   "brand": "infinix",
+   "name_ar": "إنفينكس نوت 60 برو 5G",
+   "name_en": "Infinix Note 60 Pro 5G",
+   "ram": null,
+   "storage": null,
+   "price": 27555,
+   "url": "https://www.ehabgroup.com/shop/infinix-note-60-pro-5g/",
    "date": "2026-12-08"
   },
   {
@@ -6262,6 +6814,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|infinix|إنفينكس هوت 70||",
+   "store": "ehabgroup",
+   "brand": "infinix",
+   "name_ar": "إنفينكس هوت 70",
+   "name_en": "Infinix Hot 70",
+   "ram": null,
+   "storage": null,
+   "price": 13490,
+   "url": "https://www.ehabgroup.com/shop/infinix-hot-70/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|infinix|إنفينكس هوت 70|6|128",
    "store": "dream2000",
    "brand": "infinix",
@@ -6358,6 +6922,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|infinix|إنفينكس XPAD 30E 11 INCH||",
+   "store": "ehabgroup",
+   "brand": "infinix",
+   "name_ar": "إنفينكس XPAD 30E 11",
+   "name_en": "Infinix XPAD 30E 11",
+   "ram": null,
+   "storage": null,
+   "price": 9990,
+   "url": "https://www.ehabgroup.com/shop/infinix-xpad-30e-11-inch/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elhashimstore|infinix|إنفينكس XPad 30E RAM Storage 4G LTE|4|128",
    "store": "elhashimstore",
    "brand": "infinix",
@@ -6403,18 +6979,6 @@
    "storage": 256,
    "price": 17065,
    "url": "https://miamicenters.com/product/vivo-v60-lite-256/",
-   "date": "2026-12-08"
-  },
-  {
-   "key": "dream2000|vivo|فيفو V70 5G|8|256",
-   "store": "dream2000",
-   "brand": "vivo",
-   "name_ar": "فيفو V70 5G",
-   "name_en": "vivo V70 5G",
-   "ram": 8,
-   "storage": 256,
-   "price": 34999,
-   "url": "https://dream2000.com/products/vivo-v70-5g",
    "date": "2026-12-08"
   },
   {
@@ -6475,6 +7039,18 @@
    "storage": 256,
    "price": 35019,
    "url": "https://miamicenters.com/product/vivo-v70-5g-256-8gb-brown-g/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|vivo|فيفو V70 FE||",
+   "store": "ehabgroup",
+   "brand": "vivo",
+   "name_ar": "فيفو V70 FE",
+   "name_en": "vivo V70 FE",
+   "ram": null,
+   "storage": null,
+   "price": 25199,
+   "url": "https://www.ehabgroup.com/shop/vivo-v70-fe/",
    "date": "2026-12-08"
   },
   {
@@ -6667,6 +7243,18 @@
    "storage": 128,
    "price": 11329,
    "url": "https://miamicenters.com/product/vivo-y05-128-4gb-platinum/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|vivo|فيفو Y05e||",
+   "store": "ehabgroup",
+   "brand": "vivo",
+   "name_ar": "فيفو Y05e",
+   "name_en": "vivo Y05e",
+   "ram": null,
+   "storage": null,
+   "price": 8449,
+   "url": "https://www.ehabgroup.com/shop/vivo-y05e/",
    "date": "2026-12-08"
   },
   {
@@ -7018,6 +7606,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|huawei|هواوي نوفا 15 ماكس||",
+   "store": "ehabgroup",
+   "brand": "huawei",
+   "name_ar": "هواوي نوفا 15 ماكس",
+   "name_en": "HUAWEI Nova 15 Max",
+   "ram": null,
+   "storage": null,
+   "price": 21999,
+   "url": "https://www.ehabgroup.com/shop/huawei-nova-15-max/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|huawei|هواوي نوفا 15 ماكس 4G|8|256",
    "store": "dream2000",
    "brand": "huawei",
@@ -7027,6 +7627,18 @@
    "storage": 256,
    "price": 21999,
    "url": "https://dream2000.com/products/huawei-nova-15-max-256-gb-8-gb-4g-dual-sim",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|huawei|هواوي نوفا 16S||",
+   "store": "ehabgroup",
+   "brand": "huawei",
+   "name_ar": "هواوي نوفا 16S",
+   "name_en": "HUAWEI Nova 16S",
+   "ram": null,
+   "storage": null,
+   "price": 32499,
+   "url": "https://www.ehabgroup.com/shop/huawei-nova-16s/",
    "date": "2026-12-08"
   },
   {
@@ -7078,6 +7690,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "ehabgroup|huawei|هواوي نوفا Y74||",
+   "store": "ehabgroup",
+   "brand": "huawei",
+   "name_ar": "هواوي نوفا Y74",
+   "name_en": "HUAWEI Nova Y74",
+   "ram": null,
+   "storage": null,
+   "price": 14499,
+   "url": "https://www.ehabgroup.com/shop/huawei-nova-y74/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|huawei|هواوي نوفا Y74|8|256",
    "store": "dream2000",
    "brand": "huawei",
@@ -7111,6 +7735,18 @@
    "storage": null,
    "price": 8950,
    "url": "https://miamicenters.com/product/huawei-freeclip-2-black/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "ehabgroup|huawei|هواوي FreeClip 2||",
+   "store": "ehabgroup",
+   "brand": "huawei",
+   "name_ar": "هواوي FreeClip 2",
+   "name_en": "HUAWEI FreeClip 2",
+   "ram": null,
+   "storage": null,
+   "price": 9199,
+   "url": "https://www.ehabgroup.com/shop/huawei-freeclip-2/",
    "date": "2026-12-08"
   },
   {
@@ -7303,6 +7939,18 @@
    "storage": 256,
    "price": 14419,
    "url": "https://miamicenters.com/product/motorola-moto-g85-5g-12gb-ram-256gb-urban-grey-g/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "dream2000|hmd|HMD 150 موسيقى||",
+   "store": "dream2000",
+   "brand": "hmd",
+   "name_ar": "HMD 150 موسيقى",
+   "name_en": "HMD 150",
+   "ram": null,
+   "storage": null,
+   "price": 1850,
+   "url": "https://dream2000.com/products/hmd-150-music",
    "date": "2026-12-08"
   },
   {

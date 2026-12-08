@@ -43,6 +43,8 @@ const STORES = {
   elavocatomobile: { name: 'إلافوكاتو موبايل', short: 'إلافوكاتو', url: 'https://elavocatomobile.net', kind: 'retailer' },
   smartkoshk: { name: 'سمارت كوشك', short: 'سمارت كوشك', url: 'https://smartkoshk.com', kind: 'retailer' },
   gadedly: { name: 'جاددلي', short: 'جاددلي', url: 'https://gadedly.com', kind: 'retailer' },
+  ehabgroup: { name: 'إيهاب جروب', short: 'إيهاب جروب', url: 'https://ehabgroup.com', kind: 'retailer' },
+  itoucheg: { name: 'آي تاتش', short: 'آي تاتش', url: 'https://itoucheg.com', kind: 'retailer' },
   samsung: { name: 'سامسونج مصر (الموقع الرسمي)', short: 'سامسونج مصر', url: 'https://www.samsung.com/eg/smartphones/all-smartphones/', kind: 'official' },
 };
 
@@ -427,7 +429,7 @@ function modelSlug(r) {
   s = s.replace(/[^a-z0-9+ ]+/g, ' ').replace(/\s+/g, ' ').trim();
   return s;
 }
-const EN_JUNK = /\b(scooter|vacuum|fridge|refrigerator|washing machine|air conditioner|microwave|blender|fan|iron|kettle|toaster|headphones?|speaker|soundbar|power ?bank|smart ?watch|tablet|laptop|monitor|printer|camera|lens|drone|router|console|controller|tv|television)\b/i;
+const EN_JUNK = /\b(scooter|vacuum|fridge|refrigerator|washing machine|air conditioner|microwave|blender|fan|iron|kettle|toaster|headphones?|earbuds?|airpods|speaker|soundbar|power ?bank|smart ?watch|watch|band|tablet|ipad|laptop|macbook|magic ?book|imac|mac ?mini|galaxy book|monitor|projector|freestyle|printer|camera|lens|drone|router|console|controller|tv|television|charger|cable|case|cover|protector)\b/i;
 function tidyName(n) {
   return String(n || '')
     .replace(/\b(best price|price in egypt|in egypt|free shipping|original|brand new|new arrival)\b/gi, ' ')
@@ -491,11 +493,11 @@ function buildBestSellers(items, rankLists) {
 const ADAPTERS = [
   ['dream2000', fetchDream2000],
   ['miamicenter', () => fetchWoo('miamicenter', 'https://miamicenters.com')],
-  ['mobilaty', () => fetchWoo('mobilaty', 'https://mobilaty.com')],
   ['elhashimstore', () => fetchWoo('elhashimstore', 'https://elhashimstore.com')],
   ['elavocatomobile', () => fetchWoo('elavocatomobile', 'https://elavocatomobile.net')],
   ['smartkoshk', () => fetchShopify('smartkoshk', 'https://smartkoshk.com', ['latest-smartphones', 'android-phones', 'samsung-phones', 'iphone', 'oppo-smartphones', 'mi-phones'])],
   ['gadedly', () => fetchShopify('gadedly', 'https://gadedly.com', ['android-mobile-phones', 'iphones'])],
+  ['ehabgroup', () => fetchWoo('ehabgroup', 'https://ehabgroup.com')],
 ];
 
 // ---------- validation ----------
@@ -637,7 +639,7 @@ function jsonLd(items, as_of) {
       '@type': 'Product',
       name: r.name_ar,
       brand: { '@type': 'Brand', name: BRANDS[r.brand]?.en || r.brand },
-      offers: { '@type': 'Offer', price: r.price, priceCurrency: 'EGP', availability: 'https://schema.org/InStock', url: r.url, seller: { '@type': 'Organization', name: (STORES[r.store] || {}).name || r.store } },
+      offers: { '@type': 'Offer', price: r.price, priceCurrency: 'EGP', availability: 'https://schema.org/InStock', url: r.url, },
     },
   }));
   return `<script type="application/ld+json">${JSON.stringify({

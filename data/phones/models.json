@@ -169,5 +169,246 @@
     ]
    }
   }
+ },
+ {
+  "slug": "galaxy-a17",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي A17",
+  "name_en": "Samsung Galaxy A17",
+  "launch": "",
+  "bs_key": "samsung|galaxy a17|128",
+  "keywords": [
+   "galaxy a17",
+   "جالكسي A17",
+   "جالاكسي A17",
+   "سامسونج A17"
+  ],
+  "specs_source": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzknmea/",
+  "specs_source_name": "Samsung (صفحة المنتج الرسمية)",
+  "specs_checked": "2026-12-08",
+  "specs": {
+   "screen": "6.7 بوصة Super AMOLED بدقة FHD+ (2340×1080) بمعدل تحديث 90Hz",
+   "chip": "MediaTek Helio G99 ثماني النوى (حتى 2.2 جيجاهرتز)",
+   "ram": "4GB أو 8GB",
+   "storage": "128GB أو 256GB (microSD حتى 2TB)",
+   "camera": "50MP رئيسية بمثبت بصري (OIS) + 5MP فائقة الاتساع + 2MP ماكرو",
+   "front": "13MP",
+   "battery": "5000 مللي أمبير",
+   "charging": "شحن سريع 25 واط (نحو 50% في 30 دقيقة)",
+   "weight": "192 جرام",
+   "thickness": "7.5 مم",
+   "water": "IP54",
+   "os": "Android مع One UI 7 (6 أجيال من تحديثات النظام)"
+  }
+ },
+ {
+  "slug": "oppo-a6x",
+  "brand": "OPPO",
+  "name_ar": "أوبو A6x",
+  "name_en": "OPPO A6x",
+  "launch": "",
+  "bs_key": "oppo|a6x|128",
+  "keywords": [
+   "oppo a6x",
+   "أوبو A6x",
+   "اوبو A6x",
+   "a6x"
+  ],
+  "specs_source": "https://www.oppo.com/eg-en/smartphones/series-a/a6x/specs/",
+  "specs_source_name": "OPPO (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-08",
+  "specs": {
+   "screen": "6.75 بوصة LCD بدقة HD+ (1570×720) بمعدل تحديث 120Hz",
+   "chip": "Qualcomm Snapdragon 685 ثماني النوى",
+   "ram": "4GB (LPDDR4X)",
+   "storage": "64GB أو 128GB (UFS 2.2، ويدعم بطاقة ذاكرة)",
+   "camera": "13MP رئيسية + مستشعر مساعد QVGA",
+   "front": "5MP",
+   "battery": "6500 مللي أمبير",
+   "charging": "لا يدعم الشحن السريع (حسب صفحة OPPO الرسمية)",
+   "weight": "210 جرام",
+   "thickness": "8.61 مم",
+   "water": "غير مذكور في الصفحة الرسمية",
+   "os": "ColorOS 15"
+  }
+ },
+ {
+  "slug": "galaxy-a07",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي A07",
+  "name_en": "Samsung Galaxy A07",
+  "launch": "",
+  "bs_key": "samsung|galaxy a07|128",
+  "keywords": [
+   "galaxy a07",
+   "جالكسي A07",
+   "جالاكسي A07"
+  ],
+  "specs_source": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a07-green-128gb-sm-a075fzgkmea/",
+  "specs_source_name": "Samsung (صفحة المنتج الرسمية)",
+  "specs_checked": "2026-12-08",
+  "specs": {
+   "screen": "6.7 بوصة PLS LCD بدقة HD+ (1600×720)",
+   "chip": "MediaTek Helio G99 (6 نانومتر) ثماني النوى",
+   "ram": "4GB",
+   "storage": "128GB (microSD حتى 2TB)",
+   "camera": "50MP رئيسية + 2MP (بدون مثبت بصري)",
+   "front": "8MP",
+   "battery": "5000 مللي أمبير",
+   "charging": "غير معلن رسميًا على صفحة المنتج",
+   "weight": "184 جرام",
+   "thickness": "7.6 مم",
+   "water": "IP54",
+   "os": "Android مع One UI 7 (6 أجيال من تحديثات النظام)"
+  }
+ },
+ {
+  "slug": "redmi-a7-pro",
+  "brand": "Xiaomi",
+  "name_ar": "شاومي ريدمي A7 برو",
+  "name_en": "Redmi A7 Pro",
+  "launch": "",
+  "bs_key": "xiaomi|mi a7 pro|128",
+  "keywords": [
+   "redmi a7 pro",
+   "ريدمي A7 برو",
+   "ريدمي a7"
+  ],
+  "specs_source": "https://www.mi.com/global/product/redmi-a7-pro/specs/",
+  "specs_source_name": "Xiaomi (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-08",
+  "specs": {
+   "screen": "6.9 بوصة LCD بدقة HD+ (1600×720) بمعدل تحديث 120Hz",
+   "chip": "Unisoc T7250 (12 نانومتر) ثماني النوى",
+   "ram": "4GB (LPDDR4X)",
+   "storage": "64GB أو 128GB (UFS 2.2)",
+   "camera": "13MP رئيسية + مستشعر مساعد",
+   "front": "8MP",
+   "battery": "6000 مللي أمبير",
+   "charging": "شحن 15 واط",
+   "weight": "208 جرام",
+   "thickness": "8.15 مم",
+   "water": "غير مذكور في الصفحة الرسمية",
+   "os": "Xiaomi HyperOS 3"
+  }
+ },
+ {
+  "slug": "galaxy-a37-5g",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي A37 5G",
+  "name_en": "Samsung Galaxy A37 5G",
+  "launch": "",
+  "bs_key": "samsung|galaxy a37 5g|256",
+  "keywords": [
+   "galaxy a37",
+   "جالكسي A37",
+   "جالاكسي A37"
+  ],
+  "specs_source": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376bzavmea/",
+  "specs_source_name": "Samsung (صفحة المنتج الرسمية)",
+  "specs_checked": "2026-12-08",
+  "specs": {
+   "screen": "6.7 بوصة Super AMOLED بدقة FHD+ بمعدل تحديث 120Hz وسطوع حتى 1900 نيت",
+   "chip": "Exynos 1480 (4 نانومتر) مع Xclipse 530",
+   "ram": "6GB أو 8GB (LPDDR5X)",
+   "storage": "128GB أو 256GB",
+   "camera": "50MP رئيسية (Nightography) + 8MP فائقة الاتساع + 5MP ماكرو",
+   "front": "12MP (فيديو 4K)",
+   "battery": "5000 مللي أمبير",
+   "charging": "شحن سريع 45 واط (نحو 60% في 30 دقيقة)",
+   "weight": "196 جرام",
+   "thickness": "7.4 مم",
+   "water": "IP68",
+   "os": "Android مع One UI 8.5 (6 أجيال من تحديثات النظام)"
+  }
+ },
+ {
+  "slug": "oppo-reno-15f-5g",
+  "brand": "OPPO",
+  "name_ar": "أوبو رينو 15F 5G",
+  "name_en": "OPPO Reno15 F 5G",
+  "launch": "",
+  "bs_key": "oppo|15f 5g|256",
+  "keywords": [
+   "reno 15f",
+   "رينو 15F",
+   "reno15 f"
+  ],
+  "specs_source": "https://www.oppo.com/en/smartphones/series-reno/reno15-f/specs/",
+  "specs_source_name": "OPPO (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-08",
+  "specs": {
+   "screen": "6.57 بوصة AMOLED بدقة FHD+ (2372×1080) بمعدل تحديث 120Hz",
+   "chip": "Qualcomm Snapdragon 6 Gen 1",
+   "ram": "8GB أو 12GB (LPDDR4X)",
+   "storage": "128GB أو 256GB أو 512GB (UFS 3.1)",
+   "camera": "50MP رئيسية بمثبت بصري (OIS) + 8MP فائقة الاتساع + 2MP ماكرو",
+   "front": "50MP (بتركيز تلقائي)",
+   "battery": "7000 مللي أمبير",
+   "charging": "شحن سريع 80 واط (SuperVOOC)",
+   "weight": "195 جرام",
+   "thickness": "8.14 مم",
+   "water": "غير مذكور في الصفحة الرسمية",
+   "os": "ColorOS 16"
+  }
+ },
+ {
+  "slug": "galaxy-a57-5g",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي A57 5G",
+  "name_en": "Samsung Galaxy A57 5G",
+  "launch": "",
+  "bs_key": "samsung|galaxy a57 5g|256",
+  "keywords": [
+   "galaxy a57",
+   "جالكسي A57",
+   "جالاكسي A57"
+  ],
+  "specs_source": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbpmea/",
+  "specs_source_name": "Samsung (صفحة المنتج الرسمية)",
+  "specs_checked": "2026-12-08",
+  "specs": {
+   "screen": "6.7 بوصة Super AMOLED Plus بدقة FHD+ بمعدل تحديث 120Hz وسطوع حتى 1900 نيت",
+   "chip": "Exynos 1680 (4 نانومتر) مع Xclipse 550",
+   "ram": "8GB أو 12GB (LPDDR5X)",
+   "storage": "256GB أو 512GB",
+   "camera": "50MP رئيسية بمثبت بصري (OIS) + 12MP فائقة الاتساع (123°) + 5MP ماكرو",
+   "front": "12MP (Super HDR، فيديو 4K)",
+   "battery": "5000 مللي أمبير",
+   "charging": "شحن سريع 45 واط (نحو 60% في 30 دقيقة)",
+   "weight": "179 جرام",
+   "thickness": "6.9 مم",
+   "water": "IP68",
+   "os": "Android مع One UI 8.5 (6 أجيال من تحديثات النظام)"
+  }
+ },
+ {
+  "slug": "honor-600-5g",
+  "brand": "HONOR",
+  "name_ar": "هونر 600 5G",
+  "name_en": "HONOR 600 5G",
+  "launch": "أبريل 2026",
+  "bs_key": "honor|600 5g|256",
+  "keywords": [
+   "honor 600",
+   "هونر 600"
+  ],
+  "specs_source": "https://www.honor.com/global/phones/honor-600/",
+  "specs_source_name": "HONOR (صفحة المنتج ودليل السلسلة الرسمي)",
+  "specs_checked": "2026-12-08",
+  "specs": {
+   "screen": "6.57 بوصة AMOLED بمعدل تحديث 120Hz وسطوع يصل إلى 8000 نيت (ذروة)",
+   "chip": "Qualcomm Snapdragon 7 Gen 4",
+   "ram": "8GB (نسخة المتاجر المصرية)",
+   "storage": "256GB (نسخة المتاجر المصرية)",
+   "camera": "200MP رئيسية بمثبت بصري (OIS، مستشعر 1/1.4 بوصة) + 12MP فائقة الاتساع",
+   "front": "50MP",
+   "battery": "7000 مللي أمبير",
+   "charging": "شحن سريع 80 واط + شحن عكسي 27 واط",
+   "weight": "نحو 185 جرام",
+   "thickness": "7.8 مم",
+   "water": "IP68 + IP69 + IP69K",
+   "os": "MagicOS (الإصدار غير مذكور على الصفحة الرسمية)"
+  }
  }
 ]

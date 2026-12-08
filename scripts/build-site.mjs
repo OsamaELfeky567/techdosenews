@@ -193,7 +193,7 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 const HEADER = `<header class="sb-header"><div class="sb-container">
 <button class="sb-menu-btn" aria-label="القائمة" aria-expanded="false" onclick="var n=document.querySelector('.sb-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
 <div class="sb-logo-wrap" style="margin:0;font-size:inherit;font-weight:inherit"><a href="/" class="sb-logo">TD <span>بالعربي</span></a></div>
-<nav class="sb-nav" aria-label="القائمة الرئيسية"><a href="/">الرئيسية</a><a href="/news/">كل الأخبار</a><a href="/guides/">أدلة</a><a href="/reviews/">مراجعات</a><a href="/prices/">أسعار الموبايلات</a><a href="/free-tools/">أدوات</a>${Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= 5).map(c => `<a href="/category/${c}/">${esc(catLabel(c))}</a>`).join('')}<a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a>${site.social_verified === true ? `<a href="${esc(site.telegram_url)}" class="sb-telegram-btn" target="_blank" rel="noopener">تيليجرام</a>` : ''}</nav>
+<nav class="sb-nav" aria-label="القائمة الرئيسية"><a href="/">الرئيسية</a><a href="/news/">كل الأخبار</a><a href="/guides/">أدلة</a><a href="/reviews/">مراجعات</a><a href="/compare/">مقارنات</a><a href="/prices/">أسعار الموبايلات</a><a href="/free-tools/">أدوات</a>${Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= 5).map(c => `<a href="/category/${c}/">${esc(catLabel(c))}</a>`).join('')}<a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a>${site.social_verified === true ? `<a href="${esc(site.telegram_url)}" class="sb-telegram-btn" target="_blank" rel="noopener">تيليجرام</a>` : ''}</nav>
 <button class="sb-theme-toggle" id="sbThemeToggle" type="button" onclick="tdToggleTheme()" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button>
 </div></header>`;
 const FOOTER = `<footer class="sb-footer"><div class="sb-container">
@@ -347,6 +347,27 @@ bar.addEventListener('click',function(e){if(!a)return;var r=bar.getBoundingClien
 bar.addEventListener('keydown',function(e){if(!a)return;var d=a.duration||total;if(!d)return;if(e.key==='ArrowLeft'){a.currentTime=Math.min(d,a.currentTime+5);}else if(e.key==='ArrowRight'){a.currentTime=Math.max(0,a.currentTime-5);}else if(e.key===' '){e.preventDefault();btn.click();}});
 })();</script>`;
 
+// phone comparisons: any article about a model we cover links to the comparison that includes it
+const PHONE_MODELS = (() => { try { return JSON.parse(fs.readFileSync('data/phones/models.json', 'utf8')); } catch { return []; } })();
+const PHONE_PAIRS = (() => { try { return JSON.parse(fs.readFileSync('data/phones/compare.json', 'utf8')); } catch { return []; } })();
+function cmpBox(a) {
+  if (!PHONE_MODELS.length || !PHONE_PAIRS.length) return '';
+  const hay = [a.title || '', (a.tags || []).join(' '), a.excerpt || '', (a.devices || []).join(' '), (a.products || []).join(' '), strip(a.body || '').slice(0, 4000)].join(' ').toLowerCase();
+  const bySlug = Object.fromEntries(PHONE_MODELS.map(m => [m.slug, m]));
+  const hits = PHONE_MODELS.filter(m => (m.keywords || []).some(k => hay.includes(String(k).toLowerCase())));
+  if (!hits.length) return '';
+  const links = [];
+  for (const h of hits) for (const [x, y] of PHONE_PAIRS) {
+    if (!bySlug[x] || !bySlug[y]) continue;
+    if (x !== h.slug && y !== h.slug) continue;
+    const path = `/compare/${x}-vs-${y}/`;
+    if (links.some(l => l.path === path)) continue;
+    links.push({ path, text: `${bySlug[x].name_ar} ضد ${bySlug[y].name_ar}` });
+  }
+  if (!links.length) return '';
+  return `<div style="margin:22px 0;padding:16px 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2,#f1f5f9)"><b style="display:block;margin-bottom:8px">⚖️ قارن قبل ما تشتري</b>${links.slice(0, 3).map(l => `<a href="${l.path}">${esc(l.text)}: المواصفات والسعر</a>`).join(' · ')} · <a href="/compare/">كل المقارنات</a></div>`;
+}
+
 function articlePage(a) {
   const u = url(a);
   const title = a.title.trim();
@@ -465,6 +486,7 @@ ${variant === 1 ? quickChips : ''}
 <div class="td-ad-d">${adSlot('728x90')}</div>
 <div class="td-ad-m">${adSlot('320x50')}</div>
 <div class="sb-article-body">${bodyWithSlots(a)}</div>
+${cmpBox(a)}
 <div class="td-ad-d">${adSlot('728x90')}</div>
 <div class="td-ad-m">${adSlot('300x250')}</div>
 <div class="td-source"><b>المصدر الأصلي</b><p style="margin:0">نشر الخبر أول مرة على <a href="${esc(a.link)}" rel="noopener nofollow" target="_blank">${esc(a.source)}</a>${a.source_title ? ' — ' + esc(decodeEnt(a.source_title)) : ''}</p><p class="td-ai-note" style="margin:8px 0 0">ننسب كل خبر إلى مصدره، ونضيف عليه قراءة تحريرية بالعربية. ${esc(site.ai_disclosure || '')}</p></div>

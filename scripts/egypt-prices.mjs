@@ -43,6 +43,8 @@ const STORES = {
   elavocatomobile: { name: 'إلافوكاتو موبايل', short: 'إلافوكاتو', url: 'https://elavocatomobile.net', kind: 'retailer' },
   smartkoshk: { name: 'سمارت كوشك', short: 'سمارت كوشك', url: 'https://smartkoshk.com', kind: 'retailer' },
   gadedly: { name: 'جاددلي', short: 'جاددلي', url: 'https://gadedly.com', kind: 'retailer' },
+  ehabgroup: { name: 'إيهاب جروب', short: 'إيهاب جروب', url: 'https://ehabgroup.com', kind: 'retailer' },
+  itoucheg: { name: 'آي تاتش', short: 'آي تاتش', url: 'https://itoucheg.com', kind: 'retailer' },
   samsung: { name: 'سامسونج مصر (الموقع الرسمي)', short: 'سامسونج مصر', url: 'https://www.samsung.com/eg/smartphones/all-smartphones/', kind: 'official' },
 };
 
@@ -414,6 +416,8 @@ async function fetchShopify(id, base, handles) {
 
 // ---------- best sellers: merge each store's own popularity order, then high/low/average across stores ----------
 const BS = 'data/phones/best-sellers.json';
+// best-seller row -> comparison page, written by scripts/phones.mjs --build
+const CMPLINKS = (() => { try { return JSON.parse(fs.readFileSync('data/phones/compare-links.json', 'utf8')); } catch { return {}; } })();
 const WORDMAP = [[/جالاكسي|جلاكسى|جالكسي/g, 'galaxy'], [/آيفون|ايفون|أيفون/g, 'iphone'], [/ريد\s?مي/g, 'redmi'], [/برو\s?ماكس/g, 'pro max'], [/برو/g, 'pro'], [/بلس|بلاس/g, 'plus'], [/الترا|ألترا/g, 'ultra'], [/لايت/g, 'lite'], [/ايدج|إيدج/g, 'edge'], [/فولد/g, 'fold'], [/فليب/g, 'flip'], [/نوت/g, 'note']];
 const COLOR_RE = /(أسود|اسود|ابيض|أبيض|ازرق|أزرق|أخضر|اخضر|بنفسجي|ذهبي|فضي|رمادي|وردي|احمر|أحمر|تيتانيوم|black|white|blue|green|purple|gold|silver|grey|gray|pink|red|titanium|light|dark|midnight|space|starlight|navy|cream|mint)/gi;
 const VENDOR_RE = /\b(samsung|apple|xiaomi|oppo|realme|honor|infinix|tecno|vivo|nokia|motorola|huawei|itel|nothing|hmd|google|oneplus)\b/gi;
@@ -427,7 +431,7 @@ function modelSlug(r) {
   s = s.replace(/[^a-z0-9+ ]+/g, ' ').replace(/\s+/g, ' ').trim();
   return s;
 }
-const EN_JUNK = /\b(scooter|vacuum|fridge|refrigerator|washing machine|air conditioner|microwave|blender|fan|iron|kettle|toaster|headphones?|speaker|soundbar|power ?bank|smart ?watch|tablet|laptop|monitor|printer|camera|lens|drone|router|console|controller|tv|television)\b/i;
+const EN_JUNK = /\b(scooter|vacuum|fridge|refrigerator|washing machine|air conditioner|microwave|blender|fan|iron|kettle|toaster|headphones?|earbuds?|airpods|speaker|soundbar|power ?bank|smart ?watch|watch|band|tablet|ipad|laptop|macbook|magic ?book|imac|mac ?mini|galaxy book|monitor|projector|freestyle|printer|camera|lens|drone|router|console|controller|tv|television|charger|cable|case|cover|protector)\b/i;
 function tidyName(n) {
   return String(n || '')
     .replace(/\b(best price|price in egypt|in egypt|free shipping|original|brand new|new arrival)\b/gi, ' ')
@@ -491,11 +495,11 @@ function buildBestSellers(items, rankLists) {
 const ADAPTERS = [
   ['dream2000', fetchDream2000],
   ['miamicenter', () => fetchWoo('miamicenter', 'https://miamicenters.com')],
-  ['mobilaty', () => fetchWoo('mobilaty', 'https://mobilaty.com')],
   ['elhashimstore', () => fetchWoo('elhashimstore', 'https://elhashimstore.com')],
   ['elavocatomobile', () => fetchWoo('elavocatomobile', 'https://elavocatomobile.net')],
   ['smartkoshk', () => fetchShopify('smartkoshk', 'https://smartkoshk.com', ['latest-smartphones', 'android-phones', 'samsung-phones', 'iphone', 'oppo-smartphones', 'mi-phones'])],
   ['gadedly', () => fetchShopify('gadedly', 'https://gadedly.com', ['android-mobile-phones', 'iphones'])],
+  ['ehabgroup', () => fetchWoo('ehabgroup', 'https://ehabgroup.com')],
 ];
 
 // ---------- validation ----------
@@ -621,7 +625,7 @@ function rowsHtml(items) {
   return items.map(r => {
     const store = STORES[r.store] || { short: r.store };
     return `<tr class="eg-row" data-brand="${esc(r.brand)}" data-q="${esc((r.name_ar + ' ' + (r.name_en || '')).toLowerCase())}">
-<td data-label="الهاتف"><b>${esc(r.name_ar)}</b>${r.name_en && r.name_en !== r.name_ar ? `<span class="eg-en">${esc(r.name_en)}</span>` : ''}</td>
+<td data-label="الهاتف"><b>${esc(r.name_ar)}</b>${r.name_en && r.name_en !== r.name_ar ? `<span class="eg-en">${esc(r.name_en)}</span>` : ''}${CMPLINKS[r.key] ? `<a href="${CMPLINKS[r.key]}" style="display:inline-block;margin-top:4px;font-size:.85rem;font-weight:700;color:#1d4ed8;text-decoration:none">⚖️ قارن مع منافسه</a>` : ''}</td>
 <td data-label="الذاكرة">${r.storage ? esc(cap(r.storage)) : '—'}${r.ram ? `<span class="eg-ram">رام ${esc(cap(r.ram))}</span>` : ''}</td>
 <td data-label="السعر" class="eg-price">${AR(fmt(r.price))} <small>جنيه</small></td>
 <td data-label="المتجر"><a href="${esc(r.url)}" rel="nofollow noopener" target="_blank">${esc(store.short)}</a>${r.held ? ' <span class="eg-held" title="سعر لم يتأكد تحديثه اليوم">مُعلَّق</span>' : ''}</td>
@@ -637,7 +641,7 @@ function jsonLd(items, as_of) {
       '@type': 'Product',
       name: r.name_ar,
       brand: { '@type': 'Brand', name: BRANDS[r.brand]?.en || r.brand },
-      offers: { '@type': 'Offer', price: r.price, priceCurrency: 'EGP', availability: 'https://schema.org/InStock', url: r.url, seller: { '@type': 'Organization', name: (STORES[r.store] || {}).name || r.store } },
+      offers: { '@type': 'Offer', price: r.price, priceCurrency: 'EGP', availability: 'https://schema.org/InStock', url: r.url, },
     },
   }));
   return `<script type="application/ld+json">${JSON.stringify({
@@ -693,7 +697,7 @@ const CSS = `<style>
 
 function bsRows(rows) {
   return rows.map(r => `<tr class="eg-row" data-brand="${esc(r.brand)}" data-q="${esc((r.name_ar + ' ' + (r.name_en || '')).toLowerCase())}">
-<td data-label="الهاتف"><b>${esc(r.name_ar)}</b>${r.name_en && r.name_en !== r.name_ar ? `<span class="eg-en">${esc(r.name_en)}</span>` : ''}</td>
+<td data-label="الهاتف"><b>${esc(r.name_ar)}</b>${r.name_en && r.name_en !== r.name_ar ? `<span class="eg-en">${esc(r.name_en)}</span>` : ''}${CMPLINKS[r.key] ? `<a href="${CMPLINKS[r.key]}" style="display:inline-block;margin-top:4px;font-size:.85rem;font-weight:700;color:#1d4ed8;text-decoration:none">⚖️ قارن مع منافسه</a>` : ''}</td>
 <td data-label="الذاكرة">${r.storage ? esc(cap(r.storage)) : '—'}${r.ram ? `<span class="eg-ram">رام ${esc(cap(r.ram))}</span>` : ''}</td>
 <td data-label="أعلى سعر" class="eg-price">${AR(fmt(r.high))} <small>جنيه</small></td>
 <td data-label="أقل سعر" class="eg-price">${AR(fmt(r.low))} <small>جنيه</small></td>
@@ -836,9 +840,9 @@ function homeBlock(data) {
   const items = Array.isArray(bs.items) ? bs.items : [];
   if (!items.length) return '';
   const pick = items.slice(0, 6);
-  const rows = pick.map(r => `<a class="eg-hr" href="/prices/"><span class="eg-hn">${esc(r.name_ar)}<i>${r.storage ? esc(cap(r.storage)) + ' · ' : ''}متوسط ${AR(fmt(r.avg))} جنيه</i></span><b class="eg-hp">${AR(fmt(r.low))} <small>جنيه</small></b></a>`).join('');
+  const rows = pick.map(r => `<a class="eg-hr" href="${CMPLINKS[r.key] || '/prices/'}"><span class="eg-hn">${esc(r.name_ar)}<i>${r.storage ? esc(cap(r.storage)) + ' · ' : ''}متوسط ${AR(fmt(r.avg))} جنيه${CMPLINKS[r.key] ? ' · ⚖️ قارن' : ''}</i></span><b class="eg-hp">${AR(fmt(r.low))} <small>جنيه</small></b></a>`).join('');
   return `<!--PRICES-HOME-START--><section class="eg-home" id="prices-home" aria-label="أسعار الموبايلات في مصر — الأكثر مبيعًا">
-<div class="eg-home-h"><div><h2>أسعار الموبايلات في مصر — الأكثر مبيعًا</h2><span>أكتر الموبايلات مبيعًا في مصر دلوقتي وأسعارها · محدّثة ${arDate(bs.as_of || data.as_of)} · ${AR(items.length)} موديل</span></div><a href="/prices/">كل الأسعار ←</a></div>
+<div class="eg-home-h"><div><h2>أسعار الموبايلات في مصر — الأكثر مبيعًا</h2><span>أكتر الموبايلات مبيعًا في مصر دلوقتي وأسعارها · محدّثة ${arDate(bs.as_of || data.as_of)} · ${AR(items.length)} موديل</span></div><a href="/compare/" style="margin-inline-end:12px">⚖️ مقارنات الهواتف</a><a href="/prices/">كل الأسعار ←</a></div>
 <div class="eg-hl">${rows}</div>
 </section><!--PRICES-HOME-END-->`;
 }

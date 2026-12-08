@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-08",
- "generated_at": "2026-12-08T10:23:13.759Z",
- "count": 218,
+ "generated_at": "2026-12-08T12:03:24.911Z",
+ "count": 264,
  "items": [
   {
    "key": "samsung|galaxy a17|128",
@@ -368,6 +368,19 @@
    "score": 1
   },
   {
+   "key": "honor|600|",
+   "brand": "honor",
+   "name_ar": "هونر 600",
+   "name_en": "HONOR 600",
+   "ram": null,
+   "storage": null,
+   "high": 31490,
+   "low": 31490,
+   "avg": 31490,
+   "stores": 1,
+   "score": 1
+  },
+  {
    "key": "samsung|galaxy z flip 8 5g|",
    "brand": "samsung",
    "name_ar": "سامسونج جالاكسي Z Flip 8 5G",
@@ -407,6 +420,19 @@
    "score": 0.98
   },
   {
+   "key": "samsung|s25 ultra|",
+   "brand": "samsung",
+   "name_ar": "سامسونج S25 ألترا",
+   "name_en": "Samsung S25 Ultra",
+   "ram": null,
+   "storage": null,
+   "high": 70999,
+   "low": 70999,
+   "avg": 70999,
+   "stores": 1,
+   "score": 0.98
+  },
+  {
    "key": "honor|600|256",
    "brand": "honor",
    "name_ar": "هونر 600",
@@ -416,6 +442,19 @@
    "high": 27200,
    "low": 27200,
    "avg": 27200,
+   "stores": 1,
+   "score": 0.96
+  },
+  {
+   "key": "samsung|a57 5g|",
+   "brand": "samsung",
+   "name_ar": "سامسونج A57 5G",
+   "name_en": "Samsung A57 5G",
+   "ram": null,
+   "storage": null,
+   "high": 34899,
+   "low": 34899,
+   "avg": 34899,
    "stores": 1,
    "score": 0.96
   },
@@ -459,6 +498,19 @@
    "score": 0.94
   },
   {
+   "key": "samsung|a07|",
+   "brand": "samsung",
+   "name_ar": "سامسونج A07",
+   "name_en": "Samsung A07",
+   "ram": null,
+   "storage": null,
+   "high": 12990,
+   "low": 12990,
+   "avg": 12990,
+   "stores": 1,
+   "score": 0.92
+  },
+  {
    "key": "nothing|3a lite|256",
    "brand": "nothing",
    "name_ar": "ناثينج 3a لايت",
@@ -470,58 +522,6 @@
    "avg": 17490,
    "stores": 1,
    "score": 0.92
-  },
-  {
-   "key": "vivo|y11d|128",
-   "brand": "vivo",
-   "name_ar": "فيفو Y11D",
-   "name_en": "vivo Y11D",
-   "ram": 4,
-   "storage": 128,
-   "high": 14590,
-   "low": 12590,
-   "avg": 13590,
-   "stores": 2,
-   "score": 0.9
-  },
-  {
-   "key": "infinix|60 pro plus plus|256",
-   "brand": "infinix",
-   "name_ar": "إنفينكس هوت 60 برو بلس",
-   "name_en": "Infinix Hot 60 Pro Plus",
-   "ram": 8,
-   "storage": 256,
-   "high": 14200,
-   "low": 14200,
-   "avg": 14200,
-   "stores": 1,
-   "score": 0.9
-  },
-  {
-   "key": "samsung|galaxy a17 4g|256",
-   "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A17 4G",
-   "name_en": "Samsung Galaxy A17 4G",
-   "ram": 8,
-   "storage": 256,
-   "high": 16000,
-   "low": 16000,
-   "avg": 16000,
-   "stores": 1,
-   "score": 0.9
-  },
-  {
-   "key": "oneplus|plus turbo 6x|256",
-   "brand": "oneplus",
-   "name_ar": "ون بلس Turbo 6x",
-   "name_en": "OnePlus Plus Turbo 6x",
-   "ram": null,
-   "storage": 256,
-   "high": 18990,
-   "low": 18990,
-   "avg": 18990,
-   "stores": 1,
-   "score": 0.9
   }
  ]
 }

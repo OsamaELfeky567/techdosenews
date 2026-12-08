@@ -1,11 +1,11 @@
 {
- "at": "2026-12-08T10:23:13.759Z",
+ "at": "2026-12-08T12:03:24.911Z",
  "alerts": [],
  "sources": [
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 132,
+   "rows": 135,
    "held": 0
   },
   {
@@ -13,13 +13,6 @@
    "ok": true,
    "rows": 232,
    "held": 0
-  },
-  {
-   "id": "mobilaty",
-   "ok": false,
-   "rows": 0,
-   "carried": true,
-   "error": "no rows"
   },
   {
    "id": "elhashimstore",
@@ -43,6 +36,12 @@
    "id": "gadedly",
    "ok": true,
    "rows": 35,
+   "held": 0
+  },
+  {
+   "id": "ehabgroup",
+   "ok": true,
+   "rows": 60,
    "held": 0
   }
  ]

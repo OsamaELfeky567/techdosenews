@@ -87,19 +87,37 @@ function page({ title, desc, path, body }) {
 }
 const CSS = `<style>.pt{width:100%;border-collapse:collapse;margin:14px 0;font-size:1rem}.pt th,.pt td{border:1px solid #cbd5e1;padding:10px;text-align:right;vertical-align:top}.pt th{background:#0b1530;color:#fff}.pt td:first-child{font-weight:700;background:rgba(14,165,233,.08);width:26%}.pn{font-size:.85rem;color:#64748b;margin:6px 0 18px}.pw{overflow-x:auto}</style>`;
 const SPEC_ROWS = [['screen', 'الشاشة'], ['chip', 'المعالج'], ['ram', 'الرام'], ['storage', 'السعات'], ['camera', 'الكاميرا الخلفية'], ['front', 'الكاميرا الأمامية'], ['battery', 'البطارية'], ['charging', 'الشحن'], ['weight', 'الوزن'], ['thickness', 'السماكة'], ['water', 'مقاومة الماء'], ['os', 'النظام']];
-const priceCell = (p, cc) => !p ? '<span style="color:#64748b">لا توجد بيانات موثوقة حاليًا</span>' : (p.min === p.max ? `${AR(fmt(p.min))} ${CT[cc][1]}` : `يتراوح من ${AR(fmt(p.min))} إلى ${AR(fmt(p.max))} ${CT[cc][1]}`);
+const priceCell = (p, cc) => !p ? '<span style="color:#64748b">لا توجد بيانات موثوقة حاليًا</span>' : (p.min === p.max ? `${AR(fmt(p.min))} ${CT[cc][1]}` : `يتراوح من ${AR(fmt(p.min))} إلى ${AR(fmt(p.max))} ${CT[cc][1]}${p.avg ? ` (المتوسط ${AR(fmt(p.avg))})` : ''}`);
 const ARD = d => { const [y, m, dd] = d.split('-').map(Number); return AR(dd) + ' ' + ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][m - 1] + ' ' + AR(y); };
-const NOTE = d => `<p class="pn">الأسعار من متجر رئيسي في كل بلد، بتاريخ ${ARD(d)}، وهي تتغير حسب السعة واللون والعروض. تحقق من سعر الشراء النهائي قبل الدفع. المواصفات من الصفحة الرسمية للشركة المصنعة وقد تختلف بين الأسواق.</p>`;
+const NOTE = d => `<p class="pn">الأسعار من متاجر رئيسية في كل بلد (في مصر: أعلى وأقل سعر بين المتاجر المصرية ومتوسطهما)، بتاريخ ${ARD(d)}، وهي تتغير حسب السعة واللون والعروض. تحقق من سعر الشراء النهائي قبل الدفع. المواصفات من الصفحة الرسمية للشركة المصنعة وقد تختلف بين الأسواق.</p>`;
+// ---------- best sellers: which models are selling, and which comparison covers them ----------
+const BS = rj('data/phones/best-sellers.json', { as_of: today, items: [] });
+const bsItems = Array.isArray(BS.items) ? BS.items : [];
+const bsIndex = new Map(bsItems.map((r, i) => [r.key, { rank: i + 1, ...r }]));
+const VERDICTS = rj('data/phones/verdicts.json', {});
+const PRICES = rj('data/phones/prices.json', { as_of: today, models: {} });
+const bsFor = m => (m && m.bs_key && bsIndex.get(m.bs_key)) || null;
+// Egypt price: our own store scrape when we have it, otherwise the best-seller row (high/low/average across stores)
+function egPrice(m, prices) {
+  const own = (((prices || {}).models || {})[m.slug] || {}).EG;
+  if (own) return own;
+  const b = bsFor(m);
+  return b ? { currency: 'EGP', min: b.low, max: b.high, avg: b.avg, n: b.stores, date: BS.as_of, source: 'stores' } : null;
+}
+const bsBadge = m => { const b = bsFor(m); return b ? `<p style="margin:0 0 16px;padding:12px 14px;border-radius:12px;background:#fff7ed;border-right:4px solid #f97316;font-size:.95rem">🔥 <b>الأكثر مبيعًا في مصر دلوقتي — رقم ${AR(b.rank)}</b> في ترتيب المتاجر، ومتوسط سعره ${AR(fmt(b.avg))} جنيه. <a href="/prices/">شوف جدول الأسعار كامل</a></p>` : ''; };
 const priceTable = (pr) => `<div class="pw"><table class="pt"><thead><tr><th>البلد</th><th>السعر</th></tr></thead><tbody>${['EG', 'SA', 'AE'].map(cc => `<tr><td>${CT[cc][0]}</td><td>${priceCell(pr?.[cc], cc)}</td></tr>`).join('')}</tbody></table></div>`;
 
 function phonePage(m, prices, related) {
   const pr = prices.models[m.slug] || {};
+  const eg = egPrice(m, prices);
+  const all = { ...pr, ...(eg ? { EG: eg } : {}) };
   const n = m.name_ar;
-  const ranges = ['EG', 'SA', 'AE'].filter(c => pr[c]).map(c => `${CT[c][0]}: ${priceCell(pr[c], c).replace(/<[^>]+>/g, '')}`).join('، ');
+  const ranges = ['EG', 'SA', 'AE'].filter(c => all[c]).map(c => `${CT[c][0]}: ${priceCell(all[c], c).replace(/<[^>]+>/g, '')}`).join('، ');
   const body = `${CSS}<nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/phones/">هواتف ذكية</a> › ${esc(n)}</nav>
 <h1>سعر ومواصفات ${esc(n)} في مصر والسعودية والإمارات</h1>
-<p>${esc(n)} (${esc(m.name_en)}) من ${esc(m.brand)}، أُطلق في ${esc(m.launch)}. ${ranges ? `أسعاره الحالية: ${esc(ranges)}.` : ''}</p>
-<h2>السعر في مصر والسعودية والإمارات</h2>${priceTable(pr)}${NOTE(prices.as_of)}
+${bsBadge(m)}
+<p>${esc(n)} (${esc(m.name_en)}) من ${esc(m.brand)}${m.launch ? `، أُطلق في ${esc(m.launch)}` : ''}. ${ranges ? `أسعاره الحالية: ${esc(ranges)}.` : ''}</p>
+<h2>السعر في مصر والسعودية والإمارات</h2>${priceTable(all)}${NOTE(prices.as_of)}
 <h2>المواصفات</h2><div class="pw"><table class="pt"><tbody>${SPEC_ROWS.map(([k, l]) => `<tr><td>${l}</td><td>${esc(m.specs[k] || '—')}</td></tr>`).join('')}</tbody></table></div>
 <p class="pn">المصدر: <a href="${esc(m.specs_source)}" rel="nofollow noopener" target="_blank">${esc(m.specs_source_name)}</a>، تمت المراجعة ${ARD(m.specs_checked)}.</p>
 ${related.cmp.length ? `<h2>مقارنات</h2><ul>${related.cmp.map(c => `<li><a href="${c.path}">${esc(c.title)}</a></li>`).join('')}</ul>` : ''}
@@ -117,13 +135,18 @@ function verdict(a, b) {
   return out;
 }
 function comparePage(a, b, prices) {
-  const pa = prices.models[a.slug] || {}, pb = prices.models[b.slug] || {};
+  const ea = egPrice(a, prices), eb = egPrice(b, prices);
+  const pa = { ...(prices.models[a.slug] || {}), ...(ea ? { EG: ea } : {}) };
+  const pb = { ...(prices.models[b.slug] || {}), ...(eb ? { EG: eb } : {}) };
   const v = verdict(a, b);
+  const vd = VERDICTS[`${a.slug}-vs-${b.slug}`] || null;
   const path = `/compare/${a.slug}-vs-${b.slug}/`;
   const body = `${CSS}<nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/phones/">هواتف ذكية</a> › <a href="/compare/">مقارنات</a> › مقارنة</nav>
 <h1>مقارنة ${esc(a.name_ar)} مع ${esc(b.name_ar)}: المواصفات والسعر</h1>
 <p>مقارنة بين <a href="/phones/${a.slug}/">${esc(a.name_ar)}</a> و<a href="/phones/${b.slug}/">${esc(b.name_ar)}</a> من حيث الشاشة والمعالج والكاميرا والبطارية والسعر في مصر والسعودية والإمارات. المواصفات من الصفحات الرسمية للشركتين.</p>
+${bsBadge(a)}${bsBadge(b)}
 <h2>جدول المقارنة</h2><div class="pw"><table class="pt"><thead><tr><th></th><th>${esc(a.name_ar)}</th><th>${esc(b.name_ar)}</th></tr></thead><tbody>${SPEC_ROWS.map(([k, l]) => `<tr><td>${l}</td><td>${esc(a.specs[k] || '—')}</td><td>${esc(b.specs[k] || '—')}</td></tr>`).join('')}${['EG', 'SA', 'AE'].map(cc => `<tr><td>السعر في ${CT[cc][0]}</td><td>${priceCell(pa[cc], cc)}</td><td>${priceCell(pb[cc], cc)}</td></tr>`).join('')}</tbody></table></div>${NOTE(prices.as_of)}
+${vd ? `<h2>مين يكسب في إيه؟</h2>${vd.lead ? `<p>${esc(vd.lead)}</p>` : ''}<div class="pw"><table class="pt"><thead><tr><th>الفئة</th><th>الأفضل</th><th>ليه</th></tr></thead><tbody>${vd.rows.map(r => `<tr><td>${esc(r.label)}</td><td><b>${esc(r.winner === 'a' ? a.name_ar : r.winner === 'b' ? b.name_ar : 'متقارب')}</b></td><td>${esc(r.text)}</td></tr>`).join('')}</tbody></table></div><h2>الخلاصة</h2><p>${esc(vd.bottom)}</p>` : ''}
 ${v.length ? `<h2>أبرز الفروق</h2><ul>${v.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 <p class="pn">المصادر: <a href="${esc(a.specs_source)}" rel="nofollow noopener" target="_blank">${esc(a.specs_source_name)}</a> · <a href="${esc(b.specs_source)}" rel="nofollow noopener" target="_blank">${esc(b.specs_source_name)}</a></p>`;
   return { path, title: `مقارنة ${a.name_ar} مع ${b.name_ar}: المواصفات والسعر`, html: page({ title: `مقارنة ${a.name_ar} مع ${b.name_ar}: المواصفات والسعر | TD بالعربي`, desc: `مقارنة ${a.name_en} و${b.name_en}: الشاشة والمعالج والكاميرا والبطارية والسعر في مصر والسعودية والإمارات.`, path, body }) };
@@ -148,19 +171,31 @@ ${cmps.length ? `<h2>مقارنات مباشرة</h2><ul>${cmps.map(c => `<li><a
 }
 
 function hubComparePage(cmps) {
+  const rank = c => Math.min((bsFor(c.a) || {}).rank || 999, (bsFor(c.b) || {}).rank || 999);
+  const sorted = [...cmps].sort((x, y) => rank(x) - rank(y));
+  const row = c => {
+    const ea = egPrice(c.a, PRICES), eb = egPrice(c.b, PRICES);
+    const money = p => p ? `${AR(fmt(p.avg || p.min))} جنيه` : '<span style="color:#64748b">لا يوجد سعر</span>';
+    const b1 = bsFor(c.a), b2 = bsFor(c.b);
+    const tag = (m, b) => b ? `${esc(m.name_ar)} <span style="font-size:.8rem;color:#c2410c;font-weight:700">(الأكثر مبيعًا #${AR(b.rank)})</span>` : esc(m.name_ar);
+    return `<tr><td><a href="${c.path}"><strong>${tag(c.a, b1)}</strong> ضد <strong>${tag(c.b, b2)}</strong></a></td><td>${esc(money(ea))} / ${esc(money(eb))}</td></tr>`;
+  };
   const body = `${CSS}<nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/phones/">هواتف ذكية</a> › مقارنات</nav>
-<h1>مقارنات الهواتف: المواصفات والسعر</h1>
-<p>مقارنات مباشرة بين هاتفين في الشاشة والمعالج والكاميرا والبطارية والسعر، بمواصفات من الصفحات الرسمية للشركات المصنعة.</p>
-<ul>${cmps.map(c => `<li><a href="${c.path}">${esc(c.title)}</a></li>`).join('')}</ul>`;
-  return page({ title: 'مقارنات الهواتف: المواصفات والسعر | TD بالعربي', desc: 'مقارنات بين الهواتف الذكية في المواصفات والسعر في مصر والسعودية والإمارات.', path: '/compare/', body });
+<h1>مقارنات الهواتف: المواصفات والسعر في مصر</h1>
+<p>كل مقارنة هنا بين هاتفين <b>من شركتين مختلفتين</b> في نفس الفئة السعرية، والاختيار بيبدأ من قايمة <a href="/prices/">الأكثر مبيعًا في مصر</a>: بناخد الموبايلات اللي الناس بتشتريها فعلًا ونقارن كل واحد بأقرب منافس ليه. المواصفات من الصفحات الرسمية للشركات المصنعة، والأسعار من المتاجر المصرية.</p>
+<p>في كل صفحة هتلاقي جدول مواصفات كامل، و<b>مين يكسب في إيه</b> (الشاشة، الكاميرا، الأداء، البطارية، المتانة، السعر)، وخلاصة تقولك تختار مين على حسب أولويتك.</p>
+<div class="pw"><table class="pt"><thead><tr><th>المقارنة</th><th>متوسط السعر في مصر</th></tr></thead><tbody>${sorted.map(row).join('')}</tbody></table></div>
+<p class="pn">ترتيب «الأكثر مبيعًا» محسوب من ترتيب الشعبية في المتاجر المصرية، ومتوسط السعر = متوسط أعلى وأقل سعر للموديل بين المتاجر يوم التحديث. الأسعار بتتغير باستمرار — راجع السعر النهائي وقت الشراء.</p>
+<ul><li><a href="/prices/">أسعار الموبايلات في مصر — الأكثر مبيعًا</a></li><li><a href="/phones/">دليل الهواتف: المواصفات والأسعار</a></li></ul>`;
+  return page({ title: 'مقارنات الهواتف: المواصفات والسعر | TD بالعربي', desc: 'مقارنات بين الهواتف الأكثر مبيعًا في مصر وأقرب منافس لكل واحد: الشاشة والمعالج والكاميرا والبطارية والسعر.', path: '/compare/', body });
 }
 
 function build() {
-  const prices = rj('data/phones/prices.json', { as_of: today, models: {} });
+  const prices = PRICES;
   const bySlug = Object.fromEntries(models.map(m => [m.slug, m]));
   const pairs = rj('data/phones/compare.json', []);
   const list = rj('data/articles/list.json', []); const arts = Array.isArray(list) ? list : (list.articles || []);
-  const cmps = pairs.filter(([x, y]) => bySlug[x] && bySlug[y]).map(([x, y]) => comparePage(bySlug[x], bySlug[y], prices));
+  const cmps = pairs.filter(([x, y]) => bySlug[x] && bySlug[y]).map(([x, y]) => ({ ...comparePage(bySlug[x], bySlug[y], prices), a: bySlug[x], b: bySlug[y] }));
   const urls = [];
   for (const m of models) {
     const cm = cmps.filter(c => c.path.includes(m.slug)).map(c => ({ path: c.path, title: c.title }));
@@ -175,6 +210,10 @@ function build() {
   fs.mkdirSync('compare', { recursive: true });
   fs.writeFileSync('compare/index.html', hubComparePage(cmps)); urls.push('/compare/');
   fs.writeFileSync('data/phones/pages.json', JSON.stringify(urls, null, 1) + '\n');
+  // which best-seller row links to which comparison, for the /prices/ table
+  const links = {};
+  for (const c of cmps) { if (c.a.bs_key) links[c.a.bs_key] = c.path; if (c.b.bs_key) links[c.b.bs_key] = c.path; }
+  fs.writeFileSync('data/phones/compare-links.json', JSON.stringify(links, null, 1) + '\n');
   console.log('built', urls.join(' '));
 }
 if (process.argv.includes('--prices')) await prices();

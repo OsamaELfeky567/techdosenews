@@ -37,6 +37,7 @@ async function get(u, tries = 3) {
 // ---------- stores ----------
 const STORES = {
   dream2000: { name: 'دريم 2000', short: 'دريم 2000', url: 'https://dream2000.com', kind: 'retailer' },
+  miamicenter: { name: 'ميامي سنتر', short: 'ميامي سنتر', url: 'https://miamicenters.com', kind: 'retailer' },
   samsung: { name: 'سامسونج مصر (الموقع الرسمي)', short: 'سامسونج مصر', url: 'https://www.samsung.com/eg/smartphones/all-smartphones/', kind: 'official' },
 };
 
@@ -192,7 +193,7 @@ function parseOptions(v) {
 async function fetchDream2000() {
   const rows = [];
   for (let page = 1; page <= 6; page++) {
-    const j = JSON.parse(await get(`https://dream2000.com/collections/mobiles/products.json?limit=250&page=${page}`));
+    const j = JSON.parse(await get(`https://dream2000.com/collections/mobiles/products.json?limit=250&page=${page}&sort_by=best-selling`));
     const ps = j.products || [];
     for (const p of ps) {
       const title = String(p.title || '');
@@ -301,9 +302,100 @@ function dropUntagged(rows) {
   return out;
 }
 
+
+// ---------- source: Miami Center (WooCommerce Store API, popularity order) ----------
+const EN_NOT_PHONE = /(case|cover|charger|cable|earbuds|headphone|watch|tablet|power\s?bank|battery|holder|screen protector|protector|adapter|memory card|keyboard|mouse|speaker|tv|monitor|laptop)/i;
+async function fetchMiamiCenter() {
+  const rows = [];
+  for (let page = 1; page <= 6; page++) {
+    const j = JSON.parse(await get(`https://miamicenters.com/wp-json/wc/store/v1/products?per_page=100&page=${page}&orderby=popularity&order=desc`));
+    const ps = Array.isArray(j) ? j : [];
+    if (!ps.length) break;
+    for (const p of ps) {
+      const raw = String(p.name || '');
+      if (EN_NOT_PHONE.test(raw) || NOT_PHONE.test(raw)) continue;
+      const brand = brandKeyOf(raw);
+      if (!brand) continue;
+      const minor = Number(p.prices && p.prices.currency_minor_unit);
+      const price = Math.round(parseFloat((p.prices && p.prices.price) || '0') / Math.pow(10, Number.isFinite(minor) ? minor : 0));
+      if (!(price >= 1500) || price > 1000000) continue;
+      const caps = takeCaps(raw);
+      let cleaned = spell(cleanTitle(raw)).replace(/\s+/g, ' ').trim();
+      if (!cleaned) continue;
+      const bw = BRANDS[brand].ar;
+      if (!cleaned.startsWith(bw)) cleaned = `${bw} ${cleaned}`;
+      rows.push({
+        key: `miamicenter|${brand}|${cleaned}|${caps.ram || ''}|${caps.storage || ''}`,
+        store: 'miamicenter', brand,
+        name_ar: cleaned, name_en: englishName(cleaned, BRANDS[brand].en),
+        ram: caps.ram, storage: caps.storage, price,
+        url: p.permalink || 'https://miamicenters.com/', date: today,
+      });
+    }
+    if (ps.length < 100) break;
+    await sleep(700);
+  }
+  const merged = new Map();
+  for (const r of rows) { const prev = merged.get(r.key); if (!prev || r.price < prev.price) merged.set(r.key, r); }
+  return [...merged.values()];
+}
+
+// ---------- best sellers: merge each store's own popularity order, then high/low/average across stores ----------
+const BS = 'data/phones/best-sellers.json';
+const WORDMAP = [[/جالاكسي|جلاكسى|جالكسي/g, 'galaxy'], [/آيفون|ايفون|أيفون/g, 'iphone'], [/ريد\s?مي/g, 'redmi'], [/برو\s?ماكس/g, 'pro max'], [/برو/g, 'pro'], [/بلس|بلاس/g, 'plus'], [/الترا|ألترا/g, 'ultra'], [/لايت/g, 'lite'], [/ايدج|إيدج/g, 'edge'], [/فولد/g, 'fold'], [/فليب/g, 'flip'], [/نوت/g, 'note']];
+const COLOR_RE = /(أسود|اسود|ابيض|أبيض|ازرق|أزرق|أخضر|اخضر|بنفسجي|ذهبي|فضي|رمادي|وردي|احمر|أحمر|تيتانيوم|black|white|blue|green|purple|gold|silver|grey|gray|pink|red|titanium|light|dark|midnight|space|starlight|navy|cream|mint)/gi;
+const VENDOR_RE = /\b(samsung|apple|xiaomi|oppo|realme|honor|infinix|tecno|vivo|nokia|motorola|huawei|itel|nothing|hmd|google|oneplus)\b/gi;
+function modelSlug(r) {
+  let s = ' ' + String(r.name_ar || '').toLowerCase() + ' ';
+  for (const [re, to] of WORDMAP) s = s.replace(re, to);
+  s = s.replace(/[\u0600-\u06ff]+/g, ' ');          // leftover Arabic is brand or filler
+  s = s.replace(VENDOR_RE, ' ').replace(COLOR_RE, ' ');
+  s = s.replace(/\b\d+\s*(gb|tb)\b/g, ' ').replace(/\b\d+\s*\/\s*\d+\b/g, ' ');
+  s = s.replace(/[^a-z0-9+ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return s;
+}
+const modelKey = r => `${r.brand}|${modelSlug(r)}|${r.storage || ''}|${r.ram || ''}`;
+
+function buildBestSellers(items, rankLists) {
+  const byModel = new Map();
+  for (const r of items) {
+    const mk = modelKey(r);
+    if (!byModel.has(mk)) byModel.set(mk, []);
+    byModel.get(mk).push(r);
+  }
+  const byStoreKey = new Map(items.map(r => [r.key, r]));
+  const score = new Map();
+  for (const [, keys] of rankLists) {
+    keys.forEach((k, i) => {
+      const r = byStoreKey.get(k); if (!r) return;
+      const w = Math.max(0, 50 - i) / 50;            // only the store's top 50 count towards "best seller"
+      if (w <= 0) return;
+      const mk = modelKey(r);
+      score.set(mk, (score.get(mk) || 0) + w);
+    });
+  }
+  const rows = [];
+  for (const [mk, sc] of score) {
+    const prices = byModel.get(mk) || [];
+    if (!prices.length) continue;
+    const vals = prices.map(p => p.price);
+    const high = Math.max(...vals), low = Math.min(...vals);
+    const rep = prices.find(p => p.price === low) || prices[0];
+    rows.push({
+      key: mk, brand: rep.brand, name_ar: rep.name_ar, name_en: rep.name_en,
+      ram: rep.ram, storage: rep.storage,
+      high, low, avg: Math.round((high + low) / 2),
+      stores: new Set(prices.map(p => p.store)).size,
+      score: Math.round(sc * 100) / 100,
+    });
+  }
+  rows.sort((a, b) => b.score - a.score || b.stores - a.stores || a.low - b.low);
+  return { as_of: today, generated_at: nowIso, count: rows.length, items: rows.slice(0, 40) };
+}
+
 const ADAPTERS = [
   ['dream2000', fetchDream2000],
-  ['samsung', fetchSamsung],
+  ['miamicenter', fetchMiamiCenter],
 ];
 
 // ---------- validation ----------
@@ -335,6 +427,7 @@ async function fetchAll() {
   const items = [];
   const alerts = [];
   const sourceState = [];
+  const rankLists = new Map();
   let live = 0;
 
   for (const [id, fn] of ADAPTERS) {
@@ -353,6 +446,7 @@ async function fetchAll() {
       console.error(`[prices] source ${id} FAILED: ${err || 'no rows'} (carried ${carry.length} previous rows)`);
       continue;
     }
+    rankLists.set(id, rows.map(r => r.key));   // the adapter returns rows in the store's own popularity order
     const { rows: checked, alerts: a } = validate(rows, prevItems);
     alerts.push(...a);
     items.push(...checked);
@@ -385,6 +479,10 @@ async function fetchAll() {
   };
   fs.mkdirSync(path.dirname(DATA), { recursive: true });
   fs.writeFileSync(DATA, JSON.stringify(out, null, 1) + '\n');
+
+  const bs = buildBestSellers(items, rankLists);
+  if (bs.items.length) fs.writeFileSync(BS, JSON.stringify(bs, null, 1) + '\n');
+  console.log(`[prices] best sellers: ${bs.items.length} models from ${rankLists.size} ranking source(s)`);
 
   // history: last 90 observations per key, so a 30% move can be checked against yesterday too
   const hist = rj(HIST, {});
@@ -487,6 +585,30 @@ const CSS = `<style>
 [data-theme=dark] .eg-brand-h{color:#ececef}
 </style>`;
 
+
+function bsRows(rows) {
+  return rows.map(r => `<tr class="eg-row" data-brand="${esc(r.brand)}" data-q="${esc((r.name_ar + ' ' + (r.name_en || '')).toLowerCase())}">
+<td data-label="الهاتف"><b>${esc(r.name_ar)}</b>${r.name_en && r.name_en !== r.name_ar ? `<span class="eg-en">${esc(r.name_en)}</span>` : ''}</td>
+<td data-label="الذاكرة">${r.storage ? esc(cap(r.storage)) : '—'}${r.ram ? `<span class="eg-ram">رام ${esc(cap(r.ram))}</span>` : ''}</td>
+<td data-label="أعلى سعر" class="eg-price">${AR(fmt(r.high))} <small>جنيه</small></td>
+<td data-label="أقل سعر" class="eg-price">${AR(fmt(r.low))} <small>جنيه</small></td>
+<td data-label="المتوسط" class="eg-price"><b>${AR(fmt(r.avg))}</b> <small>جنيه</small></td></tr>`).join('');
+}
+
+function jsonLdBest(bs) {
+  const list = (bs.items || []).slice(0, 30).map((r, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Product',
+      name: r.name_en || r.name_ar,
+      url: `${BASE}/prices/`,
+      offers: { '@type': 'AggregateOffer', lowPrice: r.low, highPrice: r.high, priceCurrency: 'EGP', offerCount: r.stores || 1 },
+    },
+  }));
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'أسعار الموبايلات في مصر', itemListElement: list })}</script>`;
+}
+
 function buildPage(data, articles) {
   const items = data.items || [];
   const byBrand = new Map();
@@ -498,8 +620,10 @@ function buildPage(data, articles) {
   const chips = `<button class="eg-chip" aria-pressed="true" data-brand="">الكل (${AR(items.length)})</button>` +
     brands.map(b => `<button class="eg-chip" aria-pressed="false" data-brand="${esc(b)}">${esc(BRANDS[b]?.ar || b)} (${AR(byBrand.get(b).length)})</button>`).join('');
 
-  const sections = brands.map(b => `<h2 class="eg-brand-h" data-brand="${esc(b)}">موبايلات ${esc(BRANDS[b]?.ar || b)}</h2>
-<div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>السعر</th><th>المتجر</th><th>آخر تحديث</th></tr></thead><tbody>${rowsHtml(byBrand.get(b))}</tbody></table></div>`).join('');
+  const bs = rj(BS, { as_of: today, items: [] });
+  const bsItems = Array.isArray(bs.items) ? bs.items : [];
+  const sections = `<h2 class="eg-brand-h" data-brand="">الأكثر مبيعًا</h2>
+<div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>أعلى سعر</th><th>أقل سعر</th><th>المتوسط</th></tr></thead><tbody>${bsRows(bsItems)}</tbody></table></div>`;
 
   const storeList = (data.sources || []).map(s => `${esc((STORES[s.id] || {}).name || s.id)}`).filter(Boolean).join(' · ');
   const phoneNews = articles.filter(a => a.category === 'phones').slice(0, 6);
@@ -508,21 +632,21 @@ function buildPage(data, articles) {
 <div class="eg-wrap">
 <nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/category/phones/">هواتف ذكية</a> › أسعار الموبايلات</nav>
 <h1>أسعار الموبايلات في مصر</h1>
-<p>جدول أسعار الموبايلات المتاحة في مصر، محدّث تلقائيًا كل يوم من متاجر رسمية وموثوقة. آخر تحديث: <b>${arDate(data.as_of)}</b> — ${AR(items.length)} سعرًا لـ ${AR(brands.length)} ماركة.</p>
-<p class="eg-note">الأسعار كما هي معلنة في المتجر في يوم التحديث، وقد تختلف حسب اللون والسعة والعروض والتقسيط. السعر النهائي هو ما يظهر في صفحة الشراء. أي موبايل لا يوجد له سعر معلن في المصادر لا يظهر في الجدول.</p>
+<p>أكثر الموبايلات مبيعًا في مصر، بأسعارها من أكبر المتاجر، محدّثة تلقائيًا كل يوم. آخر تحديث: <b>${arDate(bs.as_of || data.as_of)}</b> — ${AR(bsItems.length)} موديل.</p>
+<p class="eg-note">الأسعار بتتغير باستمرار، واللي في الجدول هو اللي كان معلن يوم التحديث. أعلى سعر وأقل سعر هما أعلى وأقل سعر للموديل بين المتاجر، والمتوسط هو متوسط الاتنين. السعر بيختلف حسب اللون والسعة والعروض والتقسيط، والسعر النهائي هو اللي يظهر وقت الشراء.</p>
 <div class="eg-top">${chips}</div>
 <div class="eg-top"><input class="eg-search" id="egSearch" type="search" placeholder="ابحث عن موديل (مثال: آيفون 17، ريدمي، A37)" aria-label="بحث في الأسعار"><span class="eg-count" id="egCount"></span></div>
 <div id="egList">${sections}</div>
 <p class="eg-note" id="egEmpty" style="display:none">لا يوجد موديل مطابق. جرّب كلمة أخرى أو اضغط «الكل».</p>
 <h2>إزاي بنحدّث الأسعار؟</h2>
-<p class="eg-note">نقرأ السعر المعلن مباشرة من صفحة المنتج في كل متجر مرة واحدة يوميًا (${esc(storeList)}). لو تغيّر سعر بأكثر من ٣٠٪ في يوم واحد، منعرضهوش ومنحتفظ بالسعر السابق لحد ما يتأكد، لأن ده غالبًا خطأ في السعر أو عرض مؤقت. لو السحب فشل بالكامل، الصفحة تفضل زي ما هي بآخر أسعار صحيحة.</p>
+<p class="eg-note">بنقرأ السعر المعلن لكل موبايل من أكبر المتاجر المصرية مرة واحدة كل يوم، وبنجمع ترتيب «الأكثر مبيعًا» من كل متجر في ترتيب واحد. لو سعر اتغيّر بأكثر من ٣٠٪ في يوم، منعرضهوش ومنحتفظ بالسعر السابق لحد ما يتأكد. ولو السحب فشل بالكامل، الصفحة تفضل زي ما هي بآخر أسعار صحيحة.</p>
 <h2>أسعار ومواصفات بالتفصيل</h2>
 <p class="eg-note">لكل موبايل صفحة فيها المواصفات الكاملة من الموقع الرسمي للشركة المصنعة، ومقارنات مباشرة بين الموديلات المتقاربة.</p>
 <ul><li><a href="/phones/">دليل الهواتف: الأسعار والمواصفات</a></li><li><a href="/compare/">مقارنات بين الهواتف</a></li><li><a href="/category/phones/">كل أخبار الهواتف</a></li></ul>
 ${phoneNews.length ? `<h2>آخر أخبار الموبايلات</h2><ul>${phoneNews.map(a => `<li><a href="${esc(a.path)}">${esc(a.title)}</a></li>`).join('')}</ul>` : ''}
 <div style="margin:26px 0;padding:18px;border-radius:12px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;text-align:center"><b style="font-size:1.1rem">📲 عايز تعرف السعر أول ما يتغير؟</b><br><span style="font-size:.92rem;opacity:.92">كل أخبار الموبايلات والأسعار في قناة واحدة.</span><br><a href="https://t.me/TDArabi_News" target="_blank" rel="noopener" style="display:inline-block;background:#fff;color:#1d4ed8;font-weight:800;padding:10px 26px;border-radius:8px;margin-top:8px">انضم للقناة مجانًا</a></div>
 </div>
-${jsonLd(items, data.as_of)}
+${jsonLdBest(bs)}
 <script>
 (function(){
  var rows=[].slice.call(document.querySelectorAll('.eg-row')),heads=[].slice.call(document.querySelectorAll('.eg-brand-h'));
@@ -556,7 +680,7 @@ ${jsonLd(items, data.as_of)}
   const headPart = shell.slice(0, shell.indexOf('<main'));
   const footPart = shell.slice(shell.indexOf('<footer'));
   const title = `أسعار الموبايلات في مصر ${new Date(data.as_of).getFullYear()} — محدّثة يوميًا | TD بالعربي`;
-  const desc = `أسعار ${items.length} موبايل في مصر محدّثة يوميًا من متاجر رسمية: ${brands.slice(0, 6).map(b => BRANDS[b]?.ar || b).join('، ')}. سعر كل سعة ومتجر وتاريخ التحديث.`;
+  const desc = `أكثر الموبايلات مبيعًا في مصر وأسعارها، محدّثة يوميًا: أعلى سعر وأقل سعر والمتوسط لكل موديل (${brands.slice(0, 5).map(b => BRANDS[b]?.ar || b).join('، ')}).`;
   let h = headPart
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(desc)}">`)
@@ -603,27 +727,13 @@ const HOME_CSS = `<style>
 </style>`;
 
 function homeBlock(data) {
-  const items = data.items || [];
-  // most-searched families first, then the cheapest of each remaining brand, so the block never shows only budget phones
-  const POP = [/آيفون 1[5-8]/, /جالاكسي S2[5-6]/, /جالاكسي A[0-9]{2}/, /ريديمي نوت/, /رينو/, /هوت 7/];
-  const used = new Set();
-  const pick = [];
-  for (const re of POP) {
-    const hit = items.filter(r => re.test(r.name_ar) && !used.has(r.key)).sort((a, b) => a.price - b.price)[0];
-    if (hit) { pick.push(hit); used.add(hit.key); }
-    if (pick.length >= 6) break;
-  }
-  if (pick.length < 6) {
-    for (const b of [...new Set(items.map(r => r.brand))].sort((a, b) => brandRank(a) - brandRank(b))) {
-      if (pick.length >= 6) break;
-      if (pick.some(r => r.brand === b)) continue;
-      const hit = items.filter(r => r.brand === b && !used.has(r.key)).sort((a, b) => a.price - b.price)[0];
-      if (hit) { pick.push(hit); used.add(hit.key); }
-    }
-  }
-  const rows = pick.map(r => `<a class="eg-hr" href="/prices/"><span class="eg-hn">${esc(r.name_ar)}<i>${r.storage ? esc(cap(r.storage)) + ' · ' : ''}${esc((STORES[r.store] || {}).short || r.store)}</i></span><b class="eg-hp">${AR(fmt(r.price))} <small>جنيه</small></b></a>`).join('');
+  const bs = rj(BS, { as_of: today, items: [] });
+  const items = Array.isArray(bs.items) ? bs.items : [];
+  if (!items.length) return '';
+  const pick = items.slice(0, 6);
+  const rows = pick.map(r => `<a class="eg-hr" href="/prices/"><span class="eg-hn">${esc(r.name_ar)}<i>${r.storage ? esc(cap(r.storage)) + ' · ' : ''}متوسط ${AR(fmt(r.avg))} جنيه</i></span><b class="eg-hp">${AR(fmt(r.low))} <small>جنيه</small></b></a>`).join('');
   return `<!--PRICES-HOME-START--><section class="eg-home" id="prices-home" aria-label="أسعار الموبايلات في مصر">
-<div class="eg-home-h"><div><h2>أسعار الموبايلات في مصر</h2><span>محدّثة ${arDate(data.as_of)} · ${AR((data.items || []).length)} سعرًا لـ ${AR([...new Set(items.map(r => r.brand))].length)} ماركة</span></div><a href="/prices/">كل الأسعار ←</a></div>
+<div class="eg-home-h"><div><h2>أسعار الموبايلات في مصر</h2><span>محدّثة ${arDate(bs.as_of || data.as_of)} · ${AR(items.length)} موديل من الأكثر مبيعًا</span></div><a href="/prices/">كل الأسعار ←</a></div>
 <div class="eg-hl">${rows}</div>
 </section><!--PRICES-HOME-END-->`;
 }

@@ -66,7 +66,29 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm i --no-save @google/genai@latest
-          node scripts/tts-article.mjs --limit 1
+          # Daily narration budget: 6 articles per Pacific day (the Gemini free quota resets at
+          # midnight Pacific). GitHub's scheduler does not fire in this repo, so the backlog
+          # top-up rides on this pipeline instead of a cron. The ledger is index.json itself:
+          # every narrated article carries audio.at, and one article = one TTS request.
+          DAY_START=$(python3 - <<'PY'
+          import datetime
+          from zoneinfo import ZoneInfo
+          n = datetime.datetime.now(ZoneInfo('America/Los_Angeles'))
+          print(n.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+          PY
+          )
+          USED=$(python3 - "$DAY_START" <<'PY'
+          import json, sys
+          start = sys.argv[1]
+          d = json.load(open('data/articles/index.json'))
+          print(sum(1 for a in d if str((a.get('audio') or {}).get('at') or '') >= start))
+          PY
+          )
+          LIMIT=$(( 6 - USED ))
+          if [ "$LIMIT" -gt 3 ]; then LIMIT=3; fi
+          echo "narration budget: used $USED of 6 since $DAY_START; this run narrates up to $LIMIT"
+          if [ "$LIMIT" -le 0 ]; then echo "daily narration budget already used - nothing to narrate"; exit 0; fi
+          node scripts/tts-article.mjs --limit "$LIMIT"
 
       - name: Install ImageMagick before the build (og cards and Discover images are rendered with it)
         if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''

@@ -1,6 +1,9 @@
 name: Phone prices and pages
 on:
   schedule:
+    # Two daily crons: GitHub delays scheduled runs by hours on a busy queue, so the
+    # early one usually lands in the Cairo morning and the later one is the backstop.
+    - cron: '17 0 * * *'
     - cron: '17 4 * * *'
   workflow_dispatch:
 permissions:

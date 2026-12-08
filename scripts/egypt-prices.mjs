@@ -6,7 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const UA = 'Mozilla/5.0 (compatible; TDArabi Bot/2.0; +https://td-arabi.com)';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const BASE = 'https://td-arabi.com';
 const DATA = 'data/phones/egypt-prices.json';
 const HIST = 'data/phones/egypt-prices-history.json';
@@ -38,6 +38,8 @@ async function get(u, tries = 3) {
 const STORES = {
   dream2000: { name: 'دريم 2000', short: 'دريم 2000', url: 'https://dream2000.com', kind: 'retailer' },
   miamicenter: { name: 'ميامي سنتر', short: 'ميامي سنتر', url: 'https://miamicenters.com', kind: 'retailer' },
+  mobilaty: { name: 'موبيلاتي', short: 'موبيلاتي', url: 'https://mobilaty.com', kind: 'retailer' },
+  elhashimstore: { name: 'الهاشم ستور', short: 'الهاشم ستور', url: 'https://elhashimstore.com', kind: 'retailer' },
   samsung: { name: 'سامسونج مصر (الموقع الرسمي)', short: 'سامسونج مصر', url: 'https://www.samsung.com/eg/smartphones/all-smartphones/', kind: 'official' },
 };
 
@@ -304,15 +306,15 @@ function dropUntagged(rows) {
 
 
 // ---------- source: Miami Center (WooCommerce Store API, popularity order) ----------
-const EN_NOT_PHONE = /(case|cover|charger|cable|earbuds|headphone|watch|tablet|power\s?bank|battery|holder|screen protector|protector|adapter|memory card|keyboard|mouse|speaker|tv|monitor|laptop)/i;
-async function fetchMiamiCenter() {
+const EN_NOT_PHONE = /(case|cover|charger|cable|earbuds|earpods|airpods|pods|pencil|buds|headphone|watch|band|tag|tablet|ipad|power\s?bank|battery|holder|screen protector|protector|tempered|glass|adapter|memory card|keyboard|mouse|speaker|tv|monitor|laptop|stylus|sim card|selfie stick|tripod)/i;
+async function fetchWoo(id, base) {
   const rows = [];
   for (let page = 1; page <= 6; page++) {
-    const j = JSON.parse(await get(`https://miamicenters.com/wp-json/wc/store/v1/products?per_page=100&page=${page}&orderby=popularity&order=desc`));
+    const j = JSON.parse(await get(`${base}/wp-json/wc/store/v1/products?per_page=100&page=${page}&orderby=popularity&order=desc`));
     const ps = Array.isArray(j) ? j : [];
     if (!ps.length) break;
     for (const p of ps) {
-      const raw = String(p.name || '');
+      const raw = String(p.name || '').replace(/&#8211;|&#8212;/g, '-').replace(/&amp;/g, '&').replace(/&#\d+;/g, ' ');
       if (EN_NOT_PHONE.test(raw) || NOT_PHONE.test(raw)) continue;
       const brand = brandKeyOf(raw);
       if (!brand) continue;
@@ -320,16 +322,25 @@ async function fetchMiamiCenter() {
       const price = Math.round(parseFloat((p.prices && p.prices.price) || '0') / Math.pow(10, Number.isFinite(minor) ? minor : 0));
       if (!(price >= 1500) || price > 1000000) continue;
       const caps = takeCaps(raw);
+      if (!/\d/.test(raw)) continue;                                  // a phone name always carries a model number
       let cleaned = spell(cleanTitle(raw)).replace(/\s+/g, ' ').trim();
       if (!cleaned) continue;
+      if (!caps.storage) {
+        // a standalone 32/64/128/256/512/1024 in the title is the capacity ("Galaxy A17 128 Light Blue")
+        const m = raw.match(/(?:^|[^a-z0-9])(32|64|128|256|512|1024)(?![a-z0-9])/i);
+        if (m) {
+          caps.storage = parseInt(m[1], 10);
+          cleaned = cleaned.replace(new RegExp('(^|\\s)' + m[1] + '(?=\\s|$)'), ' ').replace(/\s+/g, ' ').trim();
+        }
+      }
       const bw = BRANDS[brand].ar;
       if (!cleaned.startsWith(bw)) cleaned = `${bw} ${cleaned}`;
       rows.push({
-        key: `miamicenter|${brand}|${cleaned}|${caps.ram || ''}|${caps.storage || ''}`,
-        store: 'miamicenter', brand,
+        key: `${id}|${brand}|${cleaned}|${caps.ram || ''}|${caps.storage || ''}`,
+        store: id, brand,
         name_ar: cleaned, name_en: englishName(cleaned, BRANDS[brand].en),
         ram: caps.ram, storage: caps.storage, price,
-        url: p.permalink || 'https://miamicenters.com/', date: today,
+        url: p.permalink || base + '/', date: today,
       });
     }
     if (ps.length < 100) break;
@@ -351,10 +362,11 @@ function modelSlug(r) {
   s = s.replace(/[\u0600-\u06ff]+/g, ' ');          // leftover Arabic is brand or filler
   s = s.replace(VENDOR_RE, ' ').replace(COLOR_RE, ' ');
   s = s.replace(/\b\d+\s*(gb|tb)\b/g, ' ').replace(/\b\d+\s*\/\s*\d+\b/g, ' ');
+  s = s.replace(/\b(32|64|128|256|512|1024)\b/g, ' ');          // a bare capacity is not part of the model name
   s = s.replace(/[^a-z0-9+ ]+/g, ' ').replace(/\s+/g, ' ').trim();
   return s;
 }
-const modelKey = r => `${r.brand}|${modelSlug(r)}|${r.storage || ''}|${r.ram || ''}`;
+const modelKey = r => `${r.brand}|${modelSlug(r)}|${r.storage || ''}`;
 
 function buildBestSellers(items, rankLists) {
   const byModel = new Map();
@@ -395,7 +407,9 @@ function buildBestSellers(items, rankLists) {
 
 const ADAPTERS = [
   ['dream2000', fetchDream2000],
-  ['miamicenter', fetchMiamiCenter],
+  ['miamicenter', () => fetchWoo('miamicenter', 'https://miamicenters.com')],
+  ['mobilaty', () => fetchWoo('mobilaty', 'https://mobilaty.com')],
+  ['elhashimstore', () => fetchWoo('elhashimstore', 'https://elhashimstore.com')],
 ];
 
 // ---------- validation ----------

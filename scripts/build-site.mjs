@@ -9,6 +9,7 @@ import fs from 'fs';
 import crypto from 'node:crypto';
 import path from 'path';
 import { slugify, shortId, articlePath } from './lib/urls.mjs';
+import { ensureAdsenseHead } from './adsense-head.mjs';
 
 const args = process.argv.slice(2);
 const ALL = args.includes('--all');
@@ -186,6 +187,7 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 <link rel="stylesheet" href="/style.css?v=${CSS_V}">
 <link rel="alternate" type="application/rss+xml" title="TD بالعربي - RSS Feed" href="${BASE}/rss.xml">
 <script src="/js/analytics.js" async></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4027440045681924" crossorigin="anonymous"></script>
 <script src="/js/push.js" defer></script>`;
 const HEADER = `<header class="sb-header"><div class="sb-container">
 <button class="sb-menu-btn" aria-label="القائمة" aria-expanded="false" onclick="var n=document.querySelector('.sb-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
@@ -720,3 +722,5 @@ write('news-sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['sitemap-pages.xml', 'sitemap-articles.xml', 'news-sitemap.xml'].map(f => `  <sitemap><loc>${BASE}/${f}</loc><lastmod>${isoClean(now)}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 console.log(`sitemaps: ${articles.filter(a => !a.noindex).length} indexed articles in sitemap-articles (${articles.filter(a => a.noindex).length} archived pages held out), ${recent.length} in news sitemap`);
 syncCssVersion();
+// every page carries the AdSense loader in <head> (owner request, 8 Dec 2026)
+ensureAdsenseHead('.');

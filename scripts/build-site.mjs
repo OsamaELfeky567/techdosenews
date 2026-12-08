@@ -207,7 +207,9 @@ const adSlot = (size, cls = '') => {
   return `<div class="td-ad ${cls}" style="min-height:${+h + 24}px"><div class="td-ad-label">إعلان</div><div class="td-ad-box"><script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};</script><script src="https://www.highperformanceformat.com/${key}/invoke.js"></script></div></div>`;
 };
 const NATIVE_ID = '5a8e96f7f589c7a6be9c50d6b2c532ea';
-const nativeSlot = (cls = '') => `<div class="td-ad td-native ${cls}" style="min-height:150px"><div class="td-ad-label">إعلان</div><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/${NATIVE_ID}"></script><div id="container-${NATIVE_ID}"></div></div>`;
+// Social Bar (Adsterra zone 32725627) is off for the AdSense review: the overlay format is the kind
+// AdSense policy rejects, so no page carries it. Re-enable by restoring this slot and the loader below.
+const nativeSlot = (cls = '') => '';
 const AD_CSS = `<style>.td-ad{margin:14px auto;text-align:center;max-width:100%;overflow:hidden}.td-ad-label{font-size:.65rem;color:var(--muted);margin-bottom:4px}.td-ad-box{display:flex;justify-content:center;overflow:hidden}@media(max-width:960px){.td-ad-d{display:none}}@media(min-width:961px){.td-ad-m{display:none}}</style>`;
 const AD_HUB_TOP = `<div class="td-ad-d">${adSlot('728x90')}</div><div class="td-ad-m">${adSlot('320x50')}</div>${nativeSlot()}`;
 const AD_HUB_BOTTOM = `<div class="td-ad-d">${adSlot('300x250')}</div><div class="td-ad-m">${adSlot('300x250')}</div>`;

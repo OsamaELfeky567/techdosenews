@@ -49,6 +49,35 @@ const FOCUS = [
   [/\b(apple|google|samsung|microsoft|meta|amazon|nvidia|intel|amd|qualcomm|tsmc|sony|nintendo|valve|epic games|ea|ubisoft|activision|take-two|rockstar|xbox|playstation)\b/i, 6],
 ];
 const focusBoost = h => FOCUS.reduce((m, [rx, b]) => rx.test(h) ? Math.max(m, b) : m, 0);
+
+// Best sellers (owner request 8 Dec, live): the phones people actually buy in Egypt get the highest priority.
+// Names and order come from data/phones/best-sellers.json, which scripts/egypt-prices.mjs rebuilds daily from
+// each Egyptian store's own popularity order. Set BS_BOOST=0 to switch the boost off without a code change.
+const BS_BOOST = E.BS_BOOST === '0' ? 0 : 1;
+// same text shape on both sides: lowercase, alef/hamza and ya unified, diacritics dropped
+const bsNorm = t => String(t || '').toLowerCase().replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064a').replace(/[\u064b-\u0652]/g, '').replace(/\s+/g, ' ');
+const BS_AR_BRAND = /^(سامسونج|آبل|ابل|شاومي|أوبو|اوبو|هونر|ريلمي|إنفينكس|انفينكس|تكنو|فيفو|هواوي|موتورولا|ناثينج|جوجل|ون بلس|نوكيا|اتش ام دي)\s+/;
+const BS_EN_BRAND = /^(samsung|apple|xiaomi|redmi|oppo|vivo|honor|realme|infinix|tecno|huawei|nothing|oneplus|nokia|motorola|itel|hmd|google)\s+/i;
+const rxEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const BEST_SELLERS = (() => {
+  if (!BS_BOOST) return [];
+  const items = rj('data/phones/best-sellers.json', { items: [] }).items || [];
+  const out = [];
+  items.slice(0, 40).forEach((r, i) => {
+    const rank = i + 1;
+    const boost = rank <= 5 ? 45 : rank <= 10 ? 35 : rank <= 20 ? 25 : 15;
+    const pats = new Set();
+    const ar = bsNorm(r.name_ar).trim(), en = bsNorm(r.name_en).trim();
+    if (ar.length >= 4) { pats.add(rxEsc(ar)); const w = ar.replace(BS_AR_BRAND, '').trim(); if (w.length >= 4) pats.add(rxEsc(w)); }
+    if (en.length >= 4) { pats.add(rxEsc(en)); const w = en.replace(BS_EN_BRAND, '').trim(); if (w.length >= 4) pats.add(rxEsc(w)); }
+    // the model part on its own ("galaxy a17", "a6x", "reno 15f"), only when it mixes letters and digits
+    const rest = en.replace(BS_EN_BRAND, '').trim();
+    if (rest.length >= 3 && /\d/.test(rest) && /[a-z]/.test(rest)) pats.add(rxEsc(rest));
+    if (pats.size) out.push({ rank, boost, name: r.name_ar || r.name_en, rx: new RegExp('(?:' + [...pats].join('|') + ')', 'i') });
+  });
+  return out;
+})();
+const bestSellerHit = h => { const n = bsNorm(h); return BEST_SELLERS.find(b => b.rx.test(n)) || null; };
 const TECH_KW = ['ai', 'artificial intelligence', 'machine learning', 'llm', 'gpt', 'openai', 'anthropic', 'claude', 'gemini', 'chatbot', 'software', 'startup', 'cyber', 'security', 'byd', 'rivian', 'xpeng', 'polestar', 'lucid motors', 'electric car', 'electric truck', 'ev charging', 'oneplus', 'xiaomi', 'huawei', 'oppo', 'vivo', 'realme', 'snapdragon', 'hack', 'breach', 'chip', 'processor', 'nvidia', 'amd', 'intel', 'qualcomm', 'smartphone', 'iphone', 'android', 'samsung', 'pixel', 'windows', 'linux', 'cloud', 'robot', 'tesla', 'electric vehicle', 'ev', 'gpu', 'laptop', 'app', 'google', 'apple', 'microsoft', 'meta', 'amazon', 'chatgpt',
   'ذكاء اصطناعي', 'الذكاء الاصطناعي', 'تقنية', 'تكنولوجيا', 'هاتف', 'آيفون', 'أندرويد', 'سامسونج', 'جوجل', 'أبل', 'مايكروسوفت', 'ميتا', 'أمازون', 'إنفيديا', 'معالج', 'شريحة', 'برمجيات', 'تطبيق', 'سيبراني', 'اختراق', 'روبوت', 'سيارات كهربائية', 'ويندوز', 'لابتوب', 'بطارية'];
 const REJ_KW = ['election', 'president trump', 'senate', 'congress', 'nfl', 'nba', 'soccer', 'football match', 'celebrity', 'horoscope', 'recipe', 'best deals', 'deal alert', 'coupon', 'discount code', 'black friday', 'top 10', 'giveaway', 'review roundup',
@@ -471,7 +500,8 @@ async function main() {
     seenLinks.add(it.link); // a feed can repeat the same URL; without this the same source link published twice in one run (7 Dec duplicate)
     if ([...recentSrcTitles, ...recentTitles].some(t => jaccard(t, it.title) > 0.55)) continue;
     if (!TREND_DESK && it.text.length < 120) continue;
-    cands.push({ ...it, tracked, gaming: !!s.gaming_only, sourceId: s.id, sourceName: s.name, trust: s.trust_score || 50, ageH, score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) });
+    const bsh = bestSellerHit(hay);
+    cands.push({ ...it, tracked, gaming: !!s.gaming_only, sourceId: s.id, sourceName: s.name, trust: s.trust_score || 50, ageH, bsRank: bsh ? bsh.rank : 0, bsName: bsh ? bsh.name : '', score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) + (bsh ? bsh.boost : 0) });
     const kwHit = KW.find(k => k.length > 3 && hay.includes(k));
     if (kwHit) { const last = cands[cands.length - 1]; last.kw = kwHit; last.score += KW_BOOST; }
   }
@@ -484,7 +514,10 @@ async function main() {
   cands.sort((a, b) => b.score - a.score);
   const uniq = [];
   for (const c of cands) if (!uniq.some(u => jaccard(u.title, c.title) > 0.55)) uniq.push(c);
+  const bsHits = uniq.filter(c => c.bsRank).slice(0, 5);
+  if (bsHits.length) log('best-seller stories:', bsHits.map(c => '#' + c.bsRank + ' ' + c.title.slice(0, 55)).join(' || '));
   log('candidates:', uniq.length);
+  if (E.BS_DEBUG === '1') log('rank:', uniq.slice(0, 12).map((c, i) => (i + 1) + ')' + Math.round(c.score) + (c.bsRank ? ' bs#' + c.bsRank : '') + ' ' + c.title.slice(0, 40)).join(' | '));
   if (!uniq.length) return finish('no_candidates');
 
   // Trend desk variety guard: at most TREND_TOPIC_MAX trend articles per tracked topic per day,

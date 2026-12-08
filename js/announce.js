@@ -14,6 +14,13 @@
         if (now >= t0 && now < t0 + SHOW_DAYS * DAY) { pick = s; break; }
       }
       if (!pick) return;
+      // no banner on the section's own pages: the CTA would only point at the page you are on
+      var here = String(location.pathname || '/').replace(/\/index\.html$/, '/');
+      var target = String(pick.url || '/');
+      if (target.length > 1) {
+        var t = target.replace(/\/$/, '') + '/';
+        if (here === t || here.indexOf(t) === 0) return;
+      }
       try { if (localStorage.getItem('td_ann_' + pick.id)) return; } catch (e) {}
       var css = document.createElement('style');
       css.textContent =

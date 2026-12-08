@@ -551,6 +551,67 @@ async function handleTgPost(env, req) {
 
 
 
+
+// ---------- new-section announcement: channel + Facebook page + Instagram ----------
+// Guarded without a secret: the section id must exist in the site's own /data/sections.json and its
+// announcement window (announce_at .. +3 days) must be open. Each section posts once (KV marker).
+// Only the page/business accounts are used - never a personal profile, never a DM broadcast.
+async function handleAnnounce(env, req) {
+  const body = await req.json().catch(() => ({}));
+  const id = String(body.id || "").slice(0, 40);
+  if (!id) return json({ ok: false, error: "id required" }, 400);
+  const key = "ann:" + id;
+  const prev = await env.SUBS.get(key);
+  if (prev) return json({ ok: true, skipped: "already announced", at: prev });
+  const sr = await fetch(`${env.SITE}/data/sections.json?ts=${Date.now()}`, { headers: { "user-agent": "td-arabi-announcer" } });
+  if (!sr.ok) return json({ ok: false, error: "sections.json not readable", status: sr.status }, 502);
+  const data = await sr.json().catch(() => ({}));
+  const sec = (data.sections || []).find((x) => x && x.id === id);
+  if (!sec) return json({ ok: false, error: "unknown section" }, 404);
+  const t0 = Date.parse(sec.announce_at || "");
+  const now = Date.now();
+  if (!t0 || now < t0 || now > t0 + 3 * 864e5) return json({ ok: false, error: "announcement window closed" }, 409);
+  const link = String(sec.url || "");
+  if (!link.startsWith("/")) return json({ ok: false, error: "bad section url" }, 400);
+  const full = env.SITE + link;
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const title = String(sec.title_ar || "").slice(0, 200), desc = String(sec.desc_ar || "").slice(0, 400);
+  const image = env.SITE + "/img/og-image.png";
+  const out = {};
+
+  // Telegram channel
+  const text = `<b>${esc(title)}</b>\n\n${esc(desc)}\n\n🔗 ${full}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: ${env.SITE}`;
+  let r = await tg(env, "sendPhoto", { chat_id: env.CHANNEL, photo: image, caption: text, parse_mode: "HTML", disable_notification: true });
+  if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_notification: true });
+  if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_notification: true });
+  out.telegram = r?.ok ? { ok: true, message_id: r.result?.message_id } : { ok: false, error: r?.description };
+
+  // Facebook page (page token only)
+  if (env.FB_PAGE_TOKEN && env.FB_PAGE_ID) {
+    const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, { message: `${title}\n\n${desc}`, link: full, access_token: env.FB_PAGE_TOKEN });
+    out.facebook = f.id ? { ok: true, id: f.id } : { ok: false, error: f.error?.message };
+  } else out.facebook = { ok: false, error: "fb not configured" };
+
+  // Instagram (image required by the API)
+  if (env.IG_PAGE_TOKEN && env.IG_USER_ID) {
+    const caption = `${title}\n\n${desc}\n\nالتفاصيل: ${full}`.slice(0, 2000);
+    const c = await postJson(igG + env.IG_USER_ID + "/media", { image_url: image, caption, access_token: env.IG_PAGE_TOKEN });
+    if (!c.id) out.instagram = { ok: false, error: c.error?.message };
+    else {
+      const st = await igStatus(env, c.id);
+      if (st !== "FINISHED") out.instagram = { ok: false, error: "container not ready", status: st };
+      else {
+        const pub = await postJson(igG + env.IG_USER_ID + "/media_publish", { creation_id: c.id, access_token: env.IG_PAGE_TOKEN });
+        out.instagram = pub.id ? { ok: true, id: pub.id } : { ok: false, error: pub.error?.message };
+      }
+    }
+  } else out.instagram = { ok: false, error: "ig not configured" };
+
+  const anyOk = !!(out.telegram?.ok || out.facebook?.ok || out.instagram?.ok);
+  if (anyOk) await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 60 * 60 * 24 * 365 });
+  return json({ ok: anyOk, section: id, ...out });
+}
+
 // ---------- daily free / open-source tools post (Facebook page + Telegram channel) ----------
 async function dailyTools(env, force) {
   const cairo = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
@@ -761,6 +822,7 @@ export default {
     if (req.method === "GET" && url.pathname === "/videolast") { const o = {}; for (const k of Object.keys(MEDIA)) o[k] = JSON.parse((await env.SUBS.get("vid-last:" + k)) || "null"); return json(o); }
     if (req.method === "POST" && url.pathname === "/tgdigest") return handleTgDigest(env, req);
     if (req.method === "POST" && url.pathname === "/tgpost") return handleTgPost(env, req);
+    if (req.method === "POST" && url.pathname === "/announce") return handleAnnounce(env, req);
     if (req.method === "GET" && url.pathname === "/stats") return handleStats(env, ctx);
     if (req.method === "GET" && url.pathname === "/tokenhealth") return json(await tokenHealth(env));
     if (url.pathname === "/health") return json({ ok: true });

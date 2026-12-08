@@ -2,11 +2,13 @@
    App ID (public, safe) is served from /js/onesignal-app-id.txt so it is managed in one place. */
 (function () {
   var debug = location.search.indexOf('tdpush=debug') > -1;
-  if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) return;
   var ua = navigator.userAgent, iOS = /iPad|iPhone|iPod/.test(ua);
   var standalone = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-  if (iOS && !standalone && !debug) return;                 // iOS only supports web push for installed web apps
-  if (Notification.permission === 'denied' && !debug) return; // the visitor blocked notifications at browser level
+  // iOS Safari in a tab cannot subscribe at all: web push there needs the site added to the Home Screen.
+  // Those visitors get a short "add to home screen" hint instead of a silent dead end.
+  var iosHint = iOS && !standalone && !debug;
+  if (!iosHint && (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window))) return;
+  if (!iosHint && Notification.permission === 'denied' && !debug) return; // the visitor blocked notifications at browser level
 
   var shown = false, loaded = false;
   function loadSDK(APP_ID, cb) {
@@ -18,7 +20,7 @@
   }
   function snooze(days) { try { localStorage.setItem('td_push_snooze', Date.now() + days * 864e5); } catch (e) {} }
   // Already granted (a previous visit, or granted in another tab): register silently, no UI at all.
-  if (Notification.permission === 'granted' && !debug) {
+  if (!iosHint && Notification.permission === 'granted' && !debug) {
     fetch('/js/onesignal-app-id.txt').then(function (r) { return r.text(); }).then(function (t) {
       var APP_ID = t.trim();
       if (!/^[0-9a-f-]{36}$/i.test(APP_ID)) return;
@@ -27,7 +29,7 @@
     return;
   }
   try {
-    if (localStorage.getItem('td_push_closed') && !debug) return; // closed once = never asked again
+    if (localStorage.getItem('td_push_closed') && !debug) return; // legacy permanent flag from older visits
     var until = +localStorage.getItem('td_push_snooze') || 0;
     if (Date.now() < until && !debug) return;
     var views = (+localStorage.getItem('td_views') || 0) + 1; localStorage.setItem('td_views', views);
@@ -36,12 +38,15 @@
     if (shown) return; shown = true;
     var d = document.createElement('div');
     d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'تفعيل الإشعارات'); d.dir = 'rtl';
-    d.style.cssText = 'position:fixed;z-index:900;bottom:14px;right:14px;left:14px;max-width:400px;margin:0 0 0 auto;background:var(--surface,#fff);color:var(--text,#111);border:1px solid var(--border,#e2e8f0);border-top:3px solid var(--accent,#c81e1e);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font-family:inherit;font-size:.92rem;line-height:1.6;animation:tdp .35s ease';
-    d.innerHTML = '<style>@keyframes tdp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}</style><button id="tdp-x" aria-label="إغلاق" style="position:absolute;top:6px;left:8px;background:transparent;border:0;color:var(--muted,#64748b);font-size:1.15rem;line-height:1;padding:4px 6px;cursor:pointer">×</button><b style="display:block;margin-bottom:2px">🔔 لا يفوتك أي خبر جديد</b><span style="color:var(--muted,#64748b)">فعّل الإشعارات ويوصلك كل خبر تقني أول بأول. تقدر تلغيها في أي وقت.</span><div style="display:flex;gap:8px;margin-top:10px"><button id="tdp-yes" style="flex:1;background:var(--accent,#c81e1e);color:#fff;border:0;border-radius:8px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer">تفعيل</button><button id="tdp-no" style="background:transparent;color:var(--muted,#64748b);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer">إغلاق</button></div>';
+    d.style.cssText = 'position:fixed;z-index:1200;bottom:76px;right:14px;left:14px;max-width:400px;margin:0 0 0 auto;background:var(--surface,#fff);color:var(--text,#111);border:1px solid var(--border,#e2e8f0);border-top:3px solid var(--accent,#c81e1e);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font-family:inherit;font-size:.92rem;line-height:1.6;animation:tdp .35s ease';
+    d.innerHTML = '<style>@keyframes tdp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}</style><button id="tdp-x" aria-label="إغلاق" style="position:absolute;top:6px;left:8px;background:transparent;border:0;color:var(--muted,#64748b);font-size:1.15rem;line-height:1;padding:4px 6px;cursor:pointer">×</button>' + (iosHint
+      ? '<b style="display:block;margin-bottom:2px">🔔 فعّل الإشعارات على الآيفون</b><span style="color:var(--muted,#64748b)">اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية»، وبعدها افتح الموقع من الأيقونة وفعّل الإشعارات.</span><div style="display:flex;gap:8px;margin-top:10px"><button id="tdp-no" style="flex:1;background:var(--accent,#c81e1e);color:#fff;border:0;border-radius:8px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer">تمام</button></div>'
+      : '<b style="display:block;margin-bottom:2px">🔔 لا يفوتك أي خبر جديد</b><span style="color:var(--muted,#64748b)">فعّل الإشعارات ويوصلك كل خبر تقني أول بأول. تقدر تلغيها في أي وقت.</span><div style="display:flex;gap:8px;margin-top:10px"><button id="tdp-yes" style="flex:1;background:var(--accent,#c81e1e);color:#fff;border:0;border-radius:8px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer">تفعيل</button><button id="tdp-no" style="background:transparent;color:var(--muted,#64748b);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer">إغلاق</button></div>');
     document.body.appendChild(d);
-    function close() { try { localStorage.setItem('td_push_closed', '1'); } catch (e) {} d.remove(); }
+    function close() { snooze(180); d.remove(); }
     d.querySelector('#tdp-no').onclick = close;
     d.querySelector('#tdp-x').onclick = close;
+    if (!d.querySelector('#tdp-yes')) return;
     d.querySelector('#tdp-yes').onclick = function () {
       d.remove(); snooze(3650);
       if (debug) return;
@@ -66,6 +71,6 @@
   var iv = setInterval(function () {
     var s = (Date.now() - t0) / 1000;
     if (shown) return clearInterval(iv);
-    if ((s > 25 && scrolled) || (views > 1 && s > 12) || (debug && s > 2)) { clearInterval(iv); show(); }
+    if ((s > 15 && scrolled) || (views > 1 && s > 10) || (debug && s > 2)) { clearInterval(iv); show(); }
   }, 1000);
 })();

@@ -1,13 +1,15 @@
 {
  "as_of": "2026-12-08",
- "generated_at": "2026-12-08T09:50:32.776Z",
- "count": 557,
- "brands": 14,
+ "generated_at": "2026-12-08T10:23:13.759Z",
+ "count": 638,
+ "brands": 16,
  "stores": [
   "dream2000",
   "miamicenter",
   "elhashimstore",
-  "elavocatomobile"
+  "elavocatomobile",
+  "smartkoshk",
+  "gadedly"
  ],
  "sources": [
   {
@@ -40,6 +42,18 @@
    "ok": true,
    "rows": 51,
    "held": 0
+  },
+  {
+   "id": "smartkoshk",
+   "ok": true,
+   "rows": 38,
+   "held": 0
+  },
+  {
+   "id": "gadedly",
+   "ok": true,
+   "rows": 35,
+   "held": 0
   }
  ],
  "items": [
@@ -65,6 +79,18 @@
    "storage": 128,
    "price": 31080,
    "url": "https://elhashimstore.com/product/apple-iphone-13-128gb-4gb-ram-5g-single-sim-midnight-tax/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 13 5G||128",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 13 5G",
+   "name_en": "Apple iPhone 13 5G",
+   "ram": null,
+   "storage": 128,
+   "price": 30999,
+   "url": "https://gadedly.com/products/apple-iphone-13-5g-128gb",
    "date": "2026-12-08"
   },
   {
@@ -128,6 +154,30 @@
    "date": "2026-12-08"
   },
   {
+   "key": "gadedly|apple|آبل آيفون 16 5G||128",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 5G",
+   "name_en": "Apple iPhone 16 5G",
+   "ram": null,
+   "storage": 128,
+   "price": 38999,
+   "url": "https://gadedly.com/products/apple-iphone-16-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 16 5G||512",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 5G",
+   "name_en": "Apple iPhone 16 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 50499,
+   "url": "https://gadedly.com/products/apple-iphone-16-5g",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elavocatomobile|apple|آبل آيفون 16 RAM 5G ألتراmarine|8|128",
    "store": "elavocatomobile",
    "brand": "apple",
@@ -137,6 +187,30 @@
    "storage": 128,
    "price": 57500,
    "url": "https://elavocatomobile.net/product/apple-iphone-16-single-sim-128gb-8gb-ram-5g-ultramarine/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|apple|آبل آيفون 16 برو ماكس LTPO Super Retina XDR OLED||256",
+   "store": "smartkoshk",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 برو ماكس",
+   "name_en": "Apple iPhone 16 Pro Max",
+   "ram": null,
+   "storage": 256,
+   "price": 63999,
+   "url": "https://smartkoshk.com/products/apple-iphone-16-pro-max-6-9-ltpo-super-retina-xdr-oled-120hz-apple-a18-pro-3-nm-48mp-f-1-8-camera-ip68-pd2-0-50-in-30-min",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 16 برو ماكس 5G||256",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 برو ماكس 5G",
+   "name_en": "Apple iPhone 16 Pro Max 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 61999,
+   "url": "https://gadedly.com/products/iphone-16-pro-max-5g",
    "date": "2026-12-08"
   },
   {
@@ -164,6 +238,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "gadedly|apple|آبل آيفون 17 5G||256",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 5G",
+   "name_en": "Apple iPhone 17 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 49999,
+   "url": "https://gadedly.com/products/apple-iphone-17-5g",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|apple|آبل آيفون 17 برو|12|256",
    "store": "dream2000",
    "brand": "apple",
@@ -185,6 +271,30 @@
    "storage": 512,
    "price": 109990,
    "url": "https://dream2000.com/products/iphone-17-pro-2-years-warranty",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 17 برو 5G||256",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو 5G",
+   "name_en": "Apple iPhone 17 Pro 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 64999,
+   "url": "https://gadedly.com/products/apple-iphone-17-pro-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 17 برو 5G||512",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو 5G",
+   "name_en": "Apple iPhone 17 Pro 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 72999,
+   "url": "https://gadedly.com/products/apple-iphone-17-pro-5g",
    "date": "2026-12-08"
   },
   {
@@ -212,6 +322,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "smartkoshk|apple|آبل آيفون 17 برو ماكس LTPO Super Retina XDR OLED||256",
+   "store": "smartkoshk",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس",
+   "name_en": "Apple iPhone 17 Pro Max",
+   "ram": null,
+   "storage": 256,
+   "price": 69990,
+   "url": "https://smartkoshk.com/products/apple-iphone-17-pro-max-6-9-ltpo-super-retina-xdr-oled-120hz-apple-a19-pro-3-nm-48mp-f-1-8-camera-ip68-ios-26-pd2-0-50-in-20-min",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|apple|آبل آيفون 17 برو ماكس|12|512",
    "store": "dream2000",
    "brand": "apple",
@@ -227,8 +349,8 @@
    "key": "elhashimstore|apple|آبل آيفون 17 برو ماكس 2 year warranty||256",
    "store": "elhashimstore",
    "brand": "apple",
-   "name_ar": "آبل آيفون 17 برو ماكس 2 year warranty",
-   "name_en": "Apple iPhone 17 Pro Max 2 year warranty",
+   "name_ar": "آبل آيفون 17 برو ماكس 2 year",
+   "name_en": "Apple iPhone 17 Pro Max 2 year",
    "ram": null,
    "storage": 256,
    "price": 99960,
@@ -236,11 +358,71 @@
    "date": "2026-12-08"
   },
   {
+   "key": "gadedly|apple|آبل آيفون 17 برو ماكس 5G||256",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس 5G",
+   "name_en": "Apple iPhone 17 Pro Max 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 67499,
+   "url": "https://gadedly.com/products/apple-iphone-17-pro-max-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 17 برو ماكس 5G||512",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس 5G",
+   "name_en": "Apple iPhone 17 Pro Max 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 79999,
+   "url": "https://gadedly.com/products/apple-iphone-17-pro-max-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 17 برو ماكس 5G||1024",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس 5G",
+   "name_en": "Apple iPhone 17 Pro Max 5G",
+   "ram": null,
+   "storage": 1024,
+   "price": 95999,
+   "url": "https://gadedly.com/products/apple-iphone-17-pro-max-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 17 برو ماكس 5G||2048",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس 5G",
+   "name_en": "Apple iPhone 17 Pro Max 5G",
+   "ram": null,
+   "storage": 2048,
+   "price": 109999,
+   "url": "https://gadedly.com/products/apple-iphone-17-pro-max-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "elavocatomobile|apple|آبل آيفون 17 برو ماكس A19 برو 6.9″ 120Hz XDR OLED Triple 48MP Camera best price in Egypt||256",
+   "store": "elavocatomobile",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس A19 برو 6.9″ Triple",
+   "name_en": "Apple iPhone 17 Pro Max A19 Triple",
+   "ram": null,
+   "storage": 256,
+   "price": 86000,
+   "url": "https://elavocatomobile.net/product/apple-iphone-17-pro-max/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elhashimstore|apple|آبل آيفون 17 برو ماكس Orange 2 year warranty||256",
    "store": "elhashimstore",
    "brand": "apple",
-   "name_ar": "آبل آيفون 17 برو ماكس Orange 2 year warranty",
-   "name_en": "Apple iPhone 17 Pro Max Orange 2 year warranty",
+   "name_ar": "آبل آيفون 17 برو ماكس Orange 2 year",
+   "name_en": "Apple iPhone 17 Pro Max Orange 2 year",
    "ram": null,
    "storage": 256,
    "price": 90299,
@@ -251,8 +433,8 @@
    "key": "elavocatomobile|apple|آبل آيفون 17 برو A19 برو 3nm 6.3″ 120Hz XDR Display Triple 48MP Cameras Best Price inEgypt||256",
    "store": "elavocatomobile",
    "brand": "apple",
-   "name_ar": "آبل آيفون 17 برو A19 برو 3nm 6.3″ XDR Display Triple 48MP Cameras inEgypt",
-   "name_en": "Apple iPhone 17 Pro A19 3nm XDR Display Triple 48MP Cameras inEgypt",
+   "name_ar": "آبل آيفون 17 برو A19 برو 3nm 6.3″",
+   "name_en": "Apple iPhone 17 Pro A19 3nm",
    "ram": null,
    "storage": 256,
    "price": 82000,
@@ -263,12 +445,36 @@
    "key": "elhashimstore|apple|آبل آيفون 17 برو Orange 2 year warranty||256",
    "store": "elhashimstore",
    "brand": "apple",
-   "name_ar": "آبل آيفون 17 برو Orange 2 year warranty",
-   "name_en": "Apple iPhone 17 Pro Orange 2 year warranty",
+   "name_ar": "آبل آيفون 17 برو Orange 2 year",
+   "name_en": "Apple iPhone 17 Pro Orange 2 year",
    "ram": null,
    "storage": 256,
    "price": 82530,
    "url": "https://elhashimstore.com/product/apple-iphone-17-pro-256gb-silver-2-year-warranty/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "elavocatomobile|apple|آبل آيفون 17 A19 Chip 120Hz OLED Dual 48MP Camera Best Price in Egypt||256",
+   "store": "elavocatomobile",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 A19 Chip Dual",
+   "name_en": "Apple iPhone 17 A19 Chip Dual",
+   "ram": null,
+   "storage": 256,
+   "price": 69500,
+   "url": "https://elavocatomobile.net/product/apple-iphone-17-256gb/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|apple|آبل آيفون 18 برو LTPO Super Retina XDR OLED||256",
+   "store": "smartkoshk",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو",
+   "name_en": "Apple iPhone 18 Pro",
+   "ram": null,
+   "storage": 256,
+   "price": 73990,
+   "url": "https://smartkoshk.com/products/apple-iphone-18-pro-6-3-ltpo-super-retina-xdr-oled-120hz-apple-a20-pro-2-nm-48-mp-f-1-5-camera-ip68",
    "date": "2026-12-08"
   },
   {
@@ -296,6 +502,54 @@
    "date": "2026-12-08"
   },
   {
+   "key": "gadedly|apple|آبل آيفون 18 برو 5G||256",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو 5G",
+   "name_en": "Apple iPhone 18 Pro 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 75999,
+   "url": "https://gadedly.com/products/iphone-18-pro-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 18 برو 5G||512",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو 5G",
+   "name_en": "Apple iPhone 18 Pro 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 99999,
+   "url": "https://gadedly.com/products/iphone-18-pro-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 18 برو 5G||1024",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو 5G",
+   "name_en": "Apple iPhone 18 Pro 5G",
+   "ram": null,
+   "storage": 1024,
+   "price": 117999,
+   "url": "https://gadedly.com/products/iphone-18-pro-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 18 برو 5G||2048",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو 5G",
+   "name_en": "Apple iPhone 18 Pro 5G",
+   "ram": null,
+   "storage": 2048,
+   "price": 135999,
+   "url": "https://gadedly.com/products/iphone-18-pro-5g",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|apple|آبل آيفون 18 برو ماكس||256",
    "store": "dream2000",
    "brand": "apple",
@@ -305,6 +559,30 @@
    "storage": 256,
    "price": 116900,
    "url": "https://dream2000.com/products/iphone-18-pro-max-pre-order-copy",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|apple|آبل آيفون 18 برو ماكس LTPO Super Retina XDR OLED||256",
+   "store": "smartkoshk",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو ماكس",
+   "name_en": "Apple iPhone 18 Pro Max",
+   "ram": null,
+   "storage": 256,
+   "price": 79990,
+   "url": "https://smartkoshk.com/products/apple-iphone-18-pro-max-6-9-ltpo-super-retina-xdr-oled-120hz-apple-a20-pro-2-nm-48-mp-f-1-5-camera-ip68",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|apple|آبل آيفون 18 برو ماكس LTPO Super Retina XDR OLED||512",
+   "store": "smartkoshk",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو ماكس",
+   "name_en": "Apple iPhone 18 Pro Max",
+   "ram": null,
+   "storage": 512,
+   "price": 95990,
+   "url": "https://smartkoshk.com/products/apple-iphone-18-pro-max-6-9-ltpo-super-retina-xdr-oled-120hz-apple-a20-pro-2-nm-48-mp-f-1-5-camera-ip68",
    "date": "2026-12-08"
   },
   {
@@ -320,11 +598,131 @@
    "date": "2026-12-08"
   },
   {
+   "key": "gadedly|apple|آبل آيفون 18 برو ماكس 5G||256",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو ماكس 5G",
+   "name_en": "Apple iPhone 18 Pro Max 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 81999,
+   "url": "https://gadedly.com/products/iphone-18-pro-max-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 18 برو ماكس 5G||512",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو ماكس 5G",
+   "name_en": "Apple iPhone 18 Pro Max 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 99999,
+   "url": "https://gadedly.com/products/iphone-18-pro-max-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 18 برو ماكس 5G||1024",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو ماكس 5G",
+   "name_en": "Apple iPhone 18 Pro Max 5G",
+   "ram": null,
+   "storage": 1024,
+   "price": 125999,
+   "url": "https://gadedly.com/products/iphone-18-pro-max-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون 18 برو ماكس 5G||2048",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو ماكس 5G",
+   "name_en": "Apple iPhone 18 Pro Max 5G",
+   "ram": null,
+   "storage": 2048,
+   "price": 149999,
+   "url": "https://gadedly.com/products/iphone-18-pro-max-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "elavocatomobile|apple|آبل آيفون 18 برو ماكس A20 برو 6.9 120Hz Display Triple 48MP برو Camera Best Price in Egypt||256",
+   "store": "elavocatomobile",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو ماكس A20 برو 6.9",
+   "name_en": "Apple iPhone 18 Pro Max A20 6.9",
+   "ram": null,
+   "storage": 256,
+   "price": 111000,
+   "url": "https://elavocatomobile.net/product/apple-iphone-18-pro-max-256gb/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "elavocatomobile|apple|آبل آيفون 18 برو SIM بلس eSIM A20 برو 48MP برو Camera 6.3 Super Retina XDR Best Price in Egypt||",
+   "store": "elavocatomobile",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو SIM بلس A20 برو 6.3",
+   "name_en": "Apple iPhone 18 Pro SIM Plus A20 6.3",
+   "ram": null,
+   "storage": null,
+   "price": 109000,
+   "url": "https://elavocatomobile.net/product/apple-iphone-18-pro-sim-esim-egypt/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون Air 5G||256",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون Air 5G",
+   "name_en": "Apple iPhone Air 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 70999,
+   "url": "https://gadedly.com/products/apple-iphone-air-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون Duo 5G||256",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون Duo 5G",
+   "name_en": "Apple iPhone Duo 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 129999,
+   "url": "https://gadedly.com/products/apple-iphone-duo-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون Duo 5G||512",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون Duo 5G",
+   "name_en": "Apple iPhone Duo 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 143999,
+   "url": "https://gadedly.com/products/apple-iphone-duo-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|apple|آبل آيفون Duo 5G||1024",
+   "store": "gadedly",
+   "brand": "apple",
+   "name_ar": "آبل آيفون Duo 5G",
+   "name_en": "Apple iPhone Duo 5G",
+   "ram": null,
+   "storage": 1024,
+   "price": 259999,
+   "url": "https://gadedly.com/products/apple-iphone-duo-5g",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elavocatomobile|apple|آبل آيفون Duo 5G 7.6″ Foldable OLED A20 برو Best Price in Egypt||256",
    "store": "elavocatomobile",
    "brand": "apple",
-   "name_ar": "آبل آيفون Duo 5G 7.6″ Foldable OLED A20 برو",
-   "name_en": "Apple iPhone Duo 5G Foldable OLED A20 Pro",
+   "name_ar": "آبل آيفون Duo 5G 7.6″ Foldable A20 برو",
+   "name_en": "Apple iPhone Duo 5G Foldable A20 Pro",
    "ram": null,
    "storage": 256,
    "price": 185000,
@@ -500,6 +898,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "elavocatomobile|samsung|سامسونج جالاكسي A07 4G RAM Local Warranty|6|128",
+   "store": "elavocatomobile",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A07 4G",
+   "name_en": "Samsung Galaxy A07 4G",
+   "ram": 6,
+   "storage": 128,
+   "price": 11800,
+   "url": "https://elavocatomobile.net/product/samsung-galaxy-a07-6gb-128gb/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elavocatomobile|samsung|سامسونج جالاكسي A07 4G best Price in Egypt|4|128",
    "store": "elavocatomobile",
    "brand": "samsung",
@@ -509,18 +919,6 @@
    "storage": 128,
    "price": 11000,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a07-128gbblack/",
-   "date": "2026-12-08"
-  },
-  {
-   "key": "elavocatomobile|samsung|سامسونج جالاكسي A07 4G RAM Local Warranty|6|128",
-   "store": "elavocatomobile",
-   "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A07 4G Local Warranty",
-   "name_en": "Samsung Galaxy A07 4G Local Warranty",
-   "ram": 6,
-   "storage": 128,
-   "price": 11800,
-   "url": "https://elavocatomobile.net/product/samsung-galaxy-a07-6gb-128gb/",
    "date": "2026-12-08"
   },
   {
@@ -764,27 +1162,27 @@
    "date": "2026-12-08"
   },
   {
-   "key": "elavocatomobile|samsung|سامسونج جالاكسي A08 4G RAM Best Price in Egypt 12 Month Local Warranty|4|64",
-   "store": "elavocatomobile",
-   "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A08 4G 12 Month Local Warranty",
-   "name_en": "Samsung Galaxy A08 4G 12 Month Local Warranty",
-   "ram": 4,
-   "storage": 64,
-   "price": 9250,
-   "url": "https://elavocatomobile.net/product/samsung-galaxy-a08-4gb-64gb/",
-   "date": "2026-12-08"
-  },
-  {
    "key": "elavocatomobile|samsung|سامسونج جالاكسي A08 4G RAM Best Price in Egypt Local Warranty|6|128",
    "store": "elavocatomobile",
    "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A08 4G Local Warranty",
-   "name_en": "Samsung Galaxy A08 4G Local Warranty",
+   "name_ar": "سامسونج جالاكسي A08 4G",
+   "name_en": "Samsung Galaxy A08 4G",
    "ram": 6,
    "storage": 128,
    "price": 12000,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a08-6gb-128gb/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "elavocatomobile|samsung|سامسونج جالاكسي A08 4G RAM Best Price in Egypt 12 Month Local Warranty|4|64",
+   "store": "elavocatomobile",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A08 4G 12",
+   "name_en": "Samsung Galaxy A08 4G 12",
+   "ram": 4,
+   "storage": 64,
+   "price": 9250,
+   "url": "https://elavocatomobile.net/product/samsung-galaxy-a08-4gb-64gb/",
    "date": "2026-12-08"
   },
   {
@@ -1115,8 +1513,8 @@
    "key": "elavocatomobile|samsung|سامسونج جالاكسي A18 4G RAM 12 Month Local Warranty|4|128",
    "store": "elavocatomobile",
    "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A18 4G 12 Month Local Warranty",
-   "name_en": "Samsung Galaxy A18 4G 12 Month Local Warranty",
+   "name_ar": "سامسونج جالاكسي A18 4G 12",
+   "name_en": "Samsung Galaxy A18 4G 12",
    "ram": 4,
    "storage": 128,
    "price": 12650,
@@ -1232,6 +1630,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "elavocatomobile|samsung|سامسونج جالاكسي A27 5G RAM Local Warranty|8|128",
+   "store": "elavocatomobile",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A27 5G",
+   "name_en": "Samsung Galaxy A27 5G",
+   "ram": 8,
+   "storage": 128,
+   "price": 17600,
+   "url": "https://elavocatomobile.net/product/samsung-galaxy-a27-5g-8-128/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج جالاكسي A27 5G PINK|8|256",
    "store": "miamicenter",
    "brand": "samsung",
@@ -1277,18 +1687,6 @@
    "storage": 256,
    "price": 20750,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a27-5g-8gb-256gb-super-amoled-120hz-best-price-in-egypt/",
-   "date": "2026-12-08"
-  },
-  {
-   "key": "elavocatomobile|samsung|سامسونج جالاكسي A27 5G RAM Local Warranty|8|128",
-   "store": "elavocatomobile",
-   "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A27 5G Local Warranty",
-   "name_en": "Samsung Galaxy A27 5G Local Warranty",
-   "ram": 8,
-   "storage": 128,
-   "price": 17600,
-   "url": "https://elavocatomobile.net/product/samsung-galaxy-a27-5g-8-128/",
    "date": "2026-12-08"
   },
   {
@@ -1385,6 +1783,18 @@
    "storage": 256,
    "price": 26000,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a37-5g-12gb-256gb/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "elavocatomobile|samsung|سامسونج جالاكسي A37 5G RAM بلس Storage Super AMOLED 120Hz 50MP Camera 5000mAh 12 Month Local Warranty|8|256",
+   "store": "elavocatomobile",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A37 5G بلس 5000mAh 12",
+   "name_en": "Samsung Galaxy A37 5G Plus 5000mAh 12",
+   "ram": 8,
+   "storage": 256,
+   "price": 23500,
+   "url": "https://elavocatomobile.net/product/samsung-galaxy-a37-5g-8gb-ram-256gb-storage-super-amoled-120hz-50mp-camera-5000mah-12-month-local-warranty/",
    "date": "2026-12-08"
   },
   {
@@ -1667,12 +2077,24 @@
    "key": "elavocatomobile|samsung|سامسونج جالاكسي A57 5G RAM Best Performance Mid Range Phone with AMOLED 120Hz Display|12|256",
    "store": "elavocatomobile",
    "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A57 5G Best Performance Mid Range Phone with Display",
-   "name_en": "Samsung Galaxy A57 5G Best Performance Mid Range Phone with Display",
+   "name_ar": "سامسونج جالاكسي A57 5G Best Performance Mid Range Phone with",
+   "name_en": "Samsung Galaxy A57 5G Best Performance Mid Range Phone with",
    "ram": 12,
    "storage": 256,
    "price": 31300,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a57-5g-12gb-256gb-egypt/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "elavocatomobile|samsung|سامسونج جالاكسي A57 5G RAM Storage 50MP OIS Camera 120Hz Super AMOLED بلس Display|8|256",
+   "store": "elavocatomobile",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A57 5G OIS بلس",
+   "name_en": "Samsung Galaxy A57 5G OIS Plus",
+   "ram": 8,
+   "storage": 256,
+   "price": 28000,
+   "url": "https://elavocatomobile.net/product/samsung-galaxy-a57-5g-8gb-256gb/",
    "date": "2026-12-08"
   },
   {
@@ -1709,6 +2131,18 @@
    "storage": 512,
    "price": 73700,
    "url": "https://miamicenters.com/product/samsung-galaxy-s25-ultra-512-12gb-titanium-silverblue-g/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|samsung|سامسونج جالاكسي S25 ألترا 5G|12|",
+   "store": "gadedly",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S25 ألترا 5G",
+   "name_en": "Samsung Galaxy S25 Ultra 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 44999,
+   "url": "https://gadedly.com/products/samsung-galaxy-s25-ultra-dual-sim-5g",
    "date": "2026-12-08"
   },
   {
@@ -1808,6 +2242,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "gadedly|samsung|سامسونج جالاكسي S26 ألترا||256",
+   "store": "gadedly",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 ألترا",
+   "name_en": "Samsung Galaxy S26 Ultra",
+   "ram": null,
+   "storage": 256,
+   "price": 52999,
+   "url": "https://gadedly.com/products/samsung-galaxy-s26-ultra",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|samsung|سامسونج جالاكسي S26 ألترا|12|512",
    "store": "dream2000",
    "brand": "samsung",
@@ -1820,6 +2266,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "gadedly|samsung|سامسونج جالاكسي S26 ألترا||512",
+   "store": "gadedly",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 ألترا",
+   "name_en": "Samsung Galaxy S26 Ultra",
+   "ram": null,
+   "storage": 512,
+   "price": 63999,
+   "url": "https://gadedly.com/products/samsung-galaxy-s26-ultra",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|samsung|سامسونج جالاكسي S26 ألترا|16|1024",
    "store": "dream2000",
    "brand": "samsung",
@@ -1829,6 +2287,42 @@
    "storage": 1024,
    "price": 104990,
    "url": "https://dream2000.com/products/galaxy-s26-ultra",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|samsung|سامسونج جالاكسي S26 ألترا||1024",
+   "store": "gadedly",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 ألترا",
+   "name_en": "Samsung Galaxy S26 Ultra",
+   "ram": null,
+   "storage": 1024,
+   "price": 75999,
+   "url": "https://gadedly.com/products/samsung-galaxy-s26-ultra",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|samsung|سامسونج جالاكسي S26 ألترا Dynamic LTPO AMOLED 2X||256",
+   "store": "smartkoshk",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 ألترا 2X",
+   "name_en": "Samsung Galaxy S26 Ultra 2X",
+   "ram": null,
+   "storage": 256,
+   "price": 67990,
+   "url": "https://smartkoshk.com/products/samsung-galaxy-s26-ultra-6-9-dynamic-ltpo-amoled-2x-120hz-snapdragon-8-elite-gen-5-3-nm-200-mp-f-1-4-camera-ip68",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|samsung|سامسونج جالاكسي S26 ألترا Dynamic LTPO AMOLED 2X||512",
+   "store": "smartkoshk",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 ألترا 2X",
+   "name_en": "Samsung Galaxy S26 Ultra 2X",
+   "ram": null,
+   "storage": 512,
+   "price": 76990,
+   "url": "https://smartkoshk.com/products/samsung-galaxy-s26-ultra-6-9-dynamic-ltpo-amoled-2x-120hz-snapdragon-8-elite-gen-5-3-nm-200-mp-f-1-4-camera-ip68",
    "date": "2026-12-08"
   },
   {
@@ -1859,8 +2353,8 @@
    "key": "elavocatomobile|samsung|سامسونج جالاكسي S26 ألترا 5G RAM Storage جالاكسي AI 12 Month Local Warranty|12|256",
    "store": "elavocatomobile",
    "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي S26 ألترا 5G جالاكسي AI 12 Month Local Warranty",
-   "name_en": "Samsung Galaxy S26 Ultra 5G AI 12 Month Local Warranty",
+   "name_ar": "سامسونج جالاكسي S26 ألترا 5G جالاكسي AI 12",
+   "name_en": "Samsung Galaxy S26 Ultra 5G AI 12",
    "ram": 12,
    "storage": 256,
    "price": 66000,
@@ -1901,6 +2395,18 @@
    "storage": 256,
    "price": 79200,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-256-12gb-sky-blue/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|samsung|سامسونج جالاكسي S26 بلس Dynamic LTPO AMOLED 2X||256",
+   "store": "smartkoshk",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 بلس 2X",
+   "name_en": "Samsung Galaxy S26 Plus 2X",
+   "ram": null,
+   "storage": 256,
+   "price": 55990,
+   "url": "https://smartkoshk.com/products/samsung-galaxy-s26-6-7-dynamic-ltpo-amoled-2x-120hz-snapdragon-8-elite-gen-5-3-nm-50mp-f-1-8-camera-ip68",
    "date": "2026-12-08"
   },
   {
@@ -2003,8 +2509,8 @@
    "key": "elavocatomobile|samsung|سامسونج جالاكسي Tab A11 بلس 5G RAM Local Warranty|8|256",
    "store": "elavocatomobile",
    "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي Tab A11 بلس 5G Local Warranty",
-   "name_en": "Samsung Galaxy Tab A11 Plus 5G Local Warranty",
+   "name_ar": "سامسونج جالاكسي Tab A11 بلس 5G",
+   "name_en": "Samsung Galaxy Tab A11 Plus 5G",
    "ram": 8,
    "storage": 256,
    "price": 21200,
@@ -2084,6 +2590,54 @@
    "date": "2026-12-08"
   },
   {
+   "key": "gadedly|samsung|سامسونج جالاكسي Z Flip 8 5G|12|",
+   "store": "gadedly",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Flip 8 5G",
+   "name_en": "Samsung Galaxy Z Flip 8 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 59999,
+   "url": "https://gadedly.com/products/samsung-galaxy-z-flip-8-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|samsung|سامسونج جالاكسي Z Flip 8 6.9 inches Super AMOLED||",
+   "store": "smartkoshk",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Flip 8 6.9 inches",
+   "name_en": "Samsung Galaxy Z Flip 8 6.9 inches",
+   "ram": null,
+   "storage": null,
+   "price": 54990,
+   "url": "https://smartkoshk.com/products/samsung-galaxy-z-flip-8",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|samsung|سامسونج جالاكسي Z Fold 7|12|",
+   "store": "gadedly",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Fold 7",
+   "name_en": "Samsung Galaxy Z Fold 7",
+   "ram": 12,
+   "storage": null,
+   "price": 67999,
+   "url": "https://gadedly.com/products/samsung-galaxy-z-fold-7",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|samsung|سامسونج جالاكسي Z Fold 7|16|",
+   "store": "gadedly",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Fold 7",
+   "name_en": "Samsung Galaxy Z Fold 7",
+   "ram": 16,
+   "storage": null,
+   "price": 89999,
+   "url": "https://gadedly.com/products/samsung-galaxy-z-fold-7",
+   "date": "2026-12-08"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج جالاكسي Z Fold 8|12|256",
    "store": "miamicenter",
    "brand": "samsung",
@@ -2105,6 +2659,78 @@
    "storage": 256,
    "price": 128999,
    "url": "https://miamicenters.com/product/samsung-galaxy-z-fold-8-256-12gb-cream/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|samsung|سامسونج جالاكسي Z Fold 8 5G|12|",
+   "store": "gadedly",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Fold 8 5G",
+   "name_en": "Samsung Galaxy Z Fold 8 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 84999,
+   "url": "https://gadedly.com/products/samsung-galaxy-z-fold-8-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|samsung|سامسونج جالاكسي Z Fold 8 5G|16|",
+   "store": "gadedly",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Fold 8 5G",
+   "name_en": "Samsung Galaxy Z Fold 8 5G",
+   "ram": 16,
+   "storage": null,
+   "price": 115999,
+   "url": "https://gadedly.com/products/samsung-galaxy-z-fold-8-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|samsung|سامسونج جالاكسي Z Fold 8 5G Foldable Dynamic LTPO AMOLED 2X||256",
+   "store": "smartkoshk",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Fold 8 5G Foldable 2X",
+   "name_en": "Samsung Galaxy Z Fold 8 5G Foldable 2X",
+   "ram": null,
+   "storage": 256,
+   "price": 79990,
+   "url": "https://smartkoshk.com/products/samsung-galaxy-z-fold-8-5g-7-6-foldable-dynamic-ltpo-amoled-2x-120hz-snapdragon-8-elite-gen-5-3-nm-50-mp-f-1-8-camera-ip48",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|samsung|سامسونج جالاكسي Z Fold 8 ألترا 5G|12|",
+   "store": "gadedly",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Fold 8 ألترا 5G",
+   "name_en": "Samsung Galaxy Z Fold 8 Ultra 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 92999,
+   "url": "https://gadedly.com/products/samsung-galaxy-z-fold-8-ultra-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|samsung|سامسونج جالاكسي Z Fold 8 ألترا 5G|16|",
+   "store": "gadedly",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Fold 8 ألترا 5G",
+   "name_en": "Samsung Galaxy Z Fold 8 Ultra 5G",
+   "ram": 16,
+   "storage": null,
+   "price": 127999,
+   "url": "https://gadedly.com/products/samsung-galaxy-z-fold-8-ultra-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|samsung|سامسونج جالاكسي Z Fold 8 ألترا 5G Foldable Dynamic LTPO AMOLED 2X||256",
+   "store": "smartkoshk",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Fold 8 ألترا 5G Foldable 2X",
+   "name_en": "Samsung Galaxy Z Fold 8 Ultra 5G Foldable 2X",
+   "ram": null,
+   "storage": 256,
+   "price": 94990,
+   "url": "https://smartkoshk.com/products/samsung-galaxy-z-fold8-ultra-5g-3-6-5-inches-snapdragon-8-elite-gen-5-5000mah",
    "date": "2026-12-08"
   },
   {
@@ -2216,6 +2842,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "smartkoshk|xiaomi|شاومي 18 برو ماكس LTPO AMOLED||512",
+   "store": "smartkoshk",
+   "brand": "xiaomi",
+   "name_ar": "شاومي 18 برو ماكس",
+   "name_en": "Xiaomi 18 Pro Max",
+   "ram": null,
+   "storage": 512,
+   "price": 78990,
+   "url": "https://smartkoshk.com/products/xiaomi-18-pro-max-6-9-ltpo-amoled-68b-colors-2160hz-pwm-120hz-snapdragon-8-elite-extreme-gen-6-2-nm-200-mp-f-1-7-camera-ip68",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|xiaomi|شاومي بوكو C85|8|256",
    "store": "dream2000",
    "brand": "xiaomi",
@@ -2243,12 +2881,60 @@
    "key": "elavocatomobile|xiaomi|شاومي بوكو C85 4G RAM Storage 6000mAh 33W Fast Charging Helio G81 ألترا Best Price in Egypt|8|256",
    "store": "elavocatomobile",
    "brand": "xiaomi",
-   "name_ar": "شاومي بوكو C85 4G 6000mAh 33W Fast Charging Helio G81 ألترا",
-   "name_en": "Xiaomi POCO C85 4G 6000mAh 33W Fast Charging Helio G81 Ultra",
+   "name_ar": "شاومي بوكو C85 4G 6000mAh 33W Fast Charging",
+   "name_en": "Xiaomi POCO C85 4G 6000mAh 33W Fast Charging",
    "ram": 8,
    "storage": 256,
    "price": 11800,
    "url": "https://elavocatomobile.net/product/xiaomi-poco-c85-4g-8gb-256gb/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "gadedly|xiaomi|شاومي بوكو X7 برو 5G|12|",
+   "store": "gadedly",
+   "brand": "xiaomi",
+   "name_ar": "شاومي بوكو X7 برو 5G",
+   "name_en": "Xiaomi POCO X7 Pro 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 22499,
+   "url": "https://gadedly.com/products/xiaomi-poco-x7-pro-dual-sim-5g",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|xiaomi|شاومي بوكو X7 برو 5G AMOLED 120Hz||512",
+   "store": "smartkoshk",
+   "brand": "xiaomi",
+   "name_ar": "شاومي بوكو X7 برو 5G",
+   "name_en": "Xiaomi POCO X7 Pro 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 21990,
+   "url": "https://smartkoshk.com/products/xiaomi-poco-x7-pro-6-67-amoled-120hz-mediatek-dimensity-8400-ultra-4-nm-50-mp-f-1-5-6000-mah",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|xiaomi|شاومي بوكو X8 برو AMOLED||512",
+   "store": "smartkoshk",
+   "brand": "xiaomi",
+   "name_ar": "شاومي بوكو X8 برو",
+   "name_en": "Xiaomi POCO X8 Pro",
+   "ram": null,
+   "storage": 512,
+   "price": 26490,
+   "url": "https://smartkoshk.com/products/xiaomi-poco-x8-pro-6-59-amoled-68b-colors-120hz-dolby-vision-dimensity-8500-ultra-4-nm-50-mp-f-1-5-camera-ip69k",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|xiaomi|شاومي بوكو X8 برو ماكس AMOLED||512",
+   "store": "smartkoshk",
+   "brand": "xiaomi",
+   "name_ar": "شاومي بوكو X8 برو ماكس",
+   "name_en": "Xiaomi POCO X8 Pro Max",
+   "ram": null,
+   "storage": 512,
+   "price": 31990,
+   "url": "https://smartkoshk.com/products/xiaomi-poco-x8-pro-max-6-83-amoled-68b-colors-120hz-dolby-vision-hdr10-dimensity-9500s-3-nm-50-mp-f-1-5-camera-ip69k",
    "date": "2026-12-08"
   },
   {
@@ -2687,8 +3373,8 @@
    "key": "elavocatomobile|xiaomi|شاومي ريدمي نوت 17 برو 5G RAM Best Price in Egypt 18 Month Local Warranty|12|256",
    "store": "elavocatomobile",
    "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي نوت 17 برو 5G 18 Month Local Warranty",
-   "name_en": "Xiaomi Note 17 Pro 5G 18 Month Local Warranty",
+   "name_ar": "شاومي ريدمي نوت 17 برو 5G 18",
+   "name_en": "Xiaomi Note 17 Pro 5G 18",
    "ram": 12,
    "storage": 256,
    "price": 26000,
@@ -2771,8 +3457,8 @@
    "key": "elavocatomobile|xiaomi|شاومي ريدمي A7 RAM Storage 6.88 120Hz Display|3|64",
    "store": "elavocatomobile",
    "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي A7 6.88 Display",
-   "name_en": "Xiaomi A7 6.88 Display",
+   "name_ar": "شاومي ريدمي A7 6.88",
+   "name_en": "Xiaomi A7 6.88",
    "ram": 3,
    "storage": 64,
    "price": 7650,
@@ -2912,11 +3598,23 @@
    "date": "2026-12-08"
   },
   {
+   "key": "smartkoshk|xiaomi|شاومي ريدمي K100 برو ماكس AMOLED||256",
+   "store": "smartkoshk",
+   "brand": "xiaomi",
+   "name_ar": "شاومي ريدمي K100 برو ماكس",
+   "name_en": "Xiaomi K100 Pro Max",
+   "ram": null,
+   "storage": 256,
+   "price": 36490,
+   "url": "https://smartkoshk.com/products/xiaomi-redmi-k100-pro-max-6-9-amoled-68b-colors-185hz-dolby-vision-snapdragon-8-elite-gen-5-3-nm-200-mp-f-1-7-camera-ip68-ip69",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elavocatomobile|xiaomi|شاومي ريدمي Pad 2 4G RAM 11 2.5K Display Local Warranty|8|256",
    "store": "elavocatomobile",
    "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي Pad 2 4G 11 2.5K Display Local Warranty",
-   "name_en": "Xiaomi Pad 2 4G 11 2.5K Display Local Warranty",
+   "name_ar": "شاومي ريدمي Pad 2 4G 11 2.5K",
+   "name_en": "Xiaomi Pad 2 4G 11 2.5K",
    "ram": 8,
    "storage": 256,
    "price": 18000,
@@ -3164,6 +3862,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "smartkoshk|oppo|أوبو رينو 16 برو LTPO AMOLED||256",
+   "store": "smartkoshk",
+   "brand": "oppo",
+   "name_ar": "أوبو رينو 16 برو",
+   "name_en": "OPPO Reno 16 Pro",
+   "ram": null,
+   "storage": 256,
+   "price": 37990,
+   "url": "https://smartkoshk.com/products/oppo-reno-16-pro-6-78-ltpo-amoled-1b-colors-120hz-2160hz-pwm-dimensity-9500s-3-nm-200-mp-f-1-8-camera-ip68-ip69k",
+   "date": "2026-12-08"
+  },
+  {
    "key": "elhashimstore|oppo|أوبو رينو 16 برو 5G||",
    "store": "elhashimstore",
    "brand": "oppo",
@@ -3353,6 +4063,30 @@
    "storage": 512,
    "price": 102897,
    "url": "https://miamicenters.com/product/oppo-find-x10promax/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|oppo|أوبو فايند X9s برو AMOLED 1B colors||256",
+   "store": "smartkoshk",
+   "brand": "oppo",
+   "name_ar": "أوبو فايند X9s برو 1B colors",
+   "name_en": "OPPO Find X9s Pro 1B colors",
+   "ram": null,
+   "storage": 256,
+   "price": 40490,
+   "url": "https://smartkoshk.com/products/oppo-find-x9s-pro-6-32-amoled-1b-colors-144hz-3840hz-pwm-dolby-vision-dimensity-9500-3-nm-200mp-camera-ip68-ip69",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|oppo|أوبو فايند X9s برو AMOLED 1B colors||512",
+   "store": "smartkoshk",
+   "brand": "oppo",
+   "name_ar": "أوبو فايند X9s برو 1B colors",
+   "name_en": "OPPO Find X9s Pro 1B colors",
+   "ram": null,
+   "storage": 512,
+   "price": 46990,
+   "url": "https://smartkoshk.com/products/oppo-find-x9s-pro-6-32-amoled-1b-colors-144hz-3840hz-pwm-dolby-vision-dimensity-9500-3-nm-200mp-camera-ip68-ip69",
    "date": "2026-12-08"
   },
   {
@@ -3611,8 +4345,8 @@
    "key": "elavocatomobile|oppo|أوبو A6t 5G RAM Storage 12 Month Local Warranty|6|128",
    "store": "elavocatomobile",
    "brand": "oppo",
-   "name_ar": "أوبو A6t 5G 12 Month Local Warranty",
-   "name_en": "OPPO A6t 5G 12 Month Local Warranty",
+   "name_ar": "أوبو A6t 5G 12",
+   "name_en": "OPPO A6t 5G 12",
    "ram": 6,
    "storage": 128,
    "price": 15550,
@@ -4232,6 +4966,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "elavocatomobile|honor|هونر 600 RAM Storage 200MP Camera Best Price in Egypt|8|256",
+   "store": "elavocatomobile",
+   "brand": "honor",
+   "name_ar": "هونر 600",
+   "name_en": "HONOR 600",
+   "ram": 8,
+   "storage": 256,
+   "price": 27200,
+   "url": "https://elavocatomobile.net/product/honor-600-8gb-256gb/",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|honor|هونر 600 5G|8|256",
    "store": "dream2000",
    "brand": "honor",
@@ -4307,8 +5053,8 @@
    "key": "elavocatomobile|honor|هونر 600 5G RAM Storage 12 Month Local Warranty|12|256",
    "store": "elavocatomobile",
    "brand": "honor",
-   "name_ar": "هونر 600 5G 12 Month Local Warranty",
-   "name_en": "HONOR 600 5G 12 Month Local Warranty",
+   "name_ar": "هونر 600 5G 12",
+   "name_en": "HONOR 600 5G 12",
    "ram": 12,
    "storage": 256,
    "price": 31700,
@@ -4712,6 +5458,54 @@
    "date": "2026-12-08"
   },
   {
+   "key": "smartkoshk|honor|هونر Win RT 5G AMOLED 185Hz HDR||256",
+   "store": "smartkoshk",
+   "brand": "honor",
+   "name_ar": "هونر Win RT 5G HDR",
+   "name_en": "HONOR Win RT 5G HDR",
+   "ram": null,
+   "storage": 256,
+   "price": 30990,
+   "url": "https://smartkoshk.com/products/honor-win-rt-5g-6-83-amoled-185hz-hdr-snapdragon-8-elite-50mp-dual-camera-10000mah",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|honor|هونر Win RT 5G AMOLED 185Hz HDR||512",
+   "store": "smartkoshk",
+   "brand": "honor",
+   "name_ar": "هونر Win RT 5G HDR",
+   "name_en": "HONOR Win RT 5G HDR",
+   "ram": null,
+   "storage": 512,
+   "price": 35990,
+   "url": "https://smartkoshk.com/products/honor-win-rt-5g-6-83-amoled-185hz-hdr-snapdragon-8-elite-50mp-dual-camera-10000mah",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|honor|هونر Win RT2 5G AMOLED||256",
+   "store": "smartkoshk",
+   "brand": "honor",
+   "name_ar": "هونر Win RT2 5G",
+   "name_en": "HONOR Win RT2 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 37990,
+   "url": "https://smartkoshk.com/products/honor-win-rt2-5g-6-89-185hz-oled-snapdragon-8-elite-gen-5-200mp-camera-12070mah",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|honor|هونر Win Turbo 5G AMOLED 120Hz||256",
+   "store": "smartkoshk",
+   "brand": "honor",
+   "name_ar": "هونر Win Turbo 5G",
+   "name_en": "HONOR Win Turbo 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 27990,
+   "url": "https://smartkoshk.com/products/honor-win-turbo-5g-6-79-amoled-120hz-dimensity-8500-racing-edition-50mp-dual-camera-10000mah",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|honor|هونر X5C بلس|4|128",
    "store": "dream2000",
    "brand": "honor",
@@ -4745,18 +5539,6 @@
    "storage": 128,
    "price": 11880,
    "url": "https://dream2000.com/products/honor-x6e-4gb-ram-128gb",
-   "date": "2026-12-08"
-  },
-  {
-   "key": "dream2000|honor|هونر X7D|8|256",
-   "store": "dream2000",
-   "brand": "honor",
-   "name_ar": "هونر X7D",
-   "name_en": "HONOR X7D",
-   "ram": 8,
-   "storage": 256,
-   "price": 15990,
-   "url": "https://dream2000.com/products/honor-x7d-meteor",
    "date": "2026-12-08"
   },
   {
@@ -5339,8 +6121,8 @@
    "key": "elavocatomobile|infinix|إنفينكس سمارت 20 RAM بلس Storage Helio G81 120Hz Display Best Price in Egypt Local Warranty|4|128",
    "store": "elavocatomobile",
    "brand": "infinix",
-   "name_ar": "إنفينكس سمارت 20 بلس Helio G81 Display Local Warranty",
-   "name_en": "Infinix Smart 20 Plus Helio G81 Display Local Warranty",
+   "name_ar": "إنفينكس سمارت 20 بلس",
+   "name_en": "Infinix Smart 20 Plus",
    "ram": 4,
    "storage": 128,
    "price": 8650,
@@ -5429,6 +6211,18 @@
    "storage": 256,
    "price": 15888,
    "url": "https://elhashimstore.com/product/infinix-hot-60-pro-dual-sim-256gb-8gb-ram-4g-sapphire-blue/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "elavocatomobile|infinix|إنفينكس هوت 60 برو بلس RAM بلس Storage 144Hz AMOLED Display Helio G200 50MP Sony Camera 24 Month Local Warranty Best Price in Egypt|8|256",
+   "store": "elavocatomobile",
+   "brand": "infinix",
+   "name_ar": "إنفينكس هوت 60 برو بلس",
+   "name_en": "Infinix Hot 60 Pro Plus",
+   "ram": 8,
+   "storage": 256,
+   "price": 14200,
+   "url": "https://elavocatomobile.net/product/infinix-hot-60-pro/",
    "date": "2026-12-08"
   },
   {
@@ -5576,6 +6370,18 @@
    "date": "2026-12-08"
   },
   {
+   "key": "smartkoshk|vivo|فيفو iQOO Z11 5G AMOLED||256",
+   "store": "smartkoshk",
+   "brand": "vivo",
+   "name_ar": "فيفو iQOO Z11 5G",
+   "name_en": "vivo iQOO Z11 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 22990,
+   "url": "https://smartkoshk.com/products/vivo-iqoo-z11-5g-8gb-ram-256gb-storage",
+   "date": "2026-12-08"
+  },
+  {
    "key": "dream2000|vivo|فيفو V60 لايت|8|256",
    "store": "dream2000",
    "brand": "vivo",
@@ -5597,6 +6403,18 @@
    "storage": 256,
    "price": 17065,
    "url": "https://miamicenters.com/product/vivo-v60-lite-256/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "dream2000|vivo|فيفو V70 5G|8|256",
+   "store": "dream2000",
+   "brand": "vivo",
+   "name_ar": "فيفو V70 5G",
+   "name_en": "vivo V70 5G",
+   "ram": 8,
+   "storage": 256,
+   "price": 34999,
+   "url": "https://dream2000.com/products/vivo-v70-5g",
    "date": "2026-12-08"
   },
   {
@@ -6500,6 +7318,54 @@
    "date": "2026-12-08"
   },
   {
+   "key": "smartkoshk|nothing|ناثينج 3a برو 5G||256",
+   "store": "smartkoshk",
+   "brand": "nothing",
+   "name_ar": "ناثينج 3a برو 5G",
+   "name_en": "Nothing 3a Pro 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 25990,
+   "url": "https://smartkoshk.com/products/nothing-phone-3a-pro-5g-6-77-amoled-1b-colors-120hz-qualcomm-sm7635-snapdragon-7s-gen-3-4-nm-50-mp-5000-mah-android-15-up-to-3-major-android-upgrades-nothing-os-3-1",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|nothing|ناثينج 3a لايت AMOLED||256",
+   "store": "smartkoshk",
+   "brand": "nothing",
+   "name_ar": "ناثينج 3a لايت",
+   "name_en": "Nothing 3a Lite",
+   "ram": null,
+   "storage": 256,
+   "price": 17490,
+   "url": "https://smartkoshk.com/products/nothing-phone-3a-lite-6-77-amoled-1b-colors-120hz-dimensity-7300-pro-4-nm-50-mp-f-1-9-camera-ip54",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|nothing|ناثينج 4a برو AMOLED||256",
+   "store": "smartkoshk",
+   "brand": "nothing",
+   "name_ar": "ناثينج 4a برو",
+   "name_en": "Nothing 4a Pro",
+   "ram": null,
+   "storage": 256,
+   "price": 39990,
+   "url": "https://smartkoshk.com/products/nothing-phone-4a-pro-6-83-amoled-144hz-hdr10-snapdragon-7-gen-4-4-nm-50-mp-f-1-9-camera-ip65",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|nothing|ناثينج CMF Phone 2 برو AMOLED||256",
+   "store": "smartkoshk",
+   "brand": "nothing",
+   "name_ar": "ناثينج CMF Phone 2 برو",
+   "name_en": "Nothing CMF Phone 2 Pro",
+   "ram": null,
+   "storage": 256,
+   "price": 19444,
+   "url": "https://smartkoshk.com/products/nothing-cmf-phone-2-pro-6-77-amoled-1b-colors-120hz-hdr10-dimensity-7300-pro-4-nm-50-mp-f-1-9-camera-ip54",
+   "date": "2026-12-08"
+  },
+  {
    "key": "miamicenter|google|جوجل Google Fitbit Air GW9C8 WG||",
    "store": "miamicenter",
    "brand": "google",
@@ -6509,6 +7375,126 @@
    "storage": null,
    "price": 10094,
    "url": "https://miamicenters.com/product/google-fitbit-air-black-gw9c8-wg/",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|google|جوجل Pixel 10A 5G P OLED||256",
+   "store": "smartkoshk",
+   "brand": "google",
+   "name_ar": "جوجل Pixel 10A 5G P",
+   "name_en": "Google Pixel 10A 5G P",
+   "ram": null,
+   "storage": 256,
+   "price": 29990,
+   "url": "https://smartkoshk.com/products/google-pixel-10a-5g-6-3-p-oled-hdr-120hz-display-google-tensor-g4-4-nm-48-mp-f-1-7-camera-ip68",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|google|جوجل Pixel 11 برو XL LTPO OLED||256",
+   "store": "smartkoshk",
+   "brand": "google",
+   "name_ar": "جوجل Pixel 11 برو XL",
+   "name_en": "Google Pixel 11 Pro XL",
+   "ram": null,
+   "storage": 256,
+   "price": 59990,
+   "url": "https://smartkoshk.com/products/google-pixel-11-pro-xl-6-8-ltpo-oled-120hz-hdr10-2400-nits-google-tensor-g6-3-nm-50-mp-f-1-7-camera-ip68",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|oneplus|ون بلس 13s 5G||512",
+   "store": "smartkoshk",
+   "brand": "oneplus",
+   "name_ar": "ون بلس 13s 5G",
+   "name_en": "OnePlus Plus 13s 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 33990,
+   "url": "https://smartkoshk.com/products/oneplus-13s",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|oneplus|ون بلس 15 5G Dual LTPO AMOLED Display||256",
+   "store": "smartkoshk",
+   "brand": "oneplus",
+   "name_ar": "ون بلس 15 5G Dual",
+   "name_en": "OnePlus Plus 15 5G Dual",
+   "ram": null,
+   "storage": 256,
+   "price": 41490,
+   "url": "https://smartkoshk.com/products/oneplus-15-5g-egypt",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|oneplus|ون بلس 15 5G Dual LTPO AMOLED Display||512",
+   "store": "smartkoshk",
+   "brand": "oneplus",
+   "name_ar": "ون بلس 15 5G Dual",
+   "name_en": "OnePlus Plus 15 5G Dual",
+   "ram": null,
+   "storage": 512,
+   "price": 45990,
+   "url": "https://smartkoshk.com/products/oneplus-15-5g-egypt",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|oneplus|ون بلس 16 LTPO AMOLED||256",
+   "store": "smartkoshk",
+   "brand": "oneplus",
+   "name_ar": "ون بلس 16",
+   "name_en": "OnePlus Plus 16",
+   "ram": null,
+   "storage": 256,
+   "price": 51990,
+   "url": "https://smartkoshk.com/products/oneplus-16-6-78-ltpo-amoled-1b-colors-185hz-200-mp-f-1-6-camera-snapdragon-8-elite-extreme-gen-6-2-nm-ip68-ip69k",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|oneplus|ون بلس 16 LTPO AMOLED||512",
+   "store": "smartkoshk",
+   "brand": "oneplus",
+   "name_ar": "ون بلس 16",
+   "name_en": "OnePlus Plus 16",
+   "ram": null,
+   "storage": 512,
+   "price": 63990,
+   "url": "https://smartkoshk.com/products/oneplus-16-6-78-ltpo-amoled-1b-colors-185hz-200-mp-f-1-6-camera-snapdragon-8-elite-extreme-gen-6-2-nm-ip68-ip69k",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|oneplus|ون بلس Ace 7 LTPO AMOLED||256",
+   "store": "smartkoshk",
+   "brand": "oneplus",
+   "name_ar": "ون بلس Ace 7",
+   "name_en": "OnePlus Plus Ace 7",
+   "ram": null,
+   "storage": 256,
+   "price": 34990,
+   "url": "https://smartkoshk.com/products/oneplus-ace-7-6-78-ltpo-amoled-1b-colors-185hz-snapdragon-8-elite-gen-5-v-series-3-nm-200-mp-f-1-8-camera-ip68-ip69k",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|oneplus|ون بلس Ace 7 برو LTPO AMOLED||256",
+   "store": "smartkoshk",
+   "brand": "oneplus",
+   "name_ar": "ون بلس Ace 7 برو",
+   "name_en": "OnePlus Plus Ace 7 Pro",
+   "ram": null,
+   "storage": 256,
+   "price": 36990,
+   "url": "https://smartkoshk.com/products/oneplus-ace-7-pro-6-78-ltpo-amoled-1b-colors-185hz-3840hz-pwm-hdr10-snapdragon-8-elite-gen-5-3-nm-200-mp-f-1-8-camera-ip68-ip69k",
+   "date": "2026-12-08"
+  },
+  {
+   "key": "smartkoshk|oneplus|ون بلس Turbo 6x IPS LCD||256",
+   "store": "smartkoshk",
+   "brand": "oneplus",
+   "name_ar": "ون بلس Turbo 6x",
+   "name_en": "OnePlus Plus Turbo 6x",
+   "ram": null,
+   "storage": 256,
+   "price": 18990,
+   "url": "https://smartkoshk.com/products/oneplus-turbo-6x-6-72-ips-lcd-144hz-dimensity-7360-super-4-nm-50mp-f-1-8-camera-ip64",
    "date": "2026-12-08"
   },
   {

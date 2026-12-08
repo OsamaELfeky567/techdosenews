@@ -41,6 +41,8 @@ const STORES = {
   mobilaty: { name: 'موبيلاتي', short: 'موبيلاتي', url: 'https://mobilaty.com', kind: 'retailer' },
   elhashimstore: { name: 'الهاشم ستور', short: 'الهاشم ستور', url: 'https://elhashimstore.com', kind: 'retailer' },
   elavocatomobile: { name: 'إلافوكاتو موبايل', short: 'إلافوكاتو', url: 'https://elavocatomobile.net', kind: 'retailer' },
+  smartkoshk: { name: 'سمارت كوشك', short: 'سمارت كوشك', url: 'https://smartkoshk.com', kind: 'retailer' },
+  gadedly: { name: 'جاددلي', short: 'جاددلي', url: 'https://gadedly.com', kind: 'retailer' },
   samsung: { name: 'سامسونج مصر (الموقع الرسمي)', short: 'سامسونج مصر', url: 'https://www.samsung.com/eg/smartphones/all-smartphones/', kind: 'official' },
 };
 
@@ -352,6 +354,64 @@ async function fetchWoo(id, base) {
   return [...merged.values()];
 }
 
+// ---------- source: generic Shopify collections (best-selling order) ----------
+// Titles from these shops carry full spec sheets ("... 6.7\" AMOLED, 120Hz, 50MP ..."), so the model name is
+// taken from the head of the title only, then run through the same Arabic normaliser as the other sources.
+function phoneNameFromTitle(t) {
+  let s = String(t || '').replace(/&#8211;|&#8212;/g, '-').replace(/&amp;/g, '&').replace(/&#\d+;/g, ' ');
+  s = s.split(/[,،]/)[0];
+  s = s.replace(/\d+(\.\d+)?\s*["”]/g, ' ');
+  s = s.replace(/\s+\d+(\.\d+)?\s*(inch|بوصة)\b.*$/i, ' ');
+  s = s.replace(/\s+(with|with\s+)?\d+(\.\d+)?\s*(gb|tb)\b.*$/i, ' ');
+  s = s.replace(/\s+(5G|4G|LTE)\b.*$/i, m => ' ' + m.trim());
+  // the Arabic brand prefix is added later, so drop the Latin brand word that would repeat it
+  s = s.replace(/^\s*(samsung|apple|xiaomi|oppo|realme|honor|infinix|tecno|vivo|nokia|motorola|huawei|itel|nothing|google|oneplus|hmd|redmi)\b[\s\-]*/i, ' ');
+  s = s.replace(/^\s*phone\b[\s\-]*/i, ' ');
+  return s.replace(/\s+/g, ' ').trim();
+}
+async function fetchShopify(id, base, handles) {
+  const best = new Map();
+  for (const h of handles) {
+    for (let page = 1; page <= 4; page++) {
+      let j;
+      try { j = JSON.parse(await get(`${base}/collections/${h}/products.json?limit=250&page=${page}&sort_by=best-selling`)); }
+      catch { break; }
+      const ps = j.products || [];
+      for (const p of ps) {
+        const full = String(p.title || '');
+        if (EN_NOT_PHONE.test(full) || NOT_PHONE.test(full)) continue;
+        const brand = brandKeyOf(p.vendor) || brandKeyOf(full);
+        if (!brand) continue;
+        const head = phoneNameFromTitle(full);
+        if (!/\d/.test(head)) continue;
+        const caps = takeCaps(full);
+        let cleaned = spell(cleanTitle(head)).replace(/\s+/g, ' ').trim();
+        if (cleaned.replace(/[^\u0621-\u064aa-zA-Z0-9]/g, '').length < 3) continue;
+        if (!cleaned.startsWith(BRANDS[brand].ar)) cleaned = `${BRANDS[brand].ar} ${cleaned}`;
+        for (const v of p.variants || []) {
+          const price = Math.round(parseFloat(v.price || '0'));
+          if (!v.available || !(price >= 1500) || price > 1000000) continue;
+          const fromOpts = parseOptions(v);
+          const ram = fromOpts.ram ?? caps.ram;
+          const storage = fromOpts.storage ?? caps.storage;
+          const key = `${id}|${brand}|${cleaned}|${ram || ''}|${storage || ''}`;
+          const prev = best.get(key);
+          if (!prev || price < prev.price) best.set(key, { brand, name_ar: cleaned, ram, storage, price, handle: p.handle });
+        }
+      }
+      if (ps.length < 250) break;
+      await sleep(700);
+    }
+    await sleep(400);
+  }
+  return [...best.entries()].map(([key, v]) => ({
+    key, store: id, brand: v.brand,
+    name_ar: v.name_ar, name_en: englishName(v.name_ar, BRANDS[v.brand].en),
+    ram: v.ram, storage: v.storage, price: v.price,
+    url: `${base}/products/${v.handle}`, date: today,
+  }));
+}
+
 // ---------- best sellers: merge each store's own popularity order, then high/low/average across stores ----------
 const BS = 'data/phones/best-sellers.json';
 const WORDMAP = [[/جالاكسي|جلاكسى|جالكسي/g, 'galaxy'], [/آيفون|ايفون|أيفون/g, 'iphone'], [/ريد\s?مي/g, 'redmi'], [/برو\s?ماكس/g, 'pro max'], [/برو/g, 'pro'], [/بلس|بلاس/g, 'plus'], [/الترا|ألترا/g, 'ultra'], [/لايت/g, 'lite'], [/ايدج|إيدج/g, 'edge'], [/فولد/g, 'fold'], [/فليب/g, 'flip'], [/نوت/g, 'note']];
@@ -374,7 +434,13 @@ function tidyName(n) {
     .replace(/\b(ram|storage|rom)\b/gi, ' ')
     .replace(/\bsnapdragon\s*\d+\s*[a-z]?\b/gi, ' ')
     .replace(/\b(deep|natural|desert|alpine|sage|graphite|obsidian|lavender|lavander)\b/gi, ' ')
-    .replace(/\b(super\s+)?amoled\b/gi, ' ')
+    .replace(/\b(super\s+)?(amoled|ltpo|oled|ips\s*lcd|ips|lcd|retina|xdr|dynamic)\b/gi, ' ')
+    .replace(/\b\d+\s*mp\b/gi, ' ')
+    .replace(/\bcamera\b/gi, ' ')
+    .replace(/\bip6[5-9]\b/gi, ' ')
+    .replace(/\b(display|helio|sony|exynos|mediatek|dimensity|battery|mah|warranty|local|month|inch|screen)\b.*$/i, ' ')
+    .replace(/(^|\s)(\S+)(\s+\2)(?=\s|$)/g, '$1$2')
+    .replace(/(^|\s)(\S+)(\s+\2)(?=\s|$)/g, '$1$2')
     .replace(/\b\d{2,3}\s*hz\b/gi, ' ')
     .replace(/\bgen\s*\d\b/gi, ' ')
     .replace(/\b(tax|dual sim|esim|e-sim|nfc|wifi|bluetooth)\b/gi, ' ')
@@ -428,6 +494,8 @@ const ADAPTERS = [
   ['mobilaty', () => fetchWoo('mobilaty', 'https://mobilaty.com')],
   ['elhashimstore', () => fetchWoo('elhashimstore', 'https://elhashimstore.com')],
   ['elavocatomobile', () => fetchWoo('elavocatomobile', 'https://elavocatomobile.net')],
+  ['smartkoshk', () => fetchShopify('smartkoshk', 'https://smartkoshk.com', ['latest-smartphones', 'android-phones', 'samsung-phones', 'iphone', 'oppo-smartphones', 'mi-phones'])],
+  ['gadedly', () => fetchShopify('gadedly', 'https://gadedly.com', ['android-mobile-phones', 'iphones'])],
 ];
 
 // ---------- validation ----------

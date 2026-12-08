@@ -95,14 +95,21 @@ try { const raw = JSON.parse(fs.readFileSync('data/seo/gsc-pages-28d.json', 'utf
 if (!gscPages) console.log('WARNING: data/seo/gsc-pages-28d.json missing or unreadable - no archive page is blocked (fail-open)');
 const archiveIds = new Set(archive.map(a => a && a.id));
 let archCount = 0, archBlocked = 0;
+// The snapshot only covers pages that already existed when it was exported. A page published after
+// that date is simply absent from the file, which is not evidence of zero impressions, so it stays
+// indexable until a newer snapshot covers it.
+const GSC_SNAPSHOT_DATE = '2026-12-08';
+let archUncovered = 0;
 for (const a of articles) {
   if (!archiveIds.has(a.id)) continue;
   archCount++;
+  const covered = !(a.date && String(a.date).slice(0, 10) > GSC_SNAPSHOT_DATE);
+  if (!covered) { archUncovered++; continue; }
   const hasImpressions = gscPages ? gscPages.has(gscNorm(url(a))) : true;
   a.noindex = !hasImpressions;
   if (!hasImpressions) archBlocked++;
 }
-if (gscPages) console.log(`gsc rule: ${archCount} archived pages, ${archCount - archBlocked} keep index, ${archBlocked} noindex (zero impressions in 28 days)`);
+if (gscPages) console.log(`gsc rule: ${archCount} archived pages, ${archCount - archBlocked - archUncovered} keep index, ${archBlocked} noindex (zero impressions in 28 days)${archUncovered ? `, ${archUncovered} outside the ${GSC_SNAPSHOT_DATE} snapshot (kept index)` : ''}`);
 const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content, 'utf8'); };
 if (OUT === '.') write('data/articles/url-map.json', JSON.stringify(urlMap));
 // light list for the home page and category pages (no article bodies), newest first

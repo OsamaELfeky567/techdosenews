@@ -308,15 +308,17 @@ async function main() {
   // Order: the last three days of news first (newest first, so a new article gets its voice
   // straight away), then everything else by how much Google Search sends it - the closest thing
   // to "most read" that lives in the repo (data/seo/gsc-pages-28d.json is Search Console order).
-  const gsc = (() => { try { return JSON.parse(fs.readFileSync('data/seo/gsc-pages-28d.json', 'utf8')); } catch { return []; } })();
-  const rank = new Map((Array.isArray(gsc) ? gsc : []).map((u, i) => [u, i]));
+  const gsc = (() => { try { return JSON.parse(fs.readFileSync('data/seo/gsc-pages-28d.json', 'utf8')); } catch { return {}; } })();
+  const seen = new Map(); // url -> Search Console impressions over the last 28 days
+  if (Array.isArray(gsc)) gsc.forEach((u, i) => seen.set(u, 1e6 - i));
+  else if (gsc && typeof gsc === 'object') for (const [u, v] of Object.entries(gsc)) seen.set(u, Number(v) || 0);
   const BASE = 'https://td-arabi.com';
   const ageDays = a => (Date.now() - new Date(a.date)) / 86400000;
   const order = (a, b) => {
     const fa = ageDays(a) <= 3, fb = ageDays(b) <= 3;
     if (fa !== fb) return fa ? -1 : 1;
     if (fa) return new Date(b.date) - new Date(a.date);
-    return (rank.get(BASE + a.path) ?? 1e6) - (rank.get(BASE + b.path) ?? 1e6);
+    return (seen.get(BASE + b.path) ?? -1) - (seen.get(BASE + a.path) ?? -1);
   };
   const candidates = IDS.length
     ? published.filter(a => IDS.includes(a.id))

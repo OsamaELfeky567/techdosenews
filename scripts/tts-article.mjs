@@ -305,11 +305,24 @@ async function upload(rel, file, name, label) {
 async function main() {
   const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
   const published = index.filter(a => a && a.id && a.status === 'published' && a.body);
+  // Order: the last three days of news first (newest first, so a new article gets its voice
+  // straight away), then everything else by how much Google Search sends it - the closest thing
+  // to "most read" that lives in the repo (data/seo/gsc-pages-28d.json is Search Console order).
+  const gsc = (() => { try { return JSON.parse(fs.readFileSync('data/seo/gsc-pages-28d.json', 'utf8')); } catch { return []; } })();
+  const rank = new Map((Array.isArray(gsc) ? gsc : []).map((u, i) => [u, i]));
+  const BASE = 'https://td-arabi.com';
+  const ageDays = a => (Date.now() - new Date(a.date)) / 86400000;
+  const order = (a, b) => {
+    const fa = ageDays(a) <= 3, fb = ageDays(b) <= 3;
+    if (fa !== fb) return fa ? -1 : 1;
+    if (fa) return new Date(b.date) - new Date(a.date);
+    return (rank.get(BASE + a.path) ?? 1e6) - (rank.get(BASE + b.path) ?? 1e6);
+  };
   const candidates = IDS.length
     ? published.filter(a => IDS.includes(a.id))
     : published
       .filter(a => (FORCE || !(a.audio && a.audio.url)) && words(articleText(a.body).text) >= MIN_WORDS)
-      .sort((a, b) => new Date(b.date) - new Date(a.date))
+      .sort(order)
       .slice(0, LIMIT);
   if (!candidates.length) { console.log(JSON.stringify({ ok: true, done: 0, note: 'nothing to narrate' })); return; }
   if (!KEY) { console.log(JSON.stringify({ ok: false, error: 'GEMINI_API_KEY missing' })); return; }

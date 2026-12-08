@@ -6,12 +6,14 @@ name: Narrate articles (TTS)
 # drained in one go. Runs by hand for tests with commit=no (mp3 is uploaded as an artifact).
 on:
   schedule:
-    - cron: '41 3,15 * * *'
+    # both runs sit after the 10:00 Cairo reset of the free TTS quota; the evening one mops up
+    # whatever is left after the daily Reel (19:30 Cairo) so the Reel never loses its voice
+    - cron: '11 8,20 * * *'
   workflow_dispatch:
     inputs:
       limit:
         description: 'How many articles to narrate in this run'
-        default: '1'
+        default: '3'
       ids:
         description: 'Optional comma-separated article ids (overrides limit)'
         default: ''

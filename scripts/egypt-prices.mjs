@@ -40,6 +40,7 @@ const STORES = {
   miamicenter: { name: 'ميامي سنتر', short: 'ميامي سنتر', url: 'https://miamicenters.com', kind: 'retailer' },
   mobilaty: { name: 'موبيلاتي', short: 'موبيلاتي', url: 'https://mobilaty.com', kind: 'retailer' },
   elhashimstore: { name: 'الهاشم ستور', short: 'الهاشم ستور', url: 'https://elhashimstore.com', kind: 'retailer' },
+  elavocatomobile: { name: 'إلافوكاتو موبايل', short: 'إلافوكاتو', url: 'https://elavocatomobile.net', kind: 'retailer' },
   samsung: { name: 'سامسونج مصر (الموقع الرسمي)', short: 'سامسونج مصر', url: 'https://www.samsung.com/eg/smartphones/all-smartphones/', kind: 'official' },
 };
 
@@ -366,6 +367,16 @@ function modelSlug(r) {
   s = s.replace(/[^a-z0-9+ ]+/g, ' ').replace(/\s+/g, ' ').trim();
   return s;
 }
+const EN_JUNK = /\b(scooter|vacuum|fridge|refrigerator|washing machine|air conditioner|microwave|blender|fan|iron|kettle|toaster|headphones?|speaker|soundbar|power ?bank|smart ?watch|tablet|laptop|monitor|printer|camera|lens|drone|router|console|controller|tv|television)\b/i;
+function tidyName(n) {
+  return String(n || '')
+    .replace(/\b(best price|price in egypt|in egypt|free shipping|original|brand new|new arrival)\b/gi, ' ')
+    .replace(/\b(ram|storage|rom)\b/gi, ' ')
+    .replace(/(\S)\s+[A-Z]$/, '$1')
+    .replace(/\b(black|white|blue|green|purple|gold|silver|grey|gray|pink|red|titanium|light|dark|midnight|space|starlight|navy|cream|mint|aurora|ice|plum)\b/gi, ' ')
+    .replace(/\b(4g|5g)\s*(?=$)/i, (m) => m.toUpperCase())
+    .replace(/\s{2,}/g, ' ').replace(/\s*[-–]\s*$/, '').trim();
+}
 const modelKey = r => `${r.brand}|${modelSlug(r)}|${r.storage || ''}`;
 
 function buildBestSellers(items, rankLists) {
@@ -410,6 +421,7 @@ const ADAPTERS = [
   ['miamicenter', () => fetchWoo('miamicenter', 'https://miamicenters.com')],
   ['mobilaty', () => fetchWoo('mobilaty', 'https://mobilaty.com')],
   ['elhashimstore', () => fetchWoo('elhashimstore', 'https://elhashimstore.com')],
+  ['elavocatomobile', () => fetchWoo('elavocatomobile', 'https://elavocatomobile.net')],
 ];
 
 // ---------- validation ----------
@@ -476,6 +488,8 @@ async function fetchAll() {
     process.exit(1);
   }
 
+  for (const r of items) { r.name_ar = tidyName(r.name_ar); }
+  for (let i = items.length - 1; i >= 0; i--) if (EN_JUNK.test(items[i].name_ar)) items.splice(i, 1);
   const deduped = dropUntagged(items);
   items.length = 0;
   items.push(...deduped);

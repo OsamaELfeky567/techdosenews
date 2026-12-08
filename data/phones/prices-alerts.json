@@ -1,12 +1,13 @@
 {
- "at": "2026-12-08T09:23:40.112Z",
+ "at": "2026-12-08T09:36:32.857Z",
  "alerts": [],
  "sources": [
   {
    "id": "dream2000",
-   "ok": true,
-   "rows": 132,
-   "held": 0
+   "ok": false,
+   "rows": 131,
+   "carried": true,
+   "error": "HTTP 429"
   },
   {
    "id": "miamicenter",
@@ -25,6 +26,12 @@
    "id": "elhashimstore",
    "ok": true,
    "rows": 164,
+   "held": 0
+  },
+  {
+   "id": "elavocatomobile",
+   "ok": true,
+   "rows": 51,
    "held": 0
   }
  ]

@@ -117,7 +117,10 @@
 
 <div class="td-meta"><a href="/author/ahmed-samir/" rel="author" style="color:inherit;font-weight:700;text-decoration:none">أحمد سمير</a><time datetime="2026-12-06T17:32:20Z">٦ ديسمبر ٢٠٢٦</time><span>ألعاب</span><span>3 دقائق قراءة</span></div>
 <figure class="td-fig"><img src="https://images.pexels.com/photos/9794458/pexels-photo-9794458.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" alt="إعلان رسمي عن تفاصيل حدث نهاية الوقت وبداية لعبة فورتنايت إنفنت الجديدة" fetchpriority="high" decoding="async" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover"><figcaption style="font-size:.8rem;color:var(--muted);margin-top:6px">الصورة: Pexels</figcaption></figure>
-
+<div class="td-audio" data-src="https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1796578413539-qjf5uq.mp3" data-dur="333.2">
+<button class="td-audio-btn" type="button" aria-label="اسمع المقال بصوت قارئ"><span class="td-audio-ico" aria-hidden="true">▶</span><span class="td-audio-lab">اسمع المقال</span></button>
+<div class="td-audio-bar" role="slider" tabindex="0" aria-label="شريط التقدم في الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<span class="td-audio-time">5:33</span></div>
 <div class="td-analysis"><b>قراءة تحريرية من TD بالعربي</b><p>يقدم هذا التحديث الضخم تحولات جذرية في أسلوب اللعب تهم عشاق ألعاب الباتل رويال في المنطقة العربية الباحثين عن تجارب تنافسية أسرع ديناميكية وأكثر تشويقا. تمثل التغييرات الجديدة فرصة للمشاركة في فعاليات افتراضية ضخمة وخوض معارك على خريطة جديدة كليا مع آليات متطورة واستكشاف ميزات ترفيهية مبتكرة بدون توقف عند الفوز التقليدي. ينصح المتابعون بالاطلاع على تفاصيل التحديثات الرسمية المنشورة في المدونات الخاصة لمعرفة كافة الإصلاحات البرمجية وفهم القواعد المستحدثة قبل خوض التجربة الجديدة.</p></div>
 
 <div class="td-ad-d"></div>
@@ -159,7 +162,26 @@
 </aside>
 </main>
 <script>(function(){var b=document.getElementById('td-progress');addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);b.style.width=Math.min(100,p*100)+'%'},{passive:true})})();</script>
-
+<script>(function(){var el=document.querySelector('.td-audio');if(!el||!el.dataset.src)return;
+var btn=el.querySelector('.td-audio-btn'),ico=el.querySelector('.td-audio-ico'),lab=el.querySelector('.td-audio-lab'),bar=el.querySelector('.td-audio-bar'),fill=bar.querySelector('i'),tm=el.querySelector('.td-audio-time'),total=parseFloat(el.dataset.dur)||0,a=null,label='اسمع المقال';
+function fmt(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x;}
+function setPct(f){f=Math.max(0,Math.min(1,f||0));fill.style.width=(f*100)+'%';bar.setAttribute('aria-valuenow',Math.round(f*100));}
+function idle(){ico.textContent='▶';lab.textContent=label;}
+btn.addEventListener('click',function(){
+ if(!a){a=new Audio();a.preload='auto';a.src=el.dataset.src;
+  a.addEventListener('loadedmetadata',function(){if(!total&&a.duration){total=a.duration;tm.textContent=fmt(total);}});
+  a.addEventListener('timeupdate',function(){setPct(total?a.currentTime/total:0);tm.textContent=fmt(a.currentTime);});
+  a.addEventListener('ended',function(){setPct(0);tm.textContent=fmt(total);idle();});
+  a.addEventListener('error',function(){ico.textContent='▶';lab.textContent='الصوت غير متاح';btn.disabled=true;});
+  ico.textContent='❚❚';lab.textContent='إيقاف مؤقت';
+  var p=a.play();if(p&&p.catch)p.catch(function(){idle();});
+  return;}
+ if(a.paused){ico.textContent='❚❚';lab.textContent='إيقاف مؤقت';var q=a.play();if(q&&q.catch)q.catch(function(){idle();});}
+ else{a.pause();ico.textContent='▶';lab.textContent='متابعة الاستماع';}
+});
+bar.addEventListener('click',function(e){if(!a)return;var r=bar.getBoundingClientRect();var f=(r.right-e.clientX)/r.width;var d=a.duration||total;setPct(f);if(d){a.currentTime=Math.max(0,Math.min(d,f*d));tm.textContent=fmt(a.currentTime);}});
+bar.addEventListener('keydown',function(e){if(!a)return;var d=a.duration||total;if(!d)return;if(e.key==='ArrowLeft'){a.currentTime=Math.min(d,a.currentTime+5);}else if(e.key==='ArrowRight'){a.currentTime=Math.max(0,a.currentTime-5);}else if(e.key===' '){e.preventDefault();btn.click();}});
+})();</script>
 <footer class="sb-footer"><div class="sb-container">
 <div class="sb-footer-grid"><div class="sb-footer-col"><div class="sb-footer-logo">TD <span>بالعربي</span></div>
 <p>منصة عربية متخصصة في تغطية أخبار التقنية والذكاء الاصطناعي والشركات الناشئة.</p></div></div>

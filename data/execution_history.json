@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-08T04:46:42.160Z",
+    "status": "published",
+    "title": "نڤيديا تُطلق نماذج مفتوحة للباحثين لتسريع الابتكار في مجالات الذكاء الاصطناعي",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "groq:openai/gpt-oss-120b"
+  },
+  {
     "at": "2026-12-07T20:32:25.463Z",
     "status": "published",
     "title": "تجربة تفصيلية للعبة الرماية الجديدة جنز أوف إيشاتون وأسلوب لعبها الفريد",
@@ -581,17 +594,6 @@
     "errors": [
       "thin body 208w < 280",
       "thin body 273w < 280",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T06:01:07.689Z",
-    "status": "published",
-    "title": "تسريبات غير مؤكدة تكشف أسباب تأخر إنتاج هاتف آيفون 18 الجديد",
-    "errors": [
-      "thin body 195w < 280",
-      "thin body 221w < 280",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"

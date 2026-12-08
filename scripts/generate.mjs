@@ -605,7 +605,7 @@ async function main() {
     wj('data/article-counter.json', { next: no + 1 });
     const idx = [entry, ...index];
     const KEEP = 200;
-    if (idx.length > KEEP) { const arch = rj('data/articles/archive.json', []); wj('data/articles/archive.json', [...arch, ...idx.slice(KEEP).map(x => ({ ...x, noindex: true }))]); }
+    if (idx.length > KEEP) { const arch = rj('data/articles/archive.json', []); wj('data/articles/archive.json', [...arch, ...idx.slice(KEEP)]); }
     wj(INDEX, idx.slice(0, KEEP));
     const pl = rj('data/published_links.json', []); pl.push(c.link); wj('data/published_links.json', pl.slice(-3000));
     seenLinks.add(c.link); // and never let the same link publish twice in the same run

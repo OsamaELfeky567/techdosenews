@@ -1,3 +1,12 @@
+## Incident — 2026-12-07 — Scheduled workflows stopped firing
+- **Issue**: every `schedule:` trigger in the repo stopped firing after the GitHub Actions disruption of 7 Dec 2026 (githubstatus.com incident "Disruption with GitHub Actions", critical, created 2026-12-07T19:29Z, resolved). Last scheduled runs: generate 17:06Z, phone-prices 15:30Z, publish-keeper 19:02Z, trend-desk 20:13Z; tts-keeper.yml never fired at all. All of 8 Dec's publishing came from `workflow_dispatch`.
+- **Root cause**: GitHub-side scheduler. The workflow files still carry their cron lines and every workflow runs normally when dispatched, so this was not a repo configuration change.
+- **Fix**: the td-bot Cloudflare worker now also dispatches tts-keeper, phone-prices and publish-keeper (gated on the age of each workflow's last run), next to the existing generate, trend-desk, carousel and news-video dispatchers. Manual commands are documented in docs/WORKFLOW_MAP.md.
+- **Prevention**: no critical step depends on GitHub cron alone; every one has a worker trigger and a documented manual dispatch.
+- **Tags**: actions, cron, scheduler, worker
+
+---
+
 # Tech Dose News — Incidents
 
 ## Incident — 2026-05-26 — Telegram Links Broken

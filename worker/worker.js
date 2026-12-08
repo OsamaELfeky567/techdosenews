@@ -846,6 +846,14 @@ export default {
     const cairoH = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date());
     if (SLOT_HOURS_UTC.includes(new Date().getUTCHours()) && cairoH >= 7 && cairoH < 23) ctx.waitUntil(autoDispatch(env, "generate.yml", 200).then((r) => console.log('auto dispatch:', JSON.stringify(r))).catch((e) => console.log('auto dispatch failed:', e.message)));
     if (cairoH >= 7 && cairoH < 24) ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 200).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
+    // GitHub's own scheduler cannot be relied on (Actions disruption 7 Dec 2026 left every cron dead in this
+    // repo), so the workflows that only had a cron get a keeper here. Each call is gated by the age of that
+    // workflow's last run, so nothing is dispatched twice and an idle repo costs one API read per tick.
+    if (cairoH >= 7 && cairoH < 23) {
+      ctx.waitUntil(autoDispatch(env, "tts-keeper.yml", 25).then((r) => console.log('tts keeper dispatch:', JSON.stringify(r))).catch((e) => console.log('tts keeper dispatch failed:', e.message)));
+      ctx.waitUntil(autoDispatch(env, "publish-keeper.yml", 5 * 60).then((r) => console.log('publish keeper dispatch:', JSON.stringify(r))).catch((e) => console.log('publish keeper dispatch failed:', e.message)));
+    }
+    ctx.waitUntil(autoDispatch(env, "phone-prices.yml", 20 * 60).then((r) => console.log('phone prices dispatch:', JSON.stringify(r))).catch((e) => console.log('phone prices dispatch failed:', e.message)));
     ctx.waitUntil(weeklyPhonePrices(env).then((r) => console.log('phone prices:', JSON.stringify(r))).catch((e) => console.log('phone prices failed:', e.message)));
     ctx.waitUntil(collectStats(env).catch((e) => console.log("stats failed:", e.message)));
   },

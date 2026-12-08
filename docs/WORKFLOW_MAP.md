@@ -159,3 +159,33 @@ n8n (localhost:5678)
 └── GitHub Pages (osamaelfeky567.github.io)
     └── Public article URL verification
 ```
+
+
+## Manual dispatch (use when a scheduled run is late)
+
+GitHub's scheduler is not dependable in this repo: the Actions disruption of 7 Dec 2026 left every
+`schedule:` trigger dead (last scheduled runs: 7 Dec 17:06Z–20:13Z) while `workflow_dispatch` kept
+working. The td-bot Cloudflare worker (`worker/worker.js`, cron `*/14 * * * *`) now dispatches the
+critical workflows itself, gated on the age of each workflow's last run, so a missed cron fire is
+covered automatically. To start any of them by hand:
+
+```bash
+gh workflow run generate.yml       --repo OsamaELfeky567/techdosenews   # publish one article
+gh workflow run tts-keeper.yml     --repo OsamaELfeky567/techdosenews   # narration backfill for today
+gh workflow run tts-article.yml    --repo OsamaELfeky567/techdosenews   # narrate the newest article now
+gh workflow run phone-prices.yml   --repo OsamaELfeky567/techdosenews   # refresh /prices/ and its data
+gh workflow run carousel.yml       --repo OsamaELfeky567/techdosenews   # nightly Instagram carousel
+gh workflow run publish-keeper.yml --repo OsamaELfeky567/techdosenews   # slot+45 safety publish
+gh workflow run trend-desk.yml     --repo OsamaELfeky567/techdosenews   # 16:41 Cairo trend run
+```
+
+| Workflow | GitHub cron | Also dispatched by |
+|---|---|---|
+| generate.yml | `17 5,11,17 * * *` | worker slot dispatcher + autoDispatch |
+| trend-desk.yml | `41 14 * * *` | worker autoDispatch |
+| tts-keeper.yml | `*/30 * * * *` | worker autoDispatch (25 min gap, 07–23 Cairo) |
+| phone-prices.yml | `17 0 * * *` | worker autoDispatch (20 h gap) |
+| publish-keeper.yml | `2 6,12,18 * * *` | worker autoDispatch (5 h gap, 07–23 Cairo) |
+| carousel.yml | none | worker igCarouselCron (20:30 Cairo) |
+| news-video.yml | none | worker mediaCron |
+| tg-digest.yml | `15 18 * * *` | GitHub cron only — dispatch by hand if it misses |

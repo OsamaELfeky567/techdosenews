@@ -30,7 +30,7 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 <script src="/js/analytics.js" async></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4027440045681924" crossorigin="anonymous"></script>
 <script src="/js/push.js?v=5" defer></script>
-<script src="/js/announce.js?v=1" defer></script>`;
+<script src="/js/announce.js?v=2" defer></script>`;
 const adSlot = (size, cls = '') => {
   const key = site.ads && site.ads[size];
   if (!key || (site.ads_disabled || []).includes(size)) return '';

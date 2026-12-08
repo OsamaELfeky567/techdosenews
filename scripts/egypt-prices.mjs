@@ -656,7 +656,7 @@ function buildPage(data, articles) {
 
   const bs = rj(BS, { as_of: today, items: [] });
   const bsItems = Array.isArray(bs.items) ? bs.items : [];
-  const sections = `<h2 class="eg-brand-h" data-brand="">الأكثر مبيعًا</h2>
+  const sections = `<h2 style="font-size:1.1rem;margin:16px 0 10px">الأكثر مبيعًا</h2>
 <div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>أعلى سعر</th><th>أقل سعر</th><th>المتوسط</th></tr></thead><tbody>${bsRows(bsItems)}</tbody></table></div>`;
 
   const storeList = (data.sources || []).map(s => `${esc((STORES[s.id] || {}).name || s.id)}`).filter(Boolean).join(' · ');

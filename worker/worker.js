@@ -768,17 +768,17 @@ export default {
   },
   async scheduled(event, env, ctx) {
     const cron = (event && event.cron) || "";
-    if (cron === "32 5,8,11,14,17,20 * * *") {
+    if (cron === "32 5,11,17 * * *") {
       ctx.waitUntil(slotDispatch(env).then((r) => console.log('slot dispatch:', JSON.stringify(r))).catch((e) => console.log('slot dispatch failed:', e.message)));
       return;
     }
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));
-    // self-dispatch only covers a MISSED scheduled run: the article workflow runs six times a day (07:17-22:17 Cairo),
-    // so a 200-minute gap means a slot was missed, and nothing is dispatched overnight.
+    // self-dispatch only covers a MISSED scheduled run: the article workflow runs three times a day
+    // (07:17 / 13:17 / 19:17 Cairo), so the net only acts inside a slot hour and nothing is dispatched overnight.
     const cairoH = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date());
-    if (cairoH >= 7 && cairoH < 23) ctx.waitUntil(autoDispatch(env, "generate.yml", 200).then((r) => console.log('auto dispatch:', JSON.stringify(r))).catch((e) => console.log('auto dispatch failed:', e.message)));
+    if (SLOT_HOURS_UTC.includes(new Date().getUTCHours()) && cairoH >= 7 && cairoH < 23) ctx.waitUntil(autoDispatch(env, "generate.yml", 200).then((r) => console.log('auto dispatch:', JSON.stringify(r))).catch((e) => console.log('auto dispatch failed:', e.message)));
     if (cairoH >= 7 && cairoH < 24) ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 200).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     ctx.waitUntil(weeklyPhonePrices(env).then((r) => console.log('phone prices:', JSON.stringify(r))).catch((e) => console.log('phone prices failed:', e.message)));
     ctx.waitUntil(collectStats(env).catch((e) => console.log("stats failed:", e.message)));

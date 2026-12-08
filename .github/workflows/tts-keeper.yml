@@ -1,0 +1,65 @@
+name: Narration keeper (daily TTS backfill dispatcher)
+
+# GitHub's scheduler drops or delays most cron fires in this repo (tts-article.yml never fired on
+# schedule), so the daily backfill gets a keeper: every 30 minutes it checks whether the current
+# Pacific day (the Gemini free-quota day) already had a narration run, and dispatches one if not.
+# Nothing is narrated when a run already started today, so this costs no API requests.
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: tts-keeper
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch the daily narration run when the quota day has none
+        env:
+          GH: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          LIMIT: '6'
+        run: |
+          set -u
+          # The free TTS quota resets at midnight Pacific; wait a few minutes past it, and let the
+          # DST shift be handled by the timezone database instead of a hard-coded UTC hour.
+          if ! python3 - <<'PY'
+          import sys, datetime
+          from zoneinfo import ZoneInfo
+          now = datetime.datetime.now(ZoneInfo('America/Los_Angeles'))
+          ok = now.hour >= 0 and (now.hour * 60 + now.minute) >= 15
+          print('pacific now', now.strftime('%Y-%m-%d %H:%M'), '- ready' if ok else '- before the quota reset')
+          sys.exit(0 if ok else 1)
+          PY
+          then
+            echo "outside the quota day - nothing to do"
+            exit 0
+          fi
+          DAY_START=$(python3 - <<'PY'
+          import datetime
+          from zoneinfo import ZoneInfo
+          now = datetime.datetime.now(ZoneInfo('America/Los_Angeles'))
+          start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+          print(start.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+          PY
+          )
+          echo "quota day started at $DAY_START (UTC)"
+          RAN=$(curl -s -H "authorization: Bearer $GH" \
+            "https://api.github.com/repos/$REPO/actions/workflows/tts-article.yml/runs?created=%3E%3D$DAY_START&per_page=20" \
+            | python3 -c "import sys,json;print(len(json.load(sys.stdin).get('workflow_runs',[])))")
+          echo "narration runs since then: $RAN"
+          if [ "$RAN" != "0" ]; then echo "already ran today - nothing to do"; exit 0; fi
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+            -H "authorization: Bearer $GH" -H "accept: application/vnd.github+json" -H "content-type: application/json" \
+            "https://api.github.com/repos/$REPO/actions/workflows/tts-article.yml/dispatches" \
+            -d "{\"ref\":\"main\",\"inputs\":{\"limit\":\"$LIMIT\"}}")
+          echo "dispatch status: $CODE"
+          [ "$CODE" = "204" ]

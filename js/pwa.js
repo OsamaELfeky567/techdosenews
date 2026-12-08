@@ -124,6 +124,32 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   })();
 
+  /* Fresh page check: an open tab (or a back/forward snapshot) keeps showing the HTML it loaded,
+     which can be hours old after a deploy. GitHub Pages sends Last-Modified for every page, so on
+     return to the tab we ask the server for it and reload once if the live copy is newer. */
+  var LOADED_KEY = 'td-page-loaded:';
+  function freshCheck() {
+    var loaded = 0;
+    try { loaded = Number(sessionStorage.getItem(LOADED_KEY + location.pathname) || 0); } catch (e) { return; }
+    if (!loaded || loaded > Date.now()) return;
+    fetch(location.pathname, { method: 'HEAD', cache: 'no-store' })
+      .then(function (r) {
+        var lm = r.headers.get('last-modified');
+        var t = lm ? Date.parse(lm) : 0;
+        if (!t || t <= loaded + 300000) return;          // server copy is not newer than this tab
+        try {
+          if (sessionStorage.getItem('td-fresh-tried') === lm) return;   // already reloaded for this build
+          sessionStorage.setItem('td-fresh-tried', lm);
+        } catch (e) { return; }
+        location.reload();
+      })
+      .catch(function () {});
+  }
+  try { sessionStorage.setItem(LOADED_KEY + location.pathname, String(Date.now())); } catch (e) {}
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') freshCheck(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) freshCheck(); });
+  window.addEventListener('focus', freshCheck);
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       try {

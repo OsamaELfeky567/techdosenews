@@ -64,7 +64,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          LIMIT='${{ github.event.inputs.limit }}'; [ -z "$LIMIT" ] && LIMIT=1
+          LIMIT='${{ github.event.inputs.limit }}'; [ -z "$LIMIT" ] && LIMIT=3
           IDS='${{ github.event.inputs.ids }}'
           UP='${{ github.event.inputs.upload }}'; [ -z "$UP" ] && UP=yes
           ARGS="--limit $LIMIT"

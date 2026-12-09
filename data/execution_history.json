@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-09T05:32:22.099Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin body 570w < 650",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input",
+      "thin body 598w < 650",
+      "thin body 547w < 650",
+      "thin body 626w < 650"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-09T05:01:08.507Z",
     "status": "published",
     "title": "سامسونج تتيح تشغيل لعبة جي تي إيه 6 عبر التخزين السحابي",
@@ -568,17 +581,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T09:29:05.079Z",
-    "status": "published",
-    "title": "عرض أول فيلم سينمائي طويل تم إنتاجه بالكامل عبر تقنيات الذكاء الاصطناعي",
-    "errors": [
-      "thin body 241w < 280",
-      "thin body 279w < 280",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

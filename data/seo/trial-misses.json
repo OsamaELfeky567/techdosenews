@@ -1,5 +1,31 @@
 [
   {
+    "at": "2026-12-09T05:32:22.099Z",
+    "status": "no_article_passed",
+    "words_tried": [
+      570,
+      598,
+      547,
+      626,
+      496
+    ],
+    "sources_tried": [
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "Microsoft AI Blog",
+      "عرب هاردوير",
+      "عرب هاردوير"
+    ],
+    "reasons": [
+      "thin body 570w < 650",
+      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input",
+      "thin body 598w < 650",
+      "thin body 547w < 650",
+      "thin body 626w < 650",
+      "thin body 496w < 650"
+    ]
+  },
+  {
     "at": "2026-12-07T05:32:27.276Z",
     "status": "no_article_passed",
     "words_tried": [

@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-09T11:32:20.640Z",
+    "status": "published",
+    "title": "تفاصيل إطلاق نموذج الذكاء الاصطناعي الجديد ومجموعة أدوات مفتوحة المصدر",
+    "errors": [
+      "thin body 609w < 650",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-09T05:38:29.701Z",
     "status": "published",
     "title": "دعوة لفرض قيود قانونية وتنظيمات أمنية عارمة على تقنيات الذكاء الاصطناعي المتقدمة",
@@ -568,17 +578,6 @@
     "status": "published",
     "title": "الكشف عن الاسم البرمجي لنظام أندرويد 18 من جوجل",
     "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T09:46:50.041Z",
-    "status": "published",
-    "title": "عرض مالي ضخم لطالب من معهد الهندسة بمرتب سنوي غير مسبوق",
-    "errors": [
-      "thin body 240w < 280",
-      "thin body 235w < 280",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"

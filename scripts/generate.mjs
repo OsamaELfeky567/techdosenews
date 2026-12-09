@@ -246,7 +246,11 @@ ${body}
     try {
       const out = parseJSON(await fn());
       const add = out && typeof out.addition === 'string' ? out.addition.trim() : '';
-      if (wordsOf(add) >= 40) { log('  added paragraphs via', name); return add; }
+      if (wordsOf(add) >= 40) {
+        const dw = dialectHit(add);
+        if (dw) { log('  addition has dialect ("' + dw + '") via', name, '- asking again'); continue; }
+        log('  added paragraphs via', name); return add;
+      }
       log('  addition too short via', name, wordsOf(add) + 'w');
     }
     catch (e) { errors.push('expand ' + name + ': ' + String(e.message).slice(0, 160)); log('  expand failed', name, e.message.slice(0, 120)); await sleep(2000); }
@@ -617,8 +621,18 @@ async function main() {
     if (!uniq.length) return finish('trend_topic_saturation');
   }
 
-  // 3. try up to 5 candidates, longest source first: a short source cannot carry a 650-word piece
-  uniq.sort((a, b) => ((b.text || '').length) - ((a.text || '').length));
+  // 3. try up to 5 candidates. Owner rule (9 Dec): the best-seller weight decides the order, so a
+  // phone people actually buy (ranks 1-10) is tried before anything else, in rank order; everything
+  // else follows by score, and the longer source wins a tie because a short one cannot carry 650 words.
+  const tryOrder = (a, b) => {
+    const ta = a.bsRank && a.bsRank <= 10 ? 0 : 1, tb = b.bsRank && b.bsRank <= 10 ? 0 : 1;
+    if (ta !== tb) return ta - tb;
+    if (ta === 0 && a.bsRank !== b.bsRank) return a.bsRank - b.bsRank;
+    if (Math.round(b.score) !== Math.round(a.score)) return b.score - a.score;
+    return ((b.text || '').length) - ((a.text || '').length);
+  };
+  uniq.sort(tryOrder);
+  log('try order:', uniq.slice(0, 5).map((c, i) => (i + 1) + ') ' + (c.bsRank ? 'best-seller #' + c.bsRank + ' ' : '') + Math.round(c.score) + ' ' + c.title.slice(0, 50)).join(' | '));
   // Leave room for narration and the site build: stop opening new candidates after this long.
   const RUN_BUDGET_MS = +(E.RUN_BUDGET_MIN || 10) * 60000;
   const runStart = Date.now();

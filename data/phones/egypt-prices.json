@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-09",
- "generated_at": "2026-12-09T11:39:30.876Z",
- "count": 694,
+ "generated_at": "2026-12-09T12:16:47.231Z",
+ "count": 844,
  "brands": 17,
  "stores": [
   "dream2000",
@@ -10,31 +10,34 @@
   "elavocatomobile",
   "smartkoshk",
   "gadedly",
-  "ehabgroup"
+  "ehabgroup",
+  "itoucheg",
+  "ennap",
+  "samsung"
  ],
  "sources": [
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 134,
+   "rows": 136,
    "held": 0
   },
   {
    "id": "miamicenter",
    "ok": true,
-   "rows": 234,
+   "rows": 305,
    "held": 1
   },
   {
    "id": "elhashimstore",
    "ok": true,
-   "rows": 164,
+   "rows": 165,
    "held": 0
   },
   {
    "id": "elavocatomobile",
    "ok": true,
-   "rows": 51,
+   "rows": 52,
    "held": 0
   },
   {
@@ -52,11 +55,65 @@
   {
    "id": "ehabgroup",
    "ok": true,
-   "rows": 60,
+   "rows": 74,
+   "held": 0
+  },
+  {
+   "id": "itoucheg",
+   "ok": true,
+   "rows": 9,
+   "held": 0
+  },
+  {
+   "id": "ennap",
+   "ok": true,
+   "rows": 37,
+   "held": 0
+  },
+  {
+   "id": "samsung",
+   "ok": true,
+   "rows": 18,
    "held": 0
   }
  ],
  "items": [
+  {
+   "key": "ennap|apple|آبل آيفون 13||128",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 13",
+   "name_en": "Apple iPhone 13",
+   "ram": null,
+   "storage": 128,
+   "price": 32999,
+   "url": "https://ennap.com/products/apple-iphone-13",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ehabgroup|apple|آبل آيفون 13 128G 86% TAX||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 13 128G 86%",
+   "name_en": "Apple iPhone 13 128G",
+   "ram": null,
+   "storage": null,
+   "price": 19999,
+   "url": "https://www.ehabgroup.com/shop/iphone-13-128g-blue-86-tax/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ehabgroup|apple|آبل آيفون 13 128G MIDNIGHT 86% TAX||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 13 128G 86%",
+   "name_en": "Apple iPhone 13 128G",
+   "ram": null,
+   "storage": null,
+   "price": 19999,
+   "url": "https://www.ehabgroup.com/shop/iphone-13-128g-midnight-86-tax/",
+   "date": "2026-12-09"
+  },
   {
    "key": "elhashimstore|apple|آبل آيفون 13 RAM 5G TAX|4|128",
    "store": "elhashimstore",
@@ -94,6 +151,30 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ehabgroup|apple|آبل آيفون 13 UPGRADE Refurbished||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 13 UPGRADE Refurbished",
+   "name_en": "Apple iPhone 13 UPGRADE Refurbished",
+   "ram": null,
+   "storage": null,
+   "price": 29990,
+   "url": "https://www.ehabgroup.com/shop/iphone-13-upgrade/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ehabgroup|apple|آبل آيفون 15||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 15",
+   "name_en": "Apple iPhone 15",
+   "ram": null,
+   "storage": null,
+   "price": 54990,
+   "url": "https://www.ehabgroup.com/shop/iphone-15/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "dream2000|apple|آبل آيفون 15|6|128",
    "store": "dream2000",
    "brand": "apple",
@@ -103,6 +184,42 @@
    "storage": 128,
    "price": 58880,
    "url": "https://dream2000.com/products/iphone-15",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 15||128",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 15",
+   "name_en": "Apple iPhone 15",
+   "ram": null,
+   "storage": 128,
+   "price": 58300,
+   "url": "https://miamicenters.com/product/iphone-15-blue-128/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 15 PINK||128",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 15",
+   "name_en": "Apple iPhone 15",
+   "ram": null,
+   "storage": 128,
+   "price": 58300,
+   "url": "https://miamicenters.com/product/iphone-15-128gb-pink/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 15||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 15",
+   "name_en": "Apple iPhone 15",
+   "ram": null,
+   "storage": 256,
+   "price": 63800,
+   "url": "https://miamicenters.com/product/iphone-15-256gb/",
    "date": "2026-12-09"
   },
   {
@@ -118,6 +235,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "itoucheg|apple|آبل آيفون 16||",
+   "store": "itoucheg",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16",
+   "name_en": "Apple iPhone 16",
+   "ram": null,
+   "storage": null,
+   "price": 40999,
+   "url": "https://itoucheg.com/iphone-16/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "dream2000|apple|آبل آيفون 16|8|128",
    "store": "dream2000",
    "brand": "apple",
@@ -127,6 +256,18 @@
    "storage": 128,
    "price": 68880,
    "url": "https://dream2000.com/products/iphone-16",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 16||128",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16",
+   "name_en": "Apple iPhone 16",
+   "ram": null,
+   "storage": 128,
+   "price": 69500,
+   "url": "https://miamicenters.com/product/iphone-16-128g/",
    "date": "2026-12-09"
   },
   {
@@ -190,6 +331,30 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|apple|آبل آيفون 16 ألتراMARINE||128",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 ألتراMARINE",
+   "name_en": "Apple iPhone 16",
+   "ram": null,
+   "storage": 128,
+   "price": 69500,
+   "url": "https://miamicenters.com/product/iphone-16-128gb-3/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "itoucheg|apple|آبل آيفون 16 برو ماكس||",
+   "store": "itoucheg",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 برو ماكس",
+   "name_en": "Apple iPhone 16 Pro Max",
+   "ram": null,
+   "storage": null,
+   "price": 60666,
+   "url": "https://itoucheg.com/iphone-16-pro-max/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "smartkoshk|apple|آبل آيفون 16 برو ماكس LTPO Super Retina XDR OLED||256",
    "store": "smartkoshk",
    "brand": "apple",
@@ -214,6 +379,30 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ehabgroup|apple|آبل آيفون 16 بلس||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 بلس",
+   "name_en": "Apple iPhone 16 Plus",
+   "ram": null,
+   "storage": null,
+   "price": 72490,
+   "url": "https://www.ehabgroup.com/shop/iphone-16-plus/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "itoucheg|apple|آبل آيفون 16 بلس||",
+   "store": "itoucheg",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 بلس",
+   "name_en": "Apple iPhone 16 Plus",
+   "ram": null,
+   "storage": null,
+   "price": 69900,
+   "url": "https://itoucheg.com/iphone-16-plus/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "dream2000|apple|آبل آيفون 16 بلس|8|256",
    "store": "dream2000",
    "brand": "apple",
@@ -223,6 +412,102 @@
    "storage": 256,
    "price": 79990,
    "url": "https://dream2000.com/products/iphone-16-plus",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 16 بلس Pink||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 بلس",
+   "name_en": "Apple iPhone 16 Plus",
+   "ram": null,
+   "storage": 256,
+   "price": 78000,
+   "url": "https://miamicenters.com/product/iphone-16-plus-256gb-pink/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 16 بلس||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 بلس",
+   "name_en": "Apple iPhone 16 Plus",
+   "ram": null,
+   "storage": 256,
+   "price": 78000,
+   "url": "https://miamicenters.com/product/iphone-16-plus-256gb-2/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 16 بلس ألتراmarine||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 بلس ألتراmarine",
+   "name_en": "Apple iPhone 16 Plus",
+   "ram": null,
+   "storage": 256,
+   "price": 78000,
+   "url": "https://miamicenters.com/product/iphone-16-plus-256gb-3/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 16 بلس Teal||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 بلس Teal",
+   "name_en": "Apple iPhone 16 Plus Teal",
+   "ram": null,
+   "storage": 256,
+   "price": 78000,
+   "url": "https://miamicenters.com/product/iphone-16-plus-256gb-teal-g/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ehabgroup|apple|آبل آيفون 16 UPGRADE Refurbished||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 16 UPGRADE Refurbished",
+   "name_en": "Apple iPhone 16 UPGRADE Refurbished",
+   "ram": null,
+   "storage": null,
+   "price": 45990,
+   "url": "https://www.ehabgroup.com/shop/iphone-16-upgrade/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ehabgroup|apple|آبل آيفون 17||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17",
+   "name_en": "Apple iPhone 17",
+   "ram": null,
+   "storage": null,
+   "price": 75990,
+   "url": "https://www.ehabgroup.com/shop/iphone-17/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ehabgroup|apple|آبل آيفون 17 E||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17",
+   "name_en": "Apple iPhone 17",
+   "ram": null,
+   "storage": null,
+   "price": 61899,
+   "url": "https://www.ehabgroup.com/shop/iphone-17-e/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "itoucheg|apple|آبل آيفون 17||",
+   "store": "itoucheg",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17",
+   "name_en": "Apple iPhone 17",
+   "ram": null,
+   "storage": null,
+   "price": 49999,
+   "url": "https://itoucheg.com/iphone-17/",
    "date": "2026-12-09"
   },
   {
@@ -238,6 +523,54 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|apple|آبل آيفون 17||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17",
+   "name_en": "Apple iPhone 17",
+   "ram": null,
+   "storage": 256,
+   "price": 79000,
+   "url": "https://miamicenters.com/product/iphone-17-256gb-2/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 Sage||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17",
+   "name_en": "Apple iPhone 17",
+   "ram": null,
+   "storage": 256,
+   "price": 79000,
+   "url": "https://miamicenters.com/product/iphone-17-256gb-3/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "elhashimstore|apple|آبل آيفون 17 RAM|8|256",
+   "store": "elhashimstore",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17",
+   "name_en": "Apple iPhone 17",
+   "ram": 8,
+   "storage": 256,
+   "price": 72975,
+   "url": "https://elhashimstore.com/product/iphone-17-256gb-8gb-ram/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|apple|آبل آيفون 17 5G|8|",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 5G",
+   "name_en": "Apple iPhone 17 5G",
+   "ram": 8,
+   "storage": null,
+   "price": 52999,
+   "url": "https://ennap.com/products/apple-iphone-17",
+   "date": "2026-12-09"
+  },
+  {
    "key": "gadedly|apple|آبل آيفون 17 5G||256",
    "store": "gadedly",
    "brand": "apple",
@@ -247,6 +580,30 @@
    "storage": 256,
    "price": 49999,
    "url": "https://gadedly.com/products/apple-iphone-17-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ehabgroup|apple|آبل آيفون 17 برو||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو",
+   "name_en": "Apple iPhone 17 Pro",
+   "ram": null,
+   "storage": null,
+   "price": 88490,
+   "url": "https://www.ehabgroup.com/shop/iphone-17-pro/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "itoucheg|apple|آبل آيفون 17 برو||",
+   "store": "itoucheg",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو",
+   "name_en": "Apple iPhone 17 Pro",
+   "ram": null,
+   "storage": null,
+   "price": 61999,
+   "url": "https://itoucheg.com/iphone-17-pro/",
    "date": "2026-12-09"
   },
   {
@@ -262,6 +619,30 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|apple|آبل آيفون 17 برو||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو",
+   "name_en": "Apple iPhone 17 Pro",
+   "ram": null,
+   "storage": 256,
+   "price": 101900,
+   "url": "https://miamicenters.com/product/iphone-17-pro-256gb-silver/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 برو Deep||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو",
+   "name_en": "Apple iPhone 17 Pro",
+   "ram": null,
+   "storage": 256,
+   "price": 101900,
+   "url": "https://miamicenters.com/product/iphone-17-pro-256gb-blue/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "dream2000|apple|آبل آيفون 17 برو|12|512",
    "store": "dream2000",
    "brand": "apple",
@@ -271,6 +652,30 @@
    "storage": 512,
    "price": 109990,
    "url": "https://dream2000.com/products/iphone-17-pro-2-years-warranty",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 برو Deep||512",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو",
+   "name_en": "Apple iPhone 17 Pro",
+   "ram": null,
+   "storage": 512,
+   "price": 110900,
+   "url": "https://miamicenters.com/product/iphone-17-pro-512gb/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 برو||512",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو",
+   "name_en": "Apple iPhone 17 Pro",
+   "ram": null,
+   "storage": 512,
+   "price": 110900,
+   "url": "https://miamicenters.com/product/iphone-17-pro-512gb-2/",
    "date": "2026-12-09"
   },
   {
@@ -286,6 +691,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|apple|آبل آيفون 17 برو 5G||256",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو 5G",
+   "name_en": "Apple iPhone 17 Pro 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 64999,
+   "url": "https://ennap.com/products/apple-iphone-17-pro",
+   "date": "2026-12-09"
+  },
+  {
    "key": "gadedly|apple|آبل آيفون 17 برو 5G||512",
    "store": "gadedly",
    "brand": "apple",
@@ -295,6 +712,30 @@
    "storage": 512,
    "price": 72999,
    "url": "https://gadedly.com/products/apple-iphone-17-pro-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ehabgroup|apple|آبل آيفون 17 برو ماكس||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس",
+   "name_en": "Apple iPhone 17 Pro Max",
+   "ram": null,
+   "storage": null,
+   "price": 104990,
+   "url": "https://www.ehabgroup.com/shop/iphone-17-pro-max/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "itoucheg|apple|آبل آيفون 17 برو ماكس||",
+   "store": "itoucheg",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس",
+   "name_en": "Apple iPhone 17 Pro Max",
+   "ram": null,
+   "storage": null,
+   "price": 64999,
+   "url": "https://itoucheg.com/iphone-17-pro-max/",
    "date": "2026-12-09"
   },
   {
@@ -370,6 +811,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|apple|آبل آيفون 17 برو ماكس 5G||256",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس 5G",
+   "name_en": "Apple iPhone 17 Pro Max 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 69999,
+   "url": "https://ennap.com/products/apple-iphone-17-pro-max",
+   "date": "2026-12-09"
+  },
+  {
    "key": "gadedly|apple|آبل آيفون 17 برو ماكس 5G||512",
    "store": "gadedly",
    "brand": "apple",
@@ -379,6 +832,18 @@
    "storage": 512,
    "price": 79999,
    "url": "https://gadedly.com/products/apple-iphone-17-pro-max-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|apple|آبل آيفون 17 برو ماكس 5G||512",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس 5G",
+   "name_en": "Apple iPhone 17 Pro Max 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 79999,
+   "url": "https://ennap.com/products/apple-iphone-17-pro-max",
    "date": "2026-12-09"
   },
   {
@@ -418,6 +883,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ehabgroup|apple|آبل آيفون 17 برو ماكس ABM||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس ABM",
+   "name_en": "Apple iPhone 17 Pro Max ABM",
+   "ram": null,
+   "storage": null,
+   "price": 93290,
+   "url": "https://www.ehabgroup.com/shop/iphone-17-pro-max-abm/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elhashimstore|apple|آبل آيفون 17 برو ماكس Orange 2 year warranty||256",
    "store": "elhashimstore",
    "brand": "apple",
@@ -427,6 +904,18 @@
    "storage": 256,
    "price": 90299,
    "url": "https://elhashimstore.com/product/apple-iphone-17-pro-max-256gb-orange-2-year-warranty/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ehabgroup|apple|آبل آيفون 17 برو ماكس UPGRADE Refurbished||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو ماكس UPGRADE Refurbished",
+   "name_en": "Apple iPhone 17 Pro Max UPGRADE Refurbished",
+   "ram": null,
+   "storage": null,
+   "price": 86990,
+   "url": "https://www.ehabgroup.com/shop/iphone-17-pro-max-upgrade/",
    "date": "2026-12-09"
   },
   {
@@ -442,6 +931,30 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|apple|آبل آيفون 17 برو Cosmic Orange||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو Cosmic Orange",
+   "name_en": "Apple iPhone 17 Pro Cosmic Orange",
+   "ram": null,
+   "storage": 256,
+   "price": 94350,
+   "url": "https://miamicenters.com/product/iphone-17-pro-256gb/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 برو Cosmic Orange||512",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو Cosmic Orange",
+   "name_en": "Apple iPhone 17 Pro Cosmic Orange",
+   "ram": null,
+   "storage": 512,
+   "price": 110900,
+   "url": "https://miamicenters.com/product/iphone-17-pro-512gb-orange/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elhashimstore|apple|آبل آيفون 17 برو Orange 2 year warranty||256",
    "store": "elhashimstore",
    "brand": "apple",
@@ -454,6 +967,90 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ehabgroup|apple|آبل آيفون 17 برو UPGRADE Refurbished||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو UPGRADE Refurbished",
+   "name_en": "Apple iPhone 17 Pro UPGRADE Refurbished",
+   "ram": null,
+   "storage": null,
+   "price": 78990,
+   "url": "https://www.ehabgroup.com/shop/iphone-17-pro-upgrade/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 بروماكس Deep||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 بروماكس",
+   "name_en": "Apple iPhone 17 Pro Max",
+   "ram": null,
+   "storage": 256,
+   "price": 106400,
+   "url": "https://miamicenters.com/product/iphone-17-promax-256gb-3/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 بروماكس||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 بروماكس",
+   "name_en": "Apple iPhone 17 Pro Max",
+   "ram": null,
+   "storage": 256,
+   "price": 108400,
+   "url": "https://miamicenters.com/product/iphone-17-promax-256gb-2/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 بروماكس Deep||512",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 بروماكس",
+   "name_en": "Apple iPhone 17 Pro Max",
+   "ram": null,
+   "storage": 512,
+   "price": 124800,
+   "url": "https://miamicenters.com/product/iphone-17-promax-512gb/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 بروماكس 1T Deep||",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 بروماكس 1T",
+   "name_en": "Apple iPhone 17 Pro Max 1T",
+   "ram": null,
+   "storage": null,
+   "price": 133000,
+   "url": "https://miamicenters.com/product/iphone-17-promax-1t-2/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 بروماكس Cosmic Orange||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 بروماكس Cosmic Orange",
+   "name_en": "Apple iPhone 17 Pro Max Cosmic Orange",
+   "ram": null,
+   "storage": 256,
+   "price": 96900,
+   "url": "https://miamicenters.com/product/iphone-17-promax-256gb/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 بروماكس Cosmic Orange||512",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 بروماكس Cosmic Orange",
+   "name_en": "Apple iPhone 17 Pro Max Cosmic Orange",
+   "ram": null,
+   "storage": 512,
+   "price": 124800,
+   "url": "https://miamicenters.com/product/iphone-17-promax-512gb-3/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elavocatomobile|apple|آبل آيفون 17 A19 Chip 120Hz OLED Dual 48MP Camera Best Price in Egypt||256",
    "store": "elavocatomobile",
    "brand": "apple",
@@ -463,6 +1060,90 @@
    "storage": 256,
    "price": 69500,
    "url": "https://elavocatomobile.net/product/apple-iphone-17-256gb/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "itoucheg|apple|آبل آيفون 17 Air||",
+   "store": "itoucheg",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 Air",
+   "name_en": "Apple iPhone 17 Air",
+   "ram": null,
+   "storage": null,
+   "price": 49900,
+   "url": "https://itoucheg.com/iphone-17-air/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 Air Light||512",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 Air",
+   "name_en": "Apple iPhone 17 Air",
+   "ram": null,
+   "storage": 512,
+   "price": 98087,
+   "url": "https://miamicenters.com/product/iphone-17-air-512gb-light-gold-g/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17 MIST||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 MIST",
+   "name_en": "Apple iPhone 17 MIST",
+   "ram": null,
+   "storage": 256,
+   "price": 79000,
+   "url": "https://miamicenters.com/product/iphone-17-256gb-mist-blue/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17E||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17E",
+   "name_en": "Apple iPhone 17E",
+   "ram": null,
+   "storage": 256,
+   "price": 58300,
+   "url": "https://miamicenters.com/product/iphone-17e-256gb/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 17E Soft Pink||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17E Soft",
+   "name_en": "Apple iPhone 17E Soft",
+   "ram": null,
+   "storage": 256,
+   "price": 58300,
+   "url": "https://miamicenters.com/product/iphone-17e-256gb-2/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "itoucheg|apple|آبل آيفون 18 برو||",
+   "store": "itoucheg",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو",
+   "name_en": "Apple iPhone 18 Pro",
+   "ram": null,
+   "storage": null,
+   "price": 72555,
+   "url": "https://itoucheg.com/iphone-18-pro/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 18 برو||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو",
+   "name_en": "Apple iPhone 18 Pro",
+   "ram": null,
+   "storage": 256,
+   "price": 117300,
+   "url": "https://miamicenters.com/product/iphone-18-pro-256/",
    "date": "2026-12-09"
   },
   {
@@ -514,6 +1195,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|apple|آبل آيفون 18 برو 5G||256",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو 5G",
+   "name_en": "Apple iPhone 18 Pro 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 84999,
+   "url": "https://ennap.com/products/apple-iphone-18-pro-5g",
+   "date": "2026-12-09"
+  },
+  {
    "key": "gadedly|apple|آبل آيفون 18 برو 5G||512",
    "store": "gadedly",
    "brand": "apple",
@@ -523,6 +1216,18 @@
    "storage": 512,
    "price": 99999,
    "url": "https://gadedly.com/products/iphone-18-pro-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|apple|آبل آيفون 18 برو 5G||512",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو 5G",
+   "name_en": "Apple iPhone 18 Pro 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 104999,
+   "url": "https://ennap.com/products/apple-iphone-18-pro-5g",
    "date": "2026-12-09"
   },
   {
@@ -547,6 +1252,30 @@
    "storage": 2048,
    "price": 135999,
    "url": "https://gadedly.com/products/iphone-18-pro-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ehabgroup|apple|آبل آيفون 18 برو ماكس||",
+   "store": "ehabgroup",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو ماكس",
+   "name_en": "Apple iPhone 18 Pro Max",
+   "ram": null,
+   "storage": null,
+   "price": 86990,
+   "url": "https://www.ehabgroup.com/shop/iphone-18-pro-max/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "itoucheg|apple|آبل آيفون 18 برو ماكس||",
+   "store": "itoucheg",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو ماكس",
+   "name_en": "Apple iPhone 18 Pro Max",
+   "ram": null,
+   "storage": null,
+   "price": 78777,
+   "url": "https://itoucheg.com/iphone-18-pro-max/",
    "date": "2026-12-09"
   },
   {
@@ -622,6 +1351,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|apple|آبل آيفون 18 برو ماكس 5G||256",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو ماكس 5G",
+   "name_en": "Apple iPhone 18 Pro Max 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 94999,
+   "url": "https://ennap.com/products/apple-iphone-18-pro-max-5g",
+   "date": "2026-12-09"
+  },
+  {
    "key": "gadedly|apple|آبل آيفون 18 برو ماكس 5G||512",
    "store": "gadedly",
    "brand": "apple",
@@ -631,6 +1372,18 @@
    "storage": 512,
    "price": 99999,
    "url": "https://gadedly.com/products/iphone-18-pro-max-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|apple|آبل آيفون 18 برو ماكس 5G||512",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو ماكس 5G",
+   "name_en": "Apple iPhone 18 Pro Max 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 114999,
+   "url": "https://ennap.com/products/apple-iphone-18-pro-max-5g",
    "date": "2026-12-09"
   },
   {
@@ -670,6 +1423,30 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|apple|آبل آيفون 18 برو Burgundy||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو Burgundy",
+   "name_en": "Apple iPhone 18 Pro Burgundy",
+   "ram": null,
+   "storage": 256,
+   "price": 107500,
+   "url": "https://miamicenters.com/product/iphone-18-pro-256gb/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون 18 برو Glacier||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو Glacier",
+   "name_en": "Apple iPhone 18 Pro Glacier",
+   "ram": null,
+   "storage": 256,
+   "price": 117300,
+   "url": "https://miamicenters.com/product/iphone-18-pro-256gb-2/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elavocatomobile|apple|آبل آيفون 18 برو SIM بلس eSIM A20 برو 48MP برو Camera 6.3 Super Retina XDR Best Price in Egypt||",
    "store": "elavocatomobile",
    "brand": "apple",
@@ -682,6 +1459,42 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|apple|آبل آيفون 18 بروماكس Burgundy||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 بروماكس Burgundy",
+   "name_en": "Apple iPhone 18 Pro Max Burgundy",
+   "ram": null,
+   "storage": 256,
+   "price": 115500,
+   "url": "https://miamicenters.com/product/iphone-18-promax-256gb-burgundy/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون Air LIGHT||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون Air",
+   "name_en": "Apple iPhone Air",
+   "ram": null,
+   "storage": 256,
+   "price": 82000,
+   "url": "https://miamicenters.com/product/iphone-air-256gb-light-gold/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون Air Space||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون Air",
+   "name_en": "Apple iPhone Air",
+   "ram": null,
+   "storage": 256,
+   "price": 82000,
+   "url": "https://miamicenters.com/product/iphone-air-256gb-space-black/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "gadedly|apple|آبل آيفون Air 5G||256",
    "store": "gadedly",
    "brand": "apple",
@@ -691,6 +1504,54 @@
    "storage": 256,
    "price": 70999,
    "url": "https://gadedly.com/products/apple-iphone-air-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|apple|آبل آيفون Air 5G||256",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون Air 5G",
+   "name_en": "Apple iPhone Air 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 54999,
+   "url": "https://ennap.com/products/apple-iphone-air-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|apple|آبل آيفون Air 5G||512",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون Air 5G",
+   "name_en": "Apple iPhone Air 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 59999,
+   "url": "https://ennap.com/products/apple-iphone-air-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون Air Cloud||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون Air Cloud",
+   "name_en": "Apple iPhone Air Cloud",
+   "ram": null,
+   "storage": 256,
+   "price": 82000,
+   "url": "https://miamicenters.com/product/iphone-air-256gb-cloud-white/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|apple|آبل آيفون Air Sky||256",
+   "store": "miamicenter",
+   "brand": "apple",
+   "name_ar": "آبل آيفون Air Sky",
+   "name_en": "Apple iPhone Air Sky",
+   "ram": null,
+   "storage": 256,
+   "price": 82000,
+   "url": "https://miamicenters.com/product/iphone-air-256gb-sky-blue/",
    "date": "2026-12-09"
   },
   {
@@ -742,6 +1603,30 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|apple|آبل آيفون Duo 5G Foldable Phone||256",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون Duo 5G Foldable Phone",
+   "name_en": "Apple iPhone Duo 5G Foldable Phone",
+   "ram": null,
+   "storage": 256,
+   "price": 129999,
+   "url": "https://ennap.com/products/apple-iphone-duo-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|apple|آبل آيفون Duo 5G Foldable Phone||512",
+   "store": "ennap",
+   "brand": "apple",
+   "name_ar": "آبل آيفون Duo 5G Foldable Phone",
+   "name_en": "Apple iPhone Duo 5G Foldable Phone",
+   "ram": null,
+   "storage": 512,
+   "price": 159999,
+   "url": "https://ennap.com/products/apple-iphone-duo-5g",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elavocatomobile|apple|آبل آيفون XS ماكس Certified Refurbished Sealed Box||256",
    "store": "elavocatomobile",
    "brand": "apple",
@@ -751,6 +1636,18 @@
    "storage": 256,
    "price": 17499,
    "url": "https://elavocatomobile.net/product/iphone-xs-max-256gb-refurbished/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "elavocatomobile|apple|آبل Hollyland LARK A1 Wireless Microphone Type C آيفون Version Official Warranty in Egypt||",
+   "store": "elavocatomobile",
+   "brand": "apple",
+   "name_ar": "آبل Hollyland LARK A1 Wireless Microphone Type C آيفون Version Official",
+   "name_en": "Apple Hollyland LARK A1 Wireless Microphone Type C iPhone Version Official",
+   "ram": null,
+   "storage": null,
+   "price": 2999,
+   "url": "https://elavocatomobile.net/product/hollyland-lark-a1-wireless-microphone/",
    "date": "2026-12-09"
   },
   {
@@ -838,6 +1735,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|samsung|سامسونج جالاكسي A07|4|128",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A07",
+   "name_en": "Samsung Galaxy A07",
+   "ram": 4,
+   "storage": 128,
+   "price": 9799,
+   "url": "https://miamicenters.com/product/samsung-galaxy-a07-128-4gb-black-g/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elhashimstore|samsung|سامسونج جالاكسي A07 RAM|6|128",
    "store": "elhashimstore",
    "brand": "samsung",
@@ -859,6 +1768,18 @@
    "storage": 128,
    "price": 12170,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a07-4gb-ram-128gb-black/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "samsung|samsung|سامسونج جالاكسي A07|128",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A07",
+   "name_en": "Samsung Galaxy A07",
+   "ram": null,
+   "storage": 128,
+   "price": 11700,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a07-light-violet-128gb-sm-a075flvhegy/",
    "date": "2026-12-09"
   },
   {
@@ -1015,6 +1936,18 @@
    "storage": 64,
    "price": 8900,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a07s-64gb-4gb/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "samsung|samsung|سامسونج جالاكسي A07s|64",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A07s",
+   "name_en": "Samsung Galaxy A07s",
+   "ram": null,
+   "storage": 64,
+   "price": 9270,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a07s-light-violet-64gb-sm-a077flvdegy/",
    "date": "2026-12-09"
   },
   {
@@ -1186,6 +2119,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "samsung|samsung|سامسونج جالاكسي A08|128",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A08",
+   "name_en": "Samsung Galaxy A08",
+   "ram": null,
+   "storage": 128,
+   "price": 14760,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a08-dark-blue-128gb-sm-a085fdbhegy/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elavocatomobile|samsung|سامسونج جالاكسي A08 4G RAM Best Price in Egypt Local Warranty|6|128",
    "store": "elavocatomobile",
    "brand": "samsung",
@@ -1342,6 +2287,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "dream2000|samsung|سامسونج جالاكسي A17 5G|6|128",
+   "store": "dream2000",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A17 5G",
+   "name_en": "Samsung Galaxy A17 5G",
+   "ram": 6,
+   "storage": 128,
+   "price": 17990,
+   "url": "https://dream2000.com/products/samsung-galaxy-a17-5g",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elhashimstore|samsung|سامسونج جالاكسي A17 5G RAM Storage|6|128",
    "store": "elhashimstore",
    "brand": "samsung",
@@ -1402,6 +2359,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "samsung|samsung|سامسونج جالاكسي A17 5G|256",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A17 5G",
+   "name_en": "Samsung Galaxy A17 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 23850,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzagmea/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "dream2000|samsung|سامسونج جالاكسي A18|4|128",
    "store": "dream2000",
    "brand": "samsung",
@@ -1459,6 +2428,18 @@
    "storage": 128,
    "price": 14200,
    "url": "https://miamicenters.com/product/samsung-galaxy-a18-128-4gb-light-blue/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "samsung|samsung|سامسونج جالاكسي A18|128",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A18",
+   "name_en": "Samsung Galaxy A18",
+   "ram": null,
+   "storage": 128,
+   "price": 14240,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a18-light-blue-128gb-sm-a185glbkegy/",
    "date": "2026-12-09"
   },
   {
@@ -1594,6 +2575,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "samsung|samsung|سامسونج جالاكسي A26 5G|256",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A26 5G",
+   "name_en": "Samsung Galaxy A26 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 20140,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a26-5g-white-256gb-sm-a266bzwjmea/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج جالاكسي A26 5G PEACH PINK|8|256",
    "store": "miamicenter",
    "brand": "samsung",
@@ -1714,6 +2707,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "samsung|samsung|سامسونج جالاكسي A27 5G|256",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A27 5G",
+   "name_en": "Samsung Galaxy A27 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 26800,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elhashimstore|samsung|سامسونج جالاكسي A36 5G RAM|8|256",
    "store": "elhashimstore",
    "brand": "samsung",
@@ -1810,6 +2815,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "samsung|samsung|سامسونج جالاكسي A37 5G|256",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A37 5G",
+   "name_en": "Samsung Galaxy A37 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 35815,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g-awesome-white-256gb-sm-a376bzwwmea/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elavocatomobile|samsung|سامسونج جالاكسي A37 5G RAM بلس Storage Super AMOLED 120Hz 50MP Camera 5000mAh 12 Month Local Warranty|8|256",
    "store": "elavocatomobile",
    "brand": "samsung",
@@ -1834,6 +2851,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|samsung|سامسونج جالاكسي A37 5G Awesome|8|256",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A37 5G Awesome",
+   "name_en": "Samsung Galaxy A37 5G Awesome",
+   "ram": 8,
+   "storage": 256,
+   "price": 30950,
+   "url": "https://miamicenters.com/product/samsung-galaxy-a37-5g-256-8gb-awesome-white/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج جالاكسي A37 5G Awesome Charcoal|8|256",
    "store": "miamicenter",
    "brand": "samsung",
@@ -1843,6 +2872,18 @@
    "storage": 256,
    "price": 30950,
    "url": "https://miamicenters.com/product/samsung-galaxy-a37-5g-256-8gb-awesome-charcoal/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|samsung|سامسونج جالاكسي A37 5G Awesome Graygreen|12|256",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A37 5G Awesome Graygreen",
+   "name_en": "Samsung Galaxy A37 5G Awesome Graygreen",
+   "ram": 12,
+   "storage": 256,
+   "price": 35815,
+   "url": "https://miamicenters.com/product/samsung-galaxy-a37-5g-256-12gb-awesome-graygreen/",
    "date": "2026-12-09"
   },
   {
@@ -2002,6 +3043,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "samsung|samsung|سامسونج جالاكسي A57 5G|512",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A57 5G",
+   "name_en": "Samsung Galaxy A57 5G",
+   "ram": null,
+   "storage": 512,
+   "price": 48360,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-512gb-sm-a576blbwmea/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج جالاكسي A57 5G Awesome Navy|12|256",
    "store": "miamicenter",
    "brand": "samsung",
@@ -2122,6 +3175,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "samsung|samsung|سامسونج جالاكسي S25 ألترا|",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S25 ألترا",
+   "name_en": "Samsung Galaxy S25 Ultra",
+   "ram": null,
+   "storage": null,
+   "price": 85225,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-s25-ultra/buy/?modelCode=SM-S938BZBPMEA",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elhashimstore|samsung|سامسونج جالاكسي S25 ألترا RAM|12|256",
    "store": "elhashimstore",
    "brand": "samsung",
@@ -2182,6 +3247,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "samsung|samsung|سامسونج جالاكسي S25 FE|512",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S25 FE",
+   "name_en": "Samsung Galaxy S25 FE",
+   "ram": null,
+   "storage": 512,
+   "price": 48400,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s25-fe-white-512gb-sm-s731bzwwmea/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج جالاكسي S25FE|8|256",
    "store": "miamicenter",
    "brand": "samsung",
@@ -2218,6 +3295,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|samsung|سامسونج جالاكسي S25FE Ice|8|512",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S25FE",
+   "name_en": "Samsung Galaxy S25FE",
+   "ram": 8,
+   "storage": 512,
+   "price": 45500,
+   "url": "https://miamicenters.com/product/samsung-galaxy-s25fe-512-8gb-ice-blue-g/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج جالاكسي S25FE Jet|8|256",
    "store": "miamicenter",
    "brand": "samsung",
@@ -2227,6 +3316,30 @@
    "storage": 256,
    "price": 42500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s25fe-256-8gb-jetblack-g/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|samsung|سامسونج جالاكسي S25FE Jet|8|512",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S25FE Jet",
+   "name_en": "Samsung Galaxy S25FE Jet",
+   "ram": 8,
+   "storage": 512,
+   "price": 45500,
+   "url": "https://miamicenters.com/product/samsung-galaxy-s25fe-512-8gb-jetblack-g/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "samsung|samsung|سامسونج جالاكسي S26|",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26",
+   "name_en": "Samsung Galaxy S26",
+   "ram": null,
+   "storage": null,
+   "price": 57700,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/?modelCode=SM-S942BZWOMEA",
    "date": "2026-12-09"
   },
   {
@@ -2251,6 +3364,18 @@
    "storage": 256,
    "price": 53400,
    "url": "https://elhashimstore.com/product/samsung-galaxy-s26-dual-sim-256gb-12gb-ram-5g-white/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "samsung|samsung|سامسونج جالاكسي S26 ألترا|",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 ألترا",
+   "name_en": "Samsung Galaxy S26 Ultra",
+   "ram": null,
+   "storage": null,
+   "price": 79300,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948BZVIMEA",
    "date": "2026-12-09"
   },
   {
@@ -2302,6 +3427,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|samsung|سامسونج جالاكسي S26 ألترا|12|512",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 ألترا",
+   "name_en": "Samsung Galaxy S26 Ultra",
+   "ram": 12,
+   "storage": 512,
+   "price": 89900,
+   "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-512-12gb-black/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "gadedly|samsung|سامسونج جالاكسي S26 ألترا||512",
    "store": "gadedly",
    "brand": "samsung",
@@ -2338,6 +3475,30 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|samsung|سامسونج جالاكسي S26 ألترا 1T|16|",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 ألترا 1T",
+   "name_en": "Samsung Galaxy S26 Ultra 1T",
+   "ram": 16,
+   "storage": null,
+   "price": 104900,
+   "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-1t-16gb-black/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|samsung|سامسونج جالاكسي S26 ألترا 1T Cobalt Violet|16|",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 ألترا 1T Cobalt Violet",
+   "name_en": "Samsung Galaxy S26 Ultra 1T Cobalt Violet",
+   "ram": 16,
+   "storage": null,
+   "price": 104900,
+   "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-1t-16gb-cobalt-violet/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "smartkoshk|samsung|سامسونج جالاكسي S26 ألترا Dynamic LTPO AMOLED 2X||256",
    "store": "smartkoshk",
    "brand": "samsung",
@@ -2359,6 +3520,30 @@
    "storage": 512,
    "price": 76990,
    "url": "https://smartkoshk.com/products/samsung-galaxy-s26-ultra-6-9-dynamic-ltpo-amoled-2x-120hz-snapdragon-8-elite-gen-5-3-nm-200-mp-f-1-4-camera-ip68",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|samsung|سامسونج جالاكسي S26 ألترا 5G|12|",
+   "store": "ennap",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 ألترا 5G",
+   "name_en": "Samsung Galaxy S26 Ultra 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 54999,
+   "url": "https://ennap.com/products/samsung-galaxy-s26-ultra-dual-sim-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|samsung|سامسونج جالاكسي S26 ألترا 5G|16|",
+   "store": "ennap",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 ألترا 5G",
+   "name_en": "Samsung Galaxy S26 Ultra 5G",
+   "ram": 16,
+   "storage": null,
+   "price": 79999,
+   "url": "https://ennap.com/products/samsung-galaxy-s26-ultra-dual-sim-5g",
    "date": "2026-12-09"
   },
   {
@@ -2434,6 +3619,42 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|samsung|سامسونج جالاكسي S26 ألترا Sky|12|512",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 ألترا Sky",
+   "name_en": "Samsung Galaxy S26 Ultra Sky",
+   "ram": 12,
+   "storage": 512,
+   "price": 89900,
+   "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-512-12gb-sky-blue/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "samsung|samsung|سامسونج جالاكسي S26 بلس|",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 بلس",
+   "name_en": "Samsung Galaxy S26 Plus",
+   "ram": null,
+   "storage": null,
+   "price": 67800,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/?modelCode=SM-S947BZVIMEA",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "dream2000|samsung|سامسونج جالاكسي S26 بلس|12|256",
+   "store": "dream2000",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 بلس",
+   "name_en": "Samsung Galaxy S26 Plus",
+   "ram": 12,
+   "storage": 256,
+   "price": 63999,
+   "url": "https://dream2000.com/products/galaxy-s26-html",
+   "date": "2026-12-09"
+  },
+  {
    "key": "smartkoshk|samsung|سامسونج جالاكسي S26 بلس Dynamic LTPO AMOLED 2X||256",
    "store": "smartkoshk",
    "brand": "samsung",
@@ -2458,6 +3679,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|samsung|سامسونج جالاكسي S26 بلس Sky|12|256",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 بلس Sky",
+   "name_en": "Samsung Galaxy S26 Plus Sky",
+   "ram": 12,
+   "storage": 256,
+   "price": 64900,
+   "url": "https://miamicenters.com/product/samsung-galaxy-s26-plus-256-12gb-sky-blue/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج جالاكسي S26 FE|8|256",
    "store": "miamicenter",
    "brand": "samsung",
@@ -2467,6 +3700,18 @@
    "storage": 256,
    "price": 45500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-fe-256-8gb-graphite/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "samsung|samsung|سامسونج جالاكسي S26 FE|256",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 FE",
+   "name_en": "Samsung Galaxy S26 FE",
+   "ram": null,
+   "storage": 256,
+   "price": 45950,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blggegy/",
    "date": "2026-12-09"
   },
   {
@@ -2518,6 +3763,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|samsung|سامسونج جالاكسي S26 Sky|12|256",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26 Sky",
+   "name_en": "Samsung Galaxy S26 Sky",
+   "ram": 12,
+   "storage": 256,
+   "price": 56900,
+   "url": "https://miamicenters.com/product/samsung-galaxy-s26-256-12gb-sky-blue-2/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج جالاكسي Tab A11 بلس 5G Gray|6|128",
    "store": "miamicenter",
    "brand": "samsung",
@@ -2554,6 +3811,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|samsung|سامسونج جالاكسي Tab S10 بلس 5G Platinum|12|256",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Tab S10 بلس 5G Platinum",
+   "name_en": "Samsung Galaxy Tab S10 Plus 5G Platinum",
+   "ram": 12,
+   "storage": 256,
+   "price": 41084,
+   "url": "https://miamicenters.com/product/samsung-galaxy-tab-s10-5g-256-12gb-platinum-silver/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج جالاكسي Tab S10 لايت 5G Gray|6|128",
    "store": "miamicenter",
    "brand": "samsung",
@@ -2578,6 +3847,30 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|samsung|سامسونج جالاكسي Tab S10 FE 5G|8|128",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Tab S10 FE 5G",
+   "name_en": "Samsung Galaxy Tab S10 FE 5G",
+   "ram": 8,
+   "storage": 128,
+   "price": 31249,
+   "url": "https://miamicenters.com/product/samsung-galaxy-tab-s10-fe-5g-128-8gb-silver-g/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|samsung|سامسونج جالاكسي Tab S10 FE 5G|12|256",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Tab S10 FE 5G",
+   "name_en": "Samsung Galaxy Tab S10 FE 5G",
+   "ram": 12,
+   "storage": 256,
+   "price": 37011,
+   "url": "https://miamicenters.com/product/samsung-galaxy-tab-s10-fe-5g-256-12gb-blue-g/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج جالاكسي Tab S10 FE بلس 5G Gray|8|128",
    "store": "miamicenter",
    "brand": "samsung",
@@ -2590,6 +3883,30 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|samsung|سامسونج جالاكسي Tab S10 FE بلس 5G|12|256",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Tab S10 FE بلس 5G",
+   "name_en": "Samsung Galaxy Tab S10 FE Plus 5G",
+   "ram": 12,
+   "storage": 256,
+   "price": 44244,
+   "url": "https://miamicenters.com/product/samsung-galaxy-tab-s10-fe-256-12gb-silver-g/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|samsung|سامسونج جالاكسي Tab S11 5G|12|128",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Tab S11 5G",
+   "name_en": "Samsung Galaxy Tab S11 5G",
+   "ram": 12,
+   "storage": 128,
+   "price": 50436,
+   "url": "https://miamicenters.com/product/samsung-galaxy-tab-s11-5g-128-12gb-silver/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|samsung|سامسونج جالاكسي Tab S11 5G|12|256",
    "store": "miamicenter",
    "brand": "samsung",
@@ -2599,6 +3916,18 @@
    "storage": 256,
    "price": 55279,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s11-5g-256-12gb-silver/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|samsung|سامسونج جالاكسي Tab S6 لايت chiffon pink|4|64",
+   "store": "miamicenter",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Tab S6 لايت chiffon",
+   "name_en": "Samsung Galaxy Tab S6 Lite chiffon",
+   "ram": 4,
+   "storage": 64,
+   "price": 13538,
+   "url": "https://miamicenters.com/product/samsung-galaxy-tab-s6-lite-64-4gb-chiffon-pink/",
    "date": "2026-12-09"
   },
   {
@@ -2635,6 +3964,18 @@
    "storage": null,
    "price": 59999,
    "url": "https://gadedly.com/products/samsung-galaxy-z-flip-8-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|samsung|سامسونج جالاكسي Z Flip 8 5G|12|",
+   "store": "ennap",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Flip 8 5G",
+   "name_en": "Samsung Galaxy Z Flip 8 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 54999,
+   "url": "https://ennap.com/products/samsung-galaxy-z-flip-8-5g",
    "date": "2026-12-09"
   },
   {
@@ -2722,6 +4063,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|samsung|سامسونج جالاكسي Z Fold 8 5G|12|",
+   "store": "ennap",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Fold 8 5G",
+   "name_en": "Samsung Galaxy Z Fold 8 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 84999,
+   "url": "https://ennap.com/products/samsung-galaxy-z-fold-8-5g",
+   "date": "2026-12-09"
+  },
+  {
    "key": "smartkoshk|samsung|سامسونج جالاكسي Z Fold 8 5G Foldable Dynamic LTPO AMOLED 2X||256",
    "store": "smartkoshk",
    "brand": "samsung",
@@ -2758,6 +4111,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|samsung|سامسونج جالاكسي Z Fold 8 ألترا 5G|12|",
+   "store": "ennap",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Fold 8 ألترا 5G",
+   "name_en": "Samsung Galaxy Z Fold 8 Ultra 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 94999,
+   "url": "https://ennap.com/products/samsung-galaxy-z-fold-8-ultra-5g",
+   "date": "2026-12-09"
+  },
+  {
    "key": "smartkoshk|samsung|سامسونج جالاكسي Z Fold 8 ألترا 5G Foldable Dynamic LTPO AMOLED 2X||256",
    "store": "smartkoshk",
    "brand": "samsung",
@@ -2782,6 +4147,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "samsung|samsung|سامسونج جالاكسي Z Fold8|",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Fold8",
+   "name_en": "Samsung Galaxy Z Fold8",
+   "ram": null,
+   "storage": null,
+   "price": 128999,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-z-fold8buy/?modelCode=SM-F971BLVBEGY",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elhashimstore|samsung|سامسونج جالاكسي Z Fold8 RAM 5G|12|256",
    "store": "elhashimstore",
    "brand": "samsung",
@@ -2791,6 +4168,18 @@
    "storage": 256,
    "price": 128999,
    "url": "https://elhashimstore.com/product/samsung-galaxy-z-fold8-dual-sim-256gb-12gb-ram-5g-graphite/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "samsung|samsung|سامسونج جالاكسي Z Fold8 ألترا|",
+   "store": "samsung",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي Z Fold8 ألترا",
+   "name_en": "Samsung Galaxy Z Fold8 Ultra",
+   "ram": null,
+   "storage": null,
+   "price": 144999,
+   "url": "https://www.samsung.com/eg/smartphones/galaxy-z-fold8-ultrabuy/?modelCode=SM-F976BZKBEGY",
    "date": "2026-12-09"
   },
   {
@@ -3082,6 +4471,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|xiaomi|شاومي 17T 5G|12|",
+   "store": "ennap",
+   "brand": "xiaomi",
+   "name_ar": "شاومي 17T 5G",
+   "name_en": "Xiaomi 17T 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 33999,
+   "url": "https://ennap.com/products/xiaomi-17t-dual-sim-5g",
+   "date": "2026-12-09"
+  },
+  {
    "key": "dream2000|xiaomi|شاومي 17T 5G|12|256",
    "store": "dream2000",
    "brand": "xiaomi",
@@ -3202,6 +4603,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|xiaomi|شاومي بوكو X8 برو 5G|12|",
+   "store": "ennap",
+   "brand": "xiaomi",
+   "name_ar": "شاومي بوكو X8 برو 5G",
+   "name_en": "Xiaomi POCO X8 Pro 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 26999,
+   "url": "https://ennap.com/products/xiaomi-poco-x8-pro-dual-sim-5g",
+   "date": "2026-12-09"
+  },
+  {
    "key": "smartkoshk|xiaomi|شاومي بوكو X8 برو ماكس AMOLED||512",
    "store": "smartkoshk",
    "brand": "xiaomi",
@@ -3211,6 +4624,18 @@
    "storage": 512,
    "price": 31990,
    "url": "https://smartkoshk.com/products/xiaomi-poco-x8-pro-max-6-83-amoled-68b-colors-120hz-dolby-vision-hdr10-dimensity-9500s-3-nm-50-mp-f-1-5-camera-ip69k",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|xiaomi|شاومي بوكو X8 برو ماكس 5G|12|",
+   "store": "ennap",
+   "brand": "xiaomi",
+   "name_ar": "شاومي بوكو X8 برو ماكس 5G",
+   "name_en": "Xiaomi POCO X8 Pro Max 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 32999,
+   "url": "https://ennap.com/products/xiaomi-poco-x8-pro-max-dual-sim-5g",
    "date": "2026-12-09"
   },
   {
@@ -3910,6 +5335,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|xiaomi|شاومي Air Fryer سمارت برو 4L 1600W MAF 04 G||",
+   "store": "miamicenter",
+   "brand": "xiaomi",
+   "name_ar": "شاومي Air Fryer سمارت برو 4L 1600W MAF 04",
+   "name_en": "Xiaomi Air Fryer Smart Pro 4L 1600W MAF 04",
+   "ram": null,
+   "storage": null,
+   "price": 8159,
+   "url": "https://miamicenters.com/product/xiaomi-air-fryer-smart-pro-4l-1600w-maf-04-white/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "ehabgroup|oppo|أوبو رينو 13F 4G 120Hz AMOLED Display & 50MP Camera||",
    "store": "ehabgroup",
    "brand": "oppo",
@@ -4366,6 +5803,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|oppo|أوبو فايند X9 برو Titanuim Charcoal G|16|512",
+   "store": "miamicenter",
+   "brand": "oppo",
+   "name_ar": "أوبو فايند X9 برو Titanuim Charcoal",
+   "name_en": "OPPO Find X9 Pro Titanuim Charcoal",
+   "ram": 16,
+   "storage": 512,
+   "price": 72800,
+   "url": "https://miamicenters.com/product/oppo-find-x9-pro-512-16gb-titanuim-charcoal/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "smartkoshk|oppo|أوبو فايند X9s برو AMOLED 1B colors||256",
    "store": "smartkoshk",
    "brand": "oppo",
@@ -4387,6 +5836,18 @@
    "storage": 512,
    "price": 46990,
    "url": "https://smartkoshk.com/products/oppo-find-x9s-pro-6-32-amoled-1b-colors-144hz-3840hz-pwm-dolby-vision-dimensity-9500-3-nm-200mp-camera-ip68-ip69",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|oppo|أوبو A5 4G AURORA GREEN G|6|128",
+   "store": "miamicenter",
+   "brand": "oppo",
+   "name_ar": "أوبو A5 4G",
+   "name_en": "OPPO A5 4G",
+   "ram": 6,
+   "storage": 128,
+   "price": 10260,
+   "url": "https://miamicenters.com/product/oppo-a5-128-6gb-4g-aurora-green-g/",
    "date": "2026-12-09"
   },
   {
@@ -5482,6 +6943,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|honor|هونر 600 برو 5G Orange G|12|512",
+   "store": "miamicenter",
+   "brand": "honor",
+   "name_ar": "هونر 600 برو 5G Orange",
+   "name_en": "HONOR 600 Pro 5G Orange",
+   "ram": 12,
+   "storage": 512,
+   "price": 53550,
+   "url": "https://miamicenters.com/product/honor-600-pro-12gb51gb-orange/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "dream2000|honor|هونر 600 برو بلس|12|512",
    "store": "dream2000",
    "brand": "honor",
@@ -5563,6 +7036,18 @@
    "storage": 256,
    "price": 23950,
    "url": "https://miamicenters.com/product/honor-600-lite-5g-256-8gb-velvet-grey/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|honor|هونر 600 لايت 5G Velvet G|8|256",
+   "store": "miamicenter",
+   "brand": "honor",
+   "name_ar": "هونر 600 لايت 5G Velvet",
+   "name_en": "HONOR 600 Lite 5G Velvet",
+   "ram": 8,
+   "storage": 256,
+   "price": 23950,
+   "url": "https://miamicenters.com/product/honor-600-lite-5g-256-8gb-velvet-black/",
    "date": "2026-12-09"
   },
   {
@@ -5650,6 +7135,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|honor|هونر ماجيك V6 5G Foldable سمارتphone|16|",
+   "store": "ennap",
+   "brand": "honor",
+   "name_ar": "هونر ماجيك V6 5G Foldable سمارتphone",
+   "name_en": "HONOR Magic V6 5G Foldable",
+   "ram": 16,
+   "storage": null,
+   "price": 94999,
+   "url": "https://ennap.com/products/honor-magic-v6-dual-sim-5g",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|honor|هونر ماجيكPad 4 WIFI Gray YLE W09|12|256",
    "store": "miamicenter",
    "brand": "honor",
@@ -5683,6 +7180,18 @@
    "storage": null,
    "price": 7170,
    "url": "https://www.ehabgroup.com/shop/honor-choice-t10/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|honor|هونر Pad 10 PaperMatte Display Gray WI FI G|8|256",
+   "store": "miamicenter",
+   "brand": "honor",
+   "name_ar": "هونر Pad 10 PaperMatte",
+   "name_en": "HONOR Pad 10 PaperMatte",
+   "ram": 8,
+   "storage": 256,
+   "price": 25379,
+   "url": "https://miamicenters.com/product/honor-pad-10-papermatte-display-256-8gb-gray-wi-fi-g/",
    "date": "2026-12-09"
   },
   {
@@ -5818,6 +7327,30 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|honor|هونر Pad X9a PaperMatte Display Gray WI FI G|8|128",
+   "store": "miamicenter",
+   "brand": "honor",
+   "name_ar": "هونر Pad X9a PaperMatte",
+   "name_en": "HONOR Pad X9a PaperMatte",
+   "ram": 8,
+   "storage": 128,
+   "price": 14934,
+   "url": "https://miamicenters.com/product/honor-pad-x9a-papermatte-display-128-8gb-gray-wi-fi/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|honor|هونر PAD X9A GRAY SIM CARD G|8|128",
+   "store": "miamicenter",
+   "brand": "honor",
+   "name_ar": "هونر PAD X9A SIM CARD",
+   "name_en": "HONOR PAD X9A SIM CARD",
+   "ram": 8,
+   "storage": 128,
+   "price": 16750,
+   "url": "https://miamicenters.com/product/honor-pad-x9a-128-8gb-gray-sim-card-g/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|honor|هونر PAD X9A GRAY WI FI G|8|128",
    "store": "miamicenter",
    "brand": "honor",
@@ -5911,6 +7444,30 @@
    "storage": 128,
    "price": 9620,
    "url": "https://elhashimstore.com/product/honor-play20a-dual-sim-128gb-4gb-ram-4g-light-blue/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|honor|هونر Win 5G Gaming Phone|12|",
+   "store": "ennap",
+   "brand": "honor",
+   "name_ar": "هونر Win 5G Gaming Phone",
+   "name_en": "HONOR Win 5G Gaming Phone",
+   "ram": 12,
+   "storage": null,
+   "price": 37999,
+   "url": "https://ennap.com/products/honor-win-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|honor|هونر Win RT 5G Gaming Phone|12|",
+   "store": "ennap",
+   "brand": "honor",
+   "name_ar": "هونر Win RT 5G Gaming Phone",
+   "name_en": "HONOR Win RT 5G Gaming Phone",
+   "ram": 12,
+   "storage": null,
+   "price": 32499,
+   "url": "https://ennap.com/products/honor-win-rt-5g",
    "date": "2026-12-09"
   },
   {
@@ -7091,6 +8648,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|vivo|فيفو V70 FE G|8|256",
+   "store": "miamicenter",
+   "brand": "vivo",
+   "name_ar": "فيفو V70 FE",
+   "name_en": "vivo V70 FE",
+   "ram": 8,
+   "storage": 256,
+   "price": 26770,
+   "url": "https://miamicenters.com/product/vivo-v70-fe-256-8gb-blue/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "elhashimstore|vivo|فيفو V70 FE RAM|8|256",
    "store": "elhashimstore",
    "brand": "vivo",
@@ -7184,6 +8753,18 @@
    "storage": 256,
    "price": 52999,
    "url": "https://dream2000.com/products/vivo-x300-fe-dual-sim-256gb-12gb-ram-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|vivo|فيفو Y05 G|4|64",
+   "store": "miamicenter",
+   "brand": "vivo",
+   "name_ar": "فيفو Y05",
+   "name_en": "vivo Y05",
+   "ram": 4,
+   "storage": 64,
+   "price": 9750,
+   "url": "https://miamicenters.com/product/vivo-y05-64-4gb-black/",
    "date": "2026-12-09"
   },
   {
@@ -7364,6 +8945,18 @@
    "storage": 128,
    "price": 13999,
    "url": "https://dream2000.com/products/vivo-y21-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|vivo|فيفو y31d G|6|128",
+   "store": "miamicenter",
+   "brand": "vivo",
+   "name_ar": "فيفو y31d",
+   "name_en": "vivo y31d",
+   "ram": 6,
+   "storage": 128,
+   "price": 16479,
+   "url": "https://miamicenters.com/product/vivo-y31d-128-6gb-gold/",
    "date": "2026-12-09"
   },
   {
@@ -7775,6 +9368,42 @@
    "date": "2026-12-09"
   },
   {
+   "key": "miamicenter|huawei|هواوي MatePad 12X بلس LRT W09BK 2026 G|12|256",
+   "store": "miamicenter",
+   "brand": "huawei",
+   "name_ar": "هواوي MatePad 12X بلس LRT W09BK 2026",
+   "name_en": "HUAWEI MatePad 12X Plus LRT W09BK 2026",
+   "ram": 12,
+   "storage": 256,
+   "price": 37079,
+   "url": "https://miamicenters.com/product/huawei-matepad-12x-256gb12gb-white-lrt-w09bk-2026/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|huawei|هواوي MatePad 12X PaperMatte Edition بلس Greenery LRT W09DK 2026 G|12|256",
+   "store": "miamicenter",
+   "brand": "huawei",
+   "name_ar": "هواوي MatePad 12X PaperMatte Edition بلس Greenery LRT W09DK 2026",
+   "name_en": "HUAWEI MatePad 12X PaperMatte Edition Plus Greenery LRT W09DK 2026",
+   "ram": 12,
+   "storage": 256,
+   "price": 45319,
+   "url": "https://miamicenters.com/product/huawei-matepad-12x-papermatte-edition-256gb12gb-greenery-lrt-w09dk-2026-g/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|huawei|هواوي MatePad 12X PaperMatte Edition بلس LRT W09DK 2026 G|12|256",
+   "store": "miamicenter",
+   "brand": "huawei",
+   "name_ar": "هواوي MatePad 12X PaperMatte Edition بلس LRT W09DK 2026",
+   "name_en": "HUAWEI MatePad 12X PaperMatte Edition Plus LRT W09DK 2026",
+   "ram": 12,
+   "storage": 256,
+   "price": 46859,
+   "url": "https://miamicenters.com/product/huawei-matepad-12x-papermatte-edition-256gb12gb-white-lrt-w09dk-2026-g/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|huawei|هواوي MatePad SE 11 Crystal AGS6 W09 2026 G|8|128",
    "store": "miamicenter",
    "brand": "huawei",
@@ -8015,6 +9644,18 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|nothing|ناثينج 3a لايت 5G|8|",
+   "store": "ennap",
+   "brand": "nothing",
+   "name_ar": "ناثينج 3a لايت 5G",
+   "name_en": "Nothing 3a Lite 5G",
+   "ram": 8,
+   "storage": null,
+   "price": 17499,
+   "url": "https://ennap.com/products/nothing-phone-3a-lite",
+   "date": "2026-12-09"
+  },
+  {
    "key": "smartkoshk|nothing|ناثينج 4a برو AMOLED||256",
    "store": "smartkoshk",
    "brand": "nothing",
@@ -8024,6 +9665,30 @@
    "storage": 256,
    "price": 39990,
    "url": "https://smartkoshk.com/products/nothing-phone-4a-pro-6-83-amoled-144hz-hdr10-snapdragon-7-gen-4-4-nm-50-mp-f-1-9-camera-ip65",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|nothing|ناثينج 4a برو 5G AMOLED|12|",
+   "store": "ennap",
+   "brand": "nothing",
+   "name_ar": "ناثينج 4a برو 5G",
+   "name_en": "Nothing 4a Pro 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 39999,
+   "url": "https://ennap.com/products/nothing-phone-4a-pro-dual-sim-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|nothing|ناثينج 4b 5G|8|",
+   "store": "ennap",
+   "brand": "nothing",
+   "name_ar": "ناثينج 4b 5G",
+   "name_en": "Nothing 4b 5G",
+   "ram": 8,
+   "storage": null,
+   "price": 24999,
+   "url": "https://ennap.com/products/nothing-phone-4b-dual-sim-5g",
    "date": "2026-12-09"
   },
   {
@@ -8039,6 +9704,54 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|nothing|ناثينج CMF Phone 2 برو 5G|8|",
+   "store": "ennap",
+   "brand": "nothing",
+   "name_ar": "ناثينج CMF Phone 2 برو 5G",
+   "name_en": "Nothing CMF Phone 2 Pro 5G",
+   "ram": 8,
+   "storage": null,
+   "price": 15999,
+   "url": "https://ennap.com/products/nothing-cmf-phone-2-pro",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|nothing|ناثينج NOTHING PHONE 3A G|12|256",
+   "store": "miamicenter",
+   "brand": "nothing",
+   "name_ar": "ناثينج NOTHING PHONE 3A",
+   "name_en": "Nothing PHONE 3A",
+   "ram": 12,
+   "storage": 256,
+   "price": 25598,
+   "url": "https://miamicenters.com/product/nothing-phone-3a-256-12gb-blue/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|nothing|ناثينج Nothing Phone 3A برو Grey G|12|256",
+   "store": "miamicenter",
+   "brand": "nothing",
+   "name_ar": "ناثينج Nothing Phone 3A برو",
+   "name_en": "Nothing Phone 3A Pro",
+   "ram": 12,
+   "storage": 256,
+   "price": 34130,
+   "url": "https://miamicenters.com/product/nothing-phone-3a-pro-256-12gb-grey/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "miamicenter|nothing|ناثينج NOTHING PHONE 3A برو G|12|256",
+   "store": "miamicenter",
+   "brand": "nothing",
+   "name_ar": "ناثينج NOTHING PHONE 3A برو",
+   "name_en": "Nothing PHONE 3A Pro",
+   "ram": 12,
+   "storage": 256,
+   "price": 34130,
+   "url": "https://miamicenters.com/product/nothing-phone-3a-pro-256-12gb-black/",
+   "date": "2026-12-09"
+  },
+  {
    "key": "miamicenter|google|جوجل Google Fitbit Air GW9C8 WG||",
    "store": "miamicenter",
    "brand": "google",
@@ -8048,6 +9761,30 @@
    "storage": null,
    "price": 10094,
    "url": "https://miamicenters.com/product/google-fitbit-air-black-gw9c8-wg/",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|google|جوجل Pixel 10a 5G||128",
+   "store": "ennap",
+   "brand": "google",
+   "name_ar": "جوجل Pixel 10a 5G",
+   "name_en": "Google Pixel 10a 5G",
+   "ram": null,
+   "storage": 128,
+   "price": 28499,
+   "url": "https://ennap.com/products/google-pixel-10a",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|google|جوجل Pixel 10a 5G||256",
+   "store": "ennap",
+   "brand": "google",
+   "name_ar": "جوجل Pixel 10a 5G",
+   "name_en": "Google Pixel 10a 5G",
+   "ram": null,
+   "storage": 256,
+   "price": 29999,
+   "url": "https://ennap.com/products/google-pixel-10a",
    "date": "2026-12-09"
   },
   {
@@ -8063,6 +9800,42 @@
    "date": "2026-12-09"
   },
   {
+   "key": "ennap|google|جوجل Pixel 11 5G|12|",
+   "store": "ennap",
+   "brand": "google",
+   "name_ar": "جوجل Pixel 11 5G",
+   "name_en": "Google Pixel 11 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 44999,
+   "url": "https://ennap.com/products/google-pixel-11-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|google|جوجل Pixel 11 برو 5G|12|",
+   "store": "ennap",
+   "brand": "google",
+   "name_ar": "جوجل Pixel 11 برو 5G",
+   "name_en": "Google Pixel 11 Pro 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 59999,
+   "url": "https://ennap.com/products/google-pixel-11-pro-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|google|جوجل Pixel 11 برو Fold 5G|16|",
+   "store": "ennap",
+   "brand": "google",
+   "name_ar": "جوجل Pixel 11 برو Fold 5G",
+   "name_en": "Google Pixel 11 Pro Fold 5G",
+   "ram": 16,
+   "storage": null,
+   "price": 82999,
+   "url": "https://ennap.com/products/google-pixel-11-pro-fold-5g",
+   "date": "2026-12-09"
+  },
+  {
    "key": "smartkoshk|google|جوجل Pixel 11 برو XL LTPO OLED||256",
    "store": "smartkoshk",
    "brand": "google",
@@ -8072,6 +9845,30 @@
    "storage": 256,
    "price": 59990,
    "url": "https://smartkoshk.com/products/google-pixel-11-pro-xl-6-8-ltpo-oled-120hz-hdr10-2400-nits-google-tensor-g6-3-nm-50-mp-f-1-7-camera-ip68",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|google|جوجل Pixel 11 برو XL 5G|12|",
+   "store": "ennap",
+   "brand": "google",
+   "name_ar": "جوجل Pixel 11 برو XL 5G",
+   "name_en": "Google Pixel 11 Pro XL 5G",
+   "ram": 12,
+   "storage": null,
+   "price": 58999,
+   "url": "https://ennap.com/products/google-pixel-11-pro-xl-5g",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|oneplus|ون بلس 13s 5G|16|",
+   "store": "ennap",
+   "brand": "oneplus",
+   "name_ar": "ون بلس 13s 5G",
+   "name_en": "OnePlus Plus 13s 5G",
+   "ram": 16,
+   "storage": null,
+   "price": 33999,
+   "url": "https://ennap.com/products/oneplus-13s-dual-sim-5g",
    "date": "2026-12-09"
   },
   {
@@ -8132,6 +9929,30 @@
    "storage": 512,
    "price": 63990,
    "url": "https://smartkoshk.com/products/oneplus-16-6-78-ltpo-amoled-1b-colors-185hz-200-mp-f-1-6-camera-snapdragon-8-elite-extreme-gen-6-2-nm-ip68-ip69k",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|oneplus|ون بلس 16 5G China Version|12|",
+   "store": "ennap",
+   "brand": "oneplus",
+   "name_ar": "ون بلس 16 5G China Version",
+   "name_en": "OnePlus Plus 16 5G China Version",
+   "ram": 12,
+   "storage": null,
+   "price": 54999,
+   "url": "https://ennap.com/products/oneplus-16-5g-china-version",
+   "date": "2026-12-09"
+  },
+  {
+   "key": "ennap|oneplus|ون بلس 16 5G China Version|16|",
+   "store": "ennap",
+   "brand": "oneplus",
+   "name_ar": "ون بلس 16 5G China Version",
+   "name_en": "OnePlus Plus 16 5G China Version",
+   "ram": 16,
+   "storage": null,
+   "price": 63999,
+   "url": "https://ennap.com/products/oneplus-16-5g-china-version",
    "date": "2026-12-09"
   },
   {

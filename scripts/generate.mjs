@@ -3,6 +3,7 @@
 import fs from 'fs';
 import { articleUrl } from './lib/urls.mjs';
 import { cleanBody, hasMarkdownLeak } from './lib/clean-body.mjs';
+import { createRetryState } from './lib/ai-retry.mjs';
 
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
@@ -23,6 +24,13 @@ const TREND_GEOS = ['EG', 'SA', 'AE', 'KW', 'QA', 'JO', 'MA', 'US', 'GB', 'CA', 
 const BASE = 'https://td-arabi.com';
 const GEMINI_MODELS = (E.GEMINI_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash').split(',').map(s => s.trim()).filter(Boolean);
 const GROQ_MODEL = E.GROQ_MODEL || 'openai/gpt-oss-120b';
+// Second key, when the repo has one, is used as soon as the first answers 429/503. Empty env vars are ignored.
+const GEMINI_KEYS = [...new Set([E.GEMINI_API_KEY, E.GEMINI_API_KEY_2].filter(Boolean))];
+const GROQ_KEYS = [...new Set([E.GROQ_API_KEY, E.GROQ_API_KEY_2].filter(Boolean))];
+const GEMINI_BASE = E.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta';
+const GROQ_BASE = E.GROQ_BASE_URL || 'https://api.groq.com/openai/v1';
+// 3 attempts per model with growing waits (2s, 6s), then that model is skipped for the rest of the run.
+// (created below, once sleep and log exist)
 const INDEX = 'data/articles/index.json';
 const UA = 'Mozilla/5.0 (compatible; TDArabiBot/2.0; +https://td-arabi.com)';
 // two sources may feed one article only when their headlines are about the same story
@@ -36,6 +44,7 @@ const KW = rj('data/keywords.json', []).map(k => (typeof k === 'string' ? k : (k
 const KW_BOOST = +(E.KW_BOOST || 30);   // a story that matches a real search query outranks a fresher one
 const log = (...a) => console.log(...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const RETRY = createRetryState({ sleep, log });
 
 // Tracked trending topics (owner request): always pass the tech filter, get a trend boost, and may publish beyond the base quota.
 const TRACKED_RX = /\bgta\s?(6|vi)\b|grand theft auto\s?(6|vi)\b|\brockstar games\b|جي ?تي ?اي? ?(6|٦)|جاتا ?(6|٦)|جراند ثيفت أوتو/i;
@@ -153,26 +162,34 @@ ${recentTitles.map(t => '- ' + t).join('\n')}
 }
 
 async function callGemini(model, sys, user) {
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': E.GEMINI_API_KEY },
-    body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: user }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.4, maxOutputTokens: 8192 } }),
+  return RETRY.run('gemini:' + model, async (attempt) => {
+    const key = GEMINI_KEYS[Math.min(attempt, GEMINI_KEYS.length - 1)];
+    const r = await fetch(`${GEMINI_BASE}/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: user }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.4, maxOutputTokens: 8192 } }),
+    });
+    if (!r.ok) { const e = new Error('gemini ' + model + ' HTTP ' + r.status + ' ' + (await r.text()).slice(0, 160)); e.status = r.status; throw e; }
+    const j = await r.json();
+    const t = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+    if (!t) throw new Error('gemini ' + model + ' empty');
+    return t;
   });
-  if (!r.ok) throw new Error('gemini ' + model + ' HTTP ' + r.status + ' ' + (await r.text()).slice(0, 160));
-  const j = await r.json();
-  const t = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
-  if (!t) throw new Error('gemini ' + model + ' empty');
-  return t;
 }
 async function callGroq(sys, user) {
-  const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + E.GROQ_API_KEY },
-    body: JSON.stringify({ model: GROQ_MODEL, temperature: 0.4, max_tokens: 8192, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] }),
+  return RETRY.run('groq:' + GROQ_MODEL, async (attempt) => {
+    const key = GROQ_KEYS[Math.min(attempt, GROQ_KEYS.length - 1)];
+    const r = await fetch(GROQ_BASE + '/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+      body: JSON.stringify({ model: GROQ_MODEL, temperature: 0.4, max_tokens: 8192, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] }),
+    });
+    if (!r.ok) { const e = new Error('groq HTTP ' + r.status + ' ' + (await r.text()).slice(0, 160)); e.status = r.status; throw e; }
+    const j = await r.json();
+    const t = j.choices?.[0]?.message?.content || '';
+    if (!t) throw new Error('groq empty');
+    return t;
   });
-  if (!r.ok) throw new Error('groq HTTP ' + r.status + ' ' + (await r.text()).slice(0, 160));
-  const j = await r.json();
-  return j.choices?.[0]?.message?.content || '';
 }
 function parseJSON(t) {
   t = t.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
@@ -180,14 +197,16 @@ function parseJSON(t) {
   return JSON.parse(t.slice(a, b + 1));
 }
 // Tries each provider once per candidate. A 429 or error moves to the next provider; never loops.
-async function generate(c, recentTitles, cats, errors) {
+async function generate(c, recentTitles, cats, errors, skipProviders) {
   if (E.MOCK_AI === '1') return { is_duplicate: false, title: 'عنوان تجريبي لخبر تقني عن ' + c.title.slice(0, 20), excerpt: 'ملخص تجريبي.', body: '<p>' + 'كلمة '.repeat(260) + '</p>', category: cats[0], tags: ['تقنية'], seo_title: 't', meta_description: 'm', seo_slug: 'test-slug', focus_keyword: 'k', primary_company: '', telegram_summary: 'ملخص', image_query: 'technology', hasEgyptImpact: false };
   const user = userPrompt(c, recentTitles, cats);
   const tries = [];
-  if (E.GEMINI_API_KEY) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
-  if (E.GROQ_API_KEY) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
+  if (GEMINI_KEYS.length) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
+  if (GROQ_KEYS.length) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
   if (!tries.length) throw new Error('no AI key configured (GEMINI_API_KEY / GROQ_API_KEY)');
   for (const [name, fn] of tries) {
+    if (skipProviders && skipProviders.has(name)) { log('  skip', name, '(draft came back too short)'); continue; }
+    if (RETRY.cooling.has(name)) { log('  skip', name, '(failed earlier in this run)'); continue; }
     try { const out = parseJSON(await fn()); out._provider = name; return out; }
     catch (e) { errors.push(name + ': ' + String(e.message).slice(0, 200)); log('  AI failed', name, e.message.slice(0, 120)); await sleep(2000); }
   }
@@ -199,9 +218,10 @@ async function generate(c, recentTitles, cats, errors) {
 async function expandBody(c, body, errors) {
   const user = `المصدر: ${c.sourceName}\nنص المصدر الأصلي:\n${c.fullText}\n\nمسودة المقال الحالية (أقصر من الحد المطلوب):\n${body}\n\nأعد كتابة المقال ليصبح بين 700 و 950 كلمة (لا تقل عن 700 بأي حال) مع الالتزام بكل القواعد السابقة: لا معلومة أو رقم أو اسم خارج نص المصدر، نفس البنية المطلوبة، واذكر اسم المصدر في الفقرة الأخيرة.\nالرد JSON فقط بهذا الشكل: {"body":"<p>..</p>"}`;
   const tries = [];
-  if (E.GEMINI_API_KEY) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
-  if (E.GROQ_API_KEY) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
+  if (GEMINI_KEYS.length) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
+  if (GROQ_KEYS.length) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
   for (const [name, fn] of tries) {
+    if (RETRY.cooling.has(name)) { log('  skip', name, '(failed earlier in this run)'); continue; }
     try { const out = parseJSON(await fn()); if (out && typeof out.body === 'string' && out.body.length > 100) { log('  expanded via', name); return out.body; } }
     catch (e) { errors.push('expand ' + name + ': ' + String(e.message).slice(0, 160)); log('  expand failed', name, e.message.slice(0, 120)); await sleep(2000); }
   }
@@ -221,9 +241,10 @@ ${String(c.fullText || '').slice(0, 5000)}
 ممنوع أي رقم أو سعر أو تاريخ أو مواصفة أو اسم منتج غير موجود حرفيا في نص المصدر، وممنوع تحويل عملات أو تقدير سعر. لا تكرر نص المقال ولا تعيد صياغة فقرته الأولى.
 الرد JSON فقط بهذا الشكل: {"analysis":"..."}`;
   const tries = [];
-  if (E.GEMINI_API_KEY) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
-  if (E.GROQ_API_KEY) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
+  if (GEMINI_KEYS.length) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
+  if (GROQ_KEYS.length) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
   for (const [name, fn] of tries) {
+    if (RETRY.cooling.has(name)) { log('  skip', name, '(failed earlier in this run)'); continue; }
     try { const out = parseJSON(await fn()); if (out && typeof out.analysis === 'string' && out.analysis.trim()) { log('  analysis retry via', name); return out.analysis.replace(/\s+/g, ' ').trim(); } }
     catch (e) { errors.push('analysis retry ' + name + ': ' + String(e.message).slice(0, 160)); await sleep(1500); }
   }
@@ -239,9 +260,10 @@ async function proofread(body, errors) {
 ${body}
 الرد JSON فقط بهذا الشكل: {"body":"<p>..</p>"}`;
   const tries = [];
-  if (E.GEMINI_API_KEY) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
-  if (E.GROQ_API_KEY) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
+  if (GEMINI_KEYS.length) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
+  if (GROQ_KEYS.length) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
   for (const [name, fn] of tries) {
+    if (RETRY.cooling.has(name)) { log('  skip', name, '(failed earlier in this run)'); continue; }
     try { const out = parseJSON(await fn()); if (out && typeof out.body === 'string' && out.body.length > 100) { log('  proofread via', name); return out.body; } }
     catch (e) { errors.push('proofread ' + name + ': ' + String(e.message).slice(0, 160)); await sleep(1500); }
   }
@@ -557,8 +579,12 @@ async function main() {
 
   // 3. try up to 5 candidates, longest source first: a short source cannot carry a 650-word piece
   uniq.sort((a, b) => ((b.text || '').length) - ((a.text || '').length));
+  // Leave room for narration and the site build: stop opening new candidates after this long.
+  const RUN_BUDGET_MS = +(E.RUN_BUDGET_MIN || 10) * 60000;
+  const runStart = Date.now();
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
   for (const c of uniq.slice(0, 5)) {
+    if (Date.now() - runStart > RUN_BUDGET_MS) { log('time budget spent - stop trying new candidates'); res.errors.push('time budget spent after ' + (res.tried || []).length + ' candidates'); break; }
     log('try:', c.sourceName, '|', c.title);
     c._used = true;
     (res.tried = res.tried || []).push(c.sourceName);
@@ -579,7 +605,7 @@ async function main() {
         log('  multi-source:', extra.map(x => x.sourceName).join(' + '), 'total chars', c.fullText.length);
       }
     }
-    const a = await generate(c, recentTitles.slice(0, 25), cats, res.errors);
+    let a = await generate(c, recentTitles.slice(0, 25), cats, res.errors);
     if (!a) { if (!E.MOCK_AI) { return finish('ai_failed'); } continue; } // all providers failed: stop the run, do not burn quota
     if (a.is_duplicate === true || a.is_duplicate === 'true') { log('  duplicate per AI'); seenLinks.add(c.link); if (!DRY_RUN) { const pl = rj('data/published_links.json', []); pl.push(c.link); wj('data/published_links.json', pl); } continue; }
     a.body = cleanBody(cleanBody(sanitize(String(a.body || ''))));
@@ -595,6 +621,21 @@ async function main() {
       if (pf) { const nw = pf.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
         if (nw >= q.words * 0.7 && nw <= q.words * 1.2) { a.body = cleanBody(cleanBody(sanitize(pf))); q = check(a, cats); log('  after proofread: quality', q.score, q.reasons.join(','), 'words', q.words); }
         else log('  proofread dropped: length drift', q.words, '->', nw); } }
+    if (q.words < MIN_WORDS) {
+      // Owner rule (9 Dec): the 650-word floor never moves and a short piece is never published.
+      // Before dropping the story, ask a different model for it and expand that draft once.
+      const alt = await generate(c, recentTitles.slice(0, 25), cats, res.errors, new Set([a._provider || '']));
+      if (alt && alt.is_duplicate !== true && alt.is_duplicate !== 'true') {
+        alt.body = cleanBody(cleanBody(sanitize(String(alt.body || ''))));
+        const qa = check(alt, cats);
+        log('  retry on another model', alt._provider, ': quality', qa.score, 'words', qa.words);
+        if (qa.words > q.words) { a = alt; q = qa; }
+      }
+      if (q.words < MIN_WORDS) {
+        const ex = await expandBody(c, a.body, res.errors);
+        if (ex) { a.body = cleanBody(cleanBody(sanitize(ex))); q = check(a, cats); log('  after expand 3: quality', q.score, q.reasons.join(','), 'words', q.words); }
+      }
+    }
     if (q.words < MIN_WORDS) { res.errors.push('thin body ' + q.words + 'w < ' + MIN_WORDS); log('  thin body', q.words, '<', MIN_WORDS, '- trying next candidate'); continue; }
     if (q.score < MIN_SCORE) { res.errors.push('quality ' + q.score + ': ' + q.reasons.join(',')); continue; }
 
@@ -646,6 +687,7 @@ async function main() {
     wj('.run/new-urls.json', [entry.techdose_link]);
     return finish('published');
   }
+  log('NOT PUBLISHED: no candidate passed the quality gate - nothing was written');
   return finish('no_article_passed');
 }
 

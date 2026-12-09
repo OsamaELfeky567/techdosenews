@@ -13,6 +13,9 @@ import { ensureAdsenseHead } from './adsense-head.mjs';
 
 const args = process.argv.slice(2);
 const ALL = args.includes('--all');
+// --only=/news/a/,/news/b/ rebuilds just those article pages (used after a hand-pinned internal link
+// changes, so a pin does not need a full 199-page rebuild)
+const ONLY = new Set((args.find(x => x.startsWith('--only=')) || '').replace('--only=', '').split(',').map(s => s.trim()).filter(Boolean));
 const SITEMAPS_ONLY = args.includes('--sitemaps-only');
 const OUT = args.includes('--out') ? args[args.indexOf('--out') + 1] : '.';
 const rj = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
@@ -29,6 +32,9 @@ const strip = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 // RSS titles often carry numeric entities (&#8217;): decode them so the source block reads naturally
 const decodeEnt = s => String(s || '').replace(/&#(\d+);/g, (m, d) => String.fromCharCode(+d)).replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCharCode(parseInt(h, 16))).replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const CATS = Object.fromEntries(rj('data/categories.json', []).map(c => [c.id, c.name]));
+// hand-pinned internal links (data/internal-pins.json): a page that must link to a specific article even
+// though the automatic related() scoring would not pick it. Each pin: { to, anchor, note, from: [paths] }
+const PINS = rj('data/internal-pins.json', { pins: [] }).pins || [];
 const catLabel = c => { if (CATS[c]) return CATS[c]; const parts = String(c || '').split('|').map(x => x.trim()).filter(Boolean); if (parts.length === 0 || parts.length > 3) return 'تقنية'; return CATS[parts[0]] || parts[0]; };
 const BAD_TAGS = new Set(['تاغ ذو صلة', 'تاغ ثاني', 'تاغ ثالث']);
 const fmtDate = d => new Date(d).toLocaleDateString('ar-EG', { timeZone: 'Africa/Cairo', year: 'numeric', month: 'long', day: 'numeric' });
@@ -417,6 +423,8 @@ function articlePage(a) {
     return BASE + '/img/og-image.png';
   };
   const relCards = relList.slice(0, 3).map(r => `<a class="td-rc" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="320" height="180"><span>${esc(r.title)}</span></a>`).join('');
+  const pinBlock = PINS.filter(p => p.to && p.anchor && (p.from || []).includes(a.path) && p.to !== a.path)
+    .map(p => `<div class="td-pin" style="margin:24px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2,#f1f5f9)"><b style="display:block;margin-bottom:6px">اقرأ كمان</b><a href="${esc(p.to)}" style="font-weight:700">${esc(p.anchor)}</a>${p.note ? `<span style="color:var(--muted)"> — ${esc(p.note)}</span>` : ''}</div>`).join('');
   const sideItems = related(a, 12).slice(3, 10).map(r => `<a class="td-side-item" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="72" height="54"><span>${esc(r.title)}</span></a>`).join('');
   const analysis = String(a.analysis || '').trim();
   // three layout variants so article pages are not all one template (owner request, 8 Dec)
@@ -498,6 +506,7 @@ ${site.social_verified === true ? `<div class="td-tg"><b style="font-size:1.15re
 <div class="td-share-alt"><span>أو عبر:</span><a href="https://www.facebook.com/sharer/sharer.php?u=${enc}" target="_blank" rel="noopener">فيسبوك</a><a href="https://t.me/share/url?url=${enc}&text=${encT}" target="_blank" rel="noopener">تيليجرام</a><a href="https://x.com/intent/post?url=${enc}&text=${encT}" target="_blank" rel="noopener">X</a><button type="button" onclick="tdCopyLink(this)" data-url="${u}">نسخ الرابط</button></div>
 </div>
 <div style="margin:26px 0;padding:16px 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2,#f1f5f9)"><b style="display:block;margin-bottom:8px">🛠️ أدوات مجانية قد تفيدك</b><a href="/free-tools/images-to-pdf/">تحويل الصور إلى PDF</a> · <a href="/free-tools/merge-pdf/">دمج ملفات PDF</a> · <a href="/free-tools/arabic-ocr/">استخراج النص من الصورة</a> · <a href="/free-tools/qr-generator/">مولد رمز QR</a> · <a href="/free-tools/">كل الأدوات</a></div>
+${pinBlock}
 <h2 style="font-size:1.2rem;margin:28px 0 10px">اقرأ كمان</h2>
 <div class="td-cards">${relCards}</div>
 </article>
@@ -696,7 +705,7 @@ if (!SITEMAPS_ONLY) {
   let n = 0;
   for (const a of articles) {
     const rel = a.path.replace(/^\//, '') + 'index.html';
-    if (ALL || !fs.existsSync(path.join(OUT, rel))) { write(rel, articlePage(a)); n++; }
+    if (ONLY.size ? ONLY.has(a.path) : (ALL || !fs.existsSync(path.join(OUT, rel)))) { write(rel, articlePage(a)); n++; }
   }
   // prune pages of articles that were deleted or unpublished (only in the real tree)
   if (OUT === '.' && fs.existsSync('news')) {

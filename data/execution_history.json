@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-09T17:32:23.539Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-09T11:43:21.300Z",
     "status": "published",
     "title": "حقيقة معرفة من زار بروفايلك على فيسبوك والطرق الآمنة لحماية الحساب",
@@ -568,15 +575,6 @@
     "title": "تجربة حية لهاتف فيفو الجديد في التصوير البري",
     "errors": [
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T10:57:05.319Z",
-    "status": "published",
-    "title": "افتتاح أول متجر تجزئة رسمي لشركة تسلا في المملكة العربية السعودية",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

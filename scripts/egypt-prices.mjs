@@ -744,7 +744,8 @@ function buildPage(data, articles) {
   const sections = `<h2 style="font-size:1.1rem;margin:16px 0 10px">الأكثر مبيعًا في مصر دلوقتي</h2>
 <div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>أعلى سعر</th><th>أقل سعر</th><th>المتوسط</th></tr></thead><tbody>${bsRows(bsItems)}</tbody></table></div>`;
 
-  const storeList = (data.sources || []).map(s => `${esc((STORES[s.id] || {}).name || s.id)}`).filter(Boolean).join(' · ');
+  const okSources = (data.sources || []).filter(s => s.ok);
+  const storeList = okSources.map(s => esc((STORES[s.id] || {}).name || s.id)).filter(Boolean).join(' · ');
   const phoneNews = articles.filter(a => a.category === 'phones').slice(0, 6);
 
   const body = `${CSS}
@@ -752,6 +753,7 @@ function buildPage(data, articles) {
 <nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/category/phones/">هواتف ذكية</a> › أسعار الموبايلات</nav>
 <h1>أسعار الموبايلات في مصر — الأكثر مبيعًا</h1>
 <p>دي أكتر الموبايلات مبيعًا في مصر دلوقتي وأسعارها: أعلى سعر وأقل سعر والمتوسط لكل موديل بين المتاجر، محدّثة تلقائيًا كل يوم. آخر تحديث: <b>${arDate(bs.as_of || data.as_of)}</b> — ${AR(bsItems.length)} موديل.</p>
+<p class="eg-note">المصادر (${AR(okSources.length)} متجر، أسعار معلنة): <b>${storeList}</b></p>
 <p class="eg-note">الأسعار بتتغير باستمرار، واللي في الجدول هو اللي كان معلن يوم التحديث. أعلى سعر وأقل سعر هما أعلى وأقل سعر للموديل بين المتاجر، والمتوسط هو متوسط الاتنين. السعر بيختلف حسب اللون والسعة والعروض والتقسيط، والسعر النهائي هو اللي يظهر وقت الشراء.</p>
 <div class="eg-top">${chips}</div>
 <div class="eg-top"><input class="eg-search" id="egSearch" type="search" placeholder="ابحث عن موديل (مثال: آيفون 17، ريدمي، A37)" aria-label="بحث في الأسعار"><span class="eg-count" id="egCount"></span></div>

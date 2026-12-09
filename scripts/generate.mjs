@@ -622,12 +622,13 @@ async function main() {
   }
 
   // 3. try up to 5 candidates. Owner rule (9 Dec): the best-seller weight decides the order, so a
-  // phone people actually buy (ranks 1-10) is tried before anything else, in rank order; everything
-  // else follows by score, and the longer source wins a tie because a short one cannot carry 650 words.
+  // best-seller phone is tried before any other story (ranks 1-5 before 6-10 before 11-20 before
+  // 21-40); the rest follow by score, and the longer source only breaks a tie.
+  const bsWeight = c => (c.bsRank ? (c.bsRank <= 5 ? 100 : c.bsRank <= 10 ? 80 : c.bsRank <= 20 ? 60 : 15) : 0);
   const tryOrder = (a, b) => {
-    const ta = a.bsRank && a.bsRank <= 10 ? 0 : 1, tb = b.bsRank && b.bsRank <= 10 ? 0 : 1;
-    if (ta !== tb) return ta - tb;
-    if (ta === 0 && a.bsRank !== b.bsRank) return a.bsRank - b.bsRank;
+    const wa = bsWeight(a), wb = bsWeight(b);
+    if (wa !== wb) return wb - wa;
+    if (wa > 0 && a.bsRank !== b.bsRank) return a.bsRank - b.bsRank;
     if (Math.round(b.score) !== Math.round(a.score)) return b.score - a.score;
     return ((b.text || '').length) - ((a.text || '').length);
   };
@@ -639,7 +640,7 @@ async function main() {
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
   for (const c of uniq.slice(0, 5)) {
     if (Date.now() - runStart > RUN_BUDGET_MS) { log('time budget spent - stop trying new candidates'); res.errors.push('time budget spent after ' + (res.tried || []).length + ' candidates'); break; }
-    log('try:', c.sourceName, '|', c.title);
+    log('try:', (c.bsRank ? 'best-seller #' + c.bsRank + ' | ' : '') + c.sourceName, '|', c.title);
     c._used = true;
     (res.tried = res.tried || []).push(c.sourceName);
     c.fullText = c.text;

@@ -1,0 +1,24 @@
+{
+  "recorded": "2026-12-09",
+  "why": "Baseline for the pinned internal links to the GTA 6 writer-account article, so the effect on Search can be measured instead of guessed.",
+  "article": "https://td-arabi.com/news/gta-6-writer-x-account-deleted-reason-yyn81m/",
+  "query": "هل ثبت ان سبب حذف حساب مساعدة كاتب قصة gta 6",
+  "search_console_before": {
+    "window": "28 days to 9 Dec 2026",
+    "query_impressions": 191,
+    "query_avg_position": 3.99,
+    "query_clicks": 0,
+    "article_impressions": 0,
+    "article_clicks": 0,
+    "page_google_shows_for_query": "https://td-arabi.com/news/gta-6-mission-replay-reasons-qfd7nj/",
+    "gsc_recommendation": "mission-replay page impressions up 2,305%"
+  },
+  "url_inspection_2026_12_09": "URL is on Google / Page is indexed, HTTPS ok, 1 valid breadcrumb item",
+  "change_made": {
+    "commit": "1756a54d",
+    "mechanism": "data/internal-pins.json + a pin block in scripts/build-site.mjs (rebuild a single page with --only=)",
+    "anchor": "سبب حذف حساب كاتبة قصة GTA 6",
+    "source_pages": 10
+  },
+  "review_on": "2026-12-12"
+}

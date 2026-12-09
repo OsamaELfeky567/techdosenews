@@ -4,6 +4,7 @@ import fs from 'fs';
 import { articleUrl } from './lib/urls.mjs';
 import { cleanBody, hasMarkdownLeak } from './lib/clean-body.mjs';
 import { createRetryState } from './lib/ai-retry.mjs';
+import { growToFloor, wordsOf } from './lib/expand.mjs';
 
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
@@ -14,6 +15,8 @@ const TREND_MIN = +(E.TREND_MIN || 25);          // trend score needed for artic
 const FRESH_HOURS = +(E.FRESH_HOURS || 36);
 const MIN_SCORE = +(E.MIN_SCORE || 60);
 const MIN_WORDS = +(E.MIN_WORDS || 280);
+const EXPAND_CEILING = +(E.EXPAND_CEILING || 950);  // editorial ceiling for one article
+const EXPAND_ROUNDS = +(E.EXPAND_ROUNDS || 4);      // append-only expansion rounds per draft
 const MULTI_MIN_CHARS = +(E.MULTI_MIN_CHARS || 5000); // a source shorter than this is combined with related sources
 const TREND_DESK = E.TREND_DESK === '1';           // hourly Google Trends desk (owner request 1 Dec): separate cap, quiet hours
 const TREND_DESK_MAX = +(E.TREND_DESK_MAX || 12);
@@ -213,19 +216,56 @@ async function generate(c, recentTitles, cats, errors, skipProviders) {
   return null;
 }
 
-// One expansion retry when a draft body lands under the word floor: same providers, asks the model to
-// lengthen the same article to 650-950 words using only the source text. Returns a new body or null.
-async function expandBody(c, body, errors) {
-  const user = `المصدر: ${c.sourceName}\nنص المصدر الأصلي:\n${c.fullText}\n\nمسودة المقال الحالية (أقصر من الحد المطلوب):\n${body}\n\nأعد كتابة المقال ليصبح بين 700 و 950 كلمة (لا تقل عن 700 بأي حال) مع الالتزام بكل القواعد السابقة: لا معلومة أو رقم أو اسم خارج نص المصدر، نفس البنية المطلوبة، واذكر اسم المصدر في الفقرة الأخيرة.\nالرد JSON فقط بهذا الشكل: {"body":"<p>..</p>"}`;
+// Append-only expansion (owner rule, 9 Dec): a draft under the word floor is never rewritten from
+// scratch. One round asks a model for NEW paragraphs built from the source text only, and the loop in
+// expandInPlace repeats that until the piece clears the floor. Returns the added HTML or ''.
+async function appendParagraphs(c, body, need, words, errors) {
+  const user = `المصدر: ${c.sourceName}
+عنوان الخبر الأصلي: ${c.title}
+نص المصدر الأصلي:
+${c.fullText}
+
+المقال الحالي (${words} كلمة). لا تعده كتابة ولا تغيّر أي كلمة فيه:
+${body}
+
+المطلوب: أضف إلى هذا المقال فقرات جديدة من عندك تقترب من ${need} كلمة إضافية، بنفس أسلوب المقال وبالعربية الفصحى.
+قواعد الإضافة:
+- معلومات جديدة من نص المصدر فقط، وبدون أي رقم أو اسم أو تاريخ أو سعر أو مواصفة غير موجودة حرفيا فيه.
+- ممنوع تكرار جملة أو معلومة أو فكرة موجودة في المقال الحالي، وممنوع إعادة صياغة فقراته أو عنوانه.
+- من فقرة إلى ثلاث فقرات، كل فقرة من 3 إلى 5 جمل، ويمكن أن تبدأ بعنوان فرعي واحد على الأكثر <h2> قصير وواضح.
+- تناول ما لم يتناوله المقال: سياق الخبر، الأرقام التي ذكرها المصدر نفسه، ما قالته الجهة المعنية، البدائل التي ذكرها المصدر، وما لم يتأكد بعد.
+- بدون حشو ولا تكرار ولا جمل إنشائية، وبدون فقرة تذكر اسم المصدر (المقال يذكر المصدر في فقرته الأخيرة).
+- وسوم HTML المسموحة فقط: <p> و <h2> و <ul><li> و <strong>. بدون <h1> وبدون روابط وبدون صور.
+- ممنوع أي كلمة عامية مصرية أو خليجية.
+الرد JSON فقط بهذا الشكل: {"addition":"<h2>عنوان فرعي</h2><p>..</p><p>..</p>"}`;
   const tries = [];
   if (GEMINI_KEYS.length) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
   if (GROQ_KEYS.length) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
   for (const [name, fn] of tries) {
     if (RETRY.cooling.has(name)) { log('  skip', name, '(failed earlier in this run)'); continue; }
-    try { const out = parseJSON(await fn()); if (out && typeof out.body === 'string' && out.body.length > 100) { log('  expanded via', name); return out.body; } }
+    try {
+      const out = parseJSON(await fn());
+      const add = out && typeof out.addition === 'string' ? out.addition.trim() : '';
+      if (wordsOf(add) >= 40) { log('  added paragraphs via', name); return add; }
+      log('  addition too short via', name, wordsOf(add) + 'w');
+    }
     catch (e) { errors.push('expand ' + name + ': ' + String(e.message).slice(0, 160)); log('  expand failed', name, e.message.slice(0, 120)); await sleep(2000); }
   }
-  return null;
+  return '';
+}
+
+// One append-only expansion pass over a draft: grows the same article round by round until it clears
+// the word floor. Returns the number of rounds that actually added words.
+async function expandInPlace(c, a, errors, tag) {
+  const before = wordsOf(a.body);
+  const g = await growToFloor({
+    body: a.body, floor: MIN_WORDS, ceiling: EXPAND_CEILING, maxRounds: EXPAND_ROUNDS, log,
+    ask: ({ need, words, body }) => appendParagraphs(c, body, need, words, errors),
+  });
+  if (!g.rounds) return 0;
+  a.body = cleanBody(cleanBody(sanitize(g.body)));
+  log('  ' + tag + ' expansion: ' + g.rounds + ' round(s), ' + before + ' -> ' + wordsOf(a.body) + ' words');
+  return g.rounds;
 }
 
 // A publish is never allowed to go out without the original analysis (AdSense standard), so a draft
@@ -610,11 +650,12 @@ async function main() {
     if (a.is_duplicate === true || a.is_duplicate === 'true') { log('  duplicate per AI'); seenLinks.add(c.link); if (!DRY_RUN) { const pl = rj('data/published_links.json', []); pl.push(c.link); wj('data/published_links.json', pl); } continue; }
     a.body = cleanBody(cleanBody(sanitize(String(a.body || ''))));
     let q = check(a, cats);
+    let rounds = 0;
     log('  quality', q.score, q.reasons.join(','), 'words', q.words);
+    // The floor never moves: a short draft is grown in place, one appended section per round.
     if (q.words < MIN_WORDS) {
-      let ex = await expandBody(c, a.body, res.errors);
-      if (ex) { a.body = cleanBody(cleanBody(sanitize(ex))); q = check(a, cats); log('  after expand: quality', q.score, q.reasons.join(','), 'words', q.words); }
-      if (q.words < MIN_WORDS) { ex = await expandBody(c, a.body, res.errors); if (ex) { a.body = cleanBody(cleanBody(sanitize(ex))); q = check(a, cats); log('  after expand 2: quality', q.score, q.reasons.join(','), 'words', q.words); } }
+      rounds += await expandInPlace(c, a, res.errors, 'draft');
+      q = check(a, cats); log('  after expansion: quality', q.score, q.reasons.join(','), 'words', q.words);
     }
     // proofread: grammar, word forms and MSA only. Never adds facts; a rewrite that drifts too far is dropped.
     { const pf = await proofread(a.body, res.errors);
@@ -623,7 +664,7 @@ async function main() {
         else log('  proofread dropped: length drift', q.words, '->', nw); } }
     if (q.words < MIN_WORDS) {
       // Owner rule (9 Dec): the 650-word floor never moves and a short piece is never published.
-      // Before dropping the story, ask a different model for it and expand that draft once.
+      // Before dropping the story, ask a different model for it and grow that draft in place too.
       const alt = await generate(c, recentTitles.slice(0, 25), cats, res.errors, new Set([a._provider || '']));
       if (alt && alt.is_duplicate !== true && alt.is_duplicate !== 'true') {
         alt.body = cleanBody(cleanBody(sanitize(String(alt.body || ''))));
@@ -632,11 +673,12 @@ async function main() {
         if (qa.words > q.words) { a = alt; q = qa; }
       }
       if (q.words < MIN_WORDS) {
-        const ex = await expandBody(c, a.body, res.errors);
-        if (ex) { a.body = cleanBody(cleanBody(sanitize(ex))); q = check(a, cats); log('  after expand 3: quality', q.score, q.reasons.join(','), 'words', q.words); }
+        rounds += await expandInPlace(c, a, res.errors, 'retry draft');
+        q = check(a, cats); log('  after retry expansion: quality', q.score, q.reasons.join(','), 'words', q.words);
       }
     }
-    if (q.words < MIN_WORDS) { res.errors.push('thin body ' + q.words + 'w < ' + MIN_WORDS); log('  thin body', q.words, '<', MIN_WORDS, '- trying next candidate'); continue; }
+    if (q.words < MIN_WORDS) { res.errors.push('thin body ' + q.words + 'w < ' + MIN_WORDS); log('  thin body', q.words, '<', MIN_WORDS, 'after', rounds, 'expansion round(s) - trying next candidate'); continue; }
+    log('  final length', q.words, 'words after', rounds, 'expansion round(s)');
     if (q.score < MIN_SCORE) { res.errors.push('quality ' + q.score + ': ' + q.reasons.join(',')); continue; }
 
     const gp = gate(a, c, index);
@@ -673,6 +715,8 @@ async function main() {
     if (img.source === 'card') { entry.image = entry.techdose_link + 'og-v3.jpg'; entry.hero_card = true; }
     res.published = { trend_desk: TREND_DESK, id, title: entry.title, url: entry.techdose_link, telegram_summary: String(a.telegram_summary || entry.excerpt), image: entry.image };
     res.provider = a._provider || '';
+    res.expansion_rounds = rounds;
+    res.final_words = q.words;
     if (DRY_RUN) { log('DRY RUN article:\n', JSON.stringify({ ...entry, body: entry.body.slice(0, 400) + '...' }, null, 2)); return finish('dry_run_ok'); }
 
     // 4. write data

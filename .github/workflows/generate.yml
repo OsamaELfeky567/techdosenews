@@ -15,6 +15,9 @@ on:
       via:
         description: 'Who dispatched this run (keeper = the independent td-publish-keeper worker)'
         default: ''
+      max_per_day:
+        description: 'Manual override: articles-per-day ceiling for this run only (empty = the owner limit of 3)'
+        default: ''
   push:                          # test run on the work branch: always a dry run
     branches: [v3-static-pages, v3-trend]
     paths:
@@ -48,8 +51,8 @@ jobs:
 
       - name: Generate article
         env:
-          MAX_PER_DAY: '3'
-          BASE_PER_DAY: '3'
+          MAX_PER_DAY: ${{ github.event.inputs.max_per_day || '3' }}
+          BASE_PER_DAY: ${{ github.event.inputs.max_per_day || '3' }}
           SLOT_HOURS_UTC: '5,11,17'
           MIN_WORDS: '650'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

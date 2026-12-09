@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-09",
- "generated_at": "2026-12-09T12:16:47.231Z",
- "count": 844,
+ "generated_at": "2026-12-09T17:59:14.627Z",
+ "count": 839,
  "brands": 17,
  "stores": [
   "dream2000",
@@ -19,7 +19,7 @@
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 136,
+   "rows": 133,
    "held": 0
   },
   {
@@ -43,7 +43,7 @@
   {
    "id": "smartkoshk",
    "ok": true,
-   "rows": 38,
+   "rows": 37,
    "held": 0
   },
   {
@@ -67,7 +67,7 @@
   {
    "id": "ennap",
    "ok": true,
-   "rows": 37,
+   "rows": 36,
    "held": 0
   },
   {
@@ -1659,7 +1659,7 @@
    "ram": 4,
    "storage": 64,
    "price": 8399,
-   "url": "https://miamicenters.com/product/samsung-galaxy-a07-64-4gb-black/",
+   "url": "https://miamicenters.com/product/samsung-galaxy-a07-64gb/",
    "date": "2026-12-09"
   },
   {
@@ -1671,7 +1671,7 @@
    "ram": 4,
    "storage": 64,
    "price": 8399,
-   "url": "https://miamicenters.com/product/__trashed-1281/",
+   "url": "https://miamicenters.com/product/samsung-galaxy-a07-64gb-2/",
    "date": "2026-12-09"
   },
   {
@@ -1815,7 +1815,7 @@
    "ram": 8,
    "storage": 256,
    "price": 11999,
-   "url": "https://miamicenters.com/product/samsung-galaxy-a07-256-8gb-black/",
+   "url": "https://miamicenters.com/product/samsung-galaxy-a07-256gb/",
    "date": "2026-12-09"
   },
   {
@@ -1911,7 +1911,7 @@
    "ram": 8,
    "storage": 256,
    "price": 11999,
-   "url": "https://miamicenters.com/product/samsung-galaxy-a07-256-8gb-light-violet/",
+   "url": "https://miamicenters.com/product/samsung-galaxy-a07-256gb-2/",
    "date": "2026-12-09"
   },
   {
@@ -2211,7 +2211,7 @@
    "ram": 4,
    "storage": 128,
    "price": 11420,
-   "url": "https://miamicenters.com/product/samsung-galaxy-a17-128-4gb-gray-g/",
+   "url": "https://miamicenters.com/product/samsung-galaxy-a17-128/",
    "date": "2026-12-09"
   },
   {
@@ -2595,7 +2595,7 @@
    "ram": 8,
    "storage": 256,
    "price": 18999,
-   "url": "https://miamicenters.com/product/samsung-galaxy-a26-5g-256-8gb-peach-pink-g/",
+   "url": "https://miamicenters.com/product/samsung-galaxy-a26/",
    "date": "2026-12-09"
   },
   {
@@ -2751,7 +2751,7 @@
    "ram": 8,
    "storage": 256,
    "price": 20750,
-   "url": "https://miamicenters.com/product/samsung-galaxy-a36-awesome-lime-5g-256-8gb-g/",
+   "url": "https://miamicenters.com/product/samsung-galaxy-a36-3/",
    "date": "2026-12-09"
   },
   {
@@ -3643,18 +3643,6 @@
    "date": "2026-12-09"
   },
   {
-   "key": "dream2000|samsung|سامسونج جالاكسي S26 بلس|12|256",
-   "store": "dream2000",
-   "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي S26 بلس",
-   "name_en": "Samsung Galaxy S26 Plus",
-   "ram": 12,
-   "storage": 256,
-   "price": 63999,
-   "url": "https://dream2000.com/products/galaxy-s26-html",
-   "date": "2026-12-09"
-  },
-  {
    "key": "smartkoshk|samsung|سامسونج جالاكسي S26 بلس Dynamic LTPO AMOLED 2X||256",
    "store": "smartkoshk",
    "brand": "samsung",
@@ -4275,7 +4263,7 @@
    "ram": 4,
    "storage": 128,
    "price": 11390,
-   "url": "https://miamicenters.com/product/samsung-a16/",
+   "url": "https://miamicenters.com/product/samsung-galaxy-a16-2/",
    "date": "2026-12-09"
   },
   {
@@ -6530,7 +6518,7 @@
    "name_en": "realme Note 70",
    "ram": 4,
    "storage": 128,
-   "price": 10300,
+   "price": 9500,
    "url": "https://elavocatomobile.net/product/realme-note-70-4gb-128gb-egypt/",
    "date": "2026-12-09"
   },
@@ -6964,18 +6952,6 @@
    "storage": 512,
    "price": 53490,
    "url": "https://dream2000.com/products/honor-600-dual-sim-5g-256gb-8gb-golden-white-earbuds-x7e-active-cover-6",
-   "date": "2026-12-09"
-  },
-  {
-   "key": "dream2000|honor|هونر 600 لايت|8|256",
-   "store": "dream2000",
-   "brand": "honor",
-   "name_ar": "هونر 600 لايت",
-   "name_en": "HONOR 600 Lite",
-   "ram": 8,
-   "storage": 256,
-   "price": 22990,
-   "url": "https://dream2000.com/products/honor-600-lite-velvet-free-earbuds-x7e-active-cover-metal",
    "date": "2026-12-09"
   },
   {
@@ -7478,7 +7454,7 @@
    "name_en": "HONOR Win RT 5G HDR",
    "ram": null,
    "storage": 256,
-   "price": 30990,
+   "price": 29490,
    "url": "https://smartkoshk.com/products/honor-win-rt-5g-6-83-amoled-185hz-hdr-snapdragon-8-elite-50mp-dual-camera-10000mah",
    "date": "2026-12-09"
   },
@@ -7876,18 +7852,6 @@
    "storage": 256,
    "price": 15950,
    "url": "https://miamicenters.com/product/honor-x7e-256-6gb-sunrise-orange/",
-   "date": "2026-12-09"
-  },
-  {
-   "key": "dream2000|honor|هونر X8C|8|256",
-   "store": "dream2000",
-   "brand": "honor",
-   "name_ar": "هونر X8C",
-   "name_en": "HONOR X8C",
-   "ram": 8,
-   "storage": 256,
-   "price": 17590,
-   "url": "https://dream2000.com/products/honor-x8c",
    "date": "2026-12-09"
   },
   {
@@ -9759,7 +9723,7 @@
    "name_en": "Google Fitbit Air GW9C8 WG",
    "ram": null,
    "storage": null,
-   "price": 10094,
+   "price": 7900,
    "url": "https://miamicenters.com/product/google-fitbit-air-black-gw9c8-wg/",
    "date": "2026-12-09"
   },
@@ -9772,18 +9736,6 @@
    "ram": null,
    "storage": 128,
    "price": 28499,
-   "url": "https://ennap.com/products/google-pixel-10a",
-   "date": "2026-12-09"
-  },
-  {
-   "key": "ennap|google|جوجل Pixel 10a 5G||256",
-   "store": "ennap",
-   "brand": "google",
-   "name_ar": "جوجل Pixel 10a 5G",
-   "name_en": "Google Pixel 10a 5G",
-   "ram": null,
-   "storage": 256,
-   "price": 29999,
    "url": "https://ennap.com/products/google-pixel-10a",
    "date": "2026-12-09"
   },
@@ -9965,18 +9917,6 @@
    "storage": 256,
    "price": 34990,
    "url": "https://smartkoshk.com/products/oneplus-ace-7-6-78-ltpo-amoled-1b-colors-185hz-snapdragon-8-elite-gen-5-v-series-3-nm-200-mp-f-1-8-camera-ip68-ip69k",
-   "date": "2026-12-09"
-  },
-  {
-   "key": "smartkoshk|oneplus|ون بلس Ace 7 برو LTPO AMOLED||256",
-   "store": "smartkoshk",
-   "brand": "oneplus",
-   "name_ar": "ون بلس Ace 7 برو",
-   "name_en": "OnePlus Plus Ace 7 Pro",
-   "ram": null,
-   "storage": 256,
-   "price": 36990,
-   "url": "https://smartkoshk.com/products/oneplus-ace-7-pro-6-78-ltpo-amoled-1b-colors-185hz-3840hz-pwm-hdr10-snapdragon-8-elite-gen-5-3-nm-200-mp-f-1-8-camera-ip68-ip69k",
    "date": "2026-12-09"
   },
   {

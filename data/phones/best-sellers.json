@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-09",
- "generated_at": "2026-12-09T12:16:47.231Z",
- "count": 299,
+ "generated_at": "2026-12-09T17:59:14.627Z",
+ "count": 297,
  "items": [
   {
    "key": "samsung|galaxy a17 5g|256",
@@ -222,20 +222,7 @@
    "low": 64999,
    "avg": 84995,
    "stores": 2,
-   "score": 1.88
-  },
-  {
-   "key": "apple|iphone 17 pro|",
-   "brand": "apple",
-   "name_ar": "آبل آيفون 17 برو",
-   "name_en": "Apple iPhone 17 Pro",
-   "ram": null,
-   "storage": null,
-   "high": 88490,
-   "low": 61999,
-   "avg": 75245,
-   "stores": 2,
-   "score": 1.74
+   "score": 1.86
   },
   {
    "key": "samsung|galaxy z flip 8 5g|",
@@ -247,6 +234,19 @@
    "high": 59999,
    "low": 54999,
    "avg": 57499,
+   "stores": 2,
+   "score": 1.72
+  },
+  {
+   "key": "apple|iphone 17 pro|",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 17 برو",
+   "name_en": "Apple iPhone 17 Pro",
+   "ram": null,
+   "storage": null,
+   "high": 88490,
+   "low": 61999,
+   "avg": 75245,
    "stores": 2,
    "score": 1.72
   },
@@ -426,9 +426,9 @@
    "name_en": "realme Note 70",
    "ram": 4,
    "storage": 128,
-   "high": 10300,
-   "low": 10290,
-   "avg": 10295,
+   "high": 10290,
+   "low": 9500,
+   "avg": 9895,
    "stores": 2,
    "score": 1.38
   },

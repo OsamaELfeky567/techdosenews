@@ -886,7 +886,12 @@ export default {
       ctx.waitUntil(autoDispatch(env, "tts-keeper.yml", 25).then((r) => console.log('tts keeper dispatch:', JSON.stringify(r))).catch((e) => console.log('tts keeper dispatch failed:', e.message)));
       ctx.waitUntil(autoDispatch(env, "publish-keeper.yml", 5 * 60).then((r) => console.log('publish keeper dispatch:', JSON.stringify(r))).catch((e) => console.log('publish keeper dispatch failed:', e.message)));
     }
-    ctx.waitUntil(autoDispatch(env, "phone-prices.yml", 20 * 60).then((r) => console.log('phone prices dispatch:', JSON.stringify(r))).catch((e) => console.log('phone prices dispatch failed:', e.message)));
+    // Phone prices: GitHub's own crons (02:17 and 06:17 Cairo) are dead in this repo, so the keeper owns it.
+    // A short gate in the early Cairo morning (UTC 01:00-05:00) refreshes the file before the day starts, so
+    // as_of is today's date by the time anyone looks; the rest of the day keeps the long fallback gate.
+    const utcH = new Date().getUTCHours();
+    const priceGate = utcH >= 1 && utcH <= 5 ? 6 * 60 : 20 * 60;
+    ctx.waitUntil(autoDispatch(env, "phone-prices.yml", priceGate).then((r) => console.log('phone prices dispatch:', JSON.stringify(r), 'gate', priceGate)).catch((e) => console.log('phone prices dispatch failed:', e.message)));
     ctx.waitUntil(weeklyPhonePrices(env).then((r) => console.log('phone prices:', JSON.stringify(r))).catch((e) => console.log('phone prices failed:', e.message)));
     ctx.waitUntil(collectStats(env).catch((e) => console.log("stats failed:", e.message)));
   },

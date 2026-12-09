@@ -24,7 +24,7 @@ async function get(u, tries = 3) {
   let last;
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: '*/*', 'Accept-Language': 'ar,en;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+      const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: '*/*', 'Accept-Language': 'ar,en;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(45000) });
       if (r.ok) return await r.text();
       last = new Error('HTTP ' + r.status);
       if (r.status < 500 && r.status !== 429) throw last;
@@ -45,6 +45,7 @@ const STORES = {
   gadedly: { name: 'جاددلي', short: 'جاددلي', url: 'https://gadedly.com', kind: 'retailer' },
   ehabgroup: { name: 'إيهاب جروب', short: 'إيهاب جروب', url: 'https://ehabgroup.com', kind: 'retailer' },
   itoucheg: { name: 'آي تاتش', short: 'آي تاتش', url: 'https://itoucheg.com', kind: 'retailer' },
+  ennap: { name: 'إناب', short: 'إناب', url: 'https://ennap.com', kind: 'retailer' },
   samsung: { name: 'سامسونج مصر (الموقع الرسمي)', short: 'سامسونج مصر', url: 'https://www.samsung.com/eg/smartphones/all-smartphones/', kind: 'official' },
 };
 
@@ -176,6 +177,9 @@ function englishName(ar, brandEn) {
 const brandKeyOf = v => {
   const s = String(v || '').toLowerCase();
   for (const k of Object.keys(BRANDS)) if (s.includes(k)) return k;
+  // titles that name the model line instead of the brand ("iPhone 17 Pro Max", "Galaxy A17")
+  if (/iphone|آيفون|ايفون|أيفون/.test(s)) return 'apple';
+  if (/galaxy|جالاكسي|جلاكسى|جالكسي/.test(s)) return 'samsung';
   return null;
 };
 
@@ -314,7 +318,7 @@ function dropUntagged(rows) {
 const EN_NOT_PHONE = /(case|cover|charger|cable|earbuds|earpods|airpods|pods|pencil|buds|headphone|watch|band|tag|tablet|ipad|power\s?bank|battery|holder|screen protector|protector|tempered|glass|adapter|memory card|keyboard|mouse|speaker|tv|monitor|laptop|stylus|sim card|selfie stick|tripod)/i;
 async function fetchWoo(id, base) {
   const rows = [];
-  for (let page = 1; page <= 6; page++) {
+  for (let page = 1; page <= 8; page++) {
     const j = JSON.parse(await get(`${base}/wp-json/wc/store/v1/products?per_page=100&page=${page}&orderby=popularity&order=desc`));
     const ps = Array.isArray(j) ? j : [];
     if (!ps.length) break;
@@ -324,7 +328,8 @@ async function fetchWoo(id, base) {
       const brand = brandKeyOf(raw);
       if (!brand) continue;
       const minor = Number(p.prices && p.prices.currency_minor_unit);
-      const price = Math.round(parseFloat((p.prices && p.prices.price) || '0') / Math.pow(10, Number.isFinite(minor) ? minor : 0));
+      const rawPrice = (p.prices && p.prices.price_range && p.prices.price_range.min_amount) || (p.prices && p.prices.price) || '0';
+      const price = Math.round(parseFloat(rawPrice) / Math.pow(10, Number.isFinite(minor) ? minor : 0));
       if (!(price >= 1500) || price > 1000000) continue;
       const caps = takeCaps(raw);
       if (!/\d/.test(raw)) continue;                                  // a phone name always carries a model number
@@ -348,7 +353,7 @@ async function fetchWoo(id, base) {
         url: p.permalink || base + '/', date: today,
       });
     }
-    if (ps.length < 100) break;
+    if (ps.length < 100 && page > 1) break;
     await sleep(700);
   }
   const merged = new Map();
@@ -500,6 +505,9 @@ const ADAPTERS = [
   ['smartkoshk', () => fetchShopify('smartkoshk', 'https://smartkoshk.com', ['latest-smartphones', 'android-phones', 'samsung-phones', 'iphone', 'oppo-smartphones', 'mi-phones'])],
   ['gadedly', () => fetchShopify('gadedly', 'https://gadedly.com', ['android-mobile-phones', 'iphones'])],
   ['ehabgroup', () => fetchWoo('ehabgroup', 'https://ehabgroup.com')],
+  ['itoucheg', () => fetchWoo('itoucheg', 'https://itoucheg.com')],
+  ['ennap', () => fetchShopify('ennap', 'https://ennap.com', ['mobile-phones'])],
+  ['samsung', fetchSamsung],
 ];
 
 // ---------- validation ----------
@@ -534,7 +542,9 @@ async function fetchAll() {
   const rankLists = new Map();
   let live = 0;
 
+  const ONLY = String(process.env.ONLY || '').split(',').map(x => x.trim()).filter(Boolean);
   for (const [id, fn] of ADAPTERS) {
+    if (ONLY.length && !ONLY.includes(id)) continue;
     let rows = null, err = null;
     try { rows = await fn(); } catch (e) { err = e.message || String(e); }
     const prevCount = bySourcePrev.get(id) || 0;

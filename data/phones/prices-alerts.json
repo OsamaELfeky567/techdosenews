@@ -1,6 +1,17 @@
 {
- "at": "2026-12-08T15:35:05.229Z",
- "alerts": [],
+ "at": "2026-12-09T11:21:07.144Z",
+ "alerts": [
+  {
+   "type": "jump",
+   "key": "miamicenter|vivo|فيفو V60 لايت 5G G|8|256",
+   "name": "فيفو V60 لايت 5G G",
+   "store": "miamicenter",
+   "old": 17065,
+   "new": 22500,
+   "pct": 31.8,
+   "at": "2026-12-09T11:21:07.144Z"
+  }
+ ],
  "sources": [
   {
    "id": "dream2000",
@@ -11,15 +22,14 @@
   {
    "id": "miamicenter",
    "ok": true,
-   "rows": 232,
-   "held": 0
+   "rows": 234,
+   "held": 1
   },
   {
    "id": "elhashimstore",
-   "ok": false,
-   "rows": 162,
-   "carried": true,
-   "error": "The operation was aborted due to timeout"
+   "ok": true,
+   "rows": 164,
+   "held": 0
   },
   {
    "id": "elavocatomobile",

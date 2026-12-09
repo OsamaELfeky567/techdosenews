@@ -20,6 +20,9 @@ const SITEMAPS_ONLY = args.includes('--sitemaps-only');
 const OUT = args.includes('--out') ? args[args.indexOf('--out') + 1] : '.';
 const rj = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
 const site = { base_url: 'https://td-arabi.com', site_name: 'TD بالعربي', ...rj('data/site.json', {}) };
+// every profile the site actually owns; used for the footer and schema sameAs
+const SOCIAL_URLS = [site.telegram_url, site.facebook_url, site.instagram_url, site.x_url].filter(Boolean);
+
 const BASE = site.base_url;
 const INDEX = 'data/articles/index.json';
 
@@ -205,7 +208,7 @@ const HEADER = `<header class="sb-header"><div class="sb-container">
 const FOOTER = `<footer class="sb-footer"><div class="sb-container">
 <div class="sb-footer-grid"><div class="sb-footer-col"><div class="sb-footer-logo">TD <span>بالعربي</span></div>
 <p>منصة عربية متخصصة في تغطية أخبار التقنية والذكاء الاصطناعي والشركات الناشئة.</p></div></div>
-<div class="sb-footer-bottom"><p class="sb-social" style="margin:0 0 10px;font-size:.95rem">تابعنا: <a href="https://t.me/TDArabi_News" target="_blank" rel="noopener">تيليجرام</a> · <a href="https://www.facebook.com/tdarabi" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://www.instagram.com/td_arabi/" target="_blank" rel="noopener">إنستجرام</a></p><p>© ${new Date().getUTCFullYear()} TD بالعربي — جميع الحقوق محفوظة.</p>
+<div class="sb-footer-bottom"><p class="sb-social" style="margin:0 0 10px;font-size:.95rem">تابعنا: <a href="https://t.me/TDArabi_News" target="_blank" rel="noopener">تيليجرام</a> · <a href="https://www.facebook.com/tdarabi" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://www.instagram.com/td_arabi/" target="_blank" rel="noopener">إنستجرام</a> · <a href="${esc(site.x_url || 'https://x.com/td_arabi')}" target="_blank" rel="noopener" aria-label="TD بالعربي على إكس" style="display:inline-flex;align-items:center;gap:5px;vertical-align:middle"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>إكس</a></p><p>© ${new Date().getUTCFullYear()} TD بالعربي — جميع الحقوق محفوظة.</p>
 <p style="margin-top:8px;font-size:.8rem"><a href="/free-tools/">أدوات مجانية</a> · <a href="/about.html">من نحن</a> · <a href="${AUTHOR_PATH}">فريق التحرير</a> · <a href="/contact.html">اتصل بنا</a> · <a href="/privacy.html">سياسة الخصوصية</a> · <a href="/terms.html">شروط الاستخدام</a> · <a href="/disclaimer.html">إخلاء مسؤولية</a> · <a href="/editorial-policy.html">السياسة التحريرية</a></p></div>
 </div></footer>`;
 
@@ -404,7 +407,7 @@ function articlePage(a) {
     '@context': 'https://schema.org', '@type': 'NewsArticle', headline: title.slice(0, 110), description: desc, image: cleanImg ? [cleanImg, img] : (realHero ? [a.image, img] : [img]),
     datePublished: published, dateModified: modified, author: [author], inLanguage: 'ar', isAccessibleForFree: true,
     articleSection: catLabel(a.category), keywords: (a.tags || []).join(', '),
-    publisher: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url } },
+    publisher: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url }, sameAs: SOCIAL_URLS },
     mainEntityOfPage: { '@type': 'WebPage', '@id': u },
   };
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -532,7 +535,7 @@ function guidePage(g) {
   const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
   const secs = (g.sections || []).map(x => `<h2>${esc(x.h2)}</h2>${x.html || ''}`).join('');
   const modified = isoClean(items[0]?.date || new Date());
-  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: g.h1, description: g.description, url: u, inLanguage: 'ar', dateModified: modified, isPartOf: { '@type': 'WebSite', name: site.site_name, url: BASE }, publisher: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url } } };
+  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: g.h1, description: g.description, url: u, inLanguage: 'ar', dateModified: modified, isPartOf: { '@type': 'WebSite', name: site.site_name, url: BASE }, publisher: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url }, sameAs: SOCIAL_URLS } };
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: site.site_name, item: BASE + '/' },
     { '@type': 'ListItem', position: 2, name: 'أدلة', item: BASE + '/guides/' },
@@ -576,7 +579,7 @@ function authorPage() {
   const role = site.author_title || 'محرر';
   const mine = articles.slice(0, 24);
   const list = mine.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
-  const ld = { '@context': 'https://schema.org', '@type': 'Person', name, url: u, jobTitle: role, description: bio.join(' '), worksFor: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url } }, mainEntityOfPage: { '@type': 'WebPage', '@id': u } };
+  const ld = { '@context': 'https://schema.org', '@type': 'Person', name, url: u, jobTitle: role, description: bio.join(' '), worksFor: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url }, sameAs: SOCIAL_URLS }, mainEntityOfPage: { '@type': 'WebPage', '@id': u } };
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: site.site_name, item: BASE + '/' },
     { '@type': 'ListItem', position: 2, name: 'فريق التحرير', item: u }] };

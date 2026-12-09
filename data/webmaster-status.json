@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T21:26:00+02:00",
+ "updated": "2026-12-09T21:25:00+02:00",
  "bing": {
   "clicks": 0,
   "impressions": 20,
@@ -11,13 +11,17 @@
   "sitemap_errors": 0,
   "sitemap_warnings": 0,
   "urls_discovered": "1.0K",
-  "indexnow_submitted_19h": "1.3K",
-  "indexnow_submitted_total": "2.3K",
-  "issues": [
-   "meta descriptions on many pages are too short (Bing recommendation, open)",
-   "not enough inbound links from high quality domains (open)"
-  ],
-  "read_at": "2026-12-07 21:23 Cairo"
+  "indexnow_submitted_19h": 3,
+  "indexnow_submitted_total": "5.8K",
+  "issues": [],
+  "read_at": "2026-12-09 21:24 Cairo",
+  "site_explorer": {
+   "urls": 44,
+   "clicks": 1,
+   "impressions": 11,
+   "window": "6 months"
+  },
+  "recommendations": "none shown (Recommendations page: No pages found)"
  },
  "yandex": {
   "clicks": null,
@@ -29,11 +33,12 @@
   ],
   "pages_in_search_changes": {
    "added": 0,
-   "removed": 0
+   "removed": 0,
+   "as_of": "2026-12-02"
   },
   "reindex_sent_today": 0,
   "unread_notifications": 56,
-  "note": "Yandex Summary still not updating (site banner, read 7 Dec 21:24): clicks and SQI unavailable, Pages in Search not rendered. Search updates to 2 Dec: 0 added, 0 removed. No site errors, 1 recommendation (2 duplicate descriptions), 56 unread notifications.",
-  "read_at": "2026-12-07 21:24 Cairo"
+  "note": "Yandex Summary still not updating (banner: data temporarily not being updated), so clicks/SQI and the absolute Pages-in-Search count are unavailable. Search updates to 2 Dec: 0 added, 0 removed. No site errors, 1 recommendation (2 duplicate descriptions), 56 unread notifications. Crawl statistics last crawled 8 Dec.",
+  "read_at": "2026-12-09 21:24 Cairo"
  }
 }

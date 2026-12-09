@@ -74,7 +74,7 @@ const BEST_SELLERS = (() => {
   const out = [];
   items.slice(0, 40).forEach((r, i) => {
     const rank = i + 1;
-    const boost = rank <= 5 ? 45 : rank <= 10 ? 35 : rank <= 20 ? 25 : 15;
+    const boost = rank <= 5 ? 45 : rank <= 10 ? 35 : rank <= 20 ? 60 : 15;   // ranks 11-20 raised to 60 on the owner's call (9 Dec)
     const pats = new Set();
     const ar = bsNorm(r.name_ar).trim(), en = bsNorm(r.name_en).trim();
     if (ar.length >= 4) { pats.add(rxEsc(ar)); const w = ar.replace(BS_AR_BRAND, '').trim(); if (w.length >= 4) pats.add(rxEsc(w)); }

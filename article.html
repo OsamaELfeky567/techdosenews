@@ -6,7 +6,6 @@
 <script>const theme=localStorage.getItem('td-theme');if(theme==='dark'||(!theme&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark')</script>
 <meta name="color-scheme" content="light dark">
 <title>جاري التحميل — TD بالعربي</title>
-<meta name="robots" content="noindex,follow">
 <meta name="description" content="اقرأ المقال كاملاً على TD بالعربي: أخبار التقنية والذكاء الاصطناعي والألعاب والهواتف بالعربية، مع شرح مبسط وروابط للمصادر.">
 <meta name="author" content="TD بالعربي">
 <meta name="news_keywords" content="">
@@ -47,7 +46,8 @@ fetch('/data/articles/url-map.json').then(function(r){return r.json()}).then(fun
 <script>
 (function(){
   var id = new URLSearchParams(window.location.search).get('id');
-  if (id) {
+  var mapped = (id && typeof TD_URL_MAP !== 'undefined') ? TD_URL_MAP[id] : null;
+  if (id && !mapped) {
     var link = document.querySelector('link[rel="canonical"]');
     if (link) link.href = 'https://td-arabi.com/article.html?id=' + encodeURIComponent(id);
   }
@@ -67,7 +67,7 @@ fetch('/data/articles/url-map.json').then(function(r){return r.json()}).then(fun
           'publisher': { '@type': 'Organization', 'name': 'TD بالعربي', 'logo': { '@type': 'ImageObject', 'url': 'https://td-arabi.com/img/og-image.png' } },
           'datePublished': a.date || a.publishedAt || new Date().toISOString(),
           'dateModified': a.date || a.publishedAt || new Date().toISOString(),
-          'mainEntityOfPage': { '@type': 'WebPage', '@id': 'https://td-arabi.com/article.html?id=' + encodeURIComponent(id) }
+          'mainEntityOfPage': { '@type': 'WebPage', '@id': mapped ? ('https://td-arabi.com' + mapped) : ('https://td-arabi.com/article.html?id=' + encodeURIComponent(id)) }
         };
         var el = document.createElement('script');
         el.type = 'application/ld+json';

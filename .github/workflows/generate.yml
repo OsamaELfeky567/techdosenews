@@ -135,6 +135,9 @@ jobs:
               node scripts/build-site.mjs --all
               node tools/generate-rss.mjs
             fi
+            # The article number is display-only, but two runs can still read the same counter;
+            # assign it from the merged index so one number is never used twice.
+            node tools/renumber-articles.mjs --assign
             git add data news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
           [ -d stories ] && git add stories || true
             if git diff --cached --name-only -z | xargs -0 grep -l '^<<<<<<<' 2>/dev/null; then

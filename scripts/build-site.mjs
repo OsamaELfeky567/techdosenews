@@ -431,7 +431,8 @@ function articlePage(a) {
   const sideItems = related(a, 12).slice(3, 10).map(r => `<a class="td-side-item" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="72" height="54"><span>${esc(r.title)}</span></a>`).join('');
   const analysis = String(a.analysis || '').trim();
   // three layout variants so article pages are not all one template (owner request, 8 Dec)
-  const variant = Math.abs(Number(a.no) || 0) % 3;
+  // frozen by tools/renumber-articles.mjs so fixing an article's number never moves its analysis box
+  const variant = a.layout_variant != null ? ((Number(a.layout_variant) % 3) + 3) % 3 : Math.abs(Number(a.no) || 0) % 3;
   const analysisBox = analysis ? `<div class="td-analysis"><b>قراءة تحريرية من ${esc(site.site_name)}</b><p>${esc(analysis)}</p></div>` : '';
   const quickChips = `<div class="td-quick"><span>${esc(catLabel(a.category))}</span><span>${esc(String(a.readTime || '').replace('min read', 'دقائق قراءة'))}</span><span>المصدر: ${esc(a.source || '')}</span></div>`;
   const bodyWithSlots = a => {

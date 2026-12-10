@@ -457,6 +457,7 @@ function buildPhonePriceText(models, prices, best, site) {
   for (const it of ((best && best.items) || [])) {
     if (blocks.length >= PRICE_BEST_MAX) break;
     if (!it || !it.name_ar) continue;
+    if (it.cond === "used") continue;   // used/refurbished ranges never go into the weekly post
     const lo = Number(it.low || it.avg || it.high || 0), hi = Number(it.high || it.avg || it.low || 0);
     if (!lo || !hi) continue;
     const m = byBs.get(String(it.key || "").toLowerCase()) || byName.get(priceNameKey(it.brand, it.name_en)) || null;

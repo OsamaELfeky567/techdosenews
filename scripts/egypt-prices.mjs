@@ -186,6 +186,15 @@ const brandKeyOf = v => {
 
 // ---------- source: Dream 2000 (Shopify product JSON) ----------
 const NOT_PHONE = /(كيبل|جراب|شاحن|سماع[هة]|ساع[هة]|تابلت|تاب|باور|بطاري[هة]|كارت|ميموري|هولدر|ستاند|محول|أدابتر|ادابتر|سكرين|حماية|حمايه|كفر)/i;
+// Used / refurbished / ABM listings must never be mixed into the "new price" range: one second-hand listing drags
+// the low end down and the reader thinks the new price is wrong. They are tagged and shown in their own section.
+// The check runs on the raw store title, before tidyName strips words like "86%" or "Refurbished".
+const USED_MARK = /(refurb|refurbished|renewed|pre-?owned|open[\s-]*box|\bused\b|upgrade|\babm\b|like[\s-]*new|بفتحة|مستعمل|استعمال|مستخدم|مجدّد|مجدد|ريفيربش|تجديد)/i;
+const USED_PCT = /\b(8[0-9]|9[0-9])\s*%/;      // "86% TAX" = battery health of a used unit
+const isUsedListing = (...names) => {
+  const t = names.filter(Boolean).join(' ');
+  return USED_MARK.test(t) || USED_PCT.test(t);
+};
 function parseOptions(v) {
   const opts = [v.option1, v.option2, v.option3].filter(Boolean).map(String);
   let ram = null, storage = null;
@@ -487,15 +496,22 @@ function buildBestSellers(items, rankLists) {
   for (const [mk, sc] of score) {
     const prices = byModel.get(mk) || [];
     if (!prices.length) continue;
-    const vals = prices.map(p => p.price);
+    // the range is built from new listings only; used/refurbished ones are counted, never mixed in
+    const fresh = prices.filter(p => p.cond !== 'used');
+    const base = fresh.length ? fresh : prices;
+    const usedPrices = prices.filter(p => p.cond === 'used');
+    const vals = base.map(p => p.price);
     const high = Math.max(...vals), low = Math.min(...vals);
-    const rep = prices.find(p => p.price === low) || prices[0];
+    const rep = base.find(p => p.price === low) || base[0];
     rows.push({
       key: mk, brand: rep.brand, name_ar: tidyName(rep.name_ar), name_en: tidyName(rep.name_en || ''),
       ram: rep.ram, storage: rep.storage,
       high, low, avg: Math.round((high + low) / 2),
-      stores: new Set(prices.map(p => p.store)).size,
+      stores: new Set(base.map(p => p.store)).size,
       score: Math.round(sc * 100) / 100,
+      cond: fresh.length ? 'new' : 'used',
+      used_count: usedPrices.length,
+      used_low: usedPrices.length ? Math.min(...usedPrices.map(p => p.price)) : null,
     });
   }
   rows.sort((a, b) => b.score - a.score || b.stores - a.stores || a.low - b.low);
@@ -598,6 +614,7 @@ async function fetchAll() {
     process.exit(1);
   }
 
+  for (const r of items) r.cond = isUsedListing(r.name_ar, r.name_en) ? 'used' : 'new';
   for (const r of items) {
     r.name_ar = tidyName(r.name_ar);
     if (r.name_en) { r.name_en = tidyName(r.name_en); if (r.name_en.length < 4) r.name_en = ''; }
@@ -702,6 +719,7 @@ const CSS = `<style>
 .eg-price{font-weight:800;color:#0f172a;white-space:nowrap}
 .eg-price small{font-weight:600;color:#64748b;font-size:.78rem}
 .eg-held{font-size:.68rem;background:#fef3c7;color:#92400e;border-radius:6px;padding:1px 6px}
+.eg-used{font-size:.68rem;background:#e0e7ff;color:#3730a3;border-radius:6px;padding:1px 6px;margin-inline-start:6px;white-space:nowrap}
 .eg-hide{display:none!important}
 .eg-brand-h{font-size:1.05rem;font-weight:800;margin:22px 0 8px;padding-right:10px;border-right:4px solid #c62828}
 .eg-note{font-size:.86rem;color:#475569;line-height:1.9}
@@ -729,7 +747,7 @@ const CSS = `<style>
 
 function bsRows(rows) {
   return rows.map(r => `<tr class="eg-row" data-brand="${esc(r.brand)}" data-p="${r.low}" data-q="${esc((r.name_ar + ' ' + (r.name_en || '')).toLowerCase())}">
-<td data-label="الهاتف"><b>${esc(r.name_ar)}</b>${r.name_en && r.name_en !== r.name_ar ? `<span class="eg-en">${esc(r.name_en)}</span>` : ''}${cmpLink(r) ? `<a href="${cmpLink(r)}" style="display:inline-block;margin-top:4px;font-size:.85rem;font-weight:700;color:#1d4ed8;text-decoration:none">⚖️ قارن مع منافسه</a>` : ''}</td>
+<td data-label="الهاتف"><b>${esc(r.name_ar)}</b>${r.cond === 'used' ? '<span class="eg-used">مستعمل/مجدّد</span>' : ''}${r.name_en && r.name_en !== r.name_ar ? `<span class="eg-en">${esc(r.name_en)}</span>` : ''}${cmpLink(r) ? `<a href="${cmpLink(r)}" style="display:inline-block;margin-top:4px;font-size:.85rem;font-weight:700;color:#1d4ed8;text-decoration:none">⚖️ قارن مع منافسه</a>` : ''}</td>
 <td data-label="الذاكرة">${r.storage ? esc(cap(r.storage)) : '—'}${r.ram ? `<span class="eg-ram">رام ${esc(cap(r.ram))}</span>` : ''}</td>
 <td data-label="أعلى سعر" class="eg-price">${AR(fmt(r.high))} <small>جنيه</small></td>
 <td data-label="أقل سعر" class="eg-price">${AR(fmt(r.low))} <small>جنيه</small></td>
@@ -763,13 +781,16 @@ function buildPage(data, articles) {
     brands.map(b => `<button class="eg-chip" aria-pressed="false" data-brand="${esc(b)}">${esc(BRANDS[b]?.ar || b)} (${AR(byBrand.get(b).length)})</button>`).join('');
 
   const bs = rj(BS, { as_of: today, items: [] });
-  const bsItems = Array.isArray(bs.items) ? bs.items : [];
+  // a model whose only listings are used/refurbished stays out of the new-price table and shows in the used section
+  const bsItems = (Array.isArray(bs.items) ? bs.items : []).filter(r => r.cond !== 'used');
   const sections = `<h2 style="font-size:1.1rem;margin:16px 0 10px">الأكثر مبيعًا في مصر دلوقتي</h2>
 <div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>أعلى سعر</th><th>أقل سعر</th><th>المتوسط</th></tr></thead><tbody>${bsRows(bsItems)}</tbody></table></div>`;
 
   // جدول جوميا: موديل / سعر / آخر تحديث / لينك المنتج (من ملف السحب اليومي)
   const jum = rj(JUMIA, { as_of: today, models: [] });
-  const jumModels = (Array.isArray(jum.models) ? jum.models : []).slice(0, 150);
+  const jumAll = Array.isArray(jum.models) ? jum.models : [];
+  for (const m of jumAll) if (!m.cond) m.cond = isUsedListing(m.name_ar, m.name_en) ? 'used' : 'new';
+  const jumModels = jumAll.filter(m => m.cond !== 'used').slice(0, 150);
   const jumRows = jumModels.map(m => `<tr class="eg-row" data-brand="${esc(m.brand)}" data-p="${m.price}" data-q="${esc((m.name_ar + ' ' + (m.name_en || '')).toLowerCase())}">
 <td data-label="الهاتف"><b>${esc(m.name_ar)}</b>${m.name_en && m.name_en !== m.name_ar ? `<span class="eg-en">${esc(m.name_en)}</span>` : ''}${m.variant_count > 1 && m.price_min !== m.price_max ? `<span class="eg-ram">${AR(m.variant_count)} نسخة من نفس الموديل بأسعار من ${AR(fmt(m.price_min))} لـ ${AR(fmt(m.price_max))} جنيه</span>` : ''}</td>
 <td data-label="الذاكرة">${m.storage ? esc(cap(m.storage)) : '—'}${m.ram ? `<span class="eg-ram">رام ${esc(cap(m.ram))}</span>` : ''}</td>
@@ -780,6 +801,21 @@ function buildPage(data, articles) {
 <p class="eg-note">دي أسعار الموبايلات المعلنة، كل صف فيه سعر المنتج ولينك الصفحة وتاريخ آخر سحب. السعر بيتغير، اتأكد من المتجر قبل الشراء.</p>
 <div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>السعر</th><th>آخر تحديث</th><th>المنتج</th></tr></thead><tbody>${jumRows}</tbody></table></div>` : '';
 
+  // Used / refurbished / ABM listings: their own section, never mixed into the new-price tables or ranges above.
+  const usedItems = [
+    ...items.filter(r => r.cond === 'used').map(r => ({ brand: r.brand, name_ar: r.name_ar, name_en: r.name_en, storage: r.storage, ram: r.ram, price: r.price, date: r.date, url: r.url })),
+    ...jumAll.filter(m => m.cond === 'used').map(m => ({ brand: m.brand, name_ar: m.name_ar, name_en: m.name_en, storage: m.storage, ram: m.ram, price: m.price, date: m.date || jum.as_of, url: m.url })),
+  ].filter(x => x.name_ar && x.price > 0).sort((a, b) => a.price - b.price);
+  const usedRows = usedItems.map(r => `<tr class="eg-row" data-brand="${esc(r.brand)}" data-p="${r.price}" data-q="${esc((r.name_ar + ' ' + (r.name_en || '')).toLowerCase())}">
+<td data-label="الهاتف"><b>${esc(r.name_ar)}</b><span class="eg-used">مستعمل/مجدّد</span>${r.name_en && r.name_en !== r.name_ar ? `<span class="eg-en">${esc(r.name_en)}</span>` : ''}</td>
+<td data-label="الذاكرة">${r.storage ? esc(cap(r.storage)) : '—'}${r.ram ? `<span class="eg-ram">رام ${esc(cap(r.ram))}</span>` : ''}</td>
+<td data-label="السعر" class="eg-price">${AR(fmt(r.price))} <small>جنيه</small></td>
+<td data-label="آخر تحديث">${arDate(r.date)}</td>
+<td data-label="المنتج">${r.url ? `<a href="${esc(r.url)}" rel="nofollow noopener" target="_blank">شوفه في المتجر</a>` : '—'}</td></tr>`).join('');
+  const usedSection = usedItems.length ? `<h2 id="used" style="font-size:1.1rem;margin:24px 0 10px">مستعمل ومجدّد</h2>
+<p class="eg-note">دي أجهزة مستعملة أو مجدّدة أو ABM، سعرها أقل من الجديد لأن حالتها مختلفة. أسعارها <b>مش</b> داخلة في أعلى/أقل/متوسط أسعار الجديد في الجداول فوق.</p>
+<div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>السعر</th><th>آخر تحديث</th><th>المنتج</th></tr></thead><tbody>${usedRows}</tbody></table></div>` : '';
+
   const phoneNews = articles.filter(a => a.category === 'phones').slice(0, 6);
 
   const body = `${CSS}
@@ -787,11 +823,11 @@ function buildPage(data, articles) {
 <nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/category/phones/">هواتف ذكية</a> › أسعار الموبايلات</nav>
 <h1>أسعار الموبايلات في مصر — الأكثر مبيعًا</h1>
 <p>دي أكتر الموبايلات مبيعًا في مصر دلوقتي وأسعارها: أعلى سعر وأقل سعر والمتوسط لكل موديل بين المتاجر، محدّثة تلقائيًا كل يوم. آخر تحديث: <b>${arDate(bs.as_of || data.as_of)}</b> — ${AR(bsItems.length)} موديل.</p>
-<p class="eg-note">الأسعار بتتغير باستمرار، واللي في الجدول هو اللي كان معلن يوم التحديث. أعلى سعر وأقل سعر هما أعلى وأقل سعر للموديل بين المتاجر، والمتوسط هو متوسط الاتنين. السعر بيختلف حسب اللون والسعة والعروض والتقسيط، والسعر النهائي هو اللي يظهر وقت الشراء.</p>
+<p class="eg-note">الأسعار بتتغير باستمرار، واللي في الجدول هو اللي كان معلن يوم التحديث. أعلى سعر وأقل سعر هما أعلى وأقل سعر <b>للجديد</b> للموديل بين المتاجر، والمتوسط هو متوسط الاتنين. الأجهزة المستعملة والمجددة ليها قسم لوحدها تحت، ومش داخلة في المدى. السعر بيختلف حسب اللون والسعة والعروض والتقسيط، والسعر النهائي هو اللي يظهر وقت الشراء.</p>
 <div class="eg-top">${chips}</div>
 <div class="eg-top"><input class="eg-search" id="egSearch" type="search" placeholder="ابحث عن موديل (مثال: آيفون 17، ريدمي، A37)" aria-label="بحث في الأسعار"><span class="eg-count" id="egCount"></span></div>
 <div class="eg-top" id="egRanges"><button class="eg-chip eg-rchip" aria-pressed="true" data-r="">أي سعر</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="0-10000">تحت ١٠ آلاف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="10000-20000">١٠–٢٠ ألف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="20000-40000">٢٠–٤٠ ألف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="40000-99999999">فوق ٤٠ ألف</button></div>
-<div id="egList">${sections}${jumSection}</div>
+<div id="egList">${sections}${jumSection}${usedSection}</div>
 <p class="eg-note" id="egEmpty" style="display:none">لا يوجد موديل مطابق. جرّب كلمة أخرى أو اضغط «الكل».</p>
 <h2>إزاي بنحدّث الأسعار؟</h2>
 <p class="eg-note">بنقرأ السعر المعلن لكل موبايل من أكبر المتاجر المصرية مرة واحدة كل يوم، وبنجمع ترتيب «الأكثر مبيعًا» من كل متجر في ترتيب واحد. لو سعر اتغيّر بأكثر من ٣٠٪ في يوم، منعرضهوش ومنحتفظ بالسعر السابق لحد ما يتأكد. ولو السحب فشل بالكامل، الصفحة تفضل زي ما هي بآخر أسعار صحيحة.</p>
@@ -892,7 +928,7 @@ const HOME_CSS = `<style>
 
 function homeBlock(data) {
   const bs = rj(BS, { as_of: today, items: [] });
-  const items = Array.isArray(bs.items) ? bs.items : [];
+  const items = (Array.isArray(bs.items) ? bs.items : []).filter(r => r.cond !== 'used');
   if (!items.length) return '';
   const pick = items.slice(0, 6);
   const rows = pick.map(r => `<a class="eg-hr" href="${cmpLink(r) || '/prices/'}"><span class="eg-hn">${esc(r.name_ar)}<i>${r.storage ? esc(cap(r.storage)) + ' · ' : ''}متوسط ${AR(fmt(r.avg))} جنيه${cmpLink(r) ? ' · ⚖️ قارن' : ''}</i></span><b class="eg-hp">${AR(fmt(r.low))} <small>جنيه</small></b></a>`).join('');

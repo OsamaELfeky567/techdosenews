@@ -1,11 +1,9 @@
 [
   {
-    "at": "2026-12-10T05:04:23.391Z",
+    "at": "2026-12-10T05:01:10.530Z",
     "status": "published",
-    "title": "إطلاق حافظات جلدية جديدة لهاتف سامسونج الرائد عبر شركة نوماد",
-    "errors": [
-      "proofread gemini:gemini-3.5-flash-lite: Expected ',' or '}' after property value in JSON at position 4936"
-    ],
+    "title": "تفاصيل جوائز The Game Awards 2026 وترشيحات لعبة GTA 6 المرتقبة",
+    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   },
   {
@@ -573,6 +571,15 @@
     "errors": [
       "thin body 249w < 280",
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-10T05:04:23.391Z",
+    "status": "published",
+    "title": "إطلاق حافظات جلدية جديدة لهاتف سامسونج الرائد عبر شركة نوماد",
+    "errors": [
+      "proofread gemini:gemini-3.5-flash-lite: Expected ',' or '}' after property value in JSON at position 4936"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

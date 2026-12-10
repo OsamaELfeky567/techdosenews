@@ -88,11 +88,10 @@ if (live && fbAllowed) {
   } catch (e) { console.log('facebook error', e.message); }
 }
 
-// 3. X (@td_arabi) through Buffer. Free plan: 10 posts per channel queue; when the queue is
-// full the article still goes out, sent immediately instead of queued (see scripts/x-post.mjs).
-// Idempotent: an article already present in the channel's posts is skipped, so a retried or
-// re-dispatched run can never double-post.
-if (live && E.BUFFER_API_KEY) {
-  const x = await postArticleToX({ url: p.url, title: p.title, summary: String(p.telegram_summary || '').split(/\n+/)[0], id: p.id });
+// 3. X (@td_arabi): the worker holds the Buffer key and does the posting (POST /xpost),
+// one post per article URL. Free plan: 10 posts per channel queue; when the queue is full
+// the article is sent immediately instead of being dropped. See worker/worker.js handleXPost.
+if (live) {
+  const x = await postArticleToX({ url: p.url, id: p.id });
   console.log('x:', JSON.stringify(x).slice(0, 300));
-} else if (live) console.log('x post skipped (BUFFER_API_KEY not set)');
+}

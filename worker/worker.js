@@ -110,6 +110,67 @@ const metaOf = (html, prop) => {
             html.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+(?:property|name)=["']${prop}["']`, "i"));
   return m ? m[1].replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'") : "";
 };
+// ---- X (@td_arabi) auto-post through Buffer (called by the site pipeline with just an article URL) ----
+// Buffer's free plan holds 10 posts per channel queue. When the queue is full the article still goes
+// out, sent immediately (shareNow) instead of being queued, so a busy day never drops the X post.
+// Each URL posts once: a KV marker plus Buffer's own posts list both guard against a double post.
+const X_URL_WEIGHT = 23, X_MAX = 275;   // X counts every link as 23 characters
+function xText(title, desc, link) {
+  let t = String(title || "").replace(/\s+/g, " ").trim();
+  let d = String(desc || "").replace(/\s+/g, " ").trim();
+  let room = X_MAX - X_URL_WEIGHT - 2;
+  if (t.length > room) t = t.slice(0, Math.max(0, room - 1)).trim() + "…";
+  room -= t.length;
+  let out = t;
+  if (d && room > 60) { const m = Math.min(d.length, room - 2); out += "\n\n" + (d.length > m ? d.slice(0, m - 1).trim() + "…" : d); }
+  return out + "\n\n" + link;
+}
+const xLit = s => String(s).replace(/[^A-Za-z0-9_-]/g, "");
+async function bufferGql(env, query) {
+  const r = await fetch("https://api.buffer.com", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + env.BUFFER_API_KEY }, body: JSON.stringify({ query }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || (j.errors && j.errors.length)) throw new Error((j.errors || []).map(e => e.message).join("; ") || ("HTTP " + r.status));
+  return j.data;
+}
+async function handleXPost(env, req) {
+  if (!env.BUFFER_API_KEY) return json({ ok: false, error: "x not configured" }, 503);
+  const body = await req.json().catch(() => ({}));
+  const link = String(body.url || "");
+  if (!link.startsWith(env.SITE + "/news/") || link.length > 300) return json({ ok: false, error: "bad url" }, 400);
+  const marker = "xpost:" + link;
+  if (await env.SUBS.get(marker)) return json({ ok: true, skipped: "already posted" });
+  const page = await fetch(link, { headers: { "user-agent": "td-arabi-x-poster" } });
+  if (!page.ok) return json({ ok: false, error: "page not live", status: page.status }, 404);
+  const html = await page.text();
+  const title = metaOf(html, "td:social_title") || metaOf(html, "og:title");
+  if (!title) return json({ ok: false, error: "no title" }, 422);
+  const text = xText(title, metaOf(html, "og:description"), link);
+  if (body.dry_run === true) return json({ ok: true, dry_run: true, text });
+  try {
+    const d = await bufferGql(env, `query { account { organizations { id name } } }`);
+    const org = (d && d.account && d.account.organizations || [])[0];
+    if (!org) throw new Error("no Buffer organization");
+    const c = await bufferGql(env, `query { channels(input: { organizationId: "${xLit(org.id)}" }) { id name displayName service isQueuePaused } }`);
+    const list = (c && c.channels) || [];
+    const ch = list.find(x => /^(twitter|x)$/i.test(String(x.service || ""))) || list.find(x => /x\.com|twitter/i.test(String(x.name || "") + " " + String(x.displayName || "")));
+    if (!ch) throw new Error("no X channel in Buffer (" + list.map(x => x.service + ":" + x.name).join(", ") + ")");
+    let atLimit = false, scheduled = null;
+    try {
+      const lim = await bufferGql(env, `query { dailyPostingLimits(input: { channelIds: ["${xLit(ch.id)}"] }) { channelId isAtLimit scheduled } }`);
+      const row = ((lim && lim.dailyPostingLimits) || []).find(r => r.channelId === ch.id);
+      if (row) { atLimit = !!row.isAtLimit; scheduled = row.scheduled; }
+    } catch (e) { /* the limits query is a nicety, never a blocker */ }
+    const mode = atLimit ? "shareNow" : "addToQueue";
+    const m = await bufferGql(env, `mutation { createPost(input: { channelId: "${xLit(ch.id)}", text: ${JSON.stringify(text)}, schedulingType: automatic, mode: ${mode} }) { ... on PostActionSuccess { post { id status dueAt } } ... on MutationError { message } } }`);
+    const res = m && m.createPost;
+    if (res && res.message) return json({ ok: false, error: "buffer rejected", detail: res.message }, 502);
+    const post = (res && res.post) || {};
+    await env.SUBS.put(marker, String(post.id || "1"), { expirationTtl: 60 * 60 * 24 * 120 });
+    return json({ ok: true, post_id: post.id || null, status: post.status || null, due_at: post.dueAt || null, mode, queue_scheduled: scheduled, text });
+  } catch (e) {
+    return json({ ok: false, error: "buffer error", detail: String((e && e.message) || e) }, 502);
+  }
+}
 async function handleFbPost(env, req) {
   if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
   const body = await req.json().catch(() => ({}));
@@ -868,6 +929,7 @@ export default {
       return handleBroadcast(env, req);
     if (req.method === "GET" && url.pathname === "/fbtest") return json(JSON.parse((await env.SUBS.get("fbtest-log")) || "[]"));
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
+    if (req.method === "POST" && url.pathname === "/xpost") return handleXPost(env, req);
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/igstory") return handleIgStory(env, req);
     if (req.method === "POST" && url.pathname === "/storydelete") return handleStoryDelete(env, req);

@@ -767,14 +767,14 @@ function buildPage(data, articles) {
   const jum = rj(JUMIA, { as_of: today, models: [] });
   const jumModels = (Array.isArray(jum.models) ? jum.models : []).slice(0, 150);
   const jumRows = jumModels.map(m => `<tr class="eg-row" data-brand="${esc(m.brand)}" data-p="${m.price}" data-q="${esc((m.name_ar + ' ' + (m.name_en || '')).toLowerCase())}">
-<td data-label="الهاتف"><b>${esc(m.name_ar)}</b>${m.name_en && m.name_en !== m.name_ar ? `<span class="eg-en">${esc(m.name_en)}</span>` : ''}${m.variant_count > 1 && m.price_min !== m.price_max ? `<span class="eg-ram">${AR(m.variant_count)} نسخة من نفس الموديل في جوميا بأسعار من ${AR(fmt(m.price_min))} لـ ${AR(fmt(m.price_max))} جنيه</span>` : ''}</td>
+<td data-label="الهاتف"><b>${esc(m.name_ar)}</b>${m.name_en && m.name_en !== m.name_ar ? `<span class="eg-en">${esc(m.name_en)}</span>` : ''}${m.variant_count > 1 && m.price_min !== m.price_max ? `<span class="eg-ram">${AR(m.variant_count)} نسخة من نفس الموديل بأسعار من ${AR(fmt(m.price_min))} لـ ${AR(fmt(m.price_max))} جنيه</span>` : ''}</td>
 <td data-label="الذاكرة">${m.storage ? esc(cap(m.storage)) : '—'}${m.ram ? `<span class="eg-ram">رام ${esc(cap(m.ram))}</span>` : ''}</td>
-<td data-label="سعر جوميا" class="eg-price">${AR(fmt(m.price))} <small>جنيه</small></td>
+<td data-label="السعر" class="eg-price">${AR(fmt(m.price))} <small>جنيه</small></td>
 <td data-label="آخر تحديث">${arDate(m.date)}</td>
-<td data-label="المنتج"><a href="${esc(m.url)}" rel="nofollow noopener" target="_blank">شوفه على جوميا</a></td></tr>`).join('');
-  const jumSection = jumModels.length ? `<h2 style="font-size:1.1rem;margin:24px 0 10px">أسعار جوميا مصر — آخر تحديث ${arDate(jum.as_of || data.as_of)}</h2>
-<p class="eg-note">دي أسعار جوميا مصر نفسها، كل صف فيه سعر المنتج المعلن ولينك الصفحة وتاريخ آخر سحب. السعر بيتغير، اتأكد من المتجر قبل الشراء.</p>
-<div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>سعر جوميا</th><th>آخر تحديث</th><th>المنتج</th></tr></thead><tbody>${jumRows}</tbody></table></div>` : '';
+<td data-label="المنتج"><a href="${esc(m.url)}" rel="nofollow noopener" target="_blank">شوفه في المتجر</a></td></tr>`).join('');
+  const jumSection = jumModels.length ? `<h2 style="font-size:1.1rem;margin:24px 0 10px">أسعار الموبايلات — آخر تحديث ${arDate(jum.as_of || data.as_of)}</h2>
+<p class="eg-note">دي أسعار الموبايلات المعلنة، كل صف فيه سعر المنتج ولينك الصفحة وتاريخ آخر سحب. السعر بيتغير، اتأكد من المتجر قبل الشراء.</p>
+<div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>السعر</th><th>آخر تحديث</th><th>المنتج</th></tr></thead><tbody>${jumRows}</tbody></table></div>` : '';
 
   const phoneNews = articles.filter(a => a.category === 'phones').slice(0, 6);
 
@@ -790,7 +790,7 @@ function buildPage(data, articles) {
 <div id="egList">${sections}${jumSection}</div>
 <p class="eg-note" id="egEmpty" style="display:none">لا يوجد موديل مطابق. جرّب كلمة أخرى أو اضغط «الكل».</p>
 <h2>إزاي بنحدّث الأسعار؟</h2>
-<p class="eg-note">بنقرأ السعر المعلن لكل موبايل من أكبر المتاجر المصرية مرة واحدة كل يوم (وجوميا بنسحبها من قسم الموبايلات عندها ببوت معرّف باسمه وبإيميل تواصل، وأقل من ٢٠٠ طلب في الدقيقة زي ما شروطها بتسمح)، وبنجمع ترتيب «الأكثر مبيعًا» من كل متجر في ترتيب واحد. لو سعر اتغيّر بأكثر من ٣٠٪ في يوم، منعرضهوش ومنحتفظ بالسعر السابق لحد ما يتأكد. ولو السحب فشل بالكامل، الصفحة تفضل زي ما هي بآخر أسعار صحيحة.</p>
+<p class="eg-note">بنقرأ السعر المعلن لكل موبايل من أكبر المتاجر المصرية مرة واحدة كل يوم، وبنجمع ترتيب «الأكثر مبيعًا» من كل متجر في ترتيب واحد. لو سعر اتغيّر بأكثر من ٣٠٪ في يوم، منعرضهوش ومنحتفظ بالسعر السابق لحد ما يتأكد. ولو السحب فشل بالكامل، الصفحة تفضل زي ما هي بآخر أسعار صحيحة.</p>
 <h2>أسعار ومواصفات بالتفصيل</h2>
 <p class="eg-note">لكل موبايل صفحة فيها المواصفات الكاملة من الموقع الرسمي للشركة المصنعة، ومقارنات مباشرة بين الموديلات المتقاربة.</p>
 <ul><li><a href="/phones/">دليل الهواتف: الأسعار والمواصفات</a></li><li><a href="/compare/">مقارنات بين الهواتف</a></li><li><a href="/category/phones/">كل أخبار الهواتف</a></li></ul>

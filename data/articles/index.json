@@ -62,7 +62,16 @@
     "ai_provider": "gemini:gemini-3.5-flash-lite",
     "trend_desk": true,
     "path": "/news/gta-6-money-deposit-complaints-scuv45/",
-    "layout_variant": 1
+    "layout_variant": 1,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1796879866802-scuv45.mp3",
+      "dur": 375.8,
+      "size": 2255708,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-10T06:58:55.610Z"
+    }
   },
   {
     "id": "art-1796879112272-9m0tlm",
@@ -127,7 +136,16 @@
     "quality_score": 100,
     "ai_provider": "gemini:gemini-3.5-flash-lite",
     "path": "/news/samsung-galaxy-s26-ultra-nomad-leather-cases-9m0tlm/",
-    "layout_variant": 0
+    "layout_variant": 0,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1796879112272-9m0tlm.mp3",
+      "dur": 370.4,
+      "size": 2222732,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-10T06:59:52.193Z"
+    }
   },
   {
     "id": "art-1796878901251-jmzzp3",
@@ -192,7 +210,16 @@
     "ai_provider": "gemini:gemini-3.5-flash-lite",
     "trend_desk": true,
     "path": "/news/the-game-awards-2026-gta-6-nominations-jmzzp3/",
-    "layout_variant": 0
+    "layout_variant": 0,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1796878901251-jmzzp3.mp3",
+      "dur": 352.4,
+      "size": 2115020,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-10T07:00:50.078Z"
+    }
   },
   {
     "id": "art-1796816623781-agwigb",

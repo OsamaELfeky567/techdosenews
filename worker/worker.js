@@ -463,6 +463,24 @@ async function handleMediaFile(env, url) {
   if (m) { const v = await env.SUBS.get(`mmeta:${m[1]}:${m[2]}`); if (!v) return new Response("not found", { status: 404 }); return new Response(v, { headers: { "content-type": "application/json" } }); }
   return new Response("not found", { status: 404 });
 }
+// Narration proxy: streams the mp3 from the audio-<year> release tag with the right content type
+// and passes Range through so seeking works. Cached at the edge for a day.
+const AUDIO_UPSTREAM = "https://github.com/OsamaELfeky567/techdosenews/releases/download";
+async function handleAudioProxy(req, url) {
+  const name = url.pathname.slice("/audio/".length);
+  if (!/^[A-Za-z0-9._-]+\.mp3$/.test(name)) return new Response("bad name", { status: 400 });
+  const year = new Date().getUTCFullYear();
+  const range = req.headers.get("range") || "";
+  for (const tag of [`audio-${year}`, `audio-${year - 1}`, `audio-${year + 1}`]) {
+    const up = await fetch(`${AUDIO_UPSTREAM}/${tag}/${name}`, { headers: range ? { range } : {}, redirect: "follow" });
+    if (up.status === 404) continue;
+    if (up.status !== 200 && up.status !== 206) return new Response("upstream " + up.status, { status: 502 });
+    const h = new Headers({ "content-type": "audio/mpeg", "accept-ranges": "bytes", "cache-control": "public, max-age=86400" });
+    for (const k of ["content-length", "content-range", "etag", "last-modified"]) { const v = up.headers.get(k); if (v) h.set(k, v); }
+    return new Response(req.method === "HEAD" ? null : up.body, { status: up.status, headers: h });
+  }
+  return new Response("not found", { status: 404 });
+}
 async function igPublishMedia(env, params, res) {
   const c = await postJson(igG + env.IG_USER_ID + "/media", { ...params, access_token: env.IG_PAGE_TOKEN });
   if (!c.id) { res.ig_error = c.error?.message || "container"; return; }
@@ -834,6 +852,9 @@ const json = (o, status = 200) =>
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    // Article narration: same bytes as the GitHub release asset, served from our own origin
+    // as audio/mpeg (GitHub sends application/octet-stream + attachment, which Safari/iOS refuse).
+    if ((req.method === "GET" || req.method === "HEAD") && url.pathname.startsWith("/audio/")) return handleAudioProxy(req, url);
     if (req.method === "POST" && url.pathname === `/tg/${env.WEBHOOK_PATH}`) {
       const update = await req.json().catch(() => null);
       if (update) {

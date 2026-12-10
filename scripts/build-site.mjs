@@ -325,27 +325,35 @@ function related(a, n = 5) {
 let cleanBudget = Number(process.env.CLEAN_BUDGET || 120); // text-light Discover images are capped per build so a full --all run stays inside the workflow timeout
 const cleanStats = {};
 
+// Narration is served by our own worker as audio/mpeg: the GitHub release asset arrives as
+// application/octet-stream with content-disposition: attachment and some browsers refuse to play it.
+const AUDIO_ORIGIN = 'https://td-bot.td-arabi.workers.dev';
+const audioSrc = u => { const m = String(u || '').match(/\/([A-Za-z0-9._-]+\.mp3)(?:[?#]|$)/); return m ? `${AUDIO_ORIGIN}/audio/${m[1]}` : String(u || ''); };
+const RATES = [1, 1.25, 1.5, 2];
 function audioPlayer(a) {
   const au = a && a.audio;
   if (!au || !au.url) return '';
   const d = Number(au.dur) || 0;
   const mm = Math.floor(d / 60), ss = String(Math.round(d % 60)).padStart(2, '0');
-  return `<div class="td-audio" data-src="${esc(au.url)}" data-dur="${d}">
+  const rates = RATES.map(r => `<button type="button" class="td-rate" data-rate="${r}" aria-pressed="${r === 1 ? 'true' : 'false'}" style="border:0;background:transparent;color:inherit;font:inherit;font-size:.8rem;font-weight:700;padding:2px 6px;border-radius:8px;cursor:pointer;opacity:.6">${r}x</button>`).join('');
+  return `<div class="td-audio" data-src="${esc(audioSrc(au.url))}" data-dl="${esc(au.url)}" data-dur="${d}">
 <button class="td-audio-btn" type="button" aria-label="اسمع المقال بصوت قارئ"><span class="td-audio-ico" aria-hidden="true">▶</span><span class="td-audio-lab">اسمع المقال</span></button>
 <div class="td-audio-bar" role="slider" tabindex="0" aria-label="شريط التقدم في الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-<span class="td-audio-time">${mm}:${ss}</span></div>`;
+<span class="td-audio-time">${mm}:${ss}</span>
+<span class="td-audio-rates" role="group" aria-label="سرعة التشغيل" style="display:inline-flex;align-items:center;gap:2px;margin-inline-start:8px">${rates}</span></div>`;
 }
 const AUDIO_JS = `<script>(function(){var el=document.querySelector('.td-audio');if(!el||!el.dataset.src)return;
-var btn=el.querySelector('.td-audio-btn'),ico=el.querySelector('.td-audio-ico'),lab=el.querySelector('.td-audio-lab'),bar=el.querySelector('.td-audio-bar'),fill=bar.querySelector('i'),tm=el.querySelector('.td-audio-time'),total=parseFloat(el.dataset.dur)||0,a=null,label='اسمع المقال';
+var btn=el.querySelector('.td-audio-btn'),ico=el.querySelector('.td-audio-ico'),lab=el.querySelector('.td-audio-lab'),bar=el.querySelector('.td-audio-bar'),fill=bar.querySelector('i'),tm=el.querySelector('.td-audio-time'),total=parseFloat(el.dataset.dur)||0,a=null,label='اسمع المقال',rateBtns=[].slice.call(el.querySelectorAll('.td-rate')),rate=1;try{rate=parseFloat(localStorage.getItem('td-rate'))||1;}catch(e){}if([1,1.25,1.5,2].indexOf(rate)<0)rate=1;
 function fmt(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x;}
 function setPct(f){f=Math.max(0,Math.min(1,f||0));fill.style.width=(f*100)+'%';bar.setAttribute('aria-valuenow',Math.round(f*100));}
 function idle(){ico.textContent='▶';lab.textContent=label;}
 btn.addEventListener('click',function(){
- if(!a){a=new Audio();a.preload='auto';a.src=el.dataset.src;
+ if(btn.dataset.fail){window.open(el.dataset.dl||el.dataset.src,'_blank','noopener');return;}
+ if(!a){a=new Audio();a.preload='auto';a.src=el.dataset.src;a.playbackRate=rate;
   a.addEventListener('loadedmetadata',function(){if(!total&&a.duration){total=a.duration;tm.textContent=fmt(total);}});
   a.addEventListener('timeupdate',function(){setPct(total?a.currentTime/total:0);tm.textContent=fmt(a.currentTime);});
   a.addEventListener('ended',function(){setPct(0);tm.textContent=fmt(total);idle();});
-  a.addEventListener('error',function(){ico.textContent='▶';lab.textContent='الصوت غير متاح';btn.disabled=true;});
+  a.addEventListener('error',function(){ico.textContent='▶';lab.textContent='تعذّر التشغيل — اضغط للتحميل';btn.dataset.fail='1';});
   ico.textContent='❚❚';lab.textContent='إيقاف مؤقت';
   var p=a.play();if(p&&p.catch)p.catch(function(){idle();});
   return;}
@@ -353,6 +361,9 @@ btn.addEventListener('click',function(){
  else{a.pause();ico.textContent='▶';lab.textContent='متابعة الاستماع';}
 });
 bar.addEventListener('click',function(e){if(!a)return;var r=bar.getBoundingClientRect();var f=(r.right-e.clientX)/r.width;var d=a.duration||total;setPct(f);if(d){a.currentTime=Math.max(0,Math.min(d,f*d));tm.textContent=fmt(a.currentTime);}});
+function paintRate(){rateBtns.forEach(function(b){var on=parseFloat(b.dataset.rate)===rate;b.style.background=on?'rgba(29,78,216,.14)':'transparent';b.style.opacity=on?'1':'.6';b.setAttribute('aria-pressed',on?'true':'false');});}
+paintRate();
+rateBtns.forEach(function(b){b.addEventListener('click',function(){rate=parseFloat(b.dataset.rate)||1;try{localStorage.setItem('td-rate',String(rate));}catch(e){}paintRate();if(a)a.playbackRate=rate;});});
 bar.addEventListener('keydown',function(e){if(!a)return;var d=a.duration||total;if(!d)return;if(e.key==='ArrowLeft'){a.currentTime=Math.min(d,a.currentTime+5);}else if(e.key==='ArrowRight'){a.currentTime=Math.max(0,a.currentTime-5);}else if(e.key===' '){e.preventDefault();btn.click();}});
 })();</script>`;
 

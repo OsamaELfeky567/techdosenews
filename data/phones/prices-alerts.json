@@ -1,15 +1,15 @@
 {
- "at": "2026-12-10T14:38:32.120Z",
+ "at": "2026-12-10T19:38:22.389Z",
  "alerts": [
   {
    "type": "jump",
-   "key": "miamicenter|vivo|فيفو V60 لايت 5G G|8|256",
-   "name": "فيفو V60 لايت 5G G",
-   "store": "miamicenter",
-   "old": 17065,
-   "new": 22500,
-   "pct": 31.8,
-   "at": "2026-12-10T14:38:32.120Z"
+   "key": "jumia|infinix|إنفينكس سمارت 20 4||64",
+   "name": "إنفينكس سمارت 20 4",
+   "store": "jumia",
+   "old": 7699,
+   "new": 11000,
+   "pct": 42.9,
+   "at": "2026-12-10T19:38:22.389Z"
   },
   {
    "type": "jump",
@@ -19,47 +19,29 @@
    "old": 15555,
    "new": 57970,
    "pct": 272.7,
-   "at": "2026-12-10T14:38:32.120Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|honor|هونر X6c 4G|6|256",
-   "name": "هونر X6c 4G",
-   "store": "jumia",
-   "old": 15100,
-   "new": 30000,
-   "pct": 98.7,
-   "at": "2026-12-10T14:38:32.120Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|honor|هونر X7d 5G|8|256",
-   "name": "هونر X7d 5G",
-   "store": "jumia",
-   "old": 18450,
-   "new": 30000,
-   "pct": 62.6,
-   "at": "2026-12-10T14:38:32.120Z"
+   "at": "2026-12-10T19:38:22.389Z"
   }
  ],
  "sources": [
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 137,
+   "rows": 138,
    "held": 0
   },
   {
    "id": "miamicenter",
-   "ok": true,
-   "rows": 304,
-   "held": 1
+   "ok": false,
+   "rows": 294,
+   "carried": true,
+   "error": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "id": "elhashimstore",
-   "ok": true,
-   "rows": 165,
-   "held": 0
+   "ok": false,
+   "rows": 163,
+   "carried": true,
+   "error": "fetch failed"
   },
   {
    "id": "elavocatomobile",
@@ -94,7 +76,7 @@
   {
    "id": "ennap",
    "ok": true,
-   "rows": 35,
+   "rows": 34,
    "held": 0
   },
   {
@@ -106,8 +88,8 @@
   {
    "id": "jumia",
    "ok": true,
-   "rows": 331,
-   "held": 3
+   "rows": 328,
+   "held": 2
   }
  ]
 }

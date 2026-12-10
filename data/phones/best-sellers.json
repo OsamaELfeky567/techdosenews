@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-10",
- "generated_at": "2026-12-10T01:01:43.048Z",
- "count": 297,
+ "generated_at": "2026-12-10T04:25:46.130Z",
+ "count": 326,
  "items": [
   {
    "key": "samsung|galaxy a17 5g|256",
@@ -13,8 +13,8 @@
    "high": 23850,
    "low": 17600,
    "avg": 20725,
-   "stores": 4,
-   "score": 2.94
+   "stores": 5,
+   "score": 3.58
   },
   {
    "key": "honor|600 5g|256",
@@ -26,7 +26,7 @@
    "high": 36850,
    "low": 29150,
    "avg": 33000,
-   "stores": 3,
+   "stores": 4,
    "score": 2.76
   },
   {
@@ -43,6 +43,19 @@
    "score": 2.72
   },
   {
+   "key": "apple|iphone 18 pro 5g|256",
+   "brand": "apple",
+   "name_ar": "آبل آيفون 18 برو 5G",
+   "name_en": "Apple iPhone 18 Pro 5G",
+   "ram": null,
+   "storage": 256,
+   "high": 113333,
+   "low": 75999,
+   "avg": 94666,
+   "stores": 4,
+   "score": 2.68
+  },
+  {
    "key": "samsung|galaxy a37 5g|256",
    "brand": "samsung",
    "name_ar": "سامسونج جالاكسي A37 5G",
@@ -52,7 +65,7 @@
    "high": 35815,
    "low": 25410,
    "avg": 30613,
-   "stores": 4,
+   "stores": 5,
    "score": 2.64
   },
   {
@@ -78,7 +91,7 @@
    "high": 12990,
    "low": 9799,
    "avg": 11395,
-   "stores": 4,
+   "stores": 5,
    "score": 2.58
   },
   {
@@ -114,24 +127,11 @@
    "name_en": "Apple iPhone 18 Pro Max 5G",
    "ram": null,
    "storage": 256,
-   "high": 120750,
+   "high": 127111,
    "low": 81999,
-   "avg": 101375,
-   "stores": 3,
+   "avg": 104555,
+   "stores": 4,
    "score": 2.5
-  },
-  {
-   "key": "apple|iphone 18 pro 5g|256",
-   "brand": "apple",
-   "name_ar": "آبل آيفون 18 برو 5G",
-   "name_en": "Apple iPhone 18 Pro 5G",
-   "ram": null,
-   "storage": 256,
-   "high": 111825,
-   "low": 75999,
-   "avg": 93912,
-   "stores": 3,
-   "score": 2.42
   },
   {
    "key": "oppo|a6x|128",
@@ -167,9 +167,9 @@
    "ram": 8,
    "storage": 256,
    "high": 36990,
-   "low": 32500,
-   "avg": 34745,
-   "stores": 2,
+   "low": 30990,
+   "avg": 33990,
+   "stores": 3,
    "score": 2.18
   },
   {
@@ -182,8 +182,21 @@
    "high": 37950,
    "low": 27720,
    "avg": 32835,
-   "stores": 3,
+   "stores": 4,
    "score": 2.16
+  },
+  {
+   "key": "samsung|galaxy a17 4g|128",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A17 4G",
+   "name_en": "Samsung Galaxy A17 4G",
+   "ram": 6,
+   "storage": 128,
+   "high": 14722,
+   "low": 14100,
+   "avg": 14411,
+   "stores": 2,
+   "score": 1.98
   },
   {
    "key": "oneplus|plus 16 5g china version|",
@@ -208,7 +221,7 @@
    "high": 16390,
    "low": 13000,
    "avg": 14695,
-   "stores": 2,
+   "stores": 3,
    "score": 1.94
   },
   {
@@ -251,6 +264,45 @@
    "score": 1.72
   },
   {
+   "key": "infinix|20 4g|64",
+   "brand": "infinix",
+   "name_ar": "إنفينكس سمارت 20 4G",
+   "name_en": "Infinix Smart 20 4G",
+   "ram": 4,
+   "storage": 64,
+   "high": 8490,
+   "low": 7900,
+   "avg": 8195,
+   "stores": 3,
+   "score": 1.7
+  },
+  {
+   "key": "xiaomi|mi 15c 4g|256",
+   "brand": "xiaomi",
+   "name_ar": "شاومي ريدمي 15C 4G",
+   "name_en": "Xiaomi 15C 4G",
+   "ram": 8,
+   "storage": 256,
+   "high": 13330,
+   "low": 12400,
+   "avg": 12865,
+   "stores": 2,
+   "score": 1.7
+  },
+  {
+   "key": "samsung|galaxy a27 5g|256",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A27 5G",
+   "name_en": "Samsung Galaxy A27 5G",
+   "ram": 8,
+   "storage": 256,
+   "high": 26800,
+   "low": 20750,
+   "avg": 23775,
+   "stores": 5,
+   "score": 1.68
+  },
+  {
    "key": "apple|iphone 18 pro max|",
    "brand": "apple",
    "name_ar": "آبل آيفون 18 برو ماكس",
@@ -277,16 +329,29 @@
    "score": 1.66
   },
   {
+   "key": "infinix|20 4g|128",
+   "brand": "infinix",
+   "name_ar": "إنفينكس سمارت 20 4G",
+   "name_en": "Infinix Smart 20 4G",
+   "ram": 4,
+   "storage": 128,
+   "high": 9490,
+   "low": 8840,
+   "avg": 9165,
+   "stores": 3,
+   "score": 1.64
+  },
+  {
    "key": "apple|iphone 18 pro 5g|512",
    "brand": "apple",
    "name_ar": "آبل آيفون 18 برو 5G",
    "name_en": "Apple iPhone 18 Pro 5G",
    "ram": null,
    "storage": 512,
-   "high": 104999,
+   "high": 135999,
    "low": 99999,
-   "avg": 102499,
-   "stores": 2,
+   "avg": 117999,
+   "stores": 3,
    "score": 1.62
   },
   {
@@ -318,14 +383,14 @@
   {
    "key": "oppo|a6x|64",
    "brand": "oppo",
-   "name_ar": "أوبو A6X",
-   "name_en": "OPPO A6X",
+   "name_ar": "أوبو A6x",
+   "name_en": "OPPO A6x",
    "ram": 4,
    "storage": 64,
    "high": 10950,
    "low": 9999,
    "avg": 10475,
-   "stores": 3,
+   "stores": 4,
    "score": 1.52
   },
   {
@@ -336,9 +401,9 @@
    "ram": 12,
    "storage": 512,
    "high": 48360,
-   "low": 40990,
-   "avg": 44675,
-   "stores": 3,
+   "low": 39305,
+   "avg": 43833,
+   "stores": 4,
    "score": 1.52
   },
   {
@@ -351,8 +416,21 @@
    "high": 78500,
    "low": 52999,
    "avg": 65750,
-   "stores": 3,
+   "stores": 4,
    "score": 1.52
+  },
+  {
+   "key": "samsung|galaxy a17 4g|256",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A17 4G",
+   "name_en": "Samsung Galaxy A17 4G",
+   "ram": 8,
+   "storage": 256,
+   "high": 19490,
+   "low": 16400,
+   "avg": 17945,
+   "stores": 2,
+   "score": 1.5
   },
   {
    "key": "vivo|y31d 4g|256",
@@ -364,7 +442,7 @@
    "high": 17777,
    "low": 16990,
    "avg": 17384,
-   "stores": 1,
+   "stores": 2,
    "score": 1.5
   },
   {
@@ -400,10 +478,10 @@
    "name_en": "Apple iPhone 18 Pro Max 5G",
    "ram": null,
    "storage": 512,
-   "high": 114999,
+   "high": 140999,
    "low": 99999,
-   "avg": 107499,
-   "stores": 2,
+   "avg": 120499,
+   "stores": 3,
    "score": 1.46
   },
   {
@@ -444,84 +522,6 @@
    "avg": 9075,
    "stores": 4,
    "score": 1.34
-  },
-  {
-   "key": "samsung|galaxy a17 4g|128",
-   "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A17 4G",
-   "name_en": "Samsung Galaxy A17 4G",
-   "ram": 6,
-   "storage": 128,
-   "high": 14100,
-   "low": 14100,
-   "avg": 14100,
-   "stores": 1,
-   "score": 1.3
-  },
-  {
-   "key": "apple|iphone 13 5g|128",
-   "brand": "apple",
-   "name_ar": "آبل آيفون 13 5G",
-   "name_en": "Apple iPhone 13 5G",
-   "ram": null,
-   "storage": 128,
-   "high": 31080,
-   "low": 30999,
-   "avg": 31040,
-   "stores": 2,
-   "score": 1.22
-  },
-  {
-   "key": "oppo|15 5g|256",
-   "brand": "oppo",
-   "name_ar": "أوبو رينو 15 5G",
-   "name_en": "OPPO Reno 15 5G",
-   "ram": 12,
-   "storage": 256,
-   "high": 34860,
-   "low": 33450,
-   "avg": 34155,
-   "stores": 2,
-   "score": 1.18
-  },
-  {
-   "key": "apple|iphone 15|128",
-   "brand": "apple",
-   "name_ar": "آبل آيفون 15",
-   "name_en": "Apple iPhone 15",
-   "ram": null,
-   "storage": 128,
-   "high": 58880,
-   "low": 58300,
-   "avg": 58590,
-   "stores": 2,
-   "score": 1.18
-  },
-  {
-   "key": "samsung|galaxy a27 5g|256",
-   "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A27 5G",
-   "name_en": "Samsung Galaxy A27 5G",
-   "ram": 8,
-   "storage": 256,
-   "high": 26800,
-   "low": 20750,
-   "avg": 23775,
-   "stores": 4,
-   "score": 1.12
-  },
-  {
-   "key": "samsung|galaxy s26 ultra 5g|",
-   "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي S26 ألترا 5G",
-   "name_en": "Samsung Galaxy S26 Ultra 5G",
-   "ram": 12,
-   "storage": null,
-   "high": 79999,
-   "low": 54999,
-   "avg": 67499,
-   "stores": 1,
-   "score": 1.06
   }
  ]
 }

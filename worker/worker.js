@@ -427,7 +427,8 @@ async function handleTgDigest(env, req) {
 // having one price instead of a range.
 const PRICE_CUR = { EG: "جنيه", SA: "ريال", AE: "درهم" };
 const PRICE_CTRY = { EG: "مصر", SA: "السعودية", AE: "الإمارات" };
-const PRICE_POST_MAX = 10;
+const PRICE_POST_MAX = 10;   // models per post
+const PRICE_BEST_MAX = 8;    // leave room for the models that only have Gulf ranges
 const priceNameKey = (brand, name) => {
   let t = String(name || "").toLowerCase();
   const b = String(brand || "").toLowerCase().trim();
@@ -454,7 +455,7 @@ function buildPhonePriceText(models, prices, best, site) {
   };
   // 1) best sellers: Egypt price from the daily table, plus Gulf ranges when the model also has them
   for (const it of ((best && best.items) || [])) {
-    if (blocks.length >= PRICE_POST_MAX) break;
+    if (blocks.length >= PRICE_BEST_MAX) break;
     if (!it || !it.name_ar) continue;
     const lo = Number(it.low || it.avg || it.high || 0), hi = Number(it.high || it.avg || it.low || 0);
     if (!lo || !hi) continue;
@@ -466,13 +467,23 @@ function buildPhonePriceText(models, prices, best, site) {
     if (m) lines.push(...gulf(pm[m.slug]));
     push(it.name_ar, m ? m.slug : null, lines);
   }
-  // 2) models that only have Gulf ranges (kept so the post never loses the Saudi/UAE prices)
+  // 2) models that only have Gulf ranges (kept so the post never loses the Saudi/UAE prices).
+  // When the same model is also in the daily Egypt table, its Egypt price goes first.
+  const egByKey = new Map();
+  for (const it of ((best && best.items) || [])) {
+    const nk = priceNameKey(it.brand, it.name_en); if (!nk) continue;
+    const lo = Number(it.low || it.avg || it.high || 0), hi = Number(it.high || it.avg || it.low || 0);
+    if (lo && hi) egByKey.set(nk, [lo, hi]);
+  }
   for (const m of list) {
     if (blocks.length >= PRICE_POST_MAX) break;
     const pr = pm[m.slug]; if (!pr) continue;
     const nk = priceNameKey(m.brand, m.name_en) || String(m.slug).toLowerCase();
     if (seen.has(nk)) continue;
-    const lines = gulf(pr);
+    const lines = [];
+    const eg = egByKey.get(nk);
+    if (eg) lines.push(eg[0] === eg[1] ? `مصر: ${n(eg[0])} جنيه` : `مصر: ${n(eg[0])} - ${n(eg[1])} جنيه`);
+    lines.push(...gulf(pr));
     if (!lines.length) continue;
     seen.add(nk);
     push(m.name_ar, m.slug, lines);

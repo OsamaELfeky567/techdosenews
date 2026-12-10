@@ -421,36 +421,94 @@ async function handleTgDigest(env, req) {
   if (out.ok) return json(out);
   return json(out, out.error === "meta not live" ? 404 : out.error === "too few stories" ? 422 : 502);
 }
-// Weekly phone-price post on the Telegram channel: Thursday 19:00-21:00 Cairo, once per week. Reads the site's own dated price data (no store names).
+// Weekly phone-price post on the Telegram channel: Thursday 19:00-21:00 Cairo, once per week. Reads the site's own
+// dated price data (no store names). Up to 10 models: the best sellers first with their Egypt price (a single price
+// when the stores agree, a range otherwise), then any model that only has Gulf ranges. A model is never dropped for
+// having one price instead of a range.
 const PRICE_CUR = { EG: "جنيه", SA: "ريال", AE: "درهم" };
 const PRICE_CTRY = { EG: "مصر", SA: "السعودية", AE: "الإمارات" };
-function buildPhonePriceText(models, prices, site) {
+const PRICE_POST_MAX = 10;
+const priceNameKey = (brand, name) => {
+  let t = String(name || "").toLowerCase();
+  const b = String(brand || "").toLowerCase().trim();
+  if (b && t.startsWith(b)) t = t.slice(b.length);
+  return t.replace(/[^a-z0-9]/g, "");
+};
+function buildPhonePriceText(models, prices, best, site) {
   const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const n = (x) => Number(x).toLocaleString("en-US");
-  const blocks = [];
-  for (const m of models) {
-    const pr = prices.models && prices.models[m.slug]; if (!pr) continue;
-    const lines = ["EG", "SA", "AE"].filter((c) => pr[c] && pr[c].min && pr[c].max).map((c) => `${PRICE_CTRY[c]}: ${n(pr[c].min)} - ${n(pr[c].max)} ${PRICE_CUR[c]}`);
-    if (!lines.length) continue;
-    blocks.push(`📱 <a href="${site}/phones/${m.slug}/">${esc(m.name_ar)}</a>\n` + lines.join("\n"));
+  const list = Array.isArray(models) ? models : (models.models || []);
+  const pm = (prices && prices.models) || {};
+  const byBs = new Map(), byName = new Map();
+  for (const m of list) {
+    if (m.bs_key) byBs.set(String(m.bs_key).toLowerCase(), m);
+    const nk = priceNameKey(m.brand, m.name_en);
+    if (nk && !byName.has(nk)) byName.set(nk, m);
   }
-  if (blocks.length < 2) return null;
-  return `<b>💰 أسعار الهواتف الأسبوع ده</b>\nمدى الأسعار حسب المتاجر (آخر تحديث ${prices.as_of}):\n\n` + blocks.join("\n\n") + `\n\nالأسعار تقريبية وبتتغير، والتفاصيل والمقارنات: ${site}/phones/`;
+  const blocks = [], seen = new Set();
+  const gulf = (pr) => ["SA", "AE"].filter((c) => pr && pr[c] && pr[c].min && pr[c].max)
+    .map((c) => `${PRICE_CTRY[c]}: ${n(pr[c].min)} - ${n(pr[c].max)} ${PRICE_CUR[c]}`);
+  const push = (nameAr, slug, lines) => {
+    if (!nameAr || !lines.length || blocks.length >= PRICE_POST_MAX) return;
+    blocks.push({ nameAr, slug, lines });
+  };
+  // 1) best sellers: Egypt price from the daily table, plus Gulf ranges when the model also has them
+  for (const it of ((best && best.items) || [])) {
+    if (blocks.length >= PRICE_POST_MAX) break;
+    if (!it || !it.name_ar) continue;
+    const lo = Number(it.low || it.avg || it.high || 0), hi = Number(it.high || it.avg || it.low || 0);
+    if (!lo || !hi) continue;
+    const m = byBs.get(String(it.key || "").toLowerCase()) || byName.get(priceNameKey(it.brand, it.name_en)) || null;
+    const nk = priceNameKey(it.brand, it.name_en) || String(it.key || it.name_ar).toLowerCase();
+    if (seen.has(nk)) continue;
+    seen.add(nk);
+    const lines = [lo === hi ? `مصر: ${n(lo)} جنيه` : `مصر: ${n(lo)} - ${n(hi)} جنيه`];
+    if (m) lines.push(...gulf(pm[m.slug]));
+    push(it.name_ar, m ? m.slug : null, lines);
+  }
+  // 2) models that only have Gulf ranges (kept so the post never loses the Saudi/UAE prices)
+  for (const m of list) {
+    if (blocks.length >= PRICE_POST_MAX) break;
+    const pr = pm[m.slug]; if (!pr) continue;
+    const nk = priceNameKey(m.brand, m.name_en) || String(m.slug).toLowerCase();
+    if (seen.has(nk)) continue;
+    const lines = gulf(pr);
+    if (!lines.length) continue;
+    seen.add(nk);
+    push(m.name_ar, m.slug, lines);
+  }
+  if (blocks.length < 4) return null;
+  const body = blocks.map((b) => `📱 ` + (b.slug ? `<a href="${site}/phones/${b.slug}/">${esc(b.nameAr)}</a>` : esc(b.nameAr)) + `\n` + b.lines.join("\n")).join("\n\n");
+  return `<b>💰 أسعار الهواتف الأسبوع ده</b>\nأكثر الموبايلات مبيعًا ومدى أسعارها (آخر تحديث ${prices.as_of}):\n\n` + body + `\n\nالأسعار تقريبية وبتتغير، والتفاصيل والمقارنات: ${site}/prices/`;
+}
+// Loads the three public price files and builds the weekly post text (shared by the Thursday job and the preview).
+async function pricePostText(env) {
+  const [pr, md, bs] = await Promise.all([
+    fetch(`${env.SITE}/data/phones/prices.json?c=${Date.now()}`),
+    fetch(`${env.SITE}/data/phones/models.json?c=${Date.now()}`),
+    fetch(`${env.SITE}/data/phones/best-sellers.json?c=${Date.now()}`).catch(() => null),
+  ]);
+  if (!pr.ok || !md.ok) return { error: "data not live" };
+  const prices = await pr.json(), models = await md.json();
+  const best = bs && bs.ok ? await bs.json().catch(() => null) : null;
+  const asOf = [prices.as_of, best && best.as_of].filter(Boolean).sort().pop();
+  if (!asOf || (Date.now() - Date.parse(asOf + "T00:00:00Z")) > 4 * 86400000) return { stale: true, as_of: asOf };
+  const text = buildPhonePriceText(models, prices, best, env.SITE);
+  return { text, as_of: prices.as_of, best_as_of: best && best.as_of, models: text ? (text.match(/📱/g) || []).length : 0 };
 }
 async function weeklyPhonePrices(env) {
   const { date, min } = cairoNow();
   if (new Date(date + "T12:00:00Z").getUTCDay() !== 4 || min < 19 * 60 || min >= 21 * 60) return { skipped: "outside slot" };
   const key = "phoneweek:" + date;
   if (await env.SUBS.get(key)) return { skipped: "posted" };
-  const [pr, md] = await Promise.all([fetch(`${env.SITE}/data/phones/prices.json?c=${Date.now()}`), fetch(`${env.SITE}/data/phones/models.json?c=${Date.now()}`)]);
-  if (!pr.ok || !md.ok) return { error: "data not live" };
-  const prices = await pr.json(), models = await md.json();
-  if (!prices.as_of || (Date.now() - Date.parse(prices.as_of + "T00:00:00Z")) > 4 * 86400000) return { skipped: "prices stale", as_of: prices.as_of };
-  const text = buildPhonePriceText(models, prices, env.SITE); if (!text) return { skipped: "too few prices" };
-  const r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_web_page_preview: true });
+  const d = await pricePostText(env);
+  if (d.error) return d;
+  if (d.stale) return { skipped: "prices stale", as_of: d.as_of };
+  if (!d.text) return { skipped: "too few prices" };
+  const r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: d.text, parse_mode: "HTML", disable_web_page_preview: true });
   if (!r?.ok) return { error: "telegram", detail: r?.description };
   await env.SUBS.put(key, String(r.result?.message_id || 1), { expirationTtl: 60 * 60 * 24 * 8 });
-  return { ok: true, message_id: r.result?.message_id };
+  return { ok: true, message_id: r.result?.message_id, models: d.models };
 }
 // cron: start the carousel workflow from 20:30 Cairo if today's carousel is not posted (retries every ~30 min, max 3 runs, until 22:30)
 async function igCarouselCron(env) {
@@ -957,6 +1015,8 @@ export default {
     if (req.method === "POST" && url.pathname === "/announce") return handleAnnounce(env, req);
     if (req.method === "GET" && url.pathname === "/stats") return handleStats(env, ctx);
     if (req.method === "GET" && url.pathname === "/tokenhealth") return json(await tokenHealth(env));
+    // read-only: the exact text the weekly price post would send today (nothing is posted)
+    if (req.method === "GET" && url.pathname === "/tgpricepreview") { const d = await pricePostText(env); return json({ ok: !!d.text, as_of: d.as_of, best_as_of: d.best_as_of, models: d.models, chars: d.text ? d.text.length : 0, stale: !!d.stale, error: d.error || null, text: d.text || null }); }
     if (url.pathname === "/health") return json({ ok: true });
     return new Response("not found", { status: 404 });
   },

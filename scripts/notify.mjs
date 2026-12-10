@@ -2,6 +2,7 @@
 // Hook for Facebook: see the postFacebook() stub at the bottom (enabled only when secrets exist).
 import fs from 'fs';
 import crypto from 'crypto';
+import { postArticleToX } from './x-post.mjs';
 // OneSignal wants the idempotency key to be a UUID: derive a stable one from the article id so a retried
 // or re-dispatched run can never send the same article twice.
 const idemUUID = (s) => { const h = crypto.createHash('sha1').update(s).digest('hex'); return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`; };
@@ -86,3 +87,12 @@ if (live && fbAllowed) {
     console.log('facebook:', res.status, (await res.text()).slice(0, 200));
   } catch (e) { console.log('facebook error', e.message); }
 }
+
+// 3. X (@td_arabi) through Buffer. Free plan: 10 posts per channel queue; when the queue is
+// full the article still goes out, sent immediately instead of queued (see scripts/x-post.mjs).
+// Idempotent: an article already present in the channel's posts is skipped, so a retried or
+// re-dispatched run can never double-post.
+if (live && E.BUFFER_API_KEY) {
+  const x = await postArticleToX({ url: p.url, title: p.title, summary: String(p.telegram_summary || '').split(/\n+/)[0], id: p.id });
+  console.log('x:', JSON.stringify(x).slice(0, 300));
+} else if (live) console.log('x post skipped (BUFFER_API_KEY not set)');

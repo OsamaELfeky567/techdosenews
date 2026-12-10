@@ -1,0 +1,62 @@
+name: Post an article to X (Buffer)
+
+# Manual/test entry for the X (@td_arabi) poster. The automatic path is the last step of
+# scripts/notify.mjs, which runs after every publish (generate.yml and trend-desk.yml).
+# Use this workflow to test the Buffer wiring, or to post an article the automatic run missed.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Article URL on td-arabi.com'
+        required: true
+      title:
+        description: 'Post title (Arabic headline)'
+        required: true
+      summary:
+        description: 'Optional one-line summary for the post body'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Dry run (print the text, post nothing)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: x-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check the Buffer secret is set
+        id: creds
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          if [ -z "$BUFFER_API_KEY" ]; then
+            echo "::error::BUFFER_API_KEY secret is not set - nothing to do"
+            exit 1
+          fi
+
+      - name: Post through Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          ARTICLE_URL: ${{ inputs.url }}
+          ARTICLE_TITLE: ${{ inputs.title }}
+          ARTICLE_SUMMARY: ${{ inputs.summary }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(--url "$ARTICLE_URL" --title "$ARTICLE_TITLE")
+          if [ -n "$ARTICLE_SUMMARY" ]; then args+=(--summary "$ARTICLE_SUMMARY"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          node scripts/x-post.mjs "${args[@]}"

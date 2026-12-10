@@ -117,7 +117,11 @@
 
 <div class="td-meta"><a href="/author/ahmed-samir/" rel="author" style="color:inherit;font-weight:700;text-decoration:none">أحمد سمير</a><time datetime="2026-12-01T14:15:27Z">١ ديسمبر ٢٠٢٦</time><span>ألعاب</span><span>2 دقائق قراءة</span></div>
 <figure class="td-fig"><img src="https://td-arabi.com/news/gta-6-playtime-share-consoles-e7wx5g/og-v3.jpg" alt="لعبة جي تي إيه 6 تستحوذ على نسبة ضخمة من أوقات اللعب على منصات الألعاب المنزلية" fetchpriority="high" decoding="async" width="1200" height="630" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover"></figure>
-
+<div class="td-audio" data-src="https://td-bot.td-arabi.workers.dev/audio/art-1796134538788-e7wx5g.mp3" data-dl="https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1796134538788-e7wx5g.mp3" data-dur="170">
+<button class="td-audio-btn" type="button" aria-label="اسمع المقال بصوت قارئ"><span class="td-audio-ico" aria-hidden="true">▶</span><span class="td-audio-lab">اسمع المقال</span></button>
+<div class="td-audio-bar" role="slider" tabindex="0" aria-label="شريط التقدم في الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<span class="td-audio-time">2:50</span>
+<span class="td-audio-rates" role="group" aria-label="سرعة التشغيل" style="display:inline-flex;align-items:center;gap:2px;margin-inline-start:8px"><button type="button" class="td-rate" data-rate="1" aria-pressed="true" style="border:0;background:transparent;color:inherit;font:inherit;font-size:.8rem;font-weight:700;padding:2px 6px;border-radius:8px;cursor:pointer;opacity:.6">1x</button><button type="button" class="td-rate" data-rate="1.25" aria-pressed="false" style="border:0;background:transparent;color:inherit;font:inherit;font-size:.8rem;font-weight:700;padding:2px 6px;border-radius:8px;cursor:pointer;opacity:.6">1.25x</button><button type="button" class="td-rate" data-rate="1.5" aria-pressed="false" style="border:0;background:transparent;color:inherit;font:inherit;font-size:.8rem;font-weight:700;padding:2px 6px;border-radius:8px;cursor:pointer;opacity:.6">1.5x</button><button type="button" class="td-rate" data-rate="2" aria-pressed="false" style="border:0;background:transparent;color:inherit;font:inherit;font-size:.8rem;font-weight:700;padding:2px 6px;border-radius:8px;cursor:pointer;opacity:.6">2x</button></span></div>
 <div class="td-analysis"><b>قراءة تحريرية من TD بالعربي</b><p>تعكس الأرقام القياسية التي حققتها اللعبة المرتقبة تغيرا ملحوظا في أولويات المستخدمين على منصات بلايستيشن وإكس بوكس خلال أسبوع الإطلاق. يترقب المهتمون بصناعة الألعاب هذه المؤشرات لفهم حجم الإقبال الفعلي مقارنة بالعناوين الأخرى المتوفرة في السوق. يساعد رصد هذه التفاعلات المتابعين على قياس مدى تأثير الإصدارات الكبرى على سلوك استهلاك المحتوى الترفيهي بمرور الوقت.</p></div>
 
 <div class="td-ad-d"></div>
@@ -146,7 +150,30 @@
 </aside>
 </main>
 <script>(function(){var b=document.getElementById('td-progress');addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);b.style.width=Math.min(100,p*100)+'%'},{passive:true})})();</script>
-
+<script>(function(){var el=document.querySelector('.td-audio');if(!el||!el.dataset.src)return;
+var btn=el.querySelector('.td-audio-btn'),ico=el.querySelector('.td-audio-ico'),lab=el.querySelector('.td-audio-lab'),bar=el.querySelector('.td-audio-bar'),fill=bar.querySelector('i'),tm=el.querySelector('.td-audio-time'),total=parseFloat(el.dataset.dur)||0,a=null,label='اسمع المقال',rateBtns=[].slice.call(el.querySelectorAll('.td-rate')),rate=1;try{rate=parseFloat(localStorage.getItem('td-rate'))||1;}catch(e){}if([1,1.25,1.5,2].indexOf(rate)<0)rate=1;
+function fmt(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x;}
+function setPct(f){f=Math.max(0,Math.min(1,f||0));fill.style.width=(f*100)+'%';bar.setAttribute('aria-valuenow',Math.round(f*100));}
+function idle(){ico.textContent='▶';lab.textContent=label;}
+btn.addEventListener('click',function(){
+ if(btn.dataset.fail){window.open(el.dataset.dl||el.dataset.src,'_blank','noopener');return;}
+ if(!a){a=new Audio();a.preload='auto';a.src=el.dataset.src;a.playbackRate=rate;
+  a.addEventListener('loadedmetadata',function(){if(!total&&a.duration){total=a.duration;tm.textContent=fmt(total);}});
+  a.addEventListener('timeupdate',function(){setPct(total?a.currentTime/total:0);tm.textContent=fmt(a.currentTime);});
+  a.addEventListener('ended',function(){setPct(0);tm.textContent=fmt(total);idle();});
+  a.addEventListener('error',function(){ico.textContent='▶';lab.textContent='تعذّر التشغيل — اضغط للتحميل';btn.dataset.fail='1';});
+  ico.textContent='❚❚';lab.textContent='إيقاف مؤقت';
+  var p=a.play();if(p&&p.catch)p.catch(function(){idle();});
+  return;}
+ if(a.paused){ico.textContent='❚❚';lab.textContent='إيقاف مؤقت';var q=a.play();if(q&&q.catch)q.catch(function(){idle();});}
+ else{a.pause();ico.textContent='▶';lab.textContent='متابعة الاستماع';}
+});
+bar.addEventListener('click',function(e){if(!a)return;var r=bar.getBoundingClientRect();var f=(r.right-e.clientX)/r.width;var d=a.duration||total;setPct(f);if(d){a.currentTime=Math.max(0,Math.min(d,f*d));tm.textContent=fmt(a.currentTime);}});
+function paintRate(){rateBtns.forEach(function(b){var on=parseFloat(b.dataset.rate)===rate;b.style.background=on?'rgba(29,78,216,.14)':'transparent';b.style.opacity=on?'1':'.6';b.setAttribute('aria-pressed',on?'true':'false');});}
+paintRate();
+rateBtns.forEach(function(b){b.addEventListener('click',function(){rate=parseFloat(b.dataset.rate)||1;try{localStorage.setItem('td-rate',String(rate));}catch(e){}paintRate();if(a)a.playbackRate=rate;});});
+bar.addEventListener('keydown',function(e){if(!a)return;var d=a.duration||total;if(!d)return;if(e.key==='ArrowLeft'){a.currentTime=Math.min(d,a.currentTime+5);}else if(e.key==='ArrowRight'){a.currentTime=Math.max(0,a.currentTime-5);}else if(e.key===' '){e.preventDefault();btn.click();}});
+})();</script>
 <footer class="sb-footer"><div class="sb-container">
 <div class="sb-footer-grid"><div class="sb-footer-col"><div class="sb-footer-logo">TD <span>بالعربي</span></div>
 <p>منصة عربية متخصصة في تغطية أخبار التقنية والذكاء الاصطناعي والشركات الناشئة.</p></div></div>

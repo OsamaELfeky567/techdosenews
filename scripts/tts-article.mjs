@@ -33,6 +33,10 @@ const LIMIT = Number(arg('limit', '1')) || 1;
 const IDS = String(arg('ids', '')).split(',').map(s => s.trim()).filter(Boolean);
 const NO_UPLOAD = flag('no-upload') || !GH;
 const FORCE = flag('force');
+// Fresh articles first: --max-age-hours keeps a publish-run narration to the article it just
+// published, so a publish never spends its budget on the backlog; --dry-run prints the pick.
+const MAX_AGE_HOURS = Number(arg('max-age-hours', '0')) || 0;
+const DRY_RUN = flag('dry-run');
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const log = (...a) => console.error('[tts]', ...a);
@@ -320,13 +324,15 @@ async function main() {
     if (fa) return new Date(b.date) - new Date(a.date);
     return (seen.get(BASE + b.path) ?? -1) - (seen.get(BASE + a.path) ?? -1);
   };
+  const fresh = a => !MAX_AGE_HOURS || ageDays(a) * 24 <= MAX_AGE_HOURS;
   const candidates = IDS.length
     ? published.filter(a => IDS.includes(a.id))
     : published
-      .filter(a => (FORCE || !(a.audio && a.audio.url)) && words(articleText(a.body).text) >= MIN_WORDS)
+      .filter(a => fresh(a) && (FORCE || !(a.audio && a.audio.url)) && words(articleText(a.body).text) >= MIN_WORDS)
       .sort(order)
       .slice(0, LIMIT);
   if (!candidates.length) { console.log(JSON.stringify({ ok: true, done: 0, note: 'nothing to narrate' })); return; }
+  if (DRY_RUN) { console.log(JSON.stringify({ ok: true, dry_run: true, max_age_hours: MAX_AGE_HOURS, pick: candidates.map(a => ({ id: a.id, date: a.date, title: a.title })) })); return; }
   if (!KEY) { console.log(JSON.stringify({ ok: false, error: 'GEMINI_API_KEY missing' })); return; }
 
   const tag = `audio-${new Date().getFullYear()}`;

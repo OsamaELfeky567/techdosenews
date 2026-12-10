@@ -89,11 +89,12 @@ jobs:
           print(sum(1 for a in d if str((a.get('audio') or {}).get('at') or '') >= start))
           PY
           )
-          LIMIT=$(( 6 - USED ))
-          if [ "$LIMIT" -gt 3 ]; then LIMIT=3; fi
-          echo "narration budget: used $USED of 6 since $DAY_START; this run narrates up to $LIMIT"
-          if [ "$LIMIT" -le 0 ]; then echo "daily narration budget already used - nothing to narrate"; exit 0; fi
-          node scripts/tts-article.mjs --limit "$LIMIT"
+          # The article this run just published narrates first and does not wait for the daily
+          # budget: --max-age-hours 6 keeps the pick on the fresh article, so when the quota is
+          # spent it is the backlog that waits, never today's news. The daily backfill
+          # (tts-article.yml) carries the 6-a-day budget and leaves room for the slots still to come.
+          echo "narration budget: used $USED of 6 since $DAY_START; the new article goes first"
+          node scripts/tts-article.mjs --limit 1 --max-age-hours 6
 
       - name: Install ImageMagick before the build (og cards and Discover images are rendered with it)
         if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''

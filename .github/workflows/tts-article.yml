@@ -71,6 +71,35 @@ jobs:
           if [ -n "$IDS" ]; then ARGS="$ARGS --ids $IDS"; fi
           if [ "$UP" = "no" ]; then ARGS="$ARGS --no-upload"; fi
           if [ '${{ github.event.inputs.force }}' = "yes" ]; then ARGS="$ARGS --force"; fi
+          # Backlog budget: 6 narrations per Pacific day shared with the publish pipeline, and
+          # the backfill leaves one slot for each publish still to come today (3 slots a day).
+          # Articles published today that still have no audio always win over the backlog.
+          if [ -z "$IDS" ]; then
+            BUDGET=$(python3 - <<'BUDGET'
+          import datetime, json
+          from zoneinfo import ZoneInfo
+          d = json.load(open('data/articles/index.json'))
+          pac = datetime.datetime.now(ZoneInfo('America/Los_Angeles'))
+          start = pac.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+          cairo_today = datetime.datetime.now(ZoneInfo('Africa/Cairo')).strftime('%Y-%m-%d')
+          def cairo_day(a):
+              try:
+                  return datetime.datetime.fromisoformat(str(a.get('date') or '').replace('Z', '+00:00')).astimezone(ZoneInfo('Africa/Cairo')).strftime('%Y-%m-%d')
+              except Exception:
+                  return ''
+          used = sum(1 for a in d if str((a.get('audio') or {}).get('at') or '') >= start)
+          pub_today = [a for a in d if cairo_day(a) == cairo_today]
+          missing = [a for a in pub_today if not (a.get('audio') or {}).get('url')]
+          reserve = max(0, 3 - len(pub_today))
+          allow = max(0, 6 - used - reserve)
+          print(max(len(missing), allow))
+          BUDGET
+            )
+            echo "backlog budget: $BUDGET (today used, slots left, silent articles from today)"
+            if [ "$BUDGET" -lt "$LIMIT" ]; then LIMIT="$BUDGET"; fi
+            ARGS="--limit $LIMIT"
+            if [ "$LIMIT" -le 0 ]; then echo "backlog budget spent - today's articles go first in the publish run"; exit 0; fi
+          fi
           echo "node scripts/tts-article.mjs $ARGS"
           node scripts/tts-article.mjs $ARGS
 

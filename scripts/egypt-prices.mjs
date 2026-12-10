@@ -47,6 +47,7 @@ const STORES = {
   itoucheg: { name: 'آي تاتش', short: 'آي تاتش', url: 'https://itoucheg.com', kind: 'retailer' },
   ennap: { name: 'إناب', short: 'إناب', url: 'https://ennap.com', kind: 'retailer' },
   samsung: { name: 'سامسونج مصر (الموقع الرسمي)', short: 'سامسونج مصر', url: 'https://www.samsung.com/eg/smartphones/all-smartphones/', kind: 'official' },
+  jumia: { name: 'جوميا مصر', short: 'جوميا', url: 'https://www.jumia.com.eg/mobile-phones/', kind: 'marketplace' },
 };
 
 const BRANDS = {
@@ -497,6 +498,22 @@ function buildBestSellers(items, rankLists) {
   return { as_of: today, generated_at: nowIso, count: rows.length, items: rows.slice(0, 40) };
 }
 
+// ---------- source: Jumia Egypt (ملف السحب اليومي scripts/jumia-prices.mjs — بدون طلبات شبكة هنا) ----------
+const JUMIA = 'data/phones/jumia-prices.json';
+async function fetchJumia() {
+  const j = rj(JUMIA, { models: [] });
+  const models = Array.isArray(j.models) ? j.models : [];
+  if (!models.length) throw new Error('jumia-prices.json فاضي — السحب اليومي لجوميا ماشتغلش');
+  if (j.as_of && j.as_of !== today) throw new Error(`آخر سحب جوميا بتاريخ ${j.as_of} مش النهاردة`);
+  return models.map(m => ({
+    key: `jumia|${m.brand}|${m.name_ar}|${m.ram || ''}|${m.storage || ''}`,
+    store: 'jumia', brand: m.brand,
+    name_ar: m.name_ar, name_en: m.name_en || '',
+    ram: m.ram || null, storage: m.storage || null,
+    price: m.price, url: m.url, date: m.date || j.as_of,
+  }));
+}
+
 const ADAPTERS = [
   ['dream2000', fetchDream2000],
   ['miamicenter', () => fetchWoo('miamicenter', 'https://miamicenters.com')],
@@ -508,6 +525,7 @@ const ADAPTERS = [
   ['itoucheg', () => fetchWoo('itoucheg', 'https://itoucheg.com')],
   ['ennap', () => fetchShopify('ennap', 'https://ennap.com', ['mobile-phones'])],
   ['samsung', fetchSamsung],
+  ['jumia', fetchJumia],
 ];
 
 // ---------- validation ----------
@@ -729,7 +747,8 @@ function jsonLdBest(bs) {
 }
 
 function buildPage(data, articles) {
-  const items = data.items || [];
+  const allItems = data.items || [];
+  const items = allItems.filter(r => r.store !== 'jumia');   // أسعار جوميا ليها جدول لوحدها تحت
   const byBrand = new Map();
   for (const r of items) {
     if (!byBrand.has(r.brand)) byBrand.set(r.brand, []);
@@ -744,6 +763,19 @@ function buildPage(data, articles) {
   const sections = `<h2 style="font-size:1.1rem;margin:16px 0 10px">الأكثر مبيعًا في مصر دلوقتي</h2>
 <div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>أعلى سعر</th><th>أقل سعر</th><th>المتوسط</th></tr></thead><tbody>${bsRows(bsItems)}</tbody></table></div>`;
 
+  // جدول جوميا: موديل / سعر / آخر تحديث / لينك المنتج (من ملف السحب اليومي)
+  const jum = rj(JUMIA, { as_of: today, models: [] });
+  const jumModels = (Array.isArray(jum.models) ? jum.models : []).slice(0, 150);
+  const jumRows = jumModels.map(m => `<tr class="eg-row" data-brand="${esc(m.brand)}" data-p="${m.price}" data-q="${esc((m.name_ar + ' ' + (m.name_en || '')).toLowerCase())}">
+<td data-label="الهاتف"><b>${esc(m.name_ar)}</b>${m.name_en && m.name_en !== m.name_ar ? `<span class="eg-en">${esc(m.name_en)}</span>` : ''}${m.variant_count > 1 && m.price_min !== m.price_max ? `<span class="eg-ram">${AR(m.variant_count)} نسخة من نفس الموديل في جوميا بأسعار من ${AR(fmt(m.price_min))} لـ ${AR(fmt(m.price_max))} جنيه</span>` : ''}</td>
+<td data-label="الذاكرة">${m.storage ? esc(cap(m.storage)) : '—'}${m.ram ? `<span class="eg-ram">رام ${esc(cap(m.ram))}</span>` : ''}</td>
+<td data-label="سعر جوميا" class="eg-price">${AR(fmt(m.price))} <small>جنيه</small></td>
+<td data-label="آخر تحديث">${arDate(m.date)}</td>
+<td data-label="المنتج"><a href="${esc(m.url)}" rel="nofollow noopener" target="_blank">شوفه على جوميا</a></td></tr>`).join('');
+  const jumSection = jumModels.length ? `<h2 style="font-size:1.1rem;margin:24px 0 10px">أسعار جوميا مصر — آخر تحديث ${arDate(jum.as_of || data.as_of)}</h2>
+<p class="eg-note">دي أسعار جوميا مصر نفسها، كل صف فيه سعر المنتج المعلن ولينك الصفحة وتاريخ آخر سحب. السعر بيتغير، اتأكد من المتجر قبل الشراء.</p>
+<div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>سعر جوميا</th><th>آخر تحديث</th><th>المنتج</th></tr></thead><tbody>${jumRows}</tbody></table></div>` : '';
+
   const phoneNews = articles.filter(a => a.category === 'phones').slice(0, 6);
 
   const body = `${CSS}
@@ -755,10 +787,10 @@ function buildPage(data, articles) {
 <div class="eg-top">${chips}</div>
 <div class="eg-top"><input class="eg-search" id="egSearch" type="search" placeholder="ابحث عن موديل (مثال: آيفون 17، ريدمي، A37)" aria-label="بحث في الأسعار"><span class="eg-count" id="egCount"></span></div>
 <div class="eg-top" id="egRanges"><button class="eg-chip eg-rchip" aria-pressed="true" data-r="">أي سعر</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="0-10000">تحت ١٠ آلاف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="10000-20000">١٠–٢٠ ألف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="20000-40000">٢٠–٤٠ ألف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="40000-99999999">فوق ٤٠ ألف</button></div>
-<div id="egList">${sections}</div>
+<div id="egList">${sections}${jumSection}</div>
 <p class="eg-note" id="egEmpty" style="display:none">لا يوجد موديل مطابق. جرّب كلمة أخرى أو اضغط «الكل».</p>
 <h2>إزاي بنحدّث الأسعار؟</h2>
-<p class="eg-note">بنقرأ السعر المعلن لكل موبايل من أكبر المتاجر المصرية مرة واحدة كل يوم، وبنجمع ترتيب «الأكثر مبيعًا» من كل متجر في ترتيب واحد. لو سعر اتغيّر بأكثر من ٣٠٪ في يوم، منعرضهوش ومنحتفظ بالسعر السابق لحد ما يتأكد. ولو السحب فشل بالكامل، الصفحة تفضل زي ما هي بآخر أسعار صحيحة.</p>
+<p class="eg-note">بنقرأ السعر المعلن لكل موبايل من أكبر المتاجر المصرية مرة واحدة كل يوم (وجوميا بنسحبها من قسم الموبايلات عندها ببوت معرّف باسمه وبإيميل تواصل، وأقل من ٢٠٠ طلب في الدقيقة زي ما شروطها بتسمح)، وبنجمع ترتيب «الأكثر مبيعًا» من كل متجر في ترتيب واحد. لو سعر اتغيّر بأكثر من ٣٠٪ في يوم، منعرضهوش ومنحتفظ بالسعر السابق لحد ما يتأكد. ولو السحب فشل بالكامل، الصفحة تفضل زي ما هي بآخر أسعار صحيحة.</p>
 <h2>أسعار ومواصفات بالتفصيل</h2>
 <p class="eg-note">لكل موبايل صفحة فيها المواصفات الكاملة من الموقع الرسمي للشركة المصنعة، ومقارنات مباشرة بين الموديلات المتقاربة.</p>
 <ul><li><a href="/phones/">دليل الهواتف: الأسعار والمواصفات</a></li><li><a href="/compare/">مقارنات بين الهواتف</a></li><li><a href="/category/phones/">كل أخبار الهواتف</a></li></ul>

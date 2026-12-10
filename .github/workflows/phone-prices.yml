@@ -23,6 +23,11 @@ jobs:
           node-version: 20
       - name: Fetch prices (light, one request per second) and rebuild phone pages
         run: node scripts/phones.mjs --prices --build
+      - name: Jumia Egypt - fetch the mobile phones category with an identified bot (1.3s between pages)
+        # جوميا بس اللي بيتسحب من الشبكة هنا؛ لو جوميا حظرت أو ردت 403/429 السكربت بيقف فورًا (exit 3)
+        # والخطوة دي مابتوقفش باقي المتاجر: fetchJumia هيلاقي الملف قديم ويسجّل المصدر فاشل في prices-alert
+        continue-on-error: true
+        run: node scripts/jumia-prices.mjs
       - name: Egypt price table - fetch, validate, rebuild /prices/ and the home page block
         run: node scripts/egypt-prices.mjs --fetch --build
       - name: Rebuild sitemaps (adds /prices/)

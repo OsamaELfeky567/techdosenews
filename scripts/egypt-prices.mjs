@@ -802,10 +802,18 @@ function buildPage(data, articles) {
 <div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>السعر</th><th>آخر تحديث</th><th>المنتج</th></tr></thead><tbody>${jumRows}</tbody></table></div>` : '';
 
   // Used / refurbished / ABM listings: their own section, never mixed into the new-price tables or ranges above.
-  const usedItems = [
-    ...items.filter(r => r.cond === 'used').map(r => ({ brand: r.brand, name_ar: r.name_ar, name_en: r.name_en, storage: r.storage, ram: r.ram, price: r.price, date: r.date, url: r.url })),
-    ...jumAll.filter(m => m.cond === 'used').map(m => ({ brand: m.brand, name_ar: m.name_ar, name_en: m.name_en, storage: m.storage, ram: m.ram, price: m.price, date: m.date || jum.as_of, url: m.url })),
-  ].filter(x => x.name_ar && x.price > 0).sort((a, b) => a.price - b.price);
+  const usedRaw = [
+    ...items.filter(r => r.cond === 'used').map(r => ({ brand: r.brand, store: r.store, name_ar: r.name_ar, name_en: r.name_en, storage: r.storage, ram: r.ram, price: r.price, date: r.date, url: r.url })),
+    ...jumAll.filter(m => m.cond === 'used').map(m => ({ brand: m.brand, store: 'jumia', name_ar: m.name_ar, name_en: m.name_en, storage: m.storage, ram: m.ram, price: m.price, date: m.date || jum.as_of, url: m.url })),
+  ].filter(x => x.name_ar && x.price > 0);
+  // one row per listing: the same phone at the same price in the same store is one row, however many colours it has
+  const usedSeen = new Set();
+  const usedItems = usedRaw.filter(x => {
+    const k = [x.store, x.name_ar, x.name_en || '', x.storage || '', x.ram || '', x.price].join('|').toLowerCase();
+    if (usedSeen.has(k)) return false;
+    usedSeen.add(k);
+    return true;
+  }).sort((a, b) => a.price - b.price);
   const usedRows = usedItems.map(r => `<tr class="eg-row" data-brand="${esc(r.brand)}" data-p="${r.price}" data-q="${esc((r.name_ar + ' ' + (r.name_en || '')).toLowerCase())}">
 <td data-label="الهاتف"><b>${esc(r.name_ar)}</b><span class="eg-used">مستعمل/مجدّد</span>${r.name_en && r.name_en !== r.name_ar ? `<span class="eg-en">${esc(r.name_en)}</span>` : ''}</td>
 <td data-label="الذاكرة">${r.storage ? esc(cap(r.storage)) : '—'}${r.ram ? `<span class="eg-ram">رام ${esc(cap(r.ram))}</span>` : ''}</td>

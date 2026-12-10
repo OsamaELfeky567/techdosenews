@@ -45,7 +45,8 @@
      "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-17-pro-max-5g-6-9-inch-2-tb-silver/p/100462463"
     ]
    }
-  }
+  },
+  "bs_key": "apple|iphone 17 pro max|256"
  },
  {
   "slug": "galaxy-s26-ultra",
@@ -84,7 +85,8 @@
     "type": "dubaiphone",
     "path": "samsung/galaxy-s26-ultra"
    }
-  }
+  },
+  "bs_key": "samsung|galaxy s26 ultra|256"
  },
  {
   "slug": "iphone-17",
@@ -126,7 +128,8 @@
      "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-17-5g-6-3-inch-512gb-black/p/100460150"
     ]
    }
-  }
+  },
+  "bs_key": "apple|iphone 17|"
  },
  {
   "slug": "galaxy-s26",
@@ -409,6 +412,491 @@
    "thickness": "7.8 مم",
    "water": "IP68 + IP69 + IP69K",
    "os": "MagicOS (الإصدار غير مذكور على الصفحة الرسمية)"
+  }
+ },
+ {
+  "slug": "iphone-18-pro",
+  "brand": "Apple",
+  "name_ar": "آيفون 18 برو",
+  "name_en": "iPhone 18 Pro",
+  "launch": "2026",
+  "bs_key": "apple|iphone 18 pro 5g|256",
+  "keywords": [
+   "iphone 18 pro",
+   "آيفون 18 برو",
+   "ايفون 18 برو"
+  ],
+  "specs_source": "https://support.apple.com/en-us/148590",
+  "specs_source_name": "Apple (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "6.3 بوصة OLED (Super Retina XDR) بدقة 2622×1206 وتردد حتى 120Hz",
+   "chip": "A20 Pro",
+   "ram": "غير معلن رسميًا",
+   "storage": "256GB / 512GB / 1TB / 2TB",
+   "camera": "3 كاميرات 48MP: رئيسية بفتحة متغيرة وواسعة وتيليفوتو 4x (وتقريب 8x بجودة 12MP)",
+   "front": "18MP",
+   "battery": "تشغيل فيديو حتى 36 ساعة (لا تعلن Apple السعة بالمللي أمبير)",
+   "charging": "شحن 50% في نحو 15 دقيقة (محول 60 واط أو أكثر)",
+   "weight": "211 جرام",
+   "thickness": "8.75 مم",
+   "water": "IP68",
+   "os": "iOS 27"
+  }
+ },
+ {
+  "slug": "iphone-18-pro-max",
+  "brand": "Apple",
+  "name_ar": "آيفون 18 برو ماكس",
+  "name_en": "iPhone 18 Pro Max",
+  "launch": "2026",
+  "bs_key": "apple|iphone 18 pro max 5g|256",
+  "keywords": [
+   "iphone 18 pro max",
+   "آيفون 18 برو ماكس",
+   "ايفون 18 برو ماكس"
+  ],
+  "specs_source": "https://support.apple.com/en-us/148591",
+  "specs_source_name": "Apple (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "6.9 بوصة OLED (Super Retina XDR) بدقة 2868×1320 وتردد حتى 120Hz",
+   "chip": "A20 Pro",
+   "ram": "غير معلن رسميًا",
+   "storage": "256GB / 512GB / 1TB / 2TB",
+   "camera": "3 كاميرات 48MP: رئيسية بفتحة متغيرة وواسعة وتيليفوتو 4x (وتقريب 8x بجودة 12MP)",
+   "front": "18MP",
+   "battery": "تشغيل فيديو حتى 45 ساعة (لا تعلن Apple السعة بالمللي أمبير)",
+   "charging": "شحن 50% في نحو 15 دقيقة (محول 60 واط أو أكثر)",
+   "weight": "249 جرام",
+   "thickness": "8.75 مم",
+   "water": "IP68",
+   "os": "iOS 27"
+  }
+ },
+ {
+  "slug": "iphone-17-pro",
+  "brand": "Apple",
+  "name_ar": "آيفون 17 برو",
+  "name_en": "iPhone 17 Pro",
+  "launch": "2025",
+  "bs_key": "apple|iphone 17 pro|",
+  "keywords": [
+   "iphone 17 pro",
+   "آيفون 17 برو",
+   "ايفون 17 برو"
+  ],
+  "specs_source": "https://support.apple.com/en-us/125090",
+  "specs_source_name": "Apple (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "6.3 بوصة OLED (Super Retina XDR) بدقة 2622×1206 وتردد حتى 120Hz",
+   "chip": "A19 Pro",
+   "ram": "غير معلن رسميًا",
+   "storage": "256GB / 512GB / 1TB",
+   "camera": "3 كاميرات 48MP: رئيسية وواسعة وتيليفوتو (تقريب بصري 4x)",
+   "front": "18MP",
+   "battery": "تشغيل فيديو حتى 33 ساعة (لا تعلن Apple السعة بالمللي أمبير)",
+   "charging": "شحن 50% في 20 دقيقة (محول 40W أو أكثر)",
+   "weight": "206 جرام",
+   "thickness": "8.75 مم",
+   "water": "IP68",
+   "os": "iOS 26"
+  }
+ },
+ {
+  "slug": "iphone-16-plus",
+  "brand": "Apple",
+  "name_ar": "آيفون 16 بلس",
+  "name_en": "iPhone 16 Plus",
+  "launch": "2024",
+  "bs_key": "apple|iphone 16 plus|",
+  "keywords": [
+   "iphone 16 plus",
+   "آيفون 16 بلس",
+   "ايفون 16 بلس"
+  ],
+  "specs_source": "https://support.apple.com/en-us/121030",
+  "specs_source_name": "Apple (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "6.7 بوصة OLED (Super Retina XDR) بدقة 2796×1290 من غير تردد عالي (60Hz)",
+   "chip": "A18",
+   "ram": "غير معلن رسميًا",
+   "storage": "128GB / 256GB / 512GB",
+   "camera": "كاميرتان: 48MP رئيسية (Fusion) + 12MP فائقة اتساع (تقريب بصري 2x)",
+   "front": "12MP",
+   "battery": "تشغيل فيديو حتى 27 ساعة (لا تعلن Apple السعة بالمللي أمبير)",
+   "charging": "شحن 50% في نحو 30 دقيقة (محول 20W أو أكثر)",
+   "weight": "199 جرام",
+   "thickness": "7.80 مم",
+   "water": "IP68",
+   "os": "iOS 26"
+  }
+ },
+ {
+  "slug": "galaxy-z-fold-8",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي Z Fold 8",
+  "name_en": "Samsung Galaxy Z Fold8",
+  "launch": "يوليو 2026",
+  "bs_key": "samsung|galaxy z fold 8 5g|",
+  "keywords": [
+   "galaxy z fold 8",
+   "z fold 8",
+   "z fold8"
+  ],
+  "specs_source": "https://news.samsung.com/global/samsung-galaxy-z-fold8-ultra-fold8-and-flip8foldables-perfected-for-every-way-of-living",
+  "specs_source_name": "Samsung (بيان الإطلاق والمواصفات الرسمي)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "شاشة داخلية 7.6 بوصة Dynamic AMOLED 2X بدقة 1848×2448 وتردد 1–120Hz، وخارجية 5.5 بوصة بدقة 1248×1972",
+   "chip": "Snapdragon 8 Elite Gen 5 for Galaxy",
+   "ram": "12GB أو 16GB",
+   "storage": "256GB / 512GB / 1TB",
+   "camera": "50MP رئيسية بمثبت بصري + 50MP فائقة الاتساع",
+   "front": "10MP (داخلية) + 10MP (خارجية)",
+   "battery": "4800 مللي أمبير (بطاريتين)",
+   "charging": "شحن سريع 45 واط (نحو 63% في 30 دقيقة) + لاسلكي 20 واط",
+   "weight": "201 جرام",
+   "thickness": "9.7 مم مطوي / 4.5 مم مفتوح",
+   "water": "IP48",
+   "os": "Android 17 مع One UI 9"
+  }
+ },
+ {
+  "slug": "galaxy-z-fold-8-ultra",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي Z Fold 8 ألترا",
+  "name_en": "Samsung Galaxy Z Fold8 Ultra",
+  "launch": "يوليو 2026",
+  "bs_key": "samsung|galaxy z fold 8 ultra 5g|",
+  "keywords": [
+   "z fold 8 ultra",
+   "fold8 ultra",
+   "z fold8 ultra"
+  ],
+  "specs_source": "https://news.samsung.com/global/samsung-galaxy-z-fold8-ultra-fold8-and-flip8foldables-perfected-for-every-way-of-living",
+  "specs_source_name": "Samsung (بيان الإطلاق والمواصفات الرسمي)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "شاشة داخلية 8.0 بوصة Dynamic AMOLED 2X بدقة 2504×2256 وتردد 1–120Hz، وخارجية 6.5 بوصة بدقة 1080×2520",
+   "chip": "Snapdragon 8 Elite Gen 5 for Galaxy",
+   "ram": "12GB أو 16GB",
+   "storage": "256GB / 512GB / 1TB",
+   "camera": "200MP رئيسية بمثبت بصري + 50MP فائقة الاتساع + 10MP تيليفوتو 3x",
+   "front": "10MP (داخلية) + 10MP (خارجية)",
+   "battery": "5000 مللي أمبير (بطاريتين)",
+   "charging": "شحن سريع 45 واط (نحو 67% في 30 دقيقة) + لاسلكي 20 واط",
+   "weight": "215 جرام",
+   "thickness": "8.9 مم مطوي / 4.1 مم مفتوح",
+   "water": "IP48",
+   "os": "Android 17 مع One UI 9"
+  }
+ },
+ {
+  "slug": "galaxy-z-flip-8",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي Z Flip 8",
+  "name_en": "Samsung Galaxy Z Flip8",
+  "launch": "يوليو 2026",
+  "bs_key": "samsung|galaxy z flip 8 5g|",
+  "keywords": [
+   "galaxy z flip 8",
+   "z flip 8",
+   "z flip8"
+  ],
+  "specs_source": "https://news.samsung.com/global/samsung-galaxy-z-fold8-ultra-fold8-and-flip8foldables-perfected-for-every-way-of-living",
+  "specs_source_name": "Samsung (بيان الإطلاق والمواصفات الرسمي)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "شاشة داخلية 6.9 بوصة Dynamic AMOLED 2X بدقة 1080×2520 وتردد 1–120Hz، وخارجية 4.1 بوصة",
+   "chip": "Exynos 2600",
+   "ram": "12GB",
+   "storage": "256GB أو 512GB",
+   "camera": "50MP رئيسية بمثبت بصري + 12MP فائقة الاتساع",
+   "front": "10MP",
+   "battery": "4300 مللي أمبير (بطاريتين)",
+   "charging": "شحن سريع 25 واط (نحو 55% في 30 دقيقة) + لاسلكي 15 واط",
+   "weight": "180 جرام",
+   "thickness": "13.1 مم مطوي / 6.1 مم مفتوح",
+   "water": "IP48",
+   "os": "Android 17 مع One UI 9"
+  }
+ },
+ {
+  "slug": "galaxy-z-fold-7",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي Z Fold 7",
+  "name_en": "Samsung Galaxy Z Fold7",
+  "launch": "يوليو 2025",
+  "bs_key": "samsung|galaxy z fold 7|",
+  "keywords": [
+   "galaxy z fold 7",
+   "z fold 7",
+   "z fold7"
+  ],
+  "specs_source": "https://news.samsung.com/global/samsung-galaxy-z-fold7-raising-the-bar-for-smartphones",
+  "specs_source_name": "Samsung (بيان الإطلاق والمواصفات الرسمي)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "شاشة داخلية 8.0 بوصة Dynamic AMOLED 2X بدقة 2184×1968 وتردد 1–120Hz، وخارجية 6.5 بوصة بدقة 2520×1080",
+   "chip": "Snapdragon 8 Elite for Galaxy",
+   "ram": "12GB أو 16GB",
+   "storage": "256GB / 512GB / 1TB",
+   "camera": "200MP رئيسية بمثبت بصري + 12MP فائقة الاتساع + 10MP تيليفوتو 3x",
+   "front": "10MP (داخلية) + 10MP (خارجية)",
+   "battery": "4400 مللي أمبير (بطاريتين)",
+   "charging": "شحن سريع 25 واط (نحو 50% في 30 دقيقة)",
+   "weight": "215 جرام",
+   "thickness": "8.9 مم مطوي / 4.2 مم مفتوح",
+   "water": "IP48",
+   "os": "Android 16 مع One UI 8"
+  }
+ },
+ {
+  "slug": "oneplus-16",
+  "brand": "OnePlus",
+  "name_ar": "ون بلس 16",
+  "name_en": "OnePlus 16",
+  "launch": "2026",
+  "bs_key": "oneplus|plus 16 5g china version|",
+  "keywords": [
+   "oneplus 16",
+   "ون بلس 16",
+   "ون بلس ١٦"
+  ],
+  "specs_source": "https://www.oneplus.com/cn/16/specs",
+  "specs_source_name": "OnePlus (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "6.78 بوصة بدقة FHD+ (2772×1272) بتردد 1–165Hz (وحتى 185Hz في الألعاب)",
+   "chip": "Snapdragon 8 Elite Gen 6 (2 نانومتر) ثماني النوى حتى 5.01 جيجاهرتز",
+   "ram": "12GB أو 16GB (LPDDR5X Ultra)",
+   "storage": "256GB / 512GB / 1TB (UFS 4.1)",
+   "camera": "200MP رئيسية بمثبت بصري + 50MP فائقة الاتساع + 50MP تيليفوتو 3x",
+   "front": "50MP",
+   "battery": "9000 مللي أمبير مكافئ (بطاريتين 4500)",
+   "charging": "شحن سريع 100 واط + لاسلكي 50 واط",
+   "weight": "نحو 220 جرام",
+   "thickness": "8.55 مم",
+   "water": "IP66 + IP68 + IP69 + IP69K",
+   "os": "ColorOS 17 (Android)"
+  }
+ },
+ {
+  "slug": "oppo-a6-4g",
+  "brand": "OPPO",
+  "name_ar": "أوبو A6 4G",
+  "name_en": "OPPO A6 4G",
+  "launch": "",
+  "bs_key": "oppo|a6 4g|128",
+  "keywords": [
+   "oppo a6 4g",
+   "أوبو a6 4g",
+   "اوبو a6 4g",
+   "a6 4g"
+  ],
+  "specs_source": "https://www.oppo.com/en/smartphones/series-a/a6/specs/",
+  "specs_source_name": "OPPO (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "6.75 بوصة LCD بدقة HD+ (1570×720) بتردد 120Hz",
+   "chip": "Qualcomm Snapdragon 685 ثماني النوى",
+   "ram": "4GB أو 6GB أو 8GB (LPDDR4X)",
+   "storage": "128GB أو 256GB (UFS 2.2، ويدعم بطاقة ذاكرة)",
+   "camera": "50MP رئيسية + 2MP أحادية اللون",
+   "front": "8MP",
+   "battery": "7000 مللي أمبير",
+   "charging": "شحن سريع 45 واط (SUPERVOOC)",
+   "weight": "215 جرام",
+   "thickness": "8.61 مم",
+   "water": "غير مذكور في الصفحة الرسمية",
+   "os": "ColorOS 15"
+  }
+ },
+ {
+  "slug": "galaxy-a27-5g",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي A27 5G",
+  "name_en": "Samsung Galaxy A27 5G",
+  "launch": "2026",
+  "bs_key": "samsung|galaxy a27 5g|256",
+  "keywords": [
+   "galaxy a27",
+   "جالاكسي a27",
+   "جالكسي a27",
+   "a27 5g"
+  ],
+  "specs_source": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea/",
+  "specs_source_name": "Samsung (صفحة المنتج الرسمية)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "6.7 بوصة Super AMOLED بدقة FHD+ (1080×2340) بتردد 120Hz",
+   "chip": "Qualcomm Snapdragon 6 Gen 3",
+   "ram": "8GB",
+   "storage": "256GB (microSD حتى 2TB)",
+   "camera": "50MP رئيسية بمثبت بصري (OIS) + 5MP فائقة الاتساع + 2MP ماكرو",
+   "front": "12MP",
+   "battery": "5000 مللي أمبير",
+   "charging": "شحن سريع (نحو 45% في 30 دقيقة حسب سامسونج)",
+   "weight": "200 جرام",
+   "thickness": "7.8 مم",
+   "water": "IP64",
+   "os": "Android مع One UI 8.5"
+  }
+ },
+ {
+  "slug": "redmi-15c",
+  "brand": "Xiaomi",
+  "name_ar": "شاومي ريدمي 15C",
+  "name_en": "Redmi 15C",
+  "launch": "2025",
+  "bs_key": "xiaomi|mi 15c 4g|256",
+  "keywords": [
+   "redmi 15c",
+   "ريديمي 15c",
+   "شاومي 15c"
+  ],
+  "specs_source": "https://www.mi.com/global/product/redmi-15c/specs/",
+  "specs_source_name": "Xiaomi (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "6.9 بوصة LCD بدقة HD+ (1600×720) بتردد 120Hz",
+   "chip": "MediaTek Helio G81-Ultra ثماني النوى (حتى 2.0 جيجاهرتز)",
+   "ram": "4GB أو 6GB أو 8GB (LPDDR4X)",
+   "storage": "128GB أو 256GB (eMMC 5.1، microSD حتى 1TB)",
+   "camera": "50MP رئيسية + عدسة مساعدة",
+   "front": "8MP",
+   "battery": "6000 مللي أمبير",
+   "charging": "شحن سريع 33 واط",
+   "weight": "205 جرام",
+   "thickness": "7.99 مم",
+   "water": "IP64",
+   "os": "Xiaomi HyperOS 2"
+  }
+ },
+ {
+  "slug": "infinix-smart-20",
+  "brand": "Infinix",
+  "name_ar": "إنفينكس سمارت 20",
+  "name_en": "Infinix Smart 20",
+  "launch": "",
+  "bs_key": "infinix|20 4g|64",
+  "keywords": [
+   "infinix smart 20",
+   "إنفينكس سمارت 20",
+   "انفينكس سمارت 20",
+   "infinix 20"
+  ],
+  "specs_source": "https://www.infinixmobility.com/specs/smart-20",
+  "specs_source_name": "Infinix (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "6.78 بوصة IPS LCD بدقة HD+ (720×1576) بتردد 120Hz",
+   "chip": "MediaTek Helio G81 Ultimate ثماني النوى (حتى 2.0 جيجاهرتز)",
+   "ram": "4GB (+ ذاكرة موسعة حتى 8GB)",
+   "storage": "64GB أو 128GB (microSD حتى 2TB)",
+   "camera": "8MP رئيسية بتركيز تلقائي",
+   "front": "8MP",
+   "battery": "5200 مللي أمبير",
+   "charging": "شاحن 10 واط في العلبة (يدعم حتى 15 واط)",
+   "weight": "غير مذكور في الصفحة الرسمية",
+   "thickness": "7.7 مم",
+   "water": "IP64",
+   "os": "XOS 16 (Android 16)"
+  }
+ },
+ {
+  "slug": "galaxy-a07s",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي A07s",
+  "name_en": "Samsung Galaxy A07s",
+  "launch": "2026",
+  "bs_key": "samsung|galaxy a07s|64",
+  "keywords": [
+   "galaxy a07s",
+   "جالاكسي a07s",
+   "جالكسي a07s",
+   "a07s"
+  ],
+  "specs_source": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a07s-black-64gb-sm-a077fzkdmea/",
+  "specs_source_name": "Samsung (صفحة المنتج الرسمية)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "6.7 بوصة PLS LCD بدقة HD+ (720×1600) بتردد 90Hz",
+   "chip": "معالج ثماني النوى بتصنيع 6 نانومتر (لم تذكر سامسونج اسمه)",
+   "ram": "4GB",
+   "storage": "64GB (microSD حتى 2TB)",
+   "camera": "50MP رئيسية + 2MP",
+   "front": "8MP",
+   "battery": "5000 مللي أمبير",
+   "charging": "غير مذكور في الصفحة الرسمية",
+   "weight": "188 جرام",
+   "thickness": "7.6 مم",
+   "water": "IP54",
+   "os": "Android مع One UI (6 أجيال من تحديثات النظام)"
+  }
+ },
+ {
+  "slug": "vivo-y31d",
+  "brand": "vivo",
+  "name_ar": "فيفو Y31D",
+  "name_en": "vivo Y31D",
+  "launch": "",
+  "bs_key": "vivo|y31d 4g|256",
+  "keywords": [
+   "vivo y31d",
+   "فيفو y31d",
+   "y31d"
+  ],
+  "specs_source": "https://www.vivo.com/ph/products/param/y31d",
+  "specs_source_name": "vivo (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "6.75 بوصة LCD بدقة HD+ (1570×720) بتردد 120Hz",
+   "chip": "Qualcomm Snapdragon 6s Gen 2 (4G، 6 نانومتر) ثماني النوى",
+   "ram": "6GB أو 8GB (LPDDR4X)",
+   "storage": "128GB أو 256GB (UFS 2.2)",
+   "camera": "50MP رئيسية + 2MP",
+   "front": "8MP",
+   "battery": "7200 مللي أمبير",
+   "charging": "شحن سريع 44 واط",
+   "weight": "219 جرام",
+   "thickness": "8.39 مم",
+   "water": "IP68 + IP69",
+   "os": "OriginOS 6 (Android 16)"
+  }
+ },
+ {
+  "slug": "realme-note-70",
+  "brand": "realme",
+  "name_ar": "ريلمي نوت 70",
+  "name_en": "realme Note 70",
+  "launch": "2025",
+  "bs_key": "realme|note 70|128",
+  "keywords": [
+   "realme note 70",
+   "ريلمي نوت 70",
+   "ريلمي note 70",
+   "note 70"
+  ],
+  "specs_source": "https://www.realme.com/global/realme-note-70/specs",
+  "specs_source_name": "realme (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-10",
+  "specs": {
+   "screen": "6.74 بوصة LCD بدقة HD+ (720×1600) بتردد 90Hz",
+   "chip": "Unisoc T7250 (12 نانومتر) ثماني النوى",
+   "ram": "6GB أو 8GB (+ ذاكرة موسعة حتى 24GB)",
+   "storage": "128GB أو 256GB",
+   "camera": "13MP رئيسية",
+   "front": "5MP",
+   "battery": "6300 مللي أمبير",
+   "charging": "شحن 15 واط (VOOC)",
+   "weight": "نحو 201 جرام",
+   "thickness": "7.94 مم",
+   "water": "IP54",
+   "os": "realme UI (Android 15)"
   }
  }
 ]

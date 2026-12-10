@@ -1,6 +1,16 @@
 {
- "at": "2026-12-10T19:38:22.389Z",
+ "at": "2026-12-10T19:51:39.821Z",
  "alerts": [
+  {
+   "type": "jump",
+   "key": "miamicenter|vivo|فيفو V60 لايت 5G G|8|256",
+   "name": "فيفو V60 لايت 5G G",
+   "store": "miamicenter",
+   "old": 17065,
+   "new": 22500,
+   "pct": 31.8,
+   "at": "2026-12-10T19:51:39.821Z"
+  },
   {
    "type": "jump",
    "key": "jumia|infinix|إنفينكس سمارت 20 4||64",
@@ -9,17 +19,7 @@
    "old": 7699,
    "new": 11000,
    "pct": 42.9,
-   "at": "2026-12-10T19:38:22.389Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|samsung|سامسونج جالاكسي A17 5G|6|128",
-   "name": "سامسونج جالاكسي A17 5G",
-   "store": "jumia",
-   "old": 15555,
-   "new": 57970,
-   "pct": 272.7,
-   "at": "2026-12-10T19:38:22.389Z"
+   "at": "2026-12-10T19:51:39.821Z"
   }
  ],
  "sources": [
@@ -31,17 +31,15 @@
   },
   {
    "id": "miamicenter",
-   "ok": false,
-   "rows": 294,
-   "carried": true,
-   "error": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "ok": true,
+   "rows": 304,
+   "held": 1
   },
   {
    "id": "elhashimstore",
-   "ok": false,
-   "rows": 163,
-   "carried": true,
-   "error": "fetch failed"
+   "ok": true,
+   "rows": 165,
+   "held": 0
   },
   {
    "id": "elavocatomobile",
@@ -88,8 +86,8 @@
   {
    "id": "jumia",
    "ok": true,
-   "rows": 328,
-   "held": 2
+   "rows": 327,
+   "held": 1
   }
  ]
 }

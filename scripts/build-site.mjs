@@ -273,7 +273,7 @@ const PAGE_CSS = `<style>
 .td-source .td-ai-note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
 .td-quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:.8rem}
 .td-quick span{background:var(--surface-2,#eef2f7);border-radius:20px;padding:3px 12px;color:var(--muted)}
-.td-audio{display:flex;align-items:center;gap:12px;margin:0 0 20px;padding:10px 14px;border:1px solid var(--border-light,#e5e7eb);border-radius:12px;background:var(--surface-2,#f8fafc)}
+.td-audio{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px;padding:10px 14px;border:1px solid var(--border-light,#e5e7eb);border-radius:12px;background:var(--surface-2,#f8fafc)}
 .td-audio-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-family:inherit;font-weight:800;font-size:.95rem;line-height:1;cursor:pointer;flex:none;min-height:40px}
 .td-audio-btn:disabled{opacity:.55;cursor:default}
 .td-audio-ico{font-size:.78rem;min-width:1.1em;text-align:center}

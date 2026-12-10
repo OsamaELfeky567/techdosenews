@@ -59,6 +59,36 @@ var tdnSc=document.createElement("script");tdnSc.async=true;tdnSc.src="https://w
   history.pushState = function () { pixelPush.apply(this, arguments); setTimeout(pixelNav, 100); };
 })();
 
+/* Meta Pixel ViewContent on article pages (added 10 Dec 2026, owner request). Fires once per page
+   load, after PageView, and only when the page is an article (og:type=article). PageView above is
+   untouched. content_ids uses the article slug from the canonical path. */
+(function () {
+  'use strict';
+  if (window.tdnViewContentDone) return;
+  var metaOf = function (k) {
+    var m = document.querySelector('meta[property="' + k + '"],meta[name="' + k + '"]');
+    return m ? (m.getAttribute('content') || '') : '';
+  };
+  if (metaOf('og:type') !== 'article') return;
+  window.tdnViewContentDone = true;
+  var parts = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+  var slug = parts.length ? parts[parts.length - 1] : '';
+  var name = metaOf('td:social_title') || metaOf('og:title') || document.title.replace(/\s*\|\s*TD بالعربي\s*$/, '');
+  var category = metaOf('article:section') || '';
+  var params = { content_type: 'article', content_name: name };
+  if (slug) params.content_ids = [slug];
+  if (category) params.content_category = category;
+  var fired = false;
+  var fire = function () {
+    if (fired || !window.fbq) return;
+    fired = true;
+    window.fbq('track', 'ViewContent', params);
+  };
+  if (window.fbq) { fire(); return; }
+  var t = setInterval(function () { if (window.fbq) { clearInterval(t); fire(); } }, 250);
+  setTimeout(function () { clearInterval(t); fire(); }, 10000);
+})();
+
 /* Adsterra Social Bar (zone 32725627) removed 8 Dec 2026: overlay ads are off for the AdSense
    review. The zone is still listed in the Adsterra panel; no page loads it. */
 

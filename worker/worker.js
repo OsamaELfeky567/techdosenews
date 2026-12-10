@@ -176,6 +176,19 @@ async function handleFbPost(env, req) {
   const body = await req.json().catch(() => ({}));
   const link = String(body.url || "");
   if (!link.startsWith(env.SITE + "/news/") || link.length > 300) return json({ ok: false, error: "bad url" }, 400);
+  // Facebook campaign tags (owner, 10 Dec 2026) so page traffic is measurable in GA4. The post id only
+  // exists after publishing, so utm_content carries the article slug instead: one value per post.
+  const tracked = (() => {
+    try {
+      const u = new URL(link);
+      u.searchParams.set("utm_source", "facebook");
+      u.searchParams.set("utm_medium", "social");
+      u.searchParams.set("utm_campaign", "page");
+      const slug = u.pathname.replace(/\/+$/, "").split("/").filter(Boolean).pop() || "";
+      if (slug) u.searchParams.set("utm_content", slug);
+      return u.toString();
+    } catch (e) { return link; }
+  })();
   const key = "fbpost:" + link;
   if (await env.SUBS.get(key)) return json({ ok: true, skipped: "already posted" });
   // pacing: a new page with few followers looks spammy if it posts every hour. Max 4 posts per day (Cairo), at least 4h apart.
@@ -201,9 +214,9 @@ async function handleFbPost(env, req) {
     const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: img, message, access_token: env.FB_PAGE_TOKEN });
     if (f.id) {
       const postId = f.post_id || f.id;
-      const c = await postJson(`https://graph.facebook.com/v21.0/${postId}/comments`, { message: "الخبر كامل: " + link, access_token: env.FB_PAGE_TOKEN });
+      const c = await postJson(`https://graph.facebook.com/v21.0/${postId}/comments`, { message: "الخبر كامل: " + tracked, access_token: env.FB_PAGE_TOKEN });
       await done(postId);
-      await logT({ type: "photo", post_id: postId, comment_id: c.id || null, comment_error: c.error?.message || null, url: link });
+      await logT({ type: "photo", post_id: postId, comment_id: c.id || null, comment_error: c.error?.message || null, url: tracked });
       return json({ ok: true, post_id: postId, type: "photo", comment_id: c.id || null, comment_error: c.error?.message || null });
     }
     // photo failed (image not fetchable): fall through to a normal link post, the slot is not counted as photo
@@ -213,12 +226,12 @@ async function handleFbPost(env, req) {
   const r = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ message, link, access_token: env.FB_PAGE_TOKEN }),
+    body: JSON.stringify({ message, link: tracked, access_token: env.FB_PAGE_TOKEN }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.id) return json({ ok: false, error: "graph error", detail: j.error?.message || r.status }, 502);
   await done(j.id);
-  await logT({ type: "link", post_id: j.id, url: link });
+  await logT({ type: "link", post_id: j.id, url: tracked });
   return json({ ok: true, post_id: j.id, type: "link" });
 }
 

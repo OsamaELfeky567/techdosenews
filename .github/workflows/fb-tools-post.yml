@@ -1,9 +1,8 @@
-name: Facebook daily tools post (page)
+name: Facebook daily tools post (page) — manual only
 
-# The design step leaves 7 PNGs plus meta.json at /carousel/fb-<date>/ on the site.
-# The td-bot worker does the Graph API work (multi-image post, single-photo fallback) and owns
-# the Cairo-time guard, so both cron entries below cover the two DST seasons: the fire that lands
-# before 17:20 Cairo answers "too early" and is skipped, the other one posts at 17:30 Cairo.
+# The daily 17:30 Cairo post is published by the td-bot worker's own cron (fbCarouselCron), which is the
+# single owner of that slot: GitHub's scheduler proved unreliable in this repo and two owners would risk a
+# double post. This workflow is kept for manual runs and dry checks only; it has no schedule.
 on:
   workflow_dispatch:
     inputs:
@@ -11,9 +10,10 @@ on:
         description: 'Cairo date YYYY-MM-DD (empty = today)'
         required: false
         default: ''
-  schedule:
-    - cron: '30 14 * * *'   # 17:30 Cairo in summer (UTC+3)
-    - cron: '30 15 * * *'   # 17:30 Cairo in winter (UTC+2)
+      force:
+        description: 'force (ignore the 17:20 Cairo guard)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: read
@@ -27,15 +27,11 @@ jobs:
         run: |
           D='${{ github.event.inputs.date }}'
           if [ -z "$D" ]; then D=$(TZ=Africa/Cairo date +%F); fi
-          echo "Cairo date: $D"
+          F='${{ github.event.inputs.force }}'
+          if [ -z "$F" ]; then F=false; fi
+          echo "Cairo date: $D force: $F"
           curl -sS -X POST https://td-bot.td-arabi.workers.dev/fbcarousel \
             -H 'content-type: application/json' \
-            -d "{\"date\":\"$D\"}" | tee /tmp/fbcar.json
+            -d "{\"date\":\"$D\",\"force\":$F}" | tee /tmp/fbcar.json
           echo
-          if grep -q '"ok":true' /tmp/fbcar.json; then
-            echo "posted or already posted"; exit 0
-          fi
-          if grep -q 'too early' /tmp/fbcar.json; then
-            echo "wrong DST season for this cron, the other entry posts it"; exit 0
-          fi
-          echo "post did not go out"; exit 1
+          grep -q '"ok":true' /tmp/fbcar.json || { echo "post did not go out"; exit 1; }

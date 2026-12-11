@@ -1,6 +1,7 @@
 // TD Arabi: one-article-per-run generator. Runs on GitHub Actions (Node 20, no dependencies).
 // Flow: RSS -> filters -> dedupe -> Gemini (fallback Groq) -> checks -> index.json -> .run/result.json
 import fs from 'fs';
+import { execFileSync } from 'child_process';
 import { articleUrl } from './lib/urls.mjs';
 import { cleanBody, hasMarkdownLeak } from './lib/clean-body.mjs';
 import { createRetryState } from './lib/ai-retry.mjs';
@@ -110,6 +111,14 @@ async function get(url, timeout = 15000, headers = {}) {
 }
 const decode = s => (s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const strip = s => decode(s).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+// One source link, one article. Links are compared normalized (scheme/www, trailing slash, query, fragment and case
+// all dropped) over the last 30 days, so the same story from the same URL never ships twice - not in one run,
+// not in two runs that overlap (trend-desk and generate ran together on 11 Dec and published one IGN story twice).
+const DUP_WINDOW_DAYS = 30;
+const normLink = (u) => {
+  try { const x = new URL(String(u)); return (x.hostname.replace(/^www\./, '') + x.pathname.replace(/\/+$/, '')).toLowerCase(); }
+  catch { return String(u || '').trim().toLowerCase().replace(/\/+$/, ''); }
+};
 const tag = (x, n) => { const m = x.match(new RegExp('<' + n + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + n + '>', 'i')); return m ? m[1] : ''; };
 const attr = (x, n, a) => { const m = x.match(new RegExp('<' + n + '\\s[^>]*' + a + '="([^"]+)"', 'i')); return m ? decode(m[1]) : ''; };
 
@@ -535,7 +544,11 @@ async function main() {
   const cats = rj('data/categories.json', []).map(c => c.id);
   if (!cats.length) cats.push('technology');
   const sources = rj('data/rss_sources.json', []).filter(s => s.enabled !== false).sort((a, b) => (a.priority || 99) - (b.priority || 99));
-  const seenLinks = new Set([...rj('data/published_links.json', []), ...index.map(a => a.link)]);
+  const dupCut = now - DUP_WINDOW_DAYS * 864e5;
+  const seenLinks = new Set([
+    ...rj('data/published_links.json', []).map(normLink),
+    ...index.filter(a => !a.date || Date.parse(a.date) >= dupCut).map(a => normLink(a.link)),
+  ]);
   const recent = index.slice(0, 120);
   const recentTitles = recent.map(a => a.title).filter(Boolean);
   const recentSrcTitles = recent.map(a => a.source_title).filter(Boolean);
@@ -562,8 +575,8 @@ async function main() {
     const isTech = tracked || (TREND_DESK && FIGURES.test(hay)) || (s.gaming_only) || TECH_RX.test(hay);
     if (!isTech) continue;
     pool.push({ title: it.title, sourceId: s.id });
-    if (seenLinks.has(it.link)) continue;
-    seenLinks.add(it.link); // a feed can repeat the same URL; without this the same source link published twice in one run (7 Dec duplicate)
+    if (seenLinks.has(normLink(it.link))) continue;
+    seenLinks.add(normLink(it.link)); // a feed can repeat the same URL; without this the same source link published twice in one run (7 Dec duplicate)
     if ([...recentSrcTitles, ...recentTitles].some(t => jaccard(t, it.title) > 0.55)) continue;
     if (!TREND_DESK && it.text.length < 120) continue;
     const bsh = bestSellerHit(hay);
@@ -734,6 +747,24 @@ async function main() {
     res.final_words = q.words;
     if (DRY_RUN) { log('DRY RUN article:\n', JSON.stringify({ ...entry, body: entry.body.slice(0, 400) + '...' }, null, 2)); return finish('dry_run_ok'); }
 
+    // 3b. last check before writing: another run (trend-desk / keeper / a second dispatch) may have published
+    // this exact source link while this one was generating. Re-read the live index, normalized, last 30 days.
+    {
+      // read the index as it is on origin/main right now: a workflow_dispatch run checks out the SHA from dispatch
+      // time, so the local file can be older than what another run has already published.
+      let liveIdx = rj(INDEX, []);
+      try {
+        execFileSync('git', ['fetch', '-q', 'origin', 'main'], { stdio: 'ignore', timeout: 60000 });
+        liveIdx = JSON.parse(execFileSync('git', ['show', 'FETCH_HEAD:data/articles/index.json'], { encoding: 'utf8', timeout: 30000, maxBuffer: 64 * 1024 * 1024 }));
+      } catch (e) { log('  dup check used the local index (git read failed:', e.message + ')'); }
+      const clash = liveIdx.find(a => a.link && normLink(a.link) === normLink(c.link) && (!a.date || Date.parse(a.date) >= dupCut));
+      if (clash) {
+        log('  skip: source link already published by another run', c.link, '->', clash.id);
+        res.errors.push('duplicate source link already published: ' + c.link);
+        continue;
+      }
+    }
+
     // 4. write data
     wj('data/article-counter.json', { next: no + 1 });
     const idx = [entry, ...index];
@@ -741,7 +772,7 @@ async function main() {
     if (idx.length > KEEP) { const arch = rj('data/articles/archive.json', []); wj('data/articles/archive.json', [...arch, ...idx.slice(KEEP)]); }
     wj(INDEX, idx.slice(0, KEEP));
     const pl = rj('data/published_links.json', []); pl.push(c.link); wj('data/published_links.json', pl.slice(-3000));
-    seenLinks.add(c.link); // and never let the same link publish twice in the same run
+    seenLinks.add(normLink(c.link)); // and never let the same link publish twice in the same run
     const tp = rj('data/published_topics.json', []); tp.unshift({ title: entry.title, source: c.sourceName, timestamp: entry.date, topic_fp: '' }); wj('data/published_topics.json', tp.slice(0, 300));
     wj('.run/new-urls.json', [entry.techdose_link]);
     return finish('published');

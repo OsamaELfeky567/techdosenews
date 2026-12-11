@@ -646,3 +646,15 @@ a.sb-latest-item{color:inherit;text-decoration:none}
   .sb-header .sb-logo-mark{font-size:.68rem;padding:4px 6px}
   .sb-follow-txt p{display:none}
 }
+
+/* ── Header action icons: line SVG, same weight as the platform icons ── */
+.sb-header .sb-theme-toggle,.sb-header .sb-search-btn,.sb-header .sb-menu-btn{line-height:0}
+.sb-header .sb-theme-toggle svg,.sb-header .sb-search-btn svg,.sb-header .sb-menu-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
+.sb-header .sb-menu-btn svg{width:19px;height:19px;stroke-width:1.9}
+.sb-header .sb-theme-toggle:active,.sb-header .sb-search-btn:active,.sb-header .sb-menu-btn:active{transform:scale(.94)}
+.sb-header .sb-theme-toggle .ic-sun{display:none}
+[data-theme=dark] .sb-header .sb-theme-toggle .ic-moon{display:none}
+[data-theme=dark] .sb-header .sb-theme-toggle .ic-sun{display:block}
+@media(max-width:768px){
+  .sb-header .sb-theme-toggle svg,.sb-header .sb-search-btn svg{width:15px;height:15px}
+}

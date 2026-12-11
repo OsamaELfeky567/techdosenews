@@ -1,26 +1,28 @@
 const BASE = '/techdosenews/data';
 
 /* ── Dark Mode ── */
+function syncThemeBtn() {
+  const btn = document.getElementById('sbThemeToggle');
+  if (!btn) return;
+  const k = document.documentElement.getAttribute('data-theme') === 'dark';
+  const label = k ? 'الوضع النهاري' : 'الوضع الليلي';
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('title', label);
+  btn.setAttribute('aria-pressed', k ? 'true' : 'false');
+}
 function toggleTheme() {
   const html = document.documentElement;
-  const btn = document.getElementById('sbThemeToggle');
   const isDark = html.getAttribute('data-theme') === 'dark';
   if (isDark) {
     html.removeAttribute('data-theme');
     localStorage.setItem('td-theme', 'light');
-    if (btn) btn.textContent = '🌙';
   } else {
     html.setAttribute('data-theme', 'dark');
     localStorage.setItem('td-theme', 'dark');
-    if (btn) btn.textContent = '☀️';
   }
+  syncThemeBtn();
 }
-function initTheme() {
-  const btn = document.getElementById('sbThemeToggle');
-  if (!btn) return;
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  btn.textContent = isDark ? '☀️' : '🌙';
-}
+function initTheme() { syncThemeBtn(); }
 document.addEventListener('DOMContentLoaded', initTheme);
 
 /* ── Telegram Config ── */

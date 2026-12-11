@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T11:42:32.702Z",
+ "at": "2026-12-11T15:26:54.427Z",
  "alerts": [
   {
    "type": "jump",
@@ -9,30 +9,20 @@
    "old": 17065,
    "new": 22500,
    "pct": 31.8,
-   "at": "2026-12-11T11:42:32.702Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|samsung|سامسونج جالاكسي S25 ألترا 5G|12|256",
-   "name": "سامسونج جالاكسي S25 ألترا 5G",
-   "store": "jumia",
-   "old": 65000,
-   "new": 100000,
-   "pct": 53.8,
-   "at": "2026-12-11T11:42:32.702Z"
+   "at": "2026-12-11T15:26:54.427Z"
   }
  ],
  "sources": [
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 136,
+   "rows": 133,
    "held": 0
   },
   {
    "id": "miamicenter",
    "ok": true,
-   "rows": 304,
+   "rows": 302,
    "held": 1
   },
   {
@@ -62,7 +52,7 @@
   {
    "id": "ehabgroup",
    "ok": true,
-   "rows": 71,
+   "rows": 72,
    "held": 0
   },
   {
@@ -74,7 +64,7 @@
   {
    "id": "ennap",
    "ok": true,
-   "rows": 36,
+   "rows": 35,
    "held": 0
   },
   {
@@ -87,7 +77,7 @@
    "id": "jumia",
    "ok": true,
    "rows": 332,
-   "held": 1
+   "held": 0
   }
  ]
 }

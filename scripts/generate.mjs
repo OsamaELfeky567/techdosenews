@@ -151,6 +151,37 @@ function parseFeed(xml) {
 }
 
 const toks = s => new Set((s || '').toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(w => w.length > 2));
+// Topic-level duplicate guard (owner 11 Dec, after the same Game Awards story was published three times
+// with three different titles). Titles alone miss it: the words are rearranged, so the shared meaning sits
+// in the significant nouns. Two candidates are the same story when they share at least 4 significant words
+// AND their title sets overlap by 0.3 or more.
+const TOPIC_STOP = new Set(('من في على عن إلى مع هذا هذه ذلك التي الذي التى هو هي كان كانت قد لقد ما لا لم لن ثم أو و كما بين خلال بعد قبل حول عند حتى كل بعض غير أي إن أن الى ' +
+  'the a an and or of to in on for with by from at as is are was were be been this that these those it its ' +
+  'new news says said report reports update updates 2026 2025 2027').split(/\s+/).filter(Boolean));
+// light Arabic stem: drop diacritics, unify alef/ya/ta-marbuta, strip the article and the common
+// plural/possessive endings, so "الفائزين" and "الفائزون" and "الجوائز" and "جوائز" land on the same token.
+const stemAr = w => w
+  .replace(/[\u064B-\u0652\u0670]/g, '')
+  .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+  .replace(/^(وال|بال|كال|فال|لل|ال)/, '')
+  .replace(/(ون|ين|ات|ها|هم|نا)$/, '');
+function topicSig(text) {
+  const out = new Set();
+  for (const raw of String(text || '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/)) {
+    if (!raw || /^\d+$/.test(raw)) continue;
+    const w = stemAr(raw);
+    if (!w || w.length < 3 || TOPIC_STOP.has(w) || TOPIC_STOP.has(raw)) continue;
+    out.add(w);
+  }
+  return out;
+}
+function sameTopic(a, b) {
+  const A = topicSig(a), B = topicSig(b);
+  if (A.size < 4 || B.size < 4) return false;
+  let shared = 0;
+  for (const w of A) if (B.has(w)) shared++;
+  return shared >= 4 && shared / (A.size + B.size - shared) >= 0.3;
+}
 function jaccard(a, b) { const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / (A.size + B.size - n); }
 
 // ---------- AI ----------
@@ -607,6 +638,7 @@ async function main() {
   ]);
   const recent = index.slice(0, 120);
   const recentTitles = recent.map(a => a.title).filter(Boolean);
+  const recent72 = recent.filter(a => (Date.now() - (Date.parse(a.date) || 0)) < 72 * 3600e3).map(a => a.title).filter(Boolean);
   const recentSrcTitles = recent.map(a => a.source_title).filter(Boolean);
 
   // 1. fetch all feeds in parallel (failures are only logged, sources are never auto-disabled)
@@ -634,6 +666,8 @@ async function main() {
     if (seenLinks.has(normLink(it.link))) continue;
     seenLinks.add(normLink(it.link)); // a feed can repeat the same URL; without this the same source link published twice in one run (7 Dec duplicate)
     if ([...recentSrcTitles, ...recentTitles].some(t => jaccard(t, it.title) > 0.55)) continue;
+    // same event, different headline: compare against the last 72 hours of published titles by topic words
+    if (recent72.some(t => sameTopic(t, it.title))) { log('topic duplicate skipped:', it.title.slice(0, 70)); continue; }
     if (!TREND_DESK && it.text.length < 120) continue;
     const bsh = bestSellerHit(hay);
     cands.push({ ...it, tracked, gaming: !!s.gaming_only, sourceId: s.id, sourceName: s.name, trust: s.trust_score || 50, ageH, bsRank: bsh ? bsh.rank : 0, bsName: bsh ? bsh.name : '', score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) + (bsh ? bsh.boost : 0) });

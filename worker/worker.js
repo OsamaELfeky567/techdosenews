@@ -144,7 +144,9 @@ async function handleXPost(env, req) {
   const html = await page.text();
   const title = metaOf(html, "td:social_title") || metaOf(html, "og:title");
   if (!title) return json({ ok: false, error: "no title" }, 422);
-  const text = xText(title, metaOf(html, "og:description"), link);
+  // X traffic is measured separately from the site's other social traffic (owner, 11 Dec 2026)
+  const utm = link + (link.includes("?") ? "&" : "?") + "utm_source=x&utm_medium=social";
+  const text = xText(title, metaOf(html, "og:description"), utm);
   if (body.dry_run === true) return json({ ok: true, dry_run: true, text });
   try {
     const d = await bufferGql(env, `query { account { organizations { id name } } }`);

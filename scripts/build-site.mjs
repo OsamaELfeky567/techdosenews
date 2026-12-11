@@ -760,7 +760,11 @@ if (!SITEMAPS_ONLY) {
   for (const g of guides) write(`guides/${g.slug}/index.html`, guidePage(g));
   write(`author/${AUTHOR_SLUG}/index.html`, authorPage());
   {
-    const items = guides.map(g => `<li class="hub-item"><a class="hub-title" href="/guides/${g.slug}/">${esc(g.h1)}</a><p class="hub-ex">${esc(g.description)}</p></li>`).join('');
+    const plain = v => String(v || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const items = guides.map(g => {
+      const secs = (g.sections || []).map(x => `<li>${esc(x.h2 || '')}</li>`).join('');
+      return `<li class="hub-item"><a class="hub-title" href="/guides/${g.slug}/">${esc(g.h1)}</a><p class="hub-ex">${esc(g.description)}</p><p class="hub-ex">${esc(plain(g.intro))}</p>${secs ? `<ul class="hub-sub">${secs}</ul>` : ''}</li>`;
+    }).join('');
     const u = BASE + '/guides/';
     write('reviews/index.html', reviewsPage());
     write('guides/index.html', `<!DOCTYPE html>
@@ -776,7 +780,7 @@ ${HEAD_COMMON}
 </head>
 <body>
 ${HEADER}
-<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>أدلة</h1><p>أدلة عربية محدّثة باستمرار تجمع كل ما نشرناه عن موضوع واحد في صفحة واحدة.</p><ul class="hub-list">${items}</ul></div></div></main>
+<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>أدلة</h1><p>أدلة عربية محدّثة باستمرار تجمع كل ما نشرناه عن موضوع واحد في صفحة واحدة: الأخبار والشرح خطوة بخطوة في نفس المكان، وكل دليل بيتحدّث تلقائيًا كل ما ننشر جديدًا عن الموضوع.</p><ul class="hub-list">${items}</ul></div></div></main>
 ${FOOTER}
 </body>
 </html>
@@ -811,11 +815,14 @@ const today = now.toISOString().slice(0, 10);
 write('sitemap-pages.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${staticPages.map(p => `  <url><loc>${BASE}${p}</loc><lastmod>${p === '/' || p === '/news/' ? isoClean(articles[0]?.date || now) : today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 // The sitemap lists every published article that should be indexed: all live articles plus every archived
 // page with impressions in the last 28 days (owner rule, 8 Dec 2026).
-write('sitemap-articles.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${articles.filter(a => !a.noindex).map(a => `  <url><loc>${xml(url(a))}</loc><lastmod>${isoClean(a.modified || a.date)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-const recent = articles.filter(a => now - new Date(a.date) < 48 * 36e5).slice(0, 1000);
+// A URL is listed only if its page file actually exists in this build, so a deleted or failed page
+// never stays in the sitemap and turns into a 404 for Google (audit 11 Dec 2026).
+const pageExists = a => { try { return fs.existsSync(path.join(OUT, String(a.path || '').replace(/^\//, ''), 'index.html')); } catch { return false; } };
+write('sitemap-articles.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${articles.filter(a => !a.noindex && pageExists(a)).map(a => `  <url><loc>${xml(url(a))}</loc><lastmod>${isoClean(a.modified || a.date)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+const recent = articles.filter(a => pageExists(a) && now - new Date(a.date) < 48 * 36e5).slice(0, 1000);
 write('news-sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${recent.map(a => `  <url>\n    <loc>${xml(url(a))}</loc>\n    <news:news>\n      <news:publication><news:name>${xml(site.site_name)}</news:name><news:language>ar</news:language></news:publication>\n      <news:publication_date>${isoClean(a.date)}</news:publication_date>\n      <news:title>${xml(a.title)}</news:title>\n    </news:news>\n  </url>`).join('\n')}\n</urlset>\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['sitemap-pages.xml', 'sitemap-articles.xml', 'news-sitemap.xml'].map(f => `  <sitemap><loc>${BASE}/${f}</loc><lastmod>${isoClean(now)}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
-console.log(`sitemaps: ${articles.filter(a => !a.noindex).length} indexed articles in sitemap-articles (${articles.filter(a => a.noindex).length} archived pages held out), ${recent.length} in news sitemap`);
+console.log(`sitemaps: ${articles.filter(a => !a.noindex && pageExists(a)).length} indexed articles in sitemap-articles (${articles.filter(a => a.noindex).length} archived pages held out), ${recent.length} in news sitemap`);
 syncCssVersion();
 // every page carries the AdSense loader in <head> (owner request, 8 Dec 2026)
 ensureAdsenseHead('.');

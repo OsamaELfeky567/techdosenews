@@ -17,12 +17,12 @@
 <script src="/js/pwa.js?v=a1c9f30d" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=0af232c7">
+<link rel="stylesheet" href="/style.css?v=96de7362">
 <link rel="alternate" type="application/rss+xml" title="TD بالعربي - RSS Feed" href="https://td-arabi.com/rss.xml">
 <script src="/js/analytics.js" async></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4027440045681924" crossorigin="anonymous"></script>
 <script src="/js/push.js?v=5" defer></script>
-<script src="/js/announce.js?v=3" defer></script>
+
 <title>دان هويسر يوقع عقد نشر مع Smilegate لتطوير لعبة عالم مفتوح ساخرة | TD بالعربي</title>
 <meta name="description" content="دان هويسر، مؤسس Rockstar السابق، يوقع اتفاقًا مع Smilegate لنشر لعبة عالم مفتوح AAA ذات طابع ساخر، يُطوّرها Absurd Ventures ضمن مشروع Absurdaverse.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -77,6 +77,8 @@
 .td-rc{display:block;border:1px solid var(--border-light,#e5e7eb);border-radius:10px;overflow:hidden;background:var(--surface)}
 .td-rc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.td-rc span{display:block;padding:10px;font-size:.9rem;line-height:1.5;font-weight:600}
 .td-tg{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border-radius:12px;padding:22px;text-align:center;margin:24px 0}
+.td-tg>*{display:block;max-width:100%}
+.td-tg span,.td-tg b{overflow-wrap:anywhere}
 .td-tg a{display:inline-block;background:#fff;color:#1d4ed8;font-weight:800;padding:10px 26px;border-radius:8px;margin-top:8px}
 #td-progress{position:fixed;top:0;right:0;height:3px;width:0;background:var(--accent);z-index:999}
 .td-share{position:sticky;bottom:0;display:none}
@@ -86,6 +88,21 @@
 .td-source{margin:26px 0 18px;padding:16px 18px;border-radius:12px;border:1px solid var(--border-light,#e5e7eb);background:var(--surface-2,#f8fafc);font-size:.95rem;line-height:1.9}
 .td-source b{display:block;margin-bottom:6px;font-size:1rem}
 .td-source .td-ai-note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+/* the closed mobile drawer sits at right:-300px and used to make the whole page scroll sideways */
+html{overflow-x:clip}
+.td-kicker{margin:0 0 4px}
+.td-kicker a{display:inline-block;background:var(--accent);color:#fff;font-size:.78rem;font-weight:800;padding:3px 12px;border-radius:6px;text-decoration:none}
+.td-summary{margin:0 0 20px;padding:16px 18px;border-radius:12px;border:1px solid var(--border-light,#e5e7eb);background:var(--surface-2,#f8fafc)}
+.td-summary b{display:block;margin-bottom:8px;font-size:1rem;color:var(--accent);font-weight:800}
+.td-summary ul{margin:0;padding-inline-start:20px}
+.td-summary li{margin:0 0 6px;font-size:1rem;line-height:1.9}
+.td-toc{margin:0 0 20px;padding:14px 18px;border-radius:12px;border:1px solid var(--border-light,#e5e7eb)}
+.td-toc b{display:block;margin-bottom:6px;font-size:.98rem;font-weight:800}
+.td-toc ol{margin:0;padding-inline-start:20px;font-size:.95rem;line-height:2}
+.td-toc a{color:var(--text);text-decoration:none;font-weight:600}
+.td-toc a:hover{color:var(--accent)}
+.td-sticky-share{display:none}
+@media(max-width:900px){.td-sticky-share{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:90;background:var(--surface);border-top:1px solid var(--border-light,#e5e7eb);padding:8px 10px;gap:8px;box-shadow:0 -4px 16px rgba(0,0,0,.08)}.td-sticky-share a,.td-sticky-share button{flex:1;text-align:center;font-family:inherit;font-size:.85rem;font-weight:800;padding:9px 4px;border-radius:8px;border:1px solid var(--border-light,#e5e7eb);background:var(--surface);color:var(--text);text-decoration:none;cursor:pointer}.td-sticky-share a.wa{background:#25d366;border-color:#25d366;color:#fff}.td-sticky-share a[href*="t.me"]{background:#2aabee;border-color:#2aabee;color:#fff}body{padding-bottom:58px}}
 .td-quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:.8rem}
 .td-quick span{background:var(--surface-2,#eef2f7);border-radius:20px;padding:3px 12px;color:var(--muted)}
 .td-audio{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px;padding:10px 14px;border:1px solid var(--border-light,#e5e7eb);border-radius:12px;background:var(--surface-2,#f8fafc)}
@@ -113,6 +130,7 @@
 <main class="td-main">
 <article class="td-article">
 <nav aria-label="مسار التنقل" style="font-size:.85rem;color:var(--muted);margin-bottom:8px"><a href="/">الرئيسية</a> › <a href="/news/">الأخبار</a> › <a href="/category/gaming/">ألعاب</a></nav>
+<div class="td-kicker"><a href="/category/gaming/">ألعاب</a></div>
 <h1>دان هويسر يوقع عقد نشر مع شركة Smilegate لتطوير لعبة عالم مفتوح ساخرة</h1>
 
 <div class="td-meta"><a href="/author/ahmed-samir/" rel="author" style="color:inherit;font-weight:700;text-decoration:none">أحمد سمير</a><time datetime="2026-12-02T14:29:08Z">٢ ديسمبر ٢٠٢٦</time><span>ألعاب</span><span>2 دقائق قراءة</span></div>
@@ -123,16 +141,17 @@
 <span class="td-audio-time">3:07</span>
 <span class="td-audio-rates" role="group" aria-label="سرعة التشغيل" style="display:inline-flex;align-items:center;gap:2px;margin-inline-start:8px"><button type="button" class="td-rate" data-rate="1" aria-checked="true" style="border:0;background:transparent;color:inherit;font:inherit;font-size:.8rem;font-weight:700;padding:2px 6px;border-radius:8px;cursor:pointer;opacity:.6">1x</button><button type="button" class="td-rate" data-rate="1.25" aria-checked="false" style="border:0;background:transparent;color:inherit;font:inherit;font-size:.8rem;font-weight:700;padding:2px 6px;border-radius:8px;cursor:pointer;opacity:.6">1.25x</button><button type="button" class="td-rate" data-rate="1.5" aria-checked="false" style="border:0;background:transparent;color:inherit;font:inherit;font-size:.8rem;font-weight:700;padding:2px 6px;border-radius:8px;cursor:pointer;opacity:.6">1.5x</button><button type="button" class="td-rate" data-rate="2" aria-checked="false" style="border:0;background:transparent;color:inherit;font:inherit;font-size:.8rem;font-weight:700;padding:2px 6px;border-radius:8px;cursor:pointer;opacity:.6">2x</button></span></div>
 
-
+<div class="td-summary"><b>الملخص في 3 نقاط</b><ul><li>وقع مؤسس شركة Rockstar السابق دان هويسر اتفاقاً مع شركة Smilegate لنشر لعبة عالم مفتوح جديدة ذات طابع ساخرة.</li><li>المشروع يُطوَّر تحت اسم Absurd Ventures ويستهدف محبي ألعاب الساتيرا.</li><li>أعلن دان هويسر، المؤسس المشارك السابق لشركة Rockstar Games، توقيعه عقد نشر مع شركة الألعاب الكورية الجنوبية Smilegate لتطوير لعبة عالم مفتوح من فئة AAA ذات طابع ساخرة.</li></ul></div>
 <div class="td-ad-d"></div>
 <div class="td-ad-m"></div>
+<nav class="td-toc" aria-label="محتويات المقال"><b>محتويات المقال</b><ol><li><a href="#td-s1">تفاصيل الاتفاق والشركة المطورة</a></li><li><a href="#td-s2">فريق التطوير وخبراته</a></li><li><a href="#td-s3">ما هو المتوقع لاحقاً</a></li></ol></nav>
 <div class="sb-article-body"><p>أعلن دان هويسر، المؤسس المشارك السابق لشركة Rockstar Games، توقيعه عقد نشر مع شركة الألعاب الكورية الجنوبية Smilegate لتطوير لعبة عالم مفتوح من فئة AAA ذات طابع ساخرة. اللعبة لا تحمل اسمًا رسميًا حتى الآن، وتُصنَّف بأنها "satirical action adventure". يأتي هذا الإعلان بعد رحيل هويسر عن Rockstar في عام 2020.</p><p>يُعَدُّ هذا الخبر مهمًا للقراء العرب المهتمين بصناعة الألعاب، حيث أن هويسر كان العقل المدبر لسلسلة Grand Theft Auto التي حققت نجاحًا عالميًا. الانتقال إلى مشروع جديد يركز على السخرية قد يجذب اللاعبين الباحثين عن تجارب مختلفة عن الألعاب التقليدية. كما أن التعاون مع Smilegate يفتح بابًا لتقاطع ثقافات تطوير الألعاب بين الشرق والغرب.</p><div class="td-analysis"><b>قراءة تحريرية من TD بالعربي</b><p>يمثل هذا التعاون الجديد فرصة للمهتمين بألعاب العالم المفتوح لمتابعة مشاريع غير تقليدية تقدم طابعا ساخرا ومختلفا عن الأعمال المعتادة في السوق. يعكس انضمام أسماء بارزة عملت سابقا في مشاريع ضخمة خبرات تراكمية قد تهم اللاعبين الباحثين عن جودة عالية وقصص مبتكرة. مع غياب التفاصيل التفصيلية حول منصات التشغيل أو مواعيد الطرح،يبقى على المتابع الانتظار حتى الإعلانات الرسمية القادمة لتقييم ما إذا كانت هذه التجربة تستحق الاهتمام مقارنة بالبدائل المتاحة.</p></div><ul>
   <li>العقد مع Smilegate ينطوي على نشر لعبة غير مُسماة من تطوير Absurd Ventures.</li>
   <li>المشروع يُصنَّف كعالم مفتوح AAA مع طابع كوميدي وساخر.</li>
   <li>العمل يتم في استوديو Absurd Marin بقيادة بريت روبينز.</li>
   <li>يشارك في التطوير كل من مايكل أونسوورث ولازلو جونز، الذين عملوا مع هويسر في Rockstar.</li>
   <li>لا توجد نافذة إصدار محددة، ومن المتوقع الكشف عن تفاصيل أولية العام المقبل.</li>
-</ul><h2>تفاصيل الاتفاق والشركة المطورة</h2><p>تُطوِّر اللعبة تحت علامة Absurd Ventures، التي أنشأها هويسر لتجسيد ما يُسمّى "Absurdaverse"، وهو عالم متشابك يجمع بين الرسوم المتحركة والألعاب. تم عرض بعض القصص القصيرة المتحركة من هذا الكون في مهرجان Netflix Is A Joke في لوس أنجلوس. المشروع الآن في مرحلة التطوير الكامل داخل استوديو Absurd Marin.</p><div class="td-inline-rel">اقرأ أيضا: <a href="/news/dan-houser-new-open-world-game-details-c9d3i8/">استعراض تفاصيل مشروع ألعاب العالم المفتوح الجديد لدان هويسر</a></div><h2>فريق التطوير وخبراته</h2><p>يعمل هويسر كمدير إبداعي وكاتب رئيسي إلى جانب المتعاونين الدائمين مايكل أونسوورث ولازلو جونز. لازلو، المعروف بصوته في إذاعات GTA، يشارك في كتابة النصوص. فريق الاستوديو يضم خبراء من شركات مثل Sledgehammer وTelltale وNaughty Dog وRocksteady وCreative Assembly، ما يضيف خبرة واسعة إلى المشروع.</p><h2>ما هو المتوقع لاحقاً</h2><p>حتى الآن، لم تُحدَّد مواعيد إطلاق اللعبة، وتؤكد Smilegate أن أولى التفاصيل ستُكشف العام القادم. يظل المشروع في مرحلة التطوير، وتستمر الفرق في التعاون لتشكيل رؤية عالمية تجمع بين السخرية واللعب المفتوح. سيُتابع المتابعون عن كثب أي إعلانات رسمية حول تاريخ الإصدار أو محتوى اللعبة.</p><div class="td-inline-rel">قد يهمك: <a href="/news/dan-houser-new-project-american-caper-tj2u46/">مشروع دان هاوسر الجديد يسلط الضوء على توجهاته الفنية بعد مغادرة روكستار</a></div><p>بحسب تقرير لموقع IGN.</p></div>
+</ul><h2 id="td-s1">تفاصيل الاتفاق والشركة المطورة</h2><p>تُطوِّر اللعبة تحت علامة Absurd Ventures، التي أنشأها هويسر لتجسيد ما يُسمّى "Absurdaverse"، وهو عالم متشابك يجمع بين الرسوم المتحركة والألعاب. تم عرض بعض القصص القصيرة المتحركة من هذا الكون في مهرجان Netflix Is A Joke في لوس أنجلوس. المشروع الآن في مرحلة التطوير الكامل داخل استوديو Absurd Marin.</p><div class="td-inline-rel">اقرأ أيضا: <a href="/news/dan-houser-new-open-world-game-details-c9d3i8/">استعراض تفاصيل مشروع ألعاب العالم المفتوح الجديد لدان هويسر</a></div><h2 id="td-s2">فريق التطوير وخبراته</h2><p>يعمل هويسر كمدير إبداعي وكاتب رئيسي إلى جانب المتعاونين الدائمين مايكل أونسوورث ولازلو جونز. لازلو، المعروف بصوته في إذاعات GTA، يشارك في كتابة النصوص. فريق الاستوديو يضم خبراء من شركات مثل Sledgehammer وTelltale وNaughty Dog وRocksteady وCreative Assembly، ما يضيف خبرة واسعة إلى المشروع.</p><h2 id="td-s3">ما هو المتوقع لاحقاً</h2><p>حتى الآن، لم تُحدَّد مواعيد إطلاق اللعبة، وتؤكد Smilegate أن أولى التفاصيل ستُكشف العام القادم. يظل المشروع في مرحلة التطوير، وتستمر الفرق في التعاون لتشكيل رؤية عالمية تجمع بين السخرية واللعب المفتوح. سيُتابع المتابعون عن كثب أي إعلانات رسمية حول تاريخ الإصدار أو محتوى اللعبة.</p><div class="td-inline-rel">قد يهمك: <a href="/news/dan-houser-new-project-american-caper-tj2u46/">مشروع دان هاوسر الجديد يسلط الضوء على توجهاته الفنية بعد مغادرة روكستار</a></div><p>بحسب تقرير لموقع IGN.</p></div>
 
 <div class="td-ad-d"></div>
 <div class="td-ad-m"></div>
@@ -144,6 +163,7 @@
 <a class="td-wa" href="https://wa.me/?text=%D8%AF%D8%A7%D9%86%20%D9%87%D9%88%D9%8A%D8%B3%D8%B1%20%D9%8A%D9%88%D9%82%D8%B9%20%D8%B9%D9%82%D8%AF%20%D9%86%D8%B4%D8%B1%20%D9%85%D8%B9%20%D8%B4%D8%B1%D9%83%D8%A9%20Smilegate%20%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D9%84%D8%B9%D8%A8%D8%A9%20%D8%B9%D8%A7%D9%84%D9%85%20%D9%85%D9%81%D8%AA%D9%88%D8%AD%20%D8%B3%D8%A7%D8%AE%D8%B1%D8%A9%20https%3A%2F%2Ftd-arabi.com%2Fnews%2Fdan-houser-smilegate-publishing-deal-puvf9v%2F" target="_blank" rel="noopener" aria-label="مشاركة المقال على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.298.347-.497.116-.198.058-.371-.058-.52-.116-.148-.66-1.59-.905-2.177-.238-.573-.48-.494-.66-.503l-.562-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.695.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>مشاركة على واتساب</a>
 <div class="td-share-alt"><span>أو عبر:</span><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftd-arabi.com%2Fnews%2Fdan-houser-smilegate-publishing-deal-puvf9v%2F" target="_blank" rel="noopener">فيسبوك</a><a href="https://t.me/share/url?url=https%3A%2F%2Ftd-arabi.com%2Fnews%2Fdan-houser-smilegate-publishing-deal-puvf9v%2F&text=%D8%AF%D8%A7%D9%86%20%D9%87%D9%88%D9%8A%D8%B3%D8%B1%20%D9%8A%D9%88%D9%82%D8%B9%20%D8%B9%D9%82%D8%AF%20%D9%86%D8%B4%D8%B1%20%D9%85%D8%B9%20%D8%B4%D8%B1%D9%83%D8%A9%20Smilegate%20%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D9%84%D8%B9%D8%A8%D8%A9%20%D8%B9%D8%A7%D9%84%D9%85%20%D9%85%D9%81%D8%AA%D9%88%D8%AD%20%D8%B3%D8%A7%D8%AE%D8%B1%D8%A9" target="_blank" rel="noopener">تيليجرام</a><a href="https://x.com/intent/post?url=https%3A%2F%2Ftd-arabi.com%2Fnews%2Fdan-houser-smilegate-publishing-deal-puvf9v%2F&text=%D8%AF%D8%A7%D9%86%20%D9%87%D9%88%D9%8A%D8%B3%D8%B1%20%D9%8A%D9%88%D9%82%D8%B9%20%D8%B9%D9%82%D8%AF%20%D9%86%D8%B4%D8%B1%20%D9%85%D8%B9%20%D8%B4%D8%B1%D9%83%D8%A9%20Smilegate%20%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D9%84%D8%B9%D8%A8%D8%A9%20%D8%B9%D8%A7%D9%84%D9%85%20%D9%85%D9%81%D8%AA%D9%88%D8%AD%20%D8%B3%D8%A7%D8%AE%D8%B1%D8%A9" target="_blank" rel="noopener">X</a><button type="button" onclick="tdCopyLink(this)" data-url="https://td-arabi.com/news/dan-houser-smilegate-publishing-deal-puvf9v/">نسخ الرابط</button></div>
 </div>
+<div class="td-sticky-share" aria-label="مشاركة المقال"><a class="wa" href="https://wa.me/?text=%D8%AF%D8%A7%D9%86%20%D9%87%D9%88%D9%8A%D8%B3%D8%B1%20%D9%8A%D9%88%D9%82%D8%B9%20%D8%B9%D9%82%D8%AF%20%D9%86%D8%B4%D8%B1%20%D9%85%D8%B9%20%D8%B4%D8%B1%D9%83%D8%A9%20Smilegate%20%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D9%84%D8%B9%D8%A8%D8%A9%20%D8%B9%D8%A7%D9%84%D9%85%20%D9%85%D9%81%D8%AA%D9%88%D8%AD%20%D8%B3%D8%A7%D8%AE%D8%B1%D8%A9%20https%3A%2F%2Ftd-arabi.com%2Fnews%2Fdan-houser-smilegate-publishing-deal-puvf9v%2F" target="_blank" rel="noopener">واتساب</a><a href="https://t.me/share/url?url=https%3A%2F%2Ftd-arabi.com%2Fnews%2Fdan-houser-smilegate-publishing-deal-puvf9v%2F&text=%D8%AF%D8%A7%D9%86%20%D9%87%D9%88%D9%8A%D8%B3%D8%B1%20%D9%8A%D9%88%D9%82%D8%B9%20%D8%B9%D9%82%D8%AF%20%D9%86%D8%B4%D8%B1%20%D9%85%D8%B9%20%D8%B4%D8%B1%D9%83%D8%A9%20Smilegate%20%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D9%84%D8%B9%D8%A8%D8%A9%20%D8%B9%D8%A7%D9%84%D9%85%20%D9%85%D9%81%D8%AA%D9%88%D8%AD%20%D8%B3%D8%A7%D8%AE%D8%B1%D8%A9" target="_blank" rel="noopener">تيليجرام</a><button type="button" onclick="tdCopyLink(this)" data-url="https://td-arabi.com/news/dan-houser-smilegate-publishing-deal-puvf9v/">نسخ الرابط</button></div>
 <div style="margin:26px 0;padding:16px 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2,#f1f5f9)"><b style="display:block;margin-bottom:8px">🛠️ أدوات مجانية قد تفيدك</b><a href="/free-tools/images-to-pdf/">تحويل الصور إلى PDF</a> · <a href="/free-tools/merge-pdf/">دمج ملفات PDF</a> · <a href="/free-tools/arabic-ocr/">استخراج النص من الصورة</a> · <a href="/free-tools/qr-generator/">مولد رمز QR</a> · <a href="/free-tools/">كل الأدوات</a></div>
 
 <h2 style="font-size:1.2rem;margin:28px 0 10px">اقرأ كمان</h2>

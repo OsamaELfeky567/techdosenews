@@ -933,13 +933,33 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
 }
 
 // ---------- layer 2: slot+15 dispatcher. Own cron trigger; dispatches only when the slot is empty ----------
-const SLOT_HOURS_UTC = [4, 9, 13]; // Cairo 06:17, 11:17, 15:17 = Riyadh 07:17, 12:17, 16:17 (Gulf-first spread, owner 11 Dec)
+// Publish slots come from data/slots.json in the repo, so the workflow and this worker can never drift apart
+// again (11 Dec: the worker dispatched 04/09/13 while the workflow only accepted 05/11/17, and two slots a day
+// were rejected as "outside the scheduled slots"). Falls back to the owner's list if the fetch fails.
+const SLOT_FALLBACK = [4, 7, 9, 11, 13, 15, 17];
+let slotCache = { at: 0, hours: SLOT_FALLBACK };
+async function slotHours() {
+  if (Date.now() - slotCache.at < 10 * 60e3) return slotCache.hours;
+  try {
+    const r = await fetch(RAWREPO + "data/slots.json?t=" + Date.now());
+    if (r.ok) {
+      const j = await r.json();
+      if (Array.isArray(j.article_slots_utc) && j.article_slots_utc.length) {
+        slotCache = { at: Date.now(), hours: j.article_slots_utc.map(Number).filter(h => h >= 0 && h < 24) };
+        return slotCache.hours;
+      }
+    }
+  } catch (e) {}
+  slotCache = { at: Date.now(), hours: slotCache.hours.length ? slotCache.hours : SLOT_FALLBACK };
+  return slotCache.hours;
+}
 async function slotDispatch(env) {
   if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
   const repo = "OsamaELfeky567/techdosenews";
   const H = { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" };
   const now = Date.now();
   const d = new Date(now);
+  const SLOT_HOURS_UTC = await slotHours();
   let slot = null;
   for (const h of SLOT_HOURS_UTC) { const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h, 17); if (t <= now && (slot === null || t > slot)) slot = t; }
   if (slot === null) slot = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - 1, 20, 17);
@@ -1139,7 +1159,7 @@ export default {
     // In a slot hour the guard is the slot dispatcher, not the run-age gate: the three slots are 4-5 h apart,
     // so the previous slot's run always looks "recent" and the old 200-minute gate swallowed the 13:17 UTC slot
     // on 11 Dec (the 11:32 run was 116 minutes old). slotDispatch checks the published index and any queued run.
-    if (SLOT_HOURS_UTC.includes(utcNow.getUTCHours()) && pastSlotMinute && cairoH >= 7 && cairoH < 23) ctx.waitUntil(slotDispatch(env).then((r) => console.log('slot dispatch (in-slot):', JSON.stringify(r))).catch((e) => console.log('slot dispatch failed:', e.message)));
+    if (await slotHours().then(hs => hs.includes(utcNow.getUTCHours())) && pastSlotMinute && cairoH >= 7 && cairoH < 23) ctx.waitUntil(slotDispatch(env).then((r) => console.log('slot dispatch (in-slot):', JSON.stringify(r))).catch((e) => console.log('slot dispatch failed:', e.message)));
     if (cairoH >= 7 && cairoH < 24) ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 200).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     // GitHub's own scheduler cannot be relied on (Actions disruption 7 Dec 2026 left every cron dead in this
     // repo), so the workflows that only had a cron get a keeper here. Each call is gated by the age of that

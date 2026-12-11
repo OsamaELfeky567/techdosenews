@@ -950,12 +950,16 @@ ${jsonLdBest(bs)}
   let h = headPart
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(desc)}">`)
-    .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${BASE}/prices/">`)
-    .replace(/<meta property="og:title"[^>]*><meta property="og:url"[^>]*>/, `<meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${BASE}/prices/">`);
+    .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${BASE}/prices/egypt/">\n<link rel="alternate" hreflang="ar-SA" href="${BASE}/prices/">\n<link rel="alternate" hreflang="ar-EG" href="${BASE}/prices/egypt/">\n<link rel="alternate" hreflang="x-default" href="${BASE}/prices/">`)
+    .replace(/<meta property="og:title"[^>]*><meta property="og:url"[^>]*>/, `<meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${BASE}/prices/egypt/">`);
   if (!h.includes('>أسعار الموبايلات</a>')) h = h.replace('<a href="/free-tools/">أدوات</a>', '<a href="/prices/">أسعار الموبايلات</a> <a href="/free-tools/">أدوات</a>');
-  const html = h + `<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:1000px;margin:0 auto">${body}</div></div></main>\n` + footPart;
-  fs.mkdirSync('prices', { recursive: true });
-  fs.writeFileSync('prices/index.html', html);
+  // Egypt lives at /prices/egypt/ now: /prices/ is the Saudi page (owner decision 11 Dec, Gulf first).
+  // The switch is server-rendered links so each country keeps its own title, canonical and hreflang.
+  const SWITCH = `<nav class="eg-switch" aria-label="الدولة"><a href="/prices/">السعودية</a><a href="/prices/egypt/" aria-current="page">مصر</a></nav>`;
+  const SWITCH_CSS = `<style>.eg-switch{display:flex;gap:8px;margin:0 0 18px}.eg-switch a{flex:1;text-align:center;padding:12px 10px;border:1px solid #e5e7eb;border-radius:12px;font-weight:800;text-decoration:none;color:#0f172a;background:#fff}.eg-switch a[aria-current=page]{background:#0ea5e9;border-color:#0ea5e9;color:#fff}</style>`;
+  const html = h + `<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:1000px;margin:0 auto">${SWITCH_CSS}${SWITCH}${body}</div></div></main>\n` + footPart;
+  fs.mkdirSync('prices/egypt', { recursive: true });
+  fs.writeFileSync('prices/egypt/index.html', html);
   return { html, items: items.length };
 }
 

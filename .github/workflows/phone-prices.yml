@@ -28,9 +28,11 @@ jobs:
         # والخطوة دي مابتوقفش باقي المتاجر: fetchJumia هيلاقي الملف قديم ويسجّل المصدر فاشل في prices-alert
         continue-on-error: true
         run: node scripts/jumia-prices.mjs
-      - name: Egypt price table - fetch, validate, rebuild /prices/ and the home page block
+      - name: Egypt price table - fetch, validate, rebuild /prices/egypt/ and the home page block
         run: node scripts/egypt-prices.mjs --fetch --build
-      - name: Rebuild sitemaps (adds /prices/)
+      - name: Saudi price page - /prices/ is the Gulf page (runs after Egypt so the default page is never empty)
+        run: node scripts/gulf-page.mjs
+      - name: Rebuild sitemaps (adds /prices/, /prices/egypt/, /prices/saudi/)
         run: node scripts/build-site.mjs --sitemaps-only
       - name: Report rejected prices and failed sources
         if: always()
@@ -52,6 +54,7 @@ jobs:
               node tools/resolve_conflicts.mjs
               node scripts/phones.mjs --build
               node scripts/egypt-prices.mjs --build
+              node scripts/gulf-page.mjs
             fi
             git add data/phones phones compare prices index.html sitemap-pages.xml
             if git diff --cached --name-only -z | xargs -0 grep -l '^<<<<<<<' 2>/dev/null; then

@@ -18,6 +18,10 @@ const TTS_MODEL = process.env.TTS_MODEL || 'gemini-3.8-flash-tts';
 const TTS_VOICE = process.env.TTS_VOICE || 'Alnilam';
 const TEXT_MODELS = (process.env.TEXT_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash').split(',');
 const SPEED = parseFloat(process.env.BRIEF_SPEED || '1.2');
+// The only SFX in a brief (owner rule, 11 Dec 2026): one recorded whoosh at each news-to-news transition,
+// peak -13 dBFS, mixed at unity because the asset is already normalised to that level.
+const WHOOSH = 'assets/sfx/whoosh.wav';
+const WHOOSH_LEAD = 0.12;   // start the swish slightly before the cut so its peak lands on it
 const STYLE = 'calm and measured broadcast news anchor delivery: formal, authoritative, unhurried pace, clear articulation, natural breaths, no melodrama';
 const cairoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d);
 const today = process.env.VIDEO_DATE || cairoDate();
@@ -345,6 +349,10 @@ fs.writeFileSync(list, stills.map(([p, t]) => `file '${p}'\nduration ${t.toFixed
 const silent = path.join(work, 'silent.mp4');
 const totalDur = stills.reduce((a, [, t]) => a + t, 0);
 ff(['-f', 'concat', '-safe', '0', '-i', list, '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-t', totalDur.toFixed(3), silent]);
+// news-to-news boundaries: the start of every story card after the first
+const whooshTimes = [];
+if (fs.existsSync(WHOOSH)) { let t = STING_D; for (let i = 0; i < scenes.length; i++) { if (i > 0) whooshTimes.push(Math.max(0, t - WHOOSH_LEAD)); t += clips[i + 1][1]; } }
+console.error('whoosh', whooshTimes.map(x => x.toFixed(2)).join(',') || 'none');
 const alist = path.join(work, 'alist.txt'); const alines = [];
 for (let i = 0; i < clips.length; i++) {
   const [seg, d] = clips[i];
@@ -368,12 +376,22 @@ const outMp4 = path.join(dir, 'news.mp4');
 const vf = `[0:v]fade=t=in:d=0.3,fade=t=out:st=${(vt - 0.5).toFixed(2)}:d=0.5[v]`;
 const af = [`[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=0:${vt.toFixed(2)}[vox]`];
 const mixIn = ['-i', silent, '-i', voice];
+const mixLabels = ['[vox]'];
+let nextIn = 2;
 if (hasMusic) {
   mixIn.push('-stream_loop', '-1', '-i', mus, '-i', mus);
   af.push(`[2:a]volume=${BED_VOL},afade=t=in:st=0:d=1.4,afade=t=out:st=${Math.max(0, vt - 1.8).toFixed(2)}:d=1.8,atrim=0:${vt.toFixed(2)}[bed]`);
   af.push(`[3:a]atrim=0:${STING_D.toFixed(2)},volume=0.9,afade=t=out:st=${(STING_D - 0.6).toFixed(2)}:d=0.6[sting]`);
-  af.push('[vox][bed][sting]amix=inputs=3:duration=first:normalize=0[a]');
-} else af.push('[vox]anull[a]');
+  mixLabels.push('[bed]', '[sting]');
+  nextIn = 4;
+}
+whooshTimes.forEach((t, j) => {
+  mixIn.push('-i', WHOOSH);
+  af.push(`[${nextIn}:a]adelay=${Math.round(t * 1000)}|${Math.round(t * 1000)}[wh${j}]`);
+  mixLabels.push(`[wh${j}]`);
+  nextIn++;
+});
+af.push(`${mixLabels.join('')}amix=inputs=${mixLabels.length}:duration=first:normalize=0[a]`);
 ff([...mixIn, '-filter_complex', [vf, ...af].join(';'),
   '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p',
   '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', vt.toFixed(2), outMp4]);

@@ -630,6 +630,21 @@ async function main() {
         const words = res.errors.map(e => (String(e).match(/thin body (\d+)w/) || [])[1]).filter(Boolean).map(Number);
         m.unshift({ at: res.at, status, words_tried: words, sources_tried: res.tried || [], reasons: res.errors.slice(0, 8).map(e => String(e).slice(0, 200)) });
         wj(p, m.slice(0, 300));
+        // An empty slot is the last resort (owner 11 Dec): keep every one in its own log with the exact
+        // slot, the candidate count and why each candidate was rejected, so it is reported even if a later
+        // run fills the day.
+        try {
+          const ep = 'data/seo/empty-slots.json';
+          const em = rj(ep, []);
+          const slotH = SLOT_HOURS_UTC.filter(h => h <= new Date().getUTCHours()).pop();
+          em.unshift({
+            at: res.at, slot_utc: slotH !== undefined ? String(slotH).padStart(2, '0') + ':17Z' : null,
+            status, candidates: res.candidates || 0, tried: (res.tried || []).length,
+            rejected: (res.rejected || []).slice(0, 15),
+            errors: res.errors.slice(0, 8).map(e => String(e).slice(0, 200)),
+          });
+          wj(ep, em.slice(0, 200));
+        } catch (e) { log('empty-slot log failed', e.message); }
       } catch (e) { log('trial log failed', e.message); }
     }
     log('RESULT', status, res.published?.title || '', res.errors.join(' | '));
@@ -760,7 +775,7 @@ async function main() {
   // Owner rule (11 Dec): a failed candidate never leaves the slot empty - move to the next one in the same
   // run and keep going until something publishes or the list is spent. Every rejection is recorded with its
   // reason so the slot report can say how many were tried and why they failed.
-  const MAX_TRY = +(E.MAX_TRY || 12);
+  const MAX_TRY = +(E.MAX_TRY || uniq.length);   // no fixed cap: the time budget is the only stop
   const reject = (c, reason) => { (res.rejected = res.rejected || []).push({ title: String(c.title || '').slice(0, 90), source: c.sourceName || '', reason }); log('  rejected:', reason); };
   res.candidates = uniq.length;
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));

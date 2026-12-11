@@ -247,6 +247,18 @@ async function handleFbPost(env, req) {
   return json({ ok: true, post_id: j.id, type: "link" });
 }
 
+// ---- Daily page carousel (17:30 Cairo). GitHub's scheduler cannot be trusted in this repo, so the worker
+// owns the slot: a dedicated cron fires at 17:30 Cairo in both DST seasons and this window retries every
+// tick until 18:30 if meta.json is not live yet. The fbcar:<date> key is the single source of truth, so a
+// second attempt can never double-post.
+async function fbCarouselCron(env, strict) {
+  const { date, min } = cairoNow();
+  if (min < 17 * 60 + 30 || min > 18 * 60 + 30) return { skipped: "outside 17:30-18:30 Cairo window", cairo_min: min };
+  if (await env.SUBS.get("fbcar:" + date)) return { skipped: "already posted", date };
+  const r = await handleFbCarousel(env, new Request("https://td-arabi.com/fbcarousel", { method: "POST", body: JSON.stringify({ date }) }));
+  const out = await r.json().catch(() => ({ ok: false, error: "unreadable worker response" }));
+  return Object.assign({ date, cairo_min: min, strict: !!strict }, out);
+}
 // ---- Facebook multi-image daily post (page "format" posts, e.g. the 7-tools carousel) ----
 // Built by .github/workflows/fb-tools-post.yml; images and meta.json live at SITE/carousel/fb-<date>/.
 async function handleFbCarousel(env, req) {
@@ -1104,6 +1116,10 @@ export default {
   },
   async scheduled(event, env, ctx) {
     const cron = (event && event.cron) || "";
+    if (cron === "30 14,15 * * *") {
+      ctx.waitUntil(fbCarouselCron(env, true).then((r) => console.log('fb carousel cron:', JSON.stringify(r))).catch((e) => console.log('fb carousel cron failed:', e.message)));
+      return;
+    }
     if (cron === "32 5,11,17 * * *") {
       ctx.waitUntil(slotDispatch(env).then((r) => console.log('slot dispatch:', JSON.stringify(r))).catch((e) => console.log('slot dispatch failed:', e.message)));
       return;
@@ -1112,6 +1128,7 @@ export default {
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));
     ctx.waitUntil(tgDigestCron(env).then((r) => console.log('tg digest cron:', JSON.stringify(r))).catch((e) => console.log('tg digest cron failed:', e.message)));
+    ctx.waitUntil(fbCarouselCron(env, false).then((r) => { if (!r.skipped) console.log('fb carousel retry:', JSON.stringify(r)); }).catch((e) => console.log('fb carousel retry failed:', e.message)));
     // self-dispatch only covers a MISSED scheduled run: the article workflow runs three times a day
     // (07:17 / 13:17 / 19:17 Cairo), so the net only acts inside a slot hour and nothing is dispatched overnight.
     const cairoH = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date());

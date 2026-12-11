@@ -37,7 +37,6 @@
 <link rel="stylesheet" href="style.css?v=ux1a2b3c">
 <script src="/js/analytics.js" async></script>
 <script src="/js/push.js?v=5" defer></script>
-<script src="/js/announce.js?v=383a9778" defer></script>
 <script src="/js/pwa.js?v=a1c9f30d" defer></script>
 <link rel="alternate" type="application/rss+xml" title="TD بالعربي - RSS Feed" href="https://td-arabi.com/rss.xml">
 <!--PRICES-CSS-START--><style>
@@ -137,7 +136,8 @@
       <script src="https://www.highperformanceformat.com/e797c00bb296e776bcd5d4a7d65bddd5/invoke.js"></script> -->
     </div>
 
-    <div class="sb-content-row">
+    <div class="td-cols">
+      <div class="td-col-main">
       <section class="sb-latest" id="sbLatest">
         <div class="sb-section-header">
           <h2>آخر الأخبار</h2>
@@ -149,10 +149,22 @@
           <div class="sb-skeleton-latest"><div class="sb-skeleton sb-skeleton-latest-img"></div><div style="flex:1"><div class="sb-skeleton sb-skeleton-line" style="width:40%"></div><div class="sb-skeleton sb-skeleton-line"></div><div class="sb-skeleton sb-skeleton-line-sm"></div></div></div>
         </div>
       </section>
+<!--PRICES-HOME-START--><section class="td-prices" id="prices-home" aria-label="أسعار الموبايلات في السعودية">
+<div class="td-prices-h"><h2>أسعار الموبايلات في السعودية</h2><a class="td-prices-eg" href="/prices/egypt/">أسعار مصر ←</a></div>
+<div class="td-prices-list"><a class="td-prow" href="/prices/saudi/"><span class="nm">Infinix Hot 50i<i>256GB</i></span><b class="pr">١٢٩ <small>ريال</small></b></a><a class="td-prow" href="/prices/saudi/"><span class="nm">Xiaomi Redmi 15C<i>128GB</i></span><b class="pr">٢٣٩ <small>ريال</small></b></a><a class="td-prow" href="/prices/saudi/"><span class="nm">Samsung Galaxy A07<i>128GB</i></span><b class="pr">٢٩٩ <small>ريال</small></b></a><a class="td-prow" href="/prices/saudi/"><span class="nm">OPPO A5<i>128GB</i></span><b class="pr">٤٢٧ <small>ريال</small></b></a><a class="td-prow" href="/prices/saudi/"><span class="nm">Honor X6b<i>128GB</i></span><b class="pr">٤٤٩ <small>ريال</small></b></a><a class="td-prow" href="/prices/saudi/"><span class="nm">realme C71<i>128GB</i></span><b class="pr">٤٧٩ <small>ريال</small></b></a></div>
+<div class="td-prices-f"><a class="on" href="/compare/">مقارنة الهواتف</a><a href="/prices/saudi/">كل الأسعار ←</a></div>
+</section><!--PRICES-HOME-END-->
+        <div id="tdRails"></div>
+        <section id="tdSearchResults" style="display:none">
+          <div class="sb-section-header"><h2>نتائج البحث <span id="sbSearchCount" class="sb-search-count"></span></h2></div>
+          <div class="sb-grid" id="sbGrid" aria-live="polite"></div>
+          <div id="sbLoadMoreContainer" style="text-align:center;margin:var(--spacing-lg,24px) 0"></div>
+        </section>
+      </div>
+      <aside class="td-col-side">
       <section class="sb-trending" id="sbTrending">
         <div class="sb-section-header">
-          <h2>الأكثر رواجًا</h2>
-          <a href="index.html#all" class="sb-view-all">عرض الكل</a>
+          <h2>الأكثر قراءة</h2>
         </div>
         <div class="sb-trending-list" id="sbTrendingList"></div>
         <div id="sbTrendingSkeleton" style="display:none">
@@ -161,105 +173,29 @@
           <div class="sb-skeleton-trending"><div class="sb-skeleton sb-skeleton-trending-num"></div><div style="flex:1"><div class="sb-skeleton sb-skeleton-line" style="width:70%"></div><div class="sb-skeleton sb-skeleton-line-sm" style="width:40%"></div></div></div>
         </div>
       </section>
-    </div>
 
-    <!--PRICES-HOME-START--><section class="eg-home" id="prices-home" aria-label="أسعار الموبايلات في مصر — الأكثر مبيعًا">
-<div class="eg-home-h"><div><h2>أسعار الموبايلات في مصر — الأكثر مبيعًا</h2><span>أكتر الموبايلات مبيعًا في مصر دلوقتي وأسعارها · محدّثة ١١ ديسمبر ٢٠٢٦ · ٤٠ موديل</span></div><a href="/compare/" style="margin-inline-end:12px">⚖️ مقارنات الهواتف</a><a href="/prices/">كل الأسعار ←</a></div>
-<div class="eg-hl"><a class="eg-hr" href="/compare/oppo-reno-15-5g-vs-honor-600-5g/"><span class="eg-hn">هونر 600 5G<i>256GB · متوسط ٣٣,٢٣٠ جنيه · ⚖️ قارن</i></span><b class="eg-hp">٢٩,٦١٠ <small>جنيه</small></b></a><a class="eg-hr" href="/compare/galaxy-a17-vs-oppo-a6x/"><span class="eg-hn">سامسونج جالاكسي A17 5G<i>256GB · متوسط ٢٠,٩٢٥ جنيه · ⚖️ قارن</i></span><b class="eg-hp">١٨,٠٠٠ <small>جنيه</small></b></a><a class="eg-hr" href="/compare/galaxy-a37-5g-vs-oppo-reno-15f-5g/"><span class="eg-hn">سامسونج جالاكسي A37 5G<i>256GB · متوسط ٢٩,٩١٩ جنيه · ⚖️ قارن</i></span><b class="eg-hp">٢٤,٠٢٢ <small>جنيه</small></b></a><a class="eg-hr" href="/compare/galaxy-a17-vs-oppo-a6x/"><span class="eg-hn">سامسونج جالاكسي A17<i>128GB · متوسط ١٢,٨٢١ جنيه · ⚖️ قارن</i></span><b class="eg-hp">١١,٤٢٠ <small>جنيه</small></b></a><a class="eg-hr" href="/compare/galaxy-a37-5g-vs-oppo-reno-15f-5g/"><span class="eg-hn">أوبو رينو 15F 5G<i>256GB · متوسط ٣١,٩٦٠ جنيه · ⚖️ قارن</i></span><b class="eg-hp">٢٥,٩٦٩ <small>جنيه</small></b></a><a class="eg-hr" href="/compare/iphone-17-pro-max-vs-galaxy-s26-ultra/"><span class="eg-hn">آبل آيفون 17 برو ماكس<i>256GB · متوسط ٨٩,١٩٥ جنيه · ⚖️ قارن</i></span><b class="eg-hp">٦٩,٩٩٠ <small>جنيه</small></b></a></div>
-</section><!--PRICES-HOME-END-->
-<section class="sb-follow" aria-labelledby="sbFollowTitle">
-      <div class="sb-follow-txt">
-        <h2 id="sbFollowTitle">تابع TD بالعربي</h2>
-        <p>أهم أخبار التقنية والذكاء الاصطناعي تصلك أولًا على منصاتنا.</p>
-      </div>
-      <div class="sb-follow-icons" role="group" aria-label="منصاتنا">
-        <a class="sb-telegram-btn" href="https://t.me/+VZ3FKkl2rIUxODFk" target="_blank" rel="noopener" aria-label="تيليجرام" title="تيليجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
-        <a href="https://www.facebook.com/tdarabi" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-        <a href="https://www.instagram.com/td_arabi/" target="_blank" rel="noopener" aria-label="إنستجرام" title="إنستجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg></a>
-        <a href="https://x.com/td_arabi" target="_blank" rel="noopener" aria-label="إكس" title="إكس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-      </div>
-      <a class="sb-follow-cta sb-telegram-btn" href="https://t.me/+VZ3FKkl2rIUxODFk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>انضم إلى قناة تيليجرام</span></a>
-    </section>
-
-    
-<section class="tb-sec" aria-label="أدوات مجانية على تيليجرام">
-      <div class="tb-head"><h2>🤖 أدوات مجانية على تيليجرام</h2><p>أدوات TD بالعربي متاحة كبوتات على تيليجرام: مجانًا، بدون برامج وبدون تسجيل. اشترك في القناة مرة واحدة وابدأ.</p></div>
-      <div class="tb-grid"><a class="tb-card" href="https://t.me/TDArabi_ImgToPDF_Bot" target="_blank" rel="noopener"><img src="/img/tb/img2pdf.jpg" alt="" loading="lazy" width="700" height="440"><b>صور إلى PDF، ودمج وتقسيم ملفات PDF، ومولد QR داخل البوت نفسه</b></a><a class="tb-card" href="https://t.me/TDArabi_OCR_Bot" target="_blank" rel="noopener"><img src="/img/tb/ocr.jpg" alt="" loading="lazy" width="700" height="440"><b>استخراج النص العربي من الصور (OCR) ونسخه في ثانية</b></a><a class="tb-card tb-ch" href="https://t.me/TDArabi_News" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#229ED9,#1a6fa0)"><b>📣 قناة TD بالعربي: كل الأخبار والأدوات الجديدة — انضم مجانًا</b></a></div>
-      <a class="tb-more" href="/free-tools/">كل الأدوات المجانية على الموقع ←</a> <small class="tb-credit">الصور: Pexels</small>
-    </section>
-<section class="sb-hslider" aria-label="مميزات الموقع">
-      <div class="sb-hs-head">
-        <h2>مميزات الموقع</h2>
-        <div class="sb-hs-nav">
-          <button type="button" class="sb-hs-arrow" data-dir="prev" aria-label="السابق">&#8250;</button>
-          <button type="button" class="sb-hs-arrow" data-dir="next" aria-label="التالي">&#8249;</button>
+        <div class="td-tg">
+          <span class="td-tg-ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="#fff" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>
+          <div><h3>قناة TD بالعربي</h3><p>كل خبر أول ما ينزل، على تيليجرام</p></div>
+          <a href="https://t.me/+VZ3FKkl2rIUxODFk" target="_blank" rel="noopener">انضم</a>
         </div>
-      </div>
-      <div class="sb-hs-track" id="sbHsTrack" tabindex="0" aria-label="كروت المميزات، اسحب أو استخدم الأسهم">
-        <a class="sb-hs-card" href="/phones/"><span class="sb-hs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><b>أحدث أسعار الموبايلات</b><span class="sb-hs-desc">أسعار ومواصفات الهواتف في مصر والسعودية والإمارات</span></a>
-        <a class="sb-hs-card" href="/reviews/"><span class="sb-hs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span><b>المراجعات والتجارب</b><span class="sb-hs-desc">مراجعات عملية للأجهزة والألعاب والسماعات</span></a>
-        <a class="sb-hs-card" href="/guides/"><span class="sb-hs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><b>أدلة الشراء</b><span class="sb-hs-desc">دليل الهواتف وGTA 6 وأدوات الذكاء الاصطناعي</span></a>
-        <a class="sb-hs-card" href="/free-tools/images-to-pdf/"><span class="sb-hs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><b>صور إلى PDF</b><span class="sb-hs-desc">حوّل صورك لملف PDF واحد</span></a>
-        <a class="sb-hs-card" href="/free-tools/merge-pdf/"><span class="sb-hs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v8"/><path d="m8 6 4 4 4-4"/><rect x="3" y="14" width="18" height="8" rx="2"/></svg></span><b>دمج PDF</b><span class="sb-hs-desc">اجمع ملفات PDF في ملف واحد</span></a>
-        <a class="sb-hs-card" href="/free-tools/split-pdf/"><span class="sb-hs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v8"/><path d="m8 6 4-4 4 4"/><rect x="3" y="14" width="7" height="8" rx="2"/><rect x="14" y="14" width="7" height="8" rx="2"/></svg></span><b>فصل PDF</b><span class="sb-hs-desc">استخرج صفحات من أي ملف</span></a>
-        <a class="sb-hs-card" href="/free-tools/qr-generator/"><span class="sb-hs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3"/><path d="M14 20h6"/></svg></span><b>مولّد QR</b><span class="sb-hs-desc">رابط أو واي فاي أو واتساب</span></a>
-        <a class="sb-hs-card" href="/free-tools/arabic-ocr/"><span class="sb-hs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg></span><b>نص من صورة</b><span class="sb-hs-desc">استخرج النص العربي من أي صورة</span></a>
-        <a class="sb-hs-card" href="/free-tools/compress-image/"><span class="sb-hs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></svg></span><b>ضغط الصور</b><span class="sb-hs-desc">صغّر حجم الصورة بدون فقدان واضح</span></a>
-        <a class="sb-hs-card" href="/free-tools/remove-background/"><span class="sb-hs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><b>إزالة الخلفية</b><span class="sb-hs-desc">خلفية شفافة لأي صورة</span></a>
-      </div>
-      <div class="sb-hs-dots" id="sbHsDots" aria-hidden="true"></div>
-    </section>
-    <script>(function(){var t=document.getElementById('sbHsTrack');if(!t)return;var c=[].slice.call(t.children),d=document.getElementById('sbHsDots'),a=document.querySelectorAll('.sb-hs-arrow'),rm=matchMedia('(prefers-reduced-motion: reduce)'),i=0;
-function go(n,scroll){if(n<0)n=0;if(n>c.length-1)n=c.length-1;i=n;if(scroll!==false&&c[n])c[n].scrollIntoView({behavior:rm.matches?'auto':'smooth',inline:'start',block:'nearest'});[].forEach.call(d.children,function(x,j){x.classList.toggle('on',j===n);x.setAttribute('aria-current',j===n?'true':'false')});}
-c.forEach(function(_,n){var b=document.createElement('button');b.type='button';b.className='sb-hs-dot';b.setAttribute('aria-label','اذهب للكارت '+(n+1));b.onclick=function(){go(n)};d.appendChild(b);});
-[].forEach.call(a,function(x){x.onclick=function(){go(i+(x.getAttribute('data-dir')==='next'?1:-1))}});
-if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=c.indexOf(e.target);if(n>-1)go(n,false)}})},{root:t,threshold:.55});c.forEach(function(x){io.observe(x)})}
-t.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(i+1);e.preventDefault()}else if(e.key==='ArrowRight'){go(i-1);e.preventDefault()}});
-go(0,false);})();</script>
-
-    
-<!--REVIEWS-HOME-START--><section id="reviews" aria-label="المراجعات والتجارب">
-<div class="sb-section-header"><h2>المراجعات والتجارب</h2><a href="/reviews/" class="sb-view-all">كل المراجعات</a></div>
-<div class="eg-rev"><a href="/news/guns-of-eschaton-review-or80p1/"><b>تجربة تفصيلية للعبة الرماية الجديدة جنز أوف إيشاتون وأسلوب لعبها الفريد</b><span>تجمع لعبة جنز أوف إيشاتون بين القتال الصعب من نوع سولزلايك وألعاب التصويب من منظور الشخص ا</span></a><a href="/news/gta-6-leonida-man-chaos-gameplay-6fek9s/"><b>تجربة استثنائية لصناعة الفوضى في لعبة جي تي إيه 6 عبر سلسلة جديدة</b><span>انطلقت سلسلة جديدة تستعرض صناعة الفوضى والشغب داخل ولاية ليونيدا في لعبة جي تي إيه 6. تهدف</span></a><a href="/news/xiaomi-clip-earbuds-hands-on-nmqkji/"><b>تجربة واختبار سماعات شاومي كليب الجديدة بتصميمها الفريد وخصائصها العملية</b><span>نشر موقع التقنية تجربة عملية لسماعات شاومي كليب الجديدة التي تأتي بتصميم مشبك أذن وميكروفو</span></a></div>
-<p style="font-size:.88rem;margin:10px 0 0"><a href="/reviews/">كل المراجعات</a> · <a href="/phones/">مواصفات وأسعار الهواتف</a> · <a href="/compare/">مقارنات مباشرة</a> · <a href="/guides/">الأدلة</a></p>
-</section><!--REVIEWS-HOME-END-->
-
-<div class="ad-container ad-leaderboard ad-desktop-only">
-      <div class="sb-ad-label">إعلان</div>
-      <!--ADPAUSED <script>atOptions={'key':'dc29c63238688f937f7bb9cfb4bf3962','format':'iframe','height':90,'width':728,'params':{}};</script>
-      <script src="https://www.highperformanceformat.com/dc29c63238688f937f7bb9cfb4bf3962/invoke.js"></script> -->
-    </div>
-    <div class="ad-container ad-desktop-only" id="ad-home-mid">
-      <div class="sb-ad-label">إعلان</div>
-      <!--ADPAUSED <script>atOptions={'key':'8650abbaa1fd85a5ced9afc2f1f57777','format':'iframe','height':250,'width':300,'params':{}};</script>
-      <script src="https://www.highperformanceformat.com/8650abbaa1fd85a5ced9afc2f1f57777/invoke.js"></script> -->
-    </div>
-
-    <div class="sb-content-row sb-content-row-reverse">
-            <div class="sb-content-main">
+        <section class="td-side-card td-tools">
+          <div class="sb-section-header"><h2>أدوات مجانية</h2></div>
+          <div class="td-tools-list">
+            <a href="https://t.me/TDArabi_ImgToPDF_Bot" target="_blank" rel="noopener">صور إلى PDF، ودمج وتقسيم</a>
+            <a href="https://t.me/TDArabi_QRBot" target="_blank" rel="noopener">مولّد QR</a>
+            <a href="/free-tools/arabic-ocr/">استخراج النص العربي (OCR)</a>
+            <a href="/free-tools/">كل الأدوات المجانية ←</a>
+          </div>
+        </section>
         <section class="sb-section">
           <div class="sb-section-header">
             <h2>تصفّح حسب الوسوم</h2>
           </div>
           <div class="sb-tag-cloud" id="sbTagCloud"></div>
         </section>
-
-        <section class="sb-section">
-          <div class="sb-section-header">
-            <h2>جميع المقالات <span id="sbSearchCount" class="sb-search-count"></span></h2>
-          </div>
-          <div class="sb-grid" id="sbGrid" aria-live="polite"></div>
-          <div id="sbGridSkeleton" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--spacing-lg,24px)">
-            <div class="sb-skeleton sb-skeleton-card"><div class="sb-skeleton sb-skeleton-card-img"></div><div class="sb-skeleton-card-body"><div class="sb-skeleton sb-skeleton-tag"></div><div class="sb-skeleton sb-skeleton-line-lg"></div><div class="sb-skeleton sb-skeleton-line"></div><div class="sb-skeleton sb-skeleton-line" style="width:80%"></div><div class="sb-skeleton sb-skeleton-line-sm" style="margin-top:16px"></div></div></div>
-            <div class="sb-skeleton sb-skeleton-card"><div class="sb-skeleton sb-skeleton-card-img"></div><div class="sb-skeleton-card-body"><div class="sb-skeleton sb-skeleton-tag"></div><div class="sb-skeleton sb-skeleton-line-lg"></div><div class="sb-skeleton sb-skeleton-line"></div><div class="sb-skeleton sb-skeleton-line" style="width:80%"></div><div class="sb-skeleton sb-skeleton-line-sm" style="margin-top:16px"></div></div></div>
-            <div class="sb-skeleton sb-skeleton-card"><div class="sb-skeleton sb-skeleton-card-img"></div><div class="sb-skeleton-card-body"><div class="sb-skeleton sb-skeleton-tag"></div><div class="sb-skeleton sb-skeleton-line-lg"></div><div class="sb-skeleton sb-skeleton-line"></div><div class="sb-skeleton sb-skeleton-line" style="width:80%"></div><div class="sb-skeleton sb-skeleton-line-sm" style="margin-top:16px"></div></div></div>
-          </div>
-          <div id="sbLoadMoreContainer" style="text-align:center;margin:var(--spacing-lg,24px) 0"></div>
-        </section>
-      </div>
+      </aside>
     </div>
-
-
     <div class="ad-container ad-leaderboard ad-desktop-only">
       <div class="sb-ad-label">إعلان</div>
       <!--ADPAUSED <script>atOptions={'key':'dc29c63238688f937f7bb9cfb4bf3962','format':'iframe','height':90,'width':728,'params':{}};</script>

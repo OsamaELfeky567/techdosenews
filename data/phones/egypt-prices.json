@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-11",
- "generated_at": "2026-12-11T15:26:54.427Z",
- "count": 1128,
+ "generated_at": "2026-12-11T21:03:43.942Z",
+ "count": 1124,
  "brands": 18,
  "stores": [
   "dream2000",
@@ -20,13 +20,13 @@
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 133,
+   "rows": 131,
    "held": 0
   },
   {
    "id": "miamicenter",
    "ok": true,
-   "rows": 302,
+   "rows": 301,
    "held": 1
   },
   {
@@ -56,7 +56,7 @@
   {
    "id": "ehabgroup",
    "ok": true,
-   "rows": 72,
+   "rows": 71,
    "held": 0
   },
   {
@@ -97,19 +97,6 @@
    "url": "https://ennap.com/products/apple-iphone-13",
    "date": "2026-12-11",
    "cond": "new"
-  },
-  {
-   "key": "ehabgroup|apple|آبل آيفون 13 128G 86% TAX||",
-   "store": "ehabgroup",
-   "brand": "apple",
-   "name_ar": "آبل آيفون 13 128G 86%",
-   "name_en": "Apple iPhone 13 128G",
-   "ram": null,
-   "storage": null,
-   "price": 17666,
-   "url": "https://www.ehabgroup.com/shop/iphone-13-128g-blue-86-tax/",
-   "date": "2026-12-11",
-   "cond": "used"
   },
   {
    "key": "elhashimstore|apple|آبل آيفون 13 RAM 5G TAX|4|128",
@@ -498,19 +485,6 @@
    "storage": 256,
    "price": 78000,
    "url": "https://miamicenters.com/product/iphone-16-plus-256gb-pink/",
-   "date": "2026-12-11",
-   "cond": "new"
-  },
-  {
-   "key": "miamicenter|apple|آبل آيفون 16 بلس||256",
-   "store": "miamicenter",
-   "brand": "apple",
-   "name_ar": "آبل آيفون 16 بلس",
-   "name_en": "Apple iPhone 16 Plus",
-   "ram": null,
-   "storage": 256,
-   "price": 78000,
-   "url": "https://miamicenters.com/product/iphone-16-plus-256gb-2/",
    "date": "2026-12-11",
    "cond": "new"
   },
@@ -2381,7 +2355,7 @@
    "name_en": "Samsung Galaxy A07 4G",
    "ram": 6,
    "storage": 128,
-   "price": 12000,
+   "price": 11900,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a07-6gb-128gb/",
    "date": "2026-12-11",
    "cond": "new"
@@ -3772,7 +3746,7 @@
    "name_en": "Samsung Galaxy A37 5G Plus 5000mAh 12",
    "ram": 8,
    "storage": 256,
-   "price": 23700,
+   "price": 23200,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a37-5g-8gb-ram-256gb-storage-super-amoled-120hz-50mp-camera-5000mah-12-month-local-warranty/",
    "date": "2026-12-11",
    "cond": "new"
@@ -4656,7 +4630,7 @@
    "name_en": "Samsung Galaxy S26 Ultra 5G",
    "ram": 12,
    "storage": null,
-   "price": 69999,
+   "price": 54999,
    "url": "https://ennap.com/products/samsung-galaxy-s26-ultra-dual-sim-5g",
    "date": "2026-12-11",
    "cond": "new"
@@ -6255,7 +6229,7 @@
    "name_en": "Xiaomi POCO C85 4G 6000mAh 33W Fast Charging",
    "ram": 8,
    "storage": 256,
-   "price": 12000,
+   "price": 12200,
    "url": "https://elavocatomobile.net/product/xiaomi-poco-c85-4g-8gb-256gb/",
    "date": "2026-12-11",
    "cond": "new"
@@ -6829,19 +6803,6 @@
    "storage": 512,
    "price": 25119,
    "url": "https://www.jumia.com.eg/redmi-note-15-pro-dual-sim-5g-12gb-512gb-glacier-blue-xiaomi-mpg3968143.html",
-   "date": "2026-12-11",
-   "cond": "new"
-  },
-  {
-   "key": "dream2000|xiaomi|شاومي ريدمي نوت 15 برو بلس 5G|12|256",
-   "store": "dream2000",
-   "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي نوت 15 برو بلس 5G",
-   "name_en": "Xiaomi Note 15 Pro Plus 5G",
-   "ram": 12,
-   "storage": 256,
-   "price": 29999,
-   "url": "https://dream2000.com/products/redmi-note-15-pro-5g",
    "date": "2026-12-11",
    "cond": "new"
   },
@@ -8114,7 +8075,7 @@
    "name_en": "OPPO Reno16 F 5G 7000mAh Lowest",
    "ram": 12,
    "storage": 256,
-   "price": 30500,
+   "price": 31000,
    "url": "https://elavocatomobile.net/product/oppo-reno16-f-5g-12gb-256gb/",
    "date": "2026-12-11",
    "cond": "new"
@@ -8310,19 +8271,6 @@
    "ram": 4,
    "storage": 128,
    "price": 13999,
-   "url": "https://dream2000.com/products/oppo-a6-4g",
-   "date": "2026-12-11",
-   "cond": "new"
-  },
-  {
-   "key": "dream2000|oppo|أوبو A6 4G|6|128",
-   "store": "dream2000",
-   "brand": "oppo",
-   "name_ar": "أوبو A6 4G",
-   "name_en": "OPPO A6 4G",
-   "ram": 6,
-   "storage": 128,
-   "price": 16390,
    "url": "https://dream2000.com/products/oppo-a6-4g",
    "date": "2026-12-11",
    "cond": "new"
@@ -8634,7 +8582,7 @@
    "name_en": "OPPO A6t 5G 12",
    "ram": 6,
    "storage": 128,
-   "price": 15550,
+   "price": 15850,
    "url": "https://elavocatomobile.net/product/oppo-a6t-5g-6gb-128gb/",
    "date": "2026-12-11",
    "cond": "new"
@@ -8935,6 +8883,19 @@
    "storage": 256,
    "price": 26950,
    "url": "https://miamicenters.com/product/oppo-a7-pro-5g-256-6gb-shiny-titanium/",
+   "date": "2026-12-11",
+   "cond": "new"
+  },
+  {
+   "key": "miamicenter|oppo|أوبو A7 برو 5G Surfing|8|256",
+   "store": "miamicenter",
+   "brand": "oppo",
+   "name_ar": "أوبو A7 برو 5G Surfing",
+   "name_en": "OPPO A7 Pro 5G Surfing",
+   "ram": 8,
+   "storage": 256,
+   "price": 29950,
+   "url": "https://miamicenters.com/product/oppo-a7-pro-5g-256-8gb-surfing-blue/",
    "date": "2026-12-11",
    "cond": "new"
   },
@@ -10417,19 +10378,6 @@
    "storage": 128,
    "price": 14934,
    "url": "https://miamicenters.com/product/honor-pad-x9a-papermatte-display-128-8gb-gray-wi-fi/",
-   "date": "2026-12-11",
-   "cond": "new"
-  },
-  {
-   "key": "miamicenter|honor|هونر PAD X9A GRAY SIM CARD G|8|128",
-   "store": "miamicenter",
-   "brand": "honor",
-   "name_ar": "هونر PAD X9A SIM CARD",
-   "name_en": "HONOR PAD X9A SIM CARD",
-   "ram": 8,
-   "storage": 128,
-   "price": 16750,
-   "url": "https://miamicenters.com/product/honor-pad-x9a-128-8gb-gray-sim-card-g/",
    "date": "2026-12-11",
    "cond": "new"
   },
@@ -12014,7 +11962,7 @@
    "name_en": "Infinix Hot 60 Pro Plus",
    "ram": 8,
    "storage": 256,
-   "price": 14200,
+   "price": 14300,
    "url": "https://elavocatomobile.net/product/infinix-hot-60-pro/",
    "date": "2026-12-11",
    "cond": "new"

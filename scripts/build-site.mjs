@@ -750,6 +750,116 @@ ${FOOTER}
 `;
 }
 
+// ---------- category pages (stage 3): header + count, tag chips, newest/most-read sort,
+// row list instead of cards, "تحميل المزيد", most-read-in-section sidebar. ----------
+// The only real readership number in the repo is Google Search Console clicks per page (28 days);
+// views in data/articles/index.json are all zero, so "الأكثر قراءة" ranks by GSC clicks.
+const READS = (() => { try { return JSON.parse(fs.readFileSync('data/seo/gsc-pages-28d.json', 'utf8')) || {}; } catch { return {}; } })();
+const readsOf = a => { const k = BASE + a.path; return Number(READS[k] || READS[k.replace(/\/$/, '')] || READS[k + '/'] || 0) || 0; };
+const hubThumb = r => {
+  const u = String(r.image || '');
+  // a card thumbnail never hotlinks a source site's photo: Pexels and our own files are fine
+  if (/^https?:\/\/(images\.)?pexels\.com\//.test(u)) return u.replace(/([?&])w=\d+/, '$1w=200').replace(/([?&])h=\d+/, '$1h=140').replace(/([?&])dpr=\d+/, '$1dpr=1');
+  if (u.startsWith(BASE + '/')) return u;
+  try { if (fs.existsSync(path.join(OUT, r.path.replace(/^\//, ''), 'og-v3.jpg'))) return BASE + r.path + 'og-v3.jpg'; } catch (e) {}
+  return BASE + '/img/og-image.png';
+};
+const CAT_MORE_JS = `<script>(function(){
+var feed=document.getElementById('tdFeed');if(!feed)return;
+var rows=[].slice.call(feed.querySelectorAll('.td-frow'));
+var more=document.getElementById('tdMore'),sortWrap=document.getElementById('tdSort'),chips=document.getElementById('tdChips'),countEl=document.getElementById('tdCatCount');
+var BATCH=12,shown=BATCH,filter=null,mode='new';
+function ago(ts){var d=Math.floor((Date.now()-ts)/1000);if(d<3600){return 'منذ '+Math.max(1,Math.floor(d/60))+' دقيقة'}if(d<86400){return 'منذ '+Math.floor(d/3600)+' ساعة'}var dd=Math.floor(d/86400);if(dd<30)return 'منذ '+dd+' يوم';return 'منذ '+Math.floor(dd/30)+' شهر'}
+rows.forEach(function(r){var t=+r.getAttribute('data-ts'),s=r.querySelector('.td-ago');if(s&&t)s.textContent=ago(t)});
+function render(){
+ var arr=rows.slice();
+ arr.sort(mode==='read'?function(a,b){return (+b.getAttribute('data-reads'))-(+a.getAttribute('data-reads'))||(+b.getAttribute('data-ts'))-(+a.getAttribute('data-ts'))}:function(a,b){return (+b.getAttribute('data-ts'))-(+a.getAttribute('data-ts'))});
+ var list=arr.filter(function(r){return !filter||('|'+r.getAttribute('data-tags')+'|').indexOf('|'+filter+'|')>-1});
+ arr.forEach(function(r){feed.appendChild(r)});
+ list.forEach(function(r,i){r.style.display=i<shown?'':'none'});
+ arr.forEach(function(r){if(list.indexOf(r)<0)r.style.display='none'});
+ var rest=list.length-shown;
+ if(more){var href=more.getAttribute('data-href')||'';
+  if(rest>0){more.hidden=false;more.setAttribute('data-nav','0');more.textContent='تحميل المزيد ('+rest+' خبر)'}
+  else if(href){more.hidden=false;more.setAttribute('data-nav','1');more.setAttribute('href',href);more.textContent='الصفحة التالية ←'}
+  else{more.hidden=true}}
+ if(countEl)countEl.textContent=filter?(list.length+' خبر في وسم '+filter):(countEl.getAttribute('data-base')||'');
+}
+if(more)more.addEventListener('click',function(e){if(more.getAttribute('data-nav')==='1')return;e.preventDefault();shown+=BATCH;render()});
+if(chips)chips.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();
+ [].forEach.call(chips.querySelectorAll('a'),function(x){x.classList.toggle('on',x===a)});
+ filter=a.getAttribute('data-tag')||null;shown=BATCH;render()});
+if(sortWrap)sortWrap.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();
+ [].forEach.call(sortWrap.querySelectorAll('a'),function(x){x.classList.toggle('on',x===a)});
+ mode=a.getAttribute('data-mode')||'new';shown=BATCH;render()});
+render();
+})();</script>`;
+
+function catPage(items, page, pages, cat, all) {
+  const root = catBase(cat), lab = catLabel(cat);
+  const pg = p => p === 1 ? root : root + 'page/' + p + '/';
+  const u = BASE + pg(page);
+  const total = all.length;
+  const lastTs = all.reduce((m, a) => Math.max(m, +new Date(a.date) || 0), 0);
+  const lastTxt = lastTs ? fmtDate(new Date(lastTs).toISOString()) : '';
+  const H1 = 'أخبار ' + lab;
+  const TT = `أخبار ${lab} بالعربي${page > 1 ? ' - صفحة ' + page : ''} | ${site.site_name}`;
+  const DD = `أحدث أخبار ${lab} بالعربية${page > 1 ? ' - صفحة ' + page : ''}: ${total} خبراً من ${site.site_name} مرتبة من الأحدث، مع الأكثر قراءة في القسم.`;
+  const tagCount = {};
+  all.forEach(a => (a.tags || []).forEach(t => {
+    const s = String(t || '').trim();
+    if (!s || s.length > 24 || BAD_TAGS.has(s) || s === lab) return;
+    tagCount[s] = (tagCount[s] || 0) + 1;
+  }));
+  const chipTags = Object.entries(tagCount).filter(([, n]) => n >= 3).sort((x, y) => y[1] - x[1]).slice(0, 6).map(([t]) => t);
+  const chips = `<div class="td-subchips" id="tdChips"><a class="on" href="${root}" data-tag="">الكل</a>${chipTags.map(t => `<a href="${root}?tag=${encodeURIComponent(t)}" data-tag="${esc(t)}">${esc(t)}</a>`).join('')}</div>`;
+  const sortBar = `<div class="td-sort" id="tdSort" role="tablist"><a class="on" href="${root}" data-mode="new" role="tab" aria-selected="true">الأحدث</a><a href="${root}?sort=read" data-mode="read" role="tab" aria-selected="false">الأكثر قراءة</a></div>`;
+  const rows = items.map(a => `<a class="td-frow" href="${a.path}" data-ts="${+new Date(a.date) || 0}" data-reads="${readsOf(a)}" data-tags="${esc((a.tags || []).join('|'))}"><img src="${esc(hubThumb(a))}" alt="" loading="lazy" width="96" height="70"><div class="td-frow-b"><h3>${esc(a.title)}</h3><p>${esc(a.excerpt || '')}</p><div class="td-frow-meta"><span class="td-frow-cat">${esc(catLabel(a.category))}</span><span class="td-ago">${fmtDate(a.date)}</span></div></div></a>`).join('');
+  const moreHref = page < pages ? pg(page + 1) : '';
+  const more = `<a class="td-more" id="tdMore" href="${moreHref || '#'}" data-href="${moreHref}"${moreHref ? '' : ' hidden'}>تحميل المزيد</a>`;
+  const nav = `<nav style="display:flex;gap:14px;margin-top:20px">${page > 1 ? `<a href="${pg(page - 1)}">الصفحة السابقة</a>` : ''}${page < pages ? `<a href="${pg(page + 1)}">الصفحة التالية</a>` : ''}</nav>`;
+  const rank = [...all].sort((x, y) => readsOf(y) - readsOf(x) || (+new Date(y.date) || 0) - (+new Date(x.date) || 0)).slice(0, 3)
+    .map((a, i) => `<a class="td-rrow" href="${a.path}"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(a.title)}</h3></a>`).join('');
+  const tg = `<div class="td-tgcard"><span class="td-tgcard-ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="#fff" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><div><h3>قناة TD بالعربي</h3><p>كل خبر أول ما ينزل، على تيليجرام</p></div><a href="https://t.me/+VZ3FKkl2rIUxODFk" target="_blank" rel="noopener">انضم</a></div>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: H1, url: u, inLanguage: 'ar', description: DD,
+    isPartOf: { '@type': 'WebSite', name: site.site_name, url: BASE },
+    mainEntity: { '@type': 'ItemList', numberOfItems: total, itemListElement: items.slice(0, 40).map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: BASE + a.path, name: a.title })) } };
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+${HEAD_COMMON}
+<title>${esc(TT)}</title>
+<meta name="description" content="${esc(DD)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${u}">
+<link rel="alternate" hreflang="ar" href="${u}">
+${AD_CSS}
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="${esc(site.site_name)}">
+<meta property="og:title" content="${esc(H1)}"><meta property="og:url" content="${u}"><meta property="og:image" content="${esc(site.logo_url)}">
+<script type="application/ld+json">${jsonLd(ld)}</script>
+</head>
+<body>
+${HEADER}
+<main class="sb-article-main"><div class="sb-container"><div style="max-width:1100px;margin:0 auto">
+<nav aria-label="مسار التنقل" style="font-size:.8rem;color:var(--muted);margin-bottom:8px"><a href="/">الرئيسية</a> › <a href="/news/">الأخبار</a> › <span>${esc(lab)}</span></nav>
+<div class="td-cat-head"><h1>${esc(H1)}</h1><p id="tdCatCount" data-base="${total} خبر · آخر تحديث ${esc(lastTxt)}">${total} خبر · آخر تحديث ${esc(lastTxt)}</p></div>
+${chips}
+${sortBar}
+${AD_HUB_TOP}
+<div class="td-cols">
+  <div class="td-col-main"><div class="td-feed" id="tdFeed">${rows}</div>${more}${nav}</div>
+  <aside class="td-col-side"><div class="td-sec"><div class="td-sec-head"><h2>الأكثر قراءة في القسم</h2></div><div class="td-rank">${rank}</div></div>${tg}</aside>
+</div>
+${AD_HUB_BOTTOM}
+</div></div></main>
+${FOOTER}
+<script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
+${CAT_MORE_JS}
+</body>
+</html>
+`;
+}
+
 function hubPage(items, page, pages, cat) {
   const root = catBase(cat), lab = cat ? catLabel(cat) : '';
   const pg = p => p === 1 ? root : root + 'page/' + p + '/';
@@ -806,7 +916,7 @@ if (!SITEMAPS_ONLY) {
   for (let p = 1; p <= pages; p++) write(p === 1 ? 'news/index.html' : `news/page/${p}/index.html`, hubPage(articles.slice((p - 1) * PER, p * PER), p, pages, ''));
   for (const c of hubCats()) {
     const items = articles.filter(a => a.category === c), cp = Math.max(1, Math.ceil(items.length / PER));
-    for (let p = 1; p <= cp; p++) write(p === 1 ? `category/${c}/index.html` : `category/${c}/page/${p}/index.html`, hubPage(items.slice((p - 1) * PER, p * PER), p, cp, c));
+    for (let p = 1; p <= cp; p++) write(p === 1 ? `category/${c}/index.html` : `category/${c}/page/${p}/index.html`, catPage(items.slice((p - 1) * PER, p * PER), p, cp, c, items));
   }
   for (const g of guides) write(`guides/${g.slug}/index.html`, guidePage(g));
   write(`author/${AUTHOR_SLUG}/index.html`, authorPage());

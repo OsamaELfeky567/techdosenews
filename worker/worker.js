@@ -235,6 +235,61 @@ async function handleFbPost(env, req) {
   return json({ ok: true, post_id: j.id, type: "link" });
 }
 
+// ---- Facebook multi-image daily post (page "format" posts, e.g. the 7-tools carousel) ----
+// Built by .github/workflows/fb-tools-post.yml; images and meta.json live at SITE/carousel/fb-<date>/.
+async function handleFbCarousel(env, req) {
+  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
+  const body = await req.json().catch(() => ({}));
+  const now = cairoNow();
+  const date = String(body.date || now.date);
+  if (date !== now.date) return json({ ok: false, error: "date is not today (Cairo)" }, 400);
+  if (now.min < 17 * 60 + 20 && body.force !== true) return json({ ok: false, error: "too early for the 17:30 slot", cairo_minutes: now.min }, 425);
+  const key = "fbcar:" + date;
+  const prev = await env.SUBS.get(key);
+  if (prev) return json({ ok: true, skipped: "already posted", post_id: prev });
+  const base = `${env.SITE}/carousel/fb-${date}/`;
+  const mr = await fetch(base + "meta.json?c=" + Date.now());
+  if (!mr.ok) return json({ ok: false, error: "meta not live", status: mr.status }, 404);
+  const meta = await mr.json().catch(() => ({}));
+  const images = (meta.images || []).slice(0, 10).map((f) => base + String(f));
+  const caption = String(meta.caption || "").slice(0, 2000);
+  if (images.length < 2) return json({ ok: false, error: "too few images" }, 422);
+  if (!caption) return json({ ok: false, error: "no caption" }, 422);
+  const record = async (o) => { await env.SUBS.put("fbcar-last", JSON.stringify(Object.assign({ date, at: new Date().toISOString() }, o)), { expirationTtl: 60 * 60 * 24 * 14 }); return json(o); };
+  // every image must be live first: a missing one would leave a half-built post
+  for (const u of images) {
+    const h = await fetch(u, { method: "HEAD" }).catch(() => ({ ok: false, status: 0 }));
+    if (!h.ok) return record({ ok: false, error: "image not live", image: u, status: h.status });
+  }
+  // 1) upload the photos unpublished, 2) one feed post carrying them all
+  const up = await Promise.all(images.map((u) => postJson(`${igG}${env.FB_PAGE_ID}/photos`, { url: u, published: "false", access_token: env.FB_PAGE_TOKEN })));
+  const ids = up.map((p) => p && p.id).filter(Boolean);
+  let postId = null, mode = "multi", feedError = null;
+  if (ids.length === images.length) {
+    const form = new URLSearchParams();
+    form.set("message", caption);
+    form.set("access_token", env.FB_PAGE_TOKEN);
+    ids.forEach((id, i) => form.set(`attached_media[${i}]`, JSON.stringify({ media_fbid: id })));
+    const r = await fetch(`${igG}${env.FB_PAGE_ID}/feed`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: form.toString() });
+    const j = await r.json().catch(() => ({}));
+    if (j.id) postId = j.id;
+    else feedError = (j.error && j.error.message) || ("HTTP " + r.status);
+  } else {
+    feedError = "upload incomplete (" + ids.length + "/" + images.length + ")";
+  }
+  if (!postId) {
+    // fallback: the cover photo plus the caption that lists the seven tools, so the slot is never missed
+    mode = "fallback";
+    const f = await postJson(`${igG}${env.FB_PAGE_ID}/photos`, { url: images[0], message: String(meta.fallback_caption || caption).slice(0, 2000), access_token: env.FB_PAGE_TOKEN });
+    if (!f.id) return record({ ok: false, error: "fallback failed", detail: (f.error && f.error.message) || "graph", feed_error: feedError });
+    postId = f.post_id || f.id;
+  }
+  let permalink = "";
+  try { permalink = (await (await fetch(`${igG}${postId}?fields=permalink_url&access_token=${env.FB_PAGE_TOKEN}`)).json()).permalink_url || ""; } catch (e) {}
+  await env.SUBS.put(key, postId, { expirationTtl: 60 * 60 * 24 * 30 });
+  return record({ ok: true, post_id: postId, permalink, images: images.length, mode, feed_error: feedError });
+}
+
 // ---- Instagram daily carousel (built by .github/workflows/carousel.yml, posted here). One per Cairo day, fixed evening slot. ----
 const cairoNow = () => {
   const f = (o) => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", ...o }).format(new Date());
@@ -1012,6 +1067,7 @@ export default {
       return handleBroadcast(env, req);
     if (req.method === "GET" && url.pathname === "/fbtest") return json(JSON.parse((await env.SUBS.get("fbtest-log")) || "[]"));
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
+    if (req.method === "POST" && url.pathname === "/fbcarousel") return handleFbCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/xpost") return handleXPost(env, req);
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/igstory") return handleIgStory(env, req);

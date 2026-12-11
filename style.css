@@ -836,6 +836,6 @@ a.sb-latest-item{color:inherit;text-decoration:none}
    max-width keeps the row inside its column. This replaces the earlier overflow-x clip band-aid. */
 /* min-width:0 alone was not enough: the column wrapper still sized itself to its content (502px inside a
    358px grid track), so it needs an explicit width:100% to pin it to the track. */
-.sb-article-main>.sb-container>*{min-width:0;width:100%}
+.sb-article-main>.sb-container>*{width:100%;max-width:100%;min-width:0}
 .sb-container>*{min-width:0}
 .td-subchips{max-width:100%}

@@ -229,6 +229,7 @@ function applyTagFilter() {
 function renderAll() {
   renderHero();
   renderHeroSecondary();
+  renderTicker();
   renderLatest();
   renderTrending();
   renderTagCloud();
@@ -287,18 +288,23 @@ function renderHero() {
 
 function renderHeroSecondary() {
   const container = document.getElementById('sbHeroSecondary');
-  if (!container || allArticles.length < 3) return;
-  const items = allArticles.slice(1, 3);
-  container.innerHTML = items.map(a => {
+  if (!container || allArticles.length < 2) return;
+  container.innerHTML = allArticles.slice(1, 4).map(a => {
     const pubDate = getPubDate(a);
-    return '<div class="sb-hero-secondary-item" tabindex="0" role="button" onclick="goto(\'' + escId(a.id) + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\'Space\'){event.preventDefault();this.click()}">' +
-      '<img src="' + resolveImage(a) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async" width="400" height="240" onerror="this.onerror=null;this.src=\'" + ENTITY_IMAGES.default + "\'">' +
-      '<div class="sb-hero-overlay">' +
-      getFreshnessBadge(pubDate) +
-      '<h2>' + esc(a.title) + '</h2>' +
-      '<div class="sb-hero-meta"><span>' + esc(a.source_name || a.source || 'TD بالعربي') + '</span><span>' + getRelativeTimeHtml(pubDate) + '</span></div>' +
-      '</div></div>';
+    const cat = Array.isArray(a.tags) && a.tags[0] ? '<span class="td-fr-cat">' + esc(a.tags[0]) + '</span>' : '';
+    return '<a class="td-feed-row" href="' + escAttr(a.path || ('article.html?id=' + escId(a.id))) + '">' +
+      '<img src="' + resolveImage(a) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async" width="92" height="68" onerror="this.onerror=null;this.src=\'' + ENTITY_IMAGES.default + '\'">' +
+      '<div class="td-fr-txt">' + cat + '<h3>' + esc(a.title) + '</h3>' +
+      '<span class="td-fr-time">' + getRelativeTimeHtml(pubDate) + '</span></div></a>';
   }).join('');
+}
+
+function renderTicker() {
+  const t = document.getElementById('tdTicker');
+  if (!t || allArticles.length === 0) return;
+  const a = allArticles[0];
+  t.innerHTML = '<b>آخر ساعة</b><a href="' + escAttr(a.path || ('article.html?id=' + escId(a.id))) + '">' + esc(a.title) + '</a>' +
+    '<small>' + getRelativeTimeHtml(getPubDate(a)) + '</small>';
 }
 
 function renderTrending() {
@@ -321,7 +327,7 @@ function renderTrending() {
 function renderLatest() {
   const list = document.getElementById('sbLatestList');
   if (!list) return;
-  const items = allArticles.slice(1, 7);
+  const items = allArticles.slice(4, 10);
   list.innerHTML = items.map(a => {
     const tagsHtml = Array.isArray(a.tags) && a.tags.length > 0
       ? '<span class="sb-latest-cat">' + esc(a.tags[0]) + '</span>'

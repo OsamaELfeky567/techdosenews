@@ -621,14 +621,15 @@ async function tgDigestCron(env) {
 }
 
 // ---- Daily Reels and Stories (built by .github/workflows/news-video.yml, stored in KV, posted to IG/FB/Telegram). ----
-// kinds: evening (21:30 Reel + Telegram), midday (12:30 Reel, Sun/Tue/Thu), am (09:00 story, not Fri), pm (16:00 story, not Sat), tease (21:35 story).
+// kinds: evening (21:30 Reel + Telegram), midday (12:30 Reel, every day except Mon/Fri), am (09:00 story, every day), pm (16:00 story, every day), tease (21:35 story).
+// Week coverage widened 11 Dec (owner): Friday morning story, Saturday afternoon story, and a light midday Reel on Wed+Sat. A slot with no fresh story renders nothing at all, so the gap stays empty rather than carrying a weak post.
 // The licensed music track lives in KV ("music-news-intro") and is only handed to the workflow with a one-day HMAC token, so it is never a public file.
 const MEDIA = {
   evening: { type: "reel", from: 21 * 60 + 30, to: 23 * 60 + 15, days: [0, 1, 2, 3, 4, 6], tg: true },
   weekly: { type: "reel", from: 21 * 60 + 30, to: 23 * 60 + 15, days: [5], tg: true },
-  midday: { type: "reel", from: 12 * 60 + 30, to: 15 * 60, days: [0, 2, 4] },
-  am: { type: "story", from: 9 * 60, to: 11 * 60 + 30, days: [0, 1, 2, 3, 4, 6] },
-  pm: { type: "story", from: 16 * 60, to: 18 * 60 + 30, days: [0, 1, 2, 3, 4, 5] },
+  midday: { type: "reel", from: 12 * 60 + 30, to: 15 * 60, days: [0, 2, 3, 4, 6] },
+  am: { type: "story", from: 9 * 60, to: 11 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6] },
+  pm: { type: "story", from: 16 * 60, to: 18 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6] },
   tease: { type: "story", from: 21 * 60 + 40, to: 23 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6], after: ["evening", "weekly"] },
 };
 const cairoDow = () => ({ Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 })[new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", weekday: "short" }).format(new Date())];

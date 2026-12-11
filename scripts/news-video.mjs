@@ -1,6 +1,7 @@
 // Daily compiled news video (9:16, ~45-60 s): 4 stories that are NOT in today's carousel, Arabic neural voice (edge-tts),
 // self-generated calm ambient pad (ffmpeg synth, no downloaded audio). Output: video/<cairo-date>/news.mp4 + meta.json
 // Kinds: evening (21:30 compiled video, 4 stories), midday (12:30 short reel, 1 story), am (09:00 story image, 3 headlines), pm (16:00 story image, 1 story).
+// If the pool is too thin the script prints ok:false and the workflow posts nothing, so an empty slot stays empty.
 // Usage: node scripts/news-video.mjs --kind evening|midday|am|pm [--out video]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -70,7 +71,10 @@ async function pickStories() {
         section: meta(h, 'article:section') || 'تقنية', pub: pub ? new Date(pub) : null });
     } catch (e) { console.error('skip', u, e.message); }
   }
-  const ok = i => i.title && i.pub && !BANNED.test(i.title + ' ' + i.desc) && !used.has(i.url);
+  // midday is a single-story Reel: it only goes out when that story carries real detail (a 60+ char
+  // description from the article's og:description). Otherwise the slot renders nothing and stays empty,
+  // which is the owner's rule: an empty gap beats a thin post (11 Dec).
+  const ok = i => i.title && i.pub && !BANNED.test(i.title + ' ' + i.desc) && !used.has(i.url) && (KIND !== 'midday' || String(i.desc || '').trim().length >= 60);
   let pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - 24 * 3600e3));
   if (pool.length < MIN) pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - 48 * 3600e3));
   pool.sort((a, b) => b.pub - a.pub);

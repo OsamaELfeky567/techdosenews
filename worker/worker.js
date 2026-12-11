@@ -4,6 +4,8 @@
 // Env vars: CHANNEL (@TDArabi_News), SITE (https://td-arabi.com), WEBHOOK_PATH
 // KV binding: SUBS (subscriber ids, post markers)
 
+import { handleFbStory } from "./fbstory.js";
+
 const TG = "https://api.telegram.org";
 const JOINS_URL = "https://td-joins.td-arabi.workers.dev/h/ibjtccmo43iv"; // join counter for the channel
 
@@ -1081,6 +1083,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/xpost") return handleXPost(env, req);
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/igstory") return handleIgStory(env, req);
+    if (req.method === "POST" && url.pathname === "/fbstory") return handleFbStory(env, req);
     if (req.method === "POST" && url.pathname === "/storydelete") return handleStoryDelete(env, req);
     if (req.method === "GET" && url.pathname === "/igcheck") return handleIgCheck(env, url);
     if (req.method === "GET" && url.pathname === "/igstorylast") return json(JSON.parse((await env.SUBS.get("igstory-last")) || "null"));

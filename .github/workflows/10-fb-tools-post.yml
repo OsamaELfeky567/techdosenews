@@ -1,0 +1,33 @@
+name: Facebook daily tools post (page)
+
+# The design step leaves 7 PNGs plus meta.json at /carousel/fb-<date>/ on the site.
+# The td-bot worker does the Graph API work (multi-image post, single-photo fallback);
+# this workflow only fires it in the 17:30 Cairo slot.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Cairo date YYYY-MM-DD (empty = today)'
+        required: false
+        default: ''
+  schedule:
+    - cron: '30 15 * * *'   # 17:30 Cairo (UTC+2)
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Post to the page
+        run: |
+          D='${{ github.event.inputs.date }}'
+          if [ -z "$D" ]; then D=$(TZ=Africa/Cairo date +%F); fi
+          echo "Cairo date: $D"
+          curl -sS -X POST https://td-bot.td-arabi.workers.dev/fbcarousel \
+            -H 'content-type: application/json' \
+            -d "{\"date\":\"$D\"}" | tee /tmp/fbcar.json
+          echo
+          grep -q '"ok":true' /tmp/fbcar.json || { echo "post did not go out"; exit 1; }

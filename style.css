@@ -721,3 +721,41 @@ a.sb-latest-item{color:inherit;text-decoration:none}
   .sb-nav a{padding:12px 16px;border-radius:999px;font-size:.95rem}
   .sb-header .sb-nav a.active{background:#fff;color:#0f1724;font-weight:700;box-shadow:none}
 }
+
+/* === UX stage 1 (2026-12-12): mobile category bar, ticker, compact hero rows === */
+.td-catbar{display:none;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:var(--header-h);z-index:90}
+.td-catbar-in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:var(--max-w);margin:0 auto;padding:0 var(--spacing-md);-webkit-mask-image:linear-gradient(to left,#000 94%,transparent 100%);mask-image:linear-gradient(to left,#000 94%,transparent 100%)}
+.td-catbar-in::-webkit-scrollbar{display:none}
+.td-catbar a{white-space:nowrap;font-size:.9rem;font-weight:700;color:var(--text-2);padding:11px 3px;border-bottom:2px solid transparent}
+.td-catbar a.on{color:var(--accent);border-bottom-color:var(--accent)}
+.td-ticker{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:7px 12px;margin:var(--spacing-md) 0 0}
+.td-ticker b{background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:6px;flex-shrink:0}
+.td-ticker a{font-size:.86rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.td-ticker small{color:var(--muted);font-size:.72rem;flex-shrink:0;margin-inline-start:auto;padding-inline-start:10px;border-inline-start:1px solid var(--border)}
+.td-hero-row{margin-top:var(--spacing-md);align-items:stretch}
+.td-hero-row .sb-hero img{height:420px}
+.td-hero-row .sb-hero{min-height:420px}
+.td-hero-row .sb-hero-secondary{gap:12px}
+.td-feed-row{display:flex;flex-direction:row-reverse;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;align-items:center;flex:1;min-height:0;transition:box-shadow var(--transition),border-color var(--transition)}
+.td-feed-row:hover{box-shadow:var(--shadow-md);border-color:var(--accent-2)}
+.td-feed-row img{width:92px;height:68px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.td-fr-txt{min-width:0;display:flex;flex-direction:column;gap:3px}
+.td-fr-cat{font-size:.7rem;font-weight:800;color:var(--accent)}
+.td-feed-row h3{font-size:.88rem;line-height:1.45;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.td-fr-time{font-size:.68rem;color:var(--muted)}
+@media(max-width:900px){
+  .td-catbar{display:block}
+  .td-hero-row{gap:12px}
+  .td-hero-row .sb-hero img{height:230px}
+  .td-hero-row .sb-hero{min-height:0}
+  .td-hero-row .sb-hero-overlay{padding:var(--spacing-md)}
+  .td-hero-row .sb-hero-overlay h2{font-size:1.15rem;line-height:1.45}
+  .td-hero-row .sb-hero-overlay p{display:none}
+  .td-feed-row img{width:86px;height:64px}
+  .td-feed-row h3{font-size:.85rem}
+}
+
+/* latest list: thumbnail on the start side, like the hero feed rows */
+.sb-latest-item{flex-direction:row-reverse;align-items:center}
+.sb-latest-item .sb-latest-info{flex:1;min-width:0}
+.sb-latest-item h4{font-size:.95rem}

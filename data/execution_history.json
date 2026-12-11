@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-11T17:32:22.924Z",
+    "status": "published",
+    "title": "تفاصيل نتائج حفل جوائز الألعاب لعام 2026 وغياب لعبة جديدة منتظرة",
+    "errors": [
+      "feed techxar: fetch failed",
+      "analysis dropped: too short (26w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-11T11:32:21.019Z",
     "status": "published",
     "title": "فوز لعبة جي تي إيه 6 بجائزة لعبة العام في حفل توزيع جوائز الألعاب",
@@ -545,15 +555,6 @@
   },
   {
     "at": "2026-12-05T15:57:07.146Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 240w < 280"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-05T15:43:05.067Z",
     "status": "no_article_passed",
     "title": "",
     "errors": [

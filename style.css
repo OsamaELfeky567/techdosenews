@@ -658,3 +658,66 @@ a.sb-latest-item{color:inherit;text-decoration:none}
 @media(max-width:768px){
   .sb-header .sb-theme-toggle svg,.sb-header .sb-search-btn svg{width:15px;height:15px}
 }
+
+/* === v5 (11 Dec 2026): header direction "B — الحديث" (segmented capsule nav) === */
+:root{--header-h:74px}
+.sb-header{background:#0f1724;border-bottom:1px solid rgba(255,255,255,.07);height:var(--header-h)}
+.sb-header .sb-container{height:var(--header-h);gap:18px}
+@media(min-width:1024px){
+  .sb-header .sb-nav{gap:2px;flex:0 1 auto;margin:0 auto;padding:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:999px}
+  .sb-header .sb-nav a{padding:7px 15px;border-radius:999px;background:none;color:#9aa6b8;font-size:.85rem;font-weight:600}
+  .sb-header .sb-nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .sb-header .sb-nav a.active{background:#fff;color:#0f1724;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+  .sb-header .sb-nav a.sb-nav-cat{display:none}
+  .sb-header .sb-soc a{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+  .sb-header .sb-theme-toggle,.sb-header .sb-search-btn{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.05)}
+}
+@media(max-width:768px){
+  :root{--header-h:62px}
+  .sb-header{height:var(--header-h)}
+  .sb-header .sb-container{height:var(--header-h)}
+  .sb-header .sb-nav a{border-radius:999px}
+  .sb-header .sb-nav a.active{background:#fff;color:#0f1724;font-weight:700;box-shadow:none}
+}
+
+/* ── theme switch (iPhone-style): track + sliding knob, on = dark mode ── */
+.sb-header .sb-theme-switch{position:relative;flex:0 0 auto;width:46px;height:26px;padding:0;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);cursor:pointer;transition:background .22s ease,border-color .22s ease}
+.sb-header .sb-theme-switch::after{content:"";position:absolute;inset:-7px;border-radius:999px}
+.sb-header .sb-theme-switch .sb-sw-knob{position:absolute;top:2px;inset-inline-start:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#0f1724;transition:inset-inline-start .22s cubic-bezier(.4,0,.2,1)}
+[data-theme=dark] .sb-header .sb-theme-switch{background:#c81e1e;border-color:#c81e1e}
+[data-theme=dark] .sb-header .sb-theme-switch .sb-sw-knob{inset-inline-start:calc(100% - 22px)}
+.sb-header .sb-theme-switch svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.sb-header .sb-theme-switch .ic-sun{display:block}
+.sb-header .sb-theme-switch .ic-moon{display:none;fill:currentColor;stroke:none}
+[data-theme=dark] .sb-header .sb-theme-switch .ic-sun{display:none}
+[data-theme=dark] .sb-header .sb-theme-switch .ic-moon{display:block}
+.sb-header .sb-theme-switch:hover{background:rgba(255,255,255,.18)}
+[data-theme=dark] .sb-header .sb-theme-switch:hover{background:#a81717}
+.sb-header .sb-theme-switch:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sb-header .sb-theme-switch:active .sb-sw-knob{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+@media(max-width:768px){
+  .sb-header .sb-theme-switch{width:42px;height:24px}
+  .sb-header .sb-theme-switch .sb-sw-knob{width:18px;height:18px}
+  [data-theme=dark] .sb-header .sb-theme-switch .sb-sw-knob{inset-inline-start:calc(100% - 20px)}
+}
+@media(max-width:400px){
+  .sb-header .sb-theme-switch{width:38px;height:22px}
+  .sb-header .sb-theme-switch .sb-sw-knob{width:16px;height:16px}
+  [data-theme=dark] .sb-header .sb-theme-switch .sb-sw-knob{inset-inline-start:calc(100% - 18px)}
+  .sb-header .sb-theme-switch svg{width:10px;height:10px}
+}
+@media(min-width:1024px) and (max-width:1200px){
+  .sb-header .sb-container{gap:12px}
+  .sb-header .sb-nav{padding:4px}
+  .sb-header .sb-nav a{padding:7px 11px;font-size:.8rem}
+  .sb-header .sb-soc a{width:30px;height:30px}
+}
+
+/* tablets 769–1023: the capsule does not fit next to the logo, so the nav stays in the drawer */
+@media(min-width:769px) and (max-width:1023px){
+  .sb-menu-btn{display:block}
+  .sb-nav{position:fixed;top:0;right:-300px;width:300px;height:100vh;background:var(--navy);flex-direction:column;padding:80px 20px 20px;transition:right .3s cubic-bezier(.4,0,.2,1);z-index:99;align-items:stretch;overflow-y:auto;gap:2px;box-shadow:-4px 0 20px rgba(0,0,0,.3);margin:0;flex:0 0 auto;border:0;border-radius:0}
+  .sb-nav.open{right:0}
+  .sb-nav a{padding:12px 16px;border-radius:999px;font-size:.95rem}
+  .sb-header .sb-nav a.active{background:#fff;color:#0f1724;font-weight:700;box-shadow:none}
+}

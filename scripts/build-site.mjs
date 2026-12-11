@@ -120,7 +120,24 @@ for (const a of articles) {
   if (!hasImpressions) archBlocked++;
 }
 if (gscPages) console.log(`gsc rule: ${archCount} archived pages, ${archCount - archBlocked - archUncovered} keep index, ${archBlocked} noindex (zero impressions in 28 days)${archUncovered ? `, ${archUncovered} outside the ${GSC_SNAPSHOT_DATE} snapshot (kept index)` : ''}`);
-const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content, 'utf8'); };
+// ---------- header nav (direction B) ----------
+const NAV = [['news','/news/','آخر الأخبار'],['guides','/guides/','أدلة'],['reviews','/reviews/','مراجعات'],['compare','/compare/','مقارنات'],['prices','/prices/','أسعار الموبايلات'],['tools','/free-tools/','أدوات'],['about','/about.html','من نحن'],['contact','/contact.html','تواصل معنا']];
+const NAV_HTML = NAV.map(([, h, l]) => `<a href="${h}">${l}</a>`).join('');
+const navSection = rel => {
+  if (rel.startsWith('guides/')) return 'guides';
+  if (rel.startsWith('reviews/')) return 'reviews';
+  if (rel.startsWith('compare/')) return 'compare';
+  if (rel.startsWith('prices/')) return 'prices';
+  if (rel.startsWith('free-tools/')) return 'tools';
+  if (rel === 'about.html' || rel.startsWith('author/') || rel === 'editorial-policy.html' || rel === 'privacy.html' || rel === 'terms.html' || rel === 'disclaimer.html') return 'about';
+  if (rel === 'contact.html') return 'contact';
+  return 'news';
+};
+const withNavActive = (rel, html) => {
+  const [, href, label] = NAV.find(x => x[0] === navSection(rel)) || NAV[0];
+  return html.replace(`<a href="${href}">${label}</a>`, `<a href="${href}" class="active">${label}</a>`);
+};
+const write = (rel, content) => { if (rel.endsWith('.html')) content = withNavActive(rel, content); const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content, 'utf8'); };
 if (OUT === '.') write('data/articles/url-map.json', JSON.stringify(urlMap));
 // light list for the home page and category pages (no article bodies), newest first
 {
@@ -180,7 +197,7 @@ if (OUT === '.') {
 const HEAD_COMMON = `<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<script>!function(){var d=document.documentElement,s=localStorage.getItem('td-theme');if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme:dark)').matches))d.setAttribute('data-theme','dark');window.tdSetTheme=function(m){if(m==='dark'){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}var b=document.getElementById('sbThemeToggle');if(b){var k=m==='dark';b.setAttribute('title',k?'الوضع النهاري':'الوضع الليلي');b.setAttribute('aria-label',k?'الوضع النهاري':'الوضع الليلي');b.setAttribute('aria-pressed',k?'true':'false')}var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',m==='dark'?'#0a0e17':'#ffffff')};window.tdToggleTheme=function(){var k=d.getAttribute('data-theme')==='dark';try{localStorage.setItem('td-theme',k?'light':'dark')}catch(e){}tdSetTheme(k?'light':'dark')};document.addEventListener('DOMContentLoaded',function(){tdSetTheme(d.getAttribute('data-theme')==='dark'?'dark':'light')})}()</script>
+<script>!function(){var d=document.documentElement,s=localStorage.getItem('td-theme');if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme:dark)').matches))d.setAttribute('data-theme','dark');window.tdSetTheme=function(m){if(m==='dark'){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}var b=document.getElementById('sbThemeToggle');if(b){var k=m==='dark';b.setAttribute('title',k?'الوضع النهاري':'الوضع الليلي');b.setAttribute('aria-label',k?'الوضع النهاري':'الوضع الليلي');b.setAttribute('aria-checked',k?'true':'false')}var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',m==='dark'?'#0a0e17':'#ffffff')};window.tdToggleTheme=function(){var k=d.getAttribute('data-theme')==='dark';try{localStorage.setItem('td-theme',k?'light':'dark')}catch(e){}tdSetTheme(k?'light':'dark')};document.addEventListener('DOMContentLoaded',function(){tdSetTheme(d.getAttribute('data-theme')==='dark'?'dark':'light')})}()</script>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -190,7 +207,7 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TD بالعربي">
-<script src="/js/pwa.js?v=2" defer></script>
+<script src="/js/pwa.js?v=a1c9f30d" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=${CSS_V}">
@@ -203,8 +220,8 @@ const SOCIAL_ICONS = `<div class="sb-soc" role="group" aria-label="تابعنا 
 const HEADER = `<header class="sb-header"><div class="sb-container">
 <button class="sb-menu-btn" aria-label="القائمة" aria-expanded="false" onclick="var n=document.querySelector('.sb-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div class="sb-logo-wrap" style="margin:0;font-size:inherit;font-weight:inherit"><a href="/" class="sb-logo" aria-label="TD بالعربي — الصفحة الرئيسية"><span class="sb-logo-mark">TD</span><span class="sb-logo-txt">بالعربي</span></a></div>
-<nav class="sb-nav" aria-label="القائمة الرئيسية"><a href="/">الرئيسية</a><a href="/news/">كل الأخبار</a><a href="/guides/">أدلة</a><a href="/reviews/">مراجعات</a><a href="/compare/">مقارنات</a><a href="/prices/">أسعار الموبايلات</a><a href="/free-tools/">أدوات</a>${Object.keys(CATS).filter(c => articles.filter(a => a.category === c).length >= 5).map(c => `<a class="sb-nav-cat" href="/category/${c}/">${esc(catLabel(c))}</a>`).join('')}<a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a></nav>
-<div class="sb-header-actions">${SOCIAL_ICONS}<button class="sb-theme-toggle" id="sbThemeToggle" type="button" onclick="tdToggleTheme()" aria-label="الوضع الليلي" title="الوضع الليلي"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.6A8.6 8.6 0 0 1 10.4 3.4a8.6 8.6 0 1 0 10.2 10.2z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg></button></div>
+<nav class="sb-nav" aria-label="القائمة الرئيسية">${NAV_HTML}</nav>
+<div class="sb-header-actions">${SOCIAL_ICONS}<button class="sb-theme-switch" id="sbThemeToggle" type="button" role="switch" aria-checked="false" onclick="tdToggleTheme()" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="sb-sw-knob"><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.6A8.6 8.6 0 0 1 10.4 3.4a8.6 8.6 0 1 0 10.2 10.2z"/></svg></span></button></div>
 </div></header>`;
 const FOOTER = `<footer class="sb-footer"><div class="sb-container">
 <div class="sb-footer-grid"><div class="sb-footer-col"><div class="sb-footer-logo">TD <span>بالعربي</span></div>
@@ -336,7 +353,7 @@ function audioPlayer(a) {
   if (!au || !au.url) return '';
   const d = Number(au.dur) || 0;
   const mm = Math.floor(d / 60), ss = String(Math.round(d % 60)).padStart(2, '0');
-  const rates = RATES.map(r => `<button type="button" class="td-rate" data-rate="${r}" aria-pressed="${r === 1 ? 'true' : 'false'}" style="border:0;background:transparent;color:inherit;font:inherit;font-size:.8rem;font-weight:700;padding:2px 6px;border-radius:8px;cursor:pointer;opacity:.6">${r}x</button>`).join('');
+  const rates = RATES.map(r => `<button type="button" class="td-rate" data-rate="${r}" aria-checked="${r === 1 ? 'true' : 'false'}" style="border:0;background:transparent;color:inherit;font:inherit;font-size:.8rem;font-weight:700;padding:2px 6px;border-radius:8px;cursor:pointer;opacity:.6">${r}x</button>`).join('');
   return `<div class="td-audio" data-src="${esc(audioSrc(au.url))}" data-dl="${esc(au.url)}" data-dur="${d}">
 <button class="td-audio-btn" type="button" aria-label="اسمع المقال بصوت قارئ"><span class="td-audio-ico" aria-hidden="true">▶</span><span class="td-audio-lab">اسمع المقال</span></button>
 <div class="td-audio-bar" role="slider" tabindex="0" aria-label="شريط التقدم في الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
@@ -362,7 +379,7 @@ btn.addEventListener('click',function(){
  else{a.pause();ico.textContent='▶';lab.textContent='متابعة الاستماع';}
 });
 bar.addEventListener('click',function(e){if(!a)return;var r=bar.getBoundingClientRect();var f=(r.right-e.clientX)/r.width;var d=a.duration||total;setPct(f);if(d){a.currentTime=Math.max(0,Math.min(d,f*d));tm.textContent=fmt(a.currentTime);}});
-function paintRate(){rateBtns.forEach(function(b){var on=parseFloat(b.dataset.rate)===rate;b.style.background=on?'rgba(29,78,216,.14)':'transparent';b.style.opacity=on?'1':'.6';b.setAttribute('aria-pressed',on?'true':'false');});}
+function paintRate(){rateBtns.forEach(function(b){var on=parseFloat(b.dataset.rate)===rate;b.style.background=on?'rgba(29,78,216,.14)':'transparent';b.style.opacity=on?'1':'.6';b.setAttribute('aria-checked',on?'true':'false');});}
 paintRate();
 rateBtns.forEach(function(b){b.addEventListener('click',function(){rate=parseFloat(b.dataset.rate)||1;try{localStorage.setItem('td-rate',String(rate));}catch(e){}paintRate();if(a)a.playbackRate=rate;});});
 bar.addEventListener('keydown',function(e){if(!a)return;var d=a.duration||total;if(!d)return;if(e.key==='ArrowLeft'){a.currentTime=Math.min(d,a.currentTime+5);}else if(e.key==='ArrowRight'){a.currentTime=Math.max(0,a.currentTime-5);}else if(e.key===' '){e.preventDefault();btn.click();}});

@@ -8,7 +8,7 @@ function syncThemeBtn() {
   const label = k ? 'الوضع النهاري' : 'الوضع الليلي';
   btn.setAttribute('aria-label', label);
   btn.setAttribute('title', label);
-  btn.setAttribute('aria-pressed', k ? 'true' : 'false');
+  btn.setAttribute('aria-checked', k ? 'true' : 'false');
 }
 function toggleTheme() {
   const html = document.documentElement;

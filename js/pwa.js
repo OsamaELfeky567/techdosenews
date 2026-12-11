@@ -14,7 +14,7 @@
     var dark = mode === 'dark';
     b.setAttribute('aria-label', dark ? 'الوضع النهاري' : 'الوضع الليلي');
     b.setAttribute('title', dark ? 'الوضع النهاري' : 'الوضع الليلي');
-    b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    b.setAttribute('aria-checked', dark ? 'true' : 'false');
   }
   function setTheme(mode) {
     if (mode === 'dark') d.setAttribute('data-theme', 'dark'); else d.removeAttribute('data-theme');
@@ -70,9 +70,10 @@
       var host = document.querySelector('.sb-header-actions') || document.querySelector('.sb-header .sb-container');
       if (host) {
         var b = document.createElement('button');
-        b.type = 'button'; b.id = 'sbThemeToggle'; b.className = 'sb-theme-toggle';
+        b.type = 'button'; b.id = 'sbThemeToggle'; b.className = 'sb-theme-switch';
+        b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', 'false');
         b.setAttribute('onclick', 'tdToggleTheme()');
-        b.innerHTML = MOON_ICON + SUN_ICON;
+        b.innerHTML = '<span class="sb-sw-knob">' + SUN_ICON + MOON_ICON + '</span>';
         host.appendChild(b);
         paintBtn(d.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
       }

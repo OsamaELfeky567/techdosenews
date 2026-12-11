@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T21:25:00+02:00",
+ "updated": "2026-12-11T21:26:21+02:00",
  "bing": {
   "clicks": 0,
   "impressions": 20,
@@ -14,7 +14,7 @@
   "indexnow_submitted_19h": "1.4K",
   "indexnow_submitted_total": "5.8K",
   "issues": [],
-  "read_at": "2026-12-10 21:24 Cairo",
+  "read_at": "2026-12-11 21:26 Cairo",
   "site_explorer": {
    "urls": 44,
    "clicks": 1,
@@ -22,7 +22,8 @@
    "window": "6 months",
    "note": "urls read live 10 Dec; clicks/impressions carried from the 9 Dec reading (chart did not render this run)"
   },
-  "recommendations": "2 top recommendations on Home: not enough inbound links from high quality domains; meta descriptions on many pages too short. Recommendations page itself still shows No pages found."
+  "recommendations": "2 top recommendations on Home: not enough inbound links from high quality domains; meta descriptions on many pages too short. Recommendations page itself still shows No pages found.",
+  "note": "Bing Webmaster session expired in the cloud browser (config-h): every /webmasters path lands on the marketing page with a Sign In button, and the sign-in popup opens blank. No Microsoft login is in the vault (only Google, osamaelfeky.fl), so tonight's Bing numbers could not be read. Last known values kept below, from 2026-12-09."
  },
  "yandex": {
   "clicks": null,
@@ -39,7 +40,7 @@
   },
   "reindex_sent_today": 0,
   "unread_notifications": 56,
-  "note": "Yandex Summary still not updating (banner: data temporarily not being updated), so clicks/SQI and the absolute Pages-in-Search count stay unavailable. Search updates to 2 Dec: 0 added, 0 removed. No site errors, 1 recommendation (2 duplicate descriptions), 56 unread. Crawl statistics last crawled 8 Dec.",
-  "read_at": "2026-12-10 21:25 Cairo"
+  "note": "Yandex Summary still not updating (banner: data temporarily not being updated). SQI not enough data. Search updates 22 Nov - 2 Dec: 0 added / 0 removed. Crawl changes last seen 8 Dec.",
+  "read_at": "2026-12-11 21:26 Cairo"
  }
 }

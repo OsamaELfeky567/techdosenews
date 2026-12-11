@@ -1,0 +1,50 @@
+name: Facebook page story (morning + evening)
+
+# One branded photo story on the TD بالعربي page in the morning and one in the evening.
+# The td-bot worker owns the Graph API call and the Cairo-time slot window, so the two cron
+# entries below cover both DST seasons and the wrong one is skipped by the worker.
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'morning or evening'
+        required: true
+        default: 'morning'
+      image_url:
+        description: 'Story image URL (1080x1920). Empty = https://td-arabi.com/story/<date>/<slot>.jpg'
+        required: false
+        default: ''
+      force:
+        description: 'force (ignore slot window and dedupe)'
+        required: false
+        default: 'false'
+  schedule:
+    - cron: '30 3,4 * * *'    # 06:30 Cairo: 03:30 UTC in summer, 04:30 UTC in winter
+    - cron: '0 18,19 * * *'   # 21:00 Cairo: 18:00 UTC in summer, 19:00 UTC in winter
+
+permissions:
+  contents: read
+
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Post the story
+        run: |
+          SLOT='${{ github.event.inputs.slot }}'
+          if [ -z "$SLOT" ]; then
+            H=$(TZ=UTC date +%H)
+            case "$H" in 03|04) SLOT=morning ;; 18|19) SLOT=evening ;; *) SLOT=morning ;; esac
+          fi
+          D=$(TZ=Africa/Cairo date +%F)
+          IMG='${{ github.event.inputs.image_url }}'
+          if [ -z "$IMG" ]; then IMG="https://td-arabi.com/story/$D/$SLOT.jpg"; fi
+          FORCE='${{ github.event.inputs.force }}'
+          if [ -z "$FORCE" ]; then FORCE=false; fi
+          echo "slot=$SLOT date=$D image=$IMG force=$FORCE"
+          curl -sS -X POST https://td-bot.td-arabi.workers.dev/fbstory \
+            -H 'content-type: application/json' \
+            -d "{\"slot\":\"$SLOT\",\"image_url\":\"$IMG\",\"force\":$FORCE}" | tee /tmp/story.json
+          echo
+          grep -q '"ok":true' /tmp/story.json || { echo "story did not go out"; exit 1; }

@@ -614,6 +614,12 @@ async function main() {
   const res = { status: 'start', dry_run: DRY_RUN, at: now.toISOString(), published: null, errors: [] };
   const finish = (status, extra = {}) => {
     Object.assign(res, { status }, extra);
+    // One line per run that answers "why did this slot publish or not": how many candidates were tried,
+    // how many were rejected and for what.
+    try {
+      const rej = res.rejected || [];
+      log('slot summary:', JSON.stringify({ status, candidates: res.candidates || 0, tried: (res.tried || []).length, rejected: rej.length, reasons: rej.slice(0, 8).map(r => r.reason) }));
+    } catch (e) {}
     wj('.run/result.json', res);
     if (!DRY_RUN) { const h = rj('data/execution_history.json', []); h.unshift({ at: res.at, status, title: res.published?.title || '', errors: res.errors.slice(0, 5), provider: res.provider || '' }); wj('data/execution_history.json', h.slice(0, 60)); }
     // trial log: every empty slot is a data point, keep the reason
@@ -749,10 +755,16 @@ async function main() {
   uniq.sort(tryOrder);
   log('try order:', uniq.slice(0, 5).map((c, i) => (i + 1) + ') ' + (c.bsRank ? 'best-seller #' + c.bsRank + ' ' : '') + Math.round(c.score) + ' ' + c.title.slice(0, 50)).join(' | '));
   // Leave room for narration and the site build: stop opening new candidates after this long.
-  const RUN_BUDGET_MS = +(E.RUN_BUDGET_MIN || 10) * 60000;
+  const RUN_BUDGET_MS = +(E.RUN_BUDGET_MIN || 18) * 60000;
   const runStart = Date.now();
+  // Owner rule (11 Dec): a failed candidate never leaves the slot empty - move to the next one in the same
+  // run and keep going until something publishes or the list is spent. Every rejection is recorded with its
+  // reason so the slot report can say how many were tried and why they failed.
+  const MAX_TRY = +(E.MAX_TRY || 12);
+  const reject = (c, reason) => { (res.rejected = res.rejected || []).push({ title: String(c.title || '').slice(0, 90), source: c.sourceName || '', reason }); log('  rejected:', reason); };
+  res.candidates = uniq.length;
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
-  for (const c of uniq.slice(0, 5)) {
+  for (const c of uniq.slice(0, MAX_TRY)) {
     if (Date.now() - runStart > RUN_BUDGET_MS) { log('time budget spent - stop trying new candidates'); res.errors.push('time budget spent after ' + (res.tried || []).length + ' candidates'); break; }
     log('try:', (c.bsRank ? 'best-seller #' + c.bsRank + ' | ' : '') + c.sourceName, '|', c.title);
     c._used = true;
@@ -777,7 +789,7 @@ async function main() {
     }
     let a = await generate(c, recentTitles.slice(0, 25), cats, res.errors);
     if (!a) { if (!E.MOCK_AI) { return finish('ai_failed'); } continue; } // all providers failed: stop the run, do not burn quota
-    if (a.is_duplicate === true || a.is_duplicate === 'true') { log('  duplicate per AI'); seenLinks.add(c.link); if (!DRY_RUN) { const pl = rj('data/published_links.json', []); pl.push(c.link); wj('data/published_links.json', pl); } continue; }
+    if (a.is_duplicate === true || a.is_duplicate === 'true') { log('  duplicate per AI'); seenLinks.add(c.link); if (!DRY_RUN) { const pl = rj('data/published_links.json', []); pl.push(c.link); wj('data/published_links.json', pl); } reject(c, 'duplicate per AI'); continue; }
     a.body = cleanBody(cleanBody(sanitize(String(a.body || ''))));
     let q = check(a, cats);
     let rounds = 0;
@@ -807,12 +819,12 @@ async function main() {
         q = check(a, cats); log('  after retry expansion: quality', q.score, q.reasons.join(','), 'words', q.words);
       }
     }
-    if (q.words < MIN_WORDS) { res.errors.push('thin body ' + q.words + 'w < ' + MIN_WORDS); log('  thin body', q.words, '<', MIN_WORDS, 'after', rounds, 'expansion round(s) - trying next candidate'); continue; }
+    if (q.words < MIN_WORDS) { res.errors.push('thin body ' + q.words + 'w < ' + MIN_WORDS); log('  thin body', q.words, '<', MIN_WORDS, 'after', rounds, 'expansion round(s) - trying next candidate'); reject(c, 'thin body ' + q.words + 'w'); continue; }
     log('  final length', q.words, 'words after', rounds, 'expansion round(s)');
-    if (q.score < MIN_SCORE) { res.errors.push('quality ' + q.score + ': ' + q.reasons.join(',')); continue; }
+    if (q.score < MIN_SCORE) { res.errors.push('quality ' + q.score + ': ' + q.reasons.join(',')); reject(c, 'quality ' + q.score + ' ' + q.reasons.join(',')); continue; }
 
     const gp = gate(a, c, index);
-    if (gp.length) { res.errors.push('gate: ' + gp.join('; ')); log('  gate rejected:', gp.join('; ')); continue; }
+    if (gp.length) { res.errors.push('gate: ' + gp.join('; ')); log('  gate rejected:', gp.join('; ')); reject(c, 'gate: ' + gp.join('; ')); continue; }
     // numbers the source never states: drop the sentence, never publish a guess
     // never let a checker bug stop publishing: a failure here logs and publishes as-is
     let fc = { cleaned: a.body, dropped: [], numbers: 0, sources: 1 };
@@ -822,7 +834,7 @@ async function main() {
       a.body = fc.cleaned;
       q = check(a, cats);
       log('  after number check:', q.words, 'words, quality', q.score);
-      if (q.words < MIN_WORDS) { res.errors.push('thin after dropping unverified numbers (' + q.words + 'w)'); log('  skipping candidate: unverified numbers left it thin'); continue; }
+      if (q.words < MIN_WORDS) { res.errors.push('thin after dropping unverified numbers (' + q.words + 'w)'); log('  skipping candidate: unverified numbers left it thin'); reject(c, 'thin after unverified numbers dropped (' + q.words + 'w)'); continue; }
     }
     if (fc.dropped.length) log('  numbers not in two sources:', fc.dropped.join(' | '), '| sources used:', fc.sources);
     const img = await pickImage(c, a);

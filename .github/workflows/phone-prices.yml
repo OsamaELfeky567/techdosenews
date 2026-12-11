@@ -30,8 +30,13 @@ jobs:
         run: node scripts/jumia-prices.mjs
       - name: Egypt price table - fetch, validate, rebuild /prices/egypt/ and the home page block
         run: node scripts/egypt-prices.mjs --fetch --build
+      - name: Saudi prices - one bounded crawl pass (40 pages, resumes from the saved cursor)
+        continue-on-error: true
+        run: node scripts/gulf-prices.mjs --fetch --attempts 40
       - name: Saudi price page - /prices/ is the Gulf page (runs after Egypt so the default page is never empty)
         run: node scripts/gulf-page.mjs
+      - name: Phone pages - rebuild with the fresh Saudi prices
+        run: node scripts/phones.mjs --build
       - name: Rebuild sitemaps (adds /prices/, /prices/egypt/, /prices/saudi/)
         run: node scripts/build-site.mjs --sitemaps-only
       - name: Report rejected prices and failed sources

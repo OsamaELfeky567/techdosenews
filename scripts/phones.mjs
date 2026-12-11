@@ -104,20 +104,37 @@ function egPrice(m, prices) {
   const b = bsFor(m);
   return b ? { currency: 'EGP', min: b.low, max: b.high, avg: b.avg, n: b.stores, date: BS.as_of, source: 'stores' } : null;
 }
+// Saudi price for a phone page: read the daily Gulf scrape (data/phones/gulf-prices.json) and match the model
+// by its English name tokens, so the Saudi row is real market data instead of an empty cell. The store name
+// never leaves this file. When several variants match, the page shows the range and the average.
+const GULF = (() => { try { return JSON.parse(fs.readFileSync('data/phones/gulf-prices.json', 'utf8')); } catch { return { items: [] }; } })();
+const normName = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const GULF_ROWS = (GULF.items || []).map(r => ({ ...r, _n: normName(r.name) })).filter(r => r.price > 100);
+function saFromGulf(m) {
+  const want = normName(m.name_en).split(' ').filter(w => w.length > 1);
+  if (want.length < 2) return null;
+  const hits = GULF_ROWS.filter(r => want.every(w => r._n.split(' ').includes(w)));
+  if (!hits.length) return null;
+  const ps = hits.map(r => r.price).sort((a, b) => a - b);
+  const sum = ps.reduce((a, b) => a + b, 0);
+  return { currency: 'SAR', min: ps[0], max: ps[ps.length - 1], avg: Math.round(sum / ps.length), n: ps.length, date: GULF.as_of, source: 'gulf-daily' };
+}
 const bsBadge = m => { const b = bsFor(m); return b ? `<p style="margin:0 0 16px;padding:12px 14px;border-radius:12px;background:#fff7ed;border-right:4px solid #f97316;font-size:.95rem">🔥 <b>الأكثر مبيعًا في مصر دلوقتي — رقم ${AR(b.rank)}</b> في ترتيب المتاجر، ومتوسط سعره ${AR(fmt(b.avg))} جنيه. <a href="/prices/">شوف جدول الأسعار كامل</a></p>` : ''; };
-const priceTable = (pr) => `<div class="pw"><table class="pt"><thead><tr><th>البلد</th><th>السعر</th></tr></thead><tbody>${['EG', 'SA', 'AE'].map(cc => `<tr><td>${CT[cc][0]}</td><td>${priceCell(pr?.[cc], cc)}</td></tr>`).join('')}</tbody></table></div>`;
+const priceTable = (pr) => `<div class="pw"><table class="pt"><thead><tr><th>البلد</th><th>السعر</th></tr></thead><tbody>${['SA', 'EG', 'AE'].map(cc => `<tr><td>${CT[cc][0]}</td><td>${priceCell(pr?.[cc], cc)}</td></tr>`).join('')}</tbody></table></div>`;
 
 function phonePage(m, prices, related) {
   const pr = prices.models[m.slug] || {};
   const eg = egPrice(m, prices);
-  const all = { ...pr, ...(eg ? { EG: eg } : {}) };
+  // the daily Gulf scrape is fresher than the stored SA spec row, so it wins when it has a match
+  const sa = saFromGulf(m) || pr.SA || null;
+  const all = { ...pr, ...(eg ? { EG: eg } : {}), ...(sa ? { SA: sa } : {}) };
   const n = m.name_ar;
-  const ranges = ['EG', 'SA', 'AE'].filter(c => all[c]).map(c => `${CT[c][0]}: ${priceCell(all[c], c).replace(/<[^>]+>/g, '')}`).join('، ');
+  const ranges = ['SA', 'EG', 'AE'].filter(c => all[c]).map(c => `${CT[c][0]}: ${priceCell(all[c], c).replace(/<[^>]+>/g, '')}`).join('، ');
   const body = `${CSS}<nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/phones/">هواتف ذكية</a> › ${esc(n)}</nav>
-<h1>سعر ومواصفات ${esc(n)} في مصر والسعودية والإمارات</h1>
+<h1>سعر ومواصفات ${esc(n)} في السعودية ومصر والإمارات</h1>
 ${bsBadge(m)}
 <p>${esc(n)} (${esc(m.name_en)}) من ${esc(m.brand)}${m.launch ? `، أُطلق في ${esc(m.launch)}` : ''}. ${ranges ? `أسعاره الحالية: ${esc(ranges)}.` : ''}</p>
-<h2>السعر في مصر والسعودية والإمارات</h2>${priceTable(all)}${NOTE(prices.as_of)}
+<h2>السعر في السعودية ومصر والإمارات</h2>${priceTable(all)}${NOTE(prices.as_of)}
 <h2>المواصفات</h2><div class="pw"><table class="pt"><tbody>${SPEC_ROWS.map(([k, l]) => `<tr><td>${l}</td><td>${esc(m.specs[k] || '—')}</td></tr>`).join('')}</tbody></table></div>
 <p class="pn">المصدر: <a href="${esc(m.specs_source)}" rel="nofollow noopener" target="_blank">${esc(m.specs_source_name)}</a>، تمت المراجعة ${ARD(m.specs_checked)}.</p>
 ${related.cmp.length ? `<h2>مقارنات</h2><ul>${related.cmp.map(c => `<li><a href="${c.path}">${esc(c.title)}</a></li>`).join('')}</ul>` : ''}

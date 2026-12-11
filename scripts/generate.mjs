@@ -55,7 +55,23 @@ const TRACKED_RX = /\bgta\s?(6|vi)\b|grand theft auto\s?(6|vi)\b|\brockstar game
 const GAMING_RX = /\b(gta|playstation|ps5|ps6|xbox|nintendo|switch 2|steam deck|steam|rockstar|esports|nvidia geforce|gpu|game pass|call of duty|fortnite|minecraft|elden ring|zelda|mario|battlefield|assassin's creed|resident evil|valve)\b|ألعاب|لعبة|بلايستيشن|إكس بوكس|نينتندو/i;
 const TRACKED_BOOST = 40;
 // Owner focus (1 Dec): phones (core), phone comparisons, EVs, AI companies/models, gaming companies, big tech. Score boosts only; quotas and quality gate unchanged.
+// topics.md is the source of topic priority (owner decision 11 Dec: the Gulf comes first, Egypt second).
+// Each table row `| boost | words |` becomes one boost rule; words are separated by Arabic or Latin commas.
+// The list below stays as the fallback, so a missing or unreadable topics.md never stops the pipeline.
+const TOPICS_MD = (() => { try { return fs.readFileSync('topics.md', 'utf8'); } catch { return ''; } })();
+const TOPIC_RULES = (() => {
+  const out = [];
+  for (const line of TOPICS_MD.split('\n')) {
+    const m = line.match(/^\|\s*(\d{1,3})\s*\|\s*([^|]+?)\s*\|\s*$/);
+    if (!m) continue;
+    const words = m[2].split(/[،,]/).map(w => w.trim()).filter(w => w.length > 1)
+      .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (words.length) out.push([new RegExp('(' + words.join('|') + ')', 'i'), +m[1]]);
+  }
+  return out;
+})();
 const FOCUS = [
+  ...TOPIC_RULES,
   [/\b(ev|evs|electric (car|vehicle|truck)s?|byd|rivian|lucid|xpeng|nio|polestar|tesla|ioniq|cybertruck|charging network|solid[- ]state battery)\b|سيارات? كهربائية|تسلا/i, 22],
   [/\b(iphone|galaxy s?\d*|galaxy (z|a)\w*|pixel|oneplus|xiaomi|oppo|vivo|honor|realme|huawei|nothing phone|smartphone|snapdragon|exynos|dimensity|a\d\d chip)\b|هاتف|آيفون|سامسونج|شاومي|هواوي/i, 12],
   [/\b(openai|anthropic|claude|gemini|chatgpt|gpt-?\d|llama|mistral|deepseek|grok|xai|copilot|sora|meta ai)\b|الذكاء الاصطناعي/i, 8],

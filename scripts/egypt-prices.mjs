@@ -711,7 +711,26 @@ const CSS = `<style>
 .eg-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 16px}
 .eg-chip{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:20px;padding:6px 14px;font-size:.92rem;font-weight:700;cursor:pointer}
 .eg-chip[aria-pressed="true"]{background:#c62828;border-color:#c62828;color:#fff}
-.eg-search{flex:1;min-width:200px;padding:9px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:1rem;font-family:inherit}
+.eg-searchrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
+.eg-searchbox{position:relative;display:block;flex:1 1 220px;min-width:0}
+.eg-searchicon{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:#94a3b8;stroke-width:2;stroke-linecap:round;pointer-events:none}
+.eg-search{width:100%;box-sizing:border-box;padding:11px 14px;padding-inline-start:42px;border:1px solid #cbd5e1;border-radius:12px;font-size:1rem;font-family:inherit;background:#fff}
+.eg-brandrow{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:0 0 10px}
+.eg-bscroll{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex:0 1 auto;min-width:0;padding:2px 0}
+.eg-bscroll::-webkit-scrollbar{display:none}
+.eg-brandrow .eg-chip{flex:0 0 auto;white-space:nowrap;font-size:.82rem;padding:6px 11px}
+.eg-brandrow .eg-extra{display:none}
+.eg-brandrow.open{flex-wrap:wrap}
+.eg-brandrow.open .eg-bscroll{flex:1 1 100%;flex-wrap:wrap;overflow:visible;order:0}
+.eg-brandrow.open .eg-more{order:-1;margin:0 0 8px}
+.eg-brandrow.open .eg-extra{display:inline-flex}
+.eg-more{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;font-family:inherit;font-weight:700;font-size:.82rem;color:#c62828;background:#fff;border:1px solid rgba(198,40,40,.5);border-radius:20px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+.eg-more svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.eg-brandrow.open .eg-more svg{transform:rotate(180deg)}
+#egRanges{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;margin:0 0 6px}
+#egRanges::-webkit-scrollbar{display:none}
+#egRanges .eg-chip{flex:0 0 auto;white-space:nowrap;font-size:.76rem;padding:4px 8px}
+.eg-unit{font-size:.68rem;color:#64748b;font-weight:600;white-space:nowrap;flex:0 0 auto}
 .eg-count{font-size:.9rem;color:#64748b}
 .eg-t{width:100%;border-collapse:collapse;font-size:.98rem}
 .eg-t thead th{background:#0b1530;color:#fff;padding:11px 10px;text-align:right;font-size:.92rem;position:sticky;top:0}
@@ -739,6 +758,9 @@ const CSS = `<style>
 }
 [data-theme=dark] .eg-chip{background:#17181d;border-color:#2a2c34;color:#ececef}
 [data-theme=dark] .eg-search{background:#17181d;border-color:#2a2c34;color:#ececef}
+[data-theme=dark] .eg-more{background:#17181d;border-color:rgba(248,113,113,.45);color:#f87171}
+[data-theme=dark] .eg-searchicon{stroke:#94a3b8}
+[data-theme=dark] .eg-unit{color:#94a3b8}
 [data-theme=dark] .eg-count,[data-theme=dark] .eg-en,[data-theme=dark] .eg-ram,[data-theme=dark] .eg-price small,[data-theme=dark] .eg-note,[data-theme=dark] .eg-t td::before{color:#94a3b8}
 [data-theme=dark] .eg-t td{border-bottom-color:#2a2c34}
 [data-theme=dark] .eg-t tbody tr:nth-child(even){background:#1a1c22}
@@ -793,9 +815,15 @@ function buildPage(data, articles) {
     if (!byBrand.has(r.brand)) byBrand.set(r.brand, []);
     byBrand.get(r.brand).push(r);
   }
-  const brands = [...byBrand.keys()].sort((a, b) => brandRank(a) - brandRank(b) || (BRANDS[a]?.ar || a).localeCompare(BRANDS[b]?.ar || b, 'ar'));
+  // Most models first: the filter row shows the six biggest brands, so the order follows the counts.
+  const brands = [...byBrand.keys()].sort((a, b) => byBrand.get(b).length - byBrand.get(a).length || brandRank(a) - brandRank(b) || (BRANDS[a]?.ar || a).localeCompare(BRANDS[b]?.ar || b, 'ar'));
+  // One scrolling row: الكل + the six brands with the most models; the rest sit behind «كل الماركات».
+  const brandChip = (b, extra) => `<button class="eg-chip${extra ? ' eg-extra' : ''}" aria-pressed="false" data-brand="${esc(b)}">${esc(BRANDS[b]?.ar || b)} (${AR(byBrand.get(b).length)})</button>`;
   const chips = `<button class="eg-chip" aria-pressed="true" data-brand="">الكل (${AR(items.length)})</button>` +
-    brands.map(b => `<button class="eg-chip" aria-pressed="false" data-brand="${esc(b)}">${esc(BRANDS[b]?.ar || b)} (${AR(byBrand.get(b).length)})</button>`).join('');
+    brands.map((b, i) => brandChip(b, i >= 6)).join('');
+  const moreBrands = brands.length > 6
+    ? `<button type="button" class="eg-more" id="egMoreBrands" aria-expanded="false" aria-controls="egBrandRow"><span class="eg-more-txt">كل الماركات</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
+    : '';
 
   const bs = rj(BS, { as_of: today, items: [] });
   // a model whose only listings are used/refurbished stays out of the new-price table and shows in the used section
@@ -850,9 +878,15 @@ function buildPage(data, articles) {
 <h1>أسعار الموبايلات في مصر — الأكثر مبيعًا</h1>
 <p>دي أكتر الموبايلات مبيعًا في مصر دلوقتي وأسعارها: أعلى سعر وأقل سعر والمتوسط لكل موديل بين المتاجر، محدّثة تلقائيًا كل يوم. آخر تحديث: <b>${arDate(bs.as_of || data.as_of)}</b> — ${AR(bsItems.length)} موديل.</p>
 <p class="eg-note">الأسعار بتتغير باستمرار، واللي في الجدول هو اللي كان معلن يوم التحديث. أعلى سعر وأقل سعر هما أعلى وأقل سعر <b>للجديد</b> للموديل بين المتاجر، والمتوسط هو متوسط الاتنين. الأجهزة المستعملة والمجددة ليها قسم لوحدها تحت، ومش داخلة في المدى. السعر بيختلف حسب اللون والسعة والعروض والتقسيط، والسعر النهائي هو اللي يظهر وقت الشراء.</p>
-<div class="eg-top">${chips}</div>
-<div class="eg-top"><input class="eg-search" id="egSearch" type="search" placeholder="ابحث عن موديل (مثال: آيفون 17، ريدمي، A37)" aria-label="بحث في الأسعار"><span class="eg-count" id="egCount"></span></div>
-<div class="eg-top" id="egRanges"><button class="eg-chip eg-rchip" aria-pressed="true" data-r="">أي سعر</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="0-10000">تحت ١٠ آلاف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="10000-20000">١٠–٢٠ ألف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="20000-40000">٢٠–٤٠ ألف</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="40000-99999999">فوق ٤٠ ألف</button></div>
+<div class="eg-top eg-searchrow">
+<span class="eg-searchbox"><svg class="eg-searchicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg><input class="eg-search" id="egSearch" type="search" placeholder="ابحث: آيفون 17، ريدمي، A37" aria-label="بحث في الأسعار — مثال: آيفون 17، ريدمي، A37"></span>
+<span class="eg-count" id="egCount"></span>
+</div>
+<div class="eg-top eg-brandrow" id="egBrandRow">
+<div class="eg-bscroll">${chips}</div>
+${moreBrands}
+</div>
+<div class="eg-top" id="egRanges"><button class="eg-chip eg-rchip" aria-pressed="true" data-r="">أي سعر</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="0-10000">تحت ١٠</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="10000-20000">١٠–٢٠</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="20000-40000">٢٠–٤٠</button><button class="eg-chip eg-rchip" aria-pressed="false" data-r="40000-99999999">فوق ٤٠</button><span class="eg-unit">ألف</span></div>
 <div id="egList">${sections}${jumSection}${usedSection}</div>
 <p class="eg-note" id="egEmpty" style="display:none">لا يوجد موديل مطابق. جرّب كلمة أخرى أو اضغط «الكل».</p>
 <h2>إزاي بنحدّث الأسعار؟</h2>
@@ -898,6 +932,12 @@ ${jsonLdBest(bs)}
    apply();
   });
  });
+ var mb=document.getElementById('egMoreBrands'),brow=document.getElementById('egBrandRow');
+ if(mb&&brow){mb.addEventListener('click',function(){
+  var open=brow.classList.toggle('open');
+  mb.setAttribute('aria-expanded',open?'true':'false');
+  var t=mb.querySelector('.eg-more-txt');if(t)t.textContent=open?'أقل':'كل الماركات';
+ });}
  q.addEventListener('input',apply);apply();
 })();
 </script>`;

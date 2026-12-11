@@ -48,7 +48,9 @@ async function pickStories() {
   }
   const dayStart = new Date(Date.now() - 24 * 3600e3);
   let pool = items.filter(i => i.title && i.pub && i.pub >= dayStart && !BANNED.test(i.title + ' ' + i.desc));
-  if (pool.length < MIN) pool = items.filter(i => i.title && i.pub && i.pub >= new Date(Date.now() - 36 * 3600e3) && !BANNED.test(i.title + ' ' + i.desc));
+  // Fallback window widened to 48h (11 Dec): after the duplicate merge the day can hold a single unique
+  // story, and a 36h window still missed yesterday morning's articles, so the carousel skipped entirely.
+  if (pool.length < MIN) pool = items.filter(i => i.title && i.pub && i.pub >= new Date(Date.now() - 48 * 3600e3) && !BANNED.test(i.title + ' ' + i.desc));
   // score: newest first, one story per section before repeating, topic clusters capped
   pool.sort((a, b) => b.pub - a.pub);
   const picked = [], sec = {}, clu = {};

@@ -2,6 +2,19 @@
    Queue lives in /data/sections.json. No ads inside the banner, dismissible, and never blocks content. */
 (function () {
   var DAY = 864e5, SHOW_DAYS = 3;
+
+  var ICONS = {
+    prices: '<rect x="7" y="2.6" width="10" height="18.8" rx="2.6"/><path d="M10.9 18.4h2.2"/>',
+    'free-tools': '<rect x="3" y="8" width="18" height="12" rx="2.4"/><path d="M8.6 8V6.2a2 2 0 0 1 2-2h2.8a2 2 0 0 1 2 2V8"/><path d="M3 13.2h18"/>',
+    guides: '<path d="M4.2 5.6A2.6 2.6 0 0 1 6.8 3H19v18H6.8a2.6 2.6 0 0 1-2.6-2.6z"/><path d="M8.2 3v18"/>',
+    compare: '<path d="M12 4.2v15.6"/><path d="M6.2 7.8h11.6"/><path d="M6.2 7.8l-2.9 5.6h5.8z"/><path d="M17.8 7.8l-2.9 5.6h5.8z"/>',
+    phones: '<circle cx="10.9" cy="10.9" r="6.4"/><path d="M19.7 19.7l-4.2-4.2"/>',
+    videos: '<circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.5l5.6 3.5-5.6 3.5z"/>'
+  };
+  function iconSvg(id) {
+    var body = ICONS[id] || '<path d="M12 3.4l1.8 4.5 4.5 1.8-4.5 1.8L12 16l-1.8-4.5L5.7 9.7l4.5-1.8z"/>';
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block">' + body + '</svg>';
+  }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   fetch('/data/sections.json?ts=' + Date.now(), { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -26,7 +39,7 @@
       css.textContent =
         '.td-ann{position:relative;display:flex;align-items:center;gap:12px;margin:14px auto;max-width:1100px;padding:12px 16px;border-radius:12px;' +
         'background:linear-gradient(135deg,#111827,#1f2937);color:#fff;font-family:inherit;box-shadow:0 6px 18px rgba(15,23,36,.22)}' +
-        '.td-ann .td-ann-i{font-size:1.35rem;line-height:1;flex:0 0 auto}' +
+        '.td-ann .td-ann-i{flex:0 0 auto;display:flex;align-items:center;color:#fff;opacity:.95}' +
         '.td-ann .td-ann-t{flex:1;min-width:0;font-size:.95rem;line-height:1.55}' +
         '.td-ann .td-ann-t b{display:block;font-size:1.02rem;margin-bottom:2px}' +
         '.td-ann .td-ann-t span{opacity:.92;font-size:.88rem}' +
@@ -39,7 +52,8 @@
       box.setAttribute('role', 'region');
       box.setAttribute('aria-label', 'قسم جديد على الموقع');
       box.setAttribute('data-section', pick.id);
-      var ico = el('span', 'td-ann-i', pick.icon || '✨');
+      var ico = el('span', 'td-ann-i');
+      ico.innerHTML = iconSvg(pick.id);
       var txt = el('div', 'td-ann-t');
       txt.appendChild(el('b', null, pick.title_ar || ''));
       if (pick.desc_ar) txt.appendChild(el('span', null, pick.desc_ar));

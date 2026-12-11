@@ -85,32 +85,42 @@ function parseProduct(html, url) {
   return null;
 }
 
-async function fetchPrices(limit) {
+// The crawl is deliberately resumable: every run is bounded by --attempts (pages actually fetched, not
+// rows kept) and continues from the cursor the previous run left, merging rows by sku. A single run that
+// chases a row target can take many minutes and die half way, so progress is saved after every bounded pass.
+async function fetchPrices(limit, { from = 0, attempts = 0 } = {}) {
   let urls = [];
   if (fs.existsSync(URLS)) urls = fs.readFileSync(URLS, 'utf8').split('\n').filter(Boolean);
   if (!urls.length) urls = await fetchUrls();
+  urls = urls.slice(from);
+  const prev = rj(OUT, { items: [] });
+  const byKey = new Map((prev.items || []).map(r => [r.sku || r.url, r]));
   const rows = [];
   let tried = 0, failed = 0;
   for (const u of urls) {
     if (rows.length >= limit) break;
+    if (attempts && tried >= attempts) break;
     tried++;
     const html = await get(u, 1);
     if (!html) { failed++; await sleep(900); continue; }
     const p = parseProduct(html, u);
-    if (p && p.in_stock) rows.push(p); else failed++;
+    if (p && p.in_stock) { byKey.set(p.sku || p.url, p); rows.push(p); } else failed++;
     await sleep(900);   // be a good citizen: one page per second
   }
-  const out = { as_of: today, generated_at: new Date().toISOString(), source: 'extra.com (Saudi Arabia)', currency: 'SAR', tried, failed, count: rows.length, items: rows };
+  const items = [...byKey.values()];
+  const out = { as_of: today, generated_at: new Date().toISOString(), source: 'extra.com (Saudi Arabia)', currency: 'SAR',
+    tried, failed, added: rows.length, count: items.length, cursor: from + tried, urls_total: urls.length + from, items };
   fs.mkdirSync('data/phones', { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
   return out;
 }
 
 if (process.argv.includes('--fetch')) {
-  const i = process.argv.indexOf('--limit');
-  const limit = i > 0 ? +process.argv[i + 1] : 150;
-  const out = await fetchPrices(limit);
-  console.log(JSON.stringify({ ok: true, tried: out.tried, failed: out.failed, rows: out.count, as_of: out.as_of }));
+  const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? +process.argv[i + 1] : d; };
+  const prev = rj(OUT, {});
+  const from = arg('--from', prev.cursor || 0);
+  const out = await fetchPrices(arg('--limit', 400), { from, attempts: arg('--attempts', 0) });
+  console.log(JSON.stringify({ ok: true, tried: out.tried, failed: out.failed, added: out.added, rows: out.count, cursor: out.cursor, urls_total: out.urls_total, as_of: out.as_of }));
 }
 if (process.argv.includes('--urls')) {
   const l = await fetchUrls();

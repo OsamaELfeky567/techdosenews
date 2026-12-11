@@ -88,10 +88,14 @@ function parseProduct(html, url) {
 // The crawl is deliberately resumable: every run is bounded by --attempts (pages actually fetched, not
 // rows kept) and continues from the cursor the previous run left, merging rows by sku. A single run that
 // chases a row target can take many minutes and die half way, so progress is saved after every bounded pass.
-async function fetchPrices(limit, { from = 0, attempts = 0 } = {}) {
+async function fetchPrices(limit, { from = 0, attempts = 0, match = '' } = {}) {
   let urls = [];
   if (fs.existsSync(URLS)) urls = fs.readFileSync(URLS, 'utf8').split('\n').filter(Boolean);
   if (!urls.length) urls = await fetchUrls();
+  // --match walks one brand's slice of the catalog instead of the whole list in order: the sitemap is
+  // grouped by brand, so a sequential crawl spends its passes on dead 404 blocks while Samsung sits at
+  // position 1049. Each match keeps its own cursor in data/phones/gulf-cursors.json.
+  if (match) urls = urls.filter(u => new RegExp(match, 'i').test(u));
   urls = urls.slice(from);
   const prev = rj(OUT, { items: [] });
   const byKey = new Map((prev.items || []).map(r => [r.sku || r.url, r]));
@@ -118,9 +122,18 @@ async function fetchPrices(limit, { from = 0, attempts = 0 } = {}) {
 if (process.argv.includes('--fetch')) {
   const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? +process.argv[i + 1] : d; };
   const prev = rj(OUT, {});
-  const from = arg('--from', prev.cursor || 0);
-  const out = await fetchPrices(arg('--limit', 400), { from, attempts: arg('--attempts', 0) });
-  console.log(JSON.stringify({ ok: true, tried: out.tried, failed: out.failed, added: out.added, rows: out.count, cursor: out.cursor, urls_total: out.urls_total, as_of: out.as_of }));
+  const mArg = process.argv.indexOf('--match');
+  const match = mArg > 0 ? String(process.argv[mArg + 1] || '') : '';
+  const CUR = 'data/phones/gulf-cursors.json';
+  const cursors = rj(CUR, {});
+  const key = match || 'all';
+  const from = arg('--from', match ? (cursors[key] || 0) : (prev.cursor || 0));
+  const out = await fetchPrices(arg('--limit', 400), { from, attempts: arg('--attempts', 0), match });
+  if (match) {
+    cursors[key] = out.cursor;
+    fs.writeFileSync(CUR, JSON.stringify(cursors, null, 1) + '\n');
+  }
+  console.log(JSON.stringify({ ok: true, match: key || null, tried: out.tried, failed: out.failed, added: out.added, rows: out.count, cursor: out.cursor, urls_total: out.urls_total, as_of: out.as_of }));
 }
 if (process.argv.includes('--urls')) {
   const l = await fetchUrls();

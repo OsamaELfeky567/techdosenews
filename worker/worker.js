@@ -162,12 +162,20 @@ async function handleXPost(env, req) {
       const row = ((lim && lim.dailyPostingLimits) || []).find(r => r.channelId === ch.id);
       if (row) { atLimit = !!row.isAtLimit; scheduled = row.scheduled; }
     } catch (e) { /* the limits query is a nicety, never a blocker */ }
-    const mode = atLimit ? "shareNow" : "addToQueue";
+    // News goes out now, not at Buffer's next free slot: the channel's default queue only has four
+    // slots a day (06:00/09:40/12:41/22:08), so a 13:17 article would sit until 22:08. The one
+    // exception is a burst: if another X post went out in the last 45 minutes, this one is queued
+    // instead so the timeline does not look automated. A full queue also forces the immediate send.
+    const lastAt = +(await env.SUBS.get("xlast") || 0);
+    const burst = Date.now() - lastAt < 45 * 60 * 1000;
+    const mode = body.mode === "shareNow" || body.mode === "addToQueue" ? body.mode
+      : (burst && !atLimit ? "addToQueue" : "shareNow");
     const m = await bufferGql(env, `mutation { createPost(input: { channelId: "${xLit(ch.id)}", text: ${JSON.stringify(text)}, schedulingType: automatic, mode: ${mode} }) { ... on PostActionSuccess { post { id status dueAt } } ... on MutationError { message } } }`);
     const res = m && m.createPost;
     if (res && res.message) return json({ ok: false, error: "buffer rejected", detail: res.message }, 502);
     const post = (res && res.post) || {};
     await env.SUBS.put(marker, String(post.id || "1"), { expirationTtl: 60 * 60 * 24 * 120 });
+    await env.SUBS.put("xlast", String(Date.now()), { expirationTtl: 86400 });
     return json({ ok: true, post_id: post.id || null, status: post.status || null, due_at: post.dueAt || null, mode, queue_scheduled: scheduled, text });
   } catch (e) {
     return json({ ok: false, error: "buffer error", detail: String((e && e.message) || e) }, 502);

@@ -996,7 +996,35 @@ const HOME_CSS = `<style>
 [data-theme=dark] .eg-stat b{color:#f87171}
 </style>`;
 
+const GULF_FILE = 'data/phones/gulf-prices.json';
+const HOME_SAUDI_PICKS = [['infinix','Hot 50i'],['xiaomi','Redmi 15C'],['samsung','Galaxy A07'],['oppo','A5'],['honor','X6b'],['realme','C71']];
+const SAUDI_BRAND_NAME = { infinix: 'Infinix', xiaomi: 'Xiaomi', samsung: 'Samsung', oppo: 'OPPO', honor: 'Honor', realme: 'realme' };
+
+// Home prices block: Saudi first (the owner's call, 12 Dec 2026). Egypt stays as a small side
+// link to /prices/egypt/. If the gulf file is missing or empty we fall back to the old Egypt block
+// so the 02:17 price job can never leave the homepage without a prices section.
+function saudiHomeRows() {
+  const g = rj(GULF_FILE, { items: [] });
+  const items = Array.isArray(g.items) ? g.items : [];
+  if (!items.length) return [];
+  const out = [];
+  for (const [brand, model] of HOME_SAUDI_PICKS) {
+    const hit = items.find(i => String(i.brand || '').toLowerCase() === brand && i.model === model && i.price && i.in_stock !== false);
+    if (hit) out.push(hit);
+  }
+  return out;
+}
+
 function homeBlock(data) {
+  const saudi = saudiHomeRows();
+  if (saudi.length) {
+    const rows = saudi.map(r => `<a class="td-prow" href="/prices/saudi/"><span class="nm">${esc((SAUDI_BRAND_NAME[String(r.brand || '').toLowerCase()] || r.brand) + ' ' + r.model)}<i>${r.storage ? esc(String(r.storage)) + 'GB' : ''}</i></span><b class="pr">${AR(fmt(r.price))} <small>ريال</small></b></a>`).join('');
+    return `<!--PRICES-HOME-START--><section class="td-prices" id="prices-home" aria-label="أسعار الموبايلات في السعودية">
+<div class="td-prices-h"><h2>أسعار الموبايلات في السعودية</h2><a class="td-prices-eg" href="/prices/egypt/">أسعار مصر ←</a></div>
+<div class="td-prices-list">${rows}</div>
+<div class="td-prices-f"><a class="on" href="/compare/">مقارنة الهواتف</a><a href="/prices/saudi/">كل الأسعار ←</a></div>
+</section><!--PRICES-HOME-END-->`;
+  }
   const bs = rj(BS, { as_of: today, items: [] });
   const items = (Array.isArray(bs.items) ? bs.items : []).filter(r => r.cond !== 'used');
   if (!items.length) return '';

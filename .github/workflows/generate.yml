@@ -2,7 +2,7 @@ name: Generate and publish article
 
 on:
   schedule:
-    - cron: '17 5,11,17 * * *'   # UTC: 07,13,19 Cairo   # three runs a day: quality over quantity (owner, 5 Dec; trimmed to 3-4/day on 8 Dec for AdSense). Hard ceiling MAX_PER_DAY below.
+    - cron: '17 4,9,13 * * *'    # UTC: 06:17,11:17,15:17 Cairo = 07:17,12:17,16:17 Riyadh. Gulf-first spread (owner, 11 Dec). Hard ceiling MAX_PER_DAY below.
   workflow_dispatch:
     inputs:
       dry_run:

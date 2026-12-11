@@ -1,11 +1,11 @@
 name: Publish keeper (fallback dispatcher)
 
-# Layer 4 in the per-slot chain: fires at slot+45 (Cairo slots are at :17, so :02 of the next hour).
+# Layer 4 in the per-slot chain: fires at slot+45 (slots are at :17, so :02 of the next hour).
 # Its first action is the shared check: has this slot produced a published article, or is a run for it
 # already queued or running? If yes it exits silently. It dispatches only when the slot is still empty.
 on:
   schedule:
-    - cron: '2 6,12,18 * * *'    # slot+45 for the Cairo slots 07:17,13:17,19:17
+    - cron: '2 5,10,14 * * *'    # slot+45 for the slots 04:17,09:17,13:17 UTC
   workflow_dispatch:
 
 permissions:

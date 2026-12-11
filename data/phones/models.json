@@ -898,5 +898,69 @@
    "water": "IP54",
    "os": "realme UI (Android 15)"
   }
+ },
+ {
+  "slug": "oppo-reno-15-5g",
+  "brand": "OPPO",
+  "name_ar": "أوبو رينو 15 5G",
+  "name_en": "OPPO Reno15 5G",
+  "launch": "يناير 2026",
+  "bs_key": "oppo|15 5g|256",
+  "keywords": [
+   "oppo reno15",
+   "reno 15",
+   "reno15",
+   "أوبو رينو 15",
+   "رينو 15"
+  ],
+  "specs_source": "https://www.oppo.com/ae/smartphones/series-reno/reno15/specs/",
+  "specs_source_name": "OPPO (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-11",
+  "specs": {
+   "screen": "6.59 بوصة AMOLED بدقة FHD+ (2760×1256) وتردد حتى 120Hz وسطوع يصل إلى 1200 نيت، بزجاج Gorilla Glass 7i",
+   "chip": "Qualcomm Snapdragon 7 Gen 4 (ثماني النواة، Adreno 722)",
+   "ram": "8GB أو 12GB (LPDDR5X)",
+   "storage": "256GB أو 512GB (UFS 3.1، بدون منفذ كارت ميموري)",
+   "camera": "3 كاميرات: 50MP رئيسية (f/1.8، مثبت بصري) + 50MP تيليفوتو (f/2.8، مثبت بصري، تقريب بصري حتى 3.5×) + 8MP فائقة الاتساع",
+   "front": "50MP (f/2.0، تركيز تلقائي، زاوية 100°)",
+   "battery": "6500 مللي أمبير",
+   "charging": "شحن سريع 80 واط (SUPERVOOC وUFCS)",
+   "weight": "197 جرام",
+   "thickness": "7.8 مم تقريبًا (يختلف حسب اللون)",
+   "water": "غير معلن على صفحة OPPO الرسمية",
+   "os": "ColorOS 16"
+  },
+  "prices": {}
+ },
+ {
+  "slug": "galaxy-a26-5g",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي A26 5G",
+  "name_en": "Samsung Galaxy A26 5G",
+  "launch": "مارس 2025",
+  "bs_key": "samsung|galaxy a26 5g|256",
+  "keywords": [
+   "galaxy a26",
+   "a26 5g",
+   "جالاكسي a26"
+  ],
+  "specs_source": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a26-5g-white-256gb-sm-a266bzwjmea/",
+  "specs_source_name": "Samsung (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-11",
+  "specs": {
+   "screen": "6.7 بوصة Super AMOLED بدقة FHD+ (1080×2340) وتردد 120Hz",
+   "chip": "ثماني النواة (2.4GHz + 2GHz) — سامسونج مش بتذكر اسم الشريحة على صفحة المواصفات",
+   "ram": "8GB",
+   "storage": "256GB + منفذ كارت ميموري حتى 2 تيرا",
+   "camera": "3 كاميرات: 50MP رئيسية (f/1.8، مثبت بصري) + 8MP فائقة الاتساع (f/2.2) + 2MP (f/2.4)",
+   "front": "13MP (f/2.2)",
+   "battery": "5000 مللي أمبير (تشغيل فيديو حتى 17 ساعة)",
+   "charging": "غير مذكور على صفحة سامسونج الرسمية",
+   "weight": "200 جرام",
+   "thickness": "7.7 مم",
+   "water": "IP67",
+   "os": "Android بواجهة One UI"
+  },
+  "prices": {}
  }
 ]

@@ -237,7 +237,8 @@ var TD_RAILS = [
 function renderRails() {
   var wrap = document.getElementById('tdRails');
   if (!wrap) return;
-  wrap.innerHTML = TD_RAILS.map(function(r) {
+  var rest = document.getElementById('tdRailsRest');
+  var html = TD_RAILS.map(function(r) {
     var items;
     if (r.re) {
       items = allArticles.filter(function(a) {
@@ -257,8 +258,29 @@ function renderRails() {
     }).join('');
     return '<section class="td-rail-sec"><div class="sb-section-header"><h2>' + r.title + '</h2>' +
       '<a class="sb-view-all" href="' + r.href + '">الكل ←</a></div><div class="td-rail">' + cards + '</div></section>';
-  }).join('');
+  });
+  // First two rails stay in #tdRails; the rest go to #tdRailsRest so the mobile layout can put
+  // الأكثر قراءة between them (the mock's order) without moving anything on desktop.
+  wrap.innerHTML = html.slice(0, 2).join('');
+  if (rest) rest.innerHTML = html.slice(2).join('');
 }
+
+/* Mobile order per the approved mock: الأكثر قراءة sits after the first two rails on phones,
+   and stays in the sidebar on desktop. Done by moving the node, so nothing is duplicated. */
+function applyMobileOrder() {
+  var t = document.getElementById('sbTrending');
+  var rails = document.getElementById('tdRails');
+  var main = document.querySelector('.td-col-main');
+  var side = document.querySelector('.td-col-side');
+  if (!t || !rails || !main || !side) return;
+  var mobile = window.matchMedia('(max-width:900px)').matches;
+  if (mobile) {
+    if (t.parentElement !== main) main.insertBefore(t, rails.nextSibling);
+  } else if (t.parentElement !== side) {
+    side.insertBefore(t, side.firstChild);
+  }
+}
+window.addEventListener('resize', function() { applyMobileOrder(); });
 
 function renderAll() {
   renderHero();
@@ -266,6 +288,7 @@ function renderAll() {
   renderTicker();
   renderLatest();
   renderRails();
+  applyMobileOrder();
   renderTrending();
   renderTagCloud();
   renderGrid();

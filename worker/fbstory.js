@@ -29,6 +29,7 @@ export async function handleFbStory(env, req) {
   if (!dry && !force && (min < from || min > to)) return fjson({ ok: true, skipped: "outside " + slot + " window", cairo: hhmm });
   const key = "fbstory:" + date + ":" + slot;
   if (!force && (await env.SUBS.get(key))) return fjson({ ok: true, skipped: "already posted " + slot, date });
+  if (dry) return fjson({ ok: true, dry: true, would_post: true, slot, date, cairo: hhmm, image_url: imageUrl });
   const out = { ok: false, slot, date, image_url: imageUrl };
   const ph = await fbPost(`${env.FB_PAGE_ID}/photos`, { url: imageUrl, published: "false", access_token: env.FB_PAGE_TOKEN });
   if (!ph.id) return fjson({ ...out, error: ph.error?.message || "photo upload failed" }, 502);

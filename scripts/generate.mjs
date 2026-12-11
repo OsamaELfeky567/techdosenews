@@ -566,7 +566,18 @@ async function trendFeed(now) {
 // Slot gate (kept below the const definitions on purpose: rj and INDEX are consts, not hoisted).
 // One article per scheduled slot, whoever dispatches: the GitHub cron, the td-bot dispatcher, the
 // td-publish-keeper worker or a manual run. The article index is the single source of truth.
-const SLOT_HOURS_UTC = (E.SLOT_HOURS_UTC || '5,11,17').split(',').map(Number).filter((n) => !Number.isNaN(n));
+// Slots come from data/slots.json (single source of truth, read by the workflow and the td-bot worker).
+// The env var wins when the workflow sets it; the file is the fallback so a local run behaves the same.
+const SLOT_HOURS_UTC = (() => {
+  const fromEnv = String(E.SLOT_HOURS_UTC || '').split(',').map(Number).filter((n) => !Number.isNaN(n));
+  if (fromEnv.length) return fromEnv;
+  try {
+    const j = JSON.parse(fs.readFileSync('data/slots.json', 'utf8'));
+    const fromFile = (j.article_slots_utc || []).map(Number).filter((n) => !Number.isNaN(n));
+    if (fromFile.length) return fromFile;
+  } catch (e) { /* fall through */ }
+  return [4, 7, 9, 11, 13, 15, 17];
+})();
 const utcHour = new Date().getUTCHours();
 function lastSlotStart() {
   const n = new Date();

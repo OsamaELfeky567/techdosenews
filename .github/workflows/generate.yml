@@ -2,7 +2,7 @@ name: Generate and publish article
 
 on:
   schedule:
-    - cron: '17 4,9,13 * * *'    # UTC: 06:17,11:17,15:17 Cairo = 07:17,12:17,16:17 Riyadh. Gulf-first spread (owner, 11 Dec). Hard ceiling MAX_PER_DAY below.
+    - cron: '17 4,7,9,11,13,15,17 * * *'    # mirror of data/slots.json (the real list is read from that file); GitHub cron is dead in this repo anyway
   workflow_dispatch:
     inputs:
       dry_run:
@@ -49,11 +49,15 @@ jobs:
         with:
           node-version: 20
 
+      - name: Read the publish slots and the daily ceiling (single source: data/slots.json)
+        run: |
+          echo "SLOT_HOURS_UTC=$(jq -r '.article_slots_utc | join(",")' data/slots.json)" >> "$GITHUB_ENV"
+          echo "slots: $(jq -c '.article_slots_utc' data/slots.json)"
+
       - name: Generate article
         env:
-          MAX_PER_DAY: ${{ github.event.inputs.max_per_day || '3' }}
-          BASE_PER_DAY: ${{ github.event.inputs.max_per_day || '3' }}
-          SLOT_HOURS_UTC: '5,11,17'
+          MAX_PER_DAY: ${{ github.event.inputs.max_per_day || '8' }}
+          BASE_PER_DAY: ${{ github.event.inputs.max_per_day || '8' }}
           MIN_WORDS: '650'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}   # optional second key: used as soon as the first answers 503/429

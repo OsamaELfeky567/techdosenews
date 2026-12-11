@@ -1,8 +1,9 @@
 name: Facebook daily tools post (page)
 
 # The design step leaves 7 PNGs plus meta.json at /carousel/fb-<date>/ on the site.
-# The td-bot worker does the Graph API work (multi-image post, single-photo fallback);
-# this workflow only fires it in the 17:30 Cairo slot.
+# The td-bot worker does the Graph API work (multi-image post, single-photo fallback) and owns
+# the Cairo-time guard, so both cron entries below cover the two DST seasons: the fire that lands
+# before 17:20 Cairo answers "too early" and is skipped, the other one posts at 17:30 Cairo.
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +12,8 @@ on:
         required: false
         default: ''
   schedule:
-    - cron: '30 15 * * *'   # 17:30 Cairo (UTC+2)
+    - cron: '30 14 * * *'   # 17:30 Cairo in summer (UTC+3)
+    - cron: '30 15 * * *'   # 17:30 Cairo in winter (UTC+2)
 
 permissions:
   contents: read
@@ -30,4 +32,10 @@ jobs:
             -H 'content-type: application/json' \
             -d "{\"date\":\"$D\"}" | tee /tmp/fbcar.json
           echo
-          grep -q '"ok":true' /tmp/fbcar.json || { echo "post did not go out"; exit 1; }
+          if grep -q '"ok":true' /tmp/fbcar.json; then
+            echo "posted or already posted"; exit 0
+          fi
+          if grep -q 'too early' /tmp/fbcar.json; then
+            echo "wrong DST season for this cron, the other entry posts it"; exit 0
+          fi
+          echo "post did not go out"; exit 1

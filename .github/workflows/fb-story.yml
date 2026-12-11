@@ -1,8 +1,9 @@
-name: Facebook page story (morning + evening)
+name: Facebook page story (manual only)
 
-# One branded photo story on the TD بالعربي page in the morning and one in the evening.
-# The td-bot worker owns the Graph API call and the Cairo-time slot window, so the two cron
-# entries below cover both DST seasons and the wrong one is skipped by the worker.
+# Manual runs only: the daily morning and evening stories are driven by the task agent (it generates the
+# images, then calls POST /fbstory), so this file must never carry a schedule - one owner per slot.
+# The td-bot worker owns the Graph API call and the Cairo-time slot window (06:30-09:30 and 20:30-23:00
+# Cairo), so a manual run outside those windows is refused rather than posted.
 on:
   workflow_dispatch:
     inputs:
@@ -18,9 +19,6 @@ on:
         description: 'force (ignore slot window and dedupe)'
         required: false
         default: 'false'
-  schedule:
-    - cron: '30 3,4 * * *'    # 06:30 Cairo: 03:30 UTC in summer, 04:30 UTC in winter
-    - cron: '0 18,19 * * *'   # 21:00 Cairo: 18:00 UTC in summer, 19:00 UTC in winter
 
 permissions:
   contents: read

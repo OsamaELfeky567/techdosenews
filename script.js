@@ -226,11 +226,46 @@ function applyTagFilter() {
   }
 }
 
+/* === STAGE 1B: category rails per approved mock === */
+var TD_RAILS = [
+  {title:'هواتف', cat:'phones', href:'/category/phones/'},
+  {title:'ذكاء اصطناعي', cat:'ai', href:'/category/ai/'},
+  {title:'ألعاب', cat:'gaming', href:'/category/gaming/'},
+  {title:'أمن سيبراني', cat:'cybersecurity', href:'/category/cybersecurity/'},
+  {title:'المراجعات والتجارب', re:/مراجع|تجرب|أفضل/, href:'/reviews/'}
+];
+function renderRails() {
+  var wrap = document.getElementById('tdRails');
+  if (!wrap) return;
+  wrap.innerHTML = TD_RAILS.map(function(r) {
+    var items;
+    if (r.re) {
+      items = allArticles.filter(function(a) {
+        if (r.re.test(a.title || '')) return true;
+        return Array.isArray(a.tags) && a.tags.some(function(t) { return r.re.test(t); });
+      });
+    } else {
+      items = allArticles.filter(function(a) { return (a.category || '') === r.cat; });
+    }
+    items = items.slice(0, 6);
+    if (items.length < 2) return '';
+    var cards = items.map(function(a) {
+      var cat = (Array.isArray(a.tags) && a.tags[0]) ? esc(a.tags[0]) + ' · ' : '';
+      return '<a class="td-rail-card" href="' + escAttr(a.path || ('article.html?id=' + escId(a.id))) + '">' +
+        '<img src="' + resolveImage(a) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + ENTITY_IMAGES.default + '\'">' +
+        '<h3>' + esc(a.title) + '</h3><span class="meta">' + cat + getRelativeTimeHtml(getPubDate(a)) + '</span></a>';
+    }).join('');
+    return '<section class="td-rail-sec"><div class="sb-section-header"><h2>' + r.title + '</h2>' +
+      '<a class="sb-view-all" href="' + r.href + '">الكل ←</a></div><div class="td-rail">' + cards + '</div></section>';
+  }).join('');
+}
+
 function renderAll() {
   renderHero();
   renderHeroSecondary();
   renderTicker();
   renderLatest();
+  renderRails();
   renderTrending();
   renderTagCloud();
   renderGrid();
@@ -341,6 +376,11 @@ function renderLatest() {
 }
 
 function renderGrid() {
+  const wrap = document.getElementById('tdSearchResults');
+  if (wrap) {
+    const q = (document.getElementById('sbSearchInput') || {}).value || '';
+    wrap.style.display = (q.trim() || activeTag) ? '' : 'none';
+  }
   const grid = document.getElementById('sbGrid');
   const loadMoreContainer = document.getElementById('sbLoadMoreContainer');
   if (!grid) return;

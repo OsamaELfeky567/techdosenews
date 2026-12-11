@@ -172,6 +172,9 @@ function englishName(ar, brandEn) {
   for (const w of words) {
     if (/^[A-Za-z0-9][A-Za-z0-9.+]*$/.test(w)) { push(w); continue; }
     if (EN_WORDS[w]) { push(EN_WORDS[w]); continue; }
+    // Arabic word glued to the model number ("رينو15", "رينو16F"): translate the stem, keep the number
+    const glued = w.match(/^([\u0621-\u064A]+)(\d[A-Za-z0-9]*)$/);
+    if (glued && EN_WORDS[glued[1]]) { push(EN_WORDS[glued[1]] + glued[2]); continue; }
   }
   return out.join(' ').replace(/\s+/g, ' ').trim();
 }
@@ -770,6 +773,20 @@ function jsonLdBest(bs) {
 
 function buildPage(data, articles) {
   const allItems = data.items || [];
+  // name_en is derived from name_ar, so recompute it on every build: a fix in englishName then applies to the
+  // rows already stored in the data file, not only to the next fetch.
+  // Only fill in words the stored name is missing ("OPPO 5G" -> "OPPO Reno15 5G"); never drop a word the stored
+  // name already carries, so a recomputation can only repair a name, not degrade it.
+  const fixEn = r => {
+    const en = tidyName(englishName(r.name_ar, BRANDS[r.brand]?.en));
+    if (!en || en.length < 4 || en === r.name_en) return r;
+    const have = String(r.name_en || '').toLowerCase().split(/\s+/).filter(Boolean);
+    const want = en.toLowerCase().split(/\s+/).filter(Boolean);
+    if (want.every(w => have.includes(w))) return r;              // stored name already complete
+    if (have.every(w => want.includes(w))) r.name_en = en;        // recomputed name only adds words
+    return r;
+  };
+  allItems.forEach(fixEn);
   const items = allItems.filter(r => r.store !== 'jumia');   // أسعار جوميا ليها جدول لوحدها تحت
   const byBrand = new Map();
   for (const r of items) {
@@ -782,7 +799,7 @@ function buildPage(data, articles) {
 
   const bs = rj(BS, { as_of: today, items: [] });
   // a model whose only listings are used/refurbished stays out of the new-price table and shows in the used section
-  const bsItems = (Array.isArray(bs.items) ? bs.items : []).filter(r => r.cond !== 'used');
+  const bsItems = (Array.isArray(bs.items) ? bs.items : []).filter(r => r.cond !== 'used').map(fixEn);
   const sections = `<h2 style="font-size:1.1rem;margin:16px 0 10px">الأكثر مبيعًا في مصر دلوقتي</h2>
 <div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>أعلى سعر</th><th>أقل سعر</th><th>المتوسط</th></tr></thead><tbody>${bsRows(bsItems)}</tbody></table></div>`;
 
@@ -790,6 +807,7 @@ function buildPage(data, articles) {
   const jum = rj(JUMIA, { as_of: today, models: [] });
   const jumAll = Array.isArray(jum.models) ? jum.models : [];
   for (const m of jumAll) if (!m.cond) m.cond = isUsedListing(m.name_ar, m.name_en) ? 'used' : 'new';
+  jumAll.forEach(fixEn);
   const jumModels = jumAll.filter(m => m.cond !== 'used').slice(0, 150);
   const jumRows = jumModels.map(m => `<tr class="eg-row" data-brand="${esc(m.brand)}" data-p="${m.price}" data-q="${esc((m.name_ar + ' ' + (m.name_en || '')).toLowerCase())}">
 <td data-label="الهاتف"><b>${esc(m.name_ar)}</b>${m.name_en && m.name_en !== m.name_ar ? `<span class="eg-en">${esc(m.name_en)}</span>` : ''}${m.variant_count > 1 && m.price_min !== m.price_max ? `<span class="eg-ram">${AR(m.variant_count)} نسخة من نفس الموديل بأسعار من ${AR(fmt(m.price_min))} لـ ${AR(fmt(m.price_max))} جنيه</span>` : ''}</td>

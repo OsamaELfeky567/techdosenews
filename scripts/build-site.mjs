@@ -840,7 +840,7 @@ ${AD_CSS}
 </head>
 <body>
 ${HEADER}
-<main class="sb-article-main"><div class="sb-container"><div style="max-width:1100px;margin:0 auto">
+<main class="sb-article-main"><div class="sb-container" style="display:block"><div style="max-width:1100px;margin:0 auto">
 <nav aria-label="مسار التنقل" style="font-size:.8rem;color:var(--muted);margin-bottom:8px"><a href="/">الرئيسية</a> › <a href="/news/">الأخبار</a> › <span>${esc(lab)}</span></nav>
 <div class="td-cat-head"><h1>${esc(H1)}</h1><p id="tdCatCount" data-base="${total} خبر · آخر تحديث ${esc(lastTxt)}">${total} خبر · آخر تحديث ${esc(lastTxt)}</p></div>
 ${chips}

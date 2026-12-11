@@ -141,7 +141,9 @@ function jaccard(a, b) { const A = toks(a), B = toks(b); if (!A.size || !B.size)
 const SYSTEM = `أنت محرر أخبار تقنية عربي محترف في موقع "TD بالعربي". اكتب خبرا أصليا بالعربية الفصحى المبسطة اعتمادا فقط على نص المصدر المعطى.
 قواعد صارمة:
 - لا تترجم حرفيا ولا تنسخ. أعد الصياغة بأسلوب صحفي واضح.
-- لا تضف أي رقم أو اسم أو تاريخ أو سعر غير موجود في نص المصدر. إذا لم يذكر المصدر شيئا لا تخمنه.
+- لا تضف أي رقم أو اسم أو تاريخ أو سعر غير موجود حرفيا في نص المصدر. إذا لم يذكر المصدر شيئا لا تخمنه، ولا تقربه ولا تجمعه ولا تحسبه من أرقام أخرى.
+- أي رقم في المقال (عدد جوائز، عدد ترشيحات، سعر، نسبة، تاريخ، عدد سنوات) لازم يكون مكتوبا بنفس القيمة في نص المصدر. لو المصدر ذكر رقمين متشابهين فاستخدم الرقم الذي يقوله المصدر حرفيا عن الفئة التي تكتب عنها، ولا تخلط بينهما.
+- في الأخبار التي فيها ثلاثة أرقام أو أكثر (جوائز، أسعار، إحصائيات): استخدم مصدرين مستقلين لو متاحين، واذكر اسم كل مصدر في الفقرة الأخيرة. لو مصدر واحد فقط متاح فاذكر أقل عدد ممكن من الأرقام، وفقط ما ورد حرفيا فيه.
 - اذكر اسم المصدر في الفقرة الأخيرة (مثال: بحسب تقرير لموقع X).
 - العنوان من 40 إلى 100 حرف، بدون علامات تعجب وبدون عبارات إثارة.
 - بنية المقال بالترتيب: (1) ماذا حدث في فقرة افتتاحية واضحة، (2) لماذا يهم القارئ العربي (استنتاج مبني فقط على وقائع المصدر، بدون اختلاق تأثير على مصر أو الأسواق العربية)، (3) أبرز النقاط في قائمة <ul>، (4) ما الذي لم يتأكد بعد أو ما الخطوة التالية.
@@ -386,6 +388,40 @@ function analysisProblem(analysis, c) {
   const nums = toLatinDigits(t).match(/\d+(?:[.,]\d+)?/g) || [];
   for (const n of nums) if (!src.includes(n)) return 'number not in source: ' + n;
   return '';
+}
+// Numbers are the easiest thing for a model to invent, and the most damaging to publish (owner rule, 11 Dec 2026:
+// review matters). Every number in the body - written as a digit or as an Arabic/English word - must appear, with the
+// same value, in the source text the article was written from. A sentence carrying a number the sources never state is
+// removed, never guessed or rounded; if that leaves the body under MIN_WORDS the candidate is dropped for this slot.
+// A story with three or more distinct numbers also needs a second independent source: one wrong summary is enough to
+// publish a wrong figure, which is exactly how "7 of 8 wins" reached the site.
+const AR_NUM = { 'صفر':0,'واحد':1,'واحدة':1,'اثنان':2,'اثنين':2,'اثنتان':2,'اثنتين':2,'ثلاث':3,'ثلاثة':3,'أربع':4,'أربعة':4,'خمس':5,'خمسة':5,'ست':6,'ستة':6,'سبع':7,'سبعة':7,'ثمان':8,'ثماني':8,'ثمانية':8,'تسع':9,'تسعة':9,'عشر':10,'عشرة':10,'عشرون':20,'ثلاثون':30,'أربعون':40,'خمسون':50,'ستون':60,'سبعون':70,'ثمانون':80,'تسعون':90,'مئة':100,'مائة':100,'مئتان':200,'ألف':1000,'آلاف':1000 };
+const EN_NUM = { zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,hundred:100,thousand:1000,million:1000000 };
+function numValues(text) {
+  const t = toLatinDigits(text);
+  const out = new Set();
+  for (const m of t.match(/\d+(?:[.,٬]\d{3})*/g) || []) out.add(Number(m.replace(/[.,٬]/g, '')));
+  for (const w of t.split(/[^\u0621-\u064Aa-zA-Z]+/)) {
+    if (AR_NUM[w] !== undefined) out.add(AR_NUM[w]);
+    const en = EN_NUM[w.toLowerCase()];
+    if (en !== undefined) out.add(en);
+  }
+  out.delete(0);
+  return out;
+}
+function bodyFactCheck(body, c) {
+  const srcText = [c.fullText || '', c.title || '', ...(c.extra || []).map(x => (x.title || '') + ' ' + (x.fullText || ''))].join(' ');
+  const srcVals = numValues(srcText);
+  const dropped = [];
+  const keep = (text) => String(text).split(/(?<=[.؟!])\s+/).filter(sent => {
+    const bad = [...numValues(sent)].filter(v => !srcVals.has(v));
+    if (bad.length) { dropped.push(bad.join('+')); return false; }
+    return true;
+  }).join(' ');
+  const html = String(body || '');
+  const cleaned = html.replace(/(>)([^<]+)(<)/g, (m, a, txt, b) => a + keep(txt) + b);
+  const numbers = numValues(bodyText(cleaned)).size;
+  return { cleaned, dropped, numbers, needs_second_source: !(c.extra && c.extra.length) && numbers >= 3 };
 }
 // ---------- image ----------
 const BAD_IMG = /logo|avatar|icon|favicon|sprite|badge|pixel|spacer|placeholder|\.svg|\.gif/i;
@@ -711,6 +747,22 @@ async function main() {
 
     const gp = gate(a, c, index);
     if (gp.length) { res.errors.push('gate: ' + gp.join('; ')); log('  gate rejected:', gp.join('; ')); continue; }
+    // numbers the source never states: drop the sentence, never publish a guess
+    // never let a checker bug stop publishing: a failure here logs and publishes as-is
+    let fc = { cleaned: a.body, dropped: [], numbers: 0, needs_second_source: false };
+    try { fc = bodyFactCheck(a.body, c); } catch (e) { log('  number check failed, publishing as-is:', e.message); }
+    if (fc.dropped.length) {
+      log('  numbers not in source, sentence dropped:', fc.dropped.join(' | '));
+      a.body = fc.cleaned;
+      q = check(a, cats);
+      log('  after number check:', q.words, 'words, quality', q.score);
+      if (q.words < MIN_WORDS) { res.errors.push('thin after dropping unverified numbers (' + q.words + 'w)'); log('  skipping candidate: unverified numbers left it thin'); continue; }
+    }
+    if (fc.needs_second_source) {
+      res.errors.push('number-heavy story needs a second source (' + fc.numbers + ' numbers)');
+      log('  skipping candidate: ' + fc.numbers + ' distinct numbers from a single source');
+      continue;
+    }
     const img = await pickImage(c, a);
     const dims = img.dims || null;
     // Original analysis is required for AdSense; an analysis that invents a number is dropped, never published.
@@ -737,6 +789,7 @@ async function main() {
       secondary_keywords: [], primary_company: a.primary_company || '', secondary_company: '', products: [], devices: [], technologies: [], ai_models: [], os: [], chipsets: [], browsers: [], cloud_platforms: [], languages: [], opensource_projects: [], executives: [], markets: [], countries: [], people: [], stocks: [], investors: [], image_queries: [], internal_links: [],
       trend_score: c.trend || 0, trend_sources: c.trendSources || 1, is_rumor: isRumor(a), image_w: dims?.w || undefined, image_h: dims?.h || undefined,
       quality_score: q.score, ai_provider: a._provider || '', trend_desk: TREND_DESK || undefined, trend_query: c.trendQuery || undefined,
+      facts_source: c.link || '', facts_extra_sources: (c.extra || []).map(x => x.title).slice(0, 2), facts_dropped: fc.dropped.length ? fc.dropped : undefined,
     };
     entry.techdose_link = articleUrl(entry); entry.path = entry.techdose_link.replace(BASE, '');
     // our own branded card is the article image when no licensed stock photo fits

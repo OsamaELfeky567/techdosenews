@@ -1119,7 +1119,10 @@ export default {
     // previous slot then and skips the run (wasted, and the slot keeps waiting for the :32 dispatcher)
     const utcNow = new Date();
     const pastSlotMinute = utcNow.getUTCMinutes() >= 17;
-    if (SLOT_HOURS_UTC.includes(utcNow.getUTCHours()) && pastSlotMinute && cairoH >= 7 && cairoH < 23) ctx.waitUntil(autoDispatch(env, "generate.yml", 200).then((r) => console.log('auto dispatch:', JSON.stringify(r))).catch((e) => console.log('auto dispatch failed:', e.message)));
+    // In a slot hour the guard is the slot dispatcher, not the run-age gate: the three slots are 4-5 h apart,
+    // so the previous slot's run always looks "recent" and the old 200-minute gate swallowed the 13:17 UTC slot
+    // on 11 Dec (the 11:32 run was 116 minutes old). slotDispatch checks the published index and any queued run.
+    if (SLOT_HOURS_UTC.includes(utcNow.getUTCHours()) && pastSlotMinute && cairoH >= 7 && cairoH < 23) ctx.waitUntil(slotDispatch(env).then((r) => console.log('slot dispatch (in-slot):', JSON.stringify(r))).catch((e) => console.log('slot dispatch failed:', e.message)));
     if (cairoH >= 7 && cairoH < 24) ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 200).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     // GitHub's own scheduler cannot be relied on (Actions disruption 7 Dec 2026 left every cron dead in this
     // repo), so the workflows that only had a cron get a keeper here. Each call is gated by the age of that

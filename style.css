@@ -833,6 +833,6 @@ a.sb-latest-item{color:inherit;text-decoration:none}
 /* Structural mobile fix (12 Dec): a flex child defaults to min-width:auto, so a wide row inside
    .sb-container (the .td-subchips tag chips) widened the wrapper and the whole document instead of
    scrolling inside itself. min-width:0 lets the wrapper shrink and the chips row scrolls; the
-   max-width keeps the row inside its column. This replaces the html{overflow-x:clip} band-aid. */
+   max-width keeps the row inside its column. This replaces the earlier overflow-x clip band-aid. */
 .sb-container>*{min-width:0}
 .td-subchips{max-width:100%}

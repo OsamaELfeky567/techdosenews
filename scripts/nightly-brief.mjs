@@ -178,10 +178,22 @@ function splitSilences(wav) {
   const marks = [...log.matchAll(/silence_end: ([0-9.]+)/g)].map(m => parseFloat(m[1]));
   return marks;
 }
+// TTS-only text normalisation: the voice must say the site name as words, not read it as a URL.
+// Before this, "td-arabi.com" came out as "TD minus arabi dot com". Captions and on-screen text keep the real spelling.
+function speechFix(t) {
+  return String(t || '')
+    .replace(/(?:https?:\/\/)?(?:www\.)?td[-\s]?arabi\.com\S*/gi, 'تي دي داش عربي دوت كوم')
+    .replace(/(?:https?:\/\/)?(?:www\.)?td[-\s]?arabi(?![\w.])/gi, 'تي دي داش عربي')
+    .replace(/(?:https?:\/\/)?t\.me\/\S*/gi, 'تيليجرام')
+    .replace(/(?:https?:\/\/)?(?:www\.)?([\w-]+)\.com(?:\/\S*)?/gi, (m, d) => `${d} دوت كوم`)
+    .replace(/تليجرام\s+تيليجرام/g, 'تليجرام')
+    .replace(/\bTD\b/g, 'تي دي');
+}
+
 async function narration(scenes, outWav, cta) {
   const items = scenes.map((s, i) => ({ i, text: s.vo || '' })).filter(x => x.text);
   if (cta) items.push({ i: scenes.length, text: cta });
-  const texts = items.map(x => x.text);
+  const texts = items.map(x => speechFix(x.text));   // spoken form only
   const byIdx = new Array(scenes.length + (cta ? 1 : 0)).fill(null);
   if (texts.length && KEY) {
     const joined = texts.join('\n\n');
@@ -216,7 +228,7 @@ async function narration(scenes, outWav, cta) {
   }
   for (let k = 0; k < items.length; k++) {
     const f = path.join(work, `seg${k}.wav`);
-    const txt = items[k].text || (scenes[items[k].i] && scenes[items[k].i].head) || '';
+    const txt = speechFix(items[k].text || (scenes[items[k].i] && scenes[items[k].i].head) || '');
     try { await edgeTts(txt, f); } catch (e) { console.error('edge tts fail', items[k].i, e.message); }
     byIdx[items[k].i] = applySpeed(f);
   }

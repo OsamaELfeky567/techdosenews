@@ -4,11 +4,11 @@
   var DAY = 864e5, SHOW_DAYS = 3;
 
   var ICONS = {
-    prices: '<rect x="7" y="2.6" width="10" height="18.8" rx="2.6"/><path d="M10.9 18.4h2.2"/>',
+    prices: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.4"/>',
     'free-tools': '<rect x="3" y="8" width="18" height="12" rx="2.4"/><path d="M8.6 8V6.2a2 2 0 0 1 2-2h2.8a2 2 0 0 1 2 2V8"/><path d="M3 13.2h18"/>',
     guides: '<path d="M4.2 5.6A2.6 2.6 0 0 1 6.8 3H19v18H6.8a2.6 2.6 0 0 1-2.6-2.6z"/><path d="M8.2 3v18"/>',
     compare: '<path d="M12 4.2v15.6"/><path d="M6.2 7.8h11.6"/><path d="M6.2 7.8l-2.9 5.6h5.8z"/><path d="M17.8 7.8l-2.9 5.6h5.8z"/>',
-    phones: '<circle cx="10.9" cy="10.9" r="6.4"/><path d="M19.7 19.7l-4.2-4.2"/>',
+    phones: '<rect x="5" y="2" width="14" height="20" rx="2.6"/><path d="M12 18.4h.01"/>',
     videos: '<circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.5l5.6 3.5-5.6 3.5z"/>'
   };
   function iconSvg(id) {

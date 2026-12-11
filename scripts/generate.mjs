@@ -389,12 +389,10 @@ function analysisProblem(analysis, c) {
   for (const n of nums) if (!src.includes(n)) return 'number not in source: ' + n;
   return '';
 }
-// Numbers are the easiest thing for a model to invent, and the most damaging to publish (owner rule, 11 Dec 2026:
-// review matters). Every number in the body - written as a digit or as an Arabic/English word - must appear, with the
-// same value, in the source text the article was written from. A sentence carrying a number the sources never state is
-// removed, never guessed or rounded; if that leaves the body under MIN_WORDS the candidate is dropped for this slot.
-// A story with three or more distinct numbers also needs a second independent source: one wrong summary is enough to
-// publish a wrong figure, which is exactly how "7 of 8 wins" reached the site.
+// Numbers are the easiest thing for a model to invent and the most damaging to publish (owner rule, 11 Dec 2026).
+// Rule, per number rather than per article: a figure (price, percentage, count, date) must appear in at least two
+// independent sources. A sentence carrying a number that only one source states is removed; the article still
+// publishes on its remaining verified content. If that leaves the body under MIN_WORDS the candidate is dropped.
 const AR_NUM = { 'صفر':0,'واحد':1,'واحدة':1,'اثنان':2,'اثنين':2,'اثنتان':2,'اثنتين':2,'ثلاث':3,'ثلاثة':3,'أربع':4,'أربعة':4,'خمس':5,'خمسة':5,'ست':6,'ستة':6,'سبع':7,'سبعة':7,'ثمان':8,'ثماني':8,'ثمانية':8,'تسع':9,'تسعة':9,'عشر':10,'عشرة':10,'عشرون':20,'ثلاثون':30,'أربعون':40,'خمسون':50,'ستون':60,'سبعون':70,'ثمانون':80,'تسعون':90,'مئة':100,'مائة':100,'مئتان':200,'ألف':1000,'آلاف':1000 };
 const EN_NUM = { zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,hundred:100,thousand:1000,million:1000000 };
 function numValues(text) {
@@ -409,19 +407,25 @@ function numValues(text) {
   out.delete(0);
   return out;
 }
+// one number set per source, so "twice in the same article" never counts as corroboration
+function sourceNumberSets(c) {
+  const chunks = String(c.fullText || '').split(/\n\n--- مصدر إضافي:/).map(x => x.trim()).filter(Boolean);
+  const texts = [String(c.title || '') + ' ' + (chunks[0] || ''), ...chunks.slice(1)];
+  return texts.map(t => numValues(t));
+}
 function bodyFactCheck(body, c) {
-  const srcText = [c.fullText || '', c.title || '', ...(c.extra || []).map(x => (x.title || '') + ' ' + (x.fullText || ''))].join(' ');
-  const srcVals = numValues(srcText);
+  const sets = sourceNumberSets(c);
+  const corroborated = v => sets.filter(set => set.has(v)).length >= 2;
   const dropped = [];
   const keep = (text) => String(text).split(/(?<=[.؟!])\s+/).filter(sent => {
-    const bad = [...numValues(sent)].filter(v => !srcVals.has(v));
+    const bad = [...numValues(sent)].filter(v => !corroborated(v));
     if (bad.length) { dropped.push(bad.join('+')); return false; }
     return true;
   }).join(' ');
   const html = String(body || '');
   const cleaned = html.replace(/(>)([^<]+)(<)/g, (m, a, txt, b) => a + keep(txt) + b);
-  const numbers = numValues(bodyText(cleaned)).size;
-  return { cleaned, dropped, numbers, needs_second_source: !(c.extra && c.extra.length) && numbers >= 3 };
+  const left = numValues(bodyText(cleaned)).size;
+  return { cleaned, dropped, sources: sets.length, numbers: left };
 }
 // ---------- image ----------
 const BAD_IMG = /logo|avatar|icon|favicon|sprite|badge|pixel|spacer|placeholder|\.svg|\.gif/i;
@@ -694,8 +698,9 @@ async function main() {
     (res.tried = res.tried || []).push(c.sourceName);
     c.fullText = c.text;
     try { const t = strip(await get('https://r.jina.ai/' + c.link, 15000, { Accept: 'text/plain' })); if (t.length > c.text.length) c.fullText = t.slice(0, 7000); } catch {}
-    // short source: combine it with up to two related sources instead of publishing a thin article
-    if ((c.fullText || '').length < MULTI_MIN_CHARS) {
+    // Combine the story with up to two related sources: a short source needs them to reach MIN_WORDS, and every
+    // article needs a second independent source for its numbers (owner rule, 11 Dec: one source is not enough).
+    if (true) {
       const extra = [];
       for (const x of uniq) {
         if (x === c || x._used || (x.text || '').length < 1200) continue;
@@ -749,7 +754,7 @@ async function main() {
     if (gp.length) { res.errors.push('gate: ' + gp.join('; ')); log('  gate rejected:', gp.join('; ')); continue; }
     // numbers the source never states: drop the sentence, never publish a guess
     // never let a checker bug stop publishing: a failure here logs and publishes as-is
-    let fc = { cleaned: a.body, dropped: [], numbers: 0, needs_second_source: false };
+    let fc = { cleaned: a.body, dropped: [], numbers: 0, sources: 1 };
     try { fc = bodyFactCheck(a.body, c); } catch (e) { log('  number check failed, publishing as-is:', e.message); }
     if (fc.dropped.length) {
       log('  numbers not in source, sentence dropped:', fc.dropped.join(' | '));
@@ -758,11 +763,7 @@ async function main() {
       log('  after number check:', q.words, 'words, quality', q.score);
       if (q.words < MIN_WORDS) { res.errors.push('thin after dropping unverified numbers (' + q.words + 'w)'); log('  skipping candidate: unverified numbers left it thin'); continue; }
     }
-    if (fc.needs_second_source) {
-      res.errors.push('number-heavy story needs a second source (' + fc.numbers + ' numbers)');
-      log('  skipping candidate: ' + fc.numbers + ' distinct numbers from a single source');
-      continue;
-    }
+    if (fc.dropped.length) log('  numbers not in two sources:', fc.dropped.join(' | '), '| sources used:', fc.sources);
     const img = await pickImage(c, a);
     const dims = img.dims || null;
     // Original analysis is required for AdSense; an analysis that invents a number is dropped, never published.

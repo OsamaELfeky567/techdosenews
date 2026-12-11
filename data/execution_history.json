@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-11T05:04:07.686Z",
+    "status": "published",
+    "title": "لعبة جي تي إيه 6 تحصد جائزة الإخراج الأفضل في حفل توزيع الجوائز",
+    "errors": [
+      "feed techxar: fetch failed"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-10T17:47:50.340Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -554,13 +563,6 @@
     "errors": [
       "thin body 220w < 280"
     ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-05T14:29:07.929Z",
-    "status": "no_candidates",
-    "title": "",
-    "errors": [],
     "provider": ""
   }
 ]

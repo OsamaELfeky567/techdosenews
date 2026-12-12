@@ -33,6 +33,17 @@ jobs:
           echo "ok=$(jq -r '.ok' /tmp/car.json)" >> "$GITHUB_OUTPUT"
           echo "date=$(jq -r '.date // empty' /tmp/car.json)" >> "$GITHUB_OUTPUT"
 
+      - name: Report a skipped carousel
+        if: always() && steps.render.outputs.ok != 'true'
+        run: |
+          why=$(jq -r '.skipped // "render step did not report ok"' /tmp/car.json 2>/dev/null || echo "render step did not report ok")
+          pool=$(jq -c '.pool // {}' /tmp/car.json 2>/dev/null || echo "{}")
+          echo "## Instagram carousel skipped" >> "$GITHUB_STEP_SUMMARY"
+          echo "- reason: $why" >> "$GITHUB_STEP_SUMMARY"
+          echo "- pool: $pool" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::Instagram carousel not posted: $why (pool $pool)"
+          exit 1
+
       - name: Publish slides to the site
         if: steps.render.outputs.ok == 'true'
         run: |

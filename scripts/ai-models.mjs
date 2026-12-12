@@ -23,6 +23,7 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const ARD = d => { const [y, m, dd] = String(d).split('-').map(Number); return y ? `${AR(dd)} ${MONTHS[m - 1]} ${AR(y)}` : ''; };
+const round6 = x => Math.round(x * 1e6) / 1e6;
 const dp = x => { const a = Math.abs(x); return a >= 1 ? 2 : a >= 0.01 ? 3 : 4; };
 const usd = x => { const s = x.toFixed(dp(x)).replace(/0+$/, '').replace(/\.$/, '').replace('.', '٫'); return `${AR(s)} $`; };
 const arNum = n => AR(Number(n).toLocaleString('en-US'));
@@ -140,12 +141,12 @@ function normalize(raw) {
       created: new Date(m.created * 1000).toISOString().slice(0, 10),
       context: Number(m.context_length) || 0,
       max_out: Number((m.top_provider && m.top_provider.max_completion_tokens) || 0),
-      price_in: Number(m.pricing.prompt) * 1e6,
-      price_out: Number(m.pricing.completion) * 1e6,
-      price_cache: m.pricing.input_cache_read ? Number(m.pricing.input_cache_read) * 1e6 : null,
+      price_in: round6(Number(m.pricing.prompt) * 1e6),
+      price_out: round6(Number(m.pricing.completion) * 1e6),
+      price_cache: m.pricing.input_cache_read ? round6(Number(m.pricing.input_cache_read) * 1e6) : null,
       tiered_from: overrides.length ? Number(overrides[0].min_prompt_tokens) || null : null,
-      tiered_in: overrides.length ? Number(overrides[0].prompt) * 1e6 : null,
-      tiered_out: overrides.length ? Number(overrides[0].completion) * 1e6 : null,
+      tiered_in: overrides.length ? round6(Number(overrides[0].prompt) * 1e6) : null,
+      tiered_out: overrides.length ? round6(Number(overrides[0].completion) * 1e6) : null,
       in_mod: Array.isArray(arch.input_modalities) ? arch.input_modalities : ['text'],
       out_mod: Array.isArray(arch.output_modalities) ? arch.output_modalities : ['text'],
       open_weight: !!m.is_open_weight,
@@ -207,7 +208,7 @@ const CSS = `<style>
 .ai-note{font-size:.85rem;color:#64748b;margin:8px 0 18px;line-height:1.8}
 .ai-pill{display:inline-block;padding:2px 9px;border-radius:999px;background:#e0f2fe;color:#075985;font-size:.78rem;font-weight:700;margin:0 0 0 4px}
 .ai-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:#f1f5f9;color:#334155;font-size:.78rem;margin:2px}
-@media(max-width:700px){.ai-grid{grid-template-columns:repeat(2,1fr)}.ai-cards{grid-template-columns:1fr}.ai-t td:first-child{width:40%}}
+@media(max-width:700px){.ai-grid{grid-template-columns:repeat(2,1fr)}.ai-cards{grid-template-columns:1fr}.ai-t td:first-child{width:40%}.ai-hub th:nth-child(4),.ai-hub td:nth-child(4),.ai-idx th:nth-child(3),.ai-idx td:nth-child(3){display:none}}
 </style>`;
 
 function page({ title, desc, canonical, body, jsonld }) {
@@ -389,8 +390,8 @@ function hubPage(all) {
 <div><b>${ARD(newest.created)}</b><span>أحدث إصدار</span></div>
 </div>
 <h2>أقوى ١٠ نماذج حسب مؤشر الذكاء العام</h2>
-<div class="ai-w"><table class="ai-t"><thead><tr><th>النموذج</th><th>الشركة</th><th>الذكاء العام</th><th>الهندسة</th><th>السياق</th><th>سعر الدخل</th></tr></thead><tbody>${rows}</tbody></table></div>
-<p class="ai-note">مؤشر الذكاء العام من Artificial Analysis بيجمع اختبارات منطق ومعرفة وبرمجة في درجة واحدة، والترتيب هنا على الدرجة دي بس. السعر لكل مليون توكن دخل بالدولار.</p>
+<div class="ai-w"><table class="ai-t ai-hub"><thead><tr><th>النموذج</th><th>الشركة</th><th>الذكاء العام</th><th>الهندسة</th><th>السياق</th><th>سعر الدخل</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="ai-note">مؤشر الذكاء العام من Artificial Analysis بيجمّع مجموعة اختبارات في درجة واحدة، والترتيب هنا على الدرجة دي بس. السعر لكل مليون توكن دخل بالدولار.</p>
 <h2>أفضل نموذج لكل مهمة</h2>
 <div class="ai-cards">
 ${card('أعلى ذكاء عام', bestSmart, bestSmart ? AR(bestSmart.aa.intelligence) + ' نقطة' : '')}
@@ -445,7 +446,7 @@ function modelsIndex(all) {
 </select></div>
 <div class="ai-chips" id="aiChips">${chips}</div>
 <p id="aiCount" style="font-weight:700;color:#475569">${AR(all.length)} نموذج</p>
-<div class="ai-w"><table class="ai-t" id="aiTable"><thead><tr><th>النموذج</th><th>الشركة</th><th>الإصدار</th><th>السياق</th><th>الدخل</th><th>الخروج</th><th>الذكاء</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="ai-w"><table class="ai-t ai-idx" id="aiTable"><thead><tr><th>النموذج</th><th>الشركة</th><th>الإصدار</th><th>السياق</th><th>الدخل</th><th>الخروج</th><th>الذكاء</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="ai-note" id="aiEmpty" style="display:none">مفيش نتائج مطابقة. جرّب اسم تاني.</p>
 <script>
 (function(){

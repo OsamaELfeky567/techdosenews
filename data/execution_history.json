@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-12T19:40:26.698Z",
+    "status": "published",
+    "title": "مقارنة تحليلية بين جزئي لعبة جي تي إيه 6 وجي تي إيه 5 وأبرز الاختلافات التقنية",
+    "errors": [
+      "gate: near-duplicate title of art-1796816078574-rf2tq8",
+      "thin after dropping unverified numbers (614w)",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 4465",
+      "proofread gemini:gemini-3.5-flash-lite: Expected ',' or '}' after property value in JSON at position 50",
+      "thin after dropping unverified numbers (399w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-12T18:57:08.624Z",
     "status": "published",
     "title": "إلغاء صفقة الاندماج بين شركتي تسلا وسببيس إكس وتفاصيل كواليس السوق المالي",
@@ -562,15 +575,5 @@
       "thin body 260w < 280"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-06T05:22:03.074Z",
-    "status": "published",
-    "title": "يوتيوب تستبعد الأغاني المولّدة كليًا بالذكاء الاصطناعي من عائدات الاشتراكات وتطلق أدوات جديدة لحماية الفنانين",
-    "errors": [
-      "thin body 575w < 650",
-      "thin body 562w < 650"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-12T21:57:06.268Z",
+    "status": "published",
+    "title": "شركة ليدجر تحذر مستخدمي عناوين تابرود وتطلب نقل الأموال فوراً",
+    "errors": [
+      "thin after dropping unverified numbers (573w)",
+      "thin after dropping unverified numbers (551w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-12T21:15:06.199Z",
     "status": "published",
     "title": "استعراض أحدث تقنيات الذكاء الاصطناعي وحلول الشركات في معرض جيتكس 2026",
@@ -559,27 +569,6 @@
     "status": "published",
     "title": "تجربة استثنائية لصناعة الفوضى في لعبة جي تي إيه 6 عبر سلسلة جديدة",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-06T05:31:52.611Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 576w < 650",
-      "thin body 542w < 650",
-      "thin body 454w < 650"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-12T21:18:18.807Z",
-    "status": "published",
-    "title": "إطلاق نموذج الذكاء الاصطناعي أسترا ضمن بيئة عمل جيت هب كوبايلوت",
-    "errors": [
-      "feed techxar: fetch failed",
-      "thin after dropping unverified numbers (637w)"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

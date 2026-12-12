@@ -182,6 +182,31 @@ function sameTopic(a, b) {
   for (const w of A) if (B.has(w)) shared++;
   return shared >= 4 && shared / (A.size + B.size - shared) >= 0.3;
 }
+// Same-event guard (owner via main 12 Dec): one event, one article, one URL. Two drafts about the
+// same event can share no link, no title wording and no sentences, so the link/title/body checks above
+// miss them. This one asks a narrower question: do both drafts name the same two proper nouns in the
+// source headline AND share two distinctive Arabic title words? That is what "same event" looks like
+// without flagging two different stories that happen to share a brand.
+const EN_ENT_STOP = new Set('the with and for from that this how why what when about after into over more than will can not its has have was were are all but out now one two get first here just said says they their could would should best every make made back been being only even then these those which while where who very much many most some also new news report says update'.split(/\s+/));
+const entsOf = t => new Set(String(t || '').split(/\s+/).map(w => w.replace(/[^A-Za-z0-9]/g, '')).filter(w => w.length > 2 && /^[A-Z]/.test(w) && !EN_ENT_STOP.has(w.toLowerCase())).map(w => w.toLowerCase()));
+let GENERIC_TITLE_WORDS = null;
+function genericTitleWords(index) {
+  if (GENERIC_TITLE_WORDS) return GENERIC_TITLE_WORDS;
+  const df = new Map(); let n = 0;
+  for (const a of index || []) { const t = String(a.title || ''); if (!t) continue; n++; for (const w of topicSig(t)) df.set(w, (df.get(w) || 0) + 1); }
+  GENERIC_TITLE_WORDS = new Set(n ? [...df].filter(([, c]) => c / n >= 0.05).map(([w]) => w) : []);
+  return GENERIC_TITLE_WORDS;
+}
+function sameEvent(a, x, index) {
+  const A = topicSig(a.title), B = topicSig(x.title);
+  if (A.size < 3 || B.size < 3) return false;
+  const g = genericTitleWords(index);
+  const shared = [...A].filter(w => B.has(w) && !g.has(w));
+  if (shared.length < 2) return false;
+  const EA = entsOf(a.source_title), EB = entsOf(x.source_title);
+  let es = 0; for (const w of EA) if (EB.has(w)) es++;
+  return es >= 2;
+}
 function jaccard(a, b) { const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / (A.size + B.size - n); }
 
 // ---------- AI ----------
@@ -413,6 +438,7 @@ function gate(a, c, index) {
   for (const x of index.slice(0, 120)) {
     if (x.link && x.link === c.link) { problems.push('same source link as ' + x.id); break; }
     if (jaccard(x.title, a.title) > 0.4) { problems.push('near-duplicate title of ' + x.id); break; }
+    if (sameEvent(a, x, index)) { problems.push('same event as ' + x.id + ' (' + String(x.title || '').slice(0, 40) + ')'); break; }
     const xt = bodyToks(x.body); let n = 0; for (const w of bt) if (xt.has(w)) n++;
     if (bt.size && xt.size && n / (bt.size + xt.size - n) >= 0.3) { problems.push('near-duplicate body of ' + x.id); break; }
   }

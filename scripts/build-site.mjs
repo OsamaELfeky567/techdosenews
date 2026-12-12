@@ -222,7 +222,30 @@ const HEADER = `<header class="sb-header"><div class="sb-container">
 <div class="sb-logo-wrap" style="margin:0;font-size:inherit;font-weight:inherit"><a href="/" class="sb-logo" aria-label="TD بالعربي — الصفحة الرئيسية"><span class="sb-logo-mark">TD</span><span class="sb-logo-txt">بالعربي</span></a></div>
 <nav class="sb-nav" aria-label="القائمة الرئيسية">${NAV_HTML}</nav>
 <div class="sb-header-actions">${SOCIAL_ICONS}<button class="sb-theme-switch" id="sbThemeToggle" type="button" role="switch" aria-checked="false" onclick="tdToggleTheme()" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="sb-sw-knob"><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.6A8.6 8.6 0 0 1 10.4 3.4a8.6 8.6 0 1 0 10.2 10.2z"/></svg></span></button></div>
-</div></header>`;
+</div></header>
+<script>
+/* Web push, self-hosted (owner 12 Dec 2026): ask the moment the page loads, not after a timer.
+   If the browser ignores a permission request that has no user gesture, the first tap retries it. */
+(function(){
+  if(!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+  var API='https://td-bot.td-arabi.workers.dev';
+  function b64(v){var s=atob(v.replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+  async function go(){
+    try{
+      var reg=await navigator.serviceWorker.register('/push-sw.js',{scope:'/'});
+      var perm=Notification.permission;
+      if(perm==='default'){ try{ perm=await Notification.requestPermission(); }catch(e){} }
+      if(perm!=='granted') return false;
+      var k=await (await fetch(API+'/push/key')).json(); if(!k||!k.key) return false;
+      var sub=await reg.pushManager.getSubscription();
+      if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)});
+      await fetch(API+'/push/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({subscription:sub})});
+      return true;
+    }catch(e){ return false; }
+  }
+  go().then(function(ok){ if(!ok) document.addEventListener('click',function once(){document.removeEventListener('click',once);go();},{once:true}); });
+})();
+</script>`;
 const FOOTER = `<footer class="sb-footer"><div class="sb-container">
 <div class="sb-footer-grid"><div class="sb-footer-col"><div class="sb-footer-logo">TD <span>بالعربي</span></div>
 <p>منصة عربية متخصصة في تغطية أخبار التقنية والذكاء الاصطناعي والشركات الناشئة.</p></div></div>

@@ -250,6 +250,65 @@ async function handleFbPost(env, req) {
   return json({ ok: true, post_id: j.id, type: "link-comment", comment_id: c.id || null, comment_error: c.error?.message || null });
 }
 
+// ---- Web push, self-hosted (owner 12 Dec 2026) -------------------------------------------------------
+// No third party and nothing for the owner to sign up for. The page registers /push-sw.js on load and asks
+// for permission immediately; the browser hands back a subscription that is stored in KV. When an article
+// publishes, the worker signs a VAPID JWT with the P-256 key in the PUSH_PRIVATE secret and sends a
+// payload-less push to every subscription; the service worker wakes, fetches /push/latest and shows the
+// notification. Payload-less push avoids aes128gcm encryption entirely and works in every modern browser.
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64uDec = (str) => Uint8Array.from(atob(str.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - str.length % 4) % 4)), (c) => c.charCodeAt(0));
+async function vapidJwt(env, audience) {
+  const pub = String(env.PUSH_PUBLIC || '');
+  const privRaw = b64uDec(String(env.PUSH_PRIVATE || ''));
+  const key = await crypto.subtle.importKey('jwk', {
+    kty: 'EC', crv: 'P-256', d: b64u(privRaw),
+    x: b64u(b64uDec(pub).slice(1, 33)), y: b64u(b64uDec(pub).slice(33, 65)),
+  }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const header = b64u(new TextEncoder().encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
+  const payload = b64u(new TextEncoder().encode(JSON.stringify({
+    aud: audience, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'mailto:push@td-arabi.com',
+  })));
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(header + '.' + payload));
+  return header + '.' + payload + '.' + b64u(sig);
+}
+async function handlePushSubscribe(env, req) {
+  const body = await req.json().catch(() => ({}));
+  const sub = body.subscription || body;
+  if (!sub || !sub.endpoint || !sub.keys) return json({ ok: false, error: 'bad subscription' }, 400);
+  const id = 'push:' + (await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sub.endpoint))).byteLength + ':' +
+    b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sub.endpoint))).slice(0, 32);
+  await env.SUBS.put(id, JSON.stringify({ endpoint: sub.endpoint, keys: sub.keys, at: new Date().toISOString(), ua: String(req.headers.get('user-agent') || '').slice(0, 120) }), { expirationTtl: 60 * 60 * 24 * 400 });
+  const n = +(await env.SUBS.get('push:count') || 0);
+  await env.SUBS.put('push:count', String(n + 1));
+  return json({ ok: true, id });
+}
+async function pushSend(env, title, url) {
+  if (!env.PUSH_PRIVATE || !env.PUSH_PUBLIC) return { ok: false, error: 'push keys not configured' };
+  const list = await env.SUBS.list({ prefix: 'push:' });
+  const subs = [];
+  for (const k of list.keys) {
+    if (!k.name.startsWith('push:') || k.name === 'push:count' || k.name === 'push:latest') continue;
+    const v = await env.SUBS.get(k.name);
+    if (v) { try { subs.push({ key: k.name, ...JSON.parse(v) }); } catch (e) {} }
+  }
+  let sent = 0, gone = 0, failed = 0;
+  for (const s of subs) {
+    try {
+      const aud = new URL(s.endpoint).origin;
+      const jwt = await vapidJwt(env, aud);
+      const r = await fetch(s.endpoint, {
+        method: 'POST',
+        headers: { TTL: '86400', Authorization: 'vapid t=' + jwt + ', k=' + env.PUSH_PUBLIC, 'content-length': '0' },
+      });
+      if (r.status === 201 || r.status === 200) sent++;
+      else if (r.status === 404 || r.status === 410) { await env.SUBS.delete(s.key); gone++; }
+      else failed++;
+    } catch (e) { failed++; }
+  }
+  return { ok: true, sent, gone, failed, total: subs.length };
+}
+
 // ---- Daily page carousel (17:30 Cairo). GitHub's scheduler cannot be trusted in this repo, so the worker
 // owns the slot: a dedicated cron fires at 17:30 Cairo in both DST seasons and this window retries every
 // tick until 18:30 if meta.json is not live yet. The fbcar:<date> key is the single source of truth, so a
@@ -801,6 +860,16 @@ async function handleTgPost(env, req) {
   if (!link.startsWith(env.SITE + "/news/") || link.length > 300) return json({ ok: false, error: "bad url" }, 400);
   const key = "tgpost:" + link;
   if (await env.SUBS.get(key)) return json({ ok: true, skipped: "already posted" });
+  // every article also becomes the latest push payload, and the push goes out here (one article, one push)
+  try {
+    const pg = await fetch(link, { headers: { "user-agent": "td-arabi-push" } });
+    if (pg.ok) {
+      const h = await pg.text();
+      const t = (h.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']*)["']/i) || [])[1] || '';
+      if (t) await env.SUBS.put("push:latest", JSON.stringify({ title: t.replace(/&amp;/g, '&').replace(/&quot;/g, '"'), url: link, at: new Date().toISOString() }), { expirationTtl: 86400 * 7 });
+    }
+  } catch (e) {}
+  try { const pr = await pushSend(env); console.log('push:', JSON.stringify(pr)); } catch (e) { console.log('push failed:', e.message); }
   const page = await fetch(link, { headers: { "user-agent": "td-arabi-tg-poster" } });
   if (!page.ok) return json({ ok: false, error: "page not live", status: page.status }, 404);
   const html = await page.text();
@@ -1126,6 +1195,10 @@ export default {
     if (["/music", "/videoupload", "/videometa", "/videocover"].includes(url.pathname) && (req.method === "POST" || url.pathname === "/music")) return handleVideoStore(env, req, url);
     if (req.method === "GET" && (url.pathname.startsWith("/v/") || url.pathname.startsWith("/c/") || url.pathname.startsWith("/vmeta/"))) return handleMediaFile(env, url);
     if (req.method === "POST" && url.pathname === "/videopost") return handleVideoPost(env, req);
+    if (req.method === "POST" && url.pathname === "/push/subscribe") return handlePushSubscribe(env, req);
+    if (req.method === "GET" && url.pathname === "/push/latest") { const v = await env.SUBS.get("push:latest"); return json(v ? JSON.parse(v) : { title: "", url: env.SITE }); }
+    if (req.method === "GET" && url.pathname === "/push/key") return json({ key: env.PUSH_PUBLIC || null });
+    if (req.method === "GET" && url.pathname === "/push/count") return json({ count: +(await env.SUBS.get("push:count") || 0) });
     if (req.method === "GET" && url.pathname === "/videolast") { const o = {}; for (const k of Object.keys(MEDIA)) o[k] = JSON.parse((await env.SUBS.get("vid-last:" + k)) || "null"); return json(o); }
     if (req.method === "POST" && url.pathname === "/tgdigest") return handleTgDigest(env, req);
     if (req.method === "POST" && url.pathname === "/tgpost") return handleTgPost(env, req);

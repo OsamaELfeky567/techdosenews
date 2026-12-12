@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T21:03:43.942Z",
+ "at": "2026-12-12T03:05:06.583Z",
  "alerts": [
   {
    "type": "jump",
@@ -9,7 +9,67 @@
    "old": 17065,
    "new": 22500,
    "pct": 31.8,
-   "at": "2026-12-11T21:03:43.942Z"
+   "at": "2026-12-12T03:05:06.583Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|honor|هونر X5c 4G|4|64",
+   "name": "هونر X5c 4G",
+   "store": "jumia",
+   "old": 8766,
+   "new": 30000,
+   "pct": 242.2,
+   "at": "2026-12-12T03:05:06.583Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|oppo|أوبو A6x 4G|4|64",
+   "name": "أوبو A6x 4G",
+   "store": "jumia",
+   "old": 9995,
+   "new": 33970,
+   "pct": 239.9,
+   "at": "2026-12-12T03:05:06.583Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|samsung|سامسونج جالاكسي A17 5G|6|128",
+   "name": "سامسونج جالاكسي A17 5G",
+   "store": "jumia",
+   "old": 15696,
+   "new": 74970,
+   "pct": 377.6,
+   "at": "2026-12-12T03:05:06.583Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|honor|هونر X6c 4G|6|256",
+   "name": "هونر X6c 4G",
+   "store": "jumia",
+   "old": 15280,
+   "new": 30000,
+   "pct": 96.3,
+   "at": "2026-12-12T03:05:06.583Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|nokia|نوكيا Noika105||",
+   "name": "نوكيا Noika105",
+   "store": "jumia",
+   "old": 3000,
+   "new": 9970,
+   "pct": 232.3,
+   "at": "2026-12-12T03:05:06.583Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|honor|هونر X7d 5G|8|256",
+   "name": "هونر X7d 5G",
+   "store": "jumia",
+   "old": 18150,
+   "new": 30000,
+   "pct": 65.3,
+   "at": "2026-12-12T03:05:06.583Z"
   }
  ],
  "sources": [
@@ -22,7 +82,7 @@
   {
    "id": "miamicenter",
    "ok": true,
-   "rows": 301,
+   "rows": 300,
    "held": 1
   },
   {
@@ -76,8 +136,8 @@
   {
    "id": "jumia",
    "ok": true,
-   "rows": 332,
-   "held": 0
+   "rows": 317,
+   "held": 6
   }
  ]
 }

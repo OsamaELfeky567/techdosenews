@@ -1,23 +1,24 @@
 {
-  "updated": "2026-12-09",
-  "note": "Hand-pinned internal links. The automatic related() scoring picks links by category, tags and title words, so an article that answers a long-tail query with no category peers can end up with no inbound link at all. A pin forces one clear in-body link with fixed anchor text on the listed source pages. Keep the list short and topical.",
-  "pins": [
-    {
-      "to": "/news/gta-6-writer-x-account-deleted-reason-yyn81m/",
-      "anchor": "سبب حذف حساب كاتبة قصة GTA 6",
-      "note": "أشهر سؤال في البحث عن الخبر ده لسه بيوصل لصفحة تانية، فاللينك ده بيوجهه للمقال الصح",
-      "from": [
-        "/news/gta-6-mission-replay-reasons-qfd7nj/",
-        "/news/gta-6-story-twist-hidden-details-6la0lx/",
-        "/news/gta-6-love-and-destruction-dynamics-mxkijs/",
-        "/news/rockstar-gta6-relationship-satire-aavmjt/",
-        "/news/gta-6-real-dimez-voice-actors-party-mwrkum/",
-        "/news/brian-voice-actor-gta-6-dialogue-lines-e5huqk/",
-        "/news/gta-6-mandy-actor-reacts-mllk5h/",
-        "/news/dan-houser-new-project-american-caper-tj2u46/",
-        "/news/take-two-gta-6-github-purge-4zfukg/",
-        "/news/gta-6-developers-explain-special-features-t0lxze/"
-      ]
-    }
-  ]
+ "updated": "2026-12-12",
+ "note": "Hand-pinned internal links. The automatic related() scoring picks links by category, tags and title words, so an article that answers a long-tail query with no category peers can end up with no inbound link at all. A pin forces one clear in-body link with fixed anchor text on the listed source pages. Keep the list short and topical.",
+ "pins": [
+  {
+   "to": "/news/gta-6-writer-x-account-deleted-reason-yyn81m/",
+   "anchor": "سبب حذف حساب كاتبة قصة GTA 6",
+   "note": "أشهر سؤال في البحث عن الخبر ده لسه بيوصل لصفحة تانية، فاللينك ده بيوجهه للمقال الصح",
+   "from": [
+    "/news/gta-6-suspect-claims-to-be-jason-f6iy2m/",
+    "/news/gta-6-mission-replay-reasons-qfd7nj/",
+    "/news/gta-6-story-twist-hidden-details-6la0lx/",
+    "/news/gta-6-love-and-destruction-dynamics-mxkijs/",
+    "/news/rockstar-gta6-relationship-satire-aavmjt/",
+    "/news/gta-6-real-dimez-voice-actors-party-mwrkum/",
+    "/news/brian-voice-actor-gta-6-dialogue-lines-e5huqk/",
+    "/news/gta-6-mandy-actor-reacts-mllk5h/",
+    "/news/dan-houser-new-project-american-caper-tj2u46/",
+    "/news/take-two-gta-6-github-purge-4zfukg/",
+    "/news/gta-6-developers-explain-special-features-t0lxze/"
+   ]
+  }
+ ]
 }

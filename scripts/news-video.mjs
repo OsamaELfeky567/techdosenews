@@ -75,8 +75,12 @@ async function pickStories() {
   // description from the article's og:description). Otherwise the slot renders nothing and stays empty,
   // which is the owner's rule: an empty gap beats a thin post (11 Dec).
   const ok = i => i.title && i.pub && !BANNED.test(i.title + ' ' + i.desc) && !used.has(i.url) && (KIND !== 'midday' || String(i.desc || '').trim().length >= 60);
+  // Fresh first, then widen one rung at a time. On a thin morning (11 Dec carried a single
+  // article) the 24h pool held one story and the 48h rung two, so the 09:00 story missed and
+  // landed at 10:15. A third rung lets the slot go out on time instead of waiting for a new article.
   let pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - 24 * 3600e3));
   if (pool.length < MIN) pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - 48 * 3600e3));
+  if (pool.length < MIN) pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - 72 * 3600e3));
   pool.sort((a, b) => b.pub - a.pub);
   const picked = [], sec = {};
   for (const cap of [1, 2, 3]) for (const i of pool) { if (picked.length >= WANT) break; if (!picked.includes(i) && (sec[i.section] || 0) < cap) { sec[i.section] = (sec[i.section] || 0) + 1; picked.push(i); } }

@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-12T09:57:05.168Z",
+    "status": "published",
+    "title": "تفاصيل بطاقة نظام أسترا ونموذج جي بي تي من شركة أوبن إيه آي",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-12T09:15:06.246Z",
     "status": "published",
     "title": "أبرز إعلانات وجوائز حفل The Game Awards 2026",
@@ -557,13 +564,6 @@
     "errors": [
       "expand gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 18"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T17:43:06.944Z",
-    "status": "published",
-    "title": "مشروع دان هاوسر الجديد يسلط الضوء على توجهاته الفنية بعد مغادرة روكستار",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -1141,7 +1141,9 @@ export default {
       return;
     }
     if (cron === "32 5,11,17 * * *") {
-      ctx.waitUntil(slotDispatch(env).then((r) => console.log('slot dispatch:', JSON.stringify(r))).catch((e) => console.log('slot dispatch failed:', e.message)));
+      // the slot dispatcher is retired (12 Dec, trend-driven publishing); this cron now just nudges the
+      // same 40-minute trend cadence so an idle hour still gets a run.
+      ctx.waitUntil(autoDispatch(env, "generate.yml", 40).then((r) => console.log('trend dispatch (cron):', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
       return;
     }
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
@@ -1159,9 +1161,10 @@ export default {
     // In a slot hour the guard is the slot dispatcher, not the run-age gate: the three slots are 4-5 h apart,
     // so the previous slot's run always looks "recent" and the old 200-minute gate swallowed the 13:17 UTC slot
     // on 11 Dec (the 11:32 run was 116 minutes old). slotDispatch checks the published index and any queued run.
-    // The Cairo window must not exclude a slot: the first slot is 04:17 UTC = 06:17 Cairo, so a `cairoH >= 7`
-    // guard silently swallowed it (12 Dec). The slot list itself already bounds the hours.
-    if (await slotHours().then(hs => hs.includes(utcNow.getUTCHours())) && pastSlotMinute && cairoH >= 6 && cairoH < 24) ctx.waitUntil(slotDispatch(env).then((r) => console.log('slot dispatch (in-slot):', JSON.stringify(r))).catch((e) => console.log('slot dispatch failed:', e.message)));
+    // Owner decision 12 Dec 2026: publishing is trend-driven, not clock-driven. No slot gate: dispatch
+    // generate.yml whenever the last run is older than 40 minutes, all day (06:00-01:00 Cairo). The workflow
+    // itself decides whether a candidate is worth publishing, and keeps a 20-minute minimum gap.
+    if (cairoH >= 6) ctx.waitUntil(autoDispatch(env, "generate.yml", 40).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     if (cairoH >= 7 && cairoH < 24) ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 200).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     // GitHub's own scheduler cannot be relied on (Actions disruption 7 Dec 2026 left every cron dead in this
     // repo), so the workflows that only had a cron get a keeper here. Each call is gated by the age of that

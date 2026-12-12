@@ -48,9 +48,11 @@ async function pickStories() {
   }
   const dayStart = new Date(Date.now() - 24 * 3600e3);
   let pool = items.filter(i => i.title && i.pub && i.pub >= dayStart && !BANNED.test(i.title + ' ' + i.desc));
+  const eligible24h = pool.length;
   // Fallback window widened to 48h (11 Dec): after the duplicate merge the day can hold a single unique
   // story, and a 36h window still missed yesterday morning's articles, so the carousel skipped entirely.
   if (pool.length < MIN) pool = items.filter(i => i.title && i.pub && i.pub >= new Date(Date.now() - 48 * 3600e3) && !BANNED.test(i.title + ' ' + i.desc));
+  const eligible48h = pool.length;
   // score: newest first, one story per section before repeating, topic clusters capped
   pool.sort((a, b) => b.pub - a.pub);
   const picked = [], sec = {}, clu = {};
@@ -62,7 +64,10 @@ async function pickStories() {
     sec[i.section] = (sec[i.section] || 0) + 1; picked.push(i);
   };
   for (const cap of [1, 2, 3]) { for (const i of pool) { if (picked.length >= WANT && cap > 1) break; take(i, cap); } }
-  return picked.slice(0, MAX);
+  return {
+    picked: picked.slice(0, MAX),
+    pool: { fetched: items.length, eligible24h, eligible48h, min: MIN, window: eligible24h >= MIN ? '24h' : '48h' },
+  };
 }
 
 const AR_DIGITS = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
@@ -126,10 +131,18 @@ function render(html, jpgPath) {
 }
 
 const WM = /gsmarena|wccftech|sammobile|phonearena|gettyimages|shutterstock|alamy|youtube|ytimg|twimg|fbcdn|instagram/i; // images from these hosts usually carry another site's logo: use the plain navy card instead
-const stories = await pickStories();
+const pick = await pickStories();
+const stories = pick.picked;
 stories.forEach(s => { if (WM.test(s.image || '')) s.image = ''; });
-console.error('stories:', stories.length);
-if (stories.length < MIN) { console.log(JSON.stringify({ ok: false, skipped: 'fewer than ' + MIN + ' stories', count: stories.length })); process.exit(0); }
+console.error('stories:', stories.length, 'pool:', JSON.stringify(pick.pool));
+if (stories.length < MIN) {
+  // A skip used to exit quietly, so the workflow stayed green while nothing was posted. Say why, with the
+  // pool size, and let the workflow fail the run (see "Report a skipped carousel" in carousel.yml).
+  const skipped = 'only ' + stories.length + ' eligible stor' + (stories.length === 1 ? 'y' : 'ies') + ', minimum is ' + MIN;
+  console.error('CAROUSEL SKIPPED: ' + skipped + ' | pool ' + JSON.stringify(pick.pool));
+  console.log(JSON.stringify({ ok: false, skipped, count: stories.length, date: today, pool: pick.pool }));
+  process.exit(0);
+}
 fs.mkdirSync(dir, { recursive: true });
 const slides = [];
 render(coverHtml(stories), path.join(dir, 's1.jpg')); slides.push('s1.jpg');

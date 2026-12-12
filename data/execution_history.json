@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-12T21:18:18.807Z",
+    "status": "published",
+    "title": "إطلاق نموذج الذكاء الاصطناعي أسترا ضمن بيئة عمل جيت هب كوبايلوت",
+    "errors": [
+      "feed techxar: fetch failed",
+      "thin after dropping unverified numbers (637w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-12T20:29:07.107Z",
     "status": "published",
     "title": "معالج إكساينوس 2700 في هاتف جالاكسي إس 27 بكفاءة حرارية عالية",
@@ -564,14 +574,5 @@
       "thin body 454w < 650"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-06T05:28:32.591Z",
-    "status": "published",
-    "title": "تجربة واختبار سماعات شاومي كليب الجديدة بتصميمها الفريد وخصائصها العملية",
-    "errors": [
-      "thin body 489w < 650"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

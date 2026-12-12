@@ -2,7 +2,7 @@
 """Daily Facebook page carousel builder (TD بالعربي).
 
 Renders 6 slides at 1080x1350 into ./slides (01-cover, 02-hook, 03..05 item cards, 06-final),
-then you commit that folder to the repo as carousel/fb-<YYYY-MM-DD>/ together with meta.json
+then commit that folder to the repo as carousel/fb-<YYYY-MM-DD>/ together with meta.json
 ({"images": [...], "caption": "...", "fallback_caption": "..."}). The td-bot worker posts it on the
 page at 17:30 Cairo from https://td-arabi.com/carousel/fb-<date>/meta.json, so never post by hand.
 
@@ -10,6 +10,10 @@ To reuse: set C to the category colour (AI #7c3aed, security #c81e1e, phones #25
 orange, companies green), then edit the pill, the cover/hook/final text and the `items` list.
 Every fact must be checkable against a named source; no store names, no politics, religion,
 gambling or medicine, and no other site's logo or watermark in the images.
+
+Layout note (12 Dec 2026, from main): two cards per slide still leave the top of the frame empty.
+Either lift the cards towards the header or go to three per slide (then the deck needs a sixth
+content slide to keep 6-7 images).
 
 Needs headless google-chrome and the Cairo font (loaded from Google Fonts at render time).
 Run: python3 fb-carousel-gen.py   (then look at every slide before committing)
@@ -48,11 +52,11 @@ h1{{font-size:104px;font-weight:900;line-height:1.22;text-align:center;color:#ff
 .sub{{text-align:center;font-size:40px;font-weight:600;color:#cbd5e1;margin-top:46px;line-height:1.5}}
 .light .sub{{color:#475569}}
 .swipe{{text-align:center;font-size:38px;font-weight:800;color:{C};margin-top:56px}}
-.cards{{display:flex;flex-direction:column;gap:36px}}
-.card{{background:#fff;border-radius:44px;padding:44px 46px;box-shadow:0 22px 50px #0b153014;display:flex;gap:30px;align-items:flex-start}}
-.badge{{flex:0 0 auto;width:104px;height:104px;border-radius:30px;background:linear-gradient(160deg,{C},{C}bb);color:#fff;font-size:42px;font-weight:900;display:flex;align-items:center;justify-content:center}}
-.ctxt h2{{font-size:52px;font-weight:900;line-height:1.2;margin-bottom:12px;direction:ltr;text-align:right}}
-.ctxt p{{font-size:36px;font-weight:600;line-height:1.55;color:#334155}}
+.cards{{display:flex;flex-direction:column;gap:44px}}
+.card{{background:#fff;border-radius:44px;padding:66px 50px;box-shadow:0 22px 50px #0b153014;display:flex;gap:30px;align-items:flex-start}}
+.badge{{flex:0 0 auto;width:116px;height:116px;border-radius:30px;background:linear-gradient(160deg,{C},{C}bb);color:#fff;font-size:42px;font-weight:900;display:flex;align-items:center;justify-content:center}}
+.ctxt h2{{font-size:58px;font-weight:900;line-height:1.2;margin-bottom:12px;direction:ltr;text-align:right}}
+.ctxt p{{font-size:40px;font-weight:600;line-height:1.55;color:#334155}}
 .qbox{{background:#fff;border-radius:44px;padding:56px 44px;text-align:center;font-size:64px;font-weight:900;line-height:1.35;color:{DARK}}}
 .cta{{margin-top:38px;background:linear-gradient(90deg,{C},#0ea5e9);border-radius:999px;padding:26px 40px;text-align:center;color:#fff;font-size:40px;font-weight:800}}
 .site{{margin-top:34px;text-align:center;font-size:34px;font-weight:700;color:#93c5fd;direction:ltr}}

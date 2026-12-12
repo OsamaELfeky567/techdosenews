@@ -5,7 +5,7 @@
 // Usage: node scripts/nightly-brief.mjs --kind evening|weekly [--out video]
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 
 const SITE = 'https://td-arabi.com';
 const WORKER = 'https://td-bot.td-arabi.workers.dev';
@@ -21,7 +21,9 @@ const SPEED = parseFloat(process.env.BRIEF_SPEED || '1.2');
 // The only SFX in a brief (owner rule, 11 Dec 2026): one recorded whoosh at each news-to-news transition,
 // peak -13 dBFS, mixed at unity because the asset is already normalised to that level.
 const WHOOSH = 'assets/sfx/whoosh.wav';
-const WHOOSH_LEAD = 0.12;   // start the swish slightly before the cut so its peak lands on it
+const WHOOSH_LEAD = 0.12;   // start the swish slightly before the cut so its tail runs under the next word
+const WHOOSH_BELOW_VOICE = 9;   // owner spec 11 Dec: whoosh peak 8-10 dB under the voice peak, so it sits under the speech
+const WHOOSH_PEAK_DBFS = -13;   // the asset is peak-normalised to this (see assets/sfx/README.md)
 const STYLE = 'calm and measured broadcast news anchor delivery: formal, authoritative, unhurried pace, clear articulation, natural breaths, no melodrama';
 const cairoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d);
 const today = process.env.VIDEO_DATE || cairoDate();
@@ -383,6 +385,18 @@ fs.writeFileSync(alist, alines.join('\n'));
 const voice = path.join(work, 'voice.wav');
 ff(['-f', 'concat', '-safe', '0', '-i', alist, '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', voice]);
 const vt = probe(silent);
+// Whoosh level is relative to the voice, not a fixed number: loudnorm targets TP -1.5 dBFS but a quiet
+// narrator lands lower, and a fixed -13 would then be only 6 dB down and sit on top of the speech.
+let voicePeakDb = -1.5;
+try {
+  // ffmpeg prints volumedetect on stderr, so read stderr rather than the return value
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-i', voice, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,volumedetect', '-f', 'null', '-'], { encoding: 'utf8' });
+  const m = String(r.stderr || '').match(/max_volume:\s*(-?[\d.]+) dB/);
+  if (m) voicePeakDb = Number(m[1]);
+  else console.error('voice peak not found in ffmpeg output');
+} catch (e) { console.error('voice peak probe failed', String(e).slice(0, 120)); }
+const whooshGain = Math.max(-20, Math.min(6, (voicePeakDb - WHOOSH_BELOW_VOICE) - WHOOSH_PEAK_DBFS));
+console.error('whoosh level: voice peak ' + voicePeakDb.toFixed(1) + ' dBFS, whoosh peak ' + (WHOOSH_PEAK_DBFS + whooshGain).toFixed(1) + ' dBFS (gain ' + whooshGain.toFixed(1) + ' dB)');
 const mus = path.join(work, 'music.mp3');
 const hasMusic = await getMusic(mus);
 console.error('music', hasMusic ? 'yes' : 'no');
@@ -402,7 +416,7 @@ if (hasMusic) {
 }
 whooshTimes.forEach((t, j) => {
   mixIn.push('-i', WHOOSH);
-  af.push(`[${nextIn}:a]adelay=${Math.round(t * 1000)}|${Math.round(t * 1000)}[wh${j}]`);
+  af.push(`[${nextIn}:a]volume=${whooshGain.toFixed(1)}dB,adelay=${Math.round(t * 1000)}|${Math.round(t * 1000)}[wh${j}]`);
   mixLabels.push(`[wh${j}]`);
   nextIn++;
 });

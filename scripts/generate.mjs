@@ -733,7 +733,9 @@ async function main() {
 
   // Trend desk variety guard: at most TREND_TOPIC_MAX trend articles per tracked topic per day,
   // so the desk does not flood the site with one story (thin/duplicate risk, indexing health).
-  if (TREND_DESK) {
+  // Topic balance (owner 12 Dec 2026: coverage collapsed into gaming). The cluster guard now runs on every
+  // run, not just the trend desk: one story cannot own the day, and gaming is capped harder than the rest.
+  {
     const TOPIC_MAX = +(E.TREND_TOPIC_MAX || 3);
     const TOPIC_RX = [
       ['gta6', /\bgta\s?(6|vi)\b|grand theft auto|جي\s?تي\s?(?:إيه|اي|ايه|أي)?\s?(?:6|٦)|جراند ثيفت/i],
@@ -754,14 +756,17 @@ async function main() {
     ];
     const keyOf = (t) => { const k = TOPIC_RX.find(([, rx]) => rx.test(String(t || ''))); return k ? k[0] : ''; };
     const counts = {};
-    for (const a of index.filter(x => x.trend_desk && (x.date || '').startsWith(today))) {
+    for (const a of index.filter(x => (x.date || '').startsWith(today))) {
       const k = keyOf(a.title + ' ' + (a.source_title || '')); if (k) counts[k] = (counts[k] || 0) + 1;
     }
     const before = uniq.length;
     for (let i = uniq.length - 1; i >= 0; i--) {
       const k = keyOf(uniq[i].title);
-      if (k && (counts[k] || 0) >= TOPIC_MAX) uniq.splice(i, 1);
+      const cap = k === 'gta6' || k === 'playstation' || k === 'xbox' || k === 'nintendo' ? Math.min(2, TOPIC_MAX) : TOPIC_MAX;
+      if (k && (counts[k] || 0) >= cap) uniq.splice(i, 1);
     }
+    // a cluster that already ran today is demoted, so the day stays mixed instead of following one story
+    for (const c of uniq) { const k = keyOf(c.title); if (k && (counts[k] || 0) >= 1) c.score -= 25; }
     log('trend topic guard:', JSON.stringify(counts), 'dropped', before - uniq.length, 'of', before);
     if (!uniq.length) return finish('trend_topic_saturation');
   }

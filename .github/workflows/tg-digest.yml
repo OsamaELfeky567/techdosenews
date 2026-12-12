@@ -4,7 +4,9 @@ name: Telegram daily digest
 # The worker builds it from the day's carousel top 5 stories (/tgdigest), so it runs after the 20:30 carousel.
 
 on:
-  schedule:
+  # schedule removed 12 Dec 2026: every article posts to Telegram now, the digest is duplication
+  workflow_dispatch:
+  schedule_disabled:
     - cron: '15 18 * * *'   # 21:15 Cairo (EET, UTC+2) — after the 20:30 carousel
   workflow_dispatch:
 

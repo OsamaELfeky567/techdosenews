@@ -1152,7 +1152,8 @@ export default {
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));
-    ctx.waitUntil(tgDigestCron(env).then((r) => console.log('tg digest cron:', JSON.stringify(r))).catch((e) => console.log('tg digest cron failed:', e.message)));
+    // The daily Telegram digest is retired (owner 12 Dec 2026): every article now posts to the channel,
+    // so a digest on top of it is duplication. The /tgdigest endpoint stays for manual use.
     ctx.waitUntil(fbCarouselCron(env, false).then((r) => { if (!r.skipped) console.log('fb carousel retry:', JSON.stringify(r)); }).catch((e) => console.log('fb carousel retry failed:', e.message)));
     // self-dispatch only covers a MISSED scheduled run: the article workflow runs three times a day
     // (07:17 / 13:17 / 19:17 Cairo), so the net only acts inside a slot hour and nothing is dispatched overnight.

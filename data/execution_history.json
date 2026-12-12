@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-12T12:15:08.748Z",
+    "status": "published",
+    "title": "حقيقة الوضع المقيد في هواتف آيفون عند التأخر في دفع الأقساط",
+    "errors": [
+      "thin after dropping unverified numbers (544w)",
+      "thin after dropping unverified numbers (508w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-12T11:29:06.971Z",
     "status": "published",
     "title": "عرض جديد يتيح هاتف Pixel 11 Pro مع ساعة ذكية مجانية من أمازون",
@@ -560,14 +570,5 @@
       "thin body 262w < 280"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-05T18:57:07.432Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 229w < 280"
-    ],
-    "provider": ""
   }
 ]

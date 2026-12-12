@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-12T08:27:13.247Z",
+    "status": "published",
+    "title": "تفاصيل حفل جوائز الألعاب مع تتويج لعبة جي تي إيه 6 وإثارة كابكوم",
+    "errors": [
+      "gate: near-duplicate title of art-1796878901251-jmzzp3",
+      "thin after dropping unverified numbers (502w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-12T07:43:04.467Z",
     "status": "published",
     "title": "تجربة قيادة سيارة ريفيان آر تو الجديدة دون نظام كاربلاي",
@@ -557,12 +567,5 @@
       "thin body 271w < 280"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-05T16:57:07.809Z",
-    "status": "published",
-    "title": "كيفية تشغيل لعبة أپكس ليجيندز على أجهزة كروم بوك عبر التخزين السحابي",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

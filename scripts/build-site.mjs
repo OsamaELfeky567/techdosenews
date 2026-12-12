@@ -18,6 +18,8 @@ const ALL = args.includes('--all');
 const ONLY = new Set((args.find(x => x.startsWith('--only=')) || '').replace('--only=', '').split(',').map(s => s.trim()).filter(Boolean));
 const SITEMAPS_ONLY = args.includes('--sitemaps-only');
 const OUT = args.includes('--out') ? args[args.indexOf('--out') + 1] : '.';
+// cache-bust /js/pwa.js by its own content hash, so an edited helper is never served stale
+const PWA_VER = (() => { try { return crypto.createHash('sha1').update(fs.readFileSync(new URL('../js/pwa.js', import.meta.url))).digest('hex').slice(0, 8); } catch { return 'a1c9f30d'; } })();
 const rj = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
 const site = { base_url: 'https://td-arabi.com', site_name: 'TD بالعربي', ...rj('data/site.json', {}) };
 // every profile the site actually owns; used for the footer and schema sameAs
@@ -207,7 +209,7 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TD بالعربي">
-<script src="/js/pwa.js?v=a1c9f30d" defer></script>
+<script src="/js/pwa.js?v=${PWA_VER}" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=${CSS_V}">

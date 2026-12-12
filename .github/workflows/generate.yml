@@ -49,7 +49,7 @@ jobs:
         with:
           node-version: 20
 
-      - name: Read the publish slots and the daily ceiling (single source: data/slots.json)
+      - name: Read the publish slots and the daily ceiling from data/slots.json
         run: |
           echo "SLOT_HOURS_UTC=$(jq -r '.article_slots_utc | join(",")' data/slots.json)" >> "$GITHUB_ENV"
           echo "slots: $(jq -c '.article_slots_utc' data/slots.json)"

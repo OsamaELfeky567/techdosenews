@@ -1,12 +1,9 @@
 [
   {
-    "at": "2026-12-12T21:18:18.807Z",
+    "at": "2026-12-12T21:15:06.199Z",
     "status": "published",
-    "title": "إطلاق نموذج الذكاء الاصطناعي أسترا ضمن بيئة عمل جيت هب كوبايلوت",
-    "errors": [
-      "feed techxar: fetch failed",
-      "thin after dropping unverified numbers (637w)"
-    ],
+    "title": "استعراض أحدث تقنيات الذكاء الاصطناعي وحلول الشركات في معرض جيتكس 2026",
+    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   },
   {
@@ -574,5 +571,15 @@
       "thin body 454w < 650"
     ],
     "provider": ""
+  },
+  {
+    "at": "2026-12-12T21:18:18.807Z",
+    "status": "published",
+    "title": "إطلاق نموذج الذكاء الاصطناعي أسترا ضمن بيئة عمل جيت هب كوبايلوت",
+    "errors": [
+      "feed techxar: fetch failed",
+      "thin after dropping unverified numbers (637w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

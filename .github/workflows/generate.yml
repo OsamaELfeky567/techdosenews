@@ -129,6 +129,11 @@ jobs:
           # Two publishing runs can push at once. On a conflict, union-merge the
           # JSON data, rebuild the derived pages, and retry the push.
           for i in 1 2 3; do
+            # A rebuild earlier in the job can leave generated pages dirty; a dirty tree aborts
+            # the merge and the push retry then fails. Commit the generated paths first.
+            git add data news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml 2>/dev/null || true
+            [ -d stories ] && git add stories || true
+            git commit -m "auto: publish article [bot]" || true
             git fetch -q origin main
             git merge --no-commit --no-ff origin/main || true
             if git diff --name-only --diff-filter=U | grep -q .; then

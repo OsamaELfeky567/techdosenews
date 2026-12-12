@@ -3,11 +3,10 @@ name: Telegram daily digest
 # One digest per day on @TDArabi_News instead of a post per article (main, 5 Dec 2026).
 # The worker builds it from the day's carousel top 5 stories (/tgdigest), so it runs after the 20:30 carousel.
 
+# schedule removed 12 Dec 2026: every article posts to Telegram now, the digest is duplication.
+# Manual runs only. The old block kept a bogus `schedule_disabled` key and a duplicated
+# workflow_dispatch, which made every push to main trigger this job and fail with no jobs.
 on:
-  # schedule removed 12 Dec 2026: every article posts to Telegram now, the digest is duplication
-  workflow_dispatch:
-  schedule_disabled:
-    - cron: '15 18 * * *'   # 21:15 Cairo (EET, UTC+2) — after the 20:30 carousel
   workflow_dispatch:
 
 permissions:

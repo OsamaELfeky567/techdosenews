@@ -1,6 +1,6 @@
 {
  "started": "2026-12-05",
- "updated": "2026-12-05",
+ "updated": "2026-12-12",
  "window_before_days": 7,
  "test": [
   {
@@ -12,7 +12,19 @@
     "impr": 47.0,
     "ctr": 0.0,
     "pos": 7.0
-   }
+   },
+   "after_7d": {
+    "clicks": 0,
+    "impr": 2,
+    "ctr": 0.0,
+    "pos": 7.0
+   },
+   "delta": {
+    "clicks": 0.0,
+    "impr": -45.0,
+    "impr_pct": -96
+   },
+   "verdict": "revert_candidate_not_applied"
   },
   {
    "path": "/news/gta-6-suspect-claims-to-be-jason-f6iy2m/",
@@ -23,7 +35,19 @@
     "impr": 34.0,
     "ctr": 0.0,
     "pos": 6.9
-   }
+   },
+   "after_7d": {
+    "clicks": 0,
+    "impr": 42,
+    "ctr": 0.0,
+    "pos": 7.2
+   },
+   "delta": {
+    "clicks": 0.0,
+    "impr": 8.0,
+    "impr_pct": 24
+   },
+   "verdict": "keep"
   },
   {
    "path": "/news/realme-17-ultra-leaks-84eeco/",
@@ -34,7 +58,19 @@
     "impr": 28.0,
     "ctr": 3.6,
     "pos": 6.2
-   }
+   },
+   "after_7d": {
+    "clicks": 1,
+    "impr": 106,
+    "ctr": 0.9,
+    "pos": 6.7
+   },
+   "delta": {
+    "clicks": 0.0,
+    "impr": 78.0,
+    "impr_pct": 279
+   },
+   "verdict": "keep"
   },
   {
    "path": "/news/samsung-lowers-2027-smartphone-shipment-target-yidok6/",
@@ -45,7 +81,19 @@
     "impr": 71.0,
     "ctr": 0.0,
     "pos": 5.7
-   }
+   },
+   "after_7d": {
+    "clicks": 0,
+    "impr": 0,
+    "ctr": 0.0,
+    "pos": null
+   },
+   "delta": {
+    "clicks": 0.0,
+    "impr": -71.0,
+    "impr_pct": -100
+   },
+   "verdict": "revert_candidate_not_applied"
   },
   {
    "path": "/news/gta-6-mission-replay-reasons-qfd7nj/",
@@ -56,7 +104,19 @@
     "impr": 434.0,
     "ctr": 0.2,
     "pos": 5.1
-   }
+   },
+   "after_7d": {
+    "clicks": 1,
+    "impr": 142,
+    "ctr": 0.7,
+    "pos": 6.4
+   },
+   "delta": {
+    "clicks": 0.0,
+    "impr": -292.0,
+    "impr_pct": -67
+   },
+   "verdict": "revert_candidate_not_applied"
   },
   {
    "path": "/news/gta-6-mandy-actor-reacts-mllk5h/",
@@ -67,7 +127,19 @@
     "impr": 440.0,
     "ctr": 0.9,
     "pos": 7.0
-   }
+   },
+   "after_7d": {
+    "clicks": 0,
+    "impr": 31,
+    "ctr": 0.0,
+    "pos": 8.5
+   },
+   "delta": {
+    "clicks": -4.0,
+    "impr": -409.0,
+    "impr_pct": -93
+   },
+   "verdict": "revert_candidate_not_applied"
   },
   {
    "path": "/news/earning-money-from-stealing-cars-in-gta-6-ayl8u7/",
@@ -78,7 +150,19 @@
     "impr": 129.0,
     "ctr": 0.0,
     "pos": 6.8
-   }
+   },
+   "after_7d": {
+    "clicks": 0,
+    "impr": 104,
+    "ctr": 0.0,
+    "pos": 7.5
+   },
+   "delta": {
+    "clicks": 0.0,
+    "impr": -25.0,
+    "impr_pct": -19
+   },
+   "verdict": "revert_candidate_not_applied"
   },
   {
    "path": "/news/gta-6-furry-rescue-mission-details-v4xvqs/",
@@ -89,7 +173,19 @@
     "impr": 56.0,
     "ctr": 0.0,
     "pos": 5.3
-   }
+   },
+   "after_7d": {
+    "clicks": 0,
+    "impr": 16,
+    "ctr": 0.0,
+    "pos": 6.0
+   },
+   "delta": {
+    "clicks": 0.0,
+    "impr": -40.0,
+    "impr_pct": -71
+   },
+   "verdict": "revert_candidate_not_applied"
   },
   {
    "path": "/news/gta-6-kitty-litter-lab-locations-guide-16qpkz/",
@@ -100,7 +196,19 @@
     "impr": 159.0,
     "ctr": 0.6,
     "pos": 6.4
-   }
+   },
+   "after_7d": {
+    "clicks": 2,
+    "impr": 65,
+    "ctr": 3.1,
+    "pos": 5.7
+   },
+   "delta": {
+    "clicks": 1.0,
+    "impr": -94.0,
+    "impr_pct": -59
+   },
+   "verdict": "keep"
   },
   {
    "path": "/news/gta-vi-different-ending-details-75o1vn/",
@@ -111,7 +219,19 @@
     "impr": 288.0,
     "ctr": 0.3,
     "pos": 6.2
-   }
+   },
+   "after_7d": {
+    "clicks": 1,
+    "impr": 106,
+    "ctr": 0.9,
+    "pos": 7.0
+   },
+   "delta": {
+    "clicks": 0.0,
+    "impr": -182.0,
+    "impr_pct": -63
+   },
+   "verdict": "revert_candidate_not_applied"
   }
  ],
  "control": [
@@ -142,5 +262,40 @@
     "pos": 5.3
    }
   }
- ]
+ ],
+ "measured_at": "2026-12-12T08:16Z",
+ "measured_window": "2026-12-05..2026-12-11 (GSC, sc-domain:td-arabi.com, 7 days, web search type)",
+ "result": {
+  "site_wide": {
+   "before": "2026-11-28..12-04 clicks 44, impressions 3583",
+   "after": "2026-12-05..12-11 clicks 80, impressions 5420"
+  },
+  "test_group": {
+   "pages": 7,
+   "before": {
+    "clicks": 7,
+    "impr": 1342
+   },
+   "after": {
+    "clicks": 3,
+    "impr": 429
+   },
+   "clicks_pct": -57,
+   "impr_pct": -68
+  },
+  "control_group": {
+   "pages": 3,
+   "before": {
+    "clicks": 1,
+    "impr": 344
+   },
+   "after": {
+    "clicks": 2,
+    "impr": 185
+   },
+   "impr_pct": -46
+  },
+  "verdict": "test group did not beat control; every page in the group fell while the site grew (clicks +82%, impressions +51%)",
+  "not_applied_reason": "the pages rank with seo_title, not with the title field this test changed (e.g. citizen-cb1160-63e-watch-announced-7kgdvs: title = the 5 Dec rewrite, seo_title = a different string edited 7 Dec). A revert would rewrite the article title while leaving the SERP title untouched, so it would not undo the thing that was measured."
+ }
 }

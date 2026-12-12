@@ -1,0 +1,147 @@
+{
+ "started": "2026-12-12",
+ "updated": "2026-12-12",
+ "field": "seo_title only",
+ "rule": "one field at a time: the visible article title (title, H1, cards) is not touched; only the SERP title changes",
+ "measure_after": "2026-12-19",
+ "baseline_window": "2026-12-05..2026-12-11 (7 days) and 2026-12-05..2026-12-11 within 28 days for query detail",
+ "source": "Google Search Console, sc-domain:td-arabi.com, web search type",
+ "test": [
+  {
+   "path": "/news/realme-17-ultra-leaks-84eeco/",
+   "old_seo_title": "ريلمي 17 ألترا: التسريبات والمواصفات",
+   "new_seo_title": "Realme 17 Ultra: التسريبات عن الكاميرا والبطارية",
+   "why": "the page already ranks for the English query (realme 17 ultra, 7 impressions at 7.3) but the SERP title never shows the English name; the body covers the camera and the battery",
+   "baseline_7d": {
+    "clicks": 1,
+    "impr": 106,
+    "ctr": 0.9,
+    "pos": 6.7
+   },
+   "baseline_queries": [
+    {
+     "q": "realme 17 ultra",
+     "impr": 7,
+     "pos": 7.3
+    },
+    {
+     "q": "ريلمي 17",
+     "impr": 4,
+     "pos": 9.0
+    },
+    {
+     "q": "ريلمي 17 الترا",
+     "impr": 3,
+     "pos": 8.0
+    },
+    {
+     "q": "مواصفات ريلمي 17",
+     "impr": 1,
+     "pos": 9.0
+    }
+   ]
+  },
+  {
+   "path": "/news/gta-vi-different-ending-details-75o1vn/",
+   "old_seo_title": "ما هي نهاية قراند 6؟ لماذا تختلف عن النهايات التقليدية",
+   "new_seo_title": "نهايات قراند 6: لماذا تختلف نهاية GTA 6 عن المعتاد",
+   "why": "the matched wording is the plural نهايات قراند 6 (9 impressions, 11.1% CTR, 8.2) and the singular forms نهايه جي تي اي 6 / كم نهاية في جي تي اي 6; the current title opens with a question instead",
+   "baseline_7d": {
+    "clicks": 1,
+    "impr": 106,
+    "ctr": 0.9,
+    "pos": 7.0
+   },
+   "baseline_queries": [
+    {
+     "q": "نهايات قراند 6",
+     "impr": 9,
+     "pos": 8.2
+    },
+    {
+     "q": "نهايه جي تي اي 6",
+     "impr": 5,
+     "pos": 6.8
+    },
+    {
+     "q": "ماهي نهاية لعبة gta 6",
+     "impr": 2,
+     "pos": 4.0
+    },
+    {
+     "q": "كم نهاية في جي تي اي 6",
+     "impr": 1,
+     "pos": 8.0
+    }
+   ]
+  },
+  {
+   "path": "/news/gta-6-suspect-claims-to-be-jason-f6iy2m/",
+   "old_seo_title": "بطل جي تي اي 6: ادعاء غريب في قضية",
+   "new_seo_title": "جيسون جي تي اي 6: رجل يدعي أنه بطل اللعبة في سلسلة جرائم",
+   "why": "the matched queries all carry the name جيسون (جيسون جي تي اي 7 impressions, جيسون جي تي اي 6 6, بطل gta 6 2, اسم بطل gta 6 1) and the current title never says it",
+   "baseline_7d": {
+    "clicks": 0,
+    "impr": 42,
+    "ctr": 0.0,
+    "pos": 7.2
+   },
+   "baseline_queries": [
+    {
+     "q": "جيسون جي تي اي",
+     "impr": 7,
+     "pos": 7.0
+    },
+    {
+     "q": "جيسون جي تي اي 6",
+     "impr": 6,
+     "pos": 7.0
+    },
+    {
+     "q": "بطل gta 6",
+     "impr": 2,
+     "pos": 5.0
+    },
+    {
+     "q": "اسم بطل gta 6",
+     "impr": 1,
+     "pos": 9.0
+    }
+   ]
+  }
+ ],
+ "control": [
+  {
+   "path": "/news/gta-6-kitty-litter-lab-locations-guide-16qpkz/",
+   "baseline_7d": {
+    "clicks": 2,
+    "impr": 65,
+    "ctr": 3.1,
+    "pos": 5.7
+   }
+  },
+  {
+   "path": "/news/earning-money-from-stealing-cars-in-gta-6-ayl8u7/",
+   "baseline_7d": {
+    "clicks": 0,
+    "impr": 104,
+    "ctr": 0.0,
+    "pos": 7.5
+   }
+  },
+  {
+   "path": "/news/gta-6-mission-replay-reasons-qfd7nj/",
+   "baseline_7d": {
+    "clicks": 1,
+    "impr": 142,
+    "ctr": 0.7,
+    "pos": 6.4
+   }
+  }
+ ],
+ "confounders_noted": [
+  "the site's news pages decay with age, so the control group is the reference, not the site total",
+  "one query with 191 impressions at position 4 (هل ثبت ان سبب حذف حساب مساعدة كاتب قصة gta 6) lands on the f6iy2m page, but that page does not cover the deleted-writer-account story at all: the title is not the problem there, the page is the wrong answer. Not tested, logged as a content gap.",
+  "the 5 Dec test changed the title field, not seo_title, so its numbers cannot be reused as this test's baseline"
+ ]
+}

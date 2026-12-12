@@ -962,5 +962,95 @@
    "os": "Android بواجهة One UI"
   },
   "prices": {}
+ },
+ {
+  "slug": "tecno-spark-go-3",
+  "brand": "TECNO",
+  "name_ar": "تكنو سبارك جو 3",
+  "name_en": "TECNO Spark Go 3",
+  "launch": "2026",
+  "bs_key": "tecno|go 3 4g|128",
+  "keywords": [
+   "tecno spark go 3",
+   "تكنو سبارك جو 3",
+   "سبارك جو 3"
+  ],
+  "specs_source": "https://www.tecno.com/bd/phones/tech-specs/techspecs/spark-go-3/",
+  "specs_source_name": "TECNO (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-12",
+  "specs": {
+   "screen": "6.75 بوصة Dot Notch بدقة HD+ (720×1600) بتردد 120Hz",
+   "chip": "Unisoc T7250",
+   "ram": "8GB (منها 4GB ذاكرة موسعة)",
+   "storage": "64GB أو 128GB",
+   "camera": "13MP خلفية بفلاش مزدوج",
+   "front": "8MP",
+   "battery": "5000 مللي أمبير",
+   "charging": "شحن سريع 15 واط ومنفذ Type-C",
+   "weight": "غير مذكور في الصفحة الرسمية",
+   "thickness": "8.10 مم",
+   "water": "غير مذكور رسميًا",
+   "os": "Android 15 (HiOS)"
+  }
+ },
+ {
+  "slug": "iphone-13",
+  "brand": "Apple",
+  "name_ar": "آيفون 13",
+  "name_en": "iPhone 13",
+  "launch": "سبتمبر 2021",
+  "bs_key": "apple|iphone 13 5g|128",
+  "keywords": [
+   "iphone 13",
+   "آيفون 13",
+   "ايفون 13"
+  ],
+  "specs_source": "https://support.apple.com/en-us/111872",
+  "specs_source_name": "Apple (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-12",
+  "specs": {
+   "screen": "6.1 بوصة OLED (Super Retina XDR) بدقة 2532×1170 وتردد 60Hz",
+   "chip": "A15 Bionic",
+   "ram": "غير معلن رسميًا",
+   "storage": "128GB / 256GB / 512GB",
+   "camera": "كاميرتين 12MP: رئيسية وفائقة الاتساع",
+   "front": "12MP",
+   "battery": "تشغيل فيديو حتى 19 ساعة (لا تعلن Apple السعة بالمللي أمبير)",
+   "charging": "شحن سريع عبر منفذ Lightning (المحول غير مرفق)",
+   "weight": "174 جرام",
+   "thickness": "7.65 مم",
+   "water": "IP68",
+   "os": "iOS 26"
+  }
+ },
+ {
+  "slug": "iphone-15",
+  "brand": "Apple",
+  "name_ar": "آيفون 15",
+  "name_en": "iPhone 15",
+  "launch": "سبتمبر 2023",
+  "bs_key": "apple|iphone 15|128",
+  "keywords": [
+   "iphone 15",
+   "آيفون 15",
+   "ايفون 15"
+  ],
+  "specs_source": "https://support.apple.com/en-us/111831",
+  "specs_source_name": "Apple (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-12",
+  "specs": {
+   "screen": "6.1 بوصة OLED (Super Retina XDR) بدقة 2556×1179 وتردد 60Hz",
+   "chip": "A16 Bionic",
+   "ram": "غير معلن رسميًا",
+   "storage": "128GB / 256GB / 512GB",
+   "camera": "48MP رئيسية بمثبت بصري + 12MP فائقة الاتساع",
+   "front": "12MP",
+   "battery": "تشغيل فيديو حتى 20 ساعة (لا تعلن Apple السعة بالمللي أمبير)",
+   "charging": "شحن سريع عبر USB-C (المحول غير مرفق)",
+   "weight": "171 جرام",
+   "thickness": "7.80 مم",
+   "water": "IP68",
+   "os": "iOS 26"
+  }
  }
 ]

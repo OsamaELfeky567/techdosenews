@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-12T20:29:07.107Z",
+    "status": "published",
+    "title": "معالج إكساينوس 2700 في هاتف جالاكسي إس 27 بكفاءة حرارية عالية",
+    "errors": [
+      "feed techxar: fetch failed",
+      "thin after dropping unverified numbers (598w)",
+      "thin after dropping unverified numbers (590w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-12T19:40:26.698Z",
     "status": "published",
     "title": "مقارنة تحليلية بين جزئي لعبة جي تي إيه 6 وجي تي إيه 5 وأبرز الاختلافات التقنية",
@@ -562,18 +573,5 @@
       "thin body 489w < 650"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-06T05:27:57.811Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 260w < 280",
-      "thin body 260w < 280",
-      "thin body 260w < 280",
-      "thin body 260w < 280",
-      "thin body 260w < 280"
-    ],
-    "provider": ""
   }
 ]

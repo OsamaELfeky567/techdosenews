@@ -121,9 +121,10 @@ for (const a of articles) {
 }
 if (gscPages) console.log(`gsc rule: ${archCount} archived pages, ${archCount - archBlocked - archUncovered} keep index, ${archBlocked} noindex (zero impressions in 28 days)${archUncovered ? `, ${archUncovered} outside the ${GSC_SNAPSHOT_DATE} snapshot (kept index)` : ''}`);
 // ---------- header nav (direction B) ----------
-const NAV = [['news','/news/','آخر الأخبار'],['guides','/guides/','أدلة'],['reviews','/reviews/','مراجعات'],['compare','/compare/','مقارنات'],['prices','/prices/','أسعار الموبايلات'],['tools','/free-tools/','أدوات'],['about','/about.html','من نحن'],['contact','/contact.html','تواصل معنا']];
+const NAV = [['news','/news/','آخر الأخبار'],['ai','/ai/','ذكاء اصطناعي'],['guides','/guides/','أدلة'],['reviews','/reviews/','مراجعات'],['compare','/compare/','مقارنات'],['prices','/prices/','أسعار الموبايلات'],['tools','/free-tools/','أدوات'],['about','/about.html','من نحن'],['contact','/contact.html','تواصل معنا']];
 const NAV_HTML = NAV.map(([, h, l]) => `<a href="${h}">${l}</a>`).join('');
 const navSection = rel => {
+  if (rel.startsWith('ai/')) return 'ai';
   if (rel.startsWith('guides/')) return 'guides';
   if (rel.startsWith('reviews/')) return 'reviews';
   if (rel.startsWith('compare/')) return 'compare';
@@ -994,7 +995,7 @@ ${FOOTER}
 // ---------- sitemaps ----------
 const xml = s => esc(s);
 const now = new Date();
-const staticPages = ['/', '/news/', '/guides/', '/reviews/', '/prices/', '/prices/egypt/', '/prices/saudi/', ...guides.map(g => '/guides/' + g.slug + '/'), '/author/' + AUTHOR_SLUG + '/', '/free-tools/', '/free-tools/images-to-pdf/', '/free-tools/merge-pdf/', '/free-tools/split-pdf/', '/free-tools/qr-generator/', '/free-tools/arabic-ocr/', '/about.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/editorial-policy.html', ...hubCats().map(catBase), ...Array.from({ length: Math.max(0, Math.ceil(articles.length / 40) - 1) }, (_, i) => `/news/page/${i + 2}/`), ...hubCats().flatMap(c => { const n = Math.ceil(articles.filter(a => a.category === c).length / 40); return Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/category/${c}/page/${i + 2}/`); }), ...(() => { try { return JSON.parse(fs.readFileSync('data/phones/pages.json', 'utf8')); } catch { return []; } })()];
+const staticPages = ['/', '/news/', '/guides/', '/reviews/', '/prices/', '/prices/egypt/', '/prices/saudi/', ...guides.map(g => '/guides/' + g.slug + '/'), '/author/' + AUTHOR_SLUG + '/', '/free-tools/', '/free-tools/images-to-pdf/', '/free-tools/merge-pdf/', '/free-tools/split-pdf/', '/free-tools/qr-generator/', '/free-tools/arabic-ocr/', '/about.html', '/contact.html', '/privacy.html', '/terms.html', '/disclaimer.html', '/editorial-policy.html', ...hubCats().map(catBase), ...Array.from({ length: Math.max(0, Math.ceil(articles.length / 40) - 1) }, (_, i) => `/news/page/${i + 2}/`), ...hubCats().flatMap(c => { const n = Math.ceil(articles.filter(a => a.category === c).length / 40); return Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/category/${c}/page/${i + 2}/`); }), ...(() => { try { return JSON.parse(fs.readFileSync('data/phones/pages.json', 'utf8')); } catch { return []; } })(), ...(() => { try { return JSON.parse(fs.readFileSync('data/ai/pages.json', 'utf8')); } catch { return []; } })()];
 const today = now.toISOString().slice(0, 10);
 write('sitemap-pages.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${staticPages.map(p => `  <url><loc>${BASE}${p}</loc><lastmod>${p === '/' || p === '/news/' ? isoClean(articles[0]?.date || now) : today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 // The sitemap lists every published article that should be indexed: all live articles plus every archived

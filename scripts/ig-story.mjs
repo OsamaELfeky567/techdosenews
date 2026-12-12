@@ -68,7 +68,7 @@ body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;po
 .bg{position:absolute;inset:0;background:#0b1530 ${data ? `url('${data}')` : ''} center/cover}
 .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,48,.86) 0%,rgba(11,21,48,.30) 26%,rgba(11,21,48,.55) 52%,rgba(11,21,48,.96) 78%,#0b1530 100%)}
 .in{position:absolute;inset:0;padding:110px 72px 150px;display:flex;flex-direction:column}
-.top{display:flex;justify-content:space-between;align-items:center}
+.top{display:flex;justify-content:flex-start;align-items:center}
 .logo{font-size:62px;font-weight:900;background:rgba(11,21,48,.62);border:3px solid rgba(255,255,255,.28);border-radius:28px;padding:6px 34px}
 .logo span{color:#38bdf8}
 .tag{background:#0ea5e9;font-size:40px;font-weight:800;border-radius:36px;padding:6px 34px}
@@ -80,7 +80,7 @@ h1{font-size:82px;font-weight:900;line-height:1.32;text-shadow:0 6px 34px rgba(0
 .site{display:inline-block;margin-top:34px;font-size:58px;font-weight:900;color:#fff;background:rgba(11,21,48,.55);border:4px solid rgba(255,255,255,.55);border-radius:46px;padding:10px 46px;text-shadow:0 4px 18px rgba(0,0,0,.5)}
 </style>
 <div class="bg"></div><div class="ov"></div><div class="in">
-  <div class="top"><div></div><div class="tag">${esc(section)}</div></div>
+  <div class="top"><div class="tag">${esc(section)}</div></div>
   <div class="mid">
     <div class="kicker">خبر تقني</div>
     <h1>${esc(short(title, 120))}</h1>

@@ -62,6 +62,7 @@ async function pexels(section) {
   } catch (e) { console.error('pexels fail', e.message); }
   return '';
 }
+let lastPool = { count: 0, window_h: 0 };
 async function pickStories() {
   const used = new Set();
   for (const p of [`${SITE}/carousel/${today}/meta.json`, ...[ 'evening', 'midday', 'am', 'pm' ].filter(k => k !== KIND).map(k => `${WORKER}/vmeta/${today}/${k}`)]) {
@@ -81,9 +82,17 @@ async function pickStories() {
   const ok = i => i.title && i.pub && !BANNED.test(i.title + ' ' + i.desc) && !used.has(i.url)
     && !NONTECH_SEC.test(i.section || '') && !NONTECH_TITLE.test(i.title + ' ' + i.desc)
     && (TECH_HINT.test(i.section || '') || TECH_HINT.test(i.title + ' ' + i.desc));
-  const win = WEEKLY ? 7 * 24 : 30;
-  let pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - win * 3600e3));
-  if (pool.length < WANT) pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - 72 * 3600e3));
+  // Ladder, not a single fallback (owner via main 12 Dec 2026): 24 hours first, then 48, then 72 as the last
+  // resort, so a quiet day still gets a digest instead of nothing. WEEKLY keeps its 7-day window.
+  const ladder = WEEKLY ? [7 * 24] : [24, 48, 72];
+  let pool = [], usedWin = ladder[0];
+  for (const h of ladder) {
+    pool = items.filter(i => ok(i) && i.pub >= new Date(Date.now() - h * 3600e3));
+    usedWin = h;
+    if (pool.length >= WANT) break;
+  }
+  lastPool = { count: pool.length, window_h: usedWin };
+  console.error('brief pool: ' + pool.length + ' in ' + usedWin + 'h');
   pool.sort((a, b) => b.pub - a.pub);
   const picked = [], sec = {};
   for (const cap of [1, 2, 3]) for (const i of pool) { if (picked.length >= WANT) break; if (!picked.includes(i) && (sec[i.section] || 0) < cap) { sec[i.section] = (sec[i.section] || 0) + 1; picked.push(i); } }
@@ -305,7 +314,13 @@ ${bars(n, n)}<div class="center"><div class="big">الخبر كامل<br>على 
 /* ---------- 5. build ---------- */
 const picked = await pickStories();
 console.error('stories', picked.length);
-if (picked.length < (WEEKLY ? 4 : 2)) { console.log(JSON.stringify({ ok: false, skipped: 'not enough stories', count: picked.length })); process.exit(0); }
+if (picked.length < (WEEKLY ? 4 : 2)) {
+  // A silent skip left the workflow green while nothing was posted (the carousel had the same bug).
+  const need = WEEKLY ? 4 : 2;
+  console.error('BRIEF SKIPPED: only ' + picked.length + ' stor' + (picked.length === 1 ? 'y' : 'ies') + ', minimum is ' + need + ' | pool ' + lastPool.count + ' in ' + lastPool.window_h + 'h');
+  console.log(JSON.stringify({ ok: false, skipped: 'not enough stories', count: picked.length, pool: lastPool.count, window_h: lastPool.window_h }));
+  process.exit(1);
+}
 const written = await writeScript(picked);
 const script = written.stories;
 const CTA = written.cta || process.env.BRIEF_CTA || '';

@@ -679,7 +679,10 @@ async function main() {
   const recentSrcTitles = recent.map(a => a.source_title).filter(Boolean);
 
   // 1. fetch all feeds in parallel (failures are only logged, sources are never auto-disabled)
-  const feeds = await Promise.all((TREND_DESK ? [{ id: 'gtrends', name: 'Google Trends', trust_score: 70, _trends: true }, ...sources] : sources).map(async s => {
+  // Google Trends is always one of the sources now (owner 12 Dec: publish what people are actually searching,
+  // Gulf first). It needs no API key: the public trending RSS carries the query, its traffic and the news
+  // articles behind it for each country. It used to be trend-desk only.
+  const feeds = await Promise.all([{ id: 'gtrends', name: 'Google Trends', trust_score: 70, _trends: true }, ...sources].map(async s => {
     if (s._trends) return { s, items: await trendFeed(now) };
     try { return { s, items: parseFeed(await get(s.url, 15000)) }; }
     catch (e) { res.errors.push('feed ' + s.id + ': ' + e.message); return { s, items: [] }; }
@@ -707,7 +710,9 @@ async function main() {
     if (recent72.some(t => sameTopic(t, it.title))) { log('topic duplicate skipped:', it.title.slice(0, 70)); continue; }
     if (!TREND_DESK && it.text.length < 120) continue;
     const bsh = bestSellerHit(hay);
-    cands.push({ ...it, tracked, gaming: !!s.gaming_only, sourceId: s.id, sourceName: s.name, trust: s.trust_score || 50, ageH, bsRank: bsh ? bsh.rank : 0, bsName: bsh ? bsh.name : '', score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) + (bsh ? bsh.boost : 0) });
+    // A story that is trending in the Gulf scores higher than the same story trending elsewhere (owner: Gulf first).
+    const GEO_BOOST = { SA: 20, AE: 16, KW: 14, QA: 14, BH: 14, OM: 12, EG: 8 }[it.geo] || 0;
+    cands.push({ ...it, tracked, gaming: !!s.gaming_only, sourceId: s.id, sourceName: s.name, trust: s.trust_score || 50, ageH, geo: it.geo || '', bsRank: bsh ? bsh.rank : 0, bsName: bsh ? bsh.name : '', score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) + GEO_BOOST + (bsh ? bsh.boost : 0) });
     const kwHit = KW.find(k => k.length > 3 && hay.includes(k));
     if (kwHit) { const last = cands[cands.length - 1]; last.kw = kwHit; last.score += KW_BOOST; }
   }

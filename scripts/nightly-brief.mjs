@@ -403,12 +403,11 @@ try {
 body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;background:radial-gradient(circle at 80% 20%,#f9731655,transparent 45%),linear-gradient(160deg,#080d18,#12213f 60%,#080d18);position:relative}
 .bar{position:absolute;right:0;top:240px;bottom:240px;width:26px;background:#f97316}
 .in{position:absolute;left:0;right:0;top:240px;bottom:240px;padding:100px;display:flex;flex-direction:column}
-.top{display:flex;justify-content:space-between;font-size:50px;font-weight:800}.top span{color:#38bdf8}
 .m{margin:auto 0}.tag{display:inline-block;background:#f97316;font-size:42px;font-weight:800;border-radius:40px;padding:6px 40px;margin-bottom:40px}
-h1{font-size:88px;font-weight:800;line-height:1.35}.f{display:flex;justify-content:space-between;font-size:34px;color:#94a3b8;direction:ltr}</style>
-<div class=bar></div><div class=in><div class=top><div>TD <span>بالعربي</span></div><div style="direction:ltr;color:#94a3b8">td-arabi.com</div></div>
-<div class=m><div class=tag>${esc(s0.sec || 'تقنية')}</div><h1>${keepLtr(esc(short(s0.head, 80)))}</h1></div>
-<div class=f><span>t.me/TDArabi_News</span><span>@td_arabi</span></div></div>`;
+h1{font-size:88px;font-weight:800;line-height:1.35}
+.site{display:inline-block;margin-top:46px;font-size:58px;font-weight:900;color:#fff;background:#0b1530aa;border:4px solid #ffffff66;border-radius:46px;padding:10px 46px}</style>
+<div class=bar></div><div class=in>
+<div class=m><div class=tag>${esc(s0.sec || 'تقنية')}</div><h1>${keepLtr(esc(short(s0.head, 80)))}</h1><div class=site>TD بالعربي</div></div></div>`;
   render(ch, path.join(work, 'cover.png'));
   ff(['-i', path.join(work, 'cover.png'), '-q:v', '3', path.join(dir, 'cover.jpg')]);
 } catch (e) { console.error('cover failed', String(e).slice(0, 160)); }

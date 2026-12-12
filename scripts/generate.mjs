@@ -164,6 +164,8 @@ const stemAr = w => w
   .replace(/[\u064B-\u0652\u0670]/g, '')
   .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
   .replace(/^(وال|بال|كال|فال|لل|ال)/, '')
+  // a leading conjunction is glued to the word in Arabic headlines: وجوائز and جوائز are the same topic word
+  .replace(/^[وف](?=.{3,})/, '')
   .replace(/(ون|ين|ات|ها|هم|نا)$/, '');
 function topicSig(text) {
   const out = new Set();
@@ -200,12 +202,19 @@ function genericTitleWords(index) {
 function sameEvent(a, x, index) {
   const A = topicSig(a.title), B = topicSig(x.title);
   if (A.size < 3 || B.size < 3) return false;
-  const g = genericTitleWords(index);
-  const shared = [...A].filter(w => B.has(w) && !g.has(w));
-  if (shared.length < 2) return false;
   const EA = entsOf(a.source_title), EB = entsOf(x.source_title);
   let es = 0; for (const w of EA) if (EB.has(w)) es++;
-  return es >= 2;
+  // Aliases: the same event is written two ways in the two headlines, so the entity count says zero and the
+  // sixth Game Awards rewrite slips through (12 Dec). Bridge the two known pairs only; anything wider starts
+  // blocking distinct stories that share a franchise name.
+  const has = (S, w) => S.has(w);
+  const alias = (SA, SB, one, many) => (has(SA, one) && many.every(w => has(SB, w))) || (has(SB, one) && many.every(w => has(SA, w)));
+  if (alias(EA, EB, 'tga', ['game', 'awards'])) es += 2;   // one entity written two ways counts as both names
+  if (alias(EA, EB, 'gta', ['grand', 'theft', 'auto'])) es += 2;
+  if (es < 2) return false;
+  const g = genericTitleWords(index);
+  const shared = [...A].filter(w => B.has(w) && !g.has(w));
+  return shared.length >= 2;
 }
 function jaccard(a, b) { const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / (A.size + B.size - n); }
 

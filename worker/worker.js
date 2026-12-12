@@ -844,7 +844,9 @@ async function mediaCron(env) {
     if (done.ig || done.fb) { out[kind] = "posted"; continue; }
     if (cfg.after) { const afters = Array.isArray(cfg.after) ? cfg.after : [cfg.after]; let ready = false; for (const a of afters) { const pre = JSON.parse((await env.SUBS.get(`mpost:${date}:${a}`)) || "{}"); if (pre.ig || pre.fb) { ready = true; break; } } if (!ready) { out[kind] = "waiting for " + afters.join(" or "); continue; } }
     const dk = `mdisp:${date}:${kind}`, d = JSON.parse((await env.SUBS.get(dk)) || '{"n":0,"t":0}');
-    if (d.n >= 4 || Date.now() - d.t < 28 * 60000) { out[kind] = "wait " + d.n; continue; }
+    // a slot that missed because the story pool was one short should go out as soon as the next
+    // article lands, not 28 minutes later (12 Dec: the third story published 12s after an attempt).
+    if (d.n >= 10 || Date.now() - d.t < 10 * 60000) { out[kind] = "wait " + d.n; continue; }
     const r = await fetch(`https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/news-video.yml/dispatches`, { method: "POST", headers: { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" }, body: JSON.stringify({ ref: "main", inputs: { token: await vidToken(env, date, kind), date, kind } }) });
     await env.SUBS.put(dk, JSON.stringify({ n: d.n + 1, t: Date.now() }), { expirationTtl: 172800 });
     if (r.status !== 204) await env.SUBS.put("vid-last:" + kind, JSON.stringify({ date, ok: false, error: "dispatch " + r.status, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });

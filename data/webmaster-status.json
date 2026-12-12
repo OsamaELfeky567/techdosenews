@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T21:26:21+02:00",
+ "updated": "2026-12-12T21:26:00+02:00",
  "bing": {
   "clicks": 0,
   "impressions": 20,
@@ -14,7 +14,7 @@
   "indexnow_submitted_19h": "1.4K",
   "indexnow_submitted_total": "5.8K",
   "issues": [],
-  "read_at": "2026-12-11 21:26 Cairo",
+  "read_at": "2026-12-12 21:26 Cairo",
   "site_explorer": {
    "urls": 44,
    "clicks": 1,
@@ -23,7 +23,12 @@
    "note": "urls read live 10 Dec; clicks/impressions carried from the 9 Dec reading (chart did not render this run)"
   },
   "recommendations": "2 top recommendations on Home: not enough inbound links from high quality domains; meta descriptions on many pages too short. Recommendations page itself still shows No pages found.",
-  "note": "Bing Webmaster session expired in the cloud browser (config-h): every /webmasters path lands on the marketing page with a Sign In button, and the sign-in popup opens blank. No Microsoft login is in the vault (only Google, osamaelfeky.fl), so tonight's Bing numbers could not be read. Last known values kept below, from 2026-12-09."
+  "note": "Bing Webmaster still cannot be opened: the session in config-h is expired, every /webmasters path lands on the marketing page, and the Sign In button opens a blank popup. Checked the vault again tonight: it holds Google logins only (osamaelfeky.fl), no Microsoft account, so there is nothing to sign in with. Clicks/impressions/indexed pages below are the 2026-12-09 readings, carried forward.",
+  "public_probe": {
+   "query": "site:td-arabi.com on bing.com",
+   "results_claim": "572,000",
+   "note": "Bing's own result counter, wildly inflated and not the indexed-pages figure; recorded only as a sign that the domain is in the index. Not used as a number."
+  }
  },
  "yandex": {
   "clicks": null,
@@ -40,7 +45,11 @@
   },
   "reindex_sent_today": 0,
   "unread_notifications": 56,
-  "note": "Yandex Summary still not updating (banner: data temporarily not being updated). SQI not enough data. Search updates 22 Nov - 2 Dec: 0 added / 0 removed. Crawl changes last seen 8 Dec.",
-  "read_at": "2026-12-11 21:26 Cairo"
+  "note": "Yandex Summary still not updating (banner: data temporarily not being updated). SQI not enough data. Pages in Search: 0 added / 0 removed, latest data 2 Dec. 0 site problems, 1 recommendation (2 duplicate descriptions). Last crawl change 11 Dec.",
+  "read_at": "2026-12-12 21:26 Cairo",
+  "crawl": {
+   "last_crawl_date": "2026-12-11",
+   "last_change": "/news/gta-6-wins-best-game-direction-award-hp85in/ N/A -> 200"
+  }
  }
 }

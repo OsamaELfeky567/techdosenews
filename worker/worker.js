@@ -235,16 +235,19 @@ async function handleFbPost(env, req) {
   }
   // keep the message short and link-free (Facebook limits reach of posts with extra external links)
   const message = [sTitle, desc && desc.slice(0, 220), saves].filter(Boolean).join("\n\n");
+  // Owner decision 12 Dec 2026: the link goes in the FIRST COMMENT of every post, never in the body.
+  // A link-free post keeps its reach and the comment still carries the tracked URL.
   const r = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ message, link: tracked, access_token: env.FB_PAGE_TOKEN }),
+    body: JSON.stringify({ message, access_token: env.FB_PAGE_TOKEN }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.id) return json({ ok: false, error: "graph error", detail: j.error?.message || r.status }, 502);
+  const c = await postJson(`https://graph.facebook.com/v21.0/${j.id}/comments`, { message: "الخبر كامل: " + tracked, access_token: env.FB_PAGE_TOKEN }).catch((e) => ({ error: { message: e.message } }));
   await done(j.id);
-  await logT({ type: "link", post_id: j.id, url: tracked });
-  return json({ ok: true, post_id: j.id, type: "link" });
+  await logT({ type: "link-comment", post_id: j.id, comment_id: c.id || null, comment_error: c.error?.message || null, url: tracked });
+  return json({ ok: true, post_id: j.id, type: "link-comment", comment_id: c.id || null, comment_error: c.error?.message || null });
 }
 
 // ---- Daily page carousel (17:30 Cairo). GitHub's scheduler cannot be trusted in this repo, so the worker

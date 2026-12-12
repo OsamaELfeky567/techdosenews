@@ -67,27 +67,25 @@ html,body{width:1080px;height:1920px;overflow:hidden}
 body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;position:relative;background:#0b1530}
 .bg{position:absolute;inset:0;background:#0b1530 ${data ? `url('${data}')` : ''} center/cover}
 .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,48,.86) 0%,rgba(11,21,48,.30) 26%,rgba(11,21,48,.55) 52%,rgba(11,21,48,.96) 78%,#0b1530 100%)}
-.in{position:absolute;inset:0;padding:110px 72px 250px;display:flex;flex-direction:column}
+.in{position:absolute;inset:0;padding:110px 72px 150px;display:flex;flex-direction:column}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:62px;font-weight:900;background:rgba(11,21,48,.62);border:3px solid rgba(255,255,255,.28);border-radius:28px;padding:6px 34px}
 .logo span{color:#38bdf8}
 .tag{background:#0ea5e9;font-size:40px;font-weight:800;border-radius:36px;padding:6px 34px}
 .mid{margin-top:auto}
-.kicker{display:inline-block;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.3);border-radius:30px;padding:4px 26px;font-size:32px;font-weight:700;margin-bottom:30px}
+.kicker{display:block;width:fit-content;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.3);border-radius:30px;padding:6px 26px;font-size:32px;font-weight:700;margin-bottom:26px}
 h1{font-size:82px;font-weight:900;line-height:1.32;text-shadow:0 6px 34px rgba(0,0,0,.75)}
-.cta{margin-top:46px;display:flex;align-items:center;gap:22px}
-.cta .t{font-size:44px;font-weight:800;color:#7dd3fc}
-.cta .u{font-size:34px;font-weight:600;color:rgba(255,255,255,.75)}
-.row{display:flex;gap:16px;margin-top:40px;direction:ltr;justify-content:flex-start}
-.chip{display:flex;align-items:center;gap:12px;border-radius:34px;padding:8px 26px 8px 18px;font-size:30px;font-weight:600;border:2px solid rgba(255,255,255,.3)}
+.cta{margin-top:34px;display:flex;align-items:center;gap:22px}
+.cta .t{font-size:40px;font-weight:800;color:#7dd3fc}
+.site{display:inline-block;margin-top:34px;font-size:58px;font-weight:900;color:#fff;background:rgba(11,21,48,.55);border:4px solid rgba(255,255,255,.55);border-radius:46px;padding:10px 46px;text-shadow:0 4px 18px rgba(0,0,0,.5)}
 </style>
 <div class="bg"></div><div class="ov"></div><div class="in">
-  <div class="top"><div class="logo">TD <span>بالعربي</span></div><div class="tag">${esc(section)}</div></div>
+  <div class="top"><div></div><div class="tag">${esc(section)}</div></div>
   <div class="mid">
     <div class="kicker">خبر تقني</div>
     <h1>${esc(short(title, 120))}</h1>
-    <div class="cta"><div class="t">التفاصيل الكاملة</div><div class="u">td-arabi.com</div></div>
-    <div class="row">${chip('tg', 't.me/TDArabi_News', '#229ed9')}${chip('ig', '@td_arabi', 'linear-gradient(45deg,#f09433,#dc2743,#bc1888)')}${chip('fb', 'tdarabi', '#1877f2')}</div>
+    <div><span class="site">TD بالعربي</span></div>
+    <div class="cta"><div class="t">التفاصيل الكاملة</div></div>
   </div>
 </div>`;
 

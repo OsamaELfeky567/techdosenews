@@ -274,7 +274,7 @@ body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;background:#0
 .b .t{font-size:42px;font-weight:700;line-height:1.45;color:#e2e8f0}
 .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
 .cap{background:#0f172aee;border:2px solid #1e293b;border-radius:26px;padding:32px 34px;font-size:40px;font-weight:700;color:#cbd5e1;text-align:center}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:34px;font-size:28px;color:#64748b;font-weight:700}
+.site{margin-top:34px;display:flex;justify-content:center}.site div{font-size:54px;font-weight:900;color:#fff;background:#0b1530aa;border:4px solid #ffffff66;border-radius:44px;padding:8px 44px}
 .logo{font-size:40px;font-weight:800;color:#fff}.logo b{color:#38bdf8}
 .ltr{white-space:nowrap;direction:ltr;unicode-bidi:isolate;display:inline-block}
 .center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:36px;text-align:center}
@@ -290,17 +290,17 @@ const bars = (idx, n) => `<div class="bar">${Array.from({ length: n }, (_, i) =>
 const sceneA = (s, idx, n) => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(idx, n)}<div class="badge">${esc(s.sec || 'تقنية')}</div>
 <div class="mid"><div class="head">${keepLtr(esc(s.head))}</div><div class="bul">${(s.bullets || []).slice(0, 1).map((t, i) => `<div class="b"><div class="n">${AR_DIGITS(i + 1)}</div><div class="t">${keepLtr(esc(t))}</div></div>`).join('')}</div></div>
-<div class="cap">${keepLtr(esc(s.cap || ''))}</div><div class="foot"><div>td-arabi.com</div></div></div>`;
+<div class="cap">${keepLtr(esc(s.cap || ''))}</div><div class="site"><div>TD بالعربي</div></div></div>`;
 const sceneB = (s, idx, n) => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(idx, n)}<div class="badge">${esc(s.sec || 'تقنية')}</div>
 <div class="mid"><div class="head">${keepLtr(esc(s.head))}</div><div class="bul">${(s.bullets || []).map((t, i) => `<div class="b"><div class="n">${AR_DIGITS(i + 1)}</div><div class="t">${keepLtr(esc(t))}</div></div>`).join('')}</div></div>
-<div class="cap">${keepLtr(esc(s.cap || ''))}</div><div class="foot"><div>td-arabi.com</div></div></div>`;
+<div class="cap">${keepLtr(esc(s.cap || ''))}</div><div class="site"><div>TD بالعربي</div></div></div>`;
 const introHtml = n => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(-1, n)}<div class="center"><div class="chip">${esc(arDate)}</div><div class="big">${WEEKLY ? 'حصاد<br><span>الأسبوع</span>' : 'موجز<br><span>الليلة</span>'}</div>
-<div class="chip">${AR_DIGITS(n)} أخبار في أقل من دقيقة</div></div><div class="foot"><div>t.me/TDArabi_News</div></div></div>`;
+<div class="chip">${AR_DIGITS(n)} أخبار في أقل من دقيقة</div></div><div class="site"><div>TD بالعربي</div></div></div>`;
 const outroHtml = n => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(n, n)}<div class="center"><div class="big">الخبر كامل<br>على <span>الموقع</span></div><div class="chip">td-arabi.com</div><div class="chip">t.me/TDArabi_News</div></div>
-<div class="foot"><div>td-arabi.com</div></div></div>`;
+<div class="site"><div>TD بالعربي</div></div></div>`;
 
 /* ---------- 5. build ---------- */
 const picked = await pickStories();

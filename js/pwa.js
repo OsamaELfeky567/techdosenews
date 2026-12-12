@@ -154,6 +154,20 @@
   window.addEventListener('pageshow', function (e) { if (e.persisted) freshCheck(); });
   window.addEventListener('focus', freshCheck);
 
+  // share bar: Instagram has no web share intent, so the button opens the native share sheet
+  // where the browser has one, and is hidden where it does not (never a dead button).
+  window.tdNativeShare = function (btn) {
+    var url = (btn && btn.getAttribute('data-url')) || location.href;
+    var title = (btn && btn.getAttribute('data-title')) || document.title;
+    if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); }
+  };
+  if (!navigator.share) {
+    var hideNative = function () {
+      var b = document.querySelectorAll('.td-sharebar .ig');
+      for (var i = 0; i < b.length; i++) b[i].style.display = 'none';
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hideNative); else hideNative();
+  }
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       try {

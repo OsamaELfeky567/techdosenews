@@ -31,8 +31,10 @@
   };
   window.tdCopyLink = function (btn) {
     var text = (btn && btn.getAttribute('data-url')) || location.href;
-    var label = btn ? btn.textContent : '';
-    var done = function () { if (!btn) return; btn.textContent = 'تم النسخ ✓'; setTimeout(function () { btn.textContent = label; }, 1600); };
+    var span = btn && btn.querySelector('span');
+    var label = span ? span.textContent : (btn ? btn.textContent : '');
+    var setLabel = function (t) { if (!btn) return; if (span) span.textContent = t; else btn.textContent = t; };
+    var done = function () { if (!btn) return; setLabel('تم النسخ ✓'); setTimeout(function () { setLabel(label); }, 1600); };
     var fallback = function () {
       var ta = document.createElement('textarea');
       ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';

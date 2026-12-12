@@ -49,10 +49,17 @@ async function pickStories() {
   const dayStart = new Date(Date.now() - 24 * 3600e3);
   let pool = items.filter(i => i.title && i.pub && i.pub >= dayStart && !BANNED.test(i.title + ' ' + i.desc));
   const eligible24h = pool.length;
-  // Fallback window widened to 48h (11 Dec): after the duplicate merge the day can hold a single unique
-  // story, and a 36h window still missed yesterday morning's articles, so the carousel skipped entirely.
-  if (pool.length < MIN) pool = items.filter(i => i.title && i.pub && i.pub >= new Date(Date.now() - 48 * 3600e3) && !BANNED.test(i.title + ' ' + i.desc));
-  const eligible48h = pool.length;
+  // Ladder, not a flat fallback (owner via main 12 Dec 2026): 24 hours first, then 48, then 72 as the last
+  // resort. A day with one unique story still gets a carousel from the last three days instead of nothing,
+  // and the window that was used is recorded in the pool so a skip stays explainable.
+  const windowH = [24, 48, 72];
+  let usedH = 24, eligible48h = pool.length, eligible72h = pool.length;
+  for (const h of windowH.slice(1)) {
+    if (pool.length >= MIN) break;
+    pool = items.filter(i => i.title && i.pub && i.pub >= new Date(Date.now() - h * 3600e3) && !BANNED.test(i.title + ' ' + i.desc));
+    usedH = h;
+    if (h === 48) eligible48h = pool.length; else eligible72h = pool.length;
+  }
   // score: newest first, one story per section before repeating, topic clusters capped
   pool.sort((a, b) => b.pub - a.pub);
   const picked = [], sec = {}, clu = {};
@@ -66,7 +73,7 @@ async function pickStories() {
   for (const cap of [1, 2, 3]) { for (const i of pool) { if (picked.length >= WANT && cap > 1) break; take(i, cap); } }
   return {
     picked: picked.slice(0, MAX),
-    pool: { fetched: items.length, eligible24h, eligible48h, min: MIN, window: eligible24h >= MIN ? '24h' : '48h' },
+    pool: { fetched: items.length, eligible24h, eligible48h, eligible72h, min: MIN, window: usedH + 'h' },
   };
 }
 

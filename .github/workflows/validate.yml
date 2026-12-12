@@ -1,0 +1,27 @@
+name: Validate workflow files
+
+# The one failure that disables its own alarm is a workflow file that does not parse, so this check
+# lives in a separate file and runs on every push that touches a workflow. 11 Dec 2026: a colon inside
+# a step name broke generate.yml and 30 runs failed before anyone noticed.
+on:
+  push:
+    paths:
+      - '.github/workflows/**'
+      - 'tools/check-workflows.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  yaml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install PyYAML
+        run: pip install --quiet pyyaml
+      - name: Parse every workflow file
+        run: python3 tools/check-workflows.py

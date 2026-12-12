@@ -1004,6 +1004,32 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
   return { dispatched: d.status };
 }
 
+// ---------- pipeline guard: a workflow that keeps failing must be visible in the same hour ----------
+// 11 Dec 2026: one bad character in generate.yml (a colon inside a step name) made 30 runs fail in a row
+// and the site was dark for two and a half hours, with nothing telling anyone. This checks the last four
+// generate.yml runs on every cron tick and posts one Telegram alert (at most once an hour) when three or
+// more of them failed. It never dispatches and never changes the workflow.
+async function pipelineGuard(env) {
+  if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
+  const repo = "OsamaELfeky567/techdosenews";
+  const H = { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" };
+  const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/generate.yml/runs?per_page=4`, { headers: H });
+  if (!r.ok) return { error: "runs " + r.status };
+  const runs = (await r.json()).workflow_runs || [];
+  if (!runs.length) return { skipped: "no runs" };
+  const fails = runs.filter(x => x.conclusion === "failure");
+  if (fails.length < 3) return { ok: true, fails: fails.length };
+  const key = "pipeline-alert-at";
+  const last = await env.SUBS.get(key);
+  if (last && Date.now() - Date.parse(last) < 3600e3) return { ok: false, fails: fails.length, alerted: "recent" };
+  const text = "⚠️ خط النشر واقع: آخر " + runs.length + " لفات من generate.yml، منهم " + fails.length + " فاشلة.\n" +
+    "آخر لفة فاشلة: #" + fails[0].run_number + " الساعة " + new Date(fails[0].created_at).toLocaleString("en-GB", { timeZone: "Africa/Cairo" }) + " (القاهرة)\n" +
+    "افتح Actions وشوف الخطأ، والموقع مش بينشر طول ما ده شغال.";
+  await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, disable_web_page_preview: true });
+  await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 86400 });
+  return { ok: false, fails: fails.length, alerted: true, newest: fails[0].run_number };
+}
+
 // ---------- layer 2: slot+15 dispatcher. Own cron trigger; dispatches only when the slot is empty ----------
 // Publish slots come from data/slots.json in the repo, so the workflow and this worker can never drift apart
 // again (11 Dec: the worker dispatched 04/09/13 while the workflow only accepted 05/11/17, and two slots a day
@@ -1222,6 +1248,7 @@ export default {
       ctx.waitUntil(autoDispatch(env, "generate.yml", 40).then((r) => console.log('trend dispatch (cron):', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
       return;
     }
+    ctx.waitUntil(pipelineGuard(env).then((r) => { if (r && r.ok === false) console.log("pipeline guard:", JSON.stringify(r)); }).catch((e) => console.log("pipeline guard failed:", e.message)));
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));

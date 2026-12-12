@@ -68,27 +68,27 @@
 </script>
 <main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:1000px;margin:0 auto"><style>
 .gp-switch{display:flex;gap:8px;margin:0 0 18px}
-.gp-switch a{flex:1;text-align:center;padding:12px 10px;border:1px solid #e5e7eb;border-radius:12px;font-weight:800;text-decoration:none;color:#0f172a;background:#fff}
+.gp-switch a{flex:1;text-align:center;padding:12px 10px;border:1px solid var(--border-light,#e5e7eb);border-radius:12px;font-weight:800;text-decoration:none;color:var(--text,#0f172a);background:var(--surface,#fff)}
 .gp-switch a[aria-current=page]{background:#0ea5e9;border-color:#0ea5e9;color:#fff}
 .gp-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
-.gp-sum div{border:1px solid #e5e7eb;border-radius:12px;padding:12px;text-align:center;background:#fff}
+.gp-sum div{border:1px solid var(--border-light,#e5e7eb);border-radius:12px;padding:12px;text-align:center;background:var(--surface,#fff);color:var(--text,#0f172a)}
 .gp-sum b{display:block;font-size:1.25rem}
-.gp-sum span{font-size:.82rem;color:#64748b}
+.gp-sum span{font-size:.82rem;color:var(--muted,#64748b)}
 .gp-tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-.gp-tools input{flex:1;min-width:180px;padding:12px 14px;border:1px solid #e5e7eb;border-radius:12px;font:inherit}
+.gp-tools input{flex:1;min-width:180px;padding:12px 14px;border:1px solid var(--border-light,#e5e7eb);border-radius:12px;font:inherit;background:var(--surface,#fff);color:var(--text,#0f172a)}
 .gp-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 0 14px}
-.gp-chip{white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid #e5e7eb;background:#fff;font:inherit;font-weight:700;cursor:pointer}
-.gp-chip[aria-pressed=true]{background:#0f172a;color:#fff;border-color:#0f172a}
+.gp-chip{white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid var(--border-light,#e5e7eb);background:var(--surface,#fff);color:var(--text,#0f172a);font:inherit;font-weight:700;cursor:pointer}
+.gp-chip[aria-pressed=true]{background:var(--text,#0f172a);color:var(--surface,#fff);border-color:var(--text,#0f172a)}
 .gp-extra{display:none}
-.gp-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
-.gp-table th{background:#f8fafc;text-align:right;padding:10px 12px;font-size:.85rem;color:#475569}
-.gp-table td{padding:12px;border-top:1px solid #eef2f7;font-size:.95rem;vertical-align:top}
+.gp-table{width:100%;border-collapse:collapse;background:var(--surface,#fff);color:var(--text,#0f172a);border-radius:14px;overflow:hidden}
+.gp-table th{background:var(--surface-2,#f8fafc);text-align:right;padding:10px 12px;font-size:.85rem;color:var(--muted,#475569)}
+.gp-table td{padding:12px;border-top:1px solid var(--border-light,#eef2f7);font-size:.95rem;vertical-align:top}
 .gp-row.gp-hide{display:none}
 .gp-price{font-weight:800;white-space:nowrap}
-.gp-price small{font-weight:600;color:#64748b}
-.gp-ram{display:block;font-size:.78rem;color:#64748b}
-.gp-empty{display:none;padding:18px;text-align:center;color:#64748b}
-@media(max-width:640px){.gp-table thead{display:none}.gp-table td{display:block;border:0;padding:4px 0}.gp-row{display:block;border-top:1px solid #eef2f7;padding:12px}.gp-price{font-size:1.05rem}.gp-sum{grid-template-columns:1fr 1fr}}
+.gp-price small{font-weight:600;color:var(--muted,#64748b)}
+.gp-ram{display:block;font-size:.78rem;color:var(--muted,#64748b)}
+.gp-empty{display:none;padding:18px;text-align:center;color:var(--muted,#64748b)}
+@media(max-width:640px){.gp-table thead{display:none}.gp-table td{display:block;border:0;padding:4px 0}.gp-row{display:block;border-top:1px solid var(--border-light,#eef2f7);padding:12px}.gp-price{font-size:1.05rem}.gp-sum{grid-template-columns:1fr 1fr}}
 </style>
 <nav class="gp-switch" aria-label="الدولة"><a href="/prices/" aria-current="page">السعودية</a><a href="/prices/egypt/">مصر</a></nav>
 <h1>أسعار الموبايلات في السعودية ٢٠٢٦ — بالريال</h1>

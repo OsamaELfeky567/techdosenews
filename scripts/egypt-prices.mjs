@@ -706,6 +706,8 @@ function jsonLd(items, as_of) {
   })}</script>`;
 }
 
+// Colours come from the theme variables: the page has a dark mode, and hard-coded white rows left the
+// phone name and storage pale-on-white there (12 Dec, same defect as the Gulf page).
 const CSS = `<style>
 .eg-wrap{max-width:1000px;margin:0 auto}
 .eg-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 16px}
@@ -731,14 +733,14 @@ const CSS = `<style>
 #egRanges::-webkit-scrollbar{display:none}
 #egRanges .eg-chip{flex:0 0 auto;white-space:nowrap;font-size:.76rem;padding:4px 8px}
 .eg-unit{font-size:.68rem;color:#64748b;font-weight:600;white-space:nowrap;flex:0 0 auto}
-.eg-count{font-size:.9rem;color:#64748b}
+.eg-count{font-size:.9rem;color:var(--muted,#64748b)}
 .eg-t{width:100%;border-collapse:collapse;font-size:.98rem}
 .eg-t thead th{background:#0b1530;color:#fff;padding:11px 10px;text-align:right;font-size:.92rem;position:sticky;top:0}
-.eg-t td{border-bottom:1px solid #e5e7eb;padding:11px 10px;vertical-align:top}
-.eg-t tbody tr:nth-child(even){background:#f8fafc}
-.eg-en{display:block;font-size:.78rem;color:#64748b;direction:ltr;text-align:right;margin-top:2px}
-.eg-ram{display:block;font-size:.75rem;color:#64748b}
-.eg-price{font-weight:800;color:#0f172a;white-space:nowrap}
+.eg-t td{border-bottom:1px solid var(--border-light,#e5e7eb);padding:11px 10px;vertical-align:top}
+.eg-t tbody tr:nth-child(even){background:var(--surface-2,#f8fafc)}
+.eg-en{display:block;font-size:.78rem;color:var(--muted,#64748b);direction:ltr;text-align:right;margin-top:2px}
+.eg-ram{display:block;font-size:.75rem;color:var(--muted,#64748b)}
+.eg-price{font-weight:800;color:var(--text,#0f172a);white-space:nowrap}
 .eg-price small{font-weight:600;color:#64748b;font-size:.78rem}
 .eg-held{font-size:.68rem;background:#fef3c7;color:#92400e;border-radius:6px;padding:1px 6px}
 .eg-used{font-size:.68rem;background:#e0e7ff;color:#3730a3;border-radius:6px;padding:1px 6px;margin-inline-start:6px;white-space:nowrap}
@@ -748,9 +750,9 @@ const CSS = `<style>
 @media(max-width:700px){
 .eg-t thead{display:none}
 .eg-t,.eg-t tbody,.eg-t tr,.eg-t td{display:block;width:100%}
-.eg-t tr{border:1px solid #e5e7eb;border-radius:12px;margin:0 0 10px;padding:8px 12px;background:#fff!important}
+.eg-t tr{border:1px solid var(--border-light,#e5e7eb);border-radius:12px;margin:0 0 10px;padding:8px 12px;background:var(--surface,#fff)!important;color:var(--text,#0f172a)}
 .eg-t td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:10px;text-align:left}
-.eg-t td::before{content:attr(data-label);font-size:.8rem;color:#64748b;font-weight:700}
+.eg-t td::before{content:attr(data-label);font-size:.8rem;color:var(--muted,#64748b);font-weight:700}
 .eg-t td[data-label="الهاتف"]{display:block}
 .eg-t td[data-label="الهاتف"]::before{display:none}
 .eg-en,.eg-ram{text-align:right}

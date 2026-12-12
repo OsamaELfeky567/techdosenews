@@ -41,14 +41,19 @@
     if (shown) return; shown = true;
     var d = document.createElement('div');
     d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'تفعيل الإشعارات'); d.dir = 'rtl';
+    // A fixed card covers whatever is under it. On an article page it sits just above the sticky share
+    // bar, which is what it was built for; on any other page (prices, category, home) it goes into the
+    // page flow at the top of the content so it never sits on top of a price row or a paragraph.
+    var host = document.querySelector('.td-sharebar') ? null : (document.querySelector('main') || document.querySelector('.sb-article') || document.body);
+    var box = host ? 'position:relative;z-index:5;margin:0 0 16px;' : 'position:fixed;z-index:1200;bottom:76px;';
     d.style.cssText = iosHint
       // iPhone: one line, one small button. No steps, no paragraph.
-      ? 'position:fixed;z-index:1200;bottom:76px;right:12px;left:12px;max-width:370px;margin:0 0 0 auto;display:flex;align-items:center;gap:8px;background:var(--surface,#fff);color:var(--text,#111);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.14);padding:10px 12px;font-family:inherit;font-size:.82rem;line-height:1.45;animation:tdp .3s ease'
-      : 'position:fixed;z-index:1200;bottom:76px;right:14px;left:14px;max-width:400px;margin:0 0 0 auto;background:var(--surface,#fff);color:var(--text,#111);border:1px solid var(--border,#e2e8f0);border-top:3px solid var(--accent,#c81e1e);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font-family:inherit;font-size:.92rem;line-height:1.6;animation:tdp .35s ease';
+      ? box + (host ? '' : 'right:12px;left:12px;max-width:370px;margin:0 0 0 auto;') + 'display:flex;align-items:center;gap:8px;background:var(--surface,#fff);color:var(--text,#111);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.14);padding:10px 12px;font-family:inherit;font-size:.82rem;line-height:1.45;animation:tdp .3s ease'
+      : box + (host ? '' : 'right:14px;left:14px;max-width:400px;margin:0 0 0 auto;') + 'background:var(--surface,#fff);color:var(--text,#111);border:1px solid var(--border,#e2e8f0);border-top:3px solid var(--accent,#c81e1e);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font-family:inherit;font-size:.92rem;line-height:1.6;animation:tdp .35s ease';
     d.innerHTML = '<style>@keyframes tdp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}</style>' + (iosHint
       ? '<span style="flex:1;min-width:0">🔔 أضف الموقع للشاشة الرئيسية للإشعارات</span><button id="tdp-no" style="flex:0 0 auto;background:var(--accent,#c81e1e);color:#fff;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer">تمام</button>'
       : '<button id="tdp-x" aria-label="إغلاق" style="position:absolute;top:6px;left:8px;background:transparent;border:0;color:var(--muted,#64748b);font-size:1.15rem;line-height:1;padding:4px 6px;cursor:pointer">×</button><b style="display:block;margin-bottom:2px">🔔 لا يفوتك أي خبر جديد</b><span style="color:var(--muted,#64748b)">فعّل الإشعارات ويوصلك كل خبر تقني أول بأول. تقدر تلغيها في أي وقت.</span><div style="display:flex;gap:8px;margin-top:10px"><button id="tdp-yes" style="flex:1;background:var(--accent,#c81e1e);color:#fff;border:0;border-radius:8px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer">تفعيل</button><button id="tdp-no" style="background:transparent;color:var(--muted,#64748b);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer">إغلاق</button></div>');
-    document.body.appendChild(d);
+    if (host) host.insertBefore(d, host.firstChild); else document.body.appendChild(d);
     function close() { snooze(180); d.remove(); }
     d.querySelector('#tdp-no').onclick = close;
     var x = d.querySelector('#tdp-x');

@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-12T18:57:08.624Z",
+    "status": "published",
+    "title": "إلغاء صفقة الاندماج بين شركتي تسلا وسببيس إكس وتفاصيل كواليس السوق المالي",
+    "errors": [
+      "thin after dropping unverified numbers (406w)",
+      "thin after dropping unverified numbers (500w)",
+      "thin after dropping unverified numbers (574w)",
+      "thin after dropping unverified numbers (633w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-12T18:15:08.285Z",
     "status": "published",
     "title": "شركة أوبن إيه آي تطلق نموذج الذكاء الاصطناعي الجديد أسترا المخصص لفهم الصوت والفيديو",
@@ -560,18 +572,5 @@
       "thin body 562w < 650"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-06T04:48:01.788Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 260w < 280",
-      "thin body 260w < 280",
-      "thin body 260w < 280",
-      "thin body 260w < 280",
-      "thin body 260w < 280"
-    ],
-    "provider": ""
   }
 ]

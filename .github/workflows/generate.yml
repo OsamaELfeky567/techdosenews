@@ -49,15 +49,12 @@ jobs:
         with:
           node-version: 20
 
-      - name: Read the publish slots and the daily ceiling from data/slots.json
-        run: |
-          echo "SLOT_HOURS_UTC=$(jq -r '.article_slots_utc | join(",")' data/slots.json)" >> "$GITHUB_ENV"
-          echo "slots: $(jq -c '.article_slots_utc' data/slots.json)"
-
       - name: Generate article
         env:
-          MAX_PER_DAY: ${{ github.event.inputs.max_per_day || '8' }}
-          BASE_PER_DAY: ${{ github.event.inputs.max_per_day || '8' }}
+          MAX_PER_DAY: ${{ github.event.inputs.max_per_day || '40' }}
+          BASE_PER_DAY: ${{ github.event.inputs.max_per_day || '40' }}
+          MIN_GAP_MIN: '20'
+          TG_PER_ARTICLE: '1'
           MIN_WORDS: '650'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}   # optional second key: used as soon as the first answers 503/429

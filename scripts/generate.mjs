@@ -598,13 +598,18 @@ if (!DRY_RUN && String(E.KEEPER_ONLY || '') === '1' && String(E.VIA || '') !== '
   console.log('skip: keeper-only test mode, this run is not from td-publish-keeper');
   process.exit(0);
 }
-if (!DRY_RUN && !['1', 'true'].includes(String(E.FORCE || '')) && (!SLOT_HOURS_UTC.includes(utcHour) || slotFilled)) {
+// Owner decision 12 Dec 2026: no daily cap and no publish clock. An article goes out when a story is
+// actually trending and passes every quality gate; the only pacing left is a short minimum gap between
+// articles, plus the topic dedup filter that stops the same event twice. Slots are no longer a gate.
+const MIN_GAP_MIN = +(E.MIN_GAP_MIN || 20);
+const newestAgeMin = newestArticleTs ? (Date.now() - newestArticleTs) / 60000 : 1e9;
+if (!DRY_RUN && !['1', 'true'].includes(String(E.FORCE || '')) && newestAgeMin < MIN_GAP_MIN) {
   try {
     fs.mkdirSync('.run', { recursive: true });
-    fs.writeFileSync('.run/skip', 'slot already filled or outside slot hours\n');
-    fs.writeFileSync('.run/result.json', JSON.stringify({ skipped: slotFilled ? 'slot_filled' : 'outside_slot', utcHour, slotStart: new Date(slotStart).toISOString(), newestArticle: newestArticleTs ? new Date(newestArticleTs).toISOString() : null, published: null }, null, 2) + '\n');
+    fs.writeFileSync('.run/skip', 'too soon after the previous article\n');
+    fs.writeFileSync('.run/result.json', JSON.stringify({ skipped: 'min_gap', newestArticle: newestArticleTs ? new Date(newestArticleTs).toISOString() : null, gap_min: Math.round(newestAgeMin), published: null }, null, 2) + '\n');
   } catch {}
-  console.log('skip: ' + (slotFilled ? 'slot already published (' + new Date(newestArticleTs).toISOString() + ')' : 'outside the six scheduled slots (UTC hour ' + utcHour + ')'));
+  console.log('skip: only ' + Math.round(newestAgeMin) + ' min since the last article (minimum ' + MIN_GAP_MIN + ')');
   process.exit(0);
 }
 

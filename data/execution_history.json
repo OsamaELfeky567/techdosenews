@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-13T16:43:06.910Z",
+    "status": "published",
+    "title": "طرق غير متوقعة لجمع البيانات وكيفية الحد منها",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T15:57:09.004Z",
     "status": "published",
     "title": "تفاصيل ثغرة أمنية جديدة في واتساب أندرويد وطرق حماية الهواتف",
@@ -544,16 +553,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-08T11:32:26.445Z",
-    "status": "published",
-    "title": "تفاصيل إطلاق هاتف Xiaomi 18 المرتقب في الصين مع كاميرتين بدقة 200 ميجابكسل",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin body 640w < 650",
-      "thin body 452w < 650"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

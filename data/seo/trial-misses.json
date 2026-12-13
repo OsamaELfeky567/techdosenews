@@ -1,5 +1,28 @@
 [
   {
+    "at": "2026-12-13T09:15:09.212Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "AIT News",
+      "AIT News",
+      "GSMArena",
+      "IGN",
+      "GSMArena",
+      "التقنية بلا حدود"
+    ],
+    "reasons": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "expand gemini:gemini-3.6-flash: fetch failed",
+      "thin after dropping unverified numbers (354w)",
+      "expand gemini:gemini-3.6-flash: fetch failed",
+      "thin after dropping unverified numbers (347w)",
+      "thin after dropping unverified numbers (474w)",
+      "thin after dropping unverified numbers (364w)",
+      "thin after dropping unverified numbers (615w)"
+    ]
+  },
+  {
     "at": "2026-12-09T05:32:22.099Z",
     "status": "no_article_passed",
     "words_tried": [

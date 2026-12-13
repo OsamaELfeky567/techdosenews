@@ -1,15 +1,16 @@
 [
   {
-    "at": "2026-12-13T09:34:20.070Z",
-    "status": "published",
-    "title": "ثغرة أمنية حرجة في خوادم IIS تستوجب التحديث الفوري لحماية البيانات",
+    "at": "2026-12-13T09:15:09.212Z",
+    "status": "no_article_passed",
+    "title": "",
     "errors": [
-      "feed techxar: fetch failed",
-      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (411w)",
-      "thin after dropping unverified numbers (556w)"
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.6-flash: fetch failed",
+      "thin after dropping unverified numbers (354w)",
+      "expand gemini:gemini-3.6-flash: fetch failed",
+      "thin after dropping unverified numbers (347w)"
     ],
-    "provider": "gemini:gemini-3.1-flash-lite"
+    "provider": ""
   },
   {
     "at": "2026-12-13T08:29:07.295Z",
@@ -574,5 +575,17 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail"
     ],
     "provider": ""
+  },
+  {
+    "at": "2026-12-13T09:34:20.070Z",
+    "status": "published",
+    "title": "ثغرة أمنية حرجة في خوادم IIS تستوجب التحديث الفوري لحماية البيانات",
+    "errors": [
+      "feed techxar: fetch failed",
+      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (411w)",
+      "thin after dropping unverified numbers (556w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

@@ -491,8 +491,24 @@ async function handleStoryDelete(env, req) {
   }
   return json(out);
 }
+// Live Instagram stories on the account (id, time, permalink) - used to confirm a story
+// really went up, and to find duplicates when a publish retried.
+async function handleIgStories(env) {
+  try {
+    if (!env.IG_PAGE_TOKEN || !env.IG_USER_ID) return json({ ok: false, error: "ig not configured" }, 503);
+    const r = await fetch(igG + env.IG_USER_ID + "/stories?fields=id,media_type,timestamp,permalink,media_url&access_token=" + env.IG_PAGE_TOKEN);
+    const j = await r.json().catch(() => ({}));
+    return json({ ok: r.ok, status: r.status, stories: j.data || [], error: j.error?.message });
+  } catch (e) { return json({ ok: false, error: String(e && e.message || e) }, 500); }
+}
 // One Instagram + Facebook story for a trend-desk article. Max 3 stories per Cairo day.
+// Every step reports its own failure: a thrown exception here used to surface as a
+// bare Cloudflare 1101 with no clue which call died (13 Dec 2026).
 async function handleIgStory(env, req) {
+  try { return await igStoryBody(env, req); }
+  catch (e) { return json({ ok: false, error: String(e && e.message || e), step: 'uncaught' }, 500); }
+}
+async function igStoryBody(env, req) {
   const body = await req.json().catch(() => ({}));
   const imageUrl = String(body.image_url || "");
   const articleUrl = String(body.url || "");
@@ -515,8 +531,10 @@ async function handleIgStory(env, req) {
     if (dry) { res.ok = st === "FINISHED"; res.dry = true; return json(res); }
     if (st !== "FINISHED") res.ig_error = "not ready: " + st;
     else {
-      const p = await postJson(igG + env.IG_USER_ID + "/media_publish", { creation_id: c.id, access_token: env.IG_PAGE_TOKEN });
-      if (p.id) { res.ig_media_id = p.id; res.ok = true; } else res.ig_error = p.error?.message || "publish error";
+      let p = {};
+      try { p = await postJson(igG + env.IG_USER_ID + "/media_publish", { creation_id: c.id, access_token: env.IG_PAGE_TOKEN }); }
+      catch (e) { res.ig_error = "publish threw: " + e.message; }
+      if (p.id) { res.ig_media_id = p.id; res.ok = true; } else res.ig_error = res.ig_error || p.error?.message || "publish error";
     }
   }
   if (env.FB_PAGE_TOKEN && env.FB_PAGE_ID) {
@@ -1219,6 +1237,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/fbstory") return handleFbStory(env, req);
     if (req.method === "POST" && url.pathname === "/storydelete") return handleStoryDelete(env, req);
     if (req.method === "GET" && url.pathname === "/igcheck") return handleIgCheck(env, url);
+    if (req.method === "GET" && url.pathname === "/igstories") return handleIgStories(env);
     if (req.method === "GET" && url.pathname === "/igstorylast") return json(JSON.parse((await env.SUBS.get("igstory-last")) || "null"));
     if (["/music", "/videoupload", "/videometa", "/videocover"].includes(url.pathname) && (req.method === "POST" || url.pathname === "/music")) return handleVideoStore(env, req, url);
     if (req.method === "GET" && (url.pathname.startsWith("/v/") || url.pathname.startsWith("/c/") || url.pathname.startsWith("/vmeta/"))) return handleMediaFile(env, url);

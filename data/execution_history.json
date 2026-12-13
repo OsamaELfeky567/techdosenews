@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-13T07:43:08.231Z",
+    "status": "published",
+    "title": "طرق فعالة للتعرف على دعوات التقويم المزعجة وحظرها على أجهزة أبل",
+    "errors": [
+      "thin after dropping unverified numbers (406w)",
+      "thin after dropping unverified numbers (398w)",
+      "thin after dropping unverified numbers (571w)",
+      "thin after dropping unverified numbers (602w)",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-13T06:57:06.484Z",
     "status": "published",
     "title": "شركة زيكر تحقق إنجاز المليون سيارة وتستعد للتوسع في أسواق أمريكا الجنوبية",
@@ -557,18 +570,6 @@
       "thin body 520w < 650",
       "thin body 495w < 650",
       "thin body 532w < 650"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-06T20:32:20.682Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 554w < 650",
-      "thin body 600w < 650",
-      "thin body 559w < 650",
-      "thin body 586w < 650"
     ],
     "provider": ""
   }

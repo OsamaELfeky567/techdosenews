@@ -144,7 +144,10 @@ if (OUT === '.') write('data/articles/url-map.json', JSON.stringify(urlMap));
 // light list for the home page and category pages (no article bodies), newest first
 {
   const KEEP = ['id','no','title','excerpt','category','tags','image','date','readTime','path','status','source','views'];
-  const light = live.filter(a => a.status === 'published').map(a => { const o = {}; for (const k of KEEP) if (a[k] !== undefined && a[k] !== null && a[k] !== '') o[k] = a[k]; if (o.excerpt && o.excerpt.length > 150) o.excerpt = o.excerpt.slice(0, 147) + '...'; if (!o.path && urlMap[a.id]) o.path = urlMap[a.id]; return o; })
+  // hero_image / hero_image_small point at our own sized WebP copies (scripts/hero-assets.mjs) so the
+  // home hero is not a third-party image that only starts loading after the JSON arrives.
+  let HERO = {}; try { HERO = JSON.parse(fs.readFileSync('data/hero.json', 'utf8')); } catch {}
+  const light = live.filter(a => a.status === 'published').map(a => { const o = {}; for (const k of KEEP) if (a[k] !== undefined && a[k] !== null && a[k] !== '') o[k] = a[k]; if (o.excerpt && o.excerpt.length > 150) o.excerpt = o.excerpt.slice(0, 147) + '...'; if (!o.path && urlMap[a.id]) o.path = urlMap[a.id]; const hi = HERO[a.id]; if (hi && hi.w1200) { o.hero_image = hi.w1200; if (hi.w720) o.hero_image_small = hi.w720; } return o; })
     .sort((x, y) => (Date.parse(y.date) || 0) - (Date.parse(x.date) || 0) || String(y.date || '').localeCompare(String(x.date || '')));
   if (OUT === '.') write('data/articles/list.json', JSON.stringify(light));
   globalThis.__lightList = light;
@@ -163,6 +166,19 @@ if (OUT === '.' && !process.env.CI) {
 
 // prerender the 12 newest articles as real links on the home page (crawlable without JS).
 // The workflow stages index.html, so this also runs in CI.
+// Preload the home hero image so its fetch starts with the document instead of after the JSON.
+if (OUT === '.') {
+  const hp = 'index.html';
+  let hh = fs.readFileSync(hp, 'utf8');
+  const top = (globalThis.__lightList || [])[0];
+  const heroUrl = top && top.hero_image;
+  const link = heroUrl
+    ? `<link rel="preload" as="image" href="${heroUrl}"${top.hero_image_small ? ` imagesrcset="${top.hero_image_small} 720w, ${heroUrl} 1200w" imagesizes="(max-width: 768px) 100vw, 800px"` : ''} fetchpriority="high">`
+    : '';
+  if (/<!--HERO-PRELOAD-->[\s\S]*?<!--\/HERO-PRELOAD-->/.test(hh)) hh = hh.replace(/<!--HERO-PRELOAD-->[\s\S]*?<!--\/HERO-PRELOAD-->/, () => '<!--HERO-PRELOAD-->' + link + '<!--/HERO-PRELOAD-->');
+  fs.writeFileSync(hp, hh, 'utf8');
+}
+
 if (OUT === '.' && globalThis.__lightList) {
   const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const cards = globalThis.__lightList.slice(0, 12).filter(a => a.path).map(a => {
@@ -172,6 +188,24 @@ if (OUT === '.' && globalThis.__lightList) {
   }).join('');
   const ih = 'index.html';
   let h = fs.readFileSync(ih, 'utf8');
+  // Server-render the hero card: it is the LCP element, and leaving it to the JS meant the browser could
+  // not even discover the image until the JSON had loaded and rendered (LCP 3.0s desktop / 14.8s mobile,
+  // CLS ~1.0). With it in the HTML the image is fetched with the document and nothing shifts.
+  const top = globalThis.__lightList[0];
+  if (top) {
+    const heroImg = top.hero_image || (/^https?:/.test(top.image || '') ? top.image : '');
+    const srcset = top.hero_image && top.hero_image_small ? ` srcset="${esc(top.hero_image_small)} 720w, ${esc(top.hero_image)} 1200w" sizes="(max-width: 768px) 100vw, 800px"` : '';
+    const tags = (Array.isArray(top.tags) ? top.tags.slice(0, 2) : []).map(t => `<span class="sb-tag-pill sb-tag-pill-sm">${esc(t)}</span>`).join('');
+    const heroCard = heroImg ? `<div data-ssr="1" tabindex="0" role="button" onclick="goto('${esc(top.id)}')">` +
+      `<img src="${esc(heroImg)}"${srcset} alt="${esc(top.title)}" loading="eager" fetchpriority="high" decoding="async" width="1200" height="675">` +
+      `<div class="sb-hero-overlay"><h2>${esc(top.title)}</h2>` +
+      (top.excerpt ? `<p>${esc(top.excerpt)}</p>` : '') +
+      `<div class="sb-hero-meta"><span>${esc(top.source || 'TD بالعربي')}</span><span>${esc(fmtDate(top.date))}</span></div>` +
+      (tags ? `<div class="sb-hero-tags">${tags}</div>` : '') +
+      `</div></div>` : '';
+    if (/<!--HERO-CARD-START-->[\s\S]*?<!--HERO-CARD-END-->/.test(h)) h = h.replace(/<!--HERO-CARD-START-->[\s\S]*?<!--HERO-CARD-END-->/, () => '<!--HERO-CARD-START-->' + heroCard + '<!--HERO-CARD-END-->');
+    if (heroCard && /<div class="sb-hero" id="sbHero"><\/div>/.test(h)) h = h.replace('<div class="sb-hero" id="sbHero"></div>', '<div class="sb-hero" id="sbHero" data-ssr="1"><!--HERO-CARD-START-->' + heroCard + '<!--HERO-CARD-END--></div>');
+  }
   const blk = '<!--LATEST-START-->' + cards + '<!--LATEST-END-->';
   if (/<!--LATEST-START-->[\s\S]*?<!--LATEST-END-->/.test(h)) h = h.replace(/<!--LATEST-START-->[\s\S]*?<!--LATEST-END-->/, () => blk);
   else h = h.replace('id="sbLatestList"></div>', () => 'id="sbLatestList">' + blk + '</div>');

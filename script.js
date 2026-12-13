@@ -140,7 +140,11 @@ const ARABIC_MONTHS = ['يناير','فبراير','مارس','أبريل','ما
 
 /* ── Skeleton Loading ── */
 function showSkeleton() {
+  // The hero is server-rendered now. Showing its skeleton on top of it made the whole main block jump
+  // twice (appear, then disappear) - that was the ~1.0 CLS on the home page.
+  var heroSsr = document.getElementById('sbHero') && document.getElementById('sbHero').getAttribute('data-ssr') === '1';
   ['sbHeroSkeleton','sbLatestSkeleton','sbTrendingSkeleton','sbMostReadSkeleton','sbGridSkeleton'].forEach(function(id) {
+    if (heroSsr && id === 'sbHeroSkeleton') return;
     var el = document.getElementById(id);
     if (el) el.style.display = '';
   });
@@ -328,13 +332,14 @@ function renderTagCloud() {
 function renderHero() {
   const hero = document.getElementById('sbHero');
   if (!hero || allArticles.length === 0) return;
+  if (hero.getAttribute('data-ssr') === '1' && hero.children.length) return; // server-rendered: no re-render, no shift
   const a = allArticles[0];
   const pubDate = getPubDate(a);
   const tagsHtml = Array.isArray(a.tags) && a.tags.length > 0
     ? a.tags.slice(0, 2).map(t => '<span class="sb-tag-pill sb-tag-pill-sm" onclick="event.stopPropagation();filterByTag(\'' + escAttr(t) + '\')" role="button">' + esc(t) + '</span>').join('')
     : '';
   hero.innerHTML = '<div tabindex="0" role="button" onclick="goto(\'' + escId(a.id) + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\'Space\'){event.preventDefault();this.click()}">' +
-    '<img src="' + resolveImage(a) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async" width="800" height="480" onerror="this.onerror=null;this.src=\'" + ENTITY_IMAGES.default + "\'">' +
+    '<img src="' + (a.hero_image || resolveImage(a)) + '"' + (a.hero_image && a.hero_image_small ? ' srcset="' + a.hero_image_small + ' 720w, ' + a.hero_image + ' 1200w" sizes="(max-width: 768px) 100vw, 800px"' : '') + ' alt="' + esc(a.title) + '" loading="eager" fetchpriority="high" decoding="async" width="1200" height="675" onerror="this.onerror=null;this.src=\'" + ENTITY_IMAGES.default + "\'">' +
     '<div class="sb-hero-overlay">' +
     getFreshnessBadge(pubDate) +
     '<h2>' + esc(a.title) + '</h2>' +
@@ -351,7 +356,7 @@ function renderHeroSecondary() {
     const pubDate = getPubDate(a);
     const cat = Array.isArray(a.tags) && a.tags[0] ? '<span class="td-fr-cat">' + esc(a.tags[0]) + '</span>' : '';
     return '<a class="td-feed-row" href="' + escAttr(a.path || ('article.html?id=' + escId(a.id))) + '">' +
-      '<img src="' + resolveImage(a) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async" width="92" height="68" onerror="this.onerror=null;this.src=\'' + ENTITY_IMAGES.default + '\'">' +
+      '<img src="' + (a.hero_image_small || resolveImage(a)) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async" width="92" height="68" onerror="this.onerror=null;this.src=\'' + ENTITY_IMAGES.default + '\'">' +
       '<div class="td-fr-txt">' + cat + '<h3>' + esc(a.title) + '</h3>' +
       '<span class="td-fr-time">' + getRelativeTimeHtml(pubDate) + '</span></div></a>';
   }).join('');
@@ -385,6 +390,9 @@ function renderTrending() {
 function renderLatest() {
   const list = document.getElementById('sbLatestList');
   if (!list) return;
+  // the build pre-renders these cards as real links; replacing them with a shorter list made the
+  // column shrink under the reader (0.35 CLS). Leave the server-rendered list alone.
+  if (list.querySelector('.sb-latest-item')) return;
   const items = allArticles.slice(4, 10);
   list.innerHTML = items.map(a => {
     const tagsHtml = Array.isArray(a.tags) && a.tags.length > 0

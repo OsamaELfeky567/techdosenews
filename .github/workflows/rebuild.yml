@@ -23,6 +23,7 @@ jobs:
         run: sudo apt-get install -y -qq imagemagick
       - name: Rebuild
         run: |
+          node scripts/hero-assets.mjs 4 || true
           node scripts/build-site.mjs --all
           node scripts/generate-sitemap.js
       - name: Commit and push

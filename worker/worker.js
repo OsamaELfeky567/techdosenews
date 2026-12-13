@@ -294,19 +294,40 @@ async function pushSend(env, title, url) {
   }
   let sent = 0, gone = 0, failed = 0;
   for (const s of subs) {
-    try {
-      const aud = new URL(s.endpoint).origin;
-      const jwt = await vapidJwt(env, aud);
-      const r = await fetch(s.endpoint, {
-        method: 'POST',
-        headers: { TTL: '86400', Authorization: 'vapid t=' + jwt + ', k=' + env.PUSH_PUBLIC, 'content-length': '0' },
-      });
-      if (r.status === 201 || r.status === 200) sent++;
-      else if (r.status === 404 || r.status === 410) { await env.SUBS.delete(s.key); gone++; }
-      else failed++;
-    } catch (e) { failed++; }
+    const r = await pushOne(env, s);
+    if (r.ok) sent++;
+    else if (r.gone) gone++;
+    else failed++;
   }
   return { ok: true, sent, gone, failed, total: subs.length };
+}
+// One payload-less push to one stored subscription. 404/410 means the browser dropped it: delete the key.
+async function pushOne(env, s) {
+  try {
+    const aud = new URL(s.endpoint).origin;
+    const jwt = await vapidJwt(env, aud);
+    const r = await fetch(s.endpoint, {
+      method: 'POST',
+      headers: { TTL: '86400', Authorization: 'vapid t=' + jwt + ', k=' + env.PUSH_PUBLIC, 'content-length': '0' },
+    });
+    if (r.status === 201 || r.status === 200) return { ok: true, status: r.status };
+    if (r.status === 404 || r.status === 410) { if (s.key) await env.SUBS.delete(s.key); return { ok: false, gone: true, status: r.status }; }
+    return { ok: false, status: r.status, body: (await r.text().catch(() => '')).slice(0, 200) };
+  } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+}
+// Test push to ONE subscription, never a broadcast: the caller must name the stored push: key.
+async function handlePushTest(env, req) {
+  try {
+    const b = await req.json().catch(() => ({}));
+    const key = String(b.key || '');
+    if (!key.startsWith('push:') || key === 'push:count' || key === 'push:latest') return json({ ok: false, error: 'one push: key required' }, 400);
+    if (!env.PUSH_PRIVATE || !env.PUSH_PUBLIC) return json({ ok: false, error: 'push keys not configured' }, 503);
+    const v = await env.SUBS.get(key);
+    if (!v) return json({ ok: false, error: 'no such subscription' }, 404);
+    const sub = JSON.parse(v);
+    const r = await pushOne(env, { key, ...sub });
+    return json({ ok: !!r.ok, key, result: r });
+  } catch (e) { return json({ ok: false, error: String(e && e.message || e) }, 500); }
 }
 
 // ---- Daily page carousel (17:30 Cairo). GitHub's scheduler cannot be trusted in this repo, so the worker
@@ -1198,12 +1219,18 @@ async function collectStats(env) {
   const pt = { t: out.updated.slice(0, 16) + "Z", fb_followers: fb.followers ?? null, tg_members: out.telegram.members ?? null, articles: arts.length, pv_today: out.traffic.today.pv };
   if (!hist.length || hist[hist.length - 1].t.slice(0, 13) !== pt.t.slice(0, 13)) { hist.push(pt); hist = hist.slice(-24 * 60); await env.SUBS.put("stats:history", JSON.stringify(hist)); }
   out.history = hist.slice(-72);
-  await env.SUBS.put("stats:latest", JSON.stringify(out));
+  // write only when something actually moved: /stats is polled by monitors and the admin page,
+  // and an unconditional put here burned the daily KV write quota (13 Dec 2026)
+  { const prev = await env.SUBS.get("stats:latest");
+    const next = JSON.stringify(out);
+    const pv = prev ? JSON.parse(prev) : null;
+    const same = pv && JSON.stringify({ ...pv, updated: null, history: null }) === JSON.stringify({ ...out, updated: null, history: null });
+    if (!same) await env.SUBS.put("stats:latest", next); }
   return out;
 }
 async function handleStats(env, ctx) {
   let t = await env.SUBS.get("stats:latest"), stale = true;
-  if (t) { stale = Date.now() - new Date(JSON.parse(t).updated).getTime() > 20 * 60 * 1000; }
+  if (t) { stale = Date.now() - new Date(JSON.parse(t).updated).getTime() > 45 * 60 * 1000; }
   if (!t) t = JSON.stringify(await collectStats(env)); else if (stale) ctx.waitUntil(collectStats(env));
   return new Response(t, { headers: { "content-type": "application/json", "access-control-allow-origin": "*", "cache-control": "public, max-age=60" } });
 }
@@ -1246,6 +1273,7 @@ export default {
     if (req.method === "GET" && url.pathname === "/push/latest") { const v = await env.SUBS.get("push:latest"); return json(v ? JSON.parse(v) : { title: "", url: env.SITE }); }
     if (req.method === "GET" && url.pathname === "/push/key") return json({ key: env.PUSH_PUBLIC || null });
     if (req.method === "GET" && url.pathname === "/push/count") return json({ count: +(await env.SUBS.get("push:count") || 0) });
+    if (req.method === "POST" && url.pathname === "/pushtest") return handlePushTest(env, req);
     if (req.method === "GET" && url.pathname === "/videolast") { const o = {}; for (const k of Object.keys(MEDIA)) o[k] = JSON.parse((await env.SUBS.get("vid-last:" + k)) || "null"); return json(o); }
     if (req.method === "POST" && url.pathname === "/tgdigest") return handleTgDigest(env, req);
     if (req.method === "POST" && url.pathname === "/tgpost") return handleTgPost(env, req);

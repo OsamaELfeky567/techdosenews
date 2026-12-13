@@ -1,0 +1,369 @@
+{
+ "as_of": "2026-12-13",
+ "source": {
+  "quotes": "Yahoo Finance quote API (price × shares outstanding)",
+  "fx": "Yahoo Finance FX pairs",
+  "private": "named reports, dated"
+ },
+ "companies": [
+  {
+   "symbol": "AAPL",
+   "name": "أبل",
+   "name_en": "Apple Inc.",
+   "role": "أجهزة ومساعد ذكي",
+   "currency": "USD",
+   "price": 338.65,
+   "prev": 341.43,
+   "market_cap_usd": 4921323159552,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "ألفابت (جوجل)",
+   "name_en": "Alphabet Inc.",
+   "role": "جيميناي وشرائح TPU",
+   "currency": "USD",
+   "price": 268.85,
+   "prev": 271.98,
+   "market_cap_usd": 3305241837568,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "MSFT",
+   "name": "مايكروسوفت",
+   "name_en": "Microsoft Corporation",
+   "role": "Azure وشريك أوبن إيه آي",
+   "currency": "USD",
+   "price": 439.91,
+   "prev": 441.6,
+   "market_cap_usd": 3266857140224,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "NVDA",
+   "name": "إنفيديا",
+   "name_en": "NVIDIA Corporation",
+   "role": "المعالجات اللي بتدرّب النماذج",
+   "currency": "USD",
+   "price": 127.53,
+   "prev": 125.57,
+   "market_cap_usd": 3060719943680,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "AMZN",
+   "name": "أمازون",
+   "name_en": "Amazon.com, Inc.",
+   "role": "AWS ومستثمر في أنثروبيك",
+   "currency": "USD",
+   "price": 252.39,
+   "prev": 249.89,
+   "market_cap_usd": 2729127968768,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "SPCX",
+   "name": "سبيس إكس",
+   "name_en": "Space Exploration Technologies Corp.",
+   "role": "ستارلينك وبنية تحتية للحوسبة",
+   "currency": "USD",
+   "price": 144.76,
+   "prev": 139.22,
+   "market_cap_usd": 1965994803200,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "META",
+   "name": "ميتا",
+   "name_en": "Meta Platforms, Inc.",
+   "role": "نماذج مفتوحة ومراكز بيانات",
+   "currency": "USD",
+   "price": 687.34,
+   "prev": 649.34,
+   "market_cap_usd": 1757006921728,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "TSM",
+   "name": "TSMC",
+   "name_en": "Taiwan Semiconductor Manufacturing Company Limited",
+   "role": "تصنيع شرائح الذكاء الاصطناعي",
+   "currency": "USD",
+   "price": 330.97,
+   "prev": 324.26,
+   "market_cap_usd": 1716567015424,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "AVGO",
+   "name": "برودكوم",
+   "name_en": "Broadcom Inc.",
+   "role": "شرائح مراكز البيانات",
+   "currency": "USD",
+   "price": 350.8,
+   "prev": 322.66,
+   "market_cap_usd": 1674589372416,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "ANT",
+   "name": "أنثروبيك",
+   "name_en": "Anthropic, PBC Class A Common Stock",
+   "role": "كلود والنماذج التجارية",
+   "currency": "USD",
+   "price": 121.64,
+   "prev": 116.2,
+   "market_cap_usd": 1625918406656,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "TSLA",
+   "name": "تسلا",
+   "name_en": "Tesla, Inc.",
+   "role": "قيادة ذاتية وروبوت",
+   "currency": "USD",
+   "price": 349.17,
+   "prev": 347.87,
+   "market_cap_usd": 1380184621056,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "005930.KS",
+   "name": "سامسونج",
+   "name_en": "Samsung Electronics Co., Ltd.",
+   "role": "ذاكرة وشرائح",
+   "currency": "KRW",
+   "price": 175900,
+   "prev": 186900,
+   "market_cap_usd": 916358438270,
+   "date": "2026-12-13",
+   "fx": {
+    "code": "KRW",
+    "rate": 0.0008
+   }
+  },
+  {
+   "symbol": "MU",
+   "name": "ميكرون",
+   "name_en": "Micron Technology, Inc.",
+   "role": "ذاكرة HBM",
+   "currency": "USD",
+   "price": 756.75,
+   "prev": 709.77,
+   "market_cap_usd": 858861535232,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "AMD",
+   "name": "إيه إم دي",
+   "name_en": "Advanced Micro Devices, Inc.",
+   "role": "معالجات منافسة",
+   "currency": "USD",
+   "price": 420.28,
+   "prev": 407.45,
+   "market_cap_usd": 695590977536,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "PLTR",
+   "name": "بالانتير",
+   "name_en": "Palantir Technologies Inc.",
+   "role": "برمجيات ذكاء اصطناعي للمؤسسات",
+   "currency": "USD",
+   "price": 179.83,
+   "prev": 180.87,
+   "market_cap_usd": 433299947520,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "0700.HK",
+   "name": "تينسنت",
+   "name_en": "Tencent Holdings Limited",
+   "role": "نماذج ونشر",
+   "currency": "HKD",
+   "price": 347.2,
+   "prev": 349.4,
+   "market_cap_usd": 399241262216,
+   "date": "2026-12-13",
+   "fx": {
+    "code": "HKD",
+    "rate": 0.1277
+   }
+  },
+  {
+   "symbol": "ORCL",
+   "name": "أوراكل",
+   "name_en": "Oracle Corporation",
+   "role": "سحابة لتدريب النماذج",
+   "currency": "USD",
+   "price": 97.18,
+   "prev": 96.76,
+   "market_cap_usd": 302978859008,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "INTC",
+   "name": "إنتل",
+   "name_en": "Intel Corporation",
+   "role": "معالجات وسحب",
+   "currency": "USD",
+   "price": 54.65,
+   "prev": 53.28,
+   "market_cap_usd": 290464759808,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "IBM",
+   "name": "آي بي إم",
+   "name_en": "International Business Machines Corporation",
+   "role": "ذكاء اصطناعي للمؤسسات",
+   "currency": "USD",
+   "price": 275.3,
+   "prev": 278.38,
+   "market_cap_usd": 260191748096,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "CRWD",
+   "name": "كراود سترايك",
+   "name_en": "CrowdStrike Holdings, Inc.",
+   "role": "أمن سيبراني بالذكاء الاصطناعي",
+   "currency": "USD",
+   "price": 231.4,
+   "prev": 234.57,
+   "market_cap_usd": 238480031744,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "BABA",
+   "name": "علي بابا",
+   "name_en": "Alibaba Group Holding Limited",
+   "role": "نماذج كوين وسحابة",
+   "currency": "USD",
+   "price": 87.22,
+   "prev": 85.29,
+   "market_cap_usd": 217135955968,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "ARM",
+   "name": "أرم",
+   "name_en": "Arm Holdings plc",
+   "role": "تصميم معالجات",
+   "currency": "USD",
+   "price": 156.95,
+   "prev": 152.12,
+   "market_cap_usd": 167936491520,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "QCOM",
+   "name": "كوالكوم",
+   "name_en": "QUALCOMM Incorporated",
+   "role": "شرائح الهواتف",
+   "currency": "USD",
+   "price": 155.65,
+   "prev": 151.96,
+   "market_cap_usd": 166545489920,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "CRM",
+   "name": "سيلزفورس",
+   "name_en": "Salesforce, Inc.",
+   "role": "وكلاء للمبيعات",
+   "currency": "USD",
+   "price": 164.55,
+   "prev": 169.42,
+   "market_cap_usd": 130981806080,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "SNOW",
+   "name": "سنوفليك",
+   "name_en": "Snowflake Inc.",
+   "role": "منصات بيانات",
+   "currency": "USD",
+   "price": 265,
+   "prev": 279.39,
+   "market_cap_usd": 94392999936,
+   "date": "2026-12-13",
+   "fx": null
+  },
+  {
+   "symbol": "1810.HK",
+   "name": "شاومي",
+   "name_en": "Xiaomi Corporation",
+   "role": "أجهزة ونماذج على الجهاز",
+   "currency": "HKD",
+   "price": 24.1,
+   "prev": 24.28,
+   "market_cap_usd": 79120754927,
+   "date": "2026-12-13",
+   "fx": {
+    "code": "HKD",
+    "rate": 0.1277
+   }
+  },
+  {
+   "symbol": "NOW",
+   "name": "سيرفس ناو",
+   "name_en": "ServiceNow, Inc.",
+   "role": "أتمتة العمليات",
+   "currency": "USD",
+   "price": 75.55,
+   "prev": 79.95,
+   "market_cap_usd": 78414635008,
+   "date": "2026-12-13",
+   "fx": null
+  }
+ ],
+ "private": [
+  {
+   "name": "OpenAI",
+   "value": 1250000000000,
+   "as_of": "2026-12-01",
+   "source": "Financial Times / CoinDesk",
+   "url": "https://www.coindesk.com/markets/2026/12/01/openai-struggles-to-close-usd20-billion-round-after-cutting-valuation",
+   "note": "جولة تمويل بـ٢٠ مليار دولار، والتقييم اتخفّض من ١٫٤ تريليون"
+  },
+  {
+   "name": "Databricks",
+   "value": 190000000000,
+   "as_of": "2026-08-13",
+   "source": "Reuters",
+   "url": "https://www.reuters.com/legal/transactional/databricks-raises-5-billion-financing-190-billion-valuation-2026-08-13/",
+   "note": "جولة تمويل ٥ مليار دولار"
+  },
+  {
+   "name": "Mistral AI",
+   "value": 24000000000,
+   "as_of": "2026-09-30",
+   "source": "MarketStory (نقلًا عن جولة سبتمبر)",
+   "url": "https://marketstory.com/data/ai-startup-valuations",
+   "note": "أكثر من ٢١ مليار يورو"
+  }
+ ]
+}

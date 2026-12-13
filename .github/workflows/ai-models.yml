@@ -27,6 +27,8 @@ jobs:
         run: node scripts/ai-models.mjs --fetch --build
       - name: Rebuild page sitemap (adds the /ai/ URLs)
         run: node scripts/build-site.mjs --sitemaps-only
+      - name: Keep the AI nav link and /ai/ URLs in the sitemap
+        run: node scripts/ai-guard.mjs
       - name: Commit and push
         run: |
           git config user.name 'github-actions[bot]'

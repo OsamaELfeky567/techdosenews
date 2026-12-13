@@ -407,6 +407,7 @@ ${card('أرخص سعر دخل', cheapest, usd(cheapest.price_in) + ' لكل م�
 <ul class="ai-list">
 <li><a href="/ai/models/">جدول كل النماذج</a> — تبحث وتفلتر بالشركة والسعر والذكاء.</li>
 <li><a href="/ai/compare/">أداة المقارنة</a> — تحط أي نموذجين جنب بعض وتشوف الفرق في السعر والبنشمارك.</li>
+<li><a href="/ai/companies/">أكبر شركات الذكاء الاصطناعي بالقيمة السوقية</a> — مين بيكسب في السوق دلوقتي، والأرقام من البورصة.</li>
 <li><a href="/compare/">مقارنات الموبايلات</a> — لو اللي بتدور عليه جهاز مش نموذج.</li>
 </ul>
 ${TG}
@@ -630,6 +631,9 @@ if (args.includes('--build')) {
     fs.writeFileSync('.' + p + 'index.html', html);
     urls.push(p);
   }
-  fs.writeFileSync(path.join(DATA_DIR, 'pages.json'), JSON.stringify(urls, null, 1) + '\n');
+  // صفحات /ai/companies/ بتتبني بسكربت تاني: بنحتفظ بيها بدل ما نمسحها من السايت ماب كل يوم.
+  const pagesFile = path.join(DATA_DIR, 'pages.json');
+  const other = rj(pagesFile, []).filter(p => typeof p === 'string' && p.startsWith('/ai/companies'));
+  fs.writeFileSync(pagesFile, JSON.stringify([...urls, ...other], null, 1) + '\n');
   console.log(`[ai] built /ai/ hub, ${all.length} model pages, ${pairs.length} comparisons`);
 }

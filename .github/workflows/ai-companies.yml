@@ -1,0 +1,43 @@
+name: AI companies ranking
+# ترتيب شركات الذكاء الاصطناعي بالقيمة السوقية: أسعار الأسهم من ياهو فاينانس، القيمة السوقية = السعر × عدد الأسهم.
+# مفيش مفتاح ولا خدمة مدفوعة. تقييمات الشركات المقفولة مكتوبة في السكربت بتاريخها ومصدرها وبتتحدّث يدوي لما يطلع رقم جديد.
+on:
+  schedule:
+    # أربع مرات في اليوم زي قسم النماذج: جيتهب بيأخر أو يسقط التشغيل المجدول على الطابور المزدحم.
+    - cron: '52 3,9,15,21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ai-companies
+  cancel-in-progress: false
+jobs:
+  companies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch quotes, build /ai/companies/
+        run: node scripts/ai-companies.mjs --fetch --build
+      - name: Rebuild page sitemap
+        run: node scripts/build-site.mjs --sitemaps-only
+      - name: Keep the AI nav link and /ai/ URLs in the sitemap
+        run: node scripts/ai-guard.mjs
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --staged --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "auto: ai companies ranking [bot]"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            if ! git rebase -X theirs origin/main; then git rebase --abort || true; sleep 10; continue; fi
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 10
+          done
+          echo "push failed after 3 attempts"
+          exit 1

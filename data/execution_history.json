@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-13T04:01:13.577Z",
+    "status": "published",
+    "title": "تفاصيل ميزة تسجيل المكالمات الصوتية في تطبيق واتساب عبر نظام سامسونج",
+    "errors": [
+      "feed techxar: HTTP 403"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-12T21:57:06.268Z",
     "status": "published",
     "title": "شركة ليدجر تحذر مستخدمي عناوين تابرود وتطلب نقل الأموال فوراً",
@@ -563,12 +572,5 @@
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-06T08:29:07.283Z",
-    "status": "published",
-    "title": "تجربة استثنائية لصناعة الفوضى في لعبة جي تي إيه 6 عبر سلسلة جديدة",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -66,6 +66,9 @@ function syncCssVersion() {
     // one push opt-in on every page: the old block asked for permission on load, the new one only
     // exposes tdPushSubscribe() and lets js/push.js ask inside the visitor's tap (owner 13 Dec 2026)
     o = o.replace(/<script>\s*\/\* Web push, self-hosted \(owner 12 Dec 2026\)[\s\S]*?<\/script>/, PUSH_HEAD);
+    // index.html kept a minified copy of the old auto-ask block; normalise it too
+    o = o.replace(/<script>\/\* self-hosted web push: ask on load[\s\S]*?<\/script>/, PUSH_HEAD);
+    o = o.replace(/push\.js\?v=\d+/g, 'push.js?v=6');
     if (o !== t) { fs.writeFileSync(f, o); n++; }
   }
   if (n) console.log('css version synced on ' + n + ' pages');

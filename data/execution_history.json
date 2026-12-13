@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-13T15:15:07.279Z",
+    "status": "published",
+    "title": "إتاحة إضافات Gemini الجديدة للحسابات المؤهلة عالميا",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed decrypt: This operation was aborted"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T14:29:05.794Z",
     "status": "published",
     "title": "تسريبات جديدة تكشف اختبار شركة هونر لأكبر بطارية بسعة غير مسبوقة",
@@ -549,18 +559,5 @@
       "proofread gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.6-flash"
-  },
-  {
-    "at": "2026-12-08T04:46:42.160Z",
-    "status": "published",
-    "title": "نڤيديا تُطلق نماذج مفتوحة للباحثين لتسريع الابتكار في مجالات الذكاء الاصطناعي",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "groq:openai/gpt-oss-120b"
   }
 ]

@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-13T05:29:06.822Z",
+    "status": "published",
+    "title": "تفاصيل وصول هاتف هواوي Pura X Max إلى الإمارات وموعد الطلب المسبق",
+    "errors": [
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "thin after dropping unverified numbers (345w)",
+      "thin after dropping unverified numbers (546w)",
+      "expand gemini:gemini-3.5-flash-lite: fetch failed"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T04:43:07.404Z",
     "status": "published",
     "title": "تطبيقات ذكية مدعومة بالذكاء الاصطناعي للإقلاع عن التدخين",
@@ -557,16 +569,5 @@
       "thin body 557w < 650"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-06T11:47:45.918Z",
-    "status": "published",
-    "title": "تفاصيل طرح نموذج جوجل الجديد في محرك البحث",
-    "errors": [
-      "thin body 578w < 650",
-      "thin body 606w < 650",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

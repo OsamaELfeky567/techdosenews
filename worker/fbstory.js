@@ -53,7 +53,9 @@ async function fbStoryBody(env, req) {
   const key = "fbstory:" + date + ":" + slot;
   if (!force && (await env.SUBS.get(key))) return fjson({ ok: true, skipped: "already posted " + slot, date });
   // second guard that does not depend on KV: did a photo already go up inside this slot window?
-  const windowMin = slot === "morning" ? 200 : 180;
+  // only photos created since this slot opened count: a carousel post two hours earlier must never
+  // make the story look "already posted"
+  const windowMin = Math.max(0, min - from);
   const seen = await photoInWindow(env, windowMin, body.debug === true);
   if (body.probe === true) return fjson({ ok: true, probe: true, slot, date, cairo: hhmm, would_skip: !!seen && !force && !body.debug, seen });
   if (!force && seen) return fjson({ ok: true, skipped: "a photo already went up in this window", slot, date, photo: seen });

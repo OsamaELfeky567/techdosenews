@@ -190,7 +190,7 @@ function companiesPage(d) {
     return `<tr>
 <td class="num">${AR(i + 1)}</td>
 <td><b>${esc(c.name)}</b><br><span style="font-size:.8rem;color:#64748b">${esc(c.symbol)}${c.stale ? ' · قيمة قديمة' : ''}</span></td>
-<td>${esc(c.role)}</td>
+<td class="ai-hide-sm">${esc(c.role)}</td>
 <td class="num">${big(c.market_cap_usd)}</td>
 <td class="num ai-hide-sm">${AR(c.price != null ? Number(c.price).toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—')} ${esc(c.currency)}</td>
 <td class="num ai-hide-sm">${chHtml}</td></tr>`;
@@ -211,7 +211,7 @@ function companiesPage(d) {
 <div><b>${esc(priv[0] ? priv[0].name : '—')}</b><span>أكبر شركة مقفولة${priv[0] ? ' · ' + big(priv[0].value) : ''}</span></div>
 </div>
 <h2>الترتيب بالقيمة السوقية</h2>
-<div class="ai-w"><table class="ai-t"><thead><tr><th>#</th><th>الشركة</th><th>مكانها في الذكاء الاصطناعي</th><th>القيمة السوقية</th><th class="ai-hide-sm">السعر</th><th class="ai-hide-sm">اليوم</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="ai-w"><table class="ai-t"><thead><tr><th>#</th><th>الشركة</th><th class="ai-hide-sm">مكانها في الذكاء الاصطناعي</th><th>القيمة السوقية</th><th class="ai-hide-sm">السعر</th><th class="ai-hide-sm">اليوم</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="ai-note">القيمة السوقية بالدولار، محسوبة من سعر السهم وعدد الأسهم اللي بيحدّثه المزوّد، والأسواق اللي مش بالدولار (هونج كونج وكوريا) اتحوّلت بسعر الصرف في نفس اللحظة.${stale.length ? ` ${AR(stale.length)} شركة سعرها ما اتحدّثش في آخر تشغيل، وقيمتها معروضة من آخر قراءة سليمة ومكتوب جنبها «قيمة قديمة».` : ''}</p>
 <h2>الشركات المقفولة: آخر تقييم معلن</h2>
 <p>دي شركات مش مدرجة، فمفيش سعر سهم يحسب منه تقييمها. الرقم هنا آخر تقييم معلن في جولة تمويل أو بيع حصة، وكل رقم جنبه تاريخه ومصدره — وبيتحدّث لما يطلع رقم جديد موثوق، مش كل يوم.</p>

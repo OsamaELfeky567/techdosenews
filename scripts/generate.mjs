@@ -110,8 +110,8 @@ const BEST_SELLERS = (() => {
   return out;
 })();
 const bestSellerHit = h => { const n = bsNorm(h); return BEST_SELLERS.find(b => b.rx.test(n)) || null; };
-const TECH_KW = ['ai', 'artificial intelligence', 'machine learning', 'llm', 'gpt', 'openai', 'anthropic', 'claude', 'gemini', 'chatbot', 'software', 'startup', 'cyber', 'security', 'byd', 'rivian', 'xpeng', 'polestar', 'lucid motors', 'electric car', 'electric truck', 'ev charging', 'oneplus', 'xiaomi', 'huawei', 'oppo', 'vivo', 'realme', 'snapdragon', 'hack', 'breach', 'chip', 'processor', 'nvidia', 'amd', 'intel', 'qualcomm', 'smartphone', 'iphone', 'android', 'samsung', 'pixel', 'windows', 'linux', 'cloud', 'robot', 'tesla', 'electric vehicle', 'ev', 'gpu', 'laptop', 'app', 'google', 'apple', 'microsoft', 'meta', 'amazon', 'chatgpt',
-  'ذكاء اصطناعي', 'الذكاء الاصطناعي', 'تقنية', 'تكنولوجيا', 'هاتف', 'آيفون', 'أندرويد', 'سامسونج', 'جوجل', 'أبل', 'مايكروسوفت', 'ميتا', 'أمازون', 'إنفيديا', 'معالج', 'شريحة', 'برمجيات', 'تطبيق', 'سيبراني', 'اختراق', 'روبوت', 'سيارات كهربائية', 'ويندوز', 'لابتوب', 'بطارية'];
+const TECH_KW = ['ai', 'artificial intelligence', 'machine learning', 'llm', 'gpt', 'openai', 'anthropic', 'claude', 'gemini', 'chatbot', 'software', 'startup', 'cyber', 'security', 'byd', 'rivian', 'xpeng', 'polestar', 'lucid motors', 'electric car', 'electric truck', 'ev charging', 'oneplus', 'xiaomi', 'huawei', 'oppo', 'vivo', 'realme', 'snapdragon', 'hack', 'breach', 'chip', 'processor', 'nvidia', 'amd', 'intel', 'qualcomm', 'smartphone', 'iphone', 'android', 'samsung', 'pixel', 'windows', 'linux', 'cloud', 'robot', 'tesla', 'electric vehicle', 'ev', 'gpu', 'laptop', 'crypto', 'cryptocurrency', 'bitcoin', 'ethereum', 'blockchain', 'stablecoin', 'defi', 'altcoin', 'binance', 'coinbase', 'solana', 'web3', 'app', 'google', 'apple', 'microsoft', 'meta', 'amazon', 'chatgpt',
+  'ذكاء اصطناعي', 'الذكاء الاصطناعي', 'تقنية', 'تكنولوجيا', 'هاتف', 'آيفون', 'أندرويد', 'سامسونج', 'جوجل', 'أبل', 'مايكروسوفت', 'ميتا', 'أمازون', 'إنفيديا', 'معالج', 'شريحة', 'برمجيات', 'تطبيق', 'سيبراني', 'اختراق', 'روبوت', 'سيارات كهربائية', 'ويندوز', 'لابتوب', 'بطارية', 'عملات رقمية', 'بيتكوين', 'إيثريوم', 'كريبتو', 'بلوكتشين'];
 const REJ_KW = ['election', 'president trump', 'senate', 'congress', 'nfl', 'nba', 'soccer', 'football match', 'celebrity', 'horoscope', 'recipe', 'best deals', 'deal alert', 'coupon', 'discount code', 'black friday', 'top 10', 'giveaway', 'review roundup',
   'انتخابات', 'رياضة', 'مباراة', 'كرة القدم', 'أبراج', 'وصفة', 'حرب', 'غزة', 'قصف'];
 
@@ -745,6 +745,18 @@ async function main() {
     }
     // a cluster that already ran today is demoted, so the day stays mixed instead of following one story
     for (const c of uniq) { const k = keyOf(c.title); if (k && (counts[k] || 0) >= 1) c.score -= 25; }
+    // سقف أخبار العملات الرقمية (قرار المالك 13 ديسمبر 2026): ٣ أخبار في اليوم كحد أقصى، والباقي
+    // يفضل ملخص جوه صفحة /crypto/ — عشان العملات ما تغرقش أخبار التقنية.
+    {
+      const CRYPTO_RX = /(bitcoin|ethereum|crypto|cryptocurrency|blockchain|stablecoin|defi|altcoin|solana|xrp|dogecoin|binance|coinbase|nft|web3|بيتكوين|إيثريوم|عملات رقمية|كريبتو|بلوكتشين)/i;
+      const CRYPTO_MAX = +(E.CRYPTO_MAX || 3);
+      const cryptoToday = index.filter(x => (x.date || '').startsWith(today) && (x.category === 'crypto' || CRYPTO_RX.test(x.title || ''))).length;
+      if (cryptoToday >= CRYPTO_MAX) {
+        const b2 = uniq.length;
+        for (let i = uniq.length - 1; i >= 0; i--) if (CRYPTO_RX.test(uniq[i].title)) uniq.splice(i, 1);
+        log('crypto cap:', cryptoToday, 'today, dropped', b2 - uniq.length, 'crypto candidates');
+      }
+    }
     log('trend topic guard:', JSON.stringify(counts), 'dropped', before - uniq.length, 'of', before);
     if (!uniq.length) return finish('trend_topic_saturation');
   }

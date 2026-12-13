@@ -146,6 +146,16 @@ const row = (c) => `<tr>
 <td class="num cr-hide-sm">${money(c.mcap)}</td>
 <td class="num cr-hide-sm">${money(c.vol)}</td></tr>`;
 
+// آخر أخبار الكريبتو من نفس خط نشر الموقع (تصنيف crypto)، تظهر هنا كملخص والباقي في الفيد العادي.
+function newsBlock(d) {
+  let arts = [];
+  try { arts = JSON.parse(fs.readFileSync('data/articles/index.json', 'utf8')); } catch { arts = []; }
+  if (!Array.isArray(arts)) arts = arts.articles || [];
+  const list = arts.filter(a => a && a.category === 'crypto' && a.status !== 'draft' && a.path).slice(0, 6);
+  if (!list.length) return '<p class="cr-note">لسه مفيش أخبار عملات منشورة. الأخبار بتنزل في الفيد العادي بتصنيف «عملات رقمية» — من ٣ لـ٤ أخبار في اليوم، والباقي بيتلخص هنا.</p>';
+  return `<ul style="line-height:2;padding-inline-start:20px">${list.map(a => `<li><a href="${esc(a.path)}">${esc(a.title)}</a> <span style="color:#64748b;font-size:.85rem">· ${ARD(String(a.date || '').slice(0, 10))}</span></li>`).join('')}</ul>`;
+}
+
 function cryptoPage(d) {
   const top = d.coins.slice(0, 25);
   const stables = d.coins.filter(c => c.stable).slice(0, 8);
@@ -182,6 +192,8 @@ function cryptoPage(d) {
 <li>سعر العملة لحظة بلحظة مش مؤشر على قيمتها: العملة اللي نزلت ٩٠% من أعلى سعر ليها ممكن تكون مشروع شغال، وممكن تكون مشروع ميت. راجع المشروع قبل أي قرار.</li>
 </ul>
 <p class="cr-warn"><b>تنويه:</b> الصفحة دي معلومات وأسعار بس، مش نصيحة استثمارية. العملات الرقمية عالية المخاطر وممكن تفقد قيمتها كلها، والأسعار بتتغيّر في ثواني.</p>
+<h2>آخر أخبار العملات الرقمية</h2>
+${newsBlock(d)}
 <h2>اقرأ كمان</h2>
 <ul style="line-height:2;padding-inline-start:20px">
 <li><a href="/ai/">قسم الذكاء الاصطناعي</a> — النماذج وأسعارها وبنشماركها.</li>

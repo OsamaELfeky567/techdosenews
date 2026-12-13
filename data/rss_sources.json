@@ -339,5 +339,41 @@
     "category": "gaming",
     "dynamic_priority": 6,
     "gaming_only": true
+  },
+  {
+    "id": "coindesk",
+    "name": "CoinDesk",
+    "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+    "lang": "en",
+    "tier": 2,
+    "priority": 29,
+    "enabled": true,
+    "trust_score": 86,
+    "category": "crypto",
+    "dynamic_priority": 29
+  },
+  {
+    "id": "cointelegraph",
+    "name": "Cointelegraph",
+    "url": "https://cointelegraph.com/rss",
+    "lang": "en",
+    "tier": 2,
+    "priority": 30,
+    "enabled": true,
+    "trust_score": 82,
+    "category": "crypto",
+    "dynamic_priority": 30
+  },
+  {
+    "id": "decrypt",
+    "name": "Decrypt",
+    "url": "https://decrypt.co/feed",
+    "lang": "en",
+    "tier": 2,
+    "priority": 31,
+    "enabled": true,
+    "trust_score": 80,
+    "category": "crypto",
+    "dynamic_priority": 31
   }
 ]

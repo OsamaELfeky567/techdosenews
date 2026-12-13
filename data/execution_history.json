@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-13T06:15:06.853Z",
+    "status": "published",
+    "title": "مصير هاتف آيفون إير ومؤشرات سحب الإصدار المبكر من الأسواق",
+    "errors": [
+      "thin after dropping unverified numbers (375w)",
+      "thin after dropping unverified numbers (608w)",
+      "thin after dropping unverified numbers (525w)",
+      "thin after dropping unverified numbers (642w)",
+      "thin after dropping unverified numbers (631w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T05:29:06.822Z",
     "status": "published",
     "title": "تفاصيل وصول هاتف هواوي Pura X Max إلى الإمارات وموعد الطلب المسبق",
@@ -556,18 +569,5 @@
       "thin body 637w < 650"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-06T14:47:45.906Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 627w < 650",
-      "thin body 485w < 650",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input",
-      "thin body 614w < 650",
-      "thin body 557w < 650"
-    ],
-    "provider": ""
   }
 ]

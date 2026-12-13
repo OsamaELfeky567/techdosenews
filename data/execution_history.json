@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-13T19:43:06.636Z",
+    "status": "published",
+    "title": "تحليل المهام الجانبية في لعبة GTA 6 ودور شخصية لوسيا في كشف مخططات الاحتيال",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (570w)",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2874"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-13T18:57:07.196Z",
     "status": "published",
     "title": "جوجل تتيح إنشاء مهارات Gemini في Chrome بالمحادثة وتفعيلها تلقائيا",
@@ -558,12 +569,5 @@
       "thin body 549w < 650"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-08T17:47:45.997Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

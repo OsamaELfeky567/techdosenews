@@ -68,6 +68,8 @@ function syncCssVersion() {
     o = o.replace(/<script>\s*\/\* Web push, self-hosted \(owner 12 Dec 2026\)[\s\S]*?<\/script>/, PUSH_HEAD);
     // index.html kept a minified copy of the old auto-ask block; normalise it too
     o = o.replace(/<script>\/\* self-hosted web push: ask on load[\s\S]*?<\/script>/, PUSH_HEAD);
+    // keep an already-updated block in step with PUSH_HEAD (index.html and older builds)
+    o = o.replace(/<script>\s*\/\* Web push, self-hosted\. The permission prompt[\s\S]*?<\/script>/, PUSH_HEAD);
     o = o.replace(/push\.js\?v=\d+/g, 'push.js?v=6');
     if (o !== t) { fs.writeFileSync(f, o); n++; }
   }
@@ -281,7 +283,14 @@ const PUSH_HEAD = `<script>
       if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)});
       var r=await fetch(API+'/push/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({subscription:sub})});
       var j={}; try{ j=await r.json(); }catch(e){}
-      return {ok: r.ok && j.ok!==false, reason: j.error||('http '+r.status)};
+      var saved = r.ok && j.ok!==false && !!j.id;
+      if(!saved){
+        // the browser kept a subscription the server does not have: drop it so the next tap
+        // registers cleanly instead of looking enabled while nothing will ever arrive
+        try{ var dead=await reg.pushManager.getSubscription(); if(dead) await dead.unsubscribe(); }catch(e){}
+        return {ok:false, reason: j.error||('http '+r.status)};
+      }
+      return {ok:true, id:j.id};
     }catch(e){ return {ok:false,reason:String(e&&e.message||e)}; }
   };
   // already allowed before this visit: refresh the stored subscription silently (no prompt)

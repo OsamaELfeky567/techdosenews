@@ -60,7 +60,14 @@
       if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)});
       var r=await fetch(API+'/push/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({subscription:sub})});
       var j={}; try{ j=await r.json(); }catch(e){}
-      return {ok: r.ok && j.ok!==false, reason: j.error||('http '+r.status)};
+      var saved = r.ok && j.ok!==false && !!j.id;
+      if(!saved){
+        // the browser kept a subscription the server does not have: drop it so the next tap
+        // registers cleanly instead of looking enabled while nothing will ever arrive
+        try{ var dead=await reg.pushManager.getSubscription(); if(dead) await dead.unsubscribe(); }catch(e){}
+        return {ok:false, reason: j.error||('http '+r.status)};
+      }
+      return {ok:true, id:j.id};
     }catch(e){ return {ok:false,reason:String(e&&e.message||e)}; }
   };
   // already allowed before this visit: refresh the stored subscription silently (no prompt)

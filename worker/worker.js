@@ -301,6 +301,13 @@ async function pushSend(env, title, url) {
   }
   return { ok: true, sent, gone, failed, total: subs.length };
 }
+function timingSafeEqualStr(a, b) {
+  const x = String(a), y = String(b);
+  if (x.length !== y.length) return false;
+  let d = 0;
+  for (let i = 0; i < x.length; i++) d |= x.charCodeAt(i) ^ y.charCodeAt(i);
+  return d === 0;
+}
 // One payload-less push to one stored subscription. 404/410 means the browser dropped it: delete the key.
 async function pushOne(env, s) {
   try {
@@ -318,6 +325,12 @@ async function pushOne(env, s) {
 // Test push to ONE subscription, never a broadcast: the caller must name the stored push: key.
 async function handlePushTest(env, req) {
   try {
+    // not a public endpoint: knowing a push: key is not authority. Closed unless the caller
+    // presents the PUSH_TEST_TOKEN secret in x-push-test (owner 13 Dec 2026).
+    const want = env.PUSH_TEST_TOKEN || '';
+    const got = req.headers.get("x-push-test") || "";
+    if (!want) return json({ ok: false, error: "test endpoint disabled" }, 403);
+    if (got.length !== want.length || !timingSafeEqualStr(got, want)) return json({ ok: false, error: "forbidden" }, 403);
     const b = await req.json().catch(() => ({}));
     const key = String(b.key || '');
     if (!key.startsWith('push:') || key === 'push:count' || key === 'push:latest') return json({ ok: false, error: 'one push: key required' }, 400);

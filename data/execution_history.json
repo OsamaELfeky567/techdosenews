@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-13T20:43:08.229Z",
+    "status": "published",
+    "title": "جيجابايت تستعرض أحدث حلول الحوسبة والذكاء الاصطناعي في معرض جيتكس",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (631w)",
+      "thin after dropping unverified numbers (629w)",
+      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T19:43:06.636Z",
     "status": "published",
     "title": "تحليل المهام الجانبية في لعبة GTA 6 ودور شخصية لوسيا في كشف مخططات الاحتيال",
@@ -560,14 +572,5 @@
       "thin body 626w < 650"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-09T05:01:08.507Z",
-    "status": "published",
-    "title": "سامسونج تتيح تشغيل لعبة جي تي إيه 6 عبر التخزين السحابي",
-    "errors": [
-      "thin body 549w < 650"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

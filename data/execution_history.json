@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-13T09:57:13.081Z",
+    "status": "published",
+    "title": "حماية الحياة الرقمية في ظل تزايد استخدام تقنيات الذكاء الاصطناعي",
+    "errors": [
+      "feed techxar: fetch failed"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T09:15:09.212Z",
     "status": "no_article_passed",
     "title": "",
@@ -562,30 +571,5 @@
       "thin body 620w < 650"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-07T05:32:27.276Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 630w < 650",
-      "thin body 488w < 650",
-      "thin body 596w < 650",
-      "thin body 496w < 650",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-13T09:34:20.070Z",
-    "status": "published",
-    "title": "ثغرة أمنية حرجة في خوادم IIS تستوجب التحديث الفوري لحماية البيانات",
-    "errors": [
-      "feed techxar: fetch failed",
-      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (411w)",
-      "thin after dropping unverified numbers (556w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

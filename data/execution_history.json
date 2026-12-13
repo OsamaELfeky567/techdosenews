@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-13T10:43:08.042Z",
+    "status": "published",
+    "title": "هل هذه فرصتنا الأخيرة للسيطرة على تقنيات الذكاء الاصطناعي",
+    "errors": [
+      "gate: near-duplicate title of art-1796816078574-rf2tq8",
+      "thin after dropping unverified numbers (462w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T09:57:13.081Z",
     "status": "published",
     "title": "حماية الحياة الرقمية في ظل تزايد استخدام تقنيات الذكاء الاصطناعي",
@@ -558,17 +568,6 @@
     "title": "معدل تقني يتمكن من الدخول إلى خريطة لعبة مصغرة داخل جي تي إيه 6",
     "errors": [
       "thin body 638w < 650"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-07T05:47:46.584Z",
-    "status": "published",
-    "title": "تعرف على أسعار أجهزة ألعاب بلايستيشن 5 وإكس بوكس وسويتش 2 في الأسواق",
-    "errors": [
-      "thin body 519w < 650",
-      "thin body 605w < 650",
-      "thin body 620w < 650"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

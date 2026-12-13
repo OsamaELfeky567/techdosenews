@@ -3,7 +3,10 @@ name: AI models section
 # المصدر OpenRouter Models API (أسعار المزوّدين + مؤشرات Artificial Analysis). مفيش أي مفتاح ولا خدمة مدفوعة.
 on:
   schedule:
-    - cron: '41 3 * * *'
+    # GitHub drops or delays scheduled runs for hours on a busy queue (the phone-prices job has been
+    # landing 10+ hours late, and the first 03:41 run never fired at all). Four crons a day: the job
+    # only fetches and rebuilds, so an extra run costs nothing, and one of the four always lands.
+    - cron: '41 3,9,15,21 * * *'
   workflow_dispatch:
 permissions:
   contents: write

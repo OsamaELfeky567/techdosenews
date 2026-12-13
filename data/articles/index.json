@@ -75,7 +75,8 @@
       "model": "gemini-3.8-flash-tts",
       "speed": 1.2,
       "at": "2026-12-13T08:32:10.384Z"
-    }
+    },
+    "layout_variant": 0
   },
   {
     "id": "art-1797147981506-fly2x8",
@@ -691,7 +692,16 @@
     "facts_source": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
     "facts_extra_sources": [],
     "path": "/news/gpt-astra-github-copilot-quznim/",
-    "layout_variant": 1
+    "layout_variant": 1,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797110335286-quznim.mp3",
+      "dur": 397.5,
+      "size": 2385596,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-13T08:30:48.115Z"
+    }
   },
   {
     "id": "art-1797110135332-zk0g0d",
@@ -1396,7 +1406,16 @@
       "1"
     ],
     "path": "/news/meta-closing-whatsapp-to-outside-ai-assistants-26dxf3/",
-    "layout_variant": 1
+    "layout_variant": 1,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797085042072-26dxf3.mp3",
+      "dur": 357,
+      "size": 2142380,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-13T08:31:45.226Z"
+    }
   },
   {
     "id": "art-1797083042042-r9ejg7",

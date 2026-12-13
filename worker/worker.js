@@ -491,6 +491,16 @@ async function handleStoryDelete(env, req) {
   }
   return json(out);
 }
+// Live Instagram stories on the account (id, time, permalink) - used to confirm a story
+// really went up, and to find duplicates when a publish retried.
+async function handleIgStories(env) {
+  try {
+    if (!env.IG_PAGE_TOKEN || !env.IG_USER_ID) return json({ ok: false, error: "ig not configured" }, 503);
+    const r = await fetch(igG + env.IG_USER_ID + "/stories?fields=id,media_type,timestamp,permalink,media_url&access_token=" + env.IG_PAGE_TOKEN);
+    const j = await r.json().catch(() => ({}));
+    return json({ ok: r.ok, status: r.status, stories: j.data || [], error: j.error?.message });
+  } catch (e) { return json({ ok: false, error: String(e && e.message || e) }, 500); }
+}
 // One Instagram + Facebook story for a trend-desk article. Max 3 stories per Cairo day.
 // Every step reports its own failure: a thrown exception here used to surface as a
 // bare Cloudflare 1101 with no clue which call died (13 Dec 2026).
@@ -1227,6 +1237,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/fbstory") return handleFbStory(env, req);
     if (req.method === "POST" && url.pathname === "/storydelete") return handleStoryDelete(env, req);
     if (req.method === "GET" && url.pathname === "/igcheck") return handleIgCheck(env, url);
+    if (req.method === "GET" && url.pathname === "/igstories") return handleIgStories(env);
     if (req.method === "GET" && url.pathname === "/igstorylast") return json(JSON.parse((await env.SUBS.get("igstory-last")) || "null"));
     if (["/music", "/videoupload", "/videometa", "/videocover"].includes(url.pathname) && (req.method === "POST" || url.pathname === "/music")) return handleVideoStore(env, req, url);
     if (req.method === "GET" && (url.pathname.startsWith("/v/") || url.pathname.startsWith("/c/") || url.pathname.startsWith("/vmeta/"))) return handleMediaFile(env, url);

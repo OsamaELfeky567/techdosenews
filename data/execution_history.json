@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-13T04:43:07.404Z",
+    "status": "published",
+    "title": "تطبيقات ذكية مدعومة بالذكاء الاصطناعي للإقلاع عن التدخين",
+    "errors": [
+      "thin after dropping unverified numbers (477w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T04:01:13.577Z",
     "status": "published",
     "title": "تفاصيل ميزة تسجيل المكالمات الصوتية في تطبيق واتساب عبر نظام سامسونج",
@@ -559,18 +568,5 @@
       "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-06T11:32:22.610Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 346w < 650",
-      "thin body 456w < 650",
-      "thin body 500w < 650",
-      "thin body 454w < 650",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,"
-    ],
-    "provider": ""
   }
 ]

@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-13T12:43:07.202Z",
+    "status": "published",
+    "title": "مايكروسوفت تبحث نقل استثماراتها الضخمة إلى اليابان بسبب أزمة 전력망",
+    "errors": [
+      "thin after dropping unverified numbers (433w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T12:15:11.140Z",
     "status": "published",
     "title": "أداء شحن آيفون 18 برو ماكس الجديد في الاختبارات العملية",
@@ -552,18 +561,5 @@
       "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.6-flash"
-  },
-  {
-    "at": "2026-12-07T14:32:23.216Z",
-    "status": "published",
-    "title": "أسعار آيفون في مصر والسعودية والإمارات لعام 2026 حسب المتاجر الرسمية والمحلية",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "groq:openai/gpt-oss-120b"
   }
 ]

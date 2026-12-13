@@ -6,6 +6,7 @@ import { articleUrl } from './lib/urls.mjs';
 import { cleanBody, hasMarkdownLeak } from './lib/clean-body.mjs';
 import { createRetryState } from './lib/ai-retry.mjs';
 import { growToFloor, wordsOf } from './lib/expand.mjs';
+import { lintTitle } from './title-lint.mjs';
 
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
@@ -869,6 +870,12 @@ async function main() {
       else { log('  analysis retry rejected:', rp); }
     }
     if (!analysis) { res.errors.push('no analysis for ' + c.sourceName + ' - not publishing without it'); log('  skipping candidate: no analysis'); continue; }
+    // headline language guard: no foreign-script word, verb prepositions, definite article.
+    // A title it cannot fix with certainty stops the article instead of publishing a broken H1.
+    { const lt = lintTitle(a.title); if (lt.title !== lt.original) log('  title fixed:', lt.original, '->', lt.title, '|', lt.problems.join('; '));
+      if (!lt.ok) { res.errors.push('title rejected by language guard: ' + lt.problems.join('; ')); reject(c, 'title failed the language guard (' + lt.problems.join('; ') + ')'); continue; }
+      a.title = lt.title; }
+    { const st = lintTitle(a.seo_title || a.title); if (st.ok && st.title !== st.original) { log('  seo_title fixed:', st.original, '->', st.title); a.seo_title = st.title; } }
     const ctr = rj('data/article-counter.json', null) || { next: Math.max(0, ...index.map(x => x.no || 0)) + 1 };
     const no = ctr.next;
     const id = 'art-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);

@@ -14,6 +14,19 @@ const meta = (h, p) => {
     || h.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+(?:property|name)=["']${p}["']`, 'i'));
   return m ? dec(m[1]) : '';
 };
+
+// --- text guard: only characters the Cairo webfont actually draws ------------
+// Anything else (Hangul, CJK, emoji, unassigned symbols) renders as an empty box
+// in headless Chrome, so it is removed before the card is drawn and reported back.
+const OK_BODY = "\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF0-9A-Za-z\\u0660-\\u0669\\u06F0-\\u06F9 \\u2000-\\u206F\\u060C\\u061B\\u061F.,:;!?()\\[\\]\\-\\u2013\\u2014'\"%+\\/\\\\|&*#@_=<>~^";
+const ALLOWED_RE = new RegExp("[" + OK_BODY + "]");
+const STRIP_G = new RegExp("[^" + OK_BODY + "]", "g");
+const cleanText = (s) => {
+  const raw = String(s || "");
+  const removed = [...raw].filter((ch) => !ALLOWED_RE.test(ch));
+  const out = raw.replace(STRIP_G, "").replace(/\s{2,}/g, " ").trim();
+  return { out, removed: [...new Set(removed)] };
+};
 const short = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
 // never use another site's or agency's watermarked image
 const WM = /gsmarena|wccftech|sammobile|phonearena|gettyimages|shutterstock|alamy|istockphoto|youtube|ytimg|twimg|fbcdn|instagram|dreamstime|123rf|depositphotos/i;
@@ -34,6 +47,10 @@ try {
   img = meta(html, 'og:image');
 } catch (e) { console.log(JSON.stringify({ ok: false, error: 'fetch failed: ' + e.message })); process.exit(1); }
 if (!title) { console.log(JSON.stringify({ ok: false, error: 'no title on page' })); process.exit(1); }
+const gTitle = cleanText(title), gSection = cleanText(section);
+if (gTitle.removed.length) { console.log(JSON.stringify({ ok: false, error: 'unsupported glyphs in title - card not drawn', removed: gTitle.removed, title })); process.exit(1); }
+title = gTitle.out; section = gSection.out || 'تقنية';
+if (title.length < 12) { console.log(JSON.stringify({ ok: false, error: 'title unusable after glyph guard', title })); process.exit(1); }
 if (/\b404\b|غير موجودة|Page not found/i.test(title)) { console.log(JSON.stringify({ ok: false, error: 'page looks like a 404, no story made', title })); process.exit(1); }
 
 let data = '';
@@ -77,6 +94,7 @@ body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;po
 h1{font-size:82px;font-weight:900;line-height:1.32;text-shadow:0 6px 34px rgba(0,0,0,.75)}
 .cta{margin-top:34px;display:flex;align-items:center;gap:22px}
 .cta .t{font-size:40px;font-weight:800;color:#7dd3fc}
+.cta .u{font-size:34px;font-weight:700;color:rgba(255,255,255,.82);margin-inline-start:auto;letter-spacing:.5px}
 .site{display:inline-block;margin-top:34px;font-size:58px;font-weight:900;color:#fff;background:rgba(11,21,48,.55);border:4px solid rgba(255,255,255,.55);border-radius:46px;padding:10px 46px;text-shadow:0 4px 18px rgba(0,0,0,.5)}
 </style>
 <div class="bg"></div><div class="ov"></div><div class="in">
@@ -85,7 +103,7 @@ h1{font-size:82px;font-weight:900;line-height:1.32;text-shadow:0 6px 34px rgba(0
     <div class="kicker">خبر تقني</div>
     <h1>${esc(short(title, 120))}</h1>
     <div><span class="site">TD بالعربي</span></div>
-    <div class="cta"><div class="t">التفاصيل الكاملة</div></div>
+    <div class="cta"><div class="t">التفاصيل الكاملة</div><div class="u">td-arabi.com</div></div>
   </div>
 </div>`;
 
@@ -106,4 +124,4 @@ try {
   for (const d of dirs.slice(0, Math.max(0, dirs.length - 7))) fs.rmSync(path.join('stories', d), { recursive: true, force: true });
 } catch {}
 const ok = fs.existsSync(out) && fs.statSync(out).size > 20000;
-console.log(JSON.stringify({ ok, out, url: `https://td-arabi.com/${out.replace(/\\/g, '/')}`, title, hasImage: !!data, bytes: ok ? fs.statSync(out).size : 0 }));
+console.log(JSON.stringify({ ok, out, url: `https://td-arabi.com/${out.replace(/\\/g, '/')}`, title, stripped: gTitle.removed, hasImage: !!data, bytes: ok ? fs.statSync(out).size : 0 }));

@@ -14,6 +14,12 @@ const cairoClock = () => {
 };
 // slot windows in Cairo minutes. A cron that fires in the other DST season lands outside and is skipped.
 const SLOTS = { morning: [6 * 60 + 30, 9 * 60 + 30], evening: [20 * 60 + 30, 23 * 60] };
+// One-day incident hold: the evening card for this date did go up, but the KV record of it could not
+// be written (daily write quota, 13 Dec 2026), so a retry has no way to know it already posted.
+// Held until the slot is over; remove this entry once the story path is signed off.
+const HOLD = {
+  "2026-12-13:evening": "posted tonight but its record failed (KV quota) - held so a retry cannot post another copy",
+};
 
 // A story photo that already went up in this slot window, read back from Facebook itself.
 // KV can be unavailable (daily write quota, 13 Dec 2026) and then the record of a successful post is
@@ -50,6 +56,8 @@ async function fbStoryBody(env, req) {
   const { date, min, hhmm } = cairoClock();
   const [from, to] = SLOTS[slot];
   if (!dry && !force && (min < from || min > to)) return fjson({ ok: true, skipped: "outside " + slot + " window", cairo: hhmm });
+  const held = HOLD[date + ":" + slot];
+  if (held && !force) return fjson({ ok: false, held: true, error: held, slot, date, cairo: hhmm }, 409);
   const key = "fbstory:" + date + ":" + slot;
   if (!force && (await env.SUBS.get(key))) return fjson({ ok: true, skipped: "already posted " + slot, date });
   // second guard that does not depend on KV: did a photo already go up inside this slot window?

@@ -15,7 +15,10 @@ const BASE_PER_DAY = +(E.BASE_PER_DAY || 30);     // up to this many/day on norm
 const TREND_MIN = +(E.TREND_MIN || 25);          // trend score needed for articles beyond BASE_PER_DAY
 const FRESH_HOURS = +(E.FRESH_HOURS || 36);
 const MIN_SCORE = +(E.MIN_SCORE || 60);
-const MIN_WORDS = +(E.MIN_WORDS || 280);
+// 650 is the owner's floor and it is hard: a draft below it is grown, retried on another model, grown
+// again, and then dropped - the cycle ends with no article. The default is 650 here as well, so a
+// workflow that forgets MIN_WORDS can never quietly lower the gate (12 Dec).
+const MIN_WORDS = +(E.MIN_WORDS || 650);
 const EXPAND_CEILING = +(E.EXPAND_CEILING || 950);  // editorial ceiling for one article
 const EXPAND_ROUNDS = +(E.EXPAND_ROUNDS || 4);      // append-only expansion rounds per draft
 const MULTI_MIN_CHARS = +(E.MULTI_MIN_CHARS || 5000); // a source shorter than this is combined with related sources

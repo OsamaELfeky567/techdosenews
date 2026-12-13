@@ -1,0 +1,51 @@
+[
+  {
+    "at": "2026-12-13T09:15:09.212Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 55,
+    "tried": 6,
+    "rejected": [
+      {
+        "title": "كل ما تود معرفته عن GPT‑6.3 Astra: القدرات والأسعار والقيود",
+        "source": "AIT News",
+        "reason": "thin after unverified numbers dropped (354w)"
+      },
+      {
+        "title": "كلاودفلير تستبدل أكثر من 100 مليون شهادة أمان بحلول يناير 2027",
+        "source": "AIT News",
+        "reason": "thin after unverified numbers dropped (347w)"
+      },
+      {
+        "title": "Deals: Pixel 11 phones pair discounts with a free watch or buds, Poco X8 Pro and Pro Max a",
+        "source": "GSMArena",
+        "reason": "thin after unverified numbers dropped (474w)"
+      },
+      {
+        "title": "IGN Community Awards 2026",
+        "source": "IGN",
+        "reason": "thin after unverified numbers dropped (364w)"
+      },
+      {
+        "title": "Phones of the year poll results: here are your favorite flagship, foldable and compact pho",
+        "source": "GSMArena",
+        "reason": "thin after unverified numbers dropped (615w)"
+      },
+      {
+        "title": "شاومي تعلن رسميًا عن Xiaomi 18 مع شاشة مذهلة وكاميرات مزدوجة بدقة 200 ميجابكسل",
+        "source": "التقنية بلا حدود",
+        "reason": "thin after unverified numbers dropped (624w)"
+      }
+    ],
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "expand gemini:gemini-3.6-flash: fetch failed",
+      "thin after dropping unverified numbers (354w)",
+      "expand gemini:gemini-3.6-flash: fetch failed",
+      "thin after dropping unverified numbers (347w)",
+      "thin after dropping unverified numbers (474w)",
+      "thin after dropping unverified numbers (364w)",
+      "thin after dropping unverified numbers (615w)"
+    ]
+  }
+]

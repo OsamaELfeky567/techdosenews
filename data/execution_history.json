@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-13T06:57:06.484Z",
+    "status": "published",
+    "title": "شركة زيكر تحقق إنجاز المليون سيارة وتستعد للتوسع في أسواق أمريكا الجنوبية",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
+      "thin body 343w < 650",
+      "thin after dropping unverified numbers (353w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-13T06:15:06.853Z",
     "status": "published",
     "title": "مصير هاتف آيفون إير ومؤشرات سحب الإصدار المبكر من الأسواق",
@@ -558,16 +571,5 @@
       "thin body 586w < 650"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-06T17:32:20.521Z",
-    "status": "published",
-    "title": "إعلان رسمي عن تفاصيل حدث نهاية الوقت وبداية لعبة فورتنايت إنفنت الجديدة",
-    "errors": [
-      "proofread gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 897",
-      "thin body 620w < 650",
-      "thin body 637w < 650"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

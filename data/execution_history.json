@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-13T12:15:11.140Z",
+    "status": "published",
+    "title": "أداء شحن آيفون 18 برو ماكس الجديد في الاختبارات العملية",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T11:29:07.282Z",
     "status": "published",
     "title": "تفاصيل ومواصفات هاتف شاومي 18 الجديد بعد الكشف عنه في السوق الصيني",
@@ -558,18 +565,5 @@
       "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "groq:openai/gpt-oss-120b"
-  },
-  {
-    "at": "2026-12-07T11:32:22.440Z",
-    "status": "published",
-    "title": "تفاصيل أسعار كروت الشاشة في مصر والإمارات وأسباب ارتفاعها في عام 2026",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

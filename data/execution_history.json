@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-13T09:34:20.070Z",
+    "status": "published",
+    "title": "ثغرة أمنية حرجة في خوادم IIS تستوجب التحديث الفوري لحماية البيانات",
+    "errors": [
+      "feed techxar: fetch failed",
+      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (411w)",
+      "thin after dropping unverified numbers (556w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-13T08:29:07.295Z",
     "status": "published",
     "title": "تحذيرات تقنية من زيادة وتيرة الهجمات السيبرانية مع تنامي تقنيات الذكاء الاصطناعي",
@@ -562,12 +574,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-07T05:01:12.368Z",
-    "status": "published",
-    "title": "قائمة أبرز ألعاب شهر ديسمبر 2026 وأهم الإصدارات الجديدة",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

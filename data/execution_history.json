@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-13T21:29:06.761Z",
+    "status": "published",
+    "title": "تفاصيل إطلاق هاتف هونر الجديد مع أكبر بطارية في هواتف الشركة العام المقبل",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (593w)",
+      "thin after dropping unverified numbers (537w)",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2316",
+      "thin after dropping unverified numbers (599w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T20:43:08.229Z",
     "status": "published",
     "title": "جيجابايت تستعرض أحدث حلول الحوسبة والذكاء الاصطناعي في معرض جيتكس",
@@ -559,18 +572,5 @@
       "thin body 630w < 650"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-09T05:32:22.099Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "thin body 570w < 650",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected end of JSON input",
-      "thin body 598w < 650",
-      "thin body 547w < 650",
-      "thin body 626w < 650"
-    ],
-    "provider": ""
   }
 ]

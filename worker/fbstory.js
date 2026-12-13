@@ -15,7 +15,29 @@ const cairoClock = () => {
 // slot windows in Cairo minutes. A cron that fires in the other DST season lands outside and is skipped.
 const SLOTS = { morning: [6 * 60 + 30, 9 * 60 + 30], evening: [20 * 60 + 30, 23 * 60] };
 
+// A story photo that already went up in this slot window, read back from Facebook itself.
+// KV can be unavailable (daily write quota, 13 Dec 2026) and then the record of a successful post is
+// lost; the page's own uploaded photos are the durable evidence, so a retry can never post twice.
+const fbGet = async (path) => {
+  const r = await fetch(FBG + path);
+  return r.json().catch(() => ({}));
+};
+async function photoInWindow(env, minutes) {
+  const r = await fbGet(`${env.FB_PAGE_ID}/photos?type=uploaded&fields=id,created_time&limit=8&access_token=${env.FB_PAGE_TOKEN}`);
+  const list = Array.isArray(r.data) ? r.data : [];
+  const now = Date.now();
+  for (const p of list) {
+    const t = Date.parse(p.created_time);
+    if (!Number.isNaN(t) && now - t < minutes * 60000) return { id: p.id, created_time: p.created_time, age_min: Math.round((now - t) / 60000) };
+  }
+  return null;
+}
+
 export async function handleFbStory(env, req) {
+  try { return await fbStoryBody(env, req); }
+  catch (e) { return fjson({ ok: false, error: String((e && e.message) || e), step: "uncaught" }, 500); }
+}
+async function fbStoryBody(env, req) {
   const body = await req.json().catch(() => ({}));
   const imageUrl = String(body.image_url || "");
   const slot = String(body.slot || "");
@@ -29,6 +51,11 @@ export async function handleFbStory(env, req) {
   if (!dry && !force && (min < from || min > to)) return fjson({ ok: true, skipped: "outside " + slot + " window", cairo: hhmm });
   const key = "fbstory:" + date + ":" + slot;
   if (!force && (await env.SUBS.get(key))) return fjson({ ok: true, skipped: "already posted " + slot, date });
+  // second guard that does not depend on KV: did a photo already go up inside this slot window?
+  const windowMin = slot === "morning" ? 200 : 180;
+  const seen = await photoInWindow(env, windowMin);
+  if (body.probe === true) return fjson({ ok: true, probe: true, slot, date, cairo: hhmm, would_skip: !!seen && !force, seen });
+  if (!force && seen) return fjson({ ok: true, skipped: "a photo already went up in this window", slot, date, photo: seen });
   if (dry) return fjson({ ok: true, dry: true, would_post: true, slot, date, cairo: hhmm, image_url: imageUrl });
   const out = { ok: false, slot, date, image_url: imageUrl };
   const ph = await fbPost(`${env.FB_PAGE_ID}/photos`, { url: imageUrl, published: "false", access_token: env.FB_PAGE_TOKEN });
@@ -39,8 +66,12 @@ export async function handleFbStory(env, req) {
     out.ok = true;
     out.post_id = st.post_id || "ok";
     if (!dry) {
-      await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 172800 });
-      await env.SUBS.put("fbstory-last", JSON.stringify({ ...out, at: new Date().toISOString() }), { expirationTtl: 172800 });
+      // the story is live now: never let a KV failure look like a failed post, because the caller
+      // retries on failure and that is how the same story went up three times on 13 Dec 2026
+      try {
+        await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 172800 });
+        await env.SUBS.put("fbstory-last", JSON.stringify({ ...out, at: new Date().toISOString() }), { expirationTtl: 172800 });
+      } catch (e) { out.record_error = String((e && e.message) || e); }
     }
   } else {
     out.error = st.error?.message || "story failed";

@@ -22,8 +22,9 @@ const fbGet = async (path) => {
   const r = await fetch(FBG + path);
   return r.json().catch(() => ({}));
 };
-async function photoInWindow(env, minutes) {
+async function photoInWindow(env, minutes, debug) {
   const r = await fbGet(`${env.FB_PAGE_ID}/photos?type=uploaded&fields=id,created_time&limit=8&access_token=${env.FB_PAGE_TOKEN}`);
+  if (debug) return { raw: r };
   const list = Array.isArray(r.data) ? r.data : [];
   const now = Date.now();
   for (const p of list) {
@@ -53,8 +54,8 @@ async function fbStoryBody(env, req) {
   if (!force && (await env.SUBS.get(key))) return fjson({ ok: true, skipped: "already posted " + slot, date });
   // second guard that does not depend on KV: did a photo already go up inside this slot window?
   const windowMin = slot === "morning" ? 200 : 180;
-  const seen = await photoInWindow(env, windowMin);
-  if (body.probe === true) return fjson({ ok: true, probe: true, slot, date, cairo: hhmm, would_skip: !!seen && !force, seen });
+  const seen = await photoInWindow(env, windowMin, body.debug === true);
+  if (body.probe === true) return fjson({ ok: true, probe: true, slot, date, cairo: hhmm, would_skip: !!seen && !force && !body.debug, seen });
   if (!force && seen) return fjson({ ok: true, skipped: "a photo already went up in this window", slot, date, photo: seen });
   if (dry) return fjson({ ok: true, dry: true, would_post: true, slot, date, cairo: hhmm, image_url: imageUrl });
   const out = { ok: false, slot, date, image_url: imageUrl };

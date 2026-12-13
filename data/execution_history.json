@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-13T18:57:07.196Z",
+    "status": "published",
+    "title": "جوجل تتيح إنشاء مهارات Gemini في Chrome بالمحادثة وتفعيلها تلقائيا",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T18:15:05.798Z",
     "status": "published",
     "title": "ألبوم موسيقى لعبة GTA 6 يتصدر قائمة بيلبورد الأمريكية للمبيعات",
@@ -552,13 +561,6 @@
   },
   {
     "at": "2026-12-08T17:47:45.997Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-08T17:36:04.712Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

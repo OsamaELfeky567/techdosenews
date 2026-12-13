@@ -1,0 +1,43 @@
+name: Crypto prices
+# صفحة /crypto/: لقطة أسعار من CoinGecko (مجاني بدون مفتاح) وبناء الجدول الحي.
+# الصفحة نفسها بتحدّث الأرقام في المتصفح كل دقيقة؛ الـworkflow ده بيضمن إن اللقطة مكتوبة في الـHTML
+# عشان الصفحة تبقى مفيدة حتى لو الزائر مشغل جافاسكريبت أو الـAPI وقع.
+on:
+  schedule:
+    - cron: '7 0,6,12,18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: crypto-prices
+  cancel-in-progress: false
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch crypto prices, build /crypto/
+        run: node scripts/crypto-prices.mjs --fetch --build
+      - name: Rebuild page sitemap
+        run: node scripts/build-site.mjs --sitemaps-only
+      - name: Keep the section nav links and sitemap URLs
+        run: node scripts/ai-guard.mjs
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --staged --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "auto: crypto prices [bot]"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            if ! git rebase -X theirs origin/main; then git rebase --abort || true; sleep 10; continue; fi
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 10
+          done
+          echo "push failed after 3 attempts"
+          exit 1

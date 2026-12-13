@@ -1,48 +1,60 @@
-// حارس قسم الذكاء الاصطناعي.
-// scripts/build-site.mjs بيتعدّل من أكتر من workflow، وأي نسخة جديدة منه بتمسح سطرين بنضيفهم:
-// لينك «ذكاء اصطناعي» في الهيدر، وصفحات /ai/ في sitemap-pages.xml. الحارس ده بيرجّعهم لو اتمسحوا،
-// وبيضمن إن كل لينكات /ai/ موجودة في السايت ماب بعد أي rebuild. شغّله بعد build-site دائمًا.
+// حارس الأقسام الجديدة (الذكاء الاصطناعي والعملات الرقمية).
+// scripts/build-site.mjs بيتعدّل من أكتر من workflow، وأي نسخة جديدة منه بتمسح لينك القسم من الهيدر
+// وصفحاته من sitemap-pages.xml. الحارس بيرجّعهم لو اتمسحوا، وبيضمن إن كل لينكات الأقسام في السايت ماب.
 // Usage: node scripts/ai-guard.mjs [--check]
 import fs from 'node:fs';
 
 const CHECK = process.argv.includes('--check');
-const pages = (() => { try { return JSON.parse(fs.readFileSync('data/ai/pages.json', 'utf8')); } catch { return []; } })();
+const SECTIONS = [
+  { id: 'ai', dir: 'ai', label: 'ذكاء اصطناعي', data: 'data/ai/pages.json' },
+  { id: 'crypto', dir: 'crypto', label: 'عملات رقمية', data: 'data/crypto/pages.json' },
+];
+const readJson = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
 const changes = [];
 
-// 1) لينك القسم في هيدر الموقع
+// 1) لينكات الأقسام في هيدر الموقع
 const BS = 'scripts/build-site.mjs';
 if (fs.existsSync(BS)) {
   let s = fs.readFileSync(BS, 'utf8');
   const before = s;
-  if (!/'ai','\/ai\/'/.test(s)) {
-    s = s.replace("const NAV = [['news','/news/','آخر الأخبار'],", "const NAV = [['news','/news/','آخر الأخبار'],['ai','/ai/','ذكاء اصطناعي'],");
-  }
-  if (!/rel\.startsWith\('ai\/'\)/.test(s)) {
-    s = s.replace("  if (rel.startsWith('guides/')) return 'guides';", "  if (rel.startsWith('ai/')) return 'ai';\n  if (rel.startsWith('guides/')) return 'guides';");
-  }
-  if (!/data\/ai\/pages\.json/.test(s)) {
-    const tail = "...(() => { try { return JSON.parse(fs.readFileSync('data/phones/pages.json', 'utf8')); } catch { return []; } })()]";
-    if (s.includes(tail)) {
-      s = s.replace(tail, "...(() => { try { return JSON.parse(fs.readFileSync('data/phones/pages.json', 'utf8')); } catch { return []; } })(), ...(() => { try { return JSON.parse(fs.readFileSync('data/ai/pages.json', 'utf8')); } catch { return []; } })()]");
+  for (const sec of SECTIONS) {
+    if (!new RegExp(`'${sec.id}','/${sec.dir}/'`).test(s)) {
+      s = s.replace("const NAV = [['news','/news/','آخر الأخبار'],", `const NAV = [['news','/news/','آخر الأخبار'],['${sec.id}','/${sec.dir}/','${sec.label}'],`);
+    }
+    if (!new RegExp(`rel\\.startsWith\\('${sec.dir}/'\\)`).test(s)) {
+      s = s.replace("  if (rel.startsWith('guides/')) return 'guides';", `  if (rel.startsWith('${sec.dir}/')) return '${sec.id}';\n  if (rel.startsWith('guides/')) return 'guides';`);
+    }
+    if (!s.includes(`data/${sec.dir}/pages.json`)) {
+      // بنعلّق المصدر الجديد على آخر IIFE موجود في staticPages (الهواتف أو أي قسم قبلنا).
+      const anchor = "...(() => { try { return JSON.parse(fs.readFileSync('data/ai/pages.json', 'utf8')); } catch { return []; } })()]";
+      const phones = "...(() => { try { return JSON.parse(fs.readFileSync('data/phones/pages.json', 'utf8')); } catch { return []; } })()]";
+      const add = "...(() => { try { return JSON.parse(fs.readFileSync('data/" + sec.dir + "/pages.json', 'utf8')); } catch { return []; } })()]";
+      if (s.includes(anchor)) s = s.replace(anchor, anchor.slice(0, -1) + ", " + add.slice(4));
+      else if (s.includes(phones)) s = s.replace(phones, phones.slice(0, -1) + ", " + add.slice(4));
     }
   }
   if (s !== before) {
-    changes.push('build-site.mjs: re-added the AI nav link / sitemap source');
+    changes.push('build-site.mjs: re-added the section nav links / sitemap sources');
     if (!CHECK) fs.writeFileSync(BS, s);
   }
 }
 
-// 2) لينكات /ai/ في sitemap-pages.xml (بعد أي rebuild بيمسحها)
+// 2) لينكات الأقسام في sitemap-pages.xml (بعد أي rebuild بيمسحها)
 const SM = 'sitemap-pages.xml';
-if (pages.length && fs.existsSync(SM)) {
+if (fs.existsSync(SM)) {
   let x = fs.readFileSync(SM, 'utf8');
-  const missing = pages.filter(p => !x.includes(`<loc>https://td-arabi.com${p}</loc>`));
+  const today = new Date().toISOString().slice(0, 10);
+  const missing = [];
+  for (const sec of SECTIONS) {
+    for (const p of readJson(sec.data, [])) {
+      if (typeof p === 'string' && !x.includes(`<loc>https://td-arabi.com${p}</loc>`)) missing.push(p);
+    }
+  }
   if (missing.length) {
-    const today = new Date().toISOString().slice(0, 10);
     const add = missing.map(p => `  <url><loc>https://td-arabi.com${p}</loc><lastmod>${today}</lastmod></url>`).join('\n');
     x = x.replace('</urlset>', `${add}\n</urlset>`);
-    changes.push(`sitemap-pages.xml: added ${missing.length} /ai/ URLs`);
+    changes.push(`sitemap-pages.xml: added ${missing.length} section URLs`);
     if (!CHECK) fs.writeFileSync(SM, x);
   }
 }
-console.log(changes.length ? `[ai-guard] ${changes.join('; ')}` : '[ai-guard] nothing to fix');
+console.log(changes.length ? `[section-guard] ${changes.join('; ')}` : '[section-guard] nothing to fix');

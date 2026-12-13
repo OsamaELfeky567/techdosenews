@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-13T15:57:09.004Z",
+    "status": "published",
+    "title": "تفاصيل ثغرة أمنية جديدة في واتساب أندرويد وطرق حماية الهواتف",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-13T15:15:07.279Z",
     "status": "published",
     "title": "إتاحة إضافات Gemini الجديدة للحسابات المؤهلة عالميا",
@@ -546,18 +555,5 @@
       "thin body 452w < 650"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-08T05:32:26.816Z",
-    "status": "published",
-    "title": "نڤيديا وموردوها يشرعون في استخدام الذكاء الاصطناعي لإعادة بناء التصنيع",
-    "errors": [
-      "feed techxar: fetch failed",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "proofread gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.6-flash"
   }
 ]

@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-14T11:29:10.557Z",
+    "status": "published",
+    "title": "تسريبات جديدة تكشف تحسينات شاشة الخصوصية في هاتف جالكسي إس 27 ألترا",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T10:43:11.650Z",
     "status": "published",
     "title": "مايكروسوفت تعلق على حظر لاعبي إكس بوكس بسبب إنجاز في لعبة",
@@ -592,12 +601,5 @@
     "title": "فوز لعبة جي تي إيه 6 بجائزة أفضل إخراج وعدد من الجوائز الكبرى في حفل توزيع جوائز الألعاب",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-10T17:47:50.340Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

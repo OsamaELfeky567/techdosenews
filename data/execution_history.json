@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-14T10:43:11.650Z",
+    "status": "published",
+    "title": "مايكروسوفت تعلق على حظر لاعبي إكس بوكس بسبب إنجاز في لعبة",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "thin after dropping unverified numbers (641w)",
+      "thin after dropping unverified numbers (649w)",
+      "thin after dropping unverified numbers (642w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T09:57:08.938Z",
     "status": "published",
     "title": "PureCS تطلق منصة AIDA للذكاء الاصطناعي السيادي لتعزيز قطاع الرعاية الصحية",
@@ -582,13 +595,6 @@
   },
   {
     "at": "2026-12-10T17:47:50.340Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-10T17:32:22.226Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

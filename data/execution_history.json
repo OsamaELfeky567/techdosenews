@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-14T09:57:08.938Z",
+    "status": "published",
+    "title": "PureCS تطلق منصة AIDA للذكاء الاصطناعي السيادي لتعزيز قطاع الرعاية الصحية",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: fetch failed",
+      "thin after dropping unverified numbers (644w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-14T09:15:10.041Z",
     "status": "published",
     "title": "قمة BMC Helix تجمع 50 مسؤولاً تقنياً لمناقشة مستقبل الذكاء الاصطناعي في منطقة الشرق الأوسط",
@@ -577,13 +589,6 @@
   },
   {
     "at": "2026-12-10T17:32:22.226Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-10T11:47:45.066Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

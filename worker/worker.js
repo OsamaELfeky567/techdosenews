@@ -323,6 +323,29 @@ async function pushOne(env, s) {
     return { ok: false, status: r.status, body: (await r.text().catch(() => '')).slice(0, 200) };
   } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
 }
+// One-time receipt from the private push test page. The service worker names its own endpoint and
+// the key is recomputed here exactly as /push/subscribe builds it, so a receipt can only be written
+// for a subscription that already exists (no arbitrary KV writes), and it overwrites one key.
+async function handlePushReceipt(env, req) {
+  try {
+    const b = await req.json().catch(() => ({}));
+    const endpoint = String(b.endpoint || "");
+    const kind = String(b.kind || "");
+    if (!endpoint || (kind !== "push" && kind !== "click")) return jsonCors(req, { ok: false, error: "bad receipt" }, 400);
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(endpoint));
+    const key = "push:" + digest.byteLength + ":" + b64u(digest).slice(0, 32);
+    if (!(await env.SUBS.get(key))) return jsonCors(req, { ok: false, error: "unknown subscription" }, 404);
+    const rk = "pushrcpt:" + key;
+    let rec = { key, arrivals: [], clicks: [] };
+    try { const cur = await env.SUBS.get(rk); if (cur) rec = JSON.parse(cur); } catch (e) {}
+    const at = String(b.at || new Date().toISOString()).slice(0, 40);
+    if (kind === "push") rec.arrivals = [...(rec.arrivals || []), at].slice(-10);
+    else rec.clicks = [...(rec.clicks || []), at].slice(-10);
+    rec.updated = new Date().toISOString();
+    const saved = await kvPut(env, rk, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 7 });
+    return jsonCors(req, { ok: saved, kind, count: (kind === "push" ? rec.arrivals : rec.clicks).length });
+  } catch (e) { return jsonCors(req, { ok: false, error: String((e && e.message) || e) }, 500); }
+}
 // Test push to ONE subscription, never a broadcast: the caller must name the stored push: key.
 async function handlePushTest(env, req) {
   try {
@@ -1334,6 +1357,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/videopost") return handleVideoPost(env, req);
     if (req.method === "OPTIONS" && url.pathname.startsWith("/push/")) return new Response(null, { status: 204, headers: corsHeaders(req) });
     if (req.method === "POST" && url.pathname === "/push/subscribe") return handlePushSubscribe(env, req);
+    if (req.method === "POST" && url.pathname === "/push/receipt") return handlePushReceipt(env, req);
     if (req.method === "GET" && url.pathname === "/push/latest") { const v = await env.SUBS.get("push:latest"); return jsonCors(req, v ? JSON.parse(v) : { title: "", url: env.SITE }); }
     if (req.method === "GET" && url.pathname === "/push/key") return jsonCors(req, { key: env.PUSH_PUBLIC || null });
     if (req.method === "GET" && url.pathname === "/push/count") return jsonCors(req, { count: +(await env.SUBS.get("push:count") || 0) });

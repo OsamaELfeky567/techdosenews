@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>اختبار الإشعارات — TD بالعربي</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;background:#0b1530;color:#e2e8f0;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}main{max-width:420px}button{font:inherit;font-size:1.05rem;font-weight:700;background:#c81e1e;color:#fff;border:0;border-radius:12px;padding:14px 22px;width:100%;cursor:pointer}button[disabled]{opacity:.6}#st{margin-top:18px;font-size:.95rem;line-height:1.7;color:#94a3b8;white-space:pre-line}</style>
+</head>
+<body>
+<main>
+<h1 style="font-size:1.15rem;margin:0 0 10px">اختبار الإشعارات</h1>
+<p style="font-size:.92rem;color:#94a3b8;margin:0 0 18px">صفحة اختبار خاصة. اضغط مرة واحدة، ووافق على الإشعارات لما المتصفح يسأل.</p>
+<button id="go">ابدأ الاختبار</button>
+<div id="st"></div>
+</main>
+<script>
+(function(){
+  var API='https://td-bot.td-arabi.workers.dev';
+  var st=document.getElementById('st'), go=document.getElementById('go');
+  function say(t){ st.textContent=t; }
+  function b64(s){ var p='='.repeat((4-s.length%4)%4); var t=(s+p).replace(/-/g,'+').replace(/_/g,'/'); var raw=atob(t); var a=new Uint8Array(raw.length); for(var i=0;i<raw.length;i++) a[i]=raw.charCodeAt(i); return a; }
+  go.onclick=async function(){
+    go.disabled=true; say('جاري التسجيل...');
+    try{
+      var perm=Notification.permission;
+      if(perm==='default') perm=await Notification.requestPermission();
+      if(perm!=='granted'){ say('الإذن مرفوض من المتصفح. الاختبار محتاج إذن الإشعارات.'); go.disabled=false; return; }
+      var reg=await navigator.serviceWorker.register('./sw.js',{scope:'./'});
+      await navigator.serviceWorker.ready;
+      var k=await (await fetch(API+'/push/key')).json();
+      if(!k||!k.key){ say('مفتاح الإشعارات غير متاح حاليًا.'); go.disabled=false; return; }
+      var sub=await reg.pushManager.getSubscription();
+      if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)});
+      var r=await fetch(API+'/push/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({subscription:sub})});
+      var j={}; try{ j=await r.json(); }catch(e){}
+      if(!(r.ok&&j.ok!==false&&j.id)){ try{ await sub.unsubscribe(); }catch(e){} say('التسجيل فشل: '+(j.error||('http '+r.status))); go.disabled=false; return; }
+      say('تم التسجيل. اقفل الصفحة واستنى الإشعار، وبعدها افتحه بالضغط عليه.');
+      go.textContent='تم';
+    }catch(e){ say('خطأ: '+(e&&e.message||e)); go.disabled=false; }
+  };
+})();
+</script>
+</body>
+</html>

@@ -1052,5 +1052,95 @@
    "water": "IP68",
    "os": "iOS 26"
   }
+ },
+ {
+  "slug": "honor-x7e",
+  "brand": "HONOR",
+  "name_ar": "هونر X7e",
+  "name_en": "HONOR X7e",
+  "launch": "",
+  "keywords": [
+   "honor x7e",
+   "هونر x7e",
+   "هونر اكس 7e"
+  ],
+  "specs_source": "https://www.honor.com/global/phones/honor-x7e/",
+  "specs_source_name": "HONOR (الصفحة الرسمية)",
+  "specs_checked": "2026-12-14",
+  "specs": {
+   "screen": "6.61 بوصة بمعدل تحديث 120Hz وسطوع يصل إلى 1010 شمعة (HONOR لا تعلن نوع الشاشة ولا دقتها على الصفحة الرسمية)",
+   "chip": "غير معلن على صفحة HONOR الرسمية",
+   "ram": "8GB + 8GB ذاكرة موسعة (HONOR RAM Turbo)",
+   "storage": "256GB",
+   "camera": "50MP رئيسية (دقة كاملة في وضع HIGH-RES بدعم الذكاء الاصطناعي)",
+   "front": "غير معلن على صفحة HONOR الرسمية",
+   "battery": "7500 مللي أمبير (تشغيل فيديو حتى 31.7 ساعة)",
+   "charging": "45 واط سلكي (HONOR SuperCharge)",
+   "weight": "غير معلن على صفحة HONOR الرسمية",
+   "thickness": "غير معلن على صفحة HONOR الرسمية",
+   "water": "IP64",
+   "os": "غير محدد الإصدار على الصفحة الرسمية"
+  },
+  "bs_key": "honor|x7e|256"
+ },
+ {
+  "slug": "vivo-y11d",
+  "brand": "vivo",
+  "name_ar": "فيفو Y11d",
+  "name_en": "vivo Y11d",
+  "launch": "",
+  "keywords": [
+   "vivo y11d",
+   "فيفو y11d",
+   "فيفو واي 11"
+  ],
+  "specs_source": "https://www.vivo.com/my/products/param/y11d",
+  "specs_source_name": "vivo (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-14",
+  "specs": {
+   "screen": "6.74 بوصة LCD بدقة HD+ (1600×720) بمعدل تحديث 120Hz وسطوع 1200 شمعة",
+   "chip": "Unisoc T7225 ثماني النوى (12 نانومتر)",
+   "ram": "4GB أو 6GB (LPDDR4X) مع ذاكرة موسعة",
+   "storage": "128GB (eMMC 5.1) مع microSD حتى 2 تيرابايت",
+   "camera": "50MP رئيسية f/1.8 + مستشعر مساعد 0.08MP",
+   "front": "5MP f/2.2",
+   "battery": "6500 مللي أمبير",
+   "charging": "44 واط",
+   "weight": "209 جرام",
+   "thickness": "8.39 مم",
+   "water": "IP65",
+   "os": "OriginOS 6 (أندرويد 16)"
+  },
+  "bs_key": "vivo|y11d|128"
+ },
+ {
+  "slug": "iphone-air",
+  "brand": "Apple",
+  "name_ar": "آيفون Air",
+  "name_en": "iPhone Air",
+  "launch": "",
+  "keywords": [
+   "iphone air",
+   "آيفون air",
+   "ايفون اير"
+  ],
+  "specs_source": "https://www.apple.com/iphone-air/specs/",
+  "specs_source_name": "Apple (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-14",
+  "specs": {
+   "screen": "6.5 بوصة Super Retina XDR OLED بدقة 2736×1260 مع ProMotion حتى 120Hz وشاشة دائمة التشغيل",
+   "chip": "A19 Pro (6 أنوية معالجة و5 أنوية رسوميات و16 نواة محرك عصبي)",
+   "ram": "غير معلن رسميًا",
+   "storage": "256GB / 512GB / 1TB",
+   "camera": "48MP Fusion رئيسية مع تقريب بصري بجودة 2x (52 ملم) وتقريب رقمي حتى 10x",
+   "front": "18MP Center Stage",
+   "battery": "تشغيل فيديو حتى 27 ساعة (لا تعلن Apple السعة بالمللي أمبير)",
+   "charging": "شحن 50% في 30 دقيقة (محول 20 واط أو أكثر)",
+   "weight": "165 جرام",
+   "thickness": "5.64 مم",
+   "water": "IP68",
+   "os": "iOS"
+  },
+  "bs_key": "apple|iphone air 5g|256"
  }
 ]

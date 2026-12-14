@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-13",
- "generated_at": "2026-12-13T19:14:49.559Z",
- "count": 1115,
+ "as_of": "2026-12-14",
+ "generated_at": "2026-12-14T01:16:55.936Z",
+ "count": 1114,
  "brands": 18,
  "stores": [
   "dream2000",
@@ -13,8 +13,7 @@
   "ehabgroup",
   "itoucheg",
   "ennap",
-  "samsung",
-  "jumia"
+  "samsung"
  ],
  "sources": [
   {
@@ -26,7 +25,7 @@
   {
    "id": "miamicenter",
    "ok": true,
-   "rows": 302,
+   "rows": 301,
    "held": 1
   },
   {
@@ -79,9 +78,10 @@
   },
   {
    "id": "jumia",
-   "ok": true,
-   "rows": 323,
-   "held": 1
+   "ok": false,
+   "rows": 287,
+   "carried": true,
+   "error": "آخر سحب جوميا بتاريخ 2026-12-13 مش النهاردة"
   }
  ],
  "items": [
@@ -95,7 +95,7 @@
    "storage": 128,
    "price": 32999,
    "url": "https://ennap.com/products/apple-iphone-13",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -108,7 +108,7 @@
    "storage": 128,
    "price": 31080,
    "url": "https://elhashimstore.com/product/apple-iphone-13-128gb-4gb-ram-5g-single-sim-tax/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -121,7 +121,7 @@
    "storage": 128,
    "price": 31080,
    "url": "https://elhashimstore.com/product/apple-iphone-13-128gb-4gb-ram-5g-single-sim-midnight-tax/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -134,7 +134,7 @@
    "storage": 128,
    "price": 30999,
    "url": "https://gadedly.com/products/apple-iphone-13-5g-128gb",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -147,7 +147,7 @@
    "storage": null,
    "price": 29890,
    "url": "https://www.ehabgroup.com/shop/iphone-13-upgrade/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "used"
   },
   {
@@ -160,7 +160,7 @@
    "storage": null,
    "price": 53990,
    "url": "https://www.ehabgroup.com/shop/iphone-15/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -173,7 +173,7 @@
    "storage": 128,
    "price": 58880,
    "url": "https://dream2000.com/products/iphone-15",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -186,7 +186,7 @@
    "storage": 128,
    "price": 58300,
    "url": "https://miamicenters.com/product/iphone-15-blue-128/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -199,7 +199,7 @@
    "storage": 128,
    "price": 58300,
    "url": "https://miamicenters.com/product/iphone-15-128gb-pink/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -212,7 +212,7 @@
    "storage": 256,
    "price": 63800,
    "url": "https://miamicenters.com/product/iphone-15-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -225,7 +225,7 @@
    "storage": 128,
    "price": 51000,
    "url": "https://elavocatomobile.net/product/apple-iphone-15-128gb-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -251,7 +251,7 @@
    "storage": null,
    "price": 40999,
    "url": "https://itoucheg.com/iphone-16/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -264,7 +264,7 @@
    "storage": 128,
    "price": 68880,
    "url": "https://dream2000.com/products/iphone-16",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -277,7 +277,7 @@
    "storage": 128,
    "price": 69500,
    "url": "https://miamicenters.com/product/iphone-16-128g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -290,7 +290,7 @@
    "storage": 128,
    "price": 69405,
    "url": "https://elhashimstore.com/product/apple-iphone-16-128gb-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -303,7 +303,7 @@
    "storage": 128,
    "price": 67410,
    "url": "https://elhashimstore.com/product/apple-iphone-16-128gb-pink/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -316,7 +316,7 @@
    "storage": 128,
    "price": 38999,
    "url": "https://gadedly.com/products/apple-iphone-16-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -342,7 +342,7 @@
    "storage": 512,
    "price": 50499,
    "url": "https://gadedly.com/products/apple-iphone-16-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -355,7 +355,7 @@
    "storage": 128,
    "price": 57500,
    "url": "https://elavocatomobile.net/product/apple-iphone-16-single-sim-128gb-8gb-ram-5g-ultramarine/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -368,7 +368,7 @@
    "storage": 128,
    "price": 69500,
    "url": "https://miamicenters.com/product/iphone-16-128gb-3/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -381,7 +381,7 @@
    "storage": null,
    "price": 60666,
    "url": "https://itoucheg.com/iphone-16-pro-max/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -394,7 +394,7 @@
    "storage": 256,
    "price": 63999,
    "url": "https://smartkoshk.com/products/apple-iphone-16-pro-max-6-9-ltpo-super-retina-xdr-oled-120hz-apple-a18-pro-3-nm-48mp-f-1-8-camera-ip68-pd2-0-50-in-30-min",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -407,7 +407,7 @@
    "storage": 256,
    "price": 61999,
    "url": "https://gadedly.com/products/iphone-16-pro-max-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -420,7 +420,7 @@
    "storage": null,
    "price": 69990,
    "url": "https://www.ehabgroup.com/shop/iphone-16-plus/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -433,7 +433,7 @@
    "storage": null,
    "price": 69900,
    "url": "https://itoucheg.com/iphone-16-plus/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -459,20 +459,7 @@
    "storage": 256,
    "price": 79990,
    "url": "https://dream2000.com/products/iphone-16-plus",
-   "date": "2026-12-13",
-   "cond": "new"
-  },
-  {
-   "key": "miamicenter|apple|آبل آيفون 16 بلس Pink||256",
-   "store": "miamicenter",
-   "brand": "apple",
-   "name_ar": "آبل آيفون 16 بلس",
-   "name_en": "Apple iPhone 16 Plus",
-   "ram": null,
-   "storage": 256,
-   "price": 78000,
-   "url": "https://miamicenters.com/product/iphone-16-plus-256gb-pink/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -498,7 +485,7 @@
    "storage": 256,
    "price": 78000,
    "url": "https://miamicenters.com/product/iphone-16-plus-256gb-teal-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -511,7 +498,7 @@
    "storage": null,
    "price": 43890,
    "url": "https://www.ehabgroup.com/shop/iphone-16-upgrade/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "used"
   },
   {
@@ -524,7 +511,7 @@
    "storage": null,
    "price": 72490,
    "url": "https://www.ehabgroup.com/shop/iphone-17/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -537,7 +524,7 @@
    "storage": null,
    "price": 61899,
    "url": "https://www.ehabgroup.com/shop/iphone-17-e/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -550,7 +537,7 @@
    "storage": null,
    "price": 49999,
    "url": "https://itoucheg.com/iphone-17/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -563,7 +550,7 @@
    "storage": 256,
    "price": 77990,
    "url": "https://dream2000.com/products/iphone-17-2-years-warranty",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -576,7 +563,7 @@
    "storage": 256,
    "price": 79000,
    "url": "https://miamicenters.com/product/iphone-17-256gb-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -589,7 +576,7 @@
    "storage": 256,
    "price": 79000,
    "url": "https://miamicenters.com/product/iphone-17-256gb-3/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -602,7 +589,7 @@
    "storage": 256,
    "price": 72975,
    "url": "https://elhashimstore.com/product/iphone-17-256gb-8gb-ram/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -615,7 +602,7 @@
    "storage": null,
    "price": 52999,
    "url": "https://ennap.com/products/apple-iphone-17",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -628,7 +615,7 @@
    "storage": 256,
    "price": 49999,
    "url": "https://gadedly.com/products/apple-iphone-17-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -654,7 +641,7 @@
    "storage": null,
    "price": 83990,
    "url": "https://www.ehabgroup.com/shop/iphone-17-pro/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -667,7 +654,7 @@
    "storage": null,
    "price": 61999,
    "url": "https://itoucheg.com/iphone-17-pro/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -680,7 +667,7 @@
    "storage": 256,
    "price": 88800,
    "url": "https://dream2000.com/products/iphone-17-pro-2-years-warranty",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -693,7 +680,7 @@
    "storage": 256,
    "price": 101900,
    "url": "https://miamicenters.com/product/iphone-17-pro-256gb-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -706,7 +693,7 @@
    "storage": 256,
    "price": 101900,
    "url": "https://miamicenters.com/product/iphone-17-pro-256gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -719,7 +706,7 @@
    "storage": 512,
    "price": 109990,
    "url": "https://dream2000.com/products/iphone-17-pro-2-years-warranty",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -732,7 +719,7 @@
    "storage": 512,
    "price": 110900,
    "url": "https://miamicenters.com/product/iphone-17-pro-512gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -745,7 +732,7 @@
    "storage": 512,
    "price": 110900,
    "url": "https://miamicenters.com/product/iphone-17-pro-512gb-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -758,7 +745,7 @@
    "storage": 256,
    "price": 64999,
    "url": "https://gadedly.com/products/apple-iphone-17-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -771,7 +758,7 @@
    "storage": 256,
    "price": 64999,
    "url": "https://ennap.com/products/apple-iphone-17-pro",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -797,7 +784,7 @@
    "storage": 512,
    "price": 72999,
    "url": "https://gadedly.com/products/apple-iphone-17-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -823,7 +810,7 @@
    "storage": null,
    "price": 93890,
    "url": "https://www.ehabgroup.com/shop/iphone-17-pro-max/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -836,7 +823,7 @@
    "storage": null,
    "price": 64999,
    "url": "https://itoucheg.com/iphone-17-pro-max/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -849,7 +836,7 @@
    "storage": 256,
    "price": 95990,
    "url": "https://dream2000.com/products/iphone-17-pro-max-2-years-warranty",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -862,7 +849,7 @@
    "storage": 256,
    "price": 92610,
    "url": "https://elhashimstore.com/product/apple-iphone-17-pro-max-256gb-deep-blue-2-years-warranty/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -875,7 +862,7 @@
    "storage": 256,
    "price": 69990,
    "url": "https://smartkoshk.com/products/apple-iphone-17-pro-max-6-9-ltpo-super-retina-xdr-oled-120hz-apple-a19-pro-3-nm-48mp-f-1-8-camera-ip68-ios-26-pd2-0-50-in-20-min",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -888,7 +875,7 @@
    "storage": 512,
    "price": 117900,
    "url": "https://dream2000.com/products/iphone-17-pro-max-2-years-warranty",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -901,7 +888,7 @@
    "storage": 256,
    "price": 99960,
    "url": "https://elhashimstore.com/product/apple-iphone-17-pro-256gb-silver-2-year-warranty-3/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -927,7 +914,7 @@
    "storage": 256,
    "price": 67499,
    "url": "https://gadedly.com/products/apple-iphone-17-pro-max-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -940,7 +927,7 @@
    "storage": 256,
    "price": 69999,
    "url": "https://ennap.com/products/apple-iphone-17-pro-max",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -966,7 +953,7 @@
    "storage": 512,
    "price": 79999,
    "url": "https://gadedly.com/products/apple-iphone-17-pro-max-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -979,7 +966,7 @@
    "storage": 512,
    "price": 79999,
    "url": "https://ennap.com/products/apple-iphone-17-pro-max",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1005,7 +992,7 @@
    "storage": 1024,
    "price": 95999,
    "url": "https://gadedly.com/products/apple-iphone-17-pro-max-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1031,7 +1018,7 @@
    "storage": 2048,
    "price": 109999,
    "url": "https://gadedly.com/products/apple-iphone-17-pro-max-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1044,7 +1031,7 @@
    "storage": 256,
    "price": 89500,
    "url": "https://elavocatomobile.net/product/apple-iphone-17-pro-max/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1057,7 +1044,7 @@
    "storage": null,
    "price": 90890,
    "url": "https://www.ehabgroup.com/shop/iphone-17-pro-max-abm/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "used"
   },
   {
@@ -1070,7 +1057,7 @@
    "storage": 256,
    "price": 90299,
    "url": "https://elhashimstore.com/product/apple-iphone-17-pro-max-256gb-orange-2-year-warranty/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1083,7 +1070,7 @@
    "storage": null,
    "price": 80890,
    "url": "https://www.ehabgroup.com/shop/iphone-17-pro-max-upgrade/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "used"
   },
   {
@@ -1096,7 +1083,7 @@
    "storage": 256,
    "price": 82000,
    "url": "https://elavocatomobile.net/product/apple-iphone-17-pro-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1109,7 +1096,7 @@
    "storage": 256,
    "price": 94350,
    "url": "https://miamicenters.com/product/iphone-17-pro-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1122,7 +1109,7 @@
    "storage": 512,
    "price": 110900,
    "url": "https://miamicenters.com/product/iphone-17-pro-512gb-orange/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1135,7 +1122,7 @@
    "storage": 256,
    "price": 82530,
    "url": "https://elhashimstore.com/product/apple-iphone-17-pro-256gb-silver-2-year-warranty/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1148,7 +1135,7 @@
    "storage": null,
    "price": 72990,
    "url": "https://www.ehabgroup.com/shop/iphone-17-pro-upgrade/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "used"
   },
   {
@@ -1161,7 +1148,7 @@
    "storage": 256,
    "price": 106400,
    "url": "https://miamicenters.com/product/iphone-17-promax-256gb-3/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1174,7 +1161,7 @@
    "storage": 256,
    "price": 108400,
    "url": "https://miamicenters.com/product/iphone-17-promax-256gb-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1187,7 +1174,7 @@
    "storage": 512,
    "price": 124800,
    "url": "https://miamicenters.com/product/iphone-17-promax-512gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1200,7 +1187,7 @@
    "storage": null,
    "price": 133000,
    "url": "https://miamicenters.com/product/iphone-17-promax-1t-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1213,7 +1200,7 @@
    "storage": 256,
    "price": 96900,
    "url": "https://miamicenters.com/product/iphone-17-promax-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1226,7 +1213,7 @@
    "storage": 512,
    "price": 124800,
    "url": "https://miamicenters.com/product/iphone-17-promax-512gb-3/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1239,7 +1226,7 @@
    "storage": 256,
    "price": 69000,
    "url": "https://elavocatomobile.net/product/apple-iphone-17-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1252,7 +1239,7 @@
    "storage": null,
    "price": 49900,
    "url": "https://itoucheg.com/iphone-17-air/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1265,7 +1252,7 @@
    "storage": 512,
    "price": 98087,
    "url": "https://miamicenters.com/product/iphone-17-air-512gb-light-gold-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1278,7 +1265,7 @@
    "storage": 256,
    "price": 79000,
    "url": "https://miamicenters.com/product/iphone-17-256gb-mist-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1291,7 +1278,7 @@
    "storage": 256,
    "price": 58300,
    "url": "https://miamicenters.com/product/iphone-17e-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1304,7 +1291,7 @@
    "storage": 256,
    "price": 58300,
    "url": "https://miamicenters.com/product/iphone-17e-256gb-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1317,7 +1304,7 @@
    "storage": null,
    "price": 72555,
    "url": "https://itoucheg.com/iphone-18-pro/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1330,7 +1317,7 @@
    "storage": 256,
    "price": 117300,
    "url": "https://miamicenters.com/product/iphone-18-pro-256/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1343,7 +1330,7 @@
    "storage": 256,
    "price": 73990,
    "url": "https://smartkoshk.com/products/apple-iphone-18-pro-6-3-ltpo-super-retina-xdr-oled-120hz-apple-a20-pro-2-nm-48-mp-f-1-5-camera-ip68",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1356,7 +1343,7 @@
    "storage": 2048,
    "price": 197900,
    "url": "https://dream2000.com/products/iphone-18-pro-pre-order-copy",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1382,7 +1369,7 @@
    "storage": 256,
    "price": 111825,
    "url": "https://elhashimstore.com/product/apple-iphone-18-pro-12gb-ram-256gb-storage-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1395,7 +1382,7 @@
    "storage": 256,
    "price": 75999,
    "url": "https://gadedly.com/products/iphone-18-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1408,7 +1395,7 @@
    "storage": 256,
    "price": 84999,
    "url": "https://ennap.com/products/apple-iphone-18-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1434,7 +1421,7 @@
    "storage": 512,
    "price": 99999,
    "url": "https://gadedly.com/products/iphone-18-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1447,7 +1434,7 @@
    "storage": 512,
    "price": 104999,
    "url": "https://ennap.com/products/apple-iphone-18-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1473,7 +1460,7 @@
    "storage": 1024,
    "price": 117999,
    "url": "https://gadedly.com/products/iphone-18-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1499,7 +1486,7 @@
    "storage": 2048,
    "price": 135999,
    "url": "https://gadedly.com/products/iphone-18-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1512,7 +1499,7 @@
    "storage": null,
    "price": 82990,
    "url": "https://www.ehabgroup.com/shop/iphone-18-pro-max/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1525,7 +1512,7 @@
    "storage": null,
    "price": 78777,
    "url": "https://itoucheg.com/iphone-18-pro-max/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1538,7 +1525,7 @@
    "storage": 256,
    "price": 115990,
    "url": "https://dream2000.com/products/iphone-18-pro-max-pre-order-copy",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1551,7 +1538,7 @@
    "storage": 256,
    "price": 79990,
    "url": "https://smartkoshk.com/products/apple-iphone-18-pro-max-6-9-ltpo-super-retina-xdr-oled-120hz-apple-a20-pro-2-nm-48-mp-f-1-5-camera-ip68",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1564,7 +1551,7 @@
    "storage": 512,
    "price": 138990,
    "url": "https://dream2000.com/products/iphone-18-pro-max-pre-order-copy",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1577,7 +1564,7 @@
    "storage": 512,
    "price": 95990,
    "url": "https://smartkoshk.com/products/apple-iphone-18-pro-max-6-9-ltpo-super-retina-xdr-oled-120hz-apple-a20-pro-2-nm-48-mp-f-1-5-camera-ip68",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1590,7 +1577,7 @@
    "storage": 256,
    "price": 120750,
    "url": "https://elhashimstore.com/product/apple-iphone-18-pro-max-12gb-ram-256gb-storage-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1603,7 +1590,7 @@
    "storage": 256,
    "price": 81999,
    "url": "https://gadedly.com/products/iphone-18-pro-max-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1616,7 +1603,7 @@
    "storage": 256,
    "price": 94999,
    "url": "https://ennap.com/products/apple-iphone-18-pro-max-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1642,7 +1629,7 @@
    "storage": 512,
    "price": 99999,
    "url": "https://gadedly.com/products/iphone-18-pro-max-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1655,7 +1642,7 @@
    "storage": 512,
    "price": 114999,
    "url": "https://ennap.com/products/apple-iphone-18-pro-max-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1681,7 +1668,7 @@
    "storage": 1024,
    "price": 125999,
    "url": "https://gadedly.com/products/iphone-18-pro-max-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1707,7 +1694,7 @@
    "storage": 2048,
    "price": 149999,
    "url": "https://gadedly.com/products/iphone-18-pro-max-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1733,7 +1720,7 @@
    "storage": 256,
    "price": 111000,
    "url": "https://elavocatomobile.net/product/apple-iphone-18-pro-max-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1746,7 +1733,7 @@
    "storage": 256,
    "price": 107500,
    "url": "https://miamicenters.com/product/iphone-18-pro-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1759,7 +1746,7 @@
    "storage": 256,
    "price": 117300,
    "url": "https://miamicenters.com/product/iphone-18-pro-256gb-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1772,7 +1759,7 @@
    "storage": null,
    "price": 107000,
    "url": "https://elavocatomobile.net/product/apple-iphone-18-pro-sim-esim-egypt/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1785,7 +1772,7 @@
    "storage": 256,
    "price": 115500,
    "url": "https://miamicenters.com/product/iphone-18-promax-256gb-burgundy/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1798,7 +1785,7 @@
    "storage": 256,
    "price": 82000,
    "url": "https://miamicenters.com/product/iphone-air-256gb-light-gold/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1811,7 +1798,7 @@
    "storage": 256,
    "price": 82000,
    "url": "https://miamicenters.com/product/iphone-air-256gb-space-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1824,7 +1811,7 @@
    "storage": 256,
    "price": 70999,
    "url": "https://gadedly.com/products/apple-iphone-air-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1837,7 +1824,7 @@
    "storage": 256,
    "price": 54999,
    "url": "https://ennap.com/products/apple-iphone-air-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1850,7 +1837,7 @@
    "storage": 512,
    "price": 59999,
    "url": "https://ennap.com/products/apple-iphone-air-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1863,7 +1850,7 @@
    "storage": 256,
    "price": 82000,
    "url": "https://miamicenters.com/product/iphone-air-256gb-cloud-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1876,7 +1863,7 @@
    "storage": 256,
    "price": 82000,
    "url": "https://miamicenters.com/product/iphone-air-256gb-sky-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1889,7 +1876,7 @@
    "storage": 256,
    "price": 129999,
    "url": "https://gadedly.com/products/apple-iphone-duo-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1915,7 +1902,7 @@
    "storage": 512,
    "price": 143999,
    "url": "https://gadedly.com/products/apple-iphone-duo-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1941,7 +1928,7 @@
    "storage": 1024,
    "price": 259999,
    "url": "https://gadedly.com/products/apple-iphone-duo-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1967,7 +1954,7 @@
    "storage": 256,
    "price": 185000,
    "url": "https://elavocatomobile.net/product/pple-iphone-duo-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1980,7 +1967,7 @@
    "storage": 256,
    "price": 129999,
    "url": "https://ennap.com/products/apple-iphone-duo-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -1993,7 +1980,7 @@
    "storage": 512,
    "price": 159999,
    "url": "https://ennap.com/products/apple-iphone-duo-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2032,7 +2019,7 @@
    "storage": 256,
    "price": 17499,
    "url": "https://elavocatomobile.net/product/iphone-xs-max-256gb-refurbished/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "used"
   },
   {
@@ -2084,7 +2071,7 @@
    "storage": null,
    "price": 2999,
    "url": "https://elavocatomobile.net/product/hollyland-lark-a1-wireless-microphone/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2110,7 +2097,7 @@
    "storage": 64,
    "price": 8399,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07-64gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2123,7 +2110,7 @@
    "storage": 64,
    "price": 8399,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07-64gb-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2136,7 +2123,7 @@
    "storage": 64,
    "price": 9999,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a07-4gb-ram-64-gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2149,7 +2136,7 @@
    "storage": 128,
    "price": 12990,
    "url": "https://dream2000.com/products/galaxy-a07",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2162,7 +2149,7 @@
    "storage": 128,
    "price": 11700,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07-128-6gb-black-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2175,7 +2162,7 @@
    "storage": 128,
    "price": 11700,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07-128-6gb-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2188,7 +2175,7 @@
    "storage": 128,
    "price": 9799,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07-128-4gb-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2201,7 +2188,7 @@
    "storage": 128,
    "price": 9799,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07-128-4gb-black-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2214,7 +2201,7 @@
    "storage": 128,
    "price": 12705,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a07-6gb-ram-128gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2227,7 +2214,7 @@
    "storage": 128,
    "price": 12170,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a07-4gb-ram-128gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2240,7 +2227,7 @@
    "storage": 128,
    "price": 11700,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a07-light-violet-128gb-sm-a075flvhegy/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2266,7 +2253,7 @@
    "storage": 256,
    "price": 14990,
    "url": "https://dream2000.com/products/galaxy-a07",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2279,7 +2266,7 @@
    "storage": 256,
    "price": 11999,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07-256-8gb-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2292,7 +2279,7 @@
    "storage": 256,
    "price": 11999,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2305,7 +2292,7 @@
    "storage": 256,
    "price": 14500,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a07-8gb-ram-256gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2331,7 +2318,7 @@
    "storage": 128,
    "price": 11900,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a07-6gb-128gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2344,7 +2331,7 @@
    "storage": 128,
    "price": 11000,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a07-128gbblack/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2383,7 +2370,7 @@
    "storage": 64,
    "price": 9350,
    "url": "https://elavocatomobile.net/product/galaxy-a07-64blackbestpriceinegypt/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2396,7 +2383,7 @@
    "storage": 64,
    "price": 8399,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07-64-4gb-light-violet-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2409,7 +2396,7 @@
    "storage": 128,
    "price": 11700,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07-128-6gb-light-violet-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2422,7 +2409,7 @@
    "storage": 128,
    "price": 9799,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07-128-4gb-light-violet-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2435,7 +2422,7 @@
    "storage": 256,
    "price": 11999,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07-256gb-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2448,7 +2435,7 @@
    "storage": 64,
    "price": 8900,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a07s-64gb-4gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2461,7 +2448,7 @@
    "storage": 64,
    "price": 9270,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a07s-light-violet-64gb-sm-a077flvdegy/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2474,7 +2461,7 @@
    "storage": 64,
    "price": 9270,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07s-64-4gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2487,7 +2474,7 @@
    "storage": 64,
    "price": 9270,
    "url": "https://miamicenters.com/product/samsung-galaxy-a07s-64-4gb-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2513,7 +2500,7 @@
    "storage": 64,
    "price": 9990,
    "url": "https://dream2000.com/products/samsung-galaxy-a08-4gb-ram-128gb",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2526,7 +2513,7 @@
    "storage": 64,
    "price": 10100,
    "url": "https://miamicenters.com/product/samsung-galaxy-a08-64-4gb-dark-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2539,7 +2526,7 @@
    "storage": 64,
    "price": 10100,
    "url": "https://miamicenters.com/product/samsung-galaxy-a08-64-4gb-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2552,7 +2539,7 @@
    "storage": 64,
    "price": 10100,
    "url": "https://miamicenters.com/product/samsung-galaxy-a08-64-4gb-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2565,7 +2552,7 @@
    "storage": 128,
    "price": 11990,
    "url": "https://dream2000.com/products/samsung-galaxy-a08-4gb-ram-128gb",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2578,7 +2565,7 @@
    "storage": 128,
    "price": 13990,
    "url": "https://dream2000.com/products/samsung-galaxy-a08-4gb-ram-128gb",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2591,7 +2578,7 @@
    "storage": 128,
    "price": 14400,
    "url": "https://miamicenters.com/product/samsung-galaxy-a08-128-6gb-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2604,7 +2591,7 @@
    "storage": 128,
    "price": 14400,
    "url": "https://miamicenters.com/product/samsung-galaxy-a08-128-6gb-dark-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2617,7 +2604,7 @@
    "storage": 128,
    "price": 14400,
    "url": "https://miamicenters.com/product/samsung-galaxy-a08-128-6gb-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2630,7 +2617,7 @@
    "storage": 128,
    "price": 12300,
    "url": "https://miamicenters.com/product/samsung-galaxy-a08-128-4gb-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2643,7 +2630,7 @@
    "storage": 128,
    "price": 12300,
    "url": "https://miamicenters.com/product/samsung-galaxy-a08-128-4gb-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2656,7 +2643,7 @@
    "storage": 128,
    "price": 12300,
    "url": "https://miamicenters.com/product/samsung-galaxy-a08-128-4gb-dark-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2669,7 +2656,7 @@
    "storage": 128,
    "price": 14760,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a08-dark-blue-128gb-sm-a085fdbhegy/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2708,7 +2695,7 @@
    "storage": 128,
    "price": 12200,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a08-6gb-128gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2734,7 +2721,7 @@
    "storage": 64,
    "price": 9350,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a08-4gb-64gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2760,7 +2747,7 @@
    "storage": 128,
    "price": 12990,
    "url": "https://dream2000.com/products/galaxy-a16-2-html",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2786,7 +2773,7 @@
    "storage": 128,
    "price": 14222,
    "url": "https://miamicenters.com/product/samsung-galaxy-a17-128-6gb-black-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2799,7 +2786,7 @@
    "storage": 128,
    "price": 14222,
    "url": "https://miamicenters.com/product/samsung-galaxy-a17-128-6gb-light-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2812,7 +2799,7 @@
    "storage": 128,
    "price": 11420,
    "url": "https://miamicenters.com/product/samsung-galaxy-a17-128-4gb-black-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2825,7 +2812,7 @@
    "storage": 128,
    "price": 11420,
    "url": "https://miamicenters.com/product/samsung-galaxy-a17-128/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2838,7 +2825,7 @@
    "storage": 128,
    "price": 13545,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a17-4gb-ram-128gb-light-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2851,7 +2838,7 @@
    "storage": 256,
    "price": 19490,
    "url": "https://dream2000.com/products/galaxy-a17",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2864,7 +2851,7 @@
    "storage": 128,
    "price": 14500,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a17-128gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2877,7 +2864,7 @@
    "storage": 128,
    "price": 14500,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a17-128gb-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2903,7 +2890,7 @@
    "storage": 256,
    "price": 16400,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a17-4g-8gb-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2916,7 +2903,7 @@
    "storage": 256,
    "price": 16400,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a17-256gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2942,7 +2929,7 @@
    "storage": 128,
    "price": 15225,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a17-5g-6gb-ram-128gb-storage-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2968,7 +2955,7 @@
    "storage": 256,
    "price": 23850,
    "url": "https://miamicenters.com/product/samsung-galaxy-a17-5g-256-8gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2981,7 +2968,7 @@
    "storage": 256,
    "price": 23850,
    "url": "https://miamicenters.com/product/galaxy-a17-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -2994,7 +2981,7 @@
    "storage": 256,
    "price": 18270,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a17-dual-sim-5g-256gb-8gb-ram-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3007,7 +2994,7 @@
    "storage": 256,
    "price": 18000,
    "url": "https://elavocatomobile.net/product/amsung-galaxy-a17-5g-8gb-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3020,7 +3007,7 @@
    "storage": 256,
    "price": 23850,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzagmea/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3085,7 +3072,7 @@
    "storage": 128,
    "price": 13770,
    "url": "https://dream2000.com/products/samsung-galaxy-a18",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3098,7 +3085,7 @@
    "storage": 128,
    "price": 16160,
    "url": "https://dream2000.com/products/samsung-galaxy-a18",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3111,7 +3098,7 @@
    "storage": 128,
    "price": 16400,
    "url": "https://miamicenters.com/product/samsung-galaxy-a18-128-6gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3124,7 +3111,7 @@
    "storage": 128,
    "price": 14200,
    "url": "https://miamicenters.com/product/samsung-galaxy-a18-128-4gb-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3137,7 +3124,7 @@
    "storage": 128,
    "price": 14200,
    "url": "https://miamicenters.com/product/samsung-galaxy-a18-128-4gb-light-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3150,7 +3137,7 @@
    "storage": 128,
    "price": 14240,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a18-light-blue-128gb-sm-a185glbkegy/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3176,7 +3163,7 @@
    "storage": 256,
    "price": 21990,
    "url": "https://dream2000.com/products/samsung-galaxy-a18",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3189,7 +3176,7 @@
    "storage": 256,
    "price": 22650,
    "url": "https://miamicenters.com/product/samsung-galaxy-a18-256-8gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3202,7 +3189,7 @@
    "storage": 256,
    "price": 22650,
    "url": "https://miamicenters.com/product/samsung-galaxy-a18-256-8gb-light-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3215,7 +3202,7 @@
    "storage": 128,
    "price": 14595,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a18-dual-sim-128gb-6gb-ram-4g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3228,7 +3215,7 @@
    "storage": 128,
    "price": 13335,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a18-dual-sim-128gb-4gb-ram-4g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3254,7 +3241,7 @@
    "storage": 256,
    "price": 19400,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a18-dual-sim-256gb-8gb-ram-4g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3280,7 +3267,7 @@
    "storage": 128,
    "price": 12650,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a18-4gb-128gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3293,7 +3280,7 @@
    "storage": 128,
    "price": 15990,
    "url": "https://miamicenters.com/product/samsung-galaxy-a26-5g-128-6gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3306,7 +3293,7 @@
    "storage": 128,
    "price": 16000,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a26-5g-6gb-ram-128gb-storage-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3332,7 +3319,7 @@
    "storage": 256,
    "price": 18999,
    "url": "https://miamicenters.com/product/samsung-galaxy-a26-5g-256-8gb-black-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3345,7 +3332,7 @@
    "storage": 256,
    "price": 20265,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a26-5g-8gb-ram-256gb-storage-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3358,7 +3345,7 @@
    "storage": 256,
    "price": 20140,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a26-5g-white-256gb-sm-a266bzwjmea/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3384,7 +3371,7 @@
    "storage": 256,
    "price": 18999,
    "url": "https://miamicenters.com/product/samsung-galaxy-a26/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3397,7 +3384,7 @@
    "storage": 128,
    "price": 21770,
    "url": "https://dream2000.com/products/samsung-galaxy-a27",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3410,7 +3397,7 @@
    "storage": 256,
    "price": 25770,
    "url": "https://dream2000.com/products/samsung-galaxy-a27",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3423,7 +3410,7 @@
    "storage": 128,
    "price": 22400,
    "url": "https://miamicenters.com/product/samsung-galaxy-a27-5g-128-8gb-black-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3436,7 +3423,7 @@
    "storage": 128,
    "price": 22400,
    "url": "https://miamicenters.com/product/samsung-galaxy-a27-5g-128-8gb-pink-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3449,7 +3436,7 @@
    "storage": 128,
    "price": 18250,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a27-dual-sim-128gb-8gb-ram-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3462,7 +3449,7 @@
    "storage": 128,
    "price": 17850,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a27-5g-8-128/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3488,7 +3475,7 @@
    "storage": 256,
    "price": 26250,
    "url": "https://miamicenters.com/product/samsung-galaxy-a27-5g-256-8gb-pink/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3501,7 +3488,7 @@
    "storage": 256,
    "price": 26250,
    "url": "https://miamicenters.com/product/samsung-galaxy-a27-5g-256-8gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3514,7 +3501,7 @@
    "storage": 256,
    "price": 23625,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a27-dual-sim-256gb-8gb-ram-5g-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3527,7 +3514,7 @@
    "storage": 256,
    "price": 21000,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a27-5g-8gb-256gb-super-amoled-120hz-best-price-in-egypt/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3540,7 +3527,7 @@
    "storage": 256,
    "price": 26800,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3579,7 +3566,7 @@
    "storage": 256,
    "price": 22100,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a36-5g-8gb-ram-256gb-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3605,7 +3592,7 @@
    "storage": 256,
    "price": 20750,
    "url": "https://miamicenters.com/product/samsung-galaxy-a36-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3618,7 +3605,7 @@
    "storage": 256,
    "price": 20750,
    "url": "https://miamicenters.com/product/samsung-galaxy-a36-3/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3631,7 +3618,7 @@
    "storage": 256,
    "price": 29990,
    "url": "https://dream2000.com/products/samsung-galaxy-a37-5g-8gb-ram-256gb",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3644,7 +3631,7 @@
    "storage": 256,
    "price": 32990,
    "url": "https://dream2000.com/products/samsung-galaxy-a37-5g-8gb-ram-256gb",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3657,7 +3644,7 @@
    "storage": 256,
    "price": 25410,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a37-dual-sim-256gb-8gb-ram-5g-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3670,7 +3657,7 @@
    "storage": 256,
    "price": 28100,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a37-dual-sim-256gb-12gb-ram-5g-charcoal/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3683,7 +3670,7 @@
    "storage": 256,
    "price": 26000,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a37-5g-12gb-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3696,7 +3683,7 @@
    "storage": 256,
    "price": 35815,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g-awesome-white-256gb-sm-a376bzwwmea/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3722,7 +3709,7 @@
    "storage": 256,
    "price": 23200,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a37-5g-8gb-ram-256gb-storage-super-amoled-120hz-50mp-camera-5000mah-12-month-local-warranty/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3735,7 +3722,7 @@
    "storage": 256,
    "price": 35815,
    "url": "https://miamicenters.com/product/samsung-galaxy-a37-5/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3748,7 +3735,7 @@
    "storage": 256,
    "price": 30950,
    "url": "https://miamicenters.com/product/samsung-galaxy-a37-4/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3761,7 +3748,7 @@
    "storage": 256,
    "price": 30950,
    "url": "https://miamicenters.com/product/samsung-galaxy-a37-3/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3774,7 +3761,7 @@
    "storage": 256,
    "price": 35815,
    "url": "https://miamicenters.com/product/samsung-galaxy-a37-5g-256-12gb-awesome-graygreen/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3787,7 +3774,7 @@
    "storage": 256,
    "price": 26600,
    "url": "https://miamicenters.com/product/samsung-galaxy-a56-5g-256-8gb-graphite/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3800,7 +3787,7 @@
    "storage": 256,
    "price": 30100,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a56-5g-12gb-ram-256gb-dark-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3813,7 +3800,7 @@
    "storage": 256,
    "price": 26100,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a56-5g-8gb-ram-256gb-dark-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3826,7 +3813,7 @@
    "storage": 256,
    "price": 26100,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a56-5g-8gb-ram-256gb-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3852,7 +3839,7 @@
    "storage": 256,
    "price": 26600,
    "url": "https://miamicenters.com/product/samsung-galaxy-a56/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3865,7 +3852,7 @@
    "storage": 256,
    "price": 26600,
    "url": "https://miamicenters.com/product/samsung-galaxy-a56-5g-256-8gb-lightgray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3878,7 +3865,7 @@
    "storage": 256,
    "price": 26100,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a56-5g-8gb-ram-256gb-olive/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3891,7 +3878,7 @@
    "storage": 256,
    "price": 34440,
    "url": "https://dream2000.com/products/galaxy-a57-5g-awesome-icyblue",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3904,7 +3891,7 @@
    "storage": 256,
    "price": 36990,
    "url": "https://dream2000.com/products/galaxy-a57-5g-awesome-icyblue",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3917,7 +3904,7 @@
    "storage": 256,
    "price": 32970,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a57-dual-sim-256gb-12gb-ram-5g-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3930,7 +3917,7 @@
    "storage": 256,
    "price": 32500,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a57-dual-sim-256gb-8gb-ram-5g-awesome-navy/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3956,7 +3943,7 @@
    "storage": 512,
    "price": 40990,
    "url": "https://dream2000.com/products/galaxy-a57-5g-awesome-icyblue",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3969,7 +3956,7 @@
    "storage": 512,
    "price": 41690,
    "url": "https://elhashimstore.com/product/samsung-galaxy-a57-5g-12gb-ram-512gb-storage-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -3982,7 +3969,7 @@
    "storage": 512,
    "price": 48360,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-512gb-sm-a576blbwmea/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4008,7 +3995,7 @@
    "storage": 256,
    "price": 38900,
    "url": "https://miamicenters.com/product/samsung-galaxy-a57-5g-256-12gb-navy-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4021,7 +4008,7 @@
    "storage": 256,
    "price": 38900,
    "url": "https://miamicenters.com/product/samsung-galaxy-a57-5g-256-12gb-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4034,7 +4021,7 @@
    "storage": 256,
    "price": 34950,
    "url": "https://miamicenters.com/product/samsung-galaxy-a57-5g-256-8gb-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4047,7 +4034,7 @@
    "storage": 256,
    "price": 34950,
    "url": "https://miamicenters.com/product/samsung-galaxy-a57-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4060,7 +4047,7 @@
    "storage": 256,
    "price": 34950,
    "url": "https://miamicenters.com/product/samsung-galaxy-a57-5g-256-8gb-ice-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4073,7 +4060,7 @@
    "storage": 256,
    "price": 38900,
    "url": "https://miamicenters.com/product/samsung-galaxy-a57-5g-256-12gb-ice-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4086,7 +4073,7 @@
    "storage": 256,
    "price": 34950,
    "url": "https://miamicenters.com/product/samsung-galaxy-a57-5g-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4099,7 +4086,7 @@
    "storage": 512,
    "price": 40500,
    "url": "https://miamicenters.com/product/samsung-galaxy-a57-5g-512-12gb-lilac-awesome/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4112,7 +4099,7 @@
    "storage": 256,
    "price": 32000,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a57-5g-12gb-256gb-egypt/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4125,7 +4112,7 @@
    "storage": 256,
    "price": 30000,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-a57-5g-8gb-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4138,7 +4125,7 @@
    "storage": null,
    "price": 85225,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-s25-ultra/buy/?modelCode=SM-S938BZBPMEA",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4151,7 +4138,7 @@
    "storage": 256,
    "price": 64260,
    "url": "https://elhashimstore.com/product/samsung-galaxy-s25-ultra-12gb-ram-256gb-titanium-silver-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4164,7 +4151,7 @@
    "storage": 512,
    "price": 76600,
    "url": "https://dream2000.com/products/galaxy-s25-ultra",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4177,7 +4164,7 @@
    "storage": 512,
    "price": 76500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s25-ultra-512-12gb-titanium-silverblue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4190,7 +4177,7 @@
    "storage": null,
    "price": 44999,
    "url": "https://gadedly.com/products/samsung-galaxy-s25-ultra-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4242,7 +4229,7 @@
    "storage": 256,
    "price": 42990,
    "url": "https://dream2000.com/products/galaxy-s25-fe",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4255,7 +4242,7 @@
    "storage": 512,
    "price": 48400,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s25-fe-white-512gb-sm-s731bzwwmea/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4281,7 +4268,7 @@
    "storage": 256,
    "price": 42500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s25fe-256-8gb-white-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4294,7 +4281,7 @@
    "storage": 256,
    "price": 42500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s25fe-256-8gb-navy-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4307,7 +4294,7 @@
    "storage": 256,
    "price": 42500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s25fe-256-8gb-ice-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4320,7 +4307,7 @@
    "storage": 512,
    "price": 45500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s25fe-512-8gb-ice-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4346,7 +4333,7 @@
    "storage": 256,
    "price": 42500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s25fe-256-8gb-jetblack-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4359,7 +4346,7 @@
    "storage": 512,
    "price": 45500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s25fe-512-8gb-jetblack-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4372,7 +4359,7 @@
    "storage": null,
    "price": 57700,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/?modelCode=SM-S942BZWOMEA",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4385,7 +4372,7 @@
    "storage": 256,
    "price": 55999,
    "url": "https://dream2000.com/products/galaxy-s26",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4398,7 +4385,7 @@
    "storage": 256,
    "price": 53400,
    "url": "https://elhashimstore.com/product/samsung-galaxy-s26-dual-sim-256gb-12gb-ram-5g-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4424,7 +4411,7 @@
    "storage": null,
    "price": 79300,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948BZVIMEA",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4437,7 +4424,7 @@
    "storage": 256,
    "price": 76666,
    "url": "https://dream2000.com/products/galaxy-s26-ultra",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4450,7 +4437,7 @@
    "storage": 256,
    "price": 78500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-256-12gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4463,7 +4450,7 @@
    "storage": 256,
    "price": 52999,
    "url": "https://gadedly.com/products/samsung-galaxy-s26-ultra",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4489,7 +4476,7 @@
    "storage": 512,
    "price": 88888,
    "url": "https://dream2000.com/products/galaxy-s26-ultra",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4502,7 +4489,7 @@
    "storage": 512,
    "price": 89900,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-512-12gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4515,7 +4502,7 @@
    "storage": 512,
    "price": 63999,
    "url": "https://gadedly.com/products/samsung-galaxy-s26-ultra",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4528,7 +4515,7 @@
    "storage": 1024,
    "price": 75999,
    "url": "https://gadedly.com/products/samsung-galaxy-s26-ultra",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4541,7 +4528,7 @@
    "storage": null,
    "price": 104900,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-1t-16gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4554,7 +4541,7 @@
    "storage": null,
    "price": 104900,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-1t-16gb-cobalt-violet/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4567,7 +4554,7 @@
    "storage": 256,
    "price": 68990,
    "url": "https://smartkoshk.com/products/samsung-galaxy-s26-ultra-6-9-dynamic-ltpo-amoled-2x-120hz-snapdragon-8-elite-gen-5-3-nm-200-mp-f-1-4-camera-ip68",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4580,7 +4567,7 @@
    "storage": 512,
    "price": 76990,
    "url": "https://smartkoshk.com/products/samsung-galaxy-s26-ultra-6-9-dynamic-ltpo-amoled-2x-120hz-snapdragon-8-elite-gen-5-3-nm-200-mp-f-1-4-camera-ip68",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4593,7 +4580,7 @@
    "storage": null,
    "price": 54999,
    "url": "https://ennap.com/products/samsung-galaxy-s26-ultra-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4606,7 +4593,7 @@
    "storage": null,
    "price": 79999,
    "url": "https://ennap.com/products/samsung-galaxy-s26-ultra-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4619,7 +4606,7 @@
    "storage": 256,
    "price": 71510,
    "url": "https://elhashimstore.com/product/samsung-galaxy-s26-ultra-dual-sim-256gb-12gb-ram-5g-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4645,7 +4632,7 @@
    "storage": 512,
    "price": 80500,
    "url": "https://elhashimstore.com/product/samsung-galaxy-s26-ultra-dual-sim-512gb-12gb-ram-5g-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4671,7 +4658,7 @@
    "storage": 256,
    "price": 68500,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-s26-ultra-12gb-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4684,7 +4671,7 @@
    "storage": 256,
    "price": 78500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-256-12gb-cobalt-violet/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4697,7 +4684,7 @@
    "storage": 512,
    "price": 89900,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-512-12gb-cobalt-violet/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4710,7 +4697,7 @@
    "storage": 256,
    "price": 78500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-256-12gb-sky-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4723,7 +4710,7 @@
    "storage": 512,
    "price": 89900,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-ultra-512-12gb-sky-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4736,7 +4723,7 @@
    "storage": null,
    "price": 67800,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/?modelCode=SM-S947BZVIMEA",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4749,7 +4736,7 @@
    "storage": 256,
    "price": 55990,
    "url": "https://smartkoshk.com/products/samsung-galaxy-s26-6-7-dynamic-ltpo-amoled-2x-120hz-snapdragon-8-elite-gen-5-3-nm-50mp-f-1-8-camera-ip68",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4775,7 +4762,7 @@
    "storage": 256,
    "price": 64900,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-plus-256-12gb-cobalt-violet/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4788,7 +4775,7 @@
    "storage": 256,
    "price": 64900,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-plus-256-12gb-sky-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4801,7 +4788,7 @@
    "storage": 256,
    "price": 45500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-fe-256-8gb-graphite/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4814,7 +4801,7 @@
    "storage": 256,
    "price": 45950,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blggegy/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4827,7 +4814,7 @@
    "storage": 256,
    "price": 44444,
    "url": "https://dream2000.com/products/samsung-galaxy-s26-fe-dual-sim-256gb-8gb-ram-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4853,7 +4840,7 @@
    "storage": 512,
    "price": 53333,
    "url": "https://dream2000.com/products/samsung-galaxy-s26-fe-dual-sim-256gb-8gb-ram-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4879,7 +4866,7 @@
    "storage": 256,
    "price": 42520,
    "url": "https://elhashimstore.com/product/samsung-galaxy-s26-fe-dual-sim-256gb-8gb-ram-5g-pistachio/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4892,7 +4879,7 @@
    "storage": 256,
    "price": 45500,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-fe-256-8gb-pistachio/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4905,7 +4892,7 @@
    "storage": 256,
    "price": 56900,
    "url": "https://miamicenters.com/product/samsung-galaxy-s26-256-12gb-sky-blue-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4918,7 +4905,7 @@
    "storage": 128,
    "price": 16843,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-a11-5g-128-6gb-gray-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4931,7 +4918,7 @@
    "storage": 256,
    "price": 21945,
    "url": "https://elhashimstore.com/product/samsung-galaxy-tab-a11-5g-8gb-ram-256gb-storage/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4944,7 +4931,7 @@
    "storage": 256,
    "price": 23000,
    "url": "https://elavocatomobile.net/product/samsung-galaxy-tab-a11-5g-8gb-ram-256gb-silver-local-warranty/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4957,7 +4944,7 @@
    "storage": 256,
    "price": 41084,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s10-5g-256-12gb-platinum-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4970,7 +4957,7 @@
    "storage": 128,
    "price": 22115,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s10-lite-5g-128-6gb-gray-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4983,7 +4970,7 @@
    "storage": 256,
    "price": 26406,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s10-lite-5g-256-8gb-silver-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -4996,7 +4983,7 @@
    "storage": 128,
    "price": 31249,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s10-fe-5g-128-8gb-silver-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5009,7 +4996,7 @@
    "storage": 256,
    "price": 37011,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s10-fe-5g-256-12gb-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5022,7 +5009,7 @@
    "storage": 128,
    "price": 38483,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s10-fe-5g-128-8gb-gray-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5035,7 +5022,7 @@
    "storage": 256,
    "price": 44244,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s10-fe-256-12gb-silver-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5048,7 +5035,7 @@
    "storage": 128,
    "price": 50436,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s11-5g-128-12gb-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5061,7 +5048,7 @@
    "storage": 256,
    "price": 55279,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s11-5g-256-12gb-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5074,7 +5061,7 @@
    "storage": 64,
    "price": 13538,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s6-lite-64-4gb-chiffon-pink/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5087,7 +5074,7 @@
    "storage": 256,
    "price": 45322,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s9-ultra-5g-256-12gb-beige/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5100,7 +5087,7 @@
    "storage": 256,
    "price": 38612,
    "url": "https://miamicenters.com/product/samsung-galaxy-tab-s9-5g-256-12gb-graphite-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5113,7 +5100,7 @@
    "storage": null,
    "price": 59999,
    "url": "https://gadedly.com/products/samsung-galaxy-z-flip-8-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5126,7 +5113,7 @@
    "storage": null,
    "price": 54999,
    "url": "https://ennap.com/products/samsung-galaxy-z-flip-8-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5139,7 +5126,7 @@
    "storage": null,
    "price": 67999,
    "url": "https://gadedly.com/products/samsung-galaxy-z-fold-7",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5152,7 +5139,7 @@
    "storage": null,
    "price": 89999,
    "url": "https://gadedly.com/products/samsung-galaxy-z-fold-7",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5165,7 +5152,7 @@
    "storage": 256,
    "price": 128999,
    "url": "https://miamicenters.com/product/samsung-galaxy-z-fold-8-256-12gb-lavender/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5178,7 +5165,7 @@
    "storage": 256,
    "price": 128999,
    "url": "https://miamicenters.com/product/samsung-galaxy-z-fold-8-256-12gb-cream/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5191,7 +5178,7 @@
    "storage": null,
    "price": 74999,
    "url": "https://gadedly.com/products/samsung-galaxy-z-fold-8-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5204,7 +5191,7 @@
    "storage": null,
    "price": 115999,
    "url": "https://gadedly.com/products/samsung-galaxy-z-fold-8-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5217,7 +5204,7 @@
    "storage": null,
    "price": 76499,
    "url": "https://ennap.com/products/samsung-galaxy-z-fold-8-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5243,7 +5230,7 @@
    "storage": 256,
    "price": 79990,
    "url": "https://smartkoshk.com/products/samsung-galaxy-z-fold-8-5g-7-6-foldable-dynamic-ltpo-amoled-2x-120hz-snapdragon-8-elite-gen-5-3-nm-50-mp-f-1-8-camera-ip48",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5256,7 +5243,7 @@
    "storage": null,
    "price": 92999,
    "url": "https://gadedly.com/products/samsung-galaxy-z-fold-8-ultra-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5269,7 +5256,7 @@
    "storage": null,
    "price": 127999,
    "url": "https://gadedly.com/products/samsung-galaxy-z-fold-8-ultra-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5282,7 +5269,7 @@
    "storage": null,
    "price": 85999,
    "url": "https://ennap.com/products/samsung-galaxy-z-fold-8-ultra-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5321,7 +5308,7 @@
    "storage": 256,
    "price": 94990,
    "url": "https://smartkoshk.com/products/samsung-galaxy-z-fold8-ultra-5g-3-6-5-inches-snapdragon-8-elite-gen-5-5000mah",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5334,7 +5321,7 @@
    "storage": 256,
    "price": 144999,
    "url": "https://miamicenters.com/product/samsung-galaxy-z-fold-8-ultra/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5347,7 +5334,7 @@
    "storage": null,
    "price": 128999,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-z-fold8buy/?modelCode=SM-F971BLVBEGY",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5360,7 +5347,7 @@
    "storage": 256,
    "price": 128999,
    "url": "https://elhashimstore.com/product/samsung-galaxy-z-fold8-dual-sim-256gb-12gb-ram-5g-graphite/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5373,7 +5360,7 @@
    "storage": null,
    "price": 144999,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-z-fold8-ultrabuy/?modelCode=SM-F976BZKBEGY",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5399,7 +5386,7 @@
    "storage": null,
    "price": 12290,
    "url": "https://www.ehabgroup.com/shop/samsung-a07/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5477,7 +5464,7 @@
    "storage": null,
    "price": 8590,
    "url": "https://www.ehabgroup.com/shop/samsung-a07s/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5490,7 +5477,7 @@
    "storage": null,
    "price": 9590,
    "url": "https://www.ehabgroup.com/shop/samsung-a08/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5503,7 +5490,7 @@
    "storage": 64,
    "price": 9700,
    "url": "https://elhashimstore.com/product/samsung-a08-dual-sim-64gb-4gb-ram-4g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5529,7 +5516,7 @@
    "storage": 128,
    "price": 12750,
    "url": "https://elhashimstore.com/product/samsung-a08-dual-sim-128gb-6gb-ram-4g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5542,7 +5529,7 @@
    "storage": 128,
    "price": 11150,
    "url": "https://elhashimstore.com/product/samsung-a08-dual-sim-128gb-4gb-ram-4g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5581,7 +5568,7 @@
    "storage": null,
    "price": 11990,
    "url": "https://www.ehabgroup.com/shop/samsung-a16/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5594,7 +5581,7 @@
    "storage": 128,
    "price": 11390,
    "url": "https://miamicenters.com/product/samsung-galaxy-a16-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5620,7 +5607,7 @@
    "storage": null,
    "price": 20990,
    "url": "https://www.ehabgroup.com/shop/samsung-a17-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5646,7 +5633,7 @@
    "storage": null,
    "price": 13049,
    "url": "https://www.ehabgroup.com/shop/samsung-a18/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5672,7 +5659,7 @@
    "storage": null,
    "price": 20490,
    "url": "https://www.ehabgroup.com/shop/samsung-a26-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5711,7 +5698,7 @@
    "storage": null,
    "price": 20190,
    "url": "https://www.ehabgroup.com/shop/samsung-a27-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5750,7 +5737,7 @@
    "storage": null,
    "price": 25190,
    "url": "https://www.ehabgroup.com/shop/samsung-a37-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5802,7 +5789,7 @@
    "storage": null,
    "price": 27490,
    "url": "https://www.ehabgroup.com/shop/samsung-a56-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5828,7 +5815,7 @@
    "storage": null,
    "price": 31890,
    "url": "https://www.ehabgroup.com/shop/samsung-a57-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5854,7 +5841,7 @@
    "storage": null,
    "price": 63990,
    "url": "https://www.ehabgroup.com/shop/samsung-s25-ultra-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5893,7 +5880,7 @@
    "storage": null,
    "price": 70990,
    "url": "https://www.ehabgroup.com/shop/samsung-s26-ultra/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5932,7 +5919,7 @@
    "storage": null,
    "price": 58390,
    "url": "https://www.ehabgroup.com/shop/samsung-s26-plus/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5958,7 +5945,7 @@
    "storage": null,
    "price": 41490,
    "url": "https://www.ehabgroup.com/shop/samsung-s26-fe/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5971,7 +5958,7 @@
    "storage": 32,
    "price": 7652,
    "url": "https://miamicenters.com/product/samsung-tab-a7-black-32-3gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -5997,7 +5984,7 @@
    "storage": null,
    "price": 128999,
    "url": "https://www.ehabgroup.com/shop/samsung-z-fold-8/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6010,7 +5997,7 @@
    "storage": null,
    "price": 142999,
    "url": "https://www.ehabgroup.com/shop/samsung-z-fold-8-ultra/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6023,7 +6010,7 @@
    "storage": null,
    "price": 36960,
    "url": "https://elhashimstore.com/product/xiaomi-17t-dual-sim-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6036,7 +6023,7 @@
    "storage": null,
    "price": 33999,
    "url": "https://ennap.com/products/xiaomi-17t-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6049,7 +6036,7 @@
    "storage": 256,
    "price": 38990,
    "url": "https://dream2000.com/products/xiaomi-17t-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6101,7 +6088,7 @@
    "storage": 512,
    "price": 78990,
    "url": "https://smartkoshk.com/products/xiaomi-18-pro-max-6-9-ltpo-amoled-68b-colors-2160hz-pwm-120hz-snapdragon-8-elite-extreme-gen-6-2-nm-200-mp-f-1-7-camera-ip68",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6127,7 +6114,7 @@
    "storage": 256,
    "price": 12770,
    "url": "https://dream2000.com/products/poco-c85",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6140,7 +6127,7 @@
    "storage": 256,
    "price": 12100,
    "url": "https://elhashimstore.com/product/xiaomi-poco-c85-8gb-ram-256gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6166,7 +6153,7 @@
    "storage": 256,
    "price": 12200,
    "url": "https://elavocatomobile.net/product/xiaomi-poco-c85-4g-8gb-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6179,7 +6166,7 @@
    "storage": 128,
    "price": 12799,
    "url": "https://dream2000.com/products/xiaomi-poco-c95-pro",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6192,7 +6179,7 @@
    "storage": 256,
    "price": 14999,
    "url": "https://dream2000.com/products/xiaomi-poco-c95-pro",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6205,7 +6192,7 @@
    "storage": null,
    "price": 22499,
    "url": "https://gadedly.com/products/xiaomi-poco-x7-pro-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6218,7 +6205,7 @@
    "storage": 512,
    "price": 26490,
    "url": "https://smartkoshk.com/products/xiaomi-poco-x8-pro-6-59-amoled-68b-colors-120hz-dolby-vision-dimensity-8500-ultra-4-nm-50-mp-f-1-5-camera-ip69k",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6231,7 +6218,7 @@
    "storage": null,
    "price": 26999,
    "url": "https://ennap.com/products/xiaomi-poco-x8-pro-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6244,7 +6231,7 @@
    "storage": 512,
    "price": 31990,
    "url": "https://smartkoshk.com/products/xiaomi-poco-x8-pro-max-6-83-amoled-68b-colors-120hz-dolby-vision-hdr10-dimensity-9500s-3-nm-50-mp-f-1-5-camera-ip69k",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6257,7 +6244,7 @@
    "storage": null,
    "price": 32999,
    "url": "https://ennap.com/products/xiaomi-poco-x8-pro-max-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6270,7 +6257,7 @@
    "storage": 128,
    "price": 12390,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-15-6gb-ram-128gb-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6283,7 +6270,7 @@
    "storage": 256,
    "price": 15330,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-15-8gb-ram-256gb-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6335,7 +6322,7 @@
    "storage": 128,
    "price": 11900,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-15c-6gb-ram-128gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6348,7 +6335,7 @@
    "storage": 256,
    "price": 13330,
    "url": "https://dream2000.com/products/redmi-15c",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6361,7 +6348,7 @@
    "storage": 256,
    "price": 12590,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-15c-8gb-ram-256gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6413,7 +6400,7 @@
    "storage": 256,
    "price": 12400,
    "url": "https://elavocatomobile.net/product/xiaomi-redmi-15c-4g-8gb-256gb-egypt/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6439,7 +6426,7 @@
    "storage": 256,
    "price": 14660,
    "url": "https://dream2000.com/products/xiaomi-redmi-17-4g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6452,7 +6439,7 @@
    "storage": 256,
    "price": 12990,
    "url": "https://dream2000.com/products/xiaomi-redmi-17-4g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6465,7 +6452,7 @@
    "storage": 256,
    "price": 12990,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-17-4g-6gb-ram-256gb-storage-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6478,7 +6465,7 @@
    "storage": 256,
    "price": 11990,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-17-4g-4gb-ram-256gb-storage-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6517,7 +6504,7 @@
    "storage": 256,
    "price": 15990,
    "url": "https://dream2000.com/products/redmi-17-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6530,7 +6517,7 @@
    "storage": 256,
    "price": 14440,
    "url": "https://dream2000.com/products/redmi-17-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6556,7 +6543,7 @@
    "storage": 256,
    "price": 13800,
    "url": "https://elavocatomobile.net/product/redmi-17-5g-6gb-256gb-egypt/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6595,7 +6582,7 @@
    "storage": 256,
    "price": 17120,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-note-15-4g-8gb-ram-256gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6621,7 +6608,7 @@
    "storage": 256,
    "price": 18900,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-note-15-5g-8gb-ram-256gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6647,7 +6634,7 @@
    "storage": 512,
    "price": 23990,
    "url": "https://dream2000.com/products/redmi-note-15-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6660,7 +6647,7 @@
    "storage": 512,
    "price": 20999,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-note-15-5g-12gb-ram-512gb-purple/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6686,7 +6673,7 @@
    "storage": 256,
    "price": 24600,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-note-15-pro-5g-12gb-ram-256gb-titanium/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6712,7 +6699,7 @@
    "storage": 512,
    "price": 27930,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-note-15-pro-5g-12gb-ram-512gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6739,7 +6726,7 @@
    "storage": 256,
    "price": 27400,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-note-15-pro-plus-5g-12gb-ram-256gb-brown/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6765,7 +6752,7 @@
    "storage": 512,
    "price": 30100,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-note-15-pro-plus-5g-12gb-ram-512gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6778,7 +6765,7 @@
    "storage": 256,
    "price": 16990,
    "url": "https://dream2000.com/products/xiaomi-redmi-note-17-dual-sim-4g-1",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6791,7 +6778,7 @@
    "storage": 256,
    "price": 18280,
    "url": "https://dream2000.com/products/xiaomi-redmi-note-17-dual-sim-4g-1",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6804,7 +6791,7 @@
    "storage": 256,
    "price": 17999,
    "url": "https://miamicenters.com/product/redmi-note-17-4g-8gb256gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6817,7 +6804,7 @@
    "storage": 256,
    "price": 16599,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-note-17-dual-sim-4g-256gb-6gb-ram/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6830,7 +6817,7 @@
    "storage": 256,
    "price": 17799,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-note-17-dual-sim-4g-256gb-8gb-ram/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6856,7 +6843,7 @@
    "storage": 256,
    "price": 17999,
    "url": "https://miamicenters.com/product/redmi-note-17-4g-8gb256gb-celestial-purple/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6869,7 +6856,7 @@
    "storage": 256,
    "price": 17999,
    "url": "https://miamicenters.com/product/redmi-note-17-4g-8gb256gb-sky-teal/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6882,7 +6869,7 @@
    "storage": 256,
    "price": 19290,
    "url": "https://dream2000.com/products/xiaomi-redmi-note-17-5g-8gb-ram-256gb",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6895,7 +6882,7 @@
    "storage": 256,
    "price": 19150,
    "url": "https://miamicenters.com/product/xiaomi-redmi-note-17-5g-256-8gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6921,7 +6908,7 @@
    "storage": 256,
    "price": 17500,
    "url": "https://elavocatomobile.net/product/redmi-note-17-5g-8gb-256gb-egypt/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6934,7 +6921,7 @@
    "storage": null,
    "price": 27490,
    "url": "https://dream2000.com/products/xiaomi-redmi-note-17-pro-5g-dual-sim-with-buds-8-active-band11-active-power-bank-10000-mah-22-5-lite-copy",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6947,7 +6934,7 @@
    "storage": null,
    "price": 29490,
    "url": "https://dream2000.com/products/xiaomi-redmi-note-17-pro-5g-dual-sim-with-buds-8-active-band11-active-power-bank-10000-mah-22-5-lite-copy",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6960,7 +6947,7 @@
    "storage": 256,
    "price": 28100,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-note-17-pro-dual-sim-5g-256gb-12gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6973,7 +6960,7 @@
    "storage": 256,
    "price": 25999,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-note-17-pro-dual-sim-5g-256gb-8gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -6999,7 +6986,7 @@
    "storage": 256,
    "price": 26000,
    "url": "https://elavocatomobile.net/product/xiaomi-redmi-note-17-pro-5g-12gb-ram-256gb-best-price-in-egypt-18-month-local-warranty/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7012,7 +6999,7 @@
    "storage": 256,
    "price": 35555,
    "url": "https://dream2000.com/products/xiaomi-redmi-note-17-pro-max-dual-sim-256gb-12gb-ram-5gbuds-8-active-watch-5-active-copy",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7025,7 +7012,7 @@
    "storage": 256,
    "price": 33600,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-note-17-pro-max-dual-sim-256gb-12gb-ram-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7051,7 +7038,7 @@
    "storage": 256,
    "price": 27500,
    "url": "https://miamicenters.com/product/xiaomi-redmi-note-17pro-5g-256-8gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7064,7 +7051,7 @@
    "storage": 256,
    "price": 27500,
    "url": "https://miamicenters.com/product/xiaomi-redmi-note-17pro-5g-256-8gb-sky-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7077,7 +7064,7 @@
    "storage": 64,
    "price": 8999,
    "url": "https://miamicenters.com/product/xiaomi-redmi-a7-64-3gb-black-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7103,7 +7090,7 @@
    "storage": 64,
    "price": 8490,
    "url": "https://dream2000.com/products/redmi-a7-4g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7129,7 +7116,7 @@
    "storage": 64,
    "price": 7900,
    "url": "https://elavocatomobile.net/product/xiaomi-redmi-a7-3gb-ram-64gb-storage-6-88-120hz-display/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7142,7 +7129,7 @@
    "storage": 64,
    "price": 9590,
    "url": "https://dream2000.com/products/mi-rremi-a7-pro-mist",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7155,7 +7142,7 @@
    "storage": 64,
    "price": 9799,
    "url": "https://miamicenters.com/product/xiaomi-redmi-a7-pro-64-4gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7168,7 +7155,7 @@
    "storage": 128,
    "price": 10290,
    "url": "https://dream2000.com/products/mi-rremi-a7-pro-mist",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7181,7 +7168,7 @@
    "storage": 128,
    "price": 10599,
    "url": "https://miamicenters.com/product/xiaomi-redmi-a7-pro-128-4gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7194,7 +7181,7 @@
    "storage": 128,
    "price": 9450,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-a7-pro-dual-sim-128-4gb-ram-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7246,7 +7233,7 @@
    "storage": 64,
    "price": 9799,
    "url": "https://miamicenters.com/product/xiaomi-redmi-a7-pro-64-4gb-mist-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7259,7 +7246,7 @@
    "storage": 128,
    "price": 10599,
    "url": "https://miamicenters.com/product/xiaomi-redmi-a7-pro-128-4gb-mist-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7272,7 +7259,7 @@
    "storage": 128,
    "price": 10599,
    "url": "https://miamicenters.com/product/xiaomi-redmi-a7-pro-128-4gb-palm-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7285,7 +7272,7 @@
    "storage": 128,
    "price": 10599,
    "url": "https://miamicenters.com/product/xiaomi-redmi-a7-pro-128-4gb-orange/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7298,7 +7285,7 @@
    "storage": 64,
    "price": 8999,
    "url": "https://miamicenters.com/product/xiaomi-redmi-a7-64-3gb-orchid-purple-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7311,7 +7298,7 @@
    "storage": 64,
    "price": 8999,
    "url": "https://miamicenters.com/product/xiaomi-redmi-a7-64-3gb-sky-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7324,7 +7311,7 @@
    "storage": 256,
    "price": 36490,
    "url": "https://smartkoshk.com/products/xiaomi-redmi-k100-pro-max-6-9-amoled-68b-colors-185hz-dolby-vision-snapdragon-8-elite-gen-5-3-nm-200-mp-f-1-7-camera-ip68-ip69",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7337,7 +7324,7 @@
    "storage": 256,
    "price": 18000,
    "url": "https://elavocatomobile.net/product/xiaomi-redmi-pad-2-4g-8gb-ram-256gb-11-2-5k-display-local-warranty-copy-name/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7350,7 +7337,7 @@
    "storage": 256,
    "price": 17177,
    "url": "https://elhashimstore.com/product/xiaomi-redmi-pad-se-256gb-8gb-ram-wifi-graphite-grey/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7402,7 +7389,7 @@
    "storage": null,
    "price": 8159,
    "url": "https://miamicenters.com/product/xiaomi-air-fryer-smart-pro-4l-1600w-maf-04-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7506,7 +7493,7 @@
    "storage": null,
    "price": 20999,
    "url": "https://www.ehabgroup.com/shop/oppo-reno-13f/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7519,7 +7506,7 @@
    "storage": 256,
    "price": 33450,
    "url": "https://miamicenters.com/product/oppo-reno-15/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7532,7 +7519,7 @@
    "storage": 256,
    "price": 34860,
    "url": "https://elhashimstore.com/product/oppo-reno-15-5g-12gb-ram-256gb-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7545,7 +7532,7 @@
    "storage": 512,
    "price": 39999,
    "url": "https://dream2000.com/products/oppo-reno-15-5g-with-free-gift-oppo-enco-buds-3",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7558,7 +7545,7 @@
    "storage": 512,
    "price": 39950,
    "url": "https://miamicenters.com/product/oppo-reno-15-512-12gb-aurora-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7571,7 +7558,7 @@
    "storage": 512,
    "price": 37800,
    "url": "https://elhashimstore.com/product/oppo-reno-15-5g-12gb-ram-512gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7597,7 +7584,7 @@
    "storage": 256,
    "price": 33450,
    "url": "https://miamicenters.com/product/oppo-reno-15-256-12gb-twilight-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7610,7 +7597,7 @@
    "storage": 512,
    "price": 39950,
    "url": "https://miamicenters.com/product/oppo-reno-15-512-12gb-twilight-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7623,7 +7610,7 @@
    "storage": 512,
    "price": 48719,
    "url": "https://miamicenters.com/product/oppo-reno15-pro-5g-512-12gb-aurora-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7649,7 +7636,7 @@
    "storage": 512,
    "price": 48719,
    "url": "https://miamicenters.com/product/oppo-reno15-pro-5g-512-12gb-dusk-brown/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7662,7 +7649,7 @@
    "storage": null,
    "price": 27390,
    "url": "https://www.ehabgroup.com/shop/oppo-reno-15f-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7675,7 +7662,7 @@
    "storage": 256,
    "price": 31999,
    "url": "https://dream2000.com/products/oppo-reno-15f-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7688,7 +7675,7 @@
    "storage": 256,
    "price": 33999,
    "url": "https://dream2000.com/products/oppo-reno-15f-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7701,7 +7688,7 @@
    "storage": 256,
    "price": 37950,
    "url": "https://miamicenters.com/product/oppo-reno-15f-256-12gb-aurora-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7714,7 +7701,7 @@
    "storage": 256,
    "price": 32950,
    "url": "https://miamicenters.com/product/oppo-reno-15f-256-8gb-5g-aurora-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7727,7 +7714,7 @@
    "storage": 256,
    "price": 27720,
    "url": "https://elhashimstore.com/product/oppo-reno-15f-5g-8-gb-ram-256gb-light-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7740,7 +7727,7 @@
    "storage": 256,
    "price": 30100,
    "url": "https://elhashimstore.com/product/oppo-reno-15f-5g-12gb-ram-256gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7766,7 +7753,7 @@
    "storage": 256,
    "price": 37950,
    "url": "https://miamicenters.com/product/oppo-reno-15f-256-12gb-twilight-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7779,7 +7766,7 @@
    "storage": 256,
    "price": 32950,
    "url": "https://miamicenters.com/product/oppo-reno-15f-256-8gb-5g-twillight-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7792,7 +7779,7 @@
    "storage": 256,
    "price": 40320,
    "url": "https://elhashimstore.com/product/oppo-reno-16-256gb-storage-12gb-ram-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7805,7 +7792,7 @@
    "storage": 256,
    "price": 41199,
    "url": "https://miamicenters.com/product/oppo-reno-16-256-12gb-5g-twillight-violet-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7818,7 +7805,7 @@
    "storage": 256,
    "price": 37990,
    "url": "https://smartkoshk.com/products/oppo-reno-16-pro-6-78-ltpo-amoled-1b-colors-120hz-2160hz-pwm-dimensity-9500s-3-nm-200-mp-f-1-8-camera-ip68-ip69k",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7831,7 +7818,7 @@
    "storage": null,
    "price": 59535,
    "url": "https://elhashimstore.com/product/oppo-reno-16-pro-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7844,7 +7831,7 @@
    "storage": 512,
    "price": 56999,
    "url": "https://dream2000.com/products/oppo-reno-16-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7870,7 +7857,7 @@
    "storage": 256,
    "price": 32222,
    "url": "https://dream2000.com/products/oppo-reno-16f-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7883,7 +7870,7 @@
    "storage": 256,
    "price": 36666,
    "url": "https://dream2000.com/products/oppo-reno-16f-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7896,7 +7883,7 @@
    "storage": 256,
    "price": 33710,
    "url": "https://elhashimstore.com/product/oppo-reno-16f-dual-sim-8gb-ram-256-gb-5g-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7909,7 +7896,7 @@
    "storage": 256,
    "price": 28560,
    "url": "https://elhashimstore.com/product/oppo-reno-16f-dual-sim-8gb-ram-256-gb-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7922,7 +7909,7 @@
    "storage": 256,
    "price": 39139,
    "url": "https://miamicenters.com/product/oppo-reno-16f-256-12gb-5g-pop-white-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7935,7 +7922,7 @@
    "storage": 256,
    "price": 33989,
    "url": "https://miamicenters.com/product/oppo-reno-16f-256-8gb-5g-pop-white-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7948,7 +7935,7 @@
    "storage": 256,
    "price": 39139,
    "url": "https://miamicenters.com/product/oppo-reno-16f-256-12gb-5g-twillight-violet-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -7961,7 +7948,7 @@
    "storage": 256,
    "price": 33989,
    "url": "https://miamicenters.com/product/oppo-reno-16f-256-8gb-5g-twillight-violet-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8000,7 +7987,7 @@
    "storage": 256,
    "price": 31000,
    "url": "https://elavocatomobile.net/product/oppo-reno16-f-5g-12gb-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8013,7 +8000,7 @@
    "storage": 256,
    "price": 79999,
    "url": "https://dream2000.com/products/oppo-find-x10-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8026,7 +8013,7 @@
    "storage": 256,
    "price": 79999,
    "url": "https://elhashimstore.com/product/oppo-find-x10-dual-sim-256gb-12gb-ram-5g-glacier-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8039,7 +8026,7 @@
    "storage": 512,
    "price": 99999,
    "url": "https://dream2000.com/products/oppo-find-x10-pro-max-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8052,7 +8039,7 @@
    "storage": 512,
    "price": 92000,
    "url": "https://elhashimstore.com/product/oppo-find-x10-pro-max-dual-sim-512gb-12gb-ram-5g-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8065,7 +8052,7 @@
    "storage": 512,
    "price": 101950,
    "url": "https://miamicenters.com/product/oppo-find-x10promax/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8078,7 +8065,7 @@
    "storage": 512,
    "price": 72800,
    "url": "https://miamicenters.com/product/oppo-find-x9-pro-512-16gb-titanuim-charcoal/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8091,7 +8078,7 @@
    "storage": 256,
    "price": 40490,
    "url": "https://smartkoshk.com/products/oppo-find-x9s-pro-6-32-amoled-1b-colors-144hz-3840hz-pwm-dolby-vision-dimensity-9500-3-nm-200mp-camera-ip68-ip69",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8104,7 +8091,7 @@
    "storage": 512,
    "price": 46990,
    "url": "https://smartkoshk.com/products/oppo-find-x9s-pro-6-32-amoled-1b-colors-144hz-3840hz-pwm-dolby-vision-dimensity-9500-3-nm-200mp-camera-ip68-ip69",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8117,7 +8104,7 @@
    "storage": null,
    "price": 13290,
    "url": "https://www.ehabgroup.com/shop/oppo-a6/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8130,7 +8117,7 @@
    "storage": 128,
    "price": 14150,
    "url": "https://miamicenters.com/product/oppo-a6-128-4gb-aurora-gold-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8143,7 +8130,7 @@
    "storage": 128,
    "price": 16350,
    "url": "https://miamicenters.com/product/oppo-a6-128-6gb-aurora-gold-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8169,7 +8156,7 @@
    "storage": 128,
    "price": 13999,
    "url": "https://dream2000.com/products/oppo-a6-4g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8182,7 +8169,7 @@
    "storage": 128,
    "price": 15330,
    "url": "https://elhashimstore.com/product/oppo-a6-4g-6gb-ram-128gb-gold/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8195,7 +8182,7 @@
    "storage": 128,
    "price": 13000,
    "url": "https://elhashimstore.com/product/oppo-a6-4g-6gb-ram-128gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8221,7 +8208,7 @@
    "storage": 256,
    "price": 17325,
    "url": "https://elhashimstore.com/product/oppo-a6-4g-8gb-ram-256gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8247,7 +8234,7 @@
    "storage": 256,
    "price": 21111,
    "url": "https://dream2000.com/products/oppo-a6-8gb-ram-256gb",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8260,7 +8247,7 @@
    "storage": 256,
    "price": 21350,
    "url": "https://miamicenters.com/product/oppo-a6-256-8gb-5g-aurora-gold/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8286,7 +8273,7 @@
    "storage": 256,
    "price": 21350,
    "url": "https://miamicenters.com/product/oppo-a6-256-8gb-5g-sapphire-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8299,7 +8286,7 @@
    "storage": 256,
    "price": 24100,
    "url": "https://elhashimstore.com/product/oppo-a6-pro-4g-8gb-ram-256gb-red/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8325,7 +8312,7 @@
    "storage": 256,
    "price": 20800,
    "url": "https://elavocatomobile.net/product/oppo-a6-pro-8gb-256gb-stellar-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8338,7 +8325,7 @@
    "storage": 256,
    "price": 25410,
    "url": "https://elhashimstore.com/product/oppo-a6-pro-5g-8gb-ram-256gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8364,7 +8351,7 @@
    "storage": 256,
    "price": 21835,
    "url": "https://miamicenters.com/product/oppo-a6-pro-5g-256-8gb-rosewood-red/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8377,7 +8364,7 @@
    "storage": 256,
    "price": 21835,
    "url": "https://miamicenters.com/product/oppo-a6-pro-5g-256-8gb-stellar-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8390,7 +8377,7 @@
    "storage": 256,
    "price": 18287,
    "url": "https://miamicenters.com/product/oppo-a6-pro-4g-256-8gb-rosewood-red-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8403,7 +8390,7 @@
    "storage": 256,
    "price": 18287,
    "url": "https://miamicenters.com/product/oppo-a6-pro-4g-256-8gb-stellar-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8416,7 +8403,7 @@
    "storage": 128,
    "price": 14150,
    "url": "https://miamicenters.com/product/oppo-a6-128-4gb-sapphire-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8429,7 +8416,7 @@
    "storage": 128,
    "price": 16350,
    "url": "https://miamicenters.com/product/oppo-a6-128-6gb-sapphire-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8442,7 +8429,7 @@
    "storage": 256,
    "price": 18150,
    "url": "https://miamicenters.com/product/oppo-a6-256-8gb-sapphire-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8468,7 +8455,7 @@
    "storage": 128,
    "price": 15500,
    "url": "https://elhashimstore.com/product/oppo-a6t-dual-sim-128gb-6gb-ram-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8481,7 +8468,7 @@
    "storage": 128,
    "price": 15850,
    "url": "https://elavocatomobile.net/product/oppo-a6t-5g-6gb-128gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8494,7 +8481,7 @@
    "storage": 128,
    "price": 13143,
    "url": "https://miamicenters.com/product/oppo-a6t-128gb-6gb-5g-crystal-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8507,7 +8494,7 @@
    "storage": 128,
    "price": 13143,
    "url": "https://miamicenters.com/product/oppo-a6t-128gb-6gb-5g-crystal-violeti-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8546,7 +8533,7 @@
    "storage": null,
    "price": 10190,
    "url": "https://www.ehabgroup.com/shop/oppo-a6x/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8559,7 +8546,7 @@
    "storage": 64,
    "price": 10555,
    "url": "https://dream2000.com/products/oppo-a6x",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8572,7 +8559,7 @@
    "storage": 64,
    "price": 10950,
    "url": "https://miamicenters.com/product/oppo-a6x-64-4gb-ice-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8585,7 +8572,7 @@
    "storage": 64,
    "price": 10950,
    "url": "https://miamicenters.com/product/oppo-a6x-64-4gb-plum-purple-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8598,7 +8585,7 @@
    "storage": 64,
    "price": 9999,
    "url": "https://elhashimstore.com/product/oppo-a6x-4gb-ram-64gb-purple/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8611,7 +8598,7 @@
    "storage": 128,
    "price": 12222,
    "url": "https://dream2000.com/products/oppo-a6x",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8624,7 +8611,7 @@
    "storage": 128,
    "price": 12450,
    "url": "https://miamicenters.com/product/oppo-a6x-128-4gb-plum-purple-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8637,7 +8624,7 @@
    "storage": 128,
    "price": 12450,
    "url": "https://miamicenters.com/product/oppo-a6x-128-4gb-ice-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8650,7 +8637,7 @@
    "storage": 128,
    "price": 11999,
    "url": "https://elhashimstore.com/product/oppo-a6x-4gb-ram-128gb-purple/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8702,7 +8689,7 @@
    "storage": null,
    "price": 28490,
    "url": "https://www.ehabgroup.com/shop/oppo-a7-pro-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8715,7 +8702,7 @@
    "storage": 128,
    "price": 24999,
    "url": "https://dream2000.com/products/oppo-a7-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8728,7 +8715,7 @@
    "storage": 128,
    "price": 23790,
    "url": "https://elhashimstore.com/product/oppo-a7-pro-dual-sim-5g-128gb-6gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8754,7 +8741,7 @@
    "storage": 256,
    "price": 26999,
    "url": "https://dream2000.com/products/oppo-a7-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8767,7 +8754,7 @@
    "storage": 256,
    "price": 29999,
    "url": "https://dream2000.com/products/oppo-a7-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8780,7 +8767,7 @@
    "storage": 256,
    "price": 25699,
    "url": "https://elhashimstore.com/product/oppo-a7-pro-dual-sim-5g-256gb-6gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8806,7 +8793,7 @@
    "storage": 256,
    "price": 26950,
    "url": "https://miamicenters.com/product/oppo-a7-pro-5g-256-6gb-shiny-titanium/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8819,7 +8806,7 @@
    "storage": 256,
    "price": 29950,
    "url": "https://miamicenters.com/product/oppo-a7-pro-5g-256-8gb-surfing-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8832,7 +8819,7 @@
    "storage": null,
    "price": 2888,
    "url": "https://elhashimstore.com/product/oppo-enco-air4-earphones-white-copy/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8845,7 +8832,7 @@
    "storage": null,
    "price": 2888,
    "url": "https://elhashimstore.com/product/oppo-enco-air4-earphones-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8858,7 +8845,7 @@
    "storage": null,
    "price": 29990,
    "url": "https://dream2000.com/products/realme-15-pro-5g-12gb-ram-256gb-flowing-silver",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8871,7 +8858,7 @@
    "storage": 256,
    "price": 28600,
    "url": "https://elhashimstore.com/product/realme-15-pro-5g-12gb-ram-256gb-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8897,7 +8884,7 @@
    "storage": 256,
    "price": 20700,
    "url": "https://elhashimstore.com/product/realme-15t-4g-12gb-ram-256gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8910,7 +8897,7 @@
    "storage": 256,
    "price": 20270,
    "url": "https://elhashimstore.com/product/realme-15t-4g-8gb-ram-256gb-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8936,7 +8923,7 @@
    "storage": 256,
    "price": 24990,
    "url": "https://dream2000.com/products/realme-16-dual-sim-256gb-8gb-ram-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8949,7 +8936,7 @@
    "storage": 256,
    "price": 22680,
    "url": "https://elhashimstore.com/product/realme-16-dual-sim-256gb-8gb-ram5g-whaite/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8975,7 +8962,7 @@
    "storage": 256,
    "price": 29990,
    "url": "https://dream2000.com/products/realme-16-pro",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -8988,7 +8975,7 @@
    "storage": 256,
    "price": 28200,
    "url": "https://elhashimstore.com/product/realme-16-pro-12gb-ram-256gb-gold/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9014,7 +9001,7 @@
    "storage": 256,
    "price": 37485,
    "url": "https://elhashimstore.com/product/realme-16-pro-5g-12gb-ram-256gb-storage-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9040,7 +9027,7 @@
    "storage": 64,
    "price": 9050,
    "url": "https://elhashimstore.com/product/realme-note-60x-3gb-ram-64gb-black-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9053,7 +9040,7 @@
    "storage": 64,
    "price": 9050,
    "url": "https://elhashimstore.com/product/realme-note-60x-3gb-ram-64gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9079,7 +9066,7 @@
    "storage": 128,
    "price": 10400,
    "url": "https://elhashimstore.com/product/realme-note-60x-4gb-ram-128gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9092,7 +9079,7 @@
    "storage": 128,
    "price": 9990,
    "url": "https://dream2000.com/products/realme-note-70",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9105,7 +9092,7 @@
    "storage": 128,
    "price": 10290,
    "url": "https://elhashimstore.com/product/realme-note-70-4gb-ram-128gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9118,7 +9105,7 @@
    "storage": 128,
    "price": 9500,
    "url": "https://elavocatomobile.net/product/realme-note-70-4gb-128gb-egypt/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9144,7 +9131,7 @@
    "storage": 128,
    "price": 14990,
    "url": "https://dream2000.com/products/realme-c100-4g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9170,7 +9157,7 @@
    "storage": 256,
    "price": 17490,
    "url": "https://dream2000.com/products/realme-c100-4g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9183,7 +9170,7 @@
    "storage": 256,
    "price": 16300,
    "url": "https://elhashimstore.com/product/realme-c100-dual-sim-256gb-8gb-ram-4g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9235,7 +9222,7 @@
    "storage": 64,
    "price": 9499,
    "url": "https://dream2000.com/products/realme-c100i",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9248,7 +9235,7 @@
    "storage": 128,
    "price": 10790,
    "url": "https://dream2000.com/products/realme-c100i",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9261,7 +9248,7 @@
    "storage": 64,
    "price": 8999,
    "url": "https://elhashimstore.com/product/realme-c85-pro-8gb-ram-256gb-copy/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9300,7 +9287,7 @@
    "storage": 128,
    "price": 13490,
    "url": "https://dream2000.com/products/realme-c100x",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9326,7 +9313,7 @@
    "storage": 128,
    "price": 12810,
    "url": "https://elhashimstore.com/product/realme-c71-4gb-ram-128gb-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9339,7 +9326,7 @@
    "storage": 128,
    "price": 11790,
    "url": "https://elhashimstore.com/product/realme-c71-4gb-ram-128gb-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9352,7 +9339,7 @@
    "storage": 256,
    "price": 12450,
    "url": "https://elhashimstore.com/product/realme-c71-4gb-ram-256-gb-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9391,7 +9378,7 @@
    "storage": 256,
    "price": 15120,
    "url": "https://elhashimstore.com/product/realme-c75-8gb-ram-256gb-storm-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9404,7 +9391,7 @@
    "storage": 128,
    "price": 14280,
    "url": "https://elhashimstore.com/product/realme-c75-8gb-ram-128gb-storage-4g-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9430,7 +9417,7 @@
    "storage": 128,
    "price": 12180,
    "url": "https://elhashimstore.com/product/realme-c75x-6gb-ram-128gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9443,7 +9430,7 @@
    "storage": 256,
    "price": 15645,
    "url": "https://elhashimstore.com/product/realme-c75x-8gb-ram-256gb-pink/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9482,7 +9469,7 @@
    "storage": 256,
    "price": 16490,
    "url": "https://dream2000.com/products/realme-c85-kingfisher",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9508,7 +9495,7 @@
    "storage": 256,
    "price": 16700,
    "url": "https://elhashimstore.com/product/realme-c85-pro-8gb-ram-256gb-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9534,7 +9521,7 @@
    "storage": null,
    "price": 16000,
    "url": "https://elavocatomobile.net/product/realme-c85-pro-price-egypt/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9573,7 +9560,7 @@
    "storage": null,
    "price": 29890,
    "url": "https://www.ehabgroup.com/shop/honor-600/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9586,7 +9573,7 @@
    "storage": 256,
    "price": 28000,
    "url": "https://elavocatomobile.net/product/honor-600-8gb-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9599,7 +9586,7 @@
    "storage": 256,
    "price": 30990,
    "url": "https://dream2000.com/products/honor-600-dual-sim-5g-golden-earbuds-x7e-active-cover",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9612,7 +9599,7 @@
    "storage": 256,
    "price": 36660,
    "url": "https://dream2000.com/products/honor-600-dual-sim-5g-golden-earbuds-x7e-active-cover",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9625,7 +9612,7 @@
    "storage": 256,
    "price": 31650,
    "url": "https://miamicenters.com/product/honor-600-8gb256gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9638,7 +9625,7 @@
    "storage": 256,
    "price": 36650,
    "url": "https://miamicenters.com/product/honor-600-12gb256gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9651,7 +9638,7 @@
    "storage": 256,
    "price": 36850,
    "url": "https://elhashimstore.com/product/honor-600-dual-sim-256gb-12gb-ram-orange/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9664,7 +9651,7 @@
    "storage": 256,
    "price": 29610,
    "url": "https://elhashimstore.com/product/honor-600-dual-sim-256gb-8gb-ram-golden-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9690,7 +9677,7 @@
    "storage": 256,
    "price": 33500,
    "url": "https://elavocatomobile.net/product/honor-600-5g-12gb-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9703,7 +9690,7 @@
    "storage": 256,
    "price": 31650,
    "url": "https://miamicenters.com/product/honor-600-8gb256gb-golden-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9716,7 +9703,7 @@
    "storage": 256,
    "price": 36650,
    "url": "https://miamicenters.com/product/honor-600-12gb256gb-golden-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9729,7 +9716,7 @@
    "storage": 256,
    "price": 31650,
    "url": "https://miamicenters.com/product/honor-600-8gb256gb-orange/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9742,7 +9729,7 @@
    "storage": 256,
    "price": 36650,
    "url": "https://miamicenters.com/product/honor-600-12gb256gb-orange/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9768,7 +9755,7 @@
    "storage": null,
    "price": 50790,
    "url": "https://www.ehabgroup.com/shop/honor-600-pro/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9781,7 +9768,7 @@
    "storage": 512,
    "price": 50300,
    "url": "https://elhashimstore.com/product/honor-600-pro-dual-sim-512gb-12gb-ram-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9807,7 +9794,7 @@
    "storage": 512,
    "price": 53550,
    "url": "https://miamicenters.com/product/honor-600-pro-12gb51gb-orange/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9820,7 +9807,7 @@
    "storage": 512,
    "price": 53490,
    "url": "https://dream2000.com/products/honor-600-dual-sim-5g-256gb-8gb-golden-white-earbuds-x7e-active-cover-6",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9833,7 +9820,7 @@
    "storage": 128,
    "price": 19990,
    "url": "https://dream2000.com/products/honor-600-lite-velvet-free-earbuds-x7e-active-cover-metal",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9846,7 +9833,7 @@
    "storage": 256,
    "price": 22990,
    "url": "https://dream2000.com/products/honor-600-lite-velvet-free-earbuds-x7e-active-cover-metal",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9859,7 +9846,7 @@
    "storage": null,
    "price": 21849,
    "url": "https://www.ehabgroup.com/shop/honor-600-lite-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9872,7 +9859,7 @@
    "storage": 128,
    "price": 19950,
    "url": "https://miamicenters.com/product/honor-600-lite-5g-128-8gb-desert-gold-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9911,7 +9898,7 @@
    "storage": 256,
    "price": 23950,
    "url": "https://miamicenters.com/product/honor-600-lite-5g-256-8gb-sprout-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9924,7 +9911,7 @@
    "storage": 128,
    "price": 19950,
    "url": "https://miamicenters.com/product/honor-600-lite-5g-128-8gb-velvet-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9937,7 +9924,7 @@
    "storage": 256,
    "price": 23950,
    "url": "https://miamicenters.com/product/honor-600-lite-5g-256-8gb-velvet-grey/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9950,7 +9937,7 @@
    "storage": 256,
    "price": 23950,
    "url": "https://miamicenters.com/product/honor-600-lite-5g-256-8gb-velvet-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9963,7 +9950,7 @@
    "storage": 256,
    "price": 22995,
    "url": "https://elhashimstore.com/product/honor-600-lite-8-gb-ram-256gb-velvet-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9976,7 +9963,7 @@
    "storage": 64,
    "price": 7990,
    "url": "https://dream2000.com/products/honor-play20a-dual-sim-4g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -9989,7 +9976,7 @@
    "storage": 64,
    "price": 6990,
    "url": "https://dream2000.com/products/honor-choice-t10-4g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10002,7 +9989,7 @@
    "storage": 512,
    "price": 73950,
    "url": "https://miamicenters.com/product/pre-order-honor-magic-8-pro-512-12gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10015,7 +10002,7 @@
    "storage": 512,
    "price": 73950,
    "url": "https://miamicenters.com/product/pre-order-honor-magic-8-pro-512-12gb-sunrise-gold/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10028,7 +10015,7 @@
    "storage": 1024,
    "price": 89999,
    "url": "https://www.ehabgroup.com/shop/honor-magic-book-art-14-321tb-ssd-emerald-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10041,7 +10028,7 @@
    "storage": null,
    "price": 94999,
    "url": "https://ennap.com/products/honor-magic-v6-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10054,7 +10041,7 @@
    "storage": 256,
    "price": 54589,
    "url": "https://miamicenters.com/product/honor-magicpad-4-256-12gb-wifi-gray-yle-w09/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10080,7 +10067,7 @@
    "storage": 64,
    "price": 7150,
    "url": "https://miamicenters.com/product/honor-choice-t10-64-4gb-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10106,7 +10093,7 @@
    "storage": null,
    "price": 6790,
    "url": "https://www.ehabgroup.com/shop/honor-choice-t10/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10132,7 +10119,7 @@
    "storage": 256,
    "price": 25379,
    "url": "https://miamicenters.com/product/honor-pad-10-papermatte-display-256-8gb-gray-wi-fi-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10145,7 +10132,7 @@
    "storage": 256,
    "price": 23071,
    "url": "https://miamicenters.com/product/honor-pad-10-256-8gb-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10158,7 +10145,7 @@
    "storage": null,
    "price": 8290,
    "url": "https://www.ehabgroup.com/shop/honor-pad-x7-wifi/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10171,7 +10158,7 @@
    "storage": 128,
    "price": 7950,
    "url": "https://miamicenters.com/product/honor-pad-x7-128-4gb-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10184,7 +10171,7 @@
    "storage": null,
    "price": 9390,
    "url": "https://www.ehabgroup.com/shop/honor-pad-x7b-wi-fi-9-7-inch/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10197,7 +10184,7 @@
    "storage": null,
    "price": 11499,
    "url": "https://www.ehabgroup.com/shop/honor-pad-x8d-kids-wifi-edition/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10210,7 +10197,7 @@
    "storage": null,
    "price": 14666,
    "url": "https://www.ehabgroup.com/shop/honor-pad-x8d-lte/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10223,7 +10210,7 @@
    "storage": 128,
    "price": 14450,
    "url": "https://miamicenters.com/product/honor-pad-x8b-128-4gb-space-gray-lte-cellular/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10236,7 +10223,7 @@
    "storage": 128,
    "price": 13513,
    "url": "https://miamicenters.com/product/honor-pad-x8b-128-4gb-space-gray-wi-fi-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10249,7 +10236,7 @@
    "storage": 128,
    "price": 11947,
    "url": "https://miamicenters.com/product/honor-pad-x8b-128-4gb-space-gray-wi-fi-kids-edition/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10262,7 +10249,7 @@
    "storage": 128,
    "price": 16400,
    "url": "https://elavocatomobile.net/product/honor-pad-x9a-best-price-egypt/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10275,7 +10262,7 @@
    "storage": null,
    "price": 16333,
    "url": "https://www.ehabgroup.com/shop/honor-pad-x9a-lte/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10288,7 +10275,7 @@
    "storage": 128,
    "price": 14934,
    "url": "https://miamicenters.com/product/honor-pad-x9a-papermatte-display-128-8gb-gray-wi-fi/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10301,7 +10288,7 @@
    "storage": 128,
    "price": 15250,
    "url": "https://miamicenters.com/product/honor-pad-x9a-128-8gb-gray-wi-fi/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10314,7 +10301,7 @@
    "storage": 128,
    "price": 16499,
    "url": "https://miamicenters.com/product/honor-pad-x9b-max-128-6gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10340,7 +10327,7 @@
    "storage": 64,
    "price": 8100,
    "url": "https://miamicenters.com/product/honor-play-20a-64gb-4gb-light-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10353,7 +10340,7 @@
    "storage": 64,
    "price": 8100,
    "url": "https://miamicenters.com/product/honor-play-20a-64gb-4gb-midnight-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10366,7 +10353,7 @@
    "storage": 128,
    "price": 9900,
    "url": "https://miamicenters.com/product/honor-play-20a-128gb-4gb-midnight-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10379,7 +10366,7 @@
    "storage": 128,
    "price": 9900,
    "url": "https://miamicenters.com/product/honor-play-20a-128gb-4gb-light-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10392,7 +10379,7 @@
    "storage": null,
    "price": 7699,
    "url": "https://www.ehabgroup.com/shop/honor-play-20a/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10431,7 +10418,7 @@
    "storage": 64,
    "price": 8320,
    "url": "https://elhashimstore.com/product/honor-play20a-dual-sim-64gb-4gb-ram-4g-midnight-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10457,7 +10444,7 @@
    "storage": 128,
    "price": 9620,
    "url": "https://elhashimstore.com/product/honor-play20a-dual-sim-128gb-4gb-ram-4g-light-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10483,7 +10470,7 @@
    "storage": null,
    "price": 37999,
    "url": "https://ennap.com/products/honor-win-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10496,7 +10483,7 @@
    "storage": null,
    "price": 32499,
    "url": "https://ennap.com/products/honor-win-rt-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10509,7 +10496,7 @@
    "storage": 256,
    "price": 29490,
    "url": "https://smartkoshk.com/products/honor-win-rt-5g-6-83-amoled-185hz-hdr-snapdragon-8-elite-50mp-dual-camera-10000mah",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10522,7 +10509,7 @@
    "storage": 512,
    "price": 35990,
    "url": "https://smartkoshk.com/products/honor-win-rt-5g-6-83-amoled-185hz-hdr-snapdragon-8-elite-50mp-dual-camera-10000mah",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10535,7 +10522,7 @@
    "storage": 256,
    "price": 37490,
    "url": "https://smartkoshk.com/products/honor-win-rt2-5g-6-89-185hz-oled-snapdragon-8-elite-gen-5-200mp-camera-12070mah",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10548,7 +10535,7 @@
    "storage": 256,
    "price": 27990,
    "url": "https://smartkoshk.com/products/honor-win-turbo-5g-6-79-amoled-120hz-dimensity-8500-racing-edition-50mp-dual-camera-10000mah",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10613,7 +10600,7 @@
    "storage": 256,
    "price": 14000,
    "url": "https://elavocatomobile.net/product/honor-x6c-256gb-6gb-ram-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10626,7 +10613,7 @@
    "storage": null,
    "price": 10949,
    "url": "https://www.ehabgroup.com/shop/honor-x6e/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10639,7 +10626,7 @@
    "storage": 128,
    "price": 11555,
    "url": "https://dream2000.com/products/honor-x6e-4gb-ram-128gb",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10665,7 +10652,7 @@
    "storage": 128,
    "price": 11850,
    "url": "https://miamicenters.com/product/honor-x6e/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10678,7 +10665,7 @@
    "storage": null,
    "price": 15666,
    "url": "https://www.ehabgroup.com/shop/honor-x7d/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10691,7 +10678,7 @@
    "storage": 256,
    "price": 15990,
    "url": "https://dream2000.com/products/honor-x7d-meteor",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10717,7 +10704,7 @@
    "storage": 256,
    "price": 14805,
    "url": "https://elhashimstore.com/product/honor-x7d-8gb-ram-256gb-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10730,7 +10717,7 @@
    "storage": 256,
    "price": 16161,
    "url": "https://miamicenters.com/product/honor-x7d-8gb-256gb-5g-desert-gold/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10756,7 +10743,7 @@
    "storage": 256,
    "price": 17251,
    "url": "https://elhashimstore.com/product/honor-x7d-5g-8gb-ram-256gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10769,7 +10756,7 @@
    "storage": 256,
    "price": 16161,
    "url": "https://miamicenters.com/product/honor-x7d-8gb-256gb-5g-meteor-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10782,7 +10769,7 @@
    "storage": 256,
    "price": 16161,
    "url": "https://miamicenters.com/product/honor-x7d-8gb-256gb-5g-velvet-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10795,7 +10782,7 @@
    "storage": 256,
    "price": 15950,
    "url": "https://miamicenters.com/product/honor-x7d-8gb-256gb-meteor-silver-4g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10808,7 +10795,7 @@
    "storage": 128,
    "price": 13990,
    "url": "https://dream2000.com/products/honor-x7e",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10821,7 +10808,7 @@
    "storage": 128,
    "price": 14100,
    "url": "https://miamicenters.com/product/honor-x7e-128-6gb-light-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10834,7 +10821,7 @@
    "storage": 128,
    "price": 14100,
    "url": "https://miamicenters.com/product/honor-x7e-128-6gb-midnight-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10847,7 +10834,7 @@
    "storage": 256,
    "price": 15990,
    "url": "https://dream2000.com/products/honor-x7e",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10860,7 +10847,7 @@
    "storage": 256,
    "price": 15950,
    "url": "https://miamicenters.com/product/honor-x7e-256-6gb-light-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10873,7 +10860,7 @@
    "storage": 256,
    "price": 15950,
    "url": "https://miamicenters.com/product/honor-x7e-256-6gb-midnight-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10886,7 +10873,7 @@
    "storage": 256,
    "price": 13335,
    "url": "https://elhashimstore.com/product/honor-x7e-6gb-ram-256gb-storage-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10899,7 +10886,7 @@
    "storage": null,
    "price": 12222,
    "url": "https://www.ehabgroup.com/shop/honor-x7e/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10951,7 +10938,7 @@
    "storage": 128,
    "price": 16990,
    "url": "https://dream2000.com/products/honor-x7e-plus-dual-sim-with-honor-buds-choice-x7e-active",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10964,7 +10951,7 @@
    "storage": 256,
    "price": 20990,
    "url": "https://dream2000.com/products/honor-x7e-plus-dual-sim-with-honor-buds-choice-x7e-active",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10977,7 +10964,7 @@
    "storage": 128,
    "price": 16950,
    "url": "https://miamicenters.com/product/honor-x7e-plus-5g-128-6gb-desert-gold-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -10990,7 +10977,7 @@
    "storage": 128,
    "price": 14810,
    "url": "https://elhashimstore.com/product/honor-x7e-plus-dual-sim-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11016,7 +11003,7 @@
    "storage": 256,
    "price": 20990,
    "url": "https://miamicenters.com/product/honor-x7e-plus-5g-256-8gb-desert-gold-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11029,7 +11016,7 @@
    "storage": 256,
    "price": 21000,
    "url": "https://elhashimstore.com/product/honor-x7e-plus-5g-8gb-ram-256gb-storage-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11055,7 +11042,7 @@
    "storage": null,
    "price": 19949,
    "url": "https://www.ehabgroup.com/shop/honor-x7e-plus-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11068,7 +11055,7 @@
    "storage": 128,
    "price": 17715,
    "url": "https://miamicenters.com/product/honor-x7e-plus-5g-128-6gb-meteor-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11081,7 +11068,7 @@
    "storage": 128,
    "price": 16950,
    "url": "https://miamicenters.com/product/honor-x7e-plus-5g-128-6gb-velvet-black-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11094,7 +11081,7 @@
    "storage": 256,
    "price": 20990,
    "url": "https://miamicenters.com/product/honor-x7e-plus-5g-256-8gb-velvet-black-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11107,7 +11094,7 @@
    "storage": 128,
    "price": 14100,
    "url": "https://miamicenters.com/product/honor-x7e-128-6gb-sunrise-orange-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11120,7 +11107,7 @@
    "storage": 256,
    "price": 15950,
    "url": "https://miamicenters.com/product/honor-x7e-256-6gb-sunrise-orange/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11133,7 +11120,7 @@
    "storage": 256,
    "price": 17921,
    "url": "https://miamicenters.com/product/honor-x8d-256gb-8gb-light-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11146,7 +11133,7 @@
    "storage": 256,
    "price": 17700,
    "url": "https://elhashimstore.com/product/honor-x8d-4g-8gb-ram-256gb-storage-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11159,7 +11146,7 @@
    "storage": 512,
    "price": 18315,
    "url": "https://elhashimstore.com/product/honor-x8d-4g-8gb-ram-512-gb-storage-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11172,7 +11159,7 @@
    "storage": 256,
    "price": 17921,
    "url": "https://miamicenters.com/product/honor-x8d-256gb-8gb-velvet-grey/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11185,7 +11172,7 @@
    "storage": 256,
    "price": 17921,
    "url": "https://miamicenters.com/product/honor-x8d-256gb-8gb-velvet-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11198,7 +11185,7 @@
    "storage": 256,
    "price": 26850,
    "url": "https://miamicenters.com/product/honor-x9d-5g-12gb-256gb-midnight-black-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11211,7 +11198,7 @@
    "storage": 256,
    "price": 23174,
    "url": "https://miamicenters.com/product/honor-x9d-5g-256-8gb-midnight-black-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11224,7 +11211,7 @@
    "storage": 256,
    "price": 26660,
    "url": "https://dream2000.com/products/honor-x9d-5g-with-free-gift-buds-x7-lite-cover",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11237,7 +11224,7 @@
    "storage": 256,
    "price": 24670,
    "url": "https://elhashimstore.com/product/honor-x9d-5g-12-gb-ram-256gb-storage/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11263,7 +11250,7 @@
    "storage": null,
    "price": 24990,
    "url": "https://www.ehabgroup.com/shop/honor-x9d-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11276,7 +11263,7 @@
    "storage": 256,
    "price": 22575,
    "url": "https://elhashimstore.com/product/honor-x9d-5g-8gb-ram-256gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11289,7 +11276,7 @@
    "storage": 256,
    "price": 24990,
    "url": "https://www.ehabgroup.com/shop/honor-x9d-5g-12256-midnight-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11302,7 +11289,7 @@
    "storage": 256,
    "price": 24990,
    "url": "https://www.ehabgroup.com/shop/honor-x9d-5g-12gb-ram-256gb-sunrise-gold/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11315,7 +11302,7 @@
    "storage": 256,
    "price": 26850,
    "url": "https://miamicenters.com/product/honor-x9d-5g-12gb-256gb-forest-green-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11328,7 +11315,7 @@
    "storage": 256,
    "price": 26850,
    "url": "https://miamicenters.com/product/honor-x9d-5g-12gb-256gb-reddish-brown/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11341,7 +11328,7 @@
    "storage": 256,
    "price": 23174,
    "url": "https://miamicenters.com/product/honor-x9d-5g-256-8gb-reddish-brown-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11354,7 +11341,7 @@
    "storage": 256,
    "price": 26850,
    "url": "https://miamicenters.com/product/honor-x9d-5g-12gb-256gb-sunrise-gold-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11367,7 +11354,7 @@
    "storage": null,
    "price": 27390,
    "url": "https://www.ehabgroup.com/shop/honor-x9e-pro-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11380,7 +11367,7 @@
    "storage": 256,
    "price": 28880,
    "url": "https://dream2000.com/products/honor-x9e-pro-dual-sim-256gb-8gb-ram-5g-copy",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11393,7 +11380,7 @@
    "storage": 256,
    "price": 28850,
    "url": "https://miamicenters.com/product/honor-x9e-pro-5g-256-8gb-deep-purple/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11406,7 +11393,7 @@
    "storage": 256,
    "price": 28850,
    "url": "https://miamicenters.com/product/honor-x9e-pro-5g-256-8gb-midnight-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11419,7 +11406,7 @@
    "storage": 256,
    "price": 27100,
    "url": "https://elhashimstore.com/product/honor-x9e-pro-dual-sim-256gb-8gb-ram-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11445,7 +11432,7 @@
    "storage": 256,
    "price": 28850,
    "url": "https://miamicenters.com/product/honor-x9e-pro-5g-256-8gb-reddish-brown/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11458,7 +11445,7 @@
    "storage": 64,
    "price": 7890,
    "url": "https://elhashimstore.com/product/infinix-smart-10-3gb-ram-64gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11510,7 +11497,7 @@
    "storage": null,
    "price": 9890,
    "url": "https://www.ehabgroup.com/shop/infinix-smart-20/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11549,7 +11536,7 @@
    "storage": 64,
    "price": 8490,
    "url": "https://dream2000.com/products/infinix-smart-20-sunlike",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11562,7 +11549,7 @@
    "storage": 64,
    "price": 7900,
    "url": "https://elhashimstore.com/product/infinix-smart-20-dual-sim-64gb-4gb-ram4g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11588,7 +11575,7 @@
    "storage": 128,
    "price": 9490,
    "url": "https://dream2000.com/products/infinix-smart-20-sunlike",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11601,7 +11588,7 @@
    "storage": 128,
    "price": 8999,
    "url": "https://elhashimstore.com/product/infinix-smart-20-dual-sim-128gb-4gb-ram4g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11640,7 +11627,7 @@
    "storage": 128,
    "price": 8650,
    "url": "https://elavocatomobile.net/product/infinix-smart-20-4gb-128gb-egypt/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11666,7 +11653,7 @@
    "storage": null,
    "price": 21990,
    "url": "https://www.ehabgroup.com/shop/infinix-note-60/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11679,7 +11666,7 @@
    "storage": 256,
    "price": 20600,
    "url": "https://elhashimstore.com/product/infinix-note-60-8gb-256gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11718,7 +11705,7 @@
    "storage": 256,
    "price": 25515,
    "url": "https://elhashimstore.com/product/infinix-note-60-pro-12gb-ram-256gb-orange-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11731,7 +11718,7 @@
    "storage": null,
    "price": 26990,
    "url": "https://www.ehabgroup.com/shop/infinix-note-60-pro-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11757,7 +11744,7 @@
    "storage": 256,
    "price": 27490,
    "url": "https://dream2000.com/products/infinix-note-60-pro-5g-x6878-solar-bank-wireless-charger",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11770,7 +11757,7 @@
    "storage": 256,
    "price": 15750,
    "url": "https://elhashimstore.com/product/infinix-note-edge-dual-sim-8gb-ram-256gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11809,7 +11796,7 @@
    "storage": 256,
    "price": 18990,
    "url": "https://dream2000.com/products/infinix-note-edge-dual-sim-x6887-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11835,7 +11822,7 @@
    "storage": 128,
    "price": 11510,
    "url": "https://elhashimstore.com/product/infinix-hot-60-5g-dual-sim-128gb-6gb-ram-shadow-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11861,7 +11848,7 @@
    "storage": 256,
    "price": 15888,
    "url": "https://elhashimstore.com/product/infinix-hot-60-pro-dual-sim-256gb-8gb-ram-4g-sapphire-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11874,7 +11861,7 @@
    "storage": 256,
    "price": 14300,
    "url": "https://elavocatomobile.net/product/infinix-hot-60-pro/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11887,7 +11874,7 @@
    "storage": 256,
    "price": 12990,
    "url": "https://dream2000.com/products/infinix-hot-60i",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11913,7 +11900,7 @@
    "storage": 128,
    "price": 10900,
    "url": "https://elavocatomobile.net/product/infinix-hot-60i-4g-6gb-128gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11939,7 +11926,7 @@
    "storage": 128,
    "price": 11443,
    "url": "https://elhashimstore.com/product/infinix-hot-60i-dual-sim-128gb-6gb-ram-4g-meadow-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11952,7 +11939,7 @@
    "storage": null,
    "price": 13290,
    "url": "https://www.ehabgroup.com/shop/infinix-hot-70/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11965,7 +11952,7 @@
    "storage": 128,
    "price": 13880,
    "url": "https://dream2000.com/products/infinix-hot-70",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -11991,7 +11978,7 @@
    "storage": 256,
    "price": 14990,
    "url": "https://dream2000.com/products/infinix-hot-70",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12004,7 +11991,7 @@
    "storage": 128,
    "price": 12690,
    "url": "https://elhashimstore.com/product/infinix-hot-70-dual-sim-128gb-6gb-ram4g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12017,7 +12004,7 @@
    "storage": 128,
    "price": 10200,
    "url": "https://elhashimstore.com/product/infinix-hot-70-dual-sim-128gb-4gb-ram4g-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12043,7 +12030,7 @@
    "storage": 256,
    "price": 13545,
    "url": "https://elhashimstore.com/product/infinix-hot-70-dual-sim-128gb-6gb-ram4g-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12082,7 +12069,7 @@
    "storage": 512,
    "price": 24440,
    "url": "https://dream2000.com/products/infinix-gt-30-pro-5g-12gb-ram-512gb-dark-flare",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12095,7 +12082,7 @@
    "storage": 512,
    "price": 22995,
    "url": "https://elhashimstore.com/product/infinix-gt-30-pro-5g-12gb-ram-512gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12121,7 +12108,7 @@
    "storage": 512,
    "price": 37312,
    "url": "https://elhashimstore.com/product/infinix-gt-50-pro-5g-dual-sim-512gb-12gb-ram-blaze-red/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12134,7 +12121,7 @@
    "storage": null,
    "price": 10390,
    "url": "https://www.ehabgroup.com/shop/infinix-xpad-30e-11-inch/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12147,7 +12134,7 @@
    "storage": 128,
    "price": 9999,
    "url": "https://elhashimstore.com/product/infinix-xpad-30e-4gb-ram-128gb-storage-4g-lte-single-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12160,7 +12147,7 @@
    "storage": 256,
    "price": 22990,
    "url": "https://smartkoshk.com/products/vivo-iqoo-z11-5g-8gb-ram-256gb-storage",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12186,7 +12173,7 @@
    "storage": 256,
    "price": 22990,
    "url": "https://dream2000.com/products/vivo-v60-lite",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12226,7 +12213,7 @@
    "storage": 256,
    "price": 35019,
    "url": "https://miamicenters.com/product/vivo-v70-5g-256-8gb-gray-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12239,7 +12226,7 @@
    "storage": 256,
    "price": 38109,
    "url": "https://miamicenters.com/product/vivo-v70-5g-256-12gb-brown/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12252,7 +12239,7 @@
    "storage": 256,
    "price": 35019,
    "url": "https://miamicenters.com/product/vivo-v70-5g-256-8gb-brown-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12265,7 +12252,7 @@
    "storage": null,
    "price": 25199,
    "url": "https://www.ehabgroup.com/shop/vivo-v70-fe/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12278,7 +12265,7 @@
    "storage": 256,
    "price": 28830,
    "url": "https://miamicenters.com/product/vivo-v70-fe-256-12gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12291,7 +12278,7 @@
    "storage": 256,
    "price": 26770,
    "url": "https://miamicenters.com/product/vivo-v70-fe-256-8gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12304,7 +12291,7 @@
    "storage": 256,
    "price": 25200,
    "url": "https://elhashimstore.com/product/vivo-v70-fe-256gb-8gb-ram-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12317,7 +12304,7 @@
    "storage": 256,
    "price": 28050,
    "url": "https://elhashimstore.com/product/vivo-v70-fe-256gb-12gb-ram-silver/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12343,7 +12330,7 @@
    "storage": 256,
    "price": 41999,
    "url": "https://dream2000.com/products/vivo-v80-dual-sim-5g-1",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12356,7 +12343,7 @@
    "storage": 256,
    "price": 41999,
    "url": "https://elhashimstore.com/product/vivo-v80-dual-sim-5g-256gb-8gb-ram/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12382,7 +12369,7 @@
    "storage": 512,
    "price": 49999,
    "url": "https://dream2000.com/products/vivo-v80-dual-sim-5g-1",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12395,7 +12382,7 @@
    "storage": 512,
    "price": 49999,
    "url": "https://elhashimstore.com/product/vivo-v80-dual-sim-5g-512gb-8gb-ram/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12421,7 +12408,7 @@
    "storage": 128,
    "price": 31999,
    "url": "https://elhashimstore.com/product/vivo-v80-fe-128-gb-8-gb-5g-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12434,7 +12421,7 @@
    "storage": 256,
    "price": 35999,
    "url": "https://elhashimstore.com/product/vivo-v80-fe-256-gb-8-gb-5g-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12447,7 +12434,7 @@
    "storage": 512,
    "price": 94999,
    "url": "https://dream2000.com/products/vivo-x300-ultra",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12460,7 +12447,7 @@
    "storage": 256,
    "price": 52999,
    "url": "https://dream2000.com/products/vivo-x300-fe-dual-sim-256gb-12gb-ram-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12486,7 +12473,7 @@
    "storage": 64,
    "price": 9750,
    "url": "https://miamicenters.com/product/vivo-y05-64-4gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12499,7 +12486,7 @@
    "storage": 128,
    "price": 11350,
    "url": "https://miamicenters.com/product/vivo-y05-128-4gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12525,7 +12512,7 @@
    "storage": 64,
    "price": 9599,
    "url": "https://dream2000.com/products/vivo-y05-4g-voyage",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12538,7 +12525,7 @@
    "storage": 64,
    "price": 8810,
    "url": "https://elhashimstore.com/product/vivo-y05-4g-4gb-ram-64gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12564,7 +12551,7 @@
    "storage": 128,
    "price": 10999,
    "url": "https://dream2000.com/products/vivo-y05-4g-voyage",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12577,7 +12564,7 @@
    "storage": 128,
    "price": 10500,
    "url": "https://elhashimstore.com/product/vivo-y05-4g-4gb-ram-128gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12603,7 +12590,7 @@
    "storage": 64,
    "price": 9750,
    "url": "https://miamicenters.com/product/vivo-y05-64-4gb-platinum/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12616,7 +12603,7 @@
    "storage": 128,
    "price": 11350,
    "url": "https://miamicenters.com/product/vivo-y05-128-4gb-platinum/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12629,7 +12616,7 @@
    "storage": null,
    "price": 8449,
    "url": "https://www.ehabgroup.com/shop/vivo-y05e/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12642,7 +12629,7 @@
    "storage": 64,
    "price": 8599,
    "url": "https://dream2000.com/products/vivo-y05e-4gb-ram-64gb-storage-4g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12655,7 +12642,7 @@
    "storage": 64,
    "price": 8850,
    "url": "https://elhashimstore.com/product/vivo-y05e-4gb-ram-64gb-storage-4g-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12681,7 +12668,7 @@
    "storage": 64,
    "price": 8857,
    "url": "https://miamicenters.com/product/vivo-y05e-64-4gb-teal/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12694,7 +12681,7 @@
    "storage": 128,
    "price": 12550,
    "url": "https://miamicenters.com/product/vivo-y11d-128-4gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12707,7 +12694,7 @@
    "storage": 128,
    "price": 12590,
    "url": "https://dream2000.com/products/vivo-y11d",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12720,7 +12707,7 @@
    "storage": 128,
    "price": 13999,
    "url": "https://dream2000.com/products/vivo-y11d",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12733,7 +12720,7 @@
    "storage": 128,
    "price": 10765,
    "url": "https://elhashimstore.com/product/vivo-y11d-4gb-ram-128gb-storage-4g-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12759,7 +12746,7 @@
    "storage": 128,
    "price": 13999,
    "url": "https://dream2000.com/products/vivo-y21-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12785,7 +12772,7 @@
    "storage": 128,
    "price": 16479,
    "url": "https://miamicenters.com/product/vivo-y31d-128-6gb-gold/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12798,7 +12785,7 @@
    "storage": 256,
    "price": 16950,
    "url": "https://miamicenters.com/product/vivo-y31d-256-6gb-gold/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12824,7 +12811,7 @@
    "storage": 128,
    "price": 16260,
    "url": "https://dream2000.com/products/vivo-y31d-4g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12837,7 +12824,7 @@
    "storage": 128,
    "price": 13335,
    "url": "https://elhashimstore.com/product/vivo-y31d-4g-6gb-ram-128gb-gold/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12850,7 +12837,7 @@
    "storage": 256,
    "price": 16990,
    "url": "https://dream2000.com/products/vivo-y31d-4g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12876,7 +12863,7 @@
    "storage": 256,
    "price": 19990,
    "url": "https://dream2000.com/products/vivo-y500",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12889,7 +12876,7 @@
    "storage": 256,
    "price": 21990,
    "url": "https://dream2000.com/products/vivo-y500",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12902,7 +12889,7 @@
    "storage": 256,
    "price": 19950,
    "url": "https://miamicenters.com/product/vivo-y500-256-6gb-white-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12915,7 +12902,7 @@
    "storage": 256,
    "price": 21950,
    "url": "https://miamicenters.com/product/vivo-y500-256-8gb-white-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12928,7 +12915,7 @@
    "storage": 256,
    "price": 21420,
    "url": "https://elhashimstore.com/product/vivo-y500-8gb-ram-256gb-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12941,7 +12928,7 @@
    "storage": 256,
    "price": 17999,
    "url": "https://elhashimstore.com/product/vivo-y500-6gb-ram-256gb-storage-4g-dual-sim/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -12980,7 +12967,7 @@
    "storage": 128,
    "price": 14399,
    "url": "https://dream2000.com/products/tecno-spark-40-pro",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13045,7 +13032,7 @@
    "storage": null,
    "price": 11490,
    "url": "https://dream2000.com/products/tecno-spark-50",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13071,7 +13058,7 @@
    "storage": 64,
    "price": 6990,
    "url": "https://dream2000.com/products/tecno-spark-go-3",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13084,7 +13071,7 @@
    "storage": 128,
    "price": 7990,
    "url": "https://dream2000.com/products/tecno-spark-go-3",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13097,7 +13084,7 @@
    "storage": 256,
    "price": 16500,
    "url": "https://dream2000.com/products/tenco-spark-slim",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13136,7 +13123,7 @@
    "storage": 128,
    "price": 8250,
    "url": "https://elhashimstore.com/product/tecno-spark-go-3-dual-sim-128gb-4gb-ram-4g-titanium-grey/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13162,7 +13149,7 @@
    "storage": 64,
    "price": 7479,
    "url": "https://elhashimstore.com/product/tecno-spark-go-3-dual-sim-64gb-4gb-ram-4g-ink-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13201,7 +13188,7 @@
    "storage": 256,
    "price": 21490,
    "url": "https://dream2000.com/products/tecno-camon-40-pro-5g-dual-sim",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13214,7 +13201,7 @@
    "storage": 256,
    "price": 18690,
    "url": "https://elhashimstore.com/product/tecno-camon-40-pro-dual-sim-256gb-12gb-ram-5g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13240,7 +13227,7 @@
    "storage": 256,
    "price": 27490,
    "url": "https://dream2000.com/products/tecno-camon-50-ultra-5g-12gb-ram-256gb",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13266,7 +13253,7 @@
    "storage": 256,
    "price": 12874,
    "url": "https://miamicenters.com/product/huawei-nova-14-i-8-256gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13305,7 +13292,7 @@
    "storage": null,
    "price": 21999,
    "url": "https://www.ehabgroup.com/shop/huawei-nova-15-max/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13318,7 +13305,7 @@
    "storage": 256,
    "price": 21999,
    "url": "https://dream2000.com/products/huawei-nova-15-max-256-gb-8-gb-4g-dual-sim",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13357,7 +13344,7 @@
    "storage": null,
    "price": 32499,
    "url": "https://www.ehabgroup.com/shop/huawei-nova-16s/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13370,7 +13357,7 @@
    "storage": 256,
    "price": 32330,
    "url": "https://dream2000.com/products/huawei-nova-16s-dual-sim-256gb-12gb-ram-5g-with",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13396,7 +13383,7 @@
    "storage": 256,
    "price": 43330,
    "url": "https://dream2000.com/products/huawei-nova-16s-pro-dual-sim-256gb-12gb-ram-5g-with-free-gift-free-arc-buds-copy",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13409,7 +13396,7 @@
    "storage": 256,
    "price": 45319,
    "url": "https://miamicenters.com/product/huawei-nova-16s-pro-256gb12gb-ram-breathing-crystal/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13422,7 +13409,7 @@
    "storage": 256,
    "price": 33474,
    "url": "https://miamicenters.com/product/huawei-nova-16s-256gb12gb-ram-white/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13435,7 +13422,7 @@
    "storage": null,
    "price": 14499,
    "url": "https://www.ehabgroup.com/shop/huawei-nova-y74/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13448,7 +13435,7 @@
    "storage": 256,
    "price": 13999,
    "url": "https://dream2000.com/products/huawei-nova-y74",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13474,7 +13461,7 @@
    "storage": 256,
    "price": 13904,
    "url": "https://miamicenters.com/product/huawei-nova-y74-8-256gb-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13487,7 +13474,7 @@
    "storage": null,
    "price": 8950,
    "url": "https://miamicenters.com/product/huawei-freeclip-2-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13500,7 +13487,7 @@
    "storage": null,
    "price": 8299,
    "url": "https://www.ehabgroup.com/shop/huawei-freeclip-2/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13513,7 +13500,7 @@
    "storage": 256,
    "price": 37079,
    "url": "https://miamicenters.com/product/huawei-matepad-12x-256gb12gb-white-lrt-w09bk-2026/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13526,7 +13513,7 @@
    "storage": 256,
    "price": 45319,
    "url": "https://miamicenters.com/product/huawei-matepad-12x-papermatte-edition-256gb12gb-greenery-lrt-w09dk-2026-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13539,7 +13526,7 @@
    "storage": 256,
    "price": 46859,
    "url": "https://miamicenters.com/product/huawei-matepad-12x-papermatte-edition-256gb12gb-white-lrt-w09dk-2026-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13552,7 +13539,7 @@
    "storage": 128,
    "price": 16994,
    "url": "https://miamicenters.com/product/huawei-matepad-se-11-128gb-8gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13565,7 +13552,7 @@
    "storage": 128,
    "price": 13480,
    "url": "https://elhashimstore.com/product/huawei-matepad-se-11-lte-4gb-ram-128gb-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13578,7 +13565,7 @@
    "storage": 128,
    "price": 12910,
    "url": "https://miamicenters.com/product/huawei-matepad-se-11-128gb-4gb-nebula-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13591,7 +13578,7 @@
    "storage": 128,
    "price": 13030,
    "url": "https://miamicenters.com/product/huawei-matepad-se-11-128gb-4gb-nebula-gray-2026/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13604,7 +13591,7 @@
    "storage": 128,
    "price": 16994,
    "url": "https://miamicenters.com/product/huawei-matepad-se-11-128gb-8gb-nebula-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13630,7 +13617,7 @@
    "storage": null,
    "price": 2990,
    "url": "https://dream2000.com/products/nokia-215-4g-ta-1613-nena1-dual-sim-phone-2-4-inch-size-black",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13721,7 +13708,7 @@
    "storage": 256,
    "price": 21990,
    "url": "https://dream2000.com/products/motorola-edge-60-fusion-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13734,7 +13721,7 @@
    "storage": 512,
    "price": 25132,
    "url": "https://miamicenters.com/product/motorola-edge-60-pro-512-12gb-pantone-shadow-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13747,7 +13734,7 @@
    "storage": 256,
    "price": 20590,
    "url": "https://miamicenters.com/product/motorola-edge-60-fusion-5g-256-12gb-pantone-amazonite-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13760,7 +13747,7 @@
    "storage": 256,
    "price": 20590,
    "url": "https://miamicenters.com/product/motorola-edge-60-fusion-5g-256-12gb-pantone-zephyr-pink/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13773,7 +13760,7 @@
    "storage": 512,
    "price": 22650,
    "url": "https://miamicenters.com/product/motorola-edge-60-512-12gb-pantone-gibraltar-sea-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13786,7 +13773,7 @@
    "storage": 512,
    "price": 22650,
    "url": "https://miamicenters.com/product/motorola-edge-60-512-12gb-pantone-shamrock-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13799,7 +13786,7 @@
    "storage": 256,
    "price": 14419,
    "url": "https://miamicenters.com/product/motorola-moto-g85-5g-12gb-ram-256gb-olive-green-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13812,7 +13799,7 @@
    "storage": 256,
    "price": 14419,
    "url": "https://miamicenters.com/product/motorola-moto-g85-5g-12gb-ram-256gb-urban-grey-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13825,7 +13812,7 @@
    "storage": null,
    "price": 1850,
    "url": "https://dream2000.com/products/hmd-150-music",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13838,7 +13825,7 @@
    "storage": 256,
    "price": 14990,
    "url": "https://dream2000.com/products/hmd-skyline-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13929,7 +13916,7 @@
    "storage": 256,
    "price": 25990,
    "url": "https://smartkoshk.com/products/nothing-phone-3a-pro-5g-6-77-amoled-1b-colors-120hz-qualcomm-sm7635-snapdragon-7s-gen-3-4-nm-50-mp-5000-mah-android-15-up-to-3-major-android-upgrades-nothing-os-3-1",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13942,7 +13929,7 @@
    "storage": 256,
    "price": 17490,
    "url": "https://smartkoshk.com/products/nothing-phone-3a-lite-6-77-amoled-1b-colors-120hz-dimensity-7300-pro-4-nm-50-mp-f-1-9-camera-ip54",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13955,7 +13942,7 @@
    "storage": null,
    "price": 17499,
    "url": "https://ennap.com/products/nothing-phone-3a-lite",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13968,7 +13955,7 @@
    "storage": 256,
    "price": 28990,
    "url": "https://smartkoshk.com/products/nothing-phone-4a-5g-6-78-amoled-120hz-hdr10-50-mp-f-1-9-camera-snapdragon-7s-gen-4-ip64",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13981,7 +13968,7 @@
    "storage": 256,
    "price": 39990,
    "url": "https://smartkoshk.com/products/nothing-phone-4a-pro-6-83-amoled-144hz-hdr10-snapdragon-7-gen-4-4-nm-50-mp-f-1-9-camera-ip65",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -13994,7 +13981,7 @@
    "storage": null,
    "price": 39999,
    "url": "https://ennap.com/products/nothing-phone-4a-pro-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14007,7 +13994,7 @@
    "storage": null,
    "price": 24999,
    "url": "https://ennap.com/products/nothing-phone-4b-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14020,7 +14007,7 @@
    "storage": 256,
    "price": 19444,
    "url": "https://smartkoshk.com/products/nothing-cmf-phone-2-pro-6-77-amoled-1b-colors-120hz-hdr10-dimensity-7300-pro-4-nm-50-mp-f-1-9-camera-ip54",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14033,7 +14020,7 @@
    "storage": null,
    "price": 15999,
    "url": "https://ennap.com/products/nothing-cmf-phone-2-pro",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14046,7 +14033,7 @@
    "storage": 256,
    "price": 34130,
    "url": "https://miamicenters.com/product/nothing-phone-3a-pro-256-12gb-grey/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14059,7 +14046,7 @@
    "storage": null,
    "price": 7900,
    "url": "https://miamicenters.com/product/google-fitbit-air-black-gw9c8-wg/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14072,7 +14059,7 @@
    "storage": 128,
    "price": 28499,
    "url": "https://ennap.com/products/google-pixel-10a",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14085,7 +14072,7 @@
    "storage": 256,
    "price": 30990,
    "url": "https://smartkoshk.com/products/google-pixel-10a-5g-6-3-p-oled-hdr-120hz-display-google-tensor-g4-4-nm-48-mp-f-1-7-camera-ip68",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14098,7 +14085,7 @@
    "storage": null,
    "price": 44999,
    "url": "https://ennap.com/products/google-pixel-11-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14111,7 +14098,7 @@
    "storage": null,
    "price": 59999,
    "url": "https://ennap.com/products/google-pixel-11-pro-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14124,7 +14111,7 @@
    "storage": null,
    "price": 82999,
    "url": "https://ennap.com/products/google-pixel-11-pro-fold-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14137,7 +14124,7 @@
    "storage": 256,
    "price": 58990,
    "url": "https://smartkoshk.com/products/google-pixel-11-pro-xl-6-8-ltpo-oled-120hz-hdr10-2400-nits-google-tensor-g6-3-nm-50-mp-f-1-7-camera-ip68",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14150,7 +14137,7 @@
    "storage": null,
    "price": 58999,
    "url": "https://ennap.com/products/google-pixel-11-pro-xl-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14163,7 +14150,7 @@
    "storage": null,
    "price": 33999,
    "url": "https://ennap.com/products/oneplus-13s-dual-sim-5g",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14176,7 +14163,7 @@
    "storage": 512,
    "price": 33990,
    "url": "https://smartkoshk.com/products/oneplus-13s",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14189,7 +14176,7 @@
    "storage": 256,
    "price": 41490,
    "url": "https://smartkoshk.com/products/oneplus-15-5g-egypt",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14202,7 +14189,7 @@
    "storage": 512,
    "price": 45990,
    "url": "https://smartkoshk.com/products/oneplus-15-5g-egypt",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14215,7 +14202,7 @@
    "storage": 256,
    "price": 51490,
    "url": "https://smartkoshk.com/products/oneplus-16-6-78-ltpo-amoled-1b-colors-185hz-200-mp-f-1-6-camera-snapdragon-8-elite-extreme-gen-6-2-nm-ip68-ip69k",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14228,7 +14215,7 @@
    "storage": 512,
    "price": 63990,
    "url": "https://smartkoshk.com/products/oneplus-16-6-78-ltpo-amoled-1b-colors-185hz-200-mp-f-1-6-camera-snapdragon-8-elite-extreme-gen-6-2-nm-ip68-ip69k",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14241,7 +14228,7 @@
    "storage": null,
    "price": 54999,
    "url": "https://ennap.com/products/oneplus-16-5g-china-version",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14254,7 +14241,7 @@
    "storage": null,
    "price": 63999,
    "url": "https://ennap.com/products/oneplus-16-5g-china-version",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14267,7 +14254,7 @@
    "storage": 256,
    "price": 33990,
    "url": "https://smartkoshk.com/products/oneplus-ace-7-6-78-ltpo-amoled-1b-colors-185hz-snapdragon-8-elite-gen-5-v-series-3-nm-200-mp-f-1-8-camera-ip68-ip69k",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14280,7 +14267,7 @@
    "storage": 256,
    "price": 18990,
    "url": "https://smartkoshk.com/products/oneplus-turbo-6x-6-72-ips-lcd-144hz-dimensity-7360-super-4-nm-50mp-f-1-8-camera-ip64",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14306,7 +14293,7 @@
    "storage": 128,
    "price": 11329,
    "url": "https://miamicenters.com/product/redmi-15c-128-6gb-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14319,7 +14306,7 @@
    "storage": 256,
    "price": 13389,
    "url": "https://miamicenters.com/product/redmi-15c-256-8gb-mint-green-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14345,7 +14332,7 @@
    "storage": 128,
    "price": 11329,
    "url": "https://miamicenters.com/product/redmi-15c-128-6gb-moonlight-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14358,7 +14345,7 @@
    "storage": 256,
    "price": 13389,
    "url": "https://miamicenters.com/product/redmi-15c-256-8gb-moonlight-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14371,7 +14358,7 @@
    "storage": 256,
    "price": 13389,
    "url": "https://miamicenters.com/product/redmi-15c-256-8gb-twilight-orange-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14384,7 +14371,7 @@
    "storage": 256,
    "price": 13698,
    "url": "https://miamicenters.com/product/redmi-17-256-4-deep-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14397,7 +14384,7 @@
    "storage": 256,
    "price": 13698,
    "url": "https://miamicenters.com/product/redmi-17-256-4-lotus-purple-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14423,7 +14410,7 @@
    "storage": 256,
    "price": 15449,
    "url": "https://miamicenters.com/product/redmi-17-5g-256-4-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14436,7 +14423,7 @@
    "storage": 256,
    "price": 17097,
    "url": "https://miamicenters.com/product/redmi-17-5g-256-6-black/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14449,7 +14436,7 @@
    "storage": 256,
    "price": 17097,
    "url": "https://miamicenters.com/product/redmi-17-5g-256-6-deep-blue/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14462,7 +14449,7 @@
    "storage": 256,
    "price": 15449,
    "url": "https://miamicenters.com/product/redmi-17-256-6-black-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14475,7 +14462,7 @@
    "storage": 256,
    "price": 15449,
    "url": "https://miamicenters.com/product/redmi-17-256-6-deep-blue-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14488,7 +14475,7 @@
    "storage": 256,
    "price": 15449,
    "url": "https://miamicenters.com/product/redmi-17-256-6-lotus-purple-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14501,7 +14488,7 @@
    "storage": 256,
    "price": 15449,
    "url": "https://miamicenters.com/product/redmi-17-256-6-oka-green/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14514,7 +14501,7 @@
    "storage": 256,
    "price": 18300,
    "url": "https://elavocatomobile.net/product/redmi-note-15-5g-8gb-256gb/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14540,7 +14527,7 @@
    "storage": 256,
    "price": 11330,
    "url": "https://miamicenters.com/product/redmi-pad-se-256-8gb-graphite-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14553,7 +14540,7 @@
    "storage": 256,
    "price": 11330,
    "url": "https://miamicenters.com/product/redmi-pad-se-256-8gb-mint-green-g/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {
@@ -14566,7 +14553,7 @@
    "storage": 128,
    "price": 9064,
    "url": "https://miamicenters.com/product/redmi-pad-se-8-7-wifi-128-6gb-graphite-gray/",
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "cond": "new"
   },
   {

@@ -176,7 +176,7 @@ function hubPhonesPage(prices, cmps) {
   const rows = models.map(m => {
     const pr = prices.models[m.slug] || {};
     const sum = priceSummary(pr);
-    return `<tr><td><a href="/phones/${m.slug}/"><strong>${esc(m.name_ar)}</strong></a><div class="pn" style="margin:2px 0 0">${esc(m.name_en)} · ${esc(m.launch)}</div></td><td>${sum ? esc(sum) : '<span style="color:#64748b">لا توجد بيانات موثوقة حاليًا</span>'}</td></tr>`;
+    return `<tr><td><a href="/phones/${m.slug}/"><strong>${esc(m.name_ar)}</strong></a><div class="pn" style="margin:2px 0 0">${esc(m.name_en)}${m.launch ? ' · ' + esc(m.launch) : ''}</div></td><td>${sum ? esc(sum) : '<span style="color:#64748b">لا توجد بيانات موثوقة حاليًا</span>'}</td></tr>`;
   }).join('');
   const body = `${CSS}<nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/category/phones/">هواتف ذكية</a> › دليل الهواتف</nav>
 <h1>دليل الهواتف الذكية: الأسعار والمواصفات في مصر والسعودية والإمارات</h1>

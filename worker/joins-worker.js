@@ -18,7 +18,7 @@
 // values they had when the pause started and are reported as paused, never as zero or as fresh numbers.
 // Resume: set PAUSED to false and deploy - nothing else changes.
 const PAUSED = true;
-const PAUSED_SINCE = "2026-12-14T04:10:00Z";
+const PAUSED_SINCE = "2026-12-14T04:06:00Z";
 
 var worker_default = {
   async fetch(req, env) {

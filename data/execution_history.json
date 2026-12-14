@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-14T17:29:09.886Z",
+    "status": "published",
+    "title": "تحديث One UI 9.5 التجريبي يضيف بطاقات ذكية ومساعداً متطوراً لجدولة الحجوزات",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-14T16:43:08.885Z",
     "status": "published",
     "title": "تفاصيل إطلاق أبل لهواتف جديدة وحواسيب محمولة في موعد مبكر",
@@ -608,13 +619,6 @@
     "at": "2026-12-12T09:57:05.168Z",
     "status": "published",
     "title": "تفاصيل بطاقة نظام أسترا ونموذج جي بي تي من شركة أوبن إيه آي",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T09:15:06.246Z",
-    "status": "published",
-    "title": "أبرز إعلانات وجوائز حفل The Game Awards 2026",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

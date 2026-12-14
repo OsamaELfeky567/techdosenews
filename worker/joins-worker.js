@@ -12,6 +12,14 @@
 // The counter keeps its exact meaning: every join and every leave still counts once. No user id is
 // stored anywhere, so nothing new is kept about a person.
 
+// TEMPORARY PAUSE (owner decision 14 Dec 2026): the KV daily write quota is shared with publishing, and
+// these join events were spending ~40-50 of the 1000 writes every hour. While paused this worker still
+// receives and accepts every event and still answers 200, but writes nothing: the counters below keep the
+// values they had when the pause started and are reported as paused, never as zero or as fresh numbers.
+// Resume: set PAUSED to false and deploy - nothing else changes.
+const PAUSED = true;
+const PAUSED_SINCE = "2026-12-14T04:10:00Z";
+
 var worker_default = {
   async fetch(req, env) {
     const u = new URL(req.url), p = u.pathname.split("/").filter(Boolean);
@@ -31,7 +39,13 @@ var worker_default = {
         for (const k of r.keys) out[k.name.slice(2)] = +await env.J.get(k.name) || 0;
         cursor = r.list_complete ? null : r.cursor;
       } while (cursor);
-      return J({ joined_by_link: out, recent: JSON.parse(await env.J.get("log") || "[]").slice(-50) });
+      return J({
+        measurement: PAUSED ? "paused" : "live",
+        paused_since: PAUSED ? PAUSED_SINCE : null,
+        note: PAUSED ? "join counting is paused to protect the shared KV write quota; the numbers below are frozen at " + PAUSED_SINCE + " and are not current" : undefined,
+        joined_by_link: out,
+        recent: JSON.parse(await env.J.get("log") || "[]").slice(-50),
+      });
     }
 
     if (req.method === "POST" && p[0] === "h") {
@@ -43,6 +57,7 @@ var worker_default = {
           const was = ["member", "administrator", "creator"].includes(cm.old_chat_member?.status);
           const now = ["member", "administrator", "creator"].includes(cm.new_chat_member?.status);
           const kind = !was && now ? "join" : was && !now ? "leave" : null;
+          if (kind && PAUSED) return J({ ok: true, counted: false, paused: true, kind });
           if (kind) {
             const name = kind === "join" ? cm.invite_link?.name || (cm.invite_link ? "unnamed-link" : "public-search-or-username") : "left";
             const k = "c:" + name;

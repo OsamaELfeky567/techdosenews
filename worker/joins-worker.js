@@ -1,12 +1,16 @@
 // td-joins: counts Telegram channel joins by invite-link name.
-// Free-plan KV writes are shared with everything else on the account (1000/day), and this worker was
-// spending ~90 of them an hour on 14 Dec 2026: two writes per chat_member update (a counter + the whole
-// log), and the same person re-joining kept paying again. Three changes, none of them touching what the
-// counts mean:
-//   1. one write per update instead of two - the log is appended at most once per hour, not per event;
-//   2. a per-user marker (u:<id>) so a repeat join/leave by the same account costs no writes at all;
-//   3. every response is 200, even when a KV write fails, so Telegram never retries the same update.
-// The counters (c:<link>) and the log keep their existing keys and shape.
+//
+// Why this file exists: on 14 Dec 2026 this worker spent ~90 of the account's 1000 daily KV writes
+// every hour. Two causes, both fixed here without changing what the counters mean:
+//
+//  1. Every chat_member update wrote twice - the counter and the whole log array. The log is
+//     diagnostic only, so it is now refreshed at most once an hour.
+//  2. A KV write that failed threw out of fetch(), so Cloudflare answered 500 and Telegram redelivered
+//     the same update - which wrote again. The handler now always answers 200, and a failed write is
+//     reported as `counted:false` instead of looking like a success.
+//
+// The counter keeps its exact meaning: every join and every leave still counts once. No user id is
+// stored anywhere, so nothing new is kept about a person.
 
 var worker_default = {
   async fetch(req, env) {
@@ -25,8 +29,7 @@ var worker_default = {
     }
 
     if (req.method === "POST" && p[0] === "h" && p[1] === env.SECRET) {
-      // Telegram must always get a 2xx: a non-2xx makes it redeliver the same update, and every
-      // redelivery used to write again - that is how the daily KV quota disappeared by midday.
+      let counted = false, note = null;
       try {
         const up = await req.json().catch(() => ({}));
         const cm = up.chat_member;
@@ -36,19 +39,12 @@ var worker_default = {
           const kind = !was && now ? "join" : was && !now ? "leave" : null;
           if (kind) {
             const name = kind === "join" ? cm.invite_link?.name || (cm.invite_link ? "unnamed-link" : "public-search-or-username") : "left";
-            const uid = cm.new_chat_member?.user?.id || cm.old_chat_member?.user?.id;
-            // one marker per person: a re-joining account costs nothing after the first time
-            const seenKey = uid ? "u:" + uid : null;
-            const already = seenKey ? await env.J.get(seenKey) : null;
-            if (!already) {
-              if (seenKey) await env.J.put(seenKey, kind, { expirationTtl: 60 * 60 * 24 * 30 });
-              const k = "c:" + name;
-              await env.J.put(k, String((+await env.J.get(k) || 0) + 1));
-            }
-            // the log is diagnostic only: refresh it once an hour instead of rewriting it per event
+            const k = "c:" + name;
+            await env.J.put(k, String((+await env.J.get(k) || 0) + 1));
+            counted = true;
+            // the log is diagnostic: one refresh an hour, not one rewrite per event
             const hour = new Date().toISOString().slice(0, 13);
-            const lastHour = await env.J.get("log:hour");
-            if (lastHour !== hour) {
+            if ((await env.J.get("log:hour")) !== hour) {
               const log = JSON.parse(await env.J.get("log") || "[]");
               log.push({ t: new Date().toISOString(), kind, src: name });
               await env.J.put("log", JSON.stringify(log.slice(-200)));
@@ -57,9 +53,10 @@ var worker_default = {
           }
         }
       } catch (e) {
-        return J({ ok: true, note: "write skipped: " + String((e && e.message) || e).slice(0, 120) });
+        note = "not counted, storage unavailable: " + String((e && e.message) || e).slice(0, 120);
       }
-      return J({ ok: true });
+      // always 2xx: a non-2xx makes Telegram redeliver the same update, and every redelivery wrote again
+      return J(note ? { ok: true, counted, note } : { ok: true, counted });
     }
 
     return new Response("ok");

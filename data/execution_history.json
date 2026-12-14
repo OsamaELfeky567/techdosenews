@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-14T18:15:09.026Z",
+    "status": "published",
+    "title": "كيف تستعد الشركات الإماراتية لتحول الفوترة الإلكترونية عبر أربع أولويات",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (617w)",
+      "thin after dropping unverified numbers (538w)",
+      "thin after dropping unverified numbers (606w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T17:29:09.886Z",
     "status": "published",
     "title": "تحديث One UI 9.5 التجريبي يضيف بطاقات ذكية ومساعداً متطوراً لجدولة الحجوزات",
@@ -614,12 +626,5 @@
       "thin after dropping unverified numbers (526w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-12T09:57:05.168Z",
-    "status": "published",
-    "title": "تفاصيل بطاقة نظام أسترا ونموذج جي بي تي من شركة أوبن إيه آي",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

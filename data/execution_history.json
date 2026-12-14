@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-14T14:29:14.679Z",
+    "status": "published",
+    "title": "ريلمي تكشف عن التصميم الرسمي وخيارات الألوان لهاتفها القادم ريلمي 17 ألترا",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "gate: near-duplicate title of art-1797236987409-lhrqn5",
+      "thin after dropping unverified numbers (399w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-14T13:43:10.768Z",
     "status": "published",
     "title": "توقعات بحدوث ازدحام مروري عند محطات شحن السيارات الكهربائية",
@@ -601,16 +614,6 @@
     "title": "جوجل تطلق تحديثات جديدة لخاصية المهارات في ميزة جمناي داخل متصفح كروم",
     "errors": [
       "thin after dropping unverified numbers (632w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-11T17:32:22.924Z",
-    "status": "published",
-    "title": "تفاصيل نتائج حفل جوائز الألعاب لعام 2026 وغياب لعبة جديدة منتظرة",
-    "errors": [
-      "feed techxar: fetch failed",
-      "analysis dropped: too short (26w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

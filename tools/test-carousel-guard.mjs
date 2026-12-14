@@ -121,6 +121,7 @@ async function run(label, { envOpts, fetchOpts, probe = false }) {
   const r = await run("ambiguous", { envOpts: {}, fetchOpts: { list: [], publishReturns: {} } });
   ok("ambiguous: exactly one publish attempt (no automatic retry)", r.log.publishCalls === 1, r.log);
   ok("ambiguous: not reported as success", r.body.ok === false && r.body.needs_verification === true && r.body.retry === false, r.body);
+  ok("ambiguous: exactly one account read after the publish (no polling loop)", r.log.listCalls === 2, r.log);
 }
 {
   // 4) Ambiguous reply, account shows the post -> published, recovered, single attempt.

@@ -515,14 +515,10 @@ async function handleIgCarousel(env, req) {
   const st = await igStatus(env, c.id);
   if (st !== "FINISHED") return fail("carousel not ready", st);
   const p = await postJson(igG + env.IG_USER_ID + "/media_publish", { creation_id: c.id, access_token: env.IG_PAGE_TOKEN });
-  // An ambiguous reply is never success and never retried here: read the account, then report the truth.
-  let landed = null;
-  if (!p.id) {
-    for (let i = 0; i < 4 && !landed; i++) {
-      if (i) await new Promise((r) => setTimeout(r, 20000));
-      landed = await igFindPosted(env, caption, 15 * 60 * 1000).catch(() => null);
-    }
-  }
+  // An ambiguous reply is never success and never retried here. One read, not a poll: the account is
+  // not checked in a loop. If this single read does not show the post, the result stays unverified
+  // and the routine read check settles it later.
+  const landed = p.id ? null : await igFindPosted(env, caption, 15 * 60 * 1000).catch(() => null);
   let saved = false;
   if (p.id) saved = await kvPut(env, key, p.id, { expirationTtl: 60 * 60 * 24 * 30 });
   else if (landed && landed.id) saved = await kvPut(env, key, landed.id, { expirationTtl: 60 * 60 * 24 * 30 });

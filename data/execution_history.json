@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-14T13:43:10.768Z",
+    "status": "published",
+    "title": "توقعات بحدوث ازدحام مروري عند محطات شحن السيارات الكهربائية",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (517w)",
+      "thin after dropping unverified numbers (613w)",
+      "thin after dropping unverified numbers (629w)",
+      "thin after dropping unverified numbers (604w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T12:57:08.665Z",
     "status": "published",
     "title": "ArabyAds تتيح إدارة إعلانات ChatGPT للعلامات التجارية والوكالات",
@@ -599,13 +612,6 @@
       "feed techxar: fetch failed",
       "analysis dropped: too short (26w)"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-11T11:32:21.019Z",
-    "status": "published",
-    "title": "فوز لعبة جي تي إيه 6 بجائزة لعبة العام في حفل توزيع جوائز الألعاب",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

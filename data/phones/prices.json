@@ -12,7 +12,7 @@
    },
    "SA": {
     "currency": "SAR",
-    "min": 4999,
+    "min": 5172,
     "max": 8599,
     "n": 4,
     "source": "extra.com",
@@ -39,8 +39,8 @@
    "EG": {
     "currency": "EGP",
     "min": 76666,
-    "max": 76666,
-    "n": 4,
+    "max": 104444,
+    "n": 5,
     "source": "dream2000.com",
     "date": "2026-12-14"
    }
@@ -109,6 +109,9 @@
   "galaxy-a26-5g": {},
   "tecno-spark-go-3": {},
   "iphone-13": {},
-  "iphone-15": {}
+  "iphone-15": {},
+  "honor-x7e": {},
+  "vivo-y11d": {},
+  "iphone-air": {}
  }
 }

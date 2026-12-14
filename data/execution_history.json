@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-14T18:57:39.776Z",
+    "status": "published",
+    "title": "رئيس Anthropic يؤكد جاهزية نماذج الذكاء الاصطناعي للطرح",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (634w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T18:15:09.026Z",
     "status": "published",
     "title": "كيف تستعد الشركات الإماراتية لتحول الفوترة الإلكترونية عبر أربع أولويات",
@@ -613,18 +623,5 @@
     "title": "عرض جديد يتيح هاتف Pixel 11 Pro مع ساعة ذكية مجانية من أمازون",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T10:43:04.160Z",
-    "status": "published",
-    "title": "شركة Instinct تطلق تطبيقها الخاص تزامنا مع قيود واتساب الجديدة على وكلاء الذكاء الاصطناعي",
-    "errors": [
-      "thin after dropping unverified numbers (647w)",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
-      "thin after dropping unverified numbers (627w)",
-      "thin after dropping unverified numbers (526w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

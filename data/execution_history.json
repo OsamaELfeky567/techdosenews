@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-14T12:57:08.665Z",
+    "status": "published",
+    "title": "ArabyAds تتيح إدارة إعلانات ChatGPT للعلامات التجارية والوكالات",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (516w)",
+      "thin after dropping unverified numbers (569w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T12:15:11.355Z",
     "status": "published",
     "title": "أبرز ألعاب عام 2026 تتجاوز حدود العناوين الكبرى",
@@ -595,25 +606,6 @@
     "status": "published",
     "title": "فوز لعبة جي تي إيه 6 بجائزة لعبة العام في حفل توزيع جوائز الألعاب",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-11T05:32:20.405Z",
-    "status": "published",
-    "title": "قائمة الفائزين الكاملة في حفل توزيع جوائز الألعاب لعام 2026 وتتويج الجوائز الكبرى",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T12:18:46.323Z",
-    "status": "published",
-    "title": "سيارة رياضية متعددة الاستخدامات جديدة من الصين تثير ردود فعل واسعة",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: fetch failed",
-      "feed techwd: This operation was aborted",
-      "thin after dropping unverified numbers (631w)"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

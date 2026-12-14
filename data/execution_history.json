@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-14T21:43:11.758Z",
+    "status": "published",
+    "title": "أوبن إيه آي تطلق واجهة سكاي دايف الجديدة لتشغيل الحواسيب بالكلمات",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techwd: This operation was aborted",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T20:54:27.332Z",
     "status": "published",
     "title": "نجاح مطورين في كسر حماية شاشة التحكم الخلفية Xiaomi YU7 والكشف عن مواصفات العتاد",
@@ -619,16 +630,5 @@
       "thin after dropping unverified numbers (520w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T13:43:13.938Z",
-    "status": "published",
-    "title": "تطورات تقنية جديدة في تجارب الألعاب والبرمجيات الرقمية",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2741",
-      "thin after dropping unverified numbers (627w)",
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2756"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

@@ -1,13 +1,10 @@
 [
   {
-    "at": "2026-12-14T12:18:46.323Z",
+    "at": "2026-12-14T12:15:11.355Z",
     "status": "published",
-    "title": "سيارة رياضية متعددة الاستخدامات جديدة من الصين تثير ردود فعل واسعة",
+    "title": "أبرز ألعاب عام 2026 تتجاوز حدود العناوين الكبرى",
     "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: fetch failed",
-      "feed techwd: This operation was aborted",
-      "thin after dropping unverified numbers (631w)"
+      "feed coindesk: HTTP 429"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   },
@@ -605,6 +602,18 @@
     "status": "published",
     "title": "قائمة الفائزين الكاملة في حفل توزيع جوائز الألعاب لعام 2026 وتتويج الجوائز الكبرى",
     "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-14T12:18:46.323Z",
+    "status": "published",
+    "title": "سيارة رياضية متعددة الاستخدامات جديدة من الصين تثير ردود فعل واسعة",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "feed techwd: This operation was aborted",
+      "thin after dropping unverified numbers (631w)"
+    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

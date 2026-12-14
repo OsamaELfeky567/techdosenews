@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-14T06:15:07.374Z",
+    "status": "published",
+    "title": "عطل تقني يضرب خدمات ميتا ويؤثر على آلاف المستخدمين حول العالم",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T05:20:14.970Z",
     "status": "published",
     "title": "إلغاء مئات الرحلات الجوية في الهند بسبب عطل تقني مفاجئ",
@@ -562,13 +571,6 @@
   },
   {
     "at": "2026-12-09T17:47:46.719Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-09T17:32:23.539Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

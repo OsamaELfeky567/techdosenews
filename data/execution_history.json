@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-14T20:54:27.332Z",
+    "status": "published",
+    "title": "نجاح مطورين في كسر حماية شاشة التحكم الخلفية Xiaomi YU7 والكشف عن مواصفات العتاد",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (640w)",
+      "thin after dropping unverified numbers (337w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (628w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-14T20:29:08.835Z",
     "status": "published",
     "title": "عودة توفر أجهزة بلايستيشن 5 وبلايستيشن 5 برو لفترة قصيرة قبل نفاد الكمية",
@@ -617,14 +630,5 @@
       "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2756"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-12T12:57:04.875Z",
-    "status": "published",
-    "title": "سهم إنفيديا يفقد مكاسب عودة جنسن هوانغ ويقترب من أدنى مستوى سنوي",
-    "errors": [
-      "thin after dropping unverified numbers (621w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

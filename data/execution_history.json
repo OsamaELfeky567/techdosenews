@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-14T20:29:08.835Z",
+    "status": "published",
+    "title": "عودة توفر أجهزة بلايستيشن 5 وبلايستيشن 5 برو لفترة قصيرة قبل نفاد الكمية",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T19:43:07.513Z",
     "status": "published",
     "title": "سلسلة Pura X Max تدعم زخم هواوي في سوق الهواتف الذكية",
@@ -615,16 +624,6 @@
     "title": "سهم إنفيديا يفقد مكاسب عودة جنسن هوانغ ويقترب من أدنى مستوى سنوي",
     "errors": [
       "thin after dropping unverified numbers (621w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T12:15:08.748Z",
-    "status": "published",
-    "title": "حقيقة الوضع المقيد في هواتف آيفون عند التأخر في دفع الأقساط",
-    "errors": [
-      "thin after dropping unverified numbers (544w)",
-      "thin after dropping unverified numbers (508w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

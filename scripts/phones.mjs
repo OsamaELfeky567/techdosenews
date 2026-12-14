@@ -187,6 +187,8 @@ ${cmps.length ? `<h2>مقارنات مباشرة</h2><ul>${cmps.map(c => `<li><a
   return page({ title: 'أسعار ومواصفات الهواتف في مصر والسعودية والإمارات | TD بالعربي', desc: `دليل هواتف TD بالعربي: مواصفات كاملة وأسعار في مصر والسعودية والإمارات بتاريخ ${ARD(prices.as_of)}، ومقارنات بين الهواتف.`, path: '/phones/', body });
 }
 
+const BRAND_AR_P = { apple: 'أبل', samsung: 'سامسونج', honor: 'هونر', huawei: 'هواوي', xiaomi: 'شاومي', redmi: 'ريدمي', poco: 'بوكو', oppo: 'أوبو', vivo: 'فيفو', realme: 'ريلمي', infinix: 'إنفينكس', oneplus: 'ون بلس', nokia: 'نوكيا', motorola: 'موتورولا', tecno: 'تكنو', google: 'جوجل', nothing: 'ناثينج', lenovo: 'لينوفو', itel: 'آيتل' };
+const brandLabel = b => BRAND_AR_P[String(b || '').toLowerCase()] || String(b || '');
 function hubComparePage(cmps) {
   const rank = c => Math.min((bsFor(c.a) || {}).rank || 999, (bsFor(c.b) || {}).rank || 999);
   const sorted = [...cmps].sort((x, y) => rank(x) - rank(y));
@@ -197,10 +199,54 @@ function hubComparePage(cmps) {
     const tag = (m, b) => b ? `${esc(m.name_ar)} <span style="font-size:.8rem;color:#c2410c;font-weight:700">(الأكثر مبيعًا #${AR(b.rank)})</span>` : esc(m.name_ar);
     return `<tr><td><a href="${c.path}"><strong>${tag(c.a, b1)}</strong> ضد <strong>${tag(c.b, b2)}</strong></a></td><td>${esc(money(ea))} / ${esc(money(eb))}</td></tr>`;
   };
+  // أداة «قارن أي هاتفين»: بتشتغل من غير صفحة جديدة، والبيانات نفس اللي بتبني منها صفحات المقارنة.
+  const toolData = models.map(m => {
+    const ea = egPrice(m, PRICES);
+    const sa = (PRICES.models[m.slug] || {}).SA;
+    return { s: m.slug, n: m.name_ar, b: brandLabel(m.brand), sp: SPEC_ROWS.map(([k]) => m.specs[k] || '—'), eg: ea ? (ea.avg || ea.min) : null, sa: sa ? (sa.avg || sa.min) : null };
+  });
+  const pairPath = {};
+  for (const c of cmps) { pairPath[c.a.slug + '-' + c.b.slug] = c.path; pairPath[c.b.slug + '-' + c.a.slug] = c.path; }
+  const brands = [...new Set(models.map(m => m.brand))];
+  const opts = brands.map(b => `<optgroup label="${esc(brandLabel(b))}">${models.filter(m => m.brand === b).sort((x, y) => x.name_ar.localeCompare(y.name_ar, 'ar')).map(m => `<option value="${esc(m.slug)}">${esc(m.name_ar)}</option>`).join('')}</optgroup>`).join('');
+  const tool = `<h2>قارن أي هاتفين بنفسك</h2>
+<p>اختار أي هاتفين من الدليل (${AR(models.length)} موديل) وشوف المواصفات والسعر جنب بعض على طول.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><select id="cpA" aria-label="الهاتف الأول" style="flex:1;min-width:200px;padding:11px 13px;border:1px solid #e5e7eb;border-radius:12px;font:inherit;background:#fff">${opts}</select><select id="cpB" aria-label="الهاتف التاني" style="flex:1;min-width:200px;padding:11px 13px;border:1px solid #e5e7eb;border-radius:12px;font:inherit;background:#fff">${opts}</select></div>
+<div id="cpOut"></div>
+<script>
+var CP=${JSON.stringify(toolData)},PATHS=${JSON.stringify(pairPath)},LAB=${JSON.stringify(Object.fromEntries(SPEC_ROWS))};
+var AR=function(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var NF=function(n){return AR(Number(n).toLocaleString('en-US'))};
+(function(){
+var A=document.getElementById('cpA'),B=document.getElementById('cpB'),O=document.getElementById('cpOut');
+function find(s){for(var i=0;i<CP.length;i++)if(CP[i].s===s)return CP[i];return null}
+function render(){
+ var a=find(A.value),b=find(B.value);if(!a||!b){O.innerHTML='';return}
+ if(a.s===b.s){O.innerHTML='<p class="pn">اختار هاتفين مختلفين.</p>';return}
+ var h='<div class="pw"><table class="pt"><thead><tr><th></th><th>'+a.n+'</th><th>'+b.n+'</th></tr></thead><tbody>';
+ h+='<tr><td>الشركة</td><td>'+a.b+'</td><td>'+b.b+'</td></tr>';
+ Object.keys(LAB).forEach(function(k,i){h+='<tr><td>'+LAB[k]+'</td><td>'+a.sp[i]+'</td><td>'+b.sp[i]+'</td></tr>'});
+ h+='<tr><td>السعر في مصر</td><td>'+(a.eg?NF(a.eg)+' جنيه':'لا يوجد سعر')+'</td><td>'+(b.eg?NF(b.eg)+' جنيه':'لا يوجد سعر')+'</td></tr>';
+ h+='<tr><td>السعر في السعودية</td><td>'+(a.sa?NF(a.sa)+' ريال':'لا يوجد سعر')+'</td><td>'+(b.sa?NF(b.sa)+' ريال':'لا يوجد سعر')+'</td></tr>';
+ h+='</tbody></table></div>';
+ var p=PATHS[a.s+'-'+b.s];
+ h+='<p class="pn">'+(p?'<a href="'+p+'">المقارنة الكاملة بينهم: مين يكسب في إيه</a> · ':'')+'<a href="/phones/'+a.s+'/">صفحة '+a.n+'</a> · <a href="/phones/'+b.s+'/">صفحة '+b.n+'</a></p>';
+ O.innerHTML=h;
+ var u=new URL(location.href);u.searchParams.set('a',a.s);u.searchParams.set('b',b.s);history.replaceState(null,'',u);
+}
+A.addEventListener('change',render);B.addEventListener('change',render);
+var q=new URL(location.href).searchParams;
+if(q.get('a'))A.value=q.get('a');if(q.get('b'))B.value=q.get('b');
+if(A.value===B.value&&CP.length>1){var other=CP.filter(function(x){return x.s!==A.value})[0];if(other)B.value=other.s;}
+render();
+})();
+</script>`;
   const body = `${CSS}<nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/phones/">هواتف ذكية</a> › مقارنات</nav>
 <h1>مقارنات الهواتف: المواصفات والسعر في مصر</h1>
 <p>كل مقارنة هنا بين هاتفين <b>من شركتين مختلفتين</b> في نفس الفئة السعرية، والاختيار بيبدأ من قايمة <a href="/prices/">الأكثر مبيعًا في مصر</a>: بناخد الموبايلات اللي الناس بتشتريها فعلًا ونقارن كل واحد بأقرب منافس ليه. المواصفات من الصفحات الرسمية للشركات المصنعة، والأسعار من المتاجر المصرية.</p>
 <p>في كل صفحة هتلاقي جدول مواصفات كامل، و<b>مين يكسب في إيه</b> (الشاشة، الكاميرا، الأداء، البطارية، المتانة، السعر)، وخلاصة تقولك تختار مين على حسب أولويتك.</p>
+${tool}
+<h2>مقارنات جاهزة</h2>
 <div class="pw"><table class="pt"><thead><tr><th>المقارنة</th><th>متوسط السعر في مصر</th></tr></thead><tbody>${sorted.map(row).join('')}</tbody></table></div>
 <p class="pn">ترتيب «الأكثر مبيعًا» محسوب من ترتيب الشعبية في المتاجر المصرية، ومتوسط السعر = متوسط أعلى وأقل سعر للموديل بين المتاجر يوم التحديث. الأسعار بتتغير باستمرار — راجع السعر النهائي وقت الشراء.</p>
 <ul><li><a href="/prices/">أسعار الموبايلات في مصر — الأكثر مبيعًا</a></li><li><a href="/phones/">دليل الهواتف: المواصفات والأسعار</a></li></ul>`;

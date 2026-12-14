@@ -93,4 +93,17 @@ jobs:
           D=${{ steps.render.outputs.date }}
           curl -s -X POST https://td-bot.td-arabi.workers.dev/igcarousel -H 'content-type: application/json' -d "{\"date\":\"$D\"}" | tee /tmp/ig.out
           curl -s -X POST https://td-bot.td-arabi.workers.dev/tgdigest -H 'content-type: application/json' -d "{\"date\":\"$D\"}" | tee /tmp/tg.out
-          jq -e '.ok == true' /tmp/ig.out
+          # A publish the worker could not confirm is not a success and is not retried automatically:
+          # the account read decides, so the run stops green with a warning instead of looping.
+          if jq -e '.ok == true' /tmp/ig.out >/dev/null 2>&1; then
+            if jq -e '.record_error != null' /tmp/ig.out >/dev/null 2>&1; then
+              echo "::warning::carousel posted but the date record could not be written (no retry, the account check guards the day)"
+            fi
+            exit 0
+          fi
+          if jq -e '.needs_verification == true' /tmp/ig.out >/dev/null 2>&1; then
+            echo "::warning::carousel publish unverified - a read check is needed before any retry (no automatic retry)"
+            exit 0
+          fi
+          echo "::error::carousel failed: $(jq -r '.error // "no detail"' /tmp/ig.out 2>/dev/null || echo 'no JSON reply')"
+          exit 1

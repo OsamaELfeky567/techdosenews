@@ -5,6 +5,7 @@
 // KV binding: SUBS (subscriber ids, post markers)
 
 import { handleFbStory } from "./fbstory.js";
+import { carouselGate, carouselTodayFrom, resolvePublish } from "./carousel-logic.js";
 
 const TG = "https://api.telegram.org";
 const JOINS_URL = "https://td-joins.td-arabi.workers.dev/h"; // join counter; the secret travels in a header from a Worker secret, never in a public URL
@@ -441,38 +442,71 @@ async function igRecent(env, limit = 12) {
   return Array.isArray(r.data) ? r.data : [];
 }
 // the publish call can answer with a rate-limit error after the post has already landed, so never trust it alone
-async function igFindPosted(env, caption, sinceMs) {
-  const list = await igRecent(env);
+function igFindIn(list, caption, sinceMs) {
   const now = Date.now();
-  for (const m of list) {
+  for (const m of list || []) {
     const t = Date.parse(m.timestamp || "");
     if (!t || now - t > sinceMs) continue;
     if (capSame(m.caption, caption)) return m;
   }
   return null;
 }
+async function igFindPosted(env, caption, sinceMs) {
+  return igFindIn(await igRecent(env), caption, sinceMs);
+}
+// A KV read or write that fails (quota, 5xx) must not throw the whole handler into a bare 1101,
+// and it must never be mistaken for "no record exists".
+async function kvGet(env, key) {
+  try { return { ok: true, value: await env.SUBS.get(key) }; } catch (e) { return { ok: false, value: null, error: String((e && e.message) || e) }; }
+}
+async function kvPut(env, key, value, opts) {
+  try { await env.SUBS.put(key, value, opts || {}); return true; } catch (e) { return false; }
+}
 async function handleIgCarousel(env, req) {
   if (!env.IG_PAGE_TOKEN || !env.IG_USER_ID) return json({ ok: false, error: "ig not configured" }, 503);
   const body = await req.json().catch(() => ({}));
   const date = String(body.date || "");
   if (date !== cairoNow().date) return json({ ok: false, error: "date is not today (Cairo)" }, 400);
+  // Read-only probe: same state checks, nothing is created or posted. Needs the test token.
+  const probe = body.probe === true && !!env.PUSH_TEST_TOKEN && req.headers.get("x-probe-token") === env.PUSH_TEST_TOKEN;
   const key = "igcar:" + date;
-  if (await env.SUBS.get(key)) return json({ ok: true, skipped: "already posted" });
+  const igcarLast = (o) => kvPut(env, "igcar-last", JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 14 });
+  const guard = await kvGet(env, key);
+  if (guard.value && !probe) return json({ ok: true, skipped: "already posted", media_id: guard.value, guard: "kv" });
   const base = `${env.SITE}/carousel/${date}/`;
   const mr = await fetch(base + "meta.json?c=" + Date.now());
   if (!mr.ok) return json({ ok: false, error: "meta not live", status: mr.status }, 404);
   const meta = await mr.json();
   const slides = (meta.slides || []).slice(0, 10);
   if (slides.length < 5) return json({ ok: false, error: "too few slides" }, 422);
-  const fail = async (error, detail) => { await env.SUBS.put("igcar-last", JSON.stringify({ date, ok: false, error, detail: String(detail || "").slice(0, 200), at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 }); return json({ ok: false, error, detail }, 502); };
   const caption = String(meta.caption || "").slice(0, 2000);
-  // hard guard: never publish the same caption twice inside one hour, whatever the API told us last time
-  const dup = await igFindPosted(env, caption, 60 * 60 * 1000);
-  if (dup) {
-    await env.SUBS.put(key, dup.id, { expirationTtl: 60 * 60 * 24 * 30 });
-    await env.SUBS.put("igcar-last", JSON.stringify({ date, ok: true, media_id: dup.id, permalink: dup.permalink || "", slides: slides.length, guard: "duplicate caption within 1h", at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
-    return json({ ok: true, skipped: "duplicate caption within 1h", media_id: dup.id, permalink: dup.permalink || "" });
+  // State checks. The KV guard can fail (quota, 5xx); the account itself is then the guard.
+  const recent = await igRecent(env, 20).catch(() => null);
+  const accountOk = Array.isArray(recent);
+  const todayCarousel = accountOk ? carouselTodayFrom(recent, date) : null;
+  const captionDup = accountOk ? igFindIn(recent, caption, 60 * 60 * 1000) : null;
+  const decision = carouselGate({ kvGuardId: guard.value || null, kvOk: guard.ok, accountOk, todayCarousel, captionDup });
+  if (probe) {
+    return json({
+      ok: true,
+      probe: true,
+      decision,
+      kv_ok: guard.ok,
+      account_ok: accountOk,
+      slides: slides.length,
+      recent: accountOk ? recent.slice(0, 6).map((m) => ({ id: m.id, media_type: m.media_type, timestamp: m.timestamp })) : null,
+    });
   }
+  if (decision.action === "hold") {
+    await igcarLast({ date, ok: false, status: "held", error: decision.reason, at: new Date().toISOString() });
+    return json({ ok: false, needs_verification: true, retry: false, status: "held", error: decision.reason });
+  }
+  if (decision.action === "skip") {
+    if (decision.media_id) await kvPut(env, key, decision.media_id, { expirationTtl: 60 * 60 * 24 * 30 });
+    await igcarLast({ date, ok: true, status: "skipped", media_id: decision.media_id || "", permalink: decision.permalink || "", guard: decision.guard, at: new Date().toISOString() });
+    return json({ ok: true, skipped: decision.reason, guard: decision.guard, media_id: decision.media_id || "", permalink: decision.permalink || "" });
+  }
+  const fail = async (error, detail) => { await igcarLast({ date, ok: false, status: "failed", error, detail: String(detail || "").slice(0, 200), at: new Date().toISOString() }); return json({ ok: false, error, detail }, 502); };
   const kids = await Promise.all(slides.map((s) => postJson(igG + env.IG_USER_ID + "/media", { image_url: base + s, is_carousel_item: true, access_token: env.IG_PAGE_TOKEN })));
   if (kids.some((k) => !k.id)) return fail("child container error", kids.find((k) => !k.id)?.error?.message);
   for (const k of kids) { const st = await igStatus(env, k.id); if (st !== "FINISHED") return fail("child not ready", st); }
@@ -480,32 +514,35 @@ async function handleIgCarousel(env, req) {
   if (!c.id) return fail("carousel container error", c.error?.message);
   const st = await igStatus(env, c.id);
   if (st !== "FINISHED") return fail("carousel not ready", st);
-  const publishBody = { creation_id: c.id, access_token: env.IG_PAGE_TOKEN };
-  let p = await postJson(igG + env.IG_USER_ID + "/media_publish", publishBody);
+  const p = await postJson(igG + env.IG_USER_ID + "/media_publish", { creation_id: c.id, access_token: env.IG_PAGE_TOKEN });
+  // An ambiguous reply is never success and never retried here: read the account, then report the truth.
+  let landed = null;
   if (!p.id) {
-    // check the account before believing the error: the post often lands anyway
-    const landed = await igFindPosted(env, caption, 20 * 60 * 1000);
-    if (landed) {
-      p = { id: landed.id, recovered: true, permalink: landed.permalink || "" };
-    } else {
-      const p2 = await postJson(igG + env.IG_USER_ID + "/media_publish", publishBody);
-      if (!p2.id) return fail("publish error", p2.error?.message || p.error?.message);
-      p = p2;
+    for (let i = 0; i < 4 && !landed; i++) {
+      if (i) await new Promise((r) => setTimeout(r, 20000));
+      landed = await igFindPosted(env, caption, 15 * 60 * 1000).catch(() => null);
     }
   }
-  await env.SUBS.put(key, p.id, { expirationTtl: 60 * 60 * 24 * 30 });
-  let permalink = p.permalink || "";
-  if (!permalink) { try { permalink = (await (await fetch(igG + p.id + "?fields=permalink&access_token=" + env.IG_PAGE_TOKEN)).json()).permalink || ""; } catch {} }
-  await env.SUBS.put("igcar-last", JSON.stringify({ date, ok: true, media_id: p.id, permalink, slides: slides.length, recovered: !!p.recovered, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
-  // one native Facebook photo post a day, no link: the cover slide with the headlines
+  let saved = false;
+  if (p.id) saved = await kvPut(env, key, p.id, { expirationTtl: 60 * 60 * 24 * 30 });
+  else if (landed && landed.id) saved = await kvPut(env, key, landed.id, { expirationTtl: 60 * 60 * 24 * 30 });
+  const res = resolvePublish({ publishedId: p.id || "", publishedPermalink: p.permalink || "", landed, recordSaved: saved });
+  let permalink = res.permalink;
+  if (res.ok && !permalink && res.media_id) { try { permalink = (await (await fetch(igG + res.media_id + "?fields=permalink&access_token=" + env.IG_PAGE_TOKEN)).json()).permalink || ""; } catch {} }
+  await igcarLast({ date, ok: res.ok, status: res.status, media_id: res.media_id || "", permalink, slides: slides.length, recovered: !!res.recovered, record_error: res.record_error || null, error: res.error || null, at: new Date().toISOString() });
+  if (!res.ok) return json({ ok: false, needs_verification: true, retry: false, status: res.status, error: res.error });
+  // one native Facebook photo post a day, no link: the cover slide with the headlines.
+  // Only when its own guard could be read, so a failed write cannot post it twice.
   let fbNative = false;
-  if (env.FB_PAGE_TOKEN && !(await env.SUBS.get("fbnative:" + date))) {
+  const fbg = await kvGet(env, "fbnative:" + date);
+  if (env.FB_PAGE_TOKEN && fbg.ok && !fbg.value) {
     const heads = (meta.stories || []).slice(0, 5).map((s, i) => `${i + 1}. ${s.title}`).join("\n");
     const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: base + slides[0], message: "أهم أخبار التقنية اليوم:\n\n" + heads + "\n\nأي خبر منهم لفت انتباهك أكثر؟ اكتب رقمه في التعليقات 👇", access_token: env.FB_PAGE_TOKEN });
-    if (f.id) { fbNative = true; await env.SUBS.put("fbnative:" + date, f.id, { expirationTtl: 172800 }); }
+    if (f.id) { fbNative = true; await kvPut(env, "fbnative:" + date, f.id, { expirationTtl: 172800 }); }
   }
-  return json({ ok: true, media_id: p.id, permalink, fb_native: fbNative, recovered: !!p.recovered });
+  return json({ ok: true, status: res.status, media_id: res.media_id, permalink, fb_native: fbNative, recovered: !!res.recovered, record_error: res.record_error || null });
 }
+
 // Read back one IG media item (used to verify a story that was just published)
 async function handleIgCheck(env, url) {
   const id = String(url.searchParams.get("id") || "");

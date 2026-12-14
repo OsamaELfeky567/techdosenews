@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-14T15:43:08.512Z",
+    "status": "published",
+    "title": "ريلمي تطلق شعارها الجديد Own Your Game وتوجه تركيزها نحو الألعاب المحمولة",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (591w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T15:15:09.606Z",
     "status": "published",
     "title": "مهندس في تسلا يكشف عن طريقة مبتكرة لزيادة نطاق سير السيارات الكهربائية في الشتاء",
@@ -606,18 +616,6 @@
     "errors": [
       "gate: near-duplicate title of art-1796878901251-jmzzp3",
       "thin after dropping unverified numbers (502w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T07:43:04.467Z",
-    "status": "published",
-    "title": "تجربة قيادة سيارة ريفيان آر تو الجديدة دون نظام كاربلاي",
-    "errors": [
-      "gate: near-duplicate title of art-1796967161931-6b0d2i",
-      "thin after dropping unverified numbers (590w)",
-      "gate: near-duplicate title of art-1796967161931-6b0d2i",
-      "thin after dropping unverified numbers (548w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

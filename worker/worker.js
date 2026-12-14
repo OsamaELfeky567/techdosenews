@@ -7,7 +7,7 @@
 import { handleFbStory } from "./fbstory.js";
 
 const TG = "https://api.telegram.org";
-const JOINS_URL = "https://td-joins.td-arabi.workers.dev/h/ibjtccmo43iv"; // join counter for the channel
+const JOINS_URL = "https://td-joins.td-arabi.workers.dev/h"; // join counter; the secret travels in a header from a Worker secret, never in a public URL
 
 const FOOTER = "\n\n📢 قناة TD بالعربي: https://t.me/TDArabi_News\n🌐 أخبار التقنية: https://td-arabi.com";
 
@@ -1261,7 +1261,7 @@ export default {
       const update = await req.json().catch(() => null);
       if (update) {
         // Channel joins are counted by the td-joins worker; this bot owns messages, /start and photos.
-        if (update.chat_member) ctx.waitUntil(env.JOINS.fetch(JOINS_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(update) }).catch(() => {}));
+        if (update.chat_member) ctx.waitUntil(env.JOINS.fetch(JOINS_URL, { method: "POST", headers: { "content-type": "application/json", "x-joins-secret": env.JOINS_SECRET || "" }, body: JSON.stringify(update) }).catch(() => {}));
         ctx.waitUntil(handleUpdate(env, update));
       }
       return json({ ok: true });

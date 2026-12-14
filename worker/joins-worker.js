@@ -16,8 +16,14 @@ var worker_default = {
   async fetch(req, env) {
     const u = new URL(req.url), p = u.pathname.split("/").filter(Boolean);
     const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
+    // No configured secret means the endpoint cannot verify anyone: refuse to process anything at all
+    // rather than falling through to a friendly "ok" that looks like a healthy, authenticated service.
+    if (!env.SECRET) return J({ ok: false, error: "not configured" }, 503);
+    const given = req.headers.get("x-joins-secret") || p[1] || "";
+    const authed = given.length === env.SECRET.length && [...given].every((c, i) => c === env.SECRET[i]);
+    if (!authed) return J({ ok: false, error: "forbidden" }, 403);
 
-    if (p[0] === "stats" && p[1] === env.SECRET) {
+    if (p[0] === "stats") {
       const out = {};
       let cursor;
       do {
@@ -28,7 +34,7 @@ var worker_default = {
       return J({ joined_by_link: out, recent: JSON.parse(await env.J.get("log") || "[]").slice(-50) });
     }
 
-    if (req.method === "POST" && p[0] === "h" && p[1] === env.SECRET) {
+    if (req.method === "POST" && p[0] === "h") {
       let counted = false, note = null;
       try {
         const up = await req.json().catch(() => ({}));

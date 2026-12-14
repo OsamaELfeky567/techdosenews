@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-14T06:57:10.261Z",
+    "status": "published",
+    "title": "رئيس وزراء أستراليا يؤكد ضرورة بقاء الذكاء الاصطناعي تحت السيطرة البشرية",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (605w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T06:15:07.374Z",
     "status": "published",
     "title": "عطل تقني يضرب خدمات ميتا ويؤثر على آلاف المستخدمين حول العالم",
@@ -568,12 +578,5 @@
     "title": "تفاصيل جوائز The Game Awards 2026 وترشيحات لعبة GTA 6 المرتقبة",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-09T17:47:46.719Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

@@ -79,7 +79,8 @@
       "model": "gemini-3.8-flash-tts",
       "speed": 1.2,
       "at": "2026-12-14T08:31:02.968Z"
-    }
+    },
+    "layout_variant": 1
   },
   {
     "id": "art-1797234218182-jr6xnl",
@@ -390,7 +391,16 @@
     "facts_source": "https://www.alkhaleej.ae/2026-12-14/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9-%D9%88%D8%B7%D9%8A%D8%B1%D8%A7%D9%86/%D8%A3%D9%83%D8%A8%D8%B1-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B7%D9%8A%D8%B1%D8%A7%D9%86-%D9%81%D9%8A-%D8%A7%D9%84%D9%87%D9%86%D8%AF-%D8%AA%D9%84%D8%BA%D9%8A-%D9%85%D8%A6%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA-%D8%B9%D9%84%D9%89-%D8%AE%D9%84%D9%81%D9%8A%D8%A9-%D8%B9%D8%B7%D9%84-%D9%81%D9%8A-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%85%D8%A7%D9%8A%D9%83%D8%B1%D9%88%D8%B3%D9%88%D9%81%D8%AA",
     "facts_extra_sources": [],
     "path": "/news/microsoft-outage-cancels-flights-in-india-4rbccs/",
-    "layout_variant": 2
+    "layout_variant": 2,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797225638570-4rbccs.mp3",
+      "dur": 342.6,
+      "size": 2056268,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-14T08:27:03.851Z"
+    }
   },
   {
     "id": "art-1797223423398-mm526e",
@@ -700,7 +710,16 @@
       "5+1000"
     ],
     "path": "/news/gta-6-lucia-cellerica-side-quests-analysis-05xfnf/",
-    "layout_variant": 0
+    "layout_variant": 0,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797191084847-05xfnf.mp3",
+      "dur": 345.9,
+      "size": 2075708,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-14T08:28:02.131Z"
+    }
   },
   {
     "id": "art-1797185747028-apurmw",
@@ -1321,7 +1340,16 @@
     "facts_source": "https://www.hankyung.com/article/202612136369i",
     "facts_extra_sources": [],
     "path": "/news/microsoft-considers-japan-investment-due-to-power-grid-issue-yevs51/",
-    "layout_variant": 0
+    "layout_variant": 0,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797165849078-yevs51.mp3",
+      "dur": 347.1,
+      "size": 2083196,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-14T08:29:00.253Z"
+    }
   },
   {
     "id": "art-1797164135822-44kmgs",
@@ -1708,7 +1736,16 @@
       "2026+142748"
     ],
     "path": "/news/microsoft-iis-aspnet-vulnerability-cve-2026-142748-220tdz/",
-    "layout_variant": 1
+    "layout_variant": 1,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797154764108-220tdz.mp3",
+      "dur": 356,
+      "size": 2136476,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-14T08:30:00.325Z"
+    }
   },
   {
     "id": "art-1797150648253-f7ko2b",

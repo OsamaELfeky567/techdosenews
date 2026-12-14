@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T21:24:00+02:00",
+ "updated": "2026-12-14T21:39:00+02:00",
  "bing": {
   "status": "needs Microsoft login, no data",
   "note": "Bing Webmaster cannot be read without a Microsoft account. Osama has it as a manual item (main, 12 Dec 2026). No nightly re-check until a login exists; earlier readings are in git history."
@@ -19,19 +19,20 @@
   },
   "reindex_sent_today": 0,
   "unread_notifications": 56,
-  "note": "Yandex Summary still not updating (their own incident banner). SQI not enough data. Pages in Search: 0 added / 0 removed, latest data still 2 Dec. 0 site problems, 1 recommendation (2 duplicate descriptions). Crawl statistics alive: last crawl 13 Dec with 10 changes (5 on 13 Dec, 5 on 12 Dec).",
-  "read_at": "2026-12-13 21:23 Cairo",
+  "note": "Yandex Summary still not updating (their own incident banner on the page). SQI not enough data. Pages in Search: still 0 added / 0 removed, latest data 2 Dec. 0 site problems, 1 recommendation (2 duplicate descriptions). Crawl statistics alive: latest crawl date still 13 Dec, 548 changes on record, 14 new / 0 changed in the new-and-changed view. No crawl on 14 Dec yet.",
+  "read_at": "2026-12-14 21:39 Cairo",
   "crawl": {
    "last_crawl_date": "2026-12-13",
-   "last_change": "/news/flagship-phone-batteries-comparison-wkcnlg/ N/A -> 200",
-   "changes_13_dec": [
-    "/news/flagship-phone-batteries-comparison-wkcnlg/ N/A -> 200",
-    "/news/gpt-6-3-astra-system-card-openai-cem1jz/ N/A -> 200",
-    "/news/latest-tech-gaming-software-updates-r9ejg7/ N/A -> 200",
-    "/news/whatsapp-original-quality-media-test-lvpvdg/ N/A -> 200",
-    "/news/ai-apps-to-quit-smoking-sa5mxg/ N/A -> 200"
-   ],
-   "changes_12_dec": 5
+   "total_changes": 548,
+   "new_in_view": 14,
+   "changed_in_view": 0,
+   "sample_latest": [
+    "/news/huawei-harmonyos-external-apps-11dbx4/ N/A -> 200",
+    "/news/microsoft-iis-aspnet-vulnerability-cve-2026-142748-220tdz/ N/A -> 200",
+    "/news/xiaomi-18-official-launch-details-xfrpf2/ N/A -> 200",
+    "/ai/companies/ N/A -> 200",
+    "/news/flagship-phone-batteries-comparison-wkcnlg/ N/A -> 200"
+   ]
   }
  }
 }

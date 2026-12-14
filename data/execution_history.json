@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-14T07:43:06.413Z",
+    "status": "published",
+    "title": "خلل في مدير مهام ويندوز يعرض سرعة المعالج خطأ دون خفض الأداء",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T06:57:10.261Z",
     "status": "published",
     "title": "رئيس وزراء أستراليا يؤكد ضرورة بقاء الذكاء الاصطناعي تحت السيطرة البشرية",
@@ -569,13 +579,6 @@
     "at": "2026-12-10T05:17:17.392Z",
     "status": "published",
     "title": "شكاوى واسعة بين لاعبو جي تي إيه 6 بخصوص آلية إيداع الأموال الجديدة",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-10T05:01:10.530Z",
-    "status": "published",
-    "title": "تفاصيل جوائز The Game Awards 2026 وترشيحات لعبة GTA 6 المرتقبة",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

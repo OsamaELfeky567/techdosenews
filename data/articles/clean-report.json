@@ -1,10 +1,12 @@
 {
- "at": "2026-12-14T07:19:58.889Z",
+ "at": "2026-12-14T07:44:59.776Z",
  "stats": {
-  "exists": 2
+  "made": 1,
+  "exists": 316,
+  "no-photo": 3
  },
  "chrome": true,
  "convert": true,
- "magick": false,
+ "magick": true,
  "curl": true
 }

@@ -10,6 +10,11 @@
   // Only Safari can add a web app to the Home Screen, and an in-app browser (Facebook, Instagram, ...) cannot.
   var iosOther = /(CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|TikTok|musical_ly|Twitter)/i.test(ua);
   if (iOS && iosOther) return;
+  // The opt-in card is off until the subscribe flow has been verified end to end in a real browser
+  // (main, 13 Dec 21:06: no unverified button in front of visitors). Visitors who already granted
+  // notifications keep being re-registered silently by the header script; nothing is lost.
+  var OPT_IN_CARD = false;
+  if (!OPT_IN_CARD && !debug) return;
   var iosHint = iOS && !standalone;
   if (!iosHint && (!window.tdPushSupported || !('Notification' in window))) return;
   if (!iosHint && Notification.permission === 'granted' && !debug) return; // already subscribed: the header script keeps it fresh

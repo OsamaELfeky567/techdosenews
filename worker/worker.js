@@ -276,13 +276,13 @@ async function vapidJwt(env, audience) {
 async function handlePushSubscribe(env, req) {
   const body = await req.json().catch(() => ({}));
   const sub = body.subscription || body;
-  if (!sub || !sub.endpoint || !sub.keys) return json({ ok: false, error: 'bad subscription' }, 400);
+  if (!sub || !sub.endpoint || !sub.keys) return jsonCors(req, { ok: false, error: 'bad subscription' }, 400);
   const id = 'push:' + (await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sub.endpoint))).byteLength + ':' +
     b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sub.endpoint))).slice(0, 32);
   await env.SUBS.put(id, JSON.stringify({ endpoint: sub.endpoint, keys: sub.keys, at: new Date().toISOString(), ua: String(req.headers.get('user-agent') || '').slice(0, 120) }), { expirationTtl: 60 * 60 * 24 * 400 });
   const n = +(await env.SUBS.get('push:count') || 0);
   await env.SUBS.put('push:count', String(n + 1));
-  return json({ ok: true, id });
+  return jsonCors(req, { ok: true, id });
 }
 async function pushSend(env, title, url) {
   if (!env.PUSH_PRIVATE || !env.PUSH_PUBLIC) return { ok: false, error: 'push keys not configured' };
@@ -1284,6 +1284,23 @@ async function handleStats(env, ctx) {
 const json = (o, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
 
+// The site calls the worker from its own origin (td-arabi.com) and the push service worker does the
+// same, so these endpoints need CORS. Without it every subscribe attempt died as "Failed to fetch"
+// (found 14 Dec 2026 while testing the opt-in in a clean browser profile).
+const CORS_ORIGINS = new Set(["https://td-arabi.com", "https://www.td-arabi.com"]);
+function corsHeaders(req) {
+  const o = String(req.headers.get("origin") || "");
+  return {
+    "access-control-allow-origin": CORS_ORIGINS.has(o) ? o : "https://td-arabi.com",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers": "content-type",
+    "access-control-max-age": "86400",
+    vary: "origin",
+  };
+}
+const jsonCors = (req, o, status = 200) =>
+  new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", ...corsHeaders(req) } });
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -1315,10 +1332,11 @@ export default {
     if (["/music", "/videoupload", "/videometa", "/videocover"].includes(url.pathname) && (req.method === "POST" || url.pathname === "/music")) return handleVideoStore(env, req, url);
     if (req.method === "GET" && (url.pathname.startsWith("/v/") || url.pathname.startsWith("/c/") || url.pathname.startsWith("/vmeta/"))) return handleMediaFile(env, url);
     if (req.method === "POST" && url.pathname === "/videopost") return handleVideoPost(env, req);
+    if (req.method === "OPTIONS" && url.pathname.startsWith("/push/")) return new Response(null, { status: 204, headers: corsHeaders(req) });
     if (req.method === "POST" && url.pathname === "/push/subscribe") return handlePushSubscribe(env, req);
-    if (req.method === "GET" && url.pathname === "/push/latest") { const v = await env.SUBS.get("push:latest"); return json(v ? JSON.parse(v) : { title: "", url: env.SITE }); }
-    if (req.method === "GET" && url.pathname === "/push/key") return json({ key: env.PUSH_PUBLIC || null });
-    if (req.method === "GET" && url.pathname === "/push/count") return json({ count: +(await env.SUBS.get("push:count") || 0) });
+    if (req.method === "GET" && url.pathname === "/push/latest") { const v = await env.SUBS.get("push:latest"); return jsonCors(req, v ? JSON.parse(v) : { title: "", url: env.SITE }); }
+    if (req.method === "GET" && url.pathname === "/push/key") return jsonCors(req, { key: env.PUSH_PUBLIC || null });
+    if (req.method === "GET" && url.pathname === "/push/count") return jsonCors(req, { count: +(await env.SUBS.get("push:count") || 0) });
     if (req.method === "POST" && url.pathname === "/pushtest") return handlePushTest(env, req);
     if (req.method === "GET" && url.pathname === "/videolast") { const o = {}; for (const k of Object.keys(MEDIA)) o[k] = JSON.parse((await env.SUBS.get("vid-last:" + k)) || "null"); return json(o); }
     if (req.method === "POST" && url.pathname === "/tgdigest") return handleTgDigest(env, req);

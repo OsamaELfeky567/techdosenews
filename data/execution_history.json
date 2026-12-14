@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-14T16:43:08.885Z",
+    "status": "published",
+    "title": "تفاصيل إطلاق أبل لهواتف جديدة وحواسيب محمولة في موعد مبكر",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T15:43:08.512Z",
     "status": "published",
     "title": "ريلمي تطلق شعارها الجديد Own Your Game وتوجه تركيزها نحو الألعاب المحمولة",
@@ -607,16 +616,6 @@
     "status": "published",
     "title": "أبرز إعلانات وجوائز حفل The Game Awards 2026",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T08:27:13.247Z",
-    "status": "published",
-    "title": "تفاصيل حفل جوائز الألعاب مع تتويج لعبة جي تي إيه 6 وإثارة كابكوم",
-    "errors": [
-      "gate: near-duplicate title of art-1796878901251-jmzzp3",
-      "thin after dropping unverified numbers (502w)"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

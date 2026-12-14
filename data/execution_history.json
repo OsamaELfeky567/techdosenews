@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-14T15:15:09.606Z",
+    "status": "published",
+    "title": "مهندس في تسلا يكشف عن طريقة مبتكرة لزيادة نطاق سير السيارات الكهربائية في الشتاء",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (595w)",
+      "thin after dropping unverified numbers (403w)",
+      "thin after dropping unverified numbers (309w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-14T14:29:14.679Z",
     "status": "published",
     "title": "ريلمي تكشف عن التصميم الرسمي وخيارات الألوان لهاتفها القادم ريلمي 17 ألترا",
@@ -605,15 +618,6 @@
       "thin after dropping unverified numbers (590w)",
       "gate: near-duplicate title of art-1796967161931-6b0d2i",
       "thin after dropping unverified numbers (548w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T04:36:36.246Z",
-    "status": "published",
-    "title": "جوجل تطلق تحديثات جديدة لخاصية المهارات في ميزة جمناي داخل متصفح كروم",
-    "errors": [
-      "thin after dropping unverified numbers (632w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

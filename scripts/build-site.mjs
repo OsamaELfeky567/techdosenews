@@ -251,11 +251,12 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <script>!function(){var d=document.documentElement,s=localStorage.getItem('td-theme');if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme:dark)').matches))d.setAttribute('data-theme','dark');window.tdSetTheme=function(m){if(m==='dark'){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}var b=document.getElementById('sbThemeToggle');if(b){var k=m==='dark';b.setAttribute('title',k?'الوضع النهاري':'الوضع الليلي');b.setAttribute('aria-label',k?'الوضع النهاري':'الوضع الليلي');b.setAttribute('aria-checked',k?'true':'false')}var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',m==='dark'?'#0a0e17':'#ffffff')};window.tdToggleTheme=function(){var k=d.getAttribute('data-theme')==='dark';try{localStorage.setItem('td-theme',k?'light':'dark')}catch(e){}tdSetTheme(k?'light':'dark')};document.addEventListener('DOMContentLoaded',function(){tdSetTheme(d.getAttribute('data-theme')==='dark'?'dark':'light')})}()</script>
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
 <meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">

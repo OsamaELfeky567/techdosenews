@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-15T21:52:20.021Z",
+    "status": "published",
+    "title": "مشكلات تقنية تواجه مستخدمي جيمناي في إرسال الرسائل الصوتية عبر أندرويد",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (562w)",
+      "thin after dropping unverified numbers (292w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (463w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-15T21:29:08.941Z",
     "status": "published",
     "title": "جوجل تطلق تحديثات جديدة لتطبيق جيمناي على أجهزة ماك وويندوز لتحسين الإنتاجية",
@@ -653,15 +666,6 @@
     "errors": [
       "feed coindesk: HTTP 429",
       "thin after dropping unverified numbers (490w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T12:43:07.202Z",
-    "status": "published",
-    "title": "مايكروسوفت تبحث نقل استثماراتها الضخمة إلى اليابان بسبب أزمة 전력망",
-    "errors": [
-      "thin after dropping unverified numbers (433w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

@@ -1,12 +1,14 @@
 [
   {
-    "at": "2026-12-15T15:39:18.023Z",
+    "at": "2026-12-15T15:15:05.484Z",
     "status": "published",
-    "title": "إكس بينج تطلق سيارة رياضية جديدة لمنافسة هيونداي في الأسواق العالمية",
+    "title": "تحديثات نظام أندرويد 18 التجريبي تضع أسساً جديدة لمساعدات الذكاء الاصطناعي والأمان الرقمي",
     "errors": [
       "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin after dropping unverified numbers (599w)"
+      "feed techxar: fetch failed",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (557w)",
+      "structure: 1 heading(s) with no text under them"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   },
@@ -644,6 +646,17 @@
       "thin after dropping unverified numbers (571w)",
       "thin after dropping unverified numbers (602w)",
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
+    "at": "2026-12-15T15:39:18.023Z",
+    "status": "published",
+    "title": "إكس بينج تطلق سيارة رياضية جديدة لمنافسة هيونداي في الأسواق العالمية",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin after dropping unverified numbers (599w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   }

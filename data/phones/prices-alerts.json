@@ -1,16 +1,6 @@
 {
- "at": "2026-12-15T03:07:54.700Z",
+ "at": "2026-12-15T19:46:49.199Z",
  "alerts": [
-  {
-   "type": "jump",
-   "key": "miamicenter|vivo|فيفو V60 لايت 5G G|8|256",
-   "name": "فيفو V60 لايت 5G G",
-   "store": "miamicenter",
-   "old": 17065,
-   "new": 22500,
-   "pct": 31.8,
-   "at": "2026-12-15T03:07:54.700Z"
-  },
   {
    "type": "jump",
    "key": "jumia|samsung|سامسونج جالاكسي A07 4G|4|64",
@@ -19,7 +9,7 @@
    "old": 9705,
    "new": 19970,
    "pct": 105.8,
-   "at": "2026-12-15T03:07:54.700Z"
+   "at": "2026-12-15T19:46:49.199Z"
   },
   {
    "type": "jump",
@@ -29,7 +19,7 @@
    "old": 16666,
    "new": 90170,
    "pct": 441,
-   "at": "2026-12-15T03:07:54.700Z"
+   "at": "2026-12-15T19:46:49.199Z"
   },
   {
    "type": "jump",
@@ -39,7 +29,7 @@
    "old": 19599,
    "new": 30000,
    "pct": 53.1,
-   "at": "2026-12-15T03:07:54.700Z"
+   "at": "2026-12-15T19:46:49.199Z"
   },
   {
    "type": "jump",
@@ -49,7 +39,7 @@
    "old": 25276,
    "new": 34749,
    "pct": 37.5,
-   "at": "2026-12-15T03:07:54.700Z"
+   "at": "2026-12-15T19:46:49.199Z"
   },
   {
    "type": "jump",
@@ -59,7 +49,7 @@
    "old": 46280,
    "new": 67799,
    "pct": 46.5,
-   "at": "2026-12-15T03:07:54.700Z"
+   "at": "2026-12-15T19:46:49.199Z"
   },
   {
    "type": "jump",
@@ -69,33 +59,36 @@
    "old": 18220,
    "new": 30000,
    "pct": 64.7,
-   "at": "2026-12-15T03:07:54.700Z"
+   "at": "2026-12-15T19:46:49.199Z"
   }
  ],
  "sources": [
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 133,
+   "rows": 130,
    "held": 0
   },
   {
    "id": "miamicenter",
-   "ok": true,
-   "rows": 301,
-   "held": 1
+   "ok": false,
+   "rows": 291,
+   "carried": true,
+   "error": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "id": "elhashimstore",
-   "ok": true,
-   "rows": 159,
-   "held": 0
+   "ok": false,
+   "rows": 157,
+   "carried": true,
+   "error": "fetch failed"
   },
   {
    "id": "elavocatomobile",
-   "ok": true,
-   "rows": 52,
-   "held": 0
+   "ok": false,
+   "rows": 49,
+   "carried": true,
+   "error": "HTTP 403"
   },
   {
    "id": "smartkoshk",

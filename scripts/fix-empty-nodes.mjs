@@ -20,6 +20,32 @@ for (const a of arts) {
       return m;
     });
   }
+  // a heading with no content before the next heading renders as an empty section title
+  for (let guard = 0; guard < 20; guard++) {
+    const hs = [...body.matchAll(/<h[234][^>]*>((?:(?!<\/h[234]>).)*?)<\/h[234]>/gs)];
+    let drop = -1;
+    for (let i = 0; i < hs.length; i++) {
+      const start = hs[i].index, end = start + hs[i][0].length;
+      const nextStart = i + 1 < hs.length ? hs[i + 1].index : body.length;
+      const between = body.slice(end, nextStart);
+      if (!between.replace(/<[^>]+>|&nbsp;|&#160;|\s/g, '').trim()) { drop = i; break; }
+    }
+    if (drop < 0) break;
+    const h = hs[drop];
+    body = body.slice(0, h.index) + body.slice(h.index + h[0].length);
+    removedNodes++;
+  }
+  // the same paragraph repeated verbatim reads as a broken page: keep the first, drop the rest
+  {
+    const seen = new Set();
+    body = body.replace(/<p[^>]*>((?:(?!<\/p>).)*?)<\/p>/gs, (m, inner) => {
+      const key = String(inner).replace(/<[^>]+>|&nbsp;|&#160;|\s/g, ' ').trim().slice(0, 120);
+      if (key.length < 60) return m;
+      if (seen.has(key)) { removedNodes++; return ''; }
+      seen.add(key);
+      return m;
+    });
+  }
   // an emptied <ul>/<ol> left behind is noise too
   body = body.replace(/<(ul|ol)[^>]*>\s*<\/(ul|ol)>/g, '');
   if (body !== before) { a.body = body; touched.push(a.path); }

@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+// YouTube upload for the TD-Arabi sync pipeline.
+// Same file, same caption as the Facebook/Instagram post; only title, description and tags are
+// platform-specific (they come from the carousel meta.json / reel meta.json, never new wording).
+//
+// Two-phase on purpose, so the public minute matches the Facebook + Instagram post:
+//   1) node yt-upload.mjs --file out.mp4 --meta out.json --key 2026-12-15-carousel --privacy private
+//      -> uploads, sets the thumbnail, prints {"video_id": "...", "state": "private"}
+//   2) node yt-upload.mjs --publish <video_id>            (run right after the FB/IG post returns ok)
+//
+// Idempotent: --ledger data/youtube-posted.json records every key; a key already in the ledger is
+// never uploaded twice (exit 0 with {"skipped": "already uploaded"}).
+//
+// Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN  (OAuth for Osama's Google account)
+import fs from 'node:fs';
+import path from 'node:path';
+
+const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > -1 ? process.argv[i + 1] : d; };
+const flag = n => process.argv.includes('--' + n);
+const die = (m, code = 1) => { console.error('yt-upload: ' + m); process.exit(code); };
+
+const FILE = arg('file', '');
+const META = arg('meta', '');
+const KEY = arg('key', '');
+const PRIVACY = arg('privacy', 'private');
+const LEDGER = arg('ledger', 'data/youtube-posted.json');
+const PUBLISH = arg('publish', '');
+const CATEGORY = arg('category', '28');           // 28 = Science & Technology
+
+const { YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN } = process.env;
+
+async function accessToken() {
+  if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) die('missing YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN');
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: YT_CLIENT_ID, client_secret: YT_CLIENT_SECRET, refresh_token: YT_REFRESH_TOKEN, grant_type: 'refresh_token' }),
+  });
+  const j = await r.json();
+  if (!j.access_token) die('token refresh failed: ' + JSON.stringify(j).slice(0, 300));
+  return j.access_token;
+}
+
+const readLedger = () => { try { return JSON.parse(fs.readFileSync(LEDGER, 'utf8')); } catch { return {}; } };
+const writeLedger = l => { fs.mkdirSync(path.dirname(LEDGER), { recursive: true }); fs.writeFileSync(LEDGER, JSON.stringify(l, null, 1) + '\n'); };
+
+// YouTube hard limits: title 100 chars, description 5000, tags 500 total characters
+const clip = (s, n) => { s = String(s || '').trim(); return s.length <= n ? s : s.slice(0, n - 1).trimEnd() + '…'; };
+
+async function main() {
+  const token = await accessToken();
+  const auth = { authorization: 'Bearer ' + token };
+
+  if (PUBLISH) {
+    const r = await fetch('https://www.googleapis.com/youtube/v3/videos?part=status', {
+      method: 'PUT', headers: { ...auth, 'content-type': 'application/json' },
+      body: JSON.stringify({ id: PUBLISH, status: { privacyStatus: 'public' } }),
+    });
+    const j = await r.json();
+    if (!r.ok) die('publish failed: ' + JSON.stringify(j).slice(0, 300));
+    console.log(JSON.stringify({ published: PUBLISH, privacy: j.status?.privacyStatus }));
+    return;
+  }
+
+  if (!FILE || !fs.existsSync(FILE)) die('need --file (mp4)');
+  if (!KEY) die('need --key (e.g. 2026-12-15-carousel)');
+  const ledger = readLedger();
+  if (ledger[KEY]?.video_id) { console.log(JSON.stringify({ skipped: 'already uploaded', key: KEY, video_id: ledger[KEY].video_id })); return; }
+
+  const meta = META && fs.existsSync(META) ? JSON.parse(fs.readFileSync(META, 'utf8')) : {};
+  const title = clip(meta.title || path.basename(FILE, '.mp4'), 100);
+  const description = clip(meta.description || '', 5000);
+  const tags = (meta.tags || []).map(t => clip(t, 60)).slice(0, 30);
+  const size = fs.statSync(FILE).size;
+
+  // resumable upload: metadata first, then the bytes, so a 100 MB file never needs one big request
+  const init = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
+    method: 'POST',
+    headers: { ...auth, 'content-type': 'application/json', 'x-upload-content-type': 'video/mp4', 'x-upload-content-length': String(size) },
+    body: JSON.stringify({
+      snippet: { title, description, tags, categoryId: CATEGORY, defaultLanguage: 'ar', defaultAudioLanguage: 'ar' },
+      status: { privacyStatus: PRIVACY, selfDeclaredMadeForKids: false, embeddable: true },
+    }),
+  });
+  if (!init.ok) die('upload init failed: ' + (await init.text()).slice(0, 400));
+  const location = init.headers.get('location');
+  if (!location) die('no resumable upload URL returned');
+
+  const put = await fetch(location, { method: 'PUT', headers: { 'content-type': 'video/mp4', 'content-length': String(size) }, body: fs.readFileSync(FILE) });
+  const vid = await put.json();
+  if (!put.ok || !vid.id) die('upload failed: ' + JSON.stringify(vid).slice(0, 400));
+
+  if (meta.thumbnail && fs.existsSync(meta.thumbnail)) {
+    const img = fs.readFileSync(meta.thumbnail);
+    const tr = await fetch('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=' + vid.id, {
+      method: 'POST', headers: { ...auth, 'content-type': 'image/jpeg' }, body: img,
+    });
+    if (!tr.ok) console.error('thumbnail not set: ' + (await tr.text()).slice(0, 200));
+  }
+
+  ledger[KEY] = { video_id: vid.id, at: new Date().toISOString(), title, privacy: PRIVACY, file: path.basename(FILE), bytes: size };
+  writeLedger(ledger);
+  console.log(JSON.stringify({ video_id: vid.id, state: PRIVACY, title, bytes: size, url: 'https://youtube.com/watch?v=' + vid.id }));
+}
+
+main().catch(e => die(String(e && e.message || e)));

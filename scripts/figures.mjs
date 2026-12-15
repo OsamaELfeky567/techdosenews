@@ -68,6 +68,20 @@ async function fetchFeeds() {
   return items;
 }
 
+
+// تجميع العناوين اللي بتتكلم عن نفس القصة: كلمة-بكلمة، وأي عنوانين بيتشاركوا أكتر من ثلث الكلمات
+// بيتحسبوا قصة واحدة. من غير كده، مصدر واحد بينشر ٣ زوايا لنفس الخبر بيخلي الشخص يبان «الأكثر ظهورًا».
+const STOP = new Set(['the','a','an','and','or','of','to','in','on','for','with','as','at','by','from','is','are','be','after','over','new','says','said','his','her','its','that','this','he','she','it','how','why','what','من','في','على','عن','إلى','الى','مع','بعد','قبل','هذا','هذه','الذي','التي','أن','ان','كان','قد','ما','لا','و','أو','او','ثم','بين','حتى','كل','عند','عندما','يوم','خلال','ضد','حول','بسبب','إن','أكد','يكشف','كشف','جديد','جديدة','تقنية','إنفيديا','انفيديا']);
+const tokens = t => new Set(String(t || '').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w)));
+const jac = (a, b) => { const A = tokens(a), B = tokens(b); if (!A.size || !B.size) return 0; let i = 0; for (const w of A) if (B.has(w)) i++; return i / (A.size + B.size - i); };
+function clusterStories(hits) {
+  const clusters = [];
+  for (const h of hits) {
+    const c = clusters.find(cl => cl.items.some(x => jac(x.title, h.title) > 0.32));
+    if (c) c.items.push(h); else clusters.push({ items: [h] });
+  }
+  return clusters;
+}
 let index = rj('data/articles/index.json', []);
 if (!Array.isArray(index)) index = index.articles || [];
 const now = Date.now();
@@ -79,7 +93,10 @@ for (const [key, ar, en, rx] of FIGURES) {
   const inFeeds = feedItems.filter(it => rx.test(it.title));
   const inSite = recent.filter(a => rx.test(String(a.title || '') + ' ' + String(a.source_title || '') + ' ' + String(a.excerpt || '')));
   const hits = [...inFeeds, ...inSite.map(a => ({ title: a.title, link: a.link || '', source: a.source_name || a.source || '', ts: Date.parse(a.date || '') || 0 }))];
-  if (hits.length) counts.push({ key, ar, en, n: hits.length, feed: inFeeds.length, site: inSite.length, hits });
+  if (!hits.length) continue;
+  const clusters = clusterStories(hits);
+  const outlets = [...new Set(hits.map(h => h.source).filter(Boolean))];
+  counts.push({ key, ar, en, n: hits.length, feed: inFeeds.length, site: inSite.length, stories: clusters.length, outlets, clusters, hits });
 }
 counts.sort((a, b) => b.n - a.n || (Date.parse(b.hits[0].date || '') - Date.parse(a.hits[0].date || '')));
 const top = counts[0];
@@ -88,19 +105,27 @@ const report = {
   window_days: days,
   articles_in_window: recent.length,
   feed_items_in_window: feedItems.length,
-  ranking: counts.slice(0, 6).map(c => ({ person: c.ar, mentions: c.n, in_feeds: c.feed, on_site: c.site })),
-  picked: top ? { key: top.key, person_ar: top.ar, person_en: top.en, mentions: top.n } : null,
+  ranking: counts.slice(0, 6).map(c => ({ person: c.ar, mentions: c.n, headline_clusters: c.stories, outlets: c.outlets.length, in_feeds: c.feed, on_site: c.site })),
+  picked: top ? { key: top.key, person_ar: top.ar, person_en: top.en, mentions: top.n, headline_clusters: top.stories, outlets: top.outlets } : null,
 };
 if (args.includes('--pick')) {
   fs.mkdirSync('data/figures', { recursive: true });
-  if (!top || top.n < minMentions) {
-    fs.writeFileSync(OUT, JSON.stringify({ ...report, ready: false, reason: `أقل من ${minMentions} ظهور في ${days} أيام` }, null, 1) + '\n');
+  // شرط الترشيح: ظهور كفاية + أكتر من مصدر واحد. ده ترشيح مش تصريح:
+  // لازم حد يفتح المصادر ويتأكد إنها أحداث مستقلة قبل أي كتابة (شوف data/figures/verify-*.md).
+  const MIN_OUTLETS = +argVal('--min-outlets', 2);
+  const why = !top ? 'مفيش ظهورات'
+    : top.n < minMentions ? `أقل من ${minMentions} ظهور في ${days} أيام`
+    : top.outlets.length < MIN_OUTLETS ? `مصدر واحد بس (${top.outlets.join('، ')}) — محتاج مصدر تاني مستقل`
+    : '';
+  if (why) {
+    fs.writeFileSync(OUT, JSON.stringify({ ...report, ready: false, reason: why }, null, 1) + '\n');
     console.log(JSON.stringify(report, null, 1));
-    console.log(`[figures] no piece this week (best: ${top ? top.ar + ' ' + top.n : 'none'})`);
+    console.log(`[figures] no piece this week: ${why}`);
     process.exit(0);
   }
   const sources = top.hits.slice(0, 10).map(h => ({ title: h.title, link: h.link || '', source_name: h.source || '', date: h.ts ? new Date(h.ts).toISOString().slice(0, 10) : '' }));
-  fs.writeFileSync(OUT, JSON.stringify({ ...report, ready: true, person: report.picked, sources }, null, 1) + '\n');
+  const storyList = top.clusters.map(c => ({ lead: c.items[0].title, outlets: [...new Set(c.items.map(x => x.source))], links: c.items.map(x => x.link).filter(Boolean) }));
+  fs.writeFileSync(OUT, JSON.stringify({ ...report, ready: true, person: report.picked, stories: storyList, sources }, null, 1) + '\n');
   console.log(JSON.stringify(report, null, 1));
-  console.log(`[figures] picked ${top.ar} (${top.n} mentions) -> ${OUT}`);
+  console.log(`[figures] proposed ${top.ar} (${top.n} mentions, ${top.outlets.length} outlets) -> ${OUT} — needs a source check before any writing`);
 }

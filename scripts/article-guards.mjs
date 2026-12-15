@@ -101,3 +101,31 @@ export function sentenceVerdict(sentence, sourceTexts) {
   if (totalOutageOverclaim(sentence, sourceTexts)) return 'partial-outage-as-total';
   return '';
 }
+
+// ---- the check the publishing pipeline runs, exported so the real path can be tested ----------
+const bodyTextOf = (html) => String(html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+// One text block per source, so "twice in the same article" never counts as corroboration.
+export function sourceTexts(c) {
+  const chunks = String((c && c.fullText) || '').split(/\n\n--- مصدر إضافي:/).map((x) => x.trim()).filter(Boolean);
+  return [String((c && c.title) || '') + ' ' + (chunks[0] || ''), ...chunks.slice(1)];
+}
+
+// Drop every sentence whose figures are not corroborated by two sources, plus the wording rules above.
+export function bodyFactCheck(body, c) {
+  const texts = sourceTexts(c);
+  const sets = texts.map((t) => numbersIn(t));
+  const corroborated = (v) => sets.filter((set) => set.has(v)).length >= 2;
+  const dropped = [];
+  const keep = (text) => String(text).split(/(?<=[.؟!])\s+/).filter((sent) => {
+    const bad = [...numbersIn(sent)].filter((v) => !corroborated(v));
+    if (bad.length) { dropped.push(bad.join('+')); return false; }
+    const why = sentenceVerdict(sent, texts);
+    if (why) { dropped.push(why); return false; }
+    return true;
+  }).join(' ');
+  const html = String(body || '');
+  const cleaned = html.replace(/(>)([^<]+)(<)/g, (m, a, txt, b) => a + keep(txt) + b);
+  const left = numbersIn(bodyTextOf(cleaned)).size;
+  return { cleaned, dropped, sources: sets.length, numbers: left };
+}

@@ -7,7 +7,7 @@ import { cleanBody, hasMarkdownLeak } from './lib/clean-body.mjs';
 import { createRetryState } from './lib/ai-retry.mjs';
 import { growToFloor, wordsOf } from './lib/expand.mjs';
 import { lintTitle } from './title-lint.mjs';
-import { AR_NUMBER_WORDS, sentenceVerdict } from './article-guards.mjs';
+import { AR_NUMBER_WORDS, bodyFactCheck } from './article-guards.mjs';
 
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
@@ -437,28 +437,8 @@ function numValues(text) {
   return out;
 }
 // one number set per source, so "twice in the same article" never counts as corroboration
-function sourceTexts(c) {
-  const chunks = String(c.fullText || '').split(/\n\n--- مصدر إضافي:/).map(x => x.trim()).filter(Boolean);
-  return [String(c.title || '') + ' ' + (chunks[0] || ''), ...chunks.slice(1)];
-}
-function bodyFactCheck(body, c) {
-  const texts = sourceTexts(c);
-  const sets = texts.map(t => numValues(t));
-  const corroborated = v => sets.filter(set => set.has(v)).length >= 2;
-  const dropped = [];
-  const keep = (text) => String(text).split(/(?<=[.؟!])\s+/).filter(sent => {
-    const bad = [...numValues(sent)].filter(v => !corroborated(v));
-    if (bad.length) { dropped.push(bad.join('+')); return false; }
-    // a report count must not become a user count, and a partial outage must not become a total one
-    const why = sentenceVerdict(sent, texts);
-    if (why) { dropped.push(why); return false; }
-    return true;
-  }).join(' ');
-  const html = String(body || '');
-  const cleaned = html.replace(/(>)([^<]+)(<)/g, (m, a, txt, b) => a + keep(txt) + b);
-  const left = numValues(bodyText(cleaned)).size;
-  return { cleaned, dropped, sources: sets.length, numbers: left };
-}
+// bodyFactCheck (figures + wording rules) lives in article-guards.mjs so the exact function the
+// pipeline runs can be tested on its own.
 // ---------- image ----------
 const BAD_IMG = /logo|avatar|icon|favicon|sprite|badge|pixel|spacer|placeholder|\.svg|\.gif/i;
 function imgSize(buf) {

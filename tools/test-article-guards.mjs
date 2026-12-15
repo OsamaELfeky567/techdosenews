@@ -1,5 +1,5 @@
 // Tests for the generated-text guards. Run: node tools/test-article-guards.mjs
-import { numbersIn, reportToPeopleMisread, totalOutageOverclaim, sentenceVerdict } from "../scripts/article-guards.mjs";
+import { numbersIn, reportToPeopleMisread, totalOutageOverclaim, sentenceVerdict, bodyFactCheck } from "../scripts/article-guards.mjs";
 
 let pass = 0, fail = 0;
 const ok = (name, cond, extra) => { if (cond) { pass++; console.log("PASS", name); } else { fail++; console.log("FAIL", name, extra === undefined ? "" : JSON.stringify(extra)); } };
@@ -50,6 +50,20 @@ const realBody = [
 ok("real body: the complete-outage sentence is caught", sentenceVerdict(realBody[0], metaSources) === "partial-outage-as-total");
 ok("real body: the recovery sentence is allowed", sentenceVerdict(realBody[2], metaSources) === "");
 ok("real body: ملايين is a figure so the number rule can act on it", numbersIn(realBody[1]).has(1e6));
+
+// --- the exact function the publishing pipeline calls, on the real article -----------------
+// generate.mjs line 838: try { fc = bodyFactCheck(a.body, c); } ... a.body = fc.cleaned (before publish)
+const realSource = {
+  title: "Meta تعلن استعادة خدمات Facebook وInstagram وWhatsApp بعد انقطاع لساعات",
+  fullText: "قالت Meta إنها أصلحت الخلل التقني الذي أدى لتوقف Facebook وInstagram وWhatsApp لساعات، مؤكدة استعادة جميع الخدمات بشكل كامل واعتذارها للمستخدمين عن أي إزعاج تسبب به الانقطاع. أعلنت Meta عن عودة خدماتها للعمل بشكل طبيعي بعد انقطاع أثر على مستخدمي Facebook وInstagram وWhatsApp في عدة دول حول العالم. وبدأت الشكاوى من المستخدمين أمام موقع DownDetector منذ مساء الأحد، حيث تجاوزت التقارير عن مشاكل Instagram وحده 32 ألف بلاغ في ذروة العطل. وأكد متحدث باسم Meta أن الخلل كان بسبب مشكلة تقنية أثرت على بعض الخدمات، وتم إصلاحها في أسرع وقت ممكن مع الاعتذار للمستخدمين عن أي إزعاج. وأظهرت صفحة الحالة الرسمية للشركة أن عدداً من خدمات الأعمال تعرضت لانقطاعات ملحوظة أثناء الأزمة. وبحلول الثالثة صباحاً بتوقيت شرق الولايات المتحدة، أظهرت صفحة الحالة عودة جميع الخدمات للعمل.",
+};
+const realArticleBody = '<p>شهدت البنية التحتية لشركة ميتا توقفا مفاجئا أدى إلى تعطل الوصول إلى خدمات فيسبوك وإنستغرام وواتساب بشكل كامل لفترة زمنية استمرت لساعات طويلة بحسب المصادر الرسمية.</p><p>واجه ملايين المشتركين صعوبات تقنية بالغة في تسجيل الدخول أو إرسال الرسائل وتحديث صفحاتهم عبر التطبيقات المذكورة.</p><p>وأعلنت شركة ميتا رسميا عن استعادة خدمات تطبيقات فيسبوك وإنستغرام وواتساب تماما بعد توقف مؤقت استمر لعدة ساعات.</p>';
+const fc = bodyFactCheck(realArticleBody, realSource);
+ok("pipeline path: the complete-outage sentence is removed", !fc.cleaned.includes("بشكل كامل"));
+ok("pipeline path: the millions sentence is removed", !fc.cleaned.includes("ملايين"));
+ok("pipeline path: the supported recovery sentence stays", fc.cleaned.includes("استعادة خدمات تطبيقات فيسبوك"));
+ok("pipeline path: drops are recorded with a reason", fc.dropped.length >= 2, fc.dropped);
+ok("pipeline path: one source means figures need corroboration", fc.sources === 1, fc.sources);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

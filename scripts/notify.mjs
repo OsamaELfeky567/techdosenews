@@ -46,6 +46,15 @@ if (live) {
 }
 
 
+// Self-hosted web push: one notification per article to our own subscribers. The worker dedupes by
+// article path and enforces a daily cap, so a re-dispatch can never send the same article twice.
+if (live) {
+  try {
+    const res = await fetch('https://td-bot.td-arabi.workers.dev/pushnotify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: p.url, title: p.title }) });
+    console.log('push:', res.status, (await res.text()).slice(0, 200));
+  } catch (e) { console.log('push error', e.message); }
+}
+
 // Web push (OneSignal): one notification per new article to all subscribers. Needs ONESIGNAL_APP_ID (public id) + ONESIGNAL_API_KEY (secret).
 // idempotency_key is the article id, so a retried/re-dispatched run can never send the same article twice.
 if (live && E.ONESIGNAL_APP_ID && E.ONESIGNAL_API_KEY) {

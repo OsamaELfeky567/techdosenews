@@ -367,6 +367,39 @@ async function handlePushTest(env, req) {
   } catch (e) { return json({ ok: false, error: String(e && e.message || e) }, 500); }
 }
 
+// One notification per new article to our own subscribers (owner approved 15 Dec 2026 after the
+// iPhone test). Guards: the URL must be a live article page, one send per article path, and a daily
+// cap so a 25-article day cannot flood the phone. Cap lives in KV (push:dailycap) with a default.
+const PUSH_DAILY_CAP_DEFAULT = 6;
+async function handlePushNotify(env, req) {
+  const b = await req.json().catch(() => ({}));
+  const link = String(b.url || '');
+  if (!link.startsWith(env.SITE + '/news/') || link.length > 300) return json({ ok: false, error: 'bad url' }, 400);
+  const path = link.replace(env.SITE, '').split('?')[0].split('#')[0];
+  const sentKey = 'pushsent:' + path;
+  if (await env.SUBS.get(sentKey)) return json({ ok: true, skipped: 'already sent', path });
+  const day = new Date(Date.now() + 2 * 3600 * 1000).toISOString().slice(0, 10); // Cairo day
+  const dayKey = 'pushday:' + day;
+  const cap = +(await env.SUBS.get('push:dailycap') || PUSH_DAILY_CAP_DEFAULT);
+  const used = +(await env.SUBS.get(dayKey) || 0);
+  if (used >= cap) return json({ ok: true, skipped: 'daily cap', cap, used, day });
+  let title = String(b.title || '').slice(0, 160);
+  try {
+    const pg = await fetch(link, { headers: { 'user-agent': 'td-arabi-push' } });
+    if (!pg.ok) return json({ ok: false, error: 'page not live', status: pg.status }, 404);
+    if (!title) {
+      const h = await pg.text();
+      title = ((h.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']*)["']/i) || [])[1] || '').replace(/&amp;/g, '&');
+    }
+  } catch (e) { return json({ ok: false, error: 'page check failed' }, 502); }
+  await env.SUBS.put('push:latest', JSON.stringify({ title, url: link, at: new Date().toISOString() }), { expirationTtl: 86400 * 7 });
+  let r = { ok: false };
+  try { r = await pushSend(env); } catch (e) { r = { ok: false, error: String((e && e.message) || e) }; }
+  await env.SUBS.put(sentKey, new Date().toISOString(), { expirationTtl: 60 * 60 * 24 * 30 });
+  await env.SUBS.put(dayKey, String(used + 1), { expirationTtl: 60 * 60 * 24 * 3 });
+  return json({ ok: !!r.ok, sent: r.sent || 0, gone: r.gone || 0, failed: r.failed || 0, total: r.total || 0, cap, used: used + 1, day, title });
+}
+
 // ---- Daily page carousel (17:30 Cairo). GitHub's scheduler cannot be trusted in this repo, so the worker
 // owns the slot: a dedicated cron fires at 17:30 Cairo in both DST seasons and this window retries every
 // tick until 18:30 if meta.json is not live yet. The fbcar:<date> key is the single source of truth, so a
@@ -1362,6 +1395,7 @@ export default {
     if (req.method === "GET" && url.pathname === "/push/key") return jsonCors(req, { key: env.PUSH_PUBLIC || null });
     if (req.method === "GET" && url.pathname === "/push/count") return jsonCors(req, { count: +(await env.SUBS.get("push:count") || 0) });
     if (req.method === "POST" && url.pathname === "/pushtest") return handlePushTest(env, req);
+    if (req.method === "POST" && url.pathname === "/pushnotify") return handlePushNotify(env, req);
     if (req.method === "GET" && url.pathname === "/videolast") { const o = {}; for (const k of Object.keys(MEDIA)) o[k] = JSON.parse((await env.SUBS.get("vid-last:" + k)) || "null"); return json(o); }
     if (req.method === "POST" && url.pathname === "/tgdigest") return handleTgDigest(env, req);
     if (req.method === "POST" && url.pathname === "/tgpost") return handleTgPost(env, req);

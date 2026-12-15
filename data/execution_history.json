@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-15T08:29:19.645Z",
+    "status": "published",
+    "title": "ظهور صور تسريبات هاتف موتورولا القادم ومقارنة مقاساته",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "proofread gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 3041",
+      "thin after dropping unverified numbers (590w)",
+      "thin after dropping unverified numbers (605w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-15T07:43:09.742Z",
     "status": "published",
     "title": "مزايا نظام التشغيل القادم تثير اهتمام مستخدمي الهواتف الذكية",
@@ -622,18 +634,6 @@
       "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 4465",
       "proofread gemini:gemini-3.5-flash-lite: Expected ',' or '}' after property value in JSON at position 50",
       "thin after dropping unverified numbers (399w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T18:57:08.624Z",
-    "status": "published",
-    "title": "إلغاء صفقة الاندماج بين شركتي تسلا وسببيس إكس وتفاصيل كواليس السوق المالي",
-    "errors": [
-      "thin after dropping unverified numbers (406w)",
-      "thin after dropping unverified numbers (500w)",
-      "thin after dropping unverified numbers (574w)",
-      "thin after dropping unverified numbers (633w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

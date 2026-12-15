@@ -1,13 +1,13 @@
 [
   {
-    "at": "2026-12-15T08:34:00.083Z",
+    "at": "2026-12-15T08:29:19.645Z",
     "status": "published",
-    "title": "مستقبل السيارات ذاتية القيادة في أوروبا وسط انتظار تسلا للقرار",
+    "title": "ظهور صور تسريبات هاتف موتورولا القادم ومقارنة مقاساته",
     "errors": [
       "feed coindesk: HTTP 429",
-      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
-      "thin after dropping unverified numbers (385w)",
-      "thin after dropping unverified numbers (539w)"
+      "proofread gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 3041",
+      "thin after dropping unverified numbers (590w)",
+      "thin after dropping unverified numbers (605w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   },
@@ -634,6 +634,18 @@
       "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 4465",
       "proofread gemini:gemini-3.5-flash-lite: Expected ',' or '}' after property value in JSON at position 50",
       "thin after dropping unverified numbers (399w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-15T08:34:00.083Z",
+    "status": "published",
+    "title": "مستقبل السيارات ذاتية القيادة في أوروبا وسط انتظار تسلا للقرار",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "thin after dropping unverified numbers (385w)",
+      "thin after dropping unverified numbers (539w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

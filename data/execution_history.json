@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-15T15:39:18.023Z",
+    "status": "published",
+    "title": "إكس بينج تطلق سيارة رياضية جديدة لمنافسة هيونداي في الأسواق العالمية",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin after dropping unverified numbers (599w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-15T14:29:24.810Z",
     "status": "published",
     "title": "موقع Ars Technica يعلن عن حاجته لتوظيف محرر تقني متخصص في مجال الذكاء الاصطناعي",
@@ -633,19 +644,6 @@
       "thin after dropping unverified numbers (571w)",
       "thin after dropping unverified numbers (602w)",
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-13T06:57:06.484Z",
-    "status": "published",
-    "title": "شركة زيكر تحقق إنجاز المليون سيارة وتستعد للتوسع في أسواق أمريكا الجنوبية",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
-      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
-      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
-      "thin body 343w < 650",
-      "thin after dropping unverified numbers (353w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   }

@@ -129,3 +129,35 @@ export function bodyFactCheck(body, c) {
   const left = numbersIn(bodyTextOf(cleaned)).size;
   return { cleaned, dropped, sources: sets.length, numbers: left };
 }
+
+// Structural quality control for a finished body. The live site showed blank bullets where the
+// generator emitted <li></li> for bullets whose text was dropped, so this blocks a body that would
+// render an empty list item, paragraph, heading, a heading with no text under it, or duplicated
+// paragraphs. It never rewrites content: it reports, and the caller drops that one candidate.
+export function structureProblems(body) {
+  const html = String(body || '');
+  const problems = [];
+  const text = (x) => String(x).replace(/<[^>]+>|&nbsp;|&#160;/g, '').replace(/\s+/g, ' ').trim();
+  for (const tag of ['li', 'p', 'h2', 'h3', 'h4']) {
+    const re = new RegExp(`<${tag}[^>]*>((?:(?!</${tag}>).)*?)</${tag}>`, 'gs');
+    let m; let empties = 0;
+    while ((m = re.exec(html))) { if (!text(m[1])) empties++; }
+    if (empties) problems.push(`${empties} empty <${tag}>`);
+  }
+  // a heading immediately followed by another heading has no text under it
+  const heads = [...html.matchAll(/<h[234][^>]*>((?:(?!<\/h[234]>).)*?)<\/h[234]>/gs)].map(m => ({ at: m.index, t: text(m[1]) }));
+  const orphan = heads.filter((h, i) => {
+    const next = heads[i + 1];
+    if (!next) return false;
+    const between = text(html.slice(h.at, next.at));
+    return between.length <= h.t.length; // nothing between this heading and the next
+  });
+  if (orphan.length) problems.push(`${orphan.length} heading(s) with no text under them`);
+  // duplicated paragraphs (same sentence repeated verbatim)
+  const paras = [...html.matchAll(/<p[^>]*>((?:(?!<\/p>).)*?)<\/p>/gs)].map(m => text(m[1])).filter(x => x.length > 60);
+  const seen = new Set(); let dup = 0;
+  for (const p of paras) { const k = p.slice(0, 80); if (seen.has(k)) dup++; else seen.add(k); }
+  if (dup) problems.push(`${dup} duplicated paragraph(s)`);
+  if (!/<p[^>]*>[^<]{40,}/.test(html)) problems.push('no readable paragraph');
+  return problems;
+}

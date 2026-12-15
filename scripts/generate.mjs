@@ -7,7 +7,7 @@ import { cleanBody, hasMarkdownLeak } from './lib/clean-body.mjs';
 import { createRetryState } from './lib/ai-retry.mjs';
 import { growToFloor, wordsOf } from './lib/expand.mjs';
 import { lintTitle } from './title-lint.mjs';
-import { AR_NUMBER_WORDS, bodyFactCheck } from './article-guards.mjs';
+import { AR_NUMBER_WORDS, bodyFactCheck, structureProblems } from './article-guards.mjs';
 
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
@@ -844,6 +844,11 @@ async function main() {
       if (q.words < MIN_WORDS) { res.errors.push('thin after dropping unverified numbers (' + q.words + 'w)'); log('  skipping candidate: unverified numbers left it thin'); reject(c, 'thin after unverified numbers dropped (' + q.words + 'w)'); continue; }
     }
     if (fc.dropped.length) log('  numbers not in two sources:', fc.dropped.join(' | '), '| sources used:', fc.sources);
+    // structure quality control: a body that would render blank bullets, an empty heading or a
+    // repeated paragraph is dropped here, and only this candidate - the rest of the run continues
+    let sp = [];
+    try { sp = structureProblems(a.body); } catch (e) { log('  structure check failed, publishing as-is:', e.message); }
+    if (sp.length) { res.errors.push('structure: ' + sp.join('; ')); log('  structure rejected:', sp.join('; ')); reject(c, 'structure ' + sp.join('; ')); continue; }
     const img = await pickImage(c, a);
     const dims = img.dims || null;
     // Original analysis is required for AdSense; an analysis that invents a number is dropped, never published.

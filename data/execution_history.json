@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-15T20:41:23.544Z",
+    "status": "published",
+    "title": "تجربة واجهة Skydive الجديدة من OpenAI في إدارة المهام الحاسوبية عبر الأوامر الصوتية",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (444w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "thin after dropping unverified numbers (647w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-15T19:43:08.450Z",
     "status": "published",
     "title": "مبادرة أردنية طموحة لإشراك 60 ألف عامل في تطوير تقنيات الذكاء الاصطناعي المادي",
@@ -644,16 +657,6 @@
     "status": "published",
     "title": "أداء شحن آيفون 18 برو ماكس الجديد في الاختبارات العملية",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T11:29:07.282Z",
-    "status": "published",
-    "title": "تفاصيل ومواصفات هاتف شاومي 18 الجديد بعد الكشف عنه في السوق الصيني",
-    "errors": [
-      "thin after dropping unverified numbers (614w)",
-      "thin after dropping unverified numbers (448w)"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

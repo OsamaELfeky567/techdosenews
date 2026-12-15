@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-15T06:15:10.062Z",
+    "status": "published",
+    "title": "تفاصيل تسريبات جديدة تكشف ظهور ثلاث مقاسات للشاشة في سلسلة هاتف هواوي بيورا 100",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (435w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-15T05:29:07.284Z",
     "status": "published",
     "title": "تأجيل إطلاق مزايا سيري ريكاب وليف ريويند من أبل إلى موعد لاحق",
@@ -625,13 +635,6 @@
       "thin after dropping unverified numbers (515w)",
       "thin after dropping unverified numbers (590w)"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T16:43:06.814Z",
-    "status": "published",
-    "title": "تفاصيل اختبار واتساب لإرسال الصور والفيديو بالجودة الأصلية لمشتركي واتساب بلس",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

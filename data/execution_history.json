@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-15T09:57:14.558Z",
+    "status": "published",
+    "title": "تغييرات في سياسات ميتا تجاه مساعدات الذكاء الاصطناعي وتوقعات أمنية لعام 2027",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-15T09:15:09.034Z",
     "status": "published",
     "title": "سماعات AirPods Max تحتفظ بتصميمها الأصلي بعد ست سنوات من الإطلاق رغم الانتقادات",
@@ -621,17 +631,6 @@
     "status": "published",
     "title": "استعراض أحدث تقنيات الذكاء الاصطناعي وحلول الشركات في معرض جيتكس 2026",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T20:29:07.107Z",
-    "status": "published",
-    "title": "معالج إكساينوس 2700 في هاتف جالاكسي إس 27 بكفاءة حرارية عالية",
-    "errors": [
-      "feed techxar: fetch failed",
-      "thin after dropping unverified numbers (598w)",
-      "thin after dropping unverified numbers (590w)"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

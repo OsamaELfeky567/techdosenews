@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-15T16:43:12.151Z",
+    "status": "published",
+    "title": "منصة Public تطلق قائمة انتظار لمنصتها الجديدة للتداول المدعومة بالذكاء الاصطناعي",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin after dropping unverified numbers (531w)",
+      "thin after dropping unverified numbers (583w)",
+      "thin after dropping unverified numbers (638w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-15T15:15:05.484Z",
     "status": "published",
     "title": "تحديثات نظام أندرويد 18 التجريبي تضع أسساً جديدة لمساعدات الذكاء الاصطناعي والأمان الرقمي",
@@ -635,29 +648,5 @@
       "thin after dropping unverified numbers (507w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T07:43:08.231Z",
-    "status": "published",
-    "title": "طرق فعالة للتعرف على دعوات التقويم المزعجة وحظرها على أجهزة أبل",
-    "errors": [
-      "thin after dropping unverified numbers (406w)",
-      "thin after dropping unverified numbers (398w)",
-      "thin after dropping unverified numbers (571w)",
-      "thin after dropping unverified numbers (602w)",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-15T15:39:18.023Z",
-    "status": "published",
-    "title": "إكس بينج تطلق سيارة رياضية جديدة لمنافسة هيونداي في الأسواق العالمية",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin after dropping unverified numbers (599w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

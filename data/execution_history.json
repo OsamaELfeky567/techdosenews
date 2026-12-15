@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-15T11:49:45.825Z",
+    "status": "published",
+    "title": "تصريحات إبيك جيمز بشأن إمكانات الذكاء الاصطناعي في تطوير الألعاب",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "structure: 3 empty <li>"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-15T10:43:11.193Z",
     "status": "published",
     "title": "كلود يتيح للمستخدمين تصميم أدوات ويدجت مخصصة لهواتف آيفون وأجهزة آيباد عبر الأوامر النصية",
@@ -626,16 +636,6 @@
     "title": "تفاصيل ميزة تسجيل المكالمات الصوتية في تطبيق واتساب عبر نظام سامسونج",
     "errors": [
       "feed techxar: HTTP 403"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T21:57:06.268Z",
-    "status": "published",
-    "title": "شركة ليدجر تحذر مستخدمي عناوين تابرود وتطلب نقل الأموال فوراً",
-    "errors": [
-      "thin after dropping unverified numbers (573w)",
-      "thin after dropping unverified numbers (551w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

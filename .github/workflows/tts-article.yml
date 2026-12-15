@@ -32,6 +32,9 @@ on:
         type: choice
         options: ['no', 'yes']
         default: 'no'
+      min_words:
+        description: 'Override the minimum body length for this run (blank = default 120)'
+        default: ''
 
 permissions:
   contents: write
@@ -63,6 +66,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
+          TTS_MIN_WORDS: ${{ github.event.inputs.min_words }}
         run: |
           LIMIT='${{ github.event.inputs.limit }}'; [ -z "$LIMIT" ] && LIMIT=6
           IDS='${{ github.event.inputs.ids }}'

@@ -7,6 +7,7 @@ import { cleanBody, hasMarkdownLeak } from './lib/clean-body.mjs';
 import { createRetryState } from './lib/ai-retry.mjs';
 import { growToFloor, wordsOf } from './lib/expand.mjs';
 import { lintTitle } from './title-lint.mjs';
+import { AR_NUMBER_WORDS, sentenceVerdict } from './article-guards.mjs';
 
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
@@ -419,7 +420,9 @@ function analysisProblem(analysis, c) {
 // Rule, per number rather than per article: a figure (price, percentage, count, date) must appear in at least two
 // independent sources. A sentence carrying a number that only one source states is removed; the article still
 // publishes on its remaining verified content. If that leaves the body under MIN_WORDS the candidate is dropped.
-const AR_NUM = { 'صفر':0,'واحد':1,'واحدة':1,'اثنان':2,'اثنين':2,'اثنتان':2,'اثنتين':2,'ثلاث':3,'ثلاثة':3,'أربع':4,'أربعة':4,'خمس':5,'خمسة':5,'ست':6,'ستة':6,'سبع':7,'سبعة':7,'ثمان':8,'ثماني':8,'ثمانية':8,'تسع':9,'تسعة':9,'عشر':10,'عشرة':10,'عشرون':20,'ثلاثون':30,'أربعون':40,'خمسون':50,'ستون':60,'سبعون':70,'ثمانون':80,'تسعون':90,'مئة':100,'مائة':100,'مئتان':200,'ألف':1000,'آلاف':1000 };
+// The Arabic number map lives in article-guards.mjs, where it also covers the magnitudes
+// (مليون/ملايين/مليار) that let a spelled-out "millions" be treated as a figure.
+const AR_NUM = AR_NUMBER_WORDS;
 const EN_NUM = { zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,hundred:100,thousand:1000,million:1000000 };
 function numValues(text) {
   const t = toLatinDigits(text);
@@ -434,18 +437,21 @@ function numValues(text) {
   return out;
 }
 // one number set per source, so "twice in the same article" never counts as corroboration
-function sourceNumberSets(c) {
+function sourceTexts(c) {
   const chunks = String(c.fullText || '').split(/\n\n--- مصدر إضافي:/).map(x => x.trim()).filter(Boolean);
-  const texts = [String(c.title || '') + ' ' + (chunks[0] || ''), ...chunks.slice(1)];
-  return texts.map(t => numValues(t));
+  return [String(c.title || '') + ' ' + (chunks[0] || ''), ...chunks.slice(1)];
 }
 function bodyFactCheck(body, c) {
-  const sets = sourceNumberSets(c);
+  const texts = sourceTexts(c);
+  const sets = texts.map(t => numValues(t));
   const corroborated = v => sets.filter(set => set.has(v)).length >= 2;
   const dropped = [];
   const keep = (text) => String(text).split(/(?<=[.؟!])\s+/).filter(sent => {
     const bad = [...numValues(sent)].filter(v => !corroborated(v));
     if (bad.length) { dropped.push(bad.join('+')); return false; }
+    // a report count must not become a user count, and a partial outage must not become a total one
+    const why = sentenceVerdict(sent, texts);
+    if (why) { dropped.push(why); return false; }
     return true;
   }).join(' ');
   const html = String(body || '');

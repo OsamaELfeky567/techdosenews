@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-15T04:43:08.448Z",
+    "status": "published",
+    "title": "تفاصيل عودة خدمات منصات التواصل الاجتماعي بعد انقطاع فني مفاجئ",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (643w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-15T04:01:10.201Z",
     "status": "published",
     "title": "استغلال ثغرة في نظام إشراف إكس بوكس لتعليق حسابات اللاعبين بسبب إنجاز في لعبة",
@@ -619,13 +629,6 @@
     "at": "2026-12-12T15:57:06.091Z",
     "status": "published",
     "title": "مقارنة جديدة لبطاريات الهواتف الرائدة وتحديد الخيار الأفضل للاستخدام الطويل",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T15:15:07.188Z",
-    "status": "published",
-    "title": "تفاصيل تسريبات آيفون القادمة بشأن تغيير ميزة أساسية",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

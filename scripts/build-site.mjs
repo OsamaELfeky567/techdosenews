@@ -20,6 +20,13 @@ const SITEMAPS_ONLY = args.includes('--sitemaps-only');
 const OUT = args.includes('--out') ? args[args.indexOf('--out') + 1] : '.';
 // cache-bust /js/pwa.js by its own content hash, so an edited helper is never served stale
 const PWA_VER = (() => { try { return crypto.createHash('sha1').update(fs.readFileSync(new URL('../js/pwa.js', import.meta.url))).digest('hex').slice(0, 8); } catch { return 'a1c9f30d'; } })();
+const readLabel = (v) => {
+  const t = String(v || '').trim();
+  const n = parseInt(t, 10);
+  if (n === 1) return 'دقيقة قراءة';
+  if (!t) return '';
+  return t.replace('min read', 'دقائق قراءة');
+};
 const rj = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
 const site = { base_url: 'https://td-arabi.com', site_name: 'TD بالعربي', ...rj('data/site.json', {}) };
 // every profile the site actually owns; used for the footer and schema sameAs
@@ -561,7 +568,7 @@ function articlePage(a) {
   // frozen by tools/renumber-articles.mjs so fixing an article's number never moves its analysis box
   const variant = a.layout_variant != null ? ((Number(a.layout_variant) % 3) + 3) % 3 : Math.abs(Number(a.no) || 0) % 3;
   const analysisBox = analysis ? `<div class="td-analysis"><b>قراءة تحريرية من ${esc(site.site_name)}</b><p>${esc(analysis)}</p></div>` : '';
-  const quickChips = `<div class="td-quick"><span>${esc(catLabel(a.category))}</span><span>${esc(String(a.readTime || '').replace('min read', 'دقائق قراءة'))}</span><span>المصدر: ${esc(a.source || '')}</span></div>`;
+  const quickChips = `<div class="td-quick"><span>${esc(catLabel(a.category))}</span><span>${esc(readLabel(a.readTime))}</span><span>المصدر: ${esc(a.source || '')}</span></div>`;
   const bodyWithSlots = a => {
     const body = sanitize(a.body); const parts = body.split('</p>'); const out = [];
     parts.forEach((p, i) => { if (!p.trim()) return; out.push(p + '</p>');
@@ -649,7 +656,7 @@ ${HEADER}
 ${kicker}
 <h1>${esc(title)}</h1>
 ${a.is_rumor ? '<p class="td-rumor" style="display:inline-block;background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:8px;font-weight:700;font-size:.85rem;margin:0 0 10px">معلومات غير مؤكدة (تسريبات)</p>' : ''}
-<div class="td-meta"><a href="${AUTHOR_PATH}" rel="author" style="color:inherit;font-weight:700;text-decoration:none">${esc(site.author_name)}</a><time datetime="${published}">${fmtDate(a.date)}</time><span>${esc(catLabel(a.category))}</span><span>${esc(String(a.readTime || '').replace('min read', 'دقائق قراءة'))}</span></div>
+<div class="td-meta"><a href="${AUTHOR_PATH}" rel="author" style="color:inherit;font-weight:700;text-decoration:none">${esc(site.author_name)}</a><time datetime="${published}">${fmtDate(a.date)}</time><span>${esc(catLabel(a.category))}</span><span>${esc(readLabel(a.readTime))}</span></div>
 <figure class="td-fig">${imgTag}${credit}</figure>
 ${audioPlayer(a)}
 ${variant === 0 ? analysisBox : ''}

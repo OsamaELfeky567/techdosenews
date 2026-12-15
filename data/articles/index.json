@@ -2573,7 +2573,15 @@
       "3"
     ],
     "path": "/news/microsoft-admits-ai-moderation-xbox-ban-gta-6-dkq5tv/",
-    "audio": null,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797245158392-dkq5tv.mp3",
+      "dur": 13.99,
+      "size": 84188,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-15T15:06:11.250Z"
+    },
     "layout_variant": 1
   },
   {

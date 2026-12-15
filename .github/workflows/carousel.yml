@@ -23,7 +23,7 @@ jobs:
           node-version: 20
 
       - name: Install ImageMagick
-        run: sudo apt-get install -y -qq imagemagick
+        run: sudo apt-get install -y -qq imagemagick ffmpeg
 
       - name: Render slides
         id: render
@@ -87,6 +87,22 @@ jobs:
           done
           echo "slides not live in time"; exit 1
 
+      - name: YouTube slideshow, private (same slides, same text)
+        id: yt
+        if: steps.render.outputs.ok == 'true'
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          D=${{ steps.render.outputs.date }}
+          node scripts/carousel-to-youtube.mjs --dir "carousel/$D" --out /tmp/td --thumb | tee /tmp/td.json
+          F=$(jq -r '.file // empty' /tmp/td.json)
+          if [ -z "$F" ] || [ ! -f "$F" ]; then echo "::warning::slideshow not built - YouTube skipped"; exit 0; fi
+          node scripts/yt-upload.mjs --file "$F" --meta "${F%.mp4}.json" --key "$D-carousel" --privacy private | tee /tmp/yt.out
+          echo "video_id=$(jq -r '.video_id // empty' /tmp/yt.out)" >> "$GITHUB_OUTPUT"
+
       - name: Post to Instagram and Telegram (via worker)
         if: steps.render.outputs.ok == 'true'
         run: |
@@ -107,3 +123,19 @@ jobs:
           fi
           echo "::error::carousel failed: $(jq -r '.error // "no detail"' /tmp/ig.out 2>/dev/null || echo 'no JSON reply')"
           exit 1
+
+      - name: Publish on YouTube (public, right after the Instagram post)
+        if: steps.render.outputs.ok == 'true' && steps.yt.outputs.video_id != ''
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          D=${{ steps.render.outputs.date }}
+          node scripts/yt-upload.mjs --publish "${{ steps.yt.outputs.video_id }}"
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/youtube-posted.json
+          git diff --cached --quiet || git commit -q -m "yt: $D carousel [bot]"
+          git pull -q --rebase --autostash origin main && git push -q || true

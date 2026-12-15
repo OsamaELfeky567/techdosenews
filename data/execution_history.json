@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-15T10:43:11.193Z",
+    "status": "published",
+    "title": "كلود يتيح للمستخدمين تصميم أدوات ويدجت مخصصة لهواتف آيفون وأجهزة آيباد عبر الأوامر النصية",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (416w)",
+      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "thin after dropping unverified numbers (367w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-15T09:57:14.558Z",
     "status": "published",
     "title": "تغييرات في سياسات ميتا تجاه مساعدات الذكاء الاصطناعي وتوقعات أمنية لعام 2027",
@@ -624,13 +637,6 @@
       "thin after dropping unverified numbers (573w)",
       "thin after dropping unverified numbers (551w)"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T21:15:06.199Z",
-    "status": "published",
-    "title": "استعراض أحدث تقنيات الذكاء الاصطناعي وحلول الشركات في معرض جيتكس 2026",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

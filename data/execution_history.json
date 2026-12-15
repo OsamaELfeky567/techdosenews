@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-15T18:15:30.717Z",
+    "status": "published",
+    "title": "جوجل تطرح جولة تعريفية لمزايا أندرويد عبر جيمناي وتغير مسمى واجهات وير أو إس",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "feed techwd: This operation was aborted",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (591w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-15T17:29:13.702Z",
     "status": "published",
     "title": "تقرير تيك توك لعام 2027 يحدد ثلاثة اتجاهات رئيسية لتطوير المحتوى والتسويق الرقمي",
@@ -638,18 +651,5 @@
       "feed techxar: fetch failed"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T09:15:09.212Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.6-flash: fetch failed",
-      "thin after dropping unverified numbers (354w)",
-      "expand gemini:gemini-3.6-flash: fetch failed",
-      "thin after dropping unverified numbers (347w)"
-    ],
-    "provider": ""
   }
 ]

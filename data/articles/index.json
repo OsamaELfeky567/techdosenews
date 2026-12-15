@@ -235,7 +235,16 @@
       "1000"
     ],
     "path": "/news/epic-games-ai-gta-features-5i1tcm/",
-    "layout_variant": 2
+    "layout_variant": 2,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797335443847-5i1tcm.mp3",
+      "dur": 340.2,
+      "size": 2041868,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-15T14:08:31.333Z"
+    }
   },
   {
     "id": "art-1797335210457-bpescg",

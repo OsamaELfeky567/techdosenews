@@ -1,5 +1,31 @@
 [
   {
+    "at": "2026-12-15T13:43:12.918Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "GameSpot",
+      "عرب هاردوير",
+      "AIT News",
+      "TECHx Arabic",
+      "AIT News",
+      "AIT News",
+      "عرب هاردوير",
+      "Android Authority",
+      "Android Authority"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "feed decrypt: This operation was aborted",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (636w)",
+      "thin after dropping unverified numbers (441w)",
+      "thin after dropping unverified numbers (394w)",
+      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "thin after dropping unverified numbers (611w)"
+    ]
+  },
+  {
     "at": "2026-12-13T09:15:09.212Z",
     "status": "no_article_passed",
     "words_tried": [],

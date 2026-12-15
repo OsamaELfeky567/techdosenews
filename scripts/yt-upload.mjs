@@ -29,6 +29,21 @@ const CATEGORY = arg('category', '28');           // 28 = Science & Technology
 
 const { YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN } = process.env;
 
+// Hard gate: never upload to the wrong channel. Osama's Google account owns several channels
+// (TD بالعربي, Daily Facts, SelimTV, أخوكم stickman); the token must belong to TD بالعربي.
+const EXPECTED_CHANNEL_ID = 'UCCwdA7MxZ_O1vhlrem2j6zA';
+async function assertChannel(auth) {
+  const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true', { headers: auth });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) die('channel check failed: ' + JSON.stringify(j).slice(0, 300));
+  const ch = (j.items || [])[0];
+  if (!ch) die('channel check failed: token is not attached to any YouTube channel');
+  if (ch.id !== EXPECTED_CHANNEL_ID) {
+    die('refusing to upload: token belongs to channel ' + ch.id + ' (' + (ch.snippet && ch.snippet.title) + '), expected ' + EXPECTED_CHANNEL_ID);
+  }
+  return ch;
+}
+
 async function accessToken() {
   if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) die('missing YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN');
   const r = await fetch('https://oauth2.googleapis.com/token', {
@@ -50,6 +65,7 @@ const clip = (s, n) => { s = String(s || '').trim(); return s.length <= n ? s : 
 async function main() {
   const token = await accessToken();
   const auth = { authorization: 'Bearer ' + token };
+  const channel = await assertChannel(auth);
 
   if (PUBLISH) {
     const r = await fetch('https://www.googleapis.com/youtube/v3/videos?part=status', {
@@ -100,7 +116,7 @@ async function main() {
 
   ledger[KEY] = { video_id: vid.id, at: new Date().toISOString(), title, privacy: PRIVACY, file: path.basename(FILE), bytes: size };
   writeLedger(ledger);
-  console.log(JSON.stringify({ video_id: vid.id, state: PRIVACY, title, bytes: size, url: 'https://youtube.com/watch?v=' + vid.id }));
+  console.log(JSON.stringify({ video_id: vid.id, state: PRIVACY, title, bytes: size, channel_id: channel.id, url: 'https://youtube.com/watch?v=' + vid.id }));
 }
 
 main().catch(e => die(String(e && e.message || e)));

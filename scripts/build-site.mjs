@@ -599,7 +599,7 @@ function articlePage(a) {
     return out;
   })();
   const summaryBox = summaryBullets.length >= 2
-    ? `<div class="td-summary"><b>الملخص في 3 نقاط</b><ul>${summaryBullets.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`
+    ? `<div class="td-summary"><b>الملخص في ${summaryBullets.length === 2 ? 'نقطتين' : `${summaryBullets.length} نقاط`}</b><ul>${summaryBullets.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`
     : '';
   const tocBox = toc.length >= 2
     ? `<nav class="td-toc" aria-label="محتويات المقال"><b>محتويات المقال</b><ol>${toc.map(h => `<li><a href="#${h.id}">${esc(h.t)}</a></li>`).join('')}</ol></nav>`

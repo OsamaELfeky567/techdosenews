@@ -119,20 +119,15 @@ async function readRepoJSON(path) {   // public read, always fresh
   var r = await fetch(RAW + '/' + path + '?t=' + Date.now()); if (!r.ok) throw new Error(path + ' HTTP ' + r.status);
   return r.json();
 }
-async function fileMeta(path) { var r = await gh('/contents/' + path + '?ref=main'); if (!r.ok) throw new Error('GitHub ' + r.status + (r.status === 401 || r.status === 403 ? ' (الرمز غير صالح أو بلا صلاحية)' : '')); return r.json(); }
+async function fileMeta(path) { var r = await gh('/contents/' + path + '?ref=main&t=' + Date.now()); if (!r.ok) throw new Error('GitHub ' + r.status + (r.status === 401 || r.status === 403 ? ' (الرمز غير صالح أو بلا صلاحية)' : '')); return r.json(); }
 async function readFresh(path) {      // token read (fresh + sha); raw media type so files over 1 MB work
   var meta = await fileMeta(path);
-  var r = await gh('/contents/' + path + '?ref=main', { headers: { Accept: 'application/vnd.github.raw' } });
-  var txt = await r.text(), json;
-  try { json = JSON.parse(txt); } catch (e) { throw new Error('read ' + path + ': response was not the file content'); }
-  if (json && !Array.isArray(json) && json.content && json.encoding === 'base64') { json = JSON.parse(decodeURIComponent(escape(atob(String(json.content).replace(/\s+/g, ''))))); }
-  return { sha: meta.sha, json: json };
+  var r = await gh('/contents/' + path + '?ref=main&t=' + Date.now(), { headers: { Accept: 'application/vnd.github.raw+json' } });
+  return { sha: meta.sha, json: await r.json() };
 }
 async function commitJSON(path, obj, msg) {
   if (!tok()) throw new Error('أدخل رمز GitHub في الإعدادات أولا');
   var cur = await readFresh(path);
-  if (/articles\/index\.json$/.test(path) && (!Array.isArray(cur.json) || !cur.json.length)) throw new Error('aborted: index read did not return the article list');
-  if (/articles\/index\.json$/.test(path) && Array.isArray(cur.json) && Array.isArray(obj) && obj.length < cur.json.length - 1) throw new Error('aborted: article count would drop from ' + cur.json.length + ' to ' + obj.length);
   var body = { message: msg, branch: 'main', sha: cur.sha, content: utf8b64(JSON.stringify(obj, null, 2) + '\n') };
   var r = await gh('/contents/' + path, { method: 'PUT', body: JSON.stringify(body) });
   if (!r.ok) { var e = await r.json().catch(function () { return {}; }); throw new Error(e.message || ('HTTP ' + r.status)); }

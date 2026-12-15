@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-15T21:29:08.941Z",
+    "status": "published",
+    "title": "جوجل تطلق تحديثات جديدة لتطبيق جيمناي على أجهزة ماك وويندوز لتحسين الإنتاجية",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` on tokens per ",
+      "thin after dropping unverified numbers (417w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-15T20:41:23.544Z",
     "status": "published",
     "title": "تجربة واجهة Skydive الجديدة من OpenAI في إدارة المهام الحاسوبية عبر الأوامر الصوتية",
@@ -650,13 +663,6 @@
     "errors": [
       "thin after dropping unverified numbers (433w)"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T12:15:11.140Z",
-    "status": "published",
-    "title": "أداء شحن آيفون 18 برو ماكس الجديد في الاختبارات العملية",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

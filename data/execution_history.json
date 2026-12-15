@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-15T06:57:09.568Z",
+    "status": "published",
+    "title": "تفاصيل تحديث تطبيق سامسونج نوتس الجديد وتعديلات واجهة الاستخدام",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed aitnews: This operation was aborted",
+      "thin after dropping unverified numbers (617w)",
+      "thin after dropping unverified numbers (632w)",
+      "thin after dropping unverified numbers (516w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-15T06:15:10.062Z",
     "status": "published",
     "title": "تفاصيل تسريبات جديدة تكشف ظهور ثلاث مقاسات للشاشة في سلسلة هاتف هواوي بيورا 100",
@@ -621,19 +634,6 @@
       "thin after dropping unverified numbers (639w)",
       "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2799",
       "thin after dropping unverified numbers (573w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T17:29:09.993Z",
-    "status": "published",
-    "title": "بداية قوية لهاتف Xiaomi 18 الجديد وتحطيم أرقام المبيعات القياسية",
-    "errors": [
-      "feed techxar: fetch failed",
-      "thin after dropping unverified numbers (544w)",
-      "thin after dropping unverified numbers (552w)",
-      "thin after dropping unverified numbers (515w)",
-      "thin after dropping unverified numbers (590w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

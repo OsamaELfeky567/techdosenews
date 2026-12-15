@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-15T12:15:11.229Z",
+    "status": "published",
+    "title": "استعراض بنية هواوي التقنية لدعم الذكاء الاصطناعي وتحديات أمن البيانات",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (637w)",
+      "thin after dropping unverified numbers (561w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-15T11:29:11.371Z",
     "status": "published",
     "title": "تفاصيل قرارات ميتا الجديدة بشأن مساعدات الذكاء الاصطناعي وعودة الخدمات",
@@ -630,25 +641,6 @@
     "title": "تطبيقات ذكية مدعومة بالذكاء الاصطناعي للإقلاع عن التدخين",
     "errors": [
       "thin after dropping unverified numbers (477w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T04:01:13.577Z",
-    "status": "published",
-    "title": "تفاصيل ميزة تسجيل المكالمات الصوتية في تطبيق واتساب عبر نظام سامسونج",
-    "errors": [
-      "feed techxar: HTTP 403"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-15T11:49:45.825Z",
-    "status": "published",
-    "title": "تصريحات إبيك جيمز بشأن إمكانات الذكاء الاصطناعي في تطوير الألعاب",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "structure: 3 empty <li>"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

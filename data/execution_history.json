@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-15T04:01:10.201Z",
+    "status": "published",
+    "title": "استغلال ثغرة في نظام إشراف إكس بوكس لتعليق حسابات اللاعبين بسبب إنجاز في لعبة",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (647w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-14T21:43:11.758Z",
     "status": "published",
     "title": "أوبن إيه آي تطلق واجهة سكاي دايف الجديدة لتشغيل الحواسيب بالكلمات",
@@ -617,18 +627,6 @@
     "status": "published",
     "title": "تفاصيل تسريبات آيفون القادمة بشأن تغيير ميزة أساسية",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T14:15:10.418Z",
-    "status": "published",
-    "title": "تفاصيل إغلاق واتساب أمام مساعدي الذكاء الاصطناعي الخارجيين",
-    "errors": [
-      "feed techxar: fetch failed",
-      "gate: near-duplicate title of art-1796816078574-rf2tq8",
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 3698",
-      "thin after dropping unverified numbers (520w)"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

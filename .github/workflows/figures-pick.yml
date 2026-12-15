@@ -1,0 +1,38 @@
+name: Figures weekly pick
+# «الناس اللي ورا الأخبار» — الخطوة الحتمية بس: بيحسب مين أكتر شخصية ظهرت في عناوين أخبار التقنية
+# آخر أسبوع (من مصادر الـRSS نفسها + أرشيف الموقع) ويكتب المرشح بمصادره في data/figures/candidate.json.
+# مفيش كتابة ولا نشر هنا: المقال بيتكتب في خطوة تانية بعد ما المرشح يبان صح.
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: figures-pick
+  cancel-in-progress: false
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pick this week's figure
+        run: node scripts/figures.mjs --pick --days 7 --min 3
+      - name: Commit the candidate
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/figures
+          if git diff --staged --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "auto: weekly figure candidate [bot]"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            if ! git rebase -X theirs origin/main; then git rebase --abort || true; sleep 10; continue; fi
+            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 10
+          done
+          exit 1

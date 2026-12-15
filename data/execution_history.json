@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-15T14:29:24.810Z",
+    "status": "published",
+    "title": "موقع Ars Technica يعلن عن حاجته لتوظيف محرر تقني متخصص في مجال الذكاء الاصطناعي",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (621w)",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-15T13:43:12.918Z",
     "status": "no_article_passed",
     "title": "",
@@ -635,18 +648,5 @@
       "thin after dropping unverified numbers (353w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-13T06:15:06.853Z",
-    "status": "published",
-    "title": "مصير هاتف آيفون إير ومؤشرات سحب الإصدار المبكر من الأسواق",
-    "errors": [
-      "thin after dropping unverified numbers (375w)",
-      "thin after dropping unverified numbers (608w)",
-      "thin after dropping unverified numbers (525w)",
-      "thin after dropping unverified numbers (642w)",
-      "thin after dropping unverified numbers (631w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

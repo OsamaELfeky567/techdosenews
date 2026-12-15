@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-15T17:29:13.702Z",
+    "status": "published",
+    "title": "تقرير تيك توك لعام 2027 يحدد ثلاثة اتجاهات رئيسية لتطوير المحتوى والتسويق الرقمي",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin after dropping unverified numbers (529w)",
+      "thin after dropping unverified numbers (553w)",
+      "thin after dropping unverified numbers (591w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-15T16:43:12.151Z",
     "status": "published",
     "title": "منصة Public تطلق قائمة انتظار لمنصتها الجديدة للتداول المدعومة بالذكاء الاصطناعي",
@@ -638,15 +651,5 @@
       "thin after dropping unverified numbers (347w)"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-13T08:29:07.295Z",
-    "status": "published",
-    "title": "تحذيرات تقنية من زيادة وتيرة الهجمات السيبرانية مع تنامي تقنيات الذكاء الاصطناعي",
-    "errors": [
-      "thin after dropping unverified numbers (386w)",
-      "thin after dropping unverified numbers (507w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

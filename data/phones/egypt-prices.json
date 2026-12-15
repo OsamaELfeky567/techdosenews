@@ -1,13 +1,10 @@
 {
  "as_of": "2026-12-15",
- "generated_at": "2026-12-15T03:07:54.700Z",
- "count": 1116,
+ "generated_at": "2026-12-15T19:46:49.199Z",
+ "count": 1112,
  "brands": 18,
  "stores": [
   "dream2000",
-  "miamicenter",
-  "elhashimstore",
-  "elavocatomobile",
   "smartkoshk",
   "gadedly",
   "ehabgroup",
@@ -20,26 +17,29 @@
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 133,
+   "rows": 130,
    "held": 0
   },
   {
    "id": "miamicenter",
-   "ok": true,
-   "rows": 301,
-   "held": 1
+   "ok": false,
+   "rows": 291,
+   "carried": true,
+   "error": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
   },
   {
    "id": "elhashimstore",
-   "ok": true,
-   "rows": 159,
-   "held": 0
+   "ok": false,
+   "rows": 157,
+   "carried": true,
+   "error": "fetch failed"
   },
   {
    "id": "elavocatomobile",
-   "ok": true,
-   "rows": 52,
-   "held": 0
+   "ok": false,
+   "rows": 49,
+   "carried": true,
+   "error": "HTTP 403"
   },
   {
    "id": "smartkoshk",
@@ -654,19 +654,6 @@
    "storage": null,
    "price": 61999,
    "url": "https://itoucheg.com/iphone-17-pro/",
-   "date": "2026-12-15",
-   "cond": "new"
-  },
-  {
-   "key": "dream2000|apple|آبل آيفون 17 برو|12|256",
-   "store": "dream2000",
-   "brand": "apple",
-   "name_ar": "آبل آيفون 17 برو",
-   "name_en": "Apple iPhone 17 Pro",
-   "ram": 12,
-   "storage": 256,
-   "price": 88800,
-   "url": "https://dream2000.com/products/iphone-17-pro-2-years-warranty",
    "date": "2026-12-15",
    "cond": "new"
   },
@@ -2804,19 +2791,6 @@
    "cond": "new"
   },
   {
-   "key": "dream2000|samsung|سامسونج جالاكسي A17|8|256",
-   "store": "dream2000",
-   "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A17",
-   "name_en": "Samsung Galaxy A17",
-   "ram": 8,
-   "storage": 256,
-   "price": 19490,
-   "url": "https://dream2000.com/products/galaxy-a17",
-   "date": "2026-12-15",
-   "cond": "new"
-  },
-  {
    "key": "elavocatomobile|samsung|سامسونج جالاكسي A17 4G RAM Light best price in egypt|6|128",
    "store": "elavocatomobile",
    "brand": "samsung",
@@ -2920,6 +2894,19 @@
    "date": "2026-12-14",
    "cond": "new",
    "held": true
+  },
+  {
+   "key": "dream2000|samsung|سامسونج جالاكسي A17 5G|8|256",
+   "store": "dream2000",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A17 5G",
+   "name_en": "Samsung Galaxy A17 5G",
+   "ram": 8,
+   "storage": 256,
+   "price": 21990,
+   "url": "https://dream2000.com/products/samsung-galaxy-a17-5g",
+   "date": "2026-12-15",
+   "cond": "new"
   },
   {
    "key": "miamicenter|samsung|سامسونج جالاكسي A17 5G|8|256",
@@ -4322,19 +4309,6 @@
    "storage": null,
    "price": 57700,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/?modelCode=SM-S942BZWOMEA",
-   "date": "2026-12-15",
-   "cond": "new"
-  },
-  {
-   "key": "dream2000|samsung|سامسونج جالاكسي S26|12|256",
-   "store": "dream2000",
-   "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي S26",
-   "name_en": "Samsung Galaxy S26",
-   "ram": 12,
-   "storage": 256,
-   "price": 55999,
-   "url": "https://dream2000.com/products/galaxy-s26",
    "date": "2026-12-15",
    "cond": "new"
   },
@@ -6602,19 +6576,6 @@
    "cond": "new"
   },
   {
-   "key": "dream2000|xiaomi|شاومي ريدمي نوت 15 5G|12|512",
-   "store": "dream2000",
-   "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي نوت 15 5G",
-   "name_en": "Xiaomi Note 15 5G",
-   "ram": 12,
-   "storage": 512,
-   "price": 23990,
-   "url": "https://dream2000.com/products/redmi-note-15-5g",
-   "date": "2026-12-15",
-   "cond": "new"
-  },
-  {
    "key": "elhashimstore|xiaomi|شاومي ريدمي نوت 15 5G RAM|12|512",
    "store": "elhashimstore",
    "brand": "xiaomi",
@@ -7526,19 +7487,6 @@
    "cond": "new"
   },
   {
-   "key": "dream2000|oppo|أوبو رينو 15 5G|12|512",
-   "store": "dream2000",
-   "brand": "oppo",
-   "name_ar": "أوبو رينو 15 5G",
-   "name_en": "OPPO Reno 15 5G",
-   "ram": 12,
-   "storage": 512,
-   "price": 39999,
-   "url": "https://dream2000.com/products/oppo-reno-15-5g-with-free-gift-oppo-enco-buds-3",
-   "date": "2026-12-15",
-   "cond": "new"
-  },
-  {
    "key": "miamicenter|oppo|أوبو رينو 15 5G Aurora G|12|512",
    "store": "miamicenter",
    "brand": "oppo",
@@ -8066,7 +8014,7 @@
    "name_en": "OPPO Find X9s Pro 1B colors",
    "ram": null,
    "storage": 256,
-   "price": 40490,
+   "price": 40990,
    "url": "https://smartkoshk.com/products/oppo-find-x9s-pro-6-32-amoled-1b-colors-144hz-3840hz-pwm-dolby-vision-dimensity-9500-3-nm-200mp-camera-ip68-ip69",
    "date": "2026-12-15",
    "cond": "new"
@@ -9957,6 +9905,19 @@
    "cond": "new"
   },
   {
+   "key": "dream2000|honor|هونر بلاى 20A 4G|4|128",
+   "store": "dream2000",
+   "brand": "honor",
+   "name_ar": "هونر بلاى 20A 4G",
+   "name_en": "HONOR 20A 4G",
+   "ram": 4,
+   "storage": 128,
+   "price": 9990,
+   "url": "https://dream2000.com/products/honor-play20a-dual-sim-4g",
+   "date": "2026-12-15",
+   "cond": "new"
+  },
+  {
    "key": "dream2000|honor|هونر تشويز T10 4G|4|64",
    "store": "dream2000",
    "brand": "honor",
@@ -10555,6 +10516,19 @@
    "cond": "new"
   },
   {
+   "key": "dream2000|honor|هونر X5C بلس|4|128",
+   "store": "dream2000",
+   "brand": "honor",
+   "name_ar": "هونر X5C بلس",
+   "name_en": "HONOR X5C Plus",
+   "ram": 4,
+   "storage": 128,
+   "price": 9190,
+   "url": "https://dream2000.com/products/honor-x5c-plus",
+   "date": "2026-12-15",
+   "cond": "new"
+  },
+  {
    "key": "jumia|honor|هونر X5C بلس|4|128",
    "store": "jumia",
    "brand": "honor",
@@ -10681,19 +10655,6 @@
    "storage": null,
    "price": 15666,
    "url": "https://www.ehabgroup.com/shop/honor-x7d/",
-   "date": "2026-12-15",
-   "cond": "new"
-  },
-  {
-   "key": "dream2000|honor|هونر X7D|8|256",
-   "store": "dream2000",
-   "brand": "honor",
-   "name_ar": "هونر X7D",
-   "name_en": "HONOR X7D",
-   "ram": 8,
-   "storage": 256,
-   "price": 15990,
-   "url": "https://dream2000.com/products/honor-x7d-meteor",
    "date": "2026-12-15",
    "cond": "new"
   },
@@ -12100,19 +12061,6 @@
    "storage": null,
    "price": 23333,
    "url": "https://www.jumia.com.eg/infinix-gt-30-pro-512-12gb-mobile-phone-dark-flare-134068827.html",
-   "date": "2026-12-15",
-   "cond": "new"
-  },
-  {
-   "key": "dream2000|infinix|إنفينكس GT 30 برو 5G|12|512",
-   "store": "dream2000",
-   "brand": "infinix",
-   "name_ar": "إنفينكس GT 30 برو 5G",
-   "name_en": "Infinix GT 30 Pro 5G",
-   "ram": 12,
-   "storage": 512,
-   "price": 24440,
-   "url": "https://dream2000.com/products/infinix-gt-30-pro-5g-12gb-ram-512gb-dark-flare",
    "date": "2026-12-15",
    "cond": "new"
   },

@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-15T09:15:09.034Z",
+    "status": "published",
+    "title": "سماعات AirPods Max تحتفظ بتصميمها الأصلي بعد ست سنوات من الإطلاق رغم الانتقادات",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2527"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-15T08:29:19.645Z",
     "status": "published",
     "title": "ظهور صور تسريبات هاتف موتورولا القادم ومقارنة مقاساته",
@@ -621,31 +631,6 @@
       "feed techxar: fetch failed",
       "thin after dropping unverified numbers (598w)",
       "thin after dropping unverified numbers (590w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-12T19:40:26.698Z",
-    "status": "published",
-    "title": "مقارنة تحليلية بين جزئي لعبة جي تي إيه 6 وجي تي إيه 5 وأبرز الاختلافات التقنية",
-    "errors": [
-      "gate: near-duplicate title of art-1796816078574-rf2tq8",
-      "thin after dropping unverified numbers (614w)",
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 4465",
-      "proofread gemini:gemini-3.5-flash-lite: Expected ',' or '}' after property value in JSON at position 50",
-      "thin after dropping unverified numbers (399w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-15T08:34:00.083Z",
-    "status": "published",
-    "title": "مستقبل السيارات ذاتية القيادة في أوروبا وسط انتظار تسلا للقرار",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
-      "thin after dropping unverified numbers (385w)",
-      "thin after dropping unverified numbers (539w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

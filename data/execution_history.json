@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-15T18:43:13.181Z",
+    "status": "published",
+    "title": "تفاصيل دعوى روكستار القضائية وموعد صدور الحكم المرتقب",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-15T18:15:30.717Z",
     "status": "published",
     "title": "جوجل تطرح جولة تعريفية لمزايا أندرويد عبر جيمناي وتغير مسمى واجهات وير أو إس",
@@ -640,15 +650,6 @@
     "errors": [
       "gate: near-duplicate title of art-1796816078574-rf2tq8",
       "thin after dropping unverified numbers (462w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T09:57:13.081Z",
-    "status": "published",
-    "title": "حماية الحياة الرقمية في ظل تزايد استخدام تقنيات الذكاء الاصطناعي",
-    "errors": [
-      "feed techxar: fetch failed"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

@@ -1774,10 +1774,28 @@ function adminCols(p) {
   return cols;
 }
 
+// the panel reads the channel stats file itself, so a channel number is current even when the hourly
+// stats snapshot is older than the last generate.yml run
+async function readYoutubeStats(env) {
+  try {
+    const j = await gj(RAWREPO + "data/youtube-stats.json?t=" + Date.now());
+    const ch = (j && j.channels) || {};
+    const out = {};
+    for (const k of Object.keys(ch)) {
+      const c = ch[k] || {};
+      out[k] = { handle: c.handle || null, subscribers: typeof c.subscribers === "number" ? c.subscribers : null,
+        views: typeof c.views === "number" ? c.views : null, videos: typeof c.videos === "number" ? c.videos : null };
+    }
+    return Object.keys(out).length ? { ...out, as_of: j.updated || null } : null;
+  } catch (e) { return null; }
+}
+
 async function adminData(env) {
   let log = await readLog(env);
   if (!log.length) { try { await collectStats(env); log = await readLog(env); } catch (e) {} }
   const stats = JSON.parse((await env.SUBS.get("stats:latest")) || "null") || {};
+  const ytFresh = await readYoutubeStats(env);
+  if (ytFresh) stats.youtube = { ...(stats.youtube || {}), ...ytFresh };
   const file = await readProjectsFile(env);
   return { projects: adminProjects(stats, file, log), stats_at: stats.updated || null, file_at: file.updated || null, file_error: file.error || null };
 }

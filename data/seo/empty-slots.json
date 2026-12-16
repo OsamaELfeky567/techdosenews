@@ -1,5 +1,64 @@
 [
   {
+    "at": "2026-12-16T00:23:13.706Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 319,
+    "tried": 9,
+    "rejected": [
+      {
+        "title": "Sapphire تلمّح لارتفاع جديد في أسعار كروت Radeon الرسومية",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (542w)"
+      },
+      {
+        "title": "Xbox تحظر حسابات لاعبي GTA 6 بسبب اسم إنجاز ثم تتراجع!",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (606w)"
+      },
+      {
+        "title": "Grand Theft Auto VI on PS5 is discounted for the first time",
+        "source": "The Verge",
+        "reason": "structure 1 empty <li>"
+      },
+      {
+        "title": "GTA 6 Gets A $10 Discount On PS5",
+        "source": "GameSpot",
+        "reason": "thin after unverified numbers dropped (608w)"
+      },
+      {
+        "title": "سامسونج وجوجل تبدآن بيع نظاراتهما الذكية بسعر يبدأ من 395 دولارًا",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (566w)"
+      },
+      {
+        "title": "Epic Games exec says GTA 6-style games are 'not out of the reach of AI,' humans are only n",
+        "source": "PC Gamer",
+        "reason": "thin after unverified numbers dropped (590w)"
+      },
+      {
+        "title": "لعبة Silver Palace تنطلق رسميًا على PC وPS5 بعد 35 مليون تسجيل مسبق",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (447w)"
+      },
+      {
+        "title": "Kling 4.5 Preview متاح للمشتركين | 45 ثانية للفيديو ودعم العربية!",
+        "source": "عرب هاردوير",
+        "reason": "thin body 327w"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (542w)",
+      "thin after dropping unverified numbers (606w)",
+      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "structure: 1 empty <li>",
+      "thin after dropping unverified numbers (608w)",
+      "thin after dropping unverified numbers (566w)"
+    ]
+  },
+  {
     "at": "2026-12-15T13:43:12.918Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

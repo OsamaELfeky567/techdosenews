@@ -1,5 +1,33 @@
 [
   {
+    "at": "2026-12-16T00:23:13.706Z",
+    "status": "ai_failed",
+    "words_tried": [
+      327
+    ],
+    "sources_tried": [
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "The Verge",
+      "GameSpot",
+      "عرب هاردوير",
+      "PC Gamer",
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "GameSpot"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (542w)",
+      "thin after dropping unverified numbers (606w)",
+      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "structure: 1 empty <li>",
+      "thin after dropping unverified numbers (608w)",
+      "thin after dropping unverified numbers (566w)"
+    ]
+  },
+  {
     "at": "2026-12-15T13:43:12.918Z",
     "status": "no_article_passed",
     "words_tried": [],

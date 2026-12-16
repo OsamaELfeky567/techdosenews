@@ -259,7 +259,16 @@
     "no": 437,
     "path": "/news/omoway-omo-x-self-balancing-motorcycle-219moo/",
     "techdose_link": "https://td-arabi.com/news/omoway-omo-x-self-balancing-motorcycle-219moo/",
-    "layout_variant": 2
+    "layout_variant": 2,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797366005000-219moo.mp3",
+      "dur": 394.4,
+      "size": 2367308,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-16T00:34:06.561Z"
+    }
   },
   {
     "id": "art-1797364076333-52s53b",

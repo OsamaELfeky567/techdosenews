@@ -23,7 +23,12 @@ jobs:
           node-version: 20
 
       - name: Install ImageMagick
-        run: sudo apt-get install -y -qq imagemagick ffmpeg
+        timeout-minutes: 8
+        run: |
+          # 16 Dec 2026: a run sat in this step for 15+ minutes because the runner's apt lists were
+          # stale. Refresh them and cap the install so a slow mirror fails fast instead of eating the job.
+          sudo apt-get update -qq
+          sudo timeout 360 apt-get install -y -qq imagemagick ffmpeg
 
       - name: Render slides
         id: render

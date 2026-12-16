@@ -1467,6 +1467,118 @@ const jsonCors = (req, o, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", ...corsHeaders(req) } });
 
 
+
+// ---- Scheduled Facebook Reels (owner decision 16 Dec 2026) -------------------
+// The Reels API has no scheduled publish, so the video and its cover are stored here now and the
+// 3-step publish runs at the target minute: a wake a minute before calls /reel/publish, and the
+// 14-minute cron is the fallback so a missed wake still goes out the same hour.
+const REEL_KEY = (id, kind) => `reel:${id}:${kind}`;
+const reelOk = (req, env) => !!env.BROADCAST_SECRET && (req.headers.get("x-reel-secret") || "") === env.BROADCAST_SECRET;
+const reelIdOk = (id) => /^[a-z0-9][a-z0-9-]{5,39}$/.test(id);
+
+async function handleReelUpload(env, req, url) {
+  if (!reelOk(req, env)) return json({ ok: false, error: "forbidden" }, 403);
+  const id = String(url.searchParams.get("id") || "");
+  if (!reelIdOk(id)) return json({ ok: false, error: "bad id" }, 400);
+  const kind = url.searchParams.get("kind") === "cover" ? "cover" : "video";
+  const buf = await req.arrayBuffer();
+  if (!buf || !buf.byteLength) return json({ ok: false, error: "empty body" }, 400);
+  await env.SUBS.put(REEL_KEY(id, kind), buf);
+  return json({ ok: true, id, kind, bytes: buf.byteLength });
+}
+
+async function handleReelJob(env, req) {
+  if (!reelOk(req, env)) return json({ ok: false, error: "forbidden" }, 403);
+  const b = await req.json().catch(() => ({}));
+  const id = String(b.id || "");
+  if (!reelIdOk(id)) return json({ ok: false, error: "bad id" }, 400);
+  const publish_at = String(b.publish_at || "");
+  if (!publish_at || isNaN(Date.parse(publish_at))) return json({ ok: false, error: "bad publish_at" }, 400);
+  const prev = JSON.parse((await env.SUBS.get(REEL_KEY(id, "meta"))) || "null");
+  const job = { id, publish_at, caption: String(b.caption || ""), created_at: new Date().toISOString(), status: (prev && prev.status === "published") ? "published" : "pending", video_id: prev && prev.video_id || null };
+  await env.SUBS.put(REEL_KEY(id, "meta"), JSON.stringify(job));
+  await reelIndexAdd(env, id);
+  return json({ ok: true, job });
+}
+
+async function handleReelList(env, req) {
+  if (!reelOk(req, env)) return json({ ok: false, error: "forbidden" }, 403);
+  const out = [];
+  const idx = JSON.parse((await env.SUBS.get("reel:index")) || "[]");
+  for (const id of idx) {
+    const m = JSON.parse((await env.SUBS.get(REEL_KEY(id, "meta"))) || "null");
+    const hasVideo = !!(await env.SUBS.get(REEL_KEY(id, "video")));
+    const hasCover = !!(await env.SUBS.get(REEL_KEY(id, "cover")));
+    if (m) out.push({ ...m, hasVideo, hasCover });
+  }
+  return json({ ok: true, jobs: out });
+}
+
+async function publishReel(env, id) {
+  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return { ok: false, error: "fb not configured" };
+  const raw = await env.SUBS.get(REEL_KEY(id, "meta"));
+  if (!raw) return { ok: false, error: "no job" };
+  const job = JSON.parse(raw);
+  if (job.status === "published") return { ok: true, skipped: "already published", video_id: job.video_id };
+  const vid = await env.SUBS.get(REEL_KEY(id, "video"), { type: "arrayBuffer" });
+  if (!vid || !vid.byteLength) return { ok: false, error: "no video stored" };
+  const st = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "start", access_token: env.FB_PAGE_TOKEN });
+  if (!st.video_id) return { ok: false, error: "start", detail: String(st.error?.message || "").slice(0, 140) };
+  const up = await (await fetch(`https://rupload.facebook.com/video-upload/v21.0/${st.video_id}`, {
+    method: "POST",
+    headers: { Authorization: "OAuth " + env.FB_PAGE_TOKEN, offset: "0", file_size: String(vid.byteLength) },
+    body: vid,
+  })).json().catch(() => ({}));
+  if (!up.success) return { ok: false, error: "upload", detail: JSON.stringify(up).slice(0, 160) };
+  await new Promise((r) => setTimeout(r, 15000));
+  const fin = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "finish", video_id: st.video_id, video_state: "PUBLISHED", description: job.caption, access_token: env.FB_PAGE_TOKEN });
+  if (!fin.success) return { ok: false, error: "finish", detail: String(fin.error?.message || "").slice(0, 140) };
+  job.status = "published"; job.video_id = st.video_id; job.published_at = new Date().toISOString();
+  const cv = await env.SUBS.get(REEL_KEY(id, "cover"), { type: "arrayBuffer" });
+  if (cv && cv.byteLength) {
+    try {
+      await new Promise((r) => setTimeout(r, 8000));
+      const fd = new FormData();
+      fd.append("source", new Blob([cv], { type: "image/jpeg" }), "cover.jpg");
+      fd.append("is_preferred", "true");
+      fd.append("access_token", env.FB_PAGE_TOKEN);
+      const tr = await (await fetch(`${igG}${st.video_id}/thumbnails`, { method: "POST", body: fd })).json().catch(() => ({}));
+      job.cover = tr.success ? "ok" : String(tr.error?.message || "fail").slice(0, 80);
+    } catch (e) { job.cover = "err"; }
+  }
+  await env.SUBS.put(REEL_KEY(id, "meta"), JSON.stringify(job));
+  return { ok: true, video_id: st.video_id, cover: job.cover || null, published_at: job.published_at };
+}
+
+// called from the cron: publish anything whose minute has come and that is still pending
+async function reelDue(env) {
+  const idx = JSON.parse((await env.SUBS.get("reel:index")) || "[]");
+  const done = [];
+  for (const id of idx) {
+    const raw = await env.SUBS.get(REEL_KEY(id, "meta"));
+    if (!raw) continue;
+    const job = JSON.parse(raw);
+    if (job.status === "published") continue;
+    if (Date.parse(job.publish_at) > Date.now()) continue;
+    const r = await publishReel(env, id).catch((e) => ({ ok: false, error: String(e.message || e) }));
+    done.push({ id, ...r });
+  }
+  return done;
+}
+
+async function handleReelPublish(env, req, url) {
+  if (!reelOk(req, env)) return json({ ok: false, error: "forbidden" }, 403);
+  const id = String(url.searchParams.get("id") || "");
+  if (!reelIdOk(id)) return json({ ok: false, error: "bad id" }, 400);
+  const r = await publishReel(env, id);
+  return json(r, r.ok ? 200 : 502);
+}
+
+async function reelIndexAdd(env, id) {
+  const idx = JSON.parse((await env.SUBS.get("reel:index")) || "[]");
+  if (!idx.includes(id)) { idx.push(id); await env.SUBS.put("reel:index", JSON.stringify(idx.slice(-40))); }
+}
+
 // Public, read-only dashboard for the owner. Renders the same numbers /stats already serves,
 // so it needs no extra fetch of its own and cannot break the admin panel on the site.
 const LOG_COLS = [["date", "التاريخ"], ["pv", "مشاهدات"], ["sessions", "جلسات"], ["visitors", "زوار"], ["articles_today", "مقالات النهاردة"], ["articles_24h", "مقالات ٢٤ ساعة"], ["fb", "فيسبوك"], ["ig", "إنستجرام"], ["tg", "تليجرام"], ["yt", "يوتيوب"], ["tt", "تيك توك"], ["x", "X"], ["at", "وقت التسجيل"]];
@@ -1601,6 +1713,10 @@ export default {
     if (req.method === "POST" && url.pathname === "/ref") return handleRef(env, req);
     if (req.method === "GET" && url.pathname === "/stats") return handleStats(env, ctx);
     if (req.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/")) return handleAdmin(req);
+    if (req.method === "POST" && url.pathname === "/reel/upload") { const r0 = await handleReelUpload(env, req, url); return r0; }
+    if (req.method === "POST" && url.pathname === "/reel/job") return handleReelJob(env, req);
+    if (req.method === "GET" && url.pathname === "/reel/list") return handleReelList(env, req);
+    if (req.method === "POST" && url.pathname === "/reel/publish") return handleReelPublish(env, req, url);
     if (req.method === "GET" && url.pathname === "/admin/log") return handleAdminLog(env);
     if (req.method === "GET" && url.pathname === "/admin/data.csv") return handleAdminCsv(env);
     if (req.method === "GET" && url.pathname === "/tokenhealth") return json(await tokenHealth(env));
@@ -1625,6 +1741,7 @@ export default {
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));
+    ctx.waitUntil(reelDue(env).then((r) => { if (r.length) console.log('reel due:', JSON.stringify(r)); }).catch((e) => console.log('reel due failed:', e.message)));
     // The daily Telegram digest is retired (owner 12 Dec 2026): every article now posts to the channel,
     // so a digest on top of it is duplication. The /tgdigest endpoint stays for manual use.
     ctx.waitUntil(fbCarouselCron(env, false).then((r) => { if (!r.skipped) console.log('fb carousel retry:', JSON.stringify(r)); }).catch((e) => console.log('fb carousel retry failed:', e.message)));

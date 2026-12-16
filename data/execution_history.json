@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T09:43:18.744Z",
+    "status": "published",
+    "title": "تحذير أمني لمستخدمي تطبيق Mailbird Next على ويندوز بسبب برمجية خبيثة",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin after dropping unverified numbers (529w)",
+      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "thin after dropping unverified numbers (528w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-16T08:57:13.726Z",
     "status": "published",
     "title": "تقرير حديث يكشف عن ثغرات أمنية في الذكاء الاصطناعي الوكيل",
@@ -684,15 +697,6 @@
     "errors": [
       "feed coindesk: HTTP 429",
       "feed techxar: HTTP 403"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T04:01:14.621Z",
-    "status": "published",
-    "title": "تفاصيل تسريبات شاشة الخصوصية في هواتف أبل القادمة",
-    "errors": [
-      "feed coindesk: HTTP 429"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

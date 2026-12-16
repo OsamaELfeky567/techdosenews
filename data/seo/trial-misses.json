@@ -1,5 +1,25 @@
 [
   {
+    "at": "2026-12-16T05:47:46.502Z",
+    "status": "ai_failed",
+    "words_tried": [],
+    "sources_tried": [
+      "GSMArena",
+      "عرب هاردوير",
+      "عرب هاردوير"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "proofread gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "thin after dropping unverified numbers (454w)",
+      "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "thin after dropping unverified numbers (505w)",
+      "groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` on tokens per "
+    ]
+  },
+  {
     "at": "2026-12-16T05:07:01.620Z",
     "status": "ai_failed",
     "words_tried": [

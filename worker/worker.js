@@ -1262,50 +1262,35 @@ async function collectRefs(env) {
   const day = (offset = 0) => new Date(Date.now() + 2 * 3600e3 - offset * 864e5).toISOString().slice(0, 10);
   const days = [];
   for (let i = 0; i < 7; i++) days.push(day(i));
-  const out = { window_days: 7, today: {}, hosts: {}, ai_7d: {} };
+  const out = { window_days: 7, today: {}, ai_7d: {} };
   try {
     const list = await env.SUBS.list({ prefix: "ref:", limit: 1000 });
     for (const k of list.keys) {
       const parts = k.name.split(":");
       if (parts.length < 3) continue;
       const d = parts[1], host = parts.slice(2).join(":");
-      if (!days.includes(d)) continue;
+      if (!days.includes(d) || !AI_REF_HOSTS.includes(host)) continue;
       const n = +(await env.SUBS.get(k.name)) || 0;
-      out.hosts[host] = (out.hosts[host] || 0) + n;
+      out.ai_7d[host] = (out.ai_7d[host] || 0) + n;
       if (d === days[0]) out.today[host] = (out.today[host] || 0) + n;
     }
   } catch (e) { /* stats must never fail because of the counter */ }
-  const AI = ["chatgpt.com", "openai.com", "perplexity.ai", "copilot.microsoft.com", "gemini.google.com", "claude.ai"];
-  for (const h of AI) if (out.hosts[h]) out.ai_7d[h] = out.hosts[h];
   return out;
 }
 async function handleRef(env, req) {
   let host = "";
   try { const txt = (await req.text()).slice(0, 200); host = String((JSON.parse(txt) || {}).h || ""); } catch (e) { return jsonCors(req, { ok: false }, 400); }
   host = host.toLowerCase().replace(/^www\./, "").trim();
-  if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host) || host.length > 60) return jsonCors(req, { ok: false }, 400);
+  if (!AI_REF_HOSTS.includes(host)) return jsonCors(req, { ok: true, skipped: 1 });
   const day = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
   const key = `ref:${day}:${host}`;
-  // Buffered in memory and flushed by the cron: KV free plan allows 1000 writes/day in total,
-  // and one write per page view burned that quota and silently dropped story/carousel records (13 Dec).
-  try { REF_BUF.set(key, (REF_BUF.get(key) || 0) + 1); } catch (e) {}
+  try {
+    const n = +(await env.SUBS.get(key)) || 0;
+    await env.SUBS.put(key, String(n + 1), { expirationTtl: 60 * 60 * 24 * 45 });
+  } catch (e) { return jsonCors(req, { ok: false }, 200); }
   return jsonCors(req, { ok: true });
 }
-const REF_BUF = new Map();
-async function flushRefs(env) {
-  if (!REF_BUF.size) return 0;
-  const batch = Array.from(REF_BUF.entries());
-  REF_BUF.clear();
-  let written = 0;
-  for (const [key, n] of batch) {
-    try {
-      const cur = +(await env.SUBS.get(key)) || 0;
-      await env.SUBS.put(key, String(cur + n), { expirationTtl: 60 * 60 * 24 * 45 });
-      written++;
-    } catch (e) { REF_BUF.set(key, (REF_BUF.get(key) || 0) + n); }
-  }
-  return written;
-}
+const AI_REF_HOSTS = ["chatgpt.com", "openai.com", "perplexity.ai", "copilot.microsoft.com", "gemini.google.com", "claude.ai"];
 async function collectStats(env) {
   const now = Date.now(), out = { updated: new Date(now).toISOString().slice(0, 19) + "Z", notes: [] };
   const [idx, runs, gsc, base] = await Promise.all([
@@ -1461,7 +1446,6 @@ export default {
   },
   async scheduled(event, env, ctx) {
     const cron = (event && event.cron) || "";
-    ctx.waitUntil(flushRefs(env).then((n) => { if (n) console.log("ref flush:", n); }).catch((e) => console.log("ref flush failed:", e.message)));
     if (cron === "30 14,15 * * *") {
       ctx.waitUntil(fbCarouselCron(env, true).then((r) => console.log('fb carousel cron:', JSON.stringify(r))).catch((e) => console.log('fb carousel cron failed:', e.message)));
       return;

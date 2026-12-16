@@ -1,5 +1,44 @@
 [
   {
+    "at": "2026-12-16T19:57:11.182Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 280,
+    "tried": 5,
+    "rejected": [
+      {
+        "title": "1Root-S26 roots the Galaxy S26 Ultra without unlocking the bootloader",
+        "source": "Android Authority",
+        "reason": "thin after unverified numbers dropped (644w)"
+      },
+      {
+        "title": "أنثروبيك توقف عملية روسية استغلت Claude في تجنيد أجانب بوعود كاذبة",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (521w)"
+      },
+      {
+        "title": "Where to Buy a PS5 Before Christmas",
+        "source": "IGN",
+        "reason": "structure 1 heading(s) with no text under them"
+      },
+      {
+        "title": "TSMC تختار تكساس لبناء مجمع رقائق جديد بـ 22.6 مليار دولار",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (515w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "thin after dropping unverified numbers (644w)",
+      "thin after dropping unverified numbers (521w)",
+      "structure: 1 heading(s) with no text under them",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (515w)"
+    ]
+  },
+  {
     "at": "2026-12-16T19:15:21.947Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

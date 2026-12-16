@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T19:57:11.182Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "thin after dropping unverified numbers (644w)",
+      "thin after dropping unverified numbers (521w)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-16T19:15:21.947Z",
     "status": "ai_failed",
     "title": "",
@@ -713,19 +726,6 @@
       "thin after dropping unverified numbers (595w)",
       "thin after dropping unverified numbers (403w)",
       "thin after dropping unverified numbers (309w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-14T14:29:14.679Z",
-    "status": "published",
-    "title": "ريلمي تكشف عن التصميم الرسمي وخيارات الألوان لهاتفها القادم ريلمي 17 ألترا",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: fetch failed",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "gate: near-duplicate title of art-1797236987409-lhrqn5",
-      "thin after dropping unverified numbers (399w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   }

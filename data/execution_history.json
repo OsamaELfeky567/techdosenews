@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T04:35:36.827Z",
+    "status": "published",
+    "title": "تصريحات مثيرة للجدل من إبيك جيمز بشأن تطوير ألعاب مثل جي تي إيه 6 بالذكاء الاصطناعي",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (570w)",
+      "thin after dropping unverified numbers (570w)",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 3716",
+      "thin after dropping unverified numbers (565w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-16T04:01:08.562Z",
     "status": "ai_failed",
     "title": "",
@@ -663,16 +676,6 @@
     "title": "تفاصيل ثغرة أمنية جديدة في واتساب أندرويد وطرق حماية الهواتف",
     "errors": [
       "feed coindesk: HTTP 429"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T15:15:07.279Z",
-    "status": "published",
-    "title": "إتاحة إضافات Gemini الجديدة للحسابات المؤهلة عالميا",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed decrypt: This operation was aborted"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

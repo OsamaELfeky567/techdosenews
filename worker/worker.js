@@ -1512,7 +1512,7 @@ fetch('/admin/log',{cache:'no-store'}).then(function(r){return r.json()}).then(f
   var thead=document.querySelector('#tbl thead'), tbody=document.querySelector('#tbl tbody');
   thead.innerHTML='<tr>'+COLS.map(function(c){return '<th>'+c[1]+'</th>'}).join('')+'</tr>';
   var show=rows.slice().reverse().slice(0,30);
-  tbody.innerHTML=show.map(function(r){return '<tr>'+COLS.map(function(c){var v=r[c[0]];return '<td>'+(c[0]==='at'?String(v||'').replace('T',' ').replace('Z',''):f(v))+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="13">لسه مفيش صفوف — أول صف هيتكتب مع أول تحديث بعد النشر</td></tr>';
+  tbody.innerHTML=show.map(function(r){return '<tr>'+COLS.map(function(c){var v=r[c[0]];return '<td>'+(c[0]==='at'?String(v||'').replace('T',' ').replace('Z',''):(c[0]==='date'?String(v||'—'):f(v)))+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="13">لسه مفيش صفوف — أول صف هيتكتب مع أول تحديث بعد النشر</td></tr>';
   var today=rows[rows.length-1]||{};
   document.getElementById('a-today').textContent=f(today.articles_today);
   document.getElementById('a-24').textContent='آخر ٢٤ ساعة: '+f(today.articles_24h)+' مقال';

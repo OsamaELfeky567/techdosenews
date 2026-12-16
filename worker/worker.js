@@ -1682,6 +1682,15 @@ function adminGate(req, env) {
 // from the live stats snapshot, and every other project is read from data/projects.json, where each
 // owning agent writes its own block. A section renders whatever metrics it finds, so a fourth project
 // needs a block in that file and no code change here.
+function adminTime(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  const c = new Date(d.getTime() + 2 * 3600e3); // Cairo is UTC+2, no DST since 2023
+  const p = (n) => String(n).padStart(2, "0");
+  return c.getUTCFullYear() + "-" + p(c.getUTCMonth() + 1) + "-" + p(c.getUTCDate()) + " " + p(c.getUTCHours()) + ":" + p(c.getUTCMinutes());
+}
+
 function adminNum(v) { return (v === null || v === undefined || v === "") ? "—" : Number(v).toLocaleString("en-US"); }
 
 async function readProjectsFile(env) {
@@ -1802,16 +1811,17 @@ async function handleAdmin(env) {
 <style>
 :root{--bg:#0f1216;--card:#171c22;--ink:#eef2f6;--mut:#9aa6b2;--line:#232b34;--acc:#3d8bdc}
 *{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:12px}
 h1{font-size:18px;margin:2px 0 4px}
-.sub{color:var(--mut);font-size:12px;margin-bottom:12px;line-height:1.7}
+.sub{color:var(--mut);font-size:12px;margin-bottom:12px;line-height:2}
 section{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;background:#131820}
 section h2{font-size:15px;margin:0 0 10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .sub2{color:var(--mut);font-size:11px;font-weight:400}
 .btns{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;align-items:center}
 a.btn{background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:12px;padding:8px 12px;border-radius:10px}
 input.day{background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:12px;padding:7px 9px;border-radius:10px}
-.grid{display:grid;gap:8px;grid-template-columns:repeat(2,1fr);margin-bottom:10px}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
 .card .k{color:var(--mut);font-size:11px;margin-bottom:4px}
 .card .v{font-size:20px;font-weight:700;line-height:1.1}
@@ -1820,10 +1830,10 @@ th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white
 th{color:var(--mut);font-weight:600;font-size:11px;background:#1b222a}
 .h{color:var(--mut);font-size:10px;margin-top:2px;white-space:normal}
 .chip{display:inline-block;background:#1b222a;border:1px solid var(--line);border-radius:8px;padding:3px 7px;margin:1px 0 1px 4px}
-.scroll{overflow-x:auto;border-radius:12px}
+.scroll{overflow-x:auto;max-width:100%;border-radius:12px}
 </style></head><body>
 <h1>لوحة أرقام المشاريع</h1>
-<div class="sub">لقطة الأرقام: ${esc(d.stats_at || "—")} · ملف المشاريع: ${esc(d.file_at || "—")}${d.file_error ? " · تعذّر قراءة الملف: " + esc(d.file_error) : ""}<br>كل قسم لوحده، وله تصدير CSV خاص + تصدير يوم واحد. <a href="/admin/data.csv" style="color:var(--acc)">تنزيل كل المشاريع CSV</a> · <a href="/admin/log" style="color:var(--acc)">JSON</a></div>
+<div class="sub">لقطة الأرقام: <span dir="ltr">${esc(adminTime(d.stats_at))}</span> · ملف المشاريع: <span dir="ltr">${esc(adminTime(d.file_at))}</span>${d.file_error ? " · تعذّر قراءة الملف: " + esc(d.file_error) : ""}<br>كل قسم لوحده، وله تصدير CSV خاص + تصدير يوم واحد. <a href="/admin/data.csv" style="color:var(--acc)">تنزيل كل المشاريع CSV</a> · <a href="/admin/log" style="color:var(--acc)">JSON</a></div>
 ${body}
 <script>
 document.querySelectorAll('input.day').forEach(function(el){

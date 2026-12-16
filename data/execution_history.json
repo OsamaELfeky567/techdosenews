@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T17:43:11.023Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "proofread gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "thin after dropping unverified numbers (401w)",
+      "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-16T16:57:12.824Z",
     "status": "ai_failed",
     "title": "",
@@ -712,15 +725,6 @@
       "feed coindesk: HTTP 429",
       "thin after dropping unverified numbers (516w)",
       "thin after dropping unverified numbers (569w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T12:15:11.355Z",
-    "status": "published",
-    "title": "أبرز ألعاب عام 2026 تتجاوز حدود العناوين الكبرى",
-    "errors": [
-      "feed coindesk: HTTP 429"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

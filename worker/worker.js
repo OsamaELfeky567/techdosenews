@@ -1386,7 +1386,10 @@ async function collectStats(env) {
       at: out.updated };
     const i = log.findIndex((r) => r.date === tdy);
     const same = i >= 0 && ["pv", "sessions", "visitors", "articles_today", "articles_24h", "fb", "ig", "tg", "yt"].every((k) => (log[i][k] ?? null) === (row[k] ?? null));
-    if (!same) {
+    // at most one refresh an hour, and always when an article count moved: keeps the log cheap
+    const fresh = i < 0 || Date.now() - Date.parse(log[i].at || 0) > 55 * 60e3;
+    const moved = i >= 0 && (log[i].articles_today !== row.articles_today || log[i].articles_24h !== row.articles_24h);
+    if (!same && (fresh || moved)) {
       if (i >= 0) log[i] = row; else log.push(row);
       log = log.sort((a, b) => (a.date < b.date ? -1 : 1)).slice(-400);
       await env.SUBS.put("log:daily", JSON.stringify(log));
@@ -1503,6 +1506,7 @@ th{color:var(--mut);font-weight:600;font-size:11px;background:#1b222a}
   <div class="card"><div class="k">زوار النهاردة</div><div class="v" id="v-today">—</div><div class="m" id="v-yest"></div></div>
 </div>
 <div class="card" style="margin-bottom:12px"><div class="k">تغيّر المتابعين (من أول صف مسجّل)</div><div id="chg" class="m">—</div></div>
+<div class="m" style="color:var(--mut);font-size:11px;margin-bottom:6px">اسحب الجدول لليسار تشوف باقي الأعمدة</div>
 <div class="scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
 <div class="err" id="err"></div>
 <script>

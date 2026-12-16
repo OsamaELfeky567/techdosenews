@@ -47,8 +47,10 @@ jobs:
       - name: Publish slides to the site
         if: steps.render.outputs.ok == 'true'
         run: |
-          # keep only the last 7 days of slides
-          ls -d carousel/*/ 2>/dev/null | sort | head -n -7 | xargs -r rm -rf
+          # keep only the last 7 Instagram slides dirs. Date-only dirs (2026-12-16) sort BEFORE the
+          # fb-* dirs, so the old pattern deleted the very dir this run had just rendered: on 16 Dec 2026
+          # the commit only removed 2026-12-15, nothing was added, and the carousel never went live.
+          ls -d carousel/[0-9]*/ 2>/dev/null | sort | head -n -7 | xargs -r rm -rf
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add carousel

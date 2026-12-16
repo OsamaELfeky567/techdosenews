@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T15:24:41.771Z",
+    "status": "published",
+    "title": "اتفاق أمريكي صيني للتعاون في مجال أشباه الموصلات بعد قمة العشرين",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "feed gsmarena: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (578w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-16T14:57:17.332Z",
     "status": "published",
     "title": "أربع ولايات أمريكية تقاضي شركات الذكاء الاصطناعي لوقف أنشطتها الخطرة",
@@ -706,17 +719,5 @@
       "thin after dropping unverified numbers (642w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T09:57:08.938Z",
-    "status": "published",
-    "title": "PureCS تطلق منصة AIDA للذكاء الاصطناعي السيادي لتعزيز قطاع الرعاية الصحية",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.6-flash: fetch failed",
-      "thin after dropping unverified numbers (644w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

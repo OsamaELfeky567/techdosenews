@@ -842,3 +842,12 @@ a.sb-latest-item{color:inherit;text-decoration:none}
 .sb-article-main>.sb-container>*{width:100%;max-width:100%;min-width:0}
 .sb-container>*{min-width:0}
 .td-subchips{max-width:100%}
+
+
+/* phone comparison selectors: opaque, above the table, readable in both themes */
+.cp-pick-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;position:relative;z-index:6}
+.cp-pick{flex:1;min-width:200px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;font:inherit;background:var(--surface);color:var(--text);position:relative;z-index:7;box-shadow:0 1px 2px rgba(15,23,42,.10)}
+.cp-pick:focus{outline:2px solid var(--accent);outline-offset:1px;box-shadow:0 10px 28px rgba(15,23,42,.28)}
+.cp-pick option{background:var(--surface);color:var(--text)}
+/* pages built before this fix still carry the old inline style on these two selects */
+select[aria-label="الهاتف الأول"],select[aria-label="الهاتف التاني"]{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}

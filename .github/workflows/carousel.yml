@@ -79,13 +79,25 @@ jobs:
         if: steps.render.outputs.ok == 'true'
         run: |
           D=${{ steps.render.outputs.date }}
-          for i in $(seq 1 30); do
-            c=$(curl -s -o /dev/null -w '%{http_code}' "https://td-arabi.com/carousel/$D/s1.jpg?c=$RANDOM")
-            m=$(curl -s -o /dev/null -w '%{http_code}' "https://td-arabi.com/carousel/$D/meta.json?c=$RANDOM")
-            [ "$c" = 200 ] && [ "$m" = 200 ] && exit 0
-            sleep 10
-          done
-          echo "slides not live in time"; exit 1
+          wait_live() {
+            for i in $(seq 1 $1); do
+              c=$(curl -s -o /dev/null -w '%{http_code}' "https://td-arabi.com/carousel/$D/s1.jpg?c=$RANDOM")
+              m=$(curl -s -o /dev/null -w '%{http_code}' "https://td-arabi.com/carousel/$D/meta.json?c=$RANDOM")
+              [ "$c" = 200 ] && [ "$m" = 200 ] && return 0
+              echo "not live yet (s1=$c meta=$m) attempt $i"
+              sleep 10
+            done
+            return 1
+          }
+          # Pages builds have taken over 5 minutes and even errored (16 Dec 2026), so 5 minutes of
+          # waiting was not enough and the whole carousel was lost. Wait 10 minutes, then nudge a
+          # rebuild with an empty commit and wait again.
+          wait_live 60 && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git pull -q --rebase origin main || true
+          git commit --allow-empty -q -m "rebuild: carousel $D [bot]" && git push -q origin main || true
+          wait_live 40 || { echo "slides not live after a re-push"; exit 1; }
 
       - name: YouTube slideshow, private (same slides, same text)
         id: yt

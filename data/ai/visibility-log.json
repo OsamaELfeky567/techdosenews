@@ -1,0 +1,64 @@
+[
+ {
+  "date": "2026-12-16",
+  "tests": [
+   {
+    "engine": "perplexity",
+    "q": "أفضل موبايل في حدود ٢٠ ألف جنيه في مصر",
+    "cited": false,
+    "cited_instead": [
+     "fonescore",
+     "jumia"
+    ]
+   },
+   {
+    "engine": "perplexity",
+    "q": "آخر أخبار الذكاء الاصطناعي النهاردة",
+    "cited": false,
+    "cited_instead": [
+     "aljazeera",
+     "aitoolly",
+     "computer"
+    ]
+   },
+   {
+    "engine": "perplexity",
+    "q": "مواصفات شاشة Samsung Galaxy S26 Ultra",
+    "cited": false,
+    "cited_instead": [
+     "samsung",
+     "gsmarena",
+     "phonearena"
+    ]
+   },
+   {
+    "engine": "gemini",
+    "q": "أفضل موبايل في حدود ٢٠ ألف جنيه في مصر",
+    "cited": false,
+    "cited_instead": [
+     "google shopping results"
+    ]
+   },
+   {
+    "engine": "chatgpt",
+    "q": "-",
+    "cited": null,
+    "note": "login wall, not tested"
+   }
+  ],
+  "referrals": {
+   "chatgpt.com": 1,
+   "window": "last7days",
+   "source": "StatCounter camefrom"
+  },
+  "crawlers": {
+   "available": false,
+   "note": "Cloudflare token cannot read zone analytics (no Zone Analytics permission)"
+  },
+  "change": {
+   "what": "prices/egypt: direct answer sentence at the top (best-selling phone under 20k EGP + average price), table unchanged",
+   "why": "the price question is the one we lose; answer-first paragraph is what an AI can quote",
+   "page": "/prices/egypt/"
+  }
+ }
+]

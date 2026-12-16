@@ -1428,6 +1428,9 @@ function cutSentence(input, max) {
     const cut = head.slice(0, ends[ends.length - 1].index + 1).trim();
     if (cut.length >= Math.min(60, max * 0.4)) return cut;
   }
+  // no sentence end inside the limit: take the next one shortly after it rather than stop mid-sentence
+  const tail = s.slice(max).match(/[.!?؟…](?=\s|$)/);
+  if (tail && max + tail.index + 1 <= max * 1.4) return s.slice(0, max + tail.index + 1).trim();
   const sp = head.lastIndexOf(" ");
   const cut = (sp > 0 ? head.slice(0, sp) : head.slice(0, max)).trim().replace(/[،,;:\-–]+$/, "");
   return cut + "…";

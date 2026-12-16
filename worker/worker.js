@@ -1256,6 +1256,42 @@ function parseCsv(t) {
   const rows = (t || "").trim().split(/\r?\n/).map((l) => l.split(",").map((x) => x.replace(/^"|"$/g, "")));
   return rows.slice(1).filter((r) => r.length >= 5).map((r) => ({ date: r[1], pv: +r[2], sessions: +r[3], visitors: +r[4] }));
 }
+// ---------- referrer host counter (owner request 16 Dec 2026) ----------
+// Host only: no path, no query, no IP, no cookie. One KV counter per day per host, 45-day expiry.
+async function collectRefs(env) {
+  const day = (offset = 0) => new Date(Date.now() + 2 * 3600e3 - offset * 864e5).toISOString().slice(0, 10);
+  const days = [];
+  for (let i = 0; i < 7; i++) days.push(day(i));
+  const out = { window_days: 7, today: {}, hosts: {}, ai_7d: {} };
+  try {
+    const list = await env.SUBS.list({ prefix: "ref:", limit: 1000 });
+    for (const k of list.keys) {
+      const parts = k.name.split(":");
+      if (parts.length < 3) continue;
+      const d = parts[1], host = parts.slice(2).join(":");
+      if (!days.includes(d)) continue;
+      const n = +(await env.SUBS.get(k.name)) || 0;
+      out.hosts[host] = (out.hosts[host] || 0) + n;
+      if (d === days[0]) out.today[host] = (out.today[host] || 0) + n;
+    }
+  } catch (e) { /* stats must never fail because of the counter */ }
+  const AI = ["chatgpt.com", "openai.com", "perplexity.ai", "copilot.microsoft.com", "gemini.google.com", "claude.ai"];
+  for (const h of AI) if (out.hosts[h]) out.ai_7d[h] = out.hosts[h];
+  return out;
+}
+async function handleRef(env, req) {
+  let host = "";
+  try { const txt = (await req.text()).slice(0, 200); host = String((JSON.parse(txt) || {}).h || ""); } catch (e) { return jsonCors(req, { ok: false }, 400); }
+  host = host.toLowerCase().replace(/^www\./, "").trim();
+  if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host) || host.length > 60) return jsonCors(req, { ok: false }, 400);
+  const day = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
+  const key = `ref:${day}:${host}`;
+  try {
+    const n = +(await env.SUBS.get(key)) || 0;
+    await env.SUBS.put(key, String(n + 1), { expirationTtl: 60 * 60 * 24 * 45 });
+  } catch (e) { return jsonCors(req, { ok: false }, 200); }
+  return jsonCors(req, { ok: true });
+}
 async function collectStats(env) {
   const now = Date.now(), out = { updated: new Date(now).toISOString().slice(0, 19) + "Z", notes: [] };
   const [idx, runs, gsc, base] = await Promise.all([
@@ -1317,6 +1353,7 @@ async function collectStats(env) {
   const tgm = env.BOT_TOKEN ? await gj(`https://api.telegram.org/bot${env.BOT_TOKEN}/getChatMemberCount?chat_id=${TGCHAT}`) : null;
   out.telegram = tgm?.ok ? { members: tgm.result } : {};
   out.gsc = gsc || {}; if (base) out.baseline = base;
+  out.referrers = await collectRefs(env);
   let hist = JSON.parse((await env.SUBS.get("stats:history")) || "[]");
   const pt = { t: out.updated.slice(0, 16) + "Z", fb_followers: fb.followers ?? null, tg_members: out.telegram.members ?? null, articles: arts.length, pv_today: out.traffic.today.pv };
   if (!hist.length || hist[hist.length - 1].t.slice(0, 13) !== pt.t.slice(0, 13)) { hist.push(pt); hist = hist.slice(-24 * 60); await env.SUBS.put("stats:history", JSON.stringify(hist)); }
@@ -1400,6 +1437,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/tgdigest") return handleTgDigest(env, req);
     if (req.method === "POST" && url.pathname === "/tgpost") return handleTgPost(env, req);
     if (req.method === "POST" && url.pathname === "/announce") return handleAnnounce(env, req);
+    if (req.method === "POST" && url.pathname === "/ref") return handleRef(env, req);
     if (req.method === "GET" && url.pathname === "/stats") return handleStats(env, ctx);
     if (req.method === "GET" && url.pathname === "/tokenhealth") return json(await tokenHealth(env));
     // read-only: the exact text the weekly price post would send today (nothing is posted)

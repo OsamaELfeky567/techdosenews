@@ -102,3 +102,23 @@ var tdnSc=document.createElement("script");tdnSc.async=true;tdnSc.src="https://w
     document.head.appendChild(s);
   } catch (e) {}
 })();
+
+/* Referrer host counter (owner request, 16 Dec 2026): the referring hostname only.
+   No path, no query string, no IP and no extra cookie; one text/plain beacon per page view. */
+(function () {
+  'use strict';
+  try {
+    var ref = document.referrer || '';
+    if (!ref) return;
+    var h = '';
+    try { h = new URL(ref).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return; }
+    var own = location.hostname.toLowerCase().replace(/^www\./, '');
+    if (!h || h === own) return;
+    var url = 'https://td-bot.td-arabi.workers.dev/ref';
+    var body = JSON.stringify({ h: h });
+    if (navigator.sendBeacon) {
+      try { if (navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
+    }
+    fetch(url, { method: 'POST', body: body, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(function () {});
+  } catch (e) {}
+})();

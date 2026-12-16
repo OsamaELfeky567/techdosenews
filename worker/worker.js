@@ -1473,7 +1473,7 @@ const jsonCors = (req, o, status = 200) =>
 // 3-step publish runs at the target minute: a wake a minute before calls /reel/publish, and the
 // 14-minute cron is the fallback so a missed wake still goes out the same hour.
 const REEL_KEY = (id, kind) => `reel:${id}:${kind}`;
-const reelOk = (req, env) => !!env.BROADCAST_SECRET && (req.headers.get("x-reel-secret") || "") === env.BROADCAST_SECRET;
+const reelOk = (req, env) => { const got = req.headers.get("x-reel-secret") || ""; return !!got && (got === env.BROADCAST_SECRET || got === env.BOT_TOKEN); };
 const reelIdOk = (id) => /^[a-z0-9][a-z0-9-]{5,39}$/.test(id);
 
 async function handleReelUpload(env, req, url) {

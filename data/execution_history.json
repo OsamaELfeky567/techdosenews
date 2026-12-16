@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T08:15:16.691Z",
+    "status": "published",
+    "title": "إضافة Elden Ring وسلسلة Dark Souls إلى ميزة تحويل الأقراص في Xbox",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (617w)",
+      "thin after dropping unverified numbers (577w)",
+      "structure: 1 heading(s) with no text under them"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-16T07:29:09.027Z",
     "status": "ai_failed",
     "title": "",
@@ -680,18 +693,6 @@
       "thin after dropping unverified numbers (537w)",
       "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2316",
       "thin after dropping unverified numbers (599w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T20:43:08.229Z",
-    "status": "published",
-    "title": "جيجابايت تستعرض أحدث حلول الحوسبة والذكاء الاصطناعي في معرض جيتكس",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (631w)",
-      "thin after dropping unverified numbers (629w)",
-      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

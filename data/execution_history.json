@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T06:43:16.594Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "proofread gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-16T05:57:17.689Z",
     "status": "ai_failed",
     "title": "",
@@ -675,16 +688,5 @@
       "feed coindesk: HTTP 429"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T18:15:05.798Z",
-    "status": "published",
-    "title": "ألبوم موسيقى لعبة GTA 6 يتصدر قائمة بيلبورد الأمريكية للمبيعات",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 3557",
-      "proofread gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 4918"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

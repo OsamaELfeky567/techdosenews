@@ -1,5 +1,28 @@
 [
   {
+    "at": "2026-12-16T06:43:16.594Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 265,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "Infinix Note 70 Pro key specifications leak",
+        "source": "GSMArena",
+        "reason": "thin after unverified numbers dropped (556w)"
+      }
+    ],
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "proofread gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "thin after dropping unverified numbers (556w)",
+      "groq:openai/gpt-oss-120b: groq HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` on tokens per m"
+    ]
+  },
+  {
     "at": "2026-12-16T05:57:17.689Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

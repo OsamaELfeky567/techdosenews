@@ -1376,6 +1376,23 @@ async function collectStats(env) {
     out.followers_7d = { since: base, fb: base ? d(cur.fb, snap[base].fb) : null, ig: base ? d(cur.ig, snap[base].ig) : null, tg: base ? d(cur.tg, snap[base].tg) : null, yt: base ? d(cur.yt, snap[base].yt) : null };
     out.followers_now = cur;
   } catch (e) { out.followers_7d = null; }
+  // Daily data log: one row per Cairo day, the owner's reviewable table. Written only when a
+  // number in today's row actually changed, so it costs a handful of KV writes a day at most.
+  try {
+    let log = JSON.parse((await env.SUBS.get("log:daily")) || "[]");
+    const row = { date: tdy, pv: out.traffic?.today?.pv ?? null, sessions: out.traffic?.today?.sessions ?? null, visitors: out.traffic?.today?.visitors_sum ?? null,
+      articles_today: perDay[tdy] || 0, articles_24h: out.site.last_24h ?? null,
+      fb: fb.followers ?? null, ig: out.instagram?.followers ?? null, tg: out.telegram?.members ?? null, yt: out.youtube?.subscribers ?? null, tt: null, x: null,
+      at: out.updated };
+    const i = log.findIndex((r) => r.date === tdy);
+    const same = i >= 0 && ["pv", "sessions", "visitors", "articles_today", "articles_24h", "fb", "ig", "tg", "yt"].every((k) => (log[i][k] ?? null) === (row[k] ?? null));
+    if (!same) {
+      if (i >= 0) log[i] = row; else log.push(row);
+      log = log.sort((a, b) => (a.date < b.date ? -1 : 1)).slice(-400);
+      await env.SUBS.put("log:daily", JSON.stringify(log));
+    }
+    out.daily_log_rows = log.length;
+  } catch (e) { out.notes.push("سجل البيانات اليومي مش اتكتب: " + String((e && e.message) || e).slice(0, 80)); }
   let hist = JSON.parse((await env.SUBS.get("stats:history")) || "[]");
   const pt = { t: out.updated.slice(0, 16) + "Z", fb_followers: fb.followers ?? null, tg_members: out.telegram.members ?? null, articles: arts.length, pv_today: out.traffic.today.pv };
   if (!hist.length || hist[hist.length - 1].t.slice(0, 13) !== pt.t.slice(0, 13)) { hist.push(pt); hist = hist.slice(-24 * 60); await env.SUBS.put("stats:history", JSON.stringify(hist)); }
@@ -1429,60 +1446,86 @@ const jsonCors = (req, o, status = 200) =>
 
 // Public, read-only dashboard for the owner. Renders the same numbers /stats already serves,
 // so it needs no extra fetch of its own and cannot break the admin panel on the site.
+const LOG_COLS = [["date", "التاريخ"], ["pv", "مشاهدات"], ["sessions", "جلسات"], ["visitors", "زوار"], ["articles_today", "مقالات النهاردة"], ["articles_24h", "مقالات ٢٤ ساعة"], ["fb", "فيسبوك"], ["ig", "إنستجرام"], ["tg", "تليجرام"], ["yt", "يوتيوب"], ["tt", "تيك توك"], ["x", "X"], ["at", "وقت التسجيل"]];
+
+async function readLog(env) {
+  try { const v = JSON.parse((await env.SUBS.get("log:daily")) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+}
+
+async function handleAdminLog(env) {
+  let rows = await readLog(env);
+  if (!rows.length) { try { await collectStats(env); rows = await readLog(env); } catch (e) {} }
+  return new Response(JSON.stringify(rows), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
+}
+
+async function handleAdminCsv(env) {
+  let rows = await readLog(env);
+  if (!rows.length) { try { await collectStats(env); rows = await readLog(env); } catch (e) {} }
+  const esc = (v) => { const t = v === null || v === undefined ? "" : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const lines = [LOG_COLS.map((c) => esc(c[1])).join(",")].concat(rows.map((r) => LOG_COLS.map((c) => esc(r[c[0]])).join(",")));
+  // BOM so Excel opens the Arabic headers correctly
+  const body = "\ufeff" + lines.join("\r\n") + "\r\n";
+  return new Response(body, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="td-arabi-daily-log.csv"', "cache-control": "no-store" } });
+}
+
+// Public, read-only dashboard for the owner. The numbers live in the daily log table
+// (KV key log:daily, one row per Cairo day); this page only renders them.
 function handleAdmin(req) {
   const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>لوحة أرقام TD بالعربي</title>
+<title>سجل أرقام TD بالعربي</title>
 <style>
 :root{--bg:#0f1216;--card:#171c22;--ink:#eef2f6;--mut:#9aa6b2;--up:#3ddc84;--dn:#ff6b6b;--line:#232b34}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px}
-h1{font-size:18px;margin:2px 0 2px}
-.sub{color:var(--mut);font-size:12px;margin-bottom:14px}
-.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:12px}
+h1{font-size:17px;margin:2px 0 2px}
+.sub{color:var(--mut);font-size:12px;margin-bottom:10px}
+.btns{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+a.btn{background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:12px;padding:8px 12px;border-radius:10px}
+.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .card .k{color:var(--mut);font-size:12px;margin-bottom:6px}
-.card .v{font-size:26px;font-weight:700;line-height:1.1}
+.card .v{font-size:24px;font-weight:700;line-height:1.1}
 .card .m{color:var(--mut);font-size:11px;margin-top:6px}
-.wide{grid-column:1/-1}
-.pf{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
-.pf:last-child{border-bottom:0}
-.pf b{font-weight:600;font-size:14px}
-.pf .n{font-size:18px;font-weight:700}
-.chg{font-size:12px;margin-inline-start:8px}
+table{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:11px;background:#1b222a}
 .up{color:var(--up)}.dn{color:var(--dn)}.zero{color:var(--mut)}
+.scroll{overflow-x:auto;border-radius:12px}
 .err{color:var(--dn);font-size:12px;margin-top:10px}
 </style></head><body>
-<h1>لوحة أرقام TD بالعربي</h1>
+<h1>سجل أرقام TD بالعربي</h1>
 <div class="sub" id="upd">بيحمّل…</div>
+<div class="btns"><a class="btn" href="/admin/data.csv">تحميل CSV (إكسيل)</a><a class="btn" href="/admin/log">JSON</a></div>
 <div class="grid">
   <div class="card"><div class="k">مقالات النهاردة</div><div class="v" id="a-today">—</div><div class="m" id="a-24"></div></div>
   <div class="card"><div class="k">زوار النهاردة</div><div class="v" id="v-today">—</div><div class="m" id="v-yest"></div></div>
-  <div class="card wide"><div class="k">المتابعين</div><div id="pf"></div></div>
-  <div class="card wide"><div class="k">تغيّر ٧ أيام</div><div id="chg" class="m">—</div></div>
 </div>
+<div class="card" style="margin-bottom:12px"><div class="k">تغيّر المتابعين (من أول صف مسجّل)</div><div id="chg" class="m">—</div></div>
+<div class="scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
 <div class="err" id="err"></div>
 <script>
-var f=function(n){return (n===null||n===undefined||isNaN(n))?'—':Number(n).toLocaleString('en-US')};
-var d=function(n){if(n===null||n===undefined)return '<span class="chg zero">—</span>';var c=n>0?'up':(n<0?'dn':'zero');return '<span class="chg '+c+'">'+(n>0?'+':'')+n+'</span>'};
-fetch('/stats',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
-  var c=new Date(Date.now()+2*3600e3).toISOString().slice(0,10);
-  var today=(s.site&&s.site.per_day&&s.site.per_day[c])||0;
-  document.getElementById('a-today').textContent=f(today);
-  document.getElementById('a-24').textContent='آخر ٢٤ ساعة: '+f(s.site&&s.site.last_24h)+' مقال';
-  var t=s.traffic||{};
-  document.getElementById('v-today').textContent=f(t.today&&t.today.visitors_sum);
-  document.getElementById('v-yest').textContent='إمبارح: '+f(t.yesterday&&t.yesterday.visitors_sum)+(t.stale?' (أرقام '+(t.as_of||'')+')':'');
-  var now=s.followers_now||{fb:(s.facebook||{}).followers,ig:(s.instagram||{}).followers,tg:(s.telegram||{}).members,yt:(s.youtube||{}).subscribers}, d7=s.followers_7d||{};
-  var rows=[['فيسبوك',now.fb,d7.fb],['إنستغرام',now.ig,d7.ig],['تليجرام',now.tg,d7.tg],['يوتيوب',now.yt,d7.yt],['تيك توك',null,null],['X',null,null]];
-  document.getElementById('pf').innerHTML=rows.map(function(r){
-    return '<div class="pf"><b>'+r[0]+'</b><div><span class="n">'+f(r[1])+'</span>'+d(r[2])+'</div></div>';
-  }).join('');
-  var since=d7.since?('من '+d7.since+' لحد النهاردة'):'لسه مفيش ٧ أيام تاريخ — بيبدأ من النهاردة';
-  document.getElementById('chg').innerHTML=since;
-  document.getElementById('upd').textContent='آخر تحديث: '+((s.updated||'').replace('T',' ').replace('Z',''))+' UTC';
-}).catch(function(e){document.getElementById('err').textContent='مش قادر أقرأ الأرقام: '+e});
+var COLS=[["date","التاريخ"],["pv","مشاهدات"],["sessions","جلسات"],["visitors","زوار"],["articles_today","مقالات النهاردة"],["articles_24h","مقالات ٢٤ ساعة"],["fb","فيسبوك"],["ig","إنستجرام"],["tg","تليجرام"],["yt","يوتيوب"],["tt","تيك توك"],["x","X"],["at","وقت التسجيل"]];
+var f=function(n){return (n===null||n===undefined||n==='')?'—':Number(n).toLocaleString('en-US')};
+fetch('/admin/log',{cache:'no-store'}).then(function(r){return r.json()}).then(function(rows){
+  var thead=document.querySelector('#tbl thead'), tbody=document.querySelector('#tbl tbody');
+  thead.innerHTML='<tr>'+COLS.map(function(c){return '<th>'+c[1]+'</th>'}).join('')+'</tr>';
+  var show=rows.slice().reverse().slice(0,30);
+  tbody.innerHTML=show.map(function(r){return '<tr>'+COLS.map(function(c){var v=r[c[0]];return '<td>'+(c[0]==='at'?String(v||'').replace('T',' ').replace('Z',''):f(v))+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="13">لسه مفيش صفوف — أول صف هيتكتب مع أول تحديث بعد النشر</td></tr>';
+  var today=rows[rows.length-1]||{};
+  document.getElementById('a-today').textContent=f(today.articles_today);
+  document.getElementById('a-24').textContent='آخر ٢٤ ساعة: '+f(today.articles_24h)+' مقال';
+  document.getElementById('v-today').textContent=f(today.visitors);
+  var prev=rows[rows.length-2]||{};
+  document.getElementById('v-yest').textContent='إمبارح: '+f(prev.visitors);
+  document.getElementById('upd').textContent='آخر صف: '+(today.date||'—')+' · عدد الصفوف: '+rows.length;
+  var base=rows.length>7?rows[rows.length-8]:rows[0];
+  var keys=[['فيسبوك','fb'],['إنستجرام','ig'],['تليجرام','tg'],['يوتيوب','yt']];
+  document.getElementById('chg').innerHTML=rows.length<2?'لسه محتاج صفين على الأقل — بيبدأ من أول صف مسجّل':
+    keys.map(function(k){var a=today[k[1]],b=base[k[1]];var d=(typeof a==='number'&&typeof b==='number')?(a-b):null;
+      var cls=d>0?'up':(d<0?'dn':'zero');return '<span style="margin-inline-end:12px">'+k[0]+': <span class="'+cls+'">'+(d===null?'—':(d>0?'+':'')+d)+'</span></span>'}).join('')+' <span class="zero">(من '+(base.date||'—')+')</span>';
+}).catch(function(e){document.getElementById('err').textContent='مش قادر أقرأ السجل: '+e});
 </script>
 </body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
@@ -1534,6 +1577,8 @@ export default {
     if (req.method === "POST" && url.pathname === "/ref") return handleRef(env, req);
     if (req.method === "GET" && url.pathname === "/stats") return handleStats(env, ctx);
     if (req.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/")) return handleAdmin(req);
+    if (req.method === "GET" && url.pathname === "/admin/log") return handleAdminLog(env);
+    if (req.method === "GET" && url.pathname === "/admin/data.csv") return handleAdminCsv(env);
     if (req.method === "GET" && url.pathname === "/tokenhealth") return json(await tokenHealth(env));
     // read-only: the exact text the weekly price post would send today (nothing is posted)
     if (req.method === "GET" && url.pathname === "/tgpricepreview") { const d = await pricePostText(env); return json({ ok: !!d.text, as_of: d.as_of, best_as_of: d.best_as_of, models: d.models, chars: d.text ? d.text.length : 0, stale: !!d.stale, error: d.error || null, text: d.text || null }); }

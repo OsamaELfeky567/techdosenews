@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T23:26:31.860Z",
+    "status": "published",
+    "title": "ريفيان تبدأ إطلاق نظام المساعدة في القيادة لمنافسة تسلا رسميا",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "structure: 1 heading(s) with no text under them",
+      "thin after dropping unverified numbers (613w)",
+      "thin after dropping unverified numbers (593w)",
+      "structure: 1 heading(s) with no text under them"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-16T22:22:30.236Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -717,18 +730,6 @@
     "errors": [
       "feed coindesk: HTTP 429",
       "thin after dropping unverified numbers (634w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T18:15:09.026Z",
-    "status": "published",
-    "title": "كيف تستعد الشركات الإماراتية لتحول الفوترة الإلكترونية عبر أربع أولويات",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (617w)",
-      "thin after dropping unverified numbers (538w)",
-      "thin after dropping unverified numbers (606w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

@@ -1,65 +1,25 @@
 {
- "at": "2026-12-15T19:46:49.199Z",
+ "at": "2026-12-16T00:32:50.157Z",
  "alerts": [
   {
    "type": "jump",
-   "key": "jumia|samsung|سامسونج جالاكسي A07 4G|4|64",
-   "name": "سامسونج جالاكسي A07 4G",
-   "store": "jumia",
-   "old": 9705,
-   "new": 19970,
-   "pct": 105.8,
-   "at": "2026-12-15T19:46:49.199Z"
+   "key": "miamicenter|vivo|فيفو V60 لايت 5G G|8|256",
+   "name": "فيفو V60 لايت 5G G",
+   "store": "miamicenter",
+   "old": 17065,
+   "new": 22500,
+   "pct": 31.8,
+   "at": "2026-12-16T00:32:50.157Z"
   },
   {
    "type": "jump",
-   "key": "jumia|samsung|سامسونج جالاكسي A17 5G|6|128",
-   "name": "سامسونج جالاكسي A17 5G",
+   "key": "jumia|honor|هونر X7e 4G|6|256",
+   "name": "هونر X7e 4G",
    "store": "jumia",
-   "old": 16666,
-   "new": 90170,
-   "pct": 441,
-   "at": "2026-12-15T19:46:49.199Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|honor|هونر X7e بلس 5G|8|256",
-   "name": "هونر X7e بلس 5G",
-   "store": "jumia",
-   "old": 19599,
-   "new": 30000,
-   "pct": 53.1,
-   "at": "2026-12-15T19:46:49.199Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|xiaomi|شاومي ريدمي نوت 15 برو 5G|12|512",
-   "name": "شاومي ريدمي نوت 15 برو 5G",
-   "store": "jumia",
-   "old": 25276,
-   "new": 34749,
-   "pct": 37.5,
-   "at": "2026-12-15T19:46:49.199Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|samsung|سامسونج جالاكسي S26 5G|12|256",
-   "name": "سامسونج جالاكسي S26 5G",
-   "store": "jumia",
-   "old": 46280,
-   "new": 67799,
-   "pct": 46.5,
-   "at": "2026-12-15T19:46:49.199Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|honor|هونر X7d 5G|8|256",
-   "name": "هونر X7d 5G",
-   "store": "jumia",
-   "old": 18220,
-   "new": 30000,
-   "pct": 64.7,
-   "at": "2026-12-15T19:46:49.199Z"
+   "old": 12899,
+   "new": 18000,
+   "pct": 39.5,
+   "at": "2026-12-16T00:32:50.157Z"
   }
  ],
  "sources": [
@@ -71,24 +31,21 @@
   },
   {
    "id": "miamicenter",
-   "ok": false,
-   "rows": 291,
-   "carried": true,
-   "error": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "ok": true,
+   "rows": 303,
+   "held": 1
   },
   {
    "id": "elhashimstore",
-   "ok": false,
-   "rows": 157,
-   "carried": true,
-   "error": "fetch failed"
+   "ok": true,
+   "rows": 159,
+   "held": 0
   },
   {
    "id": "elavocatomobile",
-   "ok": false,
-   "rows": 49,
-   "carried": true,
-   "error": "HTTP 403"
+   "ok": true,
+   "rows": 52,
+   "held": 0
   },
   {
    "id": "smartkoshk",
@@ -105,7 +62,7 @@
   {
    "id": "ehabgroup",
    "ok": true,
-   "rows": 73,
+   "rows": 72,
    "held": 0
   },
   {
@@ -129,8 +86,8 @@
   {
    "id": "jumia",
    "ok": true,
-   "rows": 323,
-   "held": 6
+   "rows": 322,
+   "held": 1
   }
  ]
 }

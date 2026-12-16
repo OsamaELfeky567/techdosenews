@@ -545,6 +545,15 @@ function articlePage(a) {
     publisher: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url }, sameAs: SOCIAL_URLS },
     mainEntityOfPage: { '@type': 'WebPage', '@id': u },
   };
+  // FAQPage only where the page really answers the questions: every answer must appear in the body text.
+  // No article carries a Q&A block today, so this stays dormant until one does; nothing is invented here.
+  const bodyPlain = strip(a.body || '');
+  const faqItems = (Array.isArray(a.faq) ? a.faq : []).filter(x => {
+    if (!x || !x.q || !x.a) return false;
+    const probe = strip(String(x.a)).slice(0, 40);
+    return probe.length > 10 && bodyPlain.includes(probe);
+  });
+  const faqLd = faqItems.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItems.map(x => ({ '@type': 'Question', name: String(x.q).trim(), acceptedAnswer: { '@type': 'Answer', text: strip(String(x.a)).trim() } })) } : null;
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: site.site_name, item: BASE + '/' },
     { '@type': 'ListItem', position: 2, name: 'الأخبار', item: BASE + '/news/' },
@@ -646,6 +655,7 @@ ${site.social_verified === true && site.facebook_url ? `<meta property="article:
 <meta name="twitter:image" content="${esc(img)}">
 ${PAGE_CSS}
 <script type="application/ld+json">${jsonLd(ld)}</script>
+${faqLd ? `<script type="application/ld+json">${jsonLd(faqLd)}</script>` : ''}
 <script type="application/ld+json">${jsonLd(crumbs)}</script>
 </head>
 <body>
@@ -748,7 +758,7 @@ function authorPage() {
   const role = site.author_title || 'محرر';
   const mine = articles.slice(0, 24);
   const list = mine.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
-  const ld = { '@context': 'https://schema.org', '@type': 'Person', name, url: u, jobTitle: role, description: bio.join(' '), worksFor: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url }, sameAs: SOCIAL_URLS }, mainEntityOfPage: { '@type': 'WebPage', '@id': u } };
+  const ld = { '@context': 'https://schema.org', '@type': 'Person', '@id': u + '#person', name, url: u, jobTitle: role, description: bio.join(' '), image: site.logo_url, sameAs: SOCIAL_URLS, knowsAbout: ['أخبار التقنية', 'الهواتف الذكية', 'الذكاء الاصطناعي', 'الأمن السيبراني'], worksFor: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url }, sameAs: SOCIAL_URLS }, mainEntityOfPage: { '@type': 'WebPage', '@id': u } };
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: site.site_name, item: BASE + '/' },
     { '@type': 'ListItem', position: 2, name: 'فريق التحرير', item: u }] };

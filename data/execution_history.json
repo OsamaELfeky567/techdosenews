@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T16:57:12.824Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin after dropping unverified numbers (522w)",
+      "thin after dropping unverified numbers (522w)",
+      "thin after dropping unverified numbers (505w)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-16T16:15:12.583Z",
     "status": "no_article_passed",
     "title": "",
@@ -706,15 +719,6 @@
     "at": "2026-12-14T12:15:11.355Z",
     "status": "published",
     "title": "أبرز ألعاب عام 2026 تتجاوز حدود العناوين الكبرى",
-    "errors": [
-      "feed coindesk: HTTP 429"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T11:29:10.557Z",
-    "status": "published",
-    "title": "تسريبات جديدة تكشف تحسينات شاشة الخصوصية في هاتف جالكسي إس 27 ألترا",
     "errors": [
       "feed coindesk: HTTP 429"
     ],

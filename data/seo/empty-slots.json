@@ -1,5 +1,64 @@
 [
   {
+    "at": "2026-12-16T16:57:12.824Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 262,
+    "tried": 9,
+    "rejected": [
+      {
+        "title": "1Root-S26 roots the Galaxy S26 Ultra without unlocking the bootloader",
+        "source": "Android Authority",
+        "reason": "thin after unverified numbers dropped (522w)"
+      },
+      {
+        "title": "Where to Buy a PS5 Before Christmas",
+        "source": "IGN",
+        "reason": "thin after unverified numbers dropped (522w)"
+      },
+      {
+        "title": "TSMC تختار تكساس لبناء مجمع رقائق جديد بـ 22.6 مليار دولار",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (505w)"
+      },
+      {
+        "title": "هاتف iPhone Duo يتاح للاستلام الفوري في مدن عدة",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (549w)"
+      },
+      {
+        "title": "جوجل تطلق Lyria 4 لتعديل جزء من الأغنية دون إعادة توليدها",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (567w)"
+      },
+      {
+        "title": "تحديث iOS 27.3 يعيد ثغرة تسريب عنوان IP رغم تفعيل Private Relay",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (584w)"
+      },
+      {
+        "title": "آبل توسّع مهام Siri AI وتعيد تصميم تطبيق الصحة مع التحدثيات الجديدة",
+        "source": "AIT News",
+        "reason": "thin after unverified numbers dropped (572w)"
+      },
+      {
+        "title": "Gemini Titanium is Google’s new frontier cybersecurity model",
+        "source": "9to5Google",
+        "reason": "thin after unverified numbers dropped (549w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "thin after dropping unverified numbers (522w)",
+      "thin after dropping unverified numbers (522w)",
+      "thin after dropping unverified numbers (505w)",
+      "thin after dropping unverified numbers (549w)",
+      "thin after dropping unverified numbers (567w)",
+      "thin after dropping unverified numbers (584w)"
+    ]
+  },
+  {
     "at": "2026-12-16T16:15:12.583Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

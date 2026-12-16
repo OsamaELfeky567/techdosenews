@@ -1353,6 +1353,29 @@ async function collectStats(env) {
   out.telegram = tgm?.ok ? { members: tgm.result } : {};
   out.gsc = gsc || {}; if (base) out.baseline = base;
   out.referrers = await collectRefs(env);
+  // YouTube subscribers: the channel page is public, so no OAuth secret is needed in the worker.
+  try {
+    const ytHtml = await gt("https://www.youtube.com/channel/UCOvbtKmi6YOa1bHOCdXRIIA?hl=en&gl=US");
+    const mm = ytHtml.match(/"subscriberCountText":\{"accessibility":\{"accessibilityData":\{"label":"([^"]+)"/) || ytHtml.match(/"subscriberCountText":\{"simpleText":"([^"]+)"/);
+    const n = mm ? parseCount(mm[1]) : null;
+    out.youtube = { subscribers: n, source: "channel page", at: out.updated };
+  } catch (e) { out.youtube = { subscribers: null, error: "yt read failed" }; }
+  // One KV write per Cairo day keeps the 7-day change possible without burning the write quota.
+  try {
+    const snapKey = "followers:snap";
+    let snap = JSON.parse((await env.SUBS.get(snapKey)) || "{}");
+    const cur = { fb: fb.followers ?? null, ig: out.instagram?.followers ?? null, tg: out.telegram?.members ?? null, yt: out.youtube?.subscribers ?? null };
+    if (!snap[tdy]) {
+      snap[tdy] = cur;
+      snap = Object.fromEntries(Object.keys(snap).sort().slice(-60).map((k) => [k, snap[k]]));
+      await env.SUBS.put(snapKey, JSON.stringify(snap));
+    }
+    const days = Object.keys(snap).sort().filter((k) => k <= tdy);
+    const base = days.length > 7 ? days[days.length - 8] : null;
+    const d = (a, b) => (typeof a === "number" && typeof b === "number" ? a - b : null);
+    out.followers_7d = { since: base, fb: base ? d(cur.fb, snap[base].fb) : null, ig: base ? d(cur.ig, snap[base].ig) : null, tg: base ? d(cur.tg, snap[base].tg) : null, yt: base ? d(cur.yt, snap[base].yt) : null };
+    out.followers_now = cur;
+  } catch (e) { out.followers_7d = null; }
   let hist = JSON.parse((await env.SUBS.get("stats:history")) || "[]");
   const pt = { t: out.updated.slice(0, 16) + "Z", fb_followers: fb.followers ?? null, tg_members: out.telegram.members ?? null, articles: arts.length, pv_today: out.traffic.today.pv };
   if (!hist.length || hist[hist.length - 1].t.slice(0, 13) !== pt.t.slice(0, 13)) { hist.push(pt); hist = hist.slice(-24 * 60); await env.SUBS.put("stats:history", JSON.stringify(hist)); }
@@ -1371,6 +1394,16 @@ async function handleStats(env, ctx) {
   if (t) { stale = Date.now() - new Date(JSON.parse(t).updated).getTime() > 45 * 60 * 1000; }
   if (!t) t = JSON.stringify(await collectStats(env)); else if (stale) ctx.waitUntil(collectStats(env));
   return new Response(t, { headers: { "content-type": "application/json", "access-control-allow-origin": "*", "cache-control": "public, max-age=60" } });
+}
+
+function parseCount(v) {
+  if (v === null || v === undefined) return null;
+  const m = String(v).replace(/,/g, "").match(/([\d.]+)\s*([KMB])?/i);
+  if (!m) return null;
+  let n = parseFloat(m[1]); if (!isFinite(n)) return null;
+  const u = (m[2] || "").toUpperCase();
+  if (u === "K") n *= 1e3; else if (u === "M") n *= 1e6; else if (u === "B") n *= 1e9;
+  return Math.round(n);
 }
 
 const json = (o, status = 200) =>
@@ -1392,6 +1425,68 @@ function corsHeaders(req) {
 }
 const jsonCors = (req, o, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", ...corsHeaders(req) } });
+
+
+// Public, read-only dashboard for the owner. Renders the same numbers /stats already serves,
+// so it needs no extra fetch of its own and cannot break the admin panel on the site.
+function handleAdmin(req) {
+  const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة أرقام TD بالعربي</title>
+<style>
+:root{--bg:#0f1216;--card:#171c22;--ink:#eef2f6;--mut:#9aa6b2;--up:#3ddc84;--dn:#ff6b6b;--line:#232b34}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px}
+h1{font-size:18px;margin:2px 0 2px}
+.sub{color:var(--mut);font-size:12px;margin-bottom:14px}
+.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card .k{color:var(--mut);font-size:12px;margin-bottom:6px}
+.card .v{font-size:26px;font-weight:700;line-height:1.1}
+.card .m{color:var(--mut);font-size:11px;margin-top:6px}
+.wide{grid-column:1/-1}
+.pf{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.pf:last-child{border-bottom:0}
+.pf b{font-weight:600;font-size:14px}
+.pf .n{font-size:18px;font-weight:700}
+.chg{font-size:12px;margin-inline-start:8px}
+.up{color:var(--up)}.dn{color:var(--dn)}.zero{color:var(--mut)}
+.err{color:var(--dn);font-size:12px;margin-top:10px}
+</style></head><body>
+<h1>لوحة أرقام TD بالعربي</h1>
+<div class="sub" id="upd">بيحمّل…</div>
+<div class="grid">
+  <div class="card"><div class="k">مقالات النهاردة</div><div class="v" id="a-today">—</div><div class="m" id="a-24"></div></div>
+  <div class="card"><div class="k">زوار النهاردة</div><div class="v" id="v-today">—</div><div class="m" id="v-yest"></div></div>
+  <div class="card wide"><div class="k">المتابعين</div><div id="pf"></div></div>
+  <div class="card wide"><div class="k">تغيّر ٧ أيام</div><div id="chg" class="m">—</div></div>
+</div>
+<div class="err" id="err"></div>
+<script>
+var f=function(n){return (n===null||n===undefined||isNaN(n))?'—':Number(n).toLocaleString('en-US')};
+var d=function(n){if(n===null||n===undefined)return '<span class="chg zero">—</span>';var c=n>0?'up':(n<0?'dn':'zero');return '<span class="chg '+c+'">'+(n>0?'+':'')+n+'</span>'};
+fetch('/stats',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
+  var c=new Date(Date.now()+2*3600e3).toISOString().slice(0,10);
+  var today=(s.site&&s.site.per_day&&s.site.per_day[c])||0;
+  document.getElementById('a-today').textContent=f(today);
+  document.getElementById('a-24').textContent='آخر ٢٤ ساعة: '+f(s.site&&s.site.last_24h)+' مقال';
+  var t=s.traffic||{};
+  document.getElementById('v-today').textContent=f(t.today&&t.today.visitors_sum);
+  document.getElementById('v-yest').textContent='إمبارح: '+f(t.yesterday&&t.yesterday.visitors_sum)+(t.stale?' (أرقام '+(t.as_of||'')+')':'');
+  var now=s.followers_now||{}, d7=s.followers_7d||{};
+  var rows=[['فيسبوك',now.fb,d7.fb],['إنستغرام',now.ig,d7.ig],['تليجرام',now.tg,d7.tg],['يوتيوب',now.yt,d7.yt],['تيك توك',null,null],['X',null,null]];
+  document.getElementById('pf').innerHTML=rows.map(function(r){
+    return '<div class="pf"><b>'+r[0]+'</b><div><span class="n">'+f(r[1])+'</span>'+d(r[2])+'</div></div>';
+  }).join('');
+  var since=d7.since?('من '+d7.since+' لحد النهاردة'):'لسه مفيش ٧ أيام تاريخ — بيبدأ من النهاردة';
+  document.getElementById('chg').innerHTML=since;
+  document.getElementById('upd').textContent='آخر تحديث: '+((s.updated||'').replace('T',' ').replace('Z',''))+' UTC';
+}).catch(function(e){document.getElementById('err').textContent='مش قادر أقرأ الأرقام: '+e});
+</script>
+</body></html>`;
+  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+}
 
 export default {
   async fetch(req, env, ctx) {
@@ -1438,6 +1533,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/announce") return handleAnnounce(env, req);
     if (req.method === "POST" && url.pathname === "/ref") return handleRef(env, req);
     if (req.method === "GET" && url.pathname === "/stats") return handleStats(env, ctx);
+    if (req.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/")) return handleAdmin(req);
     if (req.method === "GET" && url.pathname === "/tokenhealth") return json(await tokenHealth(env));
     // read-only: the exact text the weekly price post would send today (nothing is posted)
     if (req.method === "GET" && url.pathname === "/tgpricepreview") { const d = await pricePostText(env); return json({ ok: !!d.text, as_of: d.as_of, best_as_of: d.best_as_of, models: d.models, chars: d.text ? d.text.length : 0, stale: !!d.stale, error: d.error || null, text: d.text || null }); }

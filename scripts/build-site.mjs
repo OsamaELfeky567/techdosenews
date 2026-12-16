@@ -176,6 +176,9 @@ const withNavActive = (rel, html) => {
   const [, href, label] = NAV.find(x => x[0] === navSection(rel)) || NAV[0];
   return html.replace(`<a href="${href}">${label}</a>`, `<a href="${href}" class="active">${label}</a>`);
 };
+// <title> must fit ~60 characters or Google truncates it: headline 47 + " | TD بالعربي" (13) = 60.
+// The full headline stays in the <h1>; this only trims the tag (owner audit, 16 Dec 2026).
+const seoTag = (t) => { const suffix = ' | ' + site.site_name; const room = Math.max(20, 60 - suffix.length); const h = String(t || '').trim(); return (h.length <= room ? h : h.slice(0, room - 1).trimEnd() + '…') + suffix; };
 const write = (rel, content) => { if (rel.endsWith('.html')) content = withNavActive(rel, content); const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content, 'utf8'); };
 if (OUT === '.') write('data/articles/url-map.json', JSON.stringify(urlMap));
 // light list for the home page and category pages (no article bodies), newest first
@@ -278,12 +281,14 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
 <meta name="theme-color" content="#ffffff">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@td_arabi">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TD بالعربي">
 <script src="/js/pwa.js?v=${PWA_VER}" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/cairo.css">
 <link rel="stylesheet" href="/style.css?v=${CSS_V}">
 <link rel="alternate" type="application/rss+xml" title="TD بالعربي - RSS Feed" href="${BASE}/rss.xml">
 <script src="/js/analytics.js?v=2" async></script>
@@ -302,7 +307,7 @@ const PUSH_HEAD = `<script>
   function b64(v){var s=atob(v.replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
   window.tdPushSubscribe=async function(){
     try{
-      var reg=await navigator.serviceWorker.register('/push-sw.js',{scope:'/'});
+      var reg=await navigator.serviceWorker.register('/sw.js',{scope:'/'});
       var perm=Notification.permission;
       if(perm==='default'){ perm=await Notification.requestPermission(); }
       if(perm!=='granted') return {ok:false,reason:'denied'};
@@ -583,7 +588,13 @@ function articlePage(a) {
     { '@type': 'ListItem', position: 1, name: site.site_name, item: BASE + '/' },
     { '@type': 'ListItem', position: 2, name: 'الأخبار', item: BASE + '/news/' },
     { '@type': 'ListItem', position: 3, name: title, item: u }] };
-  const imgTag = `<img src="${esc(heroImg)}" alt="${esc(title)}" fetchpriority="high" decoding="async"${heroIsCard ? ' width="1200" height="630"' : (a.image_w && a.image_h ? ` width="${a.image_w}" height="${a.image_h}"` : '')} style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover">`;
+  // A Pexels URL takes resize params, so the LCP image is asked for at 720px WebP instead of the
+  // 940x650@2x original (443KB). Local /images/hero copies win when they exist (scripts/hero-assets.mjs).
+  const pxSize = (u, w, h) => /^https?:\/\/(images\.)?pexels\.com\//.test(String(u || ''))
+    ? String(u).split('?')[0] + '?auto=compress&cs=tinysrgb&fm=webp&w=' + w + '&h=' + h + '&fit=crop&dpr=1' : String(u || '');
+  const heroLocal = (() => { try { const h = JSON.parse(fs.readFileSync('data/hero.json', 'utf8'))[a.id]; if (h && h.w720) return h.w720; if (h && h.w1200) return h.w1200; } catch (e) {} return null; })();
+  const heroSrc = heroLocal || pxSize(heroImg, 720, 405);
+  const imgTag = `<img src="${esc(heroSrc)}" alt="${esc(title)}" fetchpriority="high" decoding="async"${heroIsCard ? ' width="1200" height="630"' : (a.image_w && a.image_h ? ` width="${a.image_w}" height="${a.image_h}"` : '')} style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover">`;
   const credit = heroIsCard ? '' : a.image_source && !['default', 'pexels'].includes(a.image_source) ? `<figcaption style="font-size:.8rem;color:var(--muted);margin-top:6px">الصورة من موقع المصدر: ${esc(a.source)}</figcaption>` : (a.image_source === 'pexels' ? '<figcaption style="font-size:.8rem;color:var(--muted);margin-top:6px">الصورة: Pexels</figcaption>' : '');
   const relList = related(a, 6);
   // a card thumbnail never hotlinks a source site's photo: Pexels and our own files are fine,
@@ -594,10 +605,16 @@ function articlePage(a) {
     try { if (fs.existsSync(path.join(OUT, r.path.replace(/^\//, ''), 'og-v3.jpg'))) return BASE + r.path + 'og-v3.jpg'; } catch (e) {}
     return BASE + '/img/og-image.png';
   };
-  const relCards = relList.slice(0, 3).map(r => `<a class="td-rc" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="320" height="180"><span>${esc(r.title)}</span></a>`).join('');
+  const thumbTag = (r, w, h) => {
+    const u = thumb(r);
+    const one = pxSize(u, w, h);
+    const isPexels = one !== u;
+    return `<img src="${esc(one)}"${isPexels ? ` srcset="${esc(pxSize(u, w, h))} ${w}w, ${esc(pxSize(u, w * 2, h * 2))} ${w * 2}w" sizes="${w}px"` : ''} alt="${esc(r.title)}" loading="lazy" width="${w}" height="${h}">`;
+  };
+  const relCards = relList.slice(0, 3).map(r => `<a class="td-rc" href="${r.path}">${thumbTag(r, 320, 180)}<span>${esc(r.title)}</span></a>`).join('');
   const pinBlock = PINS.filter(p => p.to && p.anchor && (p.from || []).includes(a.path) && p.to !== a.path)
     .map(p => `<div class="td-pin" style="margin:24px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2,#f1f5f9)"><b style="display:block;margin-bottom:6px">اقرأ كمان</b><a href="${esc(p.to)}" style="font-weight:700">${esc(p.anchor)}</a>${p.note ? `<span style="color:var(--muted)"> — ${esc(p.note)}</span>` : ''}</div>`).join('');
-  const sideItems = related(a, 12).slice(3, 10).map(r => `<a class="td-side-item" href="${r.path}"><img src="${esc(thumb(r))}" alt="" loading="lazy" width="72" height="54"><span>${esc(r.title)}</span></a>`).join('');
+  const sideItems = related(a, 12).slice(3, 10).map(r => `<a class="td-side-item" href="${r.path}">${thumbTag(r, 144, 108)}<span>${esc(r.title)}</span></a>`).join('');
   const analysis = String(a.analysis || '').trim();
   // three layout variants so article pages are not all one template (owner request, 8 Dec)
   // frozen by tools/renumber-articles.mjs so fixing an article's number never moves its analysis box
@@ -653,7 +670,7 @@ function articlePage(a) {
 <html lang="ar" dir="rtl">
 <head>
 ${HEAD_COMMON}
-<title>${esc((a.seo_title || title).slice(0, 70))} | ${esc(site.site_name)}</title>
+<title>${esc(seoTag(a.seo_title || title))}</title>
 <meta name="description" content="${esc(cutSentence(desc, 200))}">
 <meta name="robots" content="${a.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
 <meta name="author" content="${esc(site.author_name)}">
@@ -748,7 +765,7 @@ function guidePage(g) {
 <html lang="ar" dir="rtl">
 <head>
 ${HEAD_COMMON}
-<title>${esc((g.seo_title || g.h1).slice(0, 70))} | ${esc(site.site_name)}</title>
+<title>${esc(seoTag(g.seo_title || g.h1))}</title>
 <meta name="description" content="${esc(g.description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${u}">
@@ -937,7 +954,9 @@ function catPage(items, page, pages, cat, all) {
   const chipTags = Object.entries(tagCount).filter(([, n]) => n >= 3).sort((x, y) => y[1] - x[1]).slice(0, 6).map(([t]) => t);
   const chips = `<div class="td-subchips" id="tdChips"><a class="on" href="${root}" data-tag="">الكل</a>${chipTags.map(t => `<a href="${root}?tag=${encodeURIComponent(t)}" data-tag="${esc(t)}">${esc(t)}</a>`).join('')}</div>`;
   const sortBar = `<div class="td-sort" id="tdSort" role="tablist"><a class="on" href="${root}" data-mode="new" role="tab" aria-selected="true">الأحدث</a><a href="${root}?sort=read" data-mode="read" role="tab" aria-selected="false">الأكثر قراءة</a></div>`;
-  const rows = items.map(a => `<a class="td-frow" href="${a.path}" data-ts="${+new Date(a.date) || 0}" data-reads="${readsOf(a)}" data-tags="${esc((a.tags || []).join('|'))}"><img src="${esc(hubThumb(a))}" alt="" loading="lazy" width="96" height="70"><div class="td-frow-b"><h3>${esc(a.title)}</h3><p>${esc(a.excerpt || '')}</p><div class="td-frow-meta"><span class="td-frow-cat">${esc(catLabel(a.category))}</span><span class="td-ago">${fmtDate(a.date)}</span></div></div></a>`).join('');
+  // only the first 12 rows are in the HTML; the load-more link walks to the next page instead of
+  // shipping the whole section to the browser (owner audit, 16 Dec 2026)
+  const rows = items.slice(0, 12).map(a => `<a class="td-frow" href="${a.path}" data-ts="${+new Date(a.date) || 0}" data-reads="${readsOf(a)}" data-tags="${esc((a.tags || []).join('|'))}"><img src="${esc(hubThumb(a))}" alt="${esc(a.title)}" loading="lazy" width="96" height="70"><div class="td-frow-b"><h3>${esc(a.title)}</h3><p>${esc(a.excerpt || '')}</p><div class="td-frow-meta"><span class="td-frow-cat">${esc(catLabel(a.category))}</span><span class="td-ago">${fmtDate(a.date)}</span></div></div></a>`).join('');
   const moreHref = page < pages ? pg(page + 1) : '';
   const more = `<a class="td-more" id="tdMore" href="${moreHref || '#'}" data-href="${moreHref}"${moreHref ? '' : ' hidden'}>تحميل المزيد</a>`;
   const nav = `<nav style="display:flex;gap:14px;margin-top:20px">${page > 1 ? `<a href="${pg(page - 1)}">الصفحة السابقة</a>` : ''}${page < pages ? `<a href="${pg(page + 1)}">الصفحة التالية</a>` : ''}</nav>`;
@@ -995,6 +1014,9 @@ function hubPage(items, page, pages, cat) {
   const catNav = cat !== undefined ? `<nav aria-label="الأقسام" class="hub-chips"><a href="/news/">الكل</a>${hubCats().map(c => `<a href="${catBase(c)}"${c === cat ? ' style="font-weight:800"' : ''}>${esc(catLabel(c))}</a>`).join('')}${cat === 'phones' ? `<a href="/phones/">دليل الهواتف</a><a href="/compare/">مقارنات</a><a href="/prices/">أسعار الموبايلات</a>` : ''}</nav>` : '';
   const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
   const nav = `<nav style="display:flex;gap:14px;margin-top:20px">${page > 1 ? `<a href="${pg(page - 1)}">الصفحة السابقة</a>` : ''}${page < pages ? `<a href="${pg(page + 1)}">الصفحة التالية</a>` : ''}</nav>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: H1, url: u, inLanguage: 'ar', description: DD,
+    isPartOf: { '@type': 'WebSite', name: site.site_name, url: BASE },
+    mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.slice(0, 40).map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: BASE + a.path, name: a.title })) } };
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -1006,6 +1028,7 @@ ${HEAD_COMMON}
 ${AD_CSS}
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="${esc(site.site_name)}">
 <meta property="og:title" content="${esc(H1)}"><meta property="og:url" content="${u}"><meta property="og:image" content="${esc(site.logo_url)}">
+<script type="application/ld+json">${jsonLd(ld)}</script>
 </head>
 <body>
 ${HEADER}

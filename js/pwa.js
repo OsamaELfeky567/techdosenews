@@ -171,7 +171,7 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       try {
-        navigator.serviceWorker.register('/OneSignalSDKWorker.js', { scope: '/' }).catch(function () {});
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
       } catch (e) {}
     });
   }

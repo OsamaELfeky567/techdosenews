@@ -12,12 +12,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
 <meta name="theme-color" content="#ffffff">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@td_arabi">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TD بالعربي">
-<script src="/js/pwa.js?v=54e36805" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="/js/pwa.js?v=9a91495c" defer></script>
+<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/cairo.css">
 <link rel="stylesheet" href="/style.css?v=b3ca46d3">
 <link rel="alternate" type="application/rss+xml" title="TD بالعربي - RSS Feed" href="https://td-arabi.com/rss.xml">
 <script src="/js/analytics.js?v=2" async></script>
@@ -31,6 +33,7 @@
 <style>.td-ad{margin:14px auto;text-align:center;max-width:100%;overflow:hidden}.td-ad-label{font-size:.65rem;color:var(--muted);margin-bottom:4px}.td-ad-box{display:flex;justify-content:center;overflow:hidden}@media(max-width:960px){.td-ad-d{display:none}}@media(min-width:961px){.td-ad-m{display:none}}</style>
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="TD بالعربي">
 <meta property="og:title" content="آخر الأخبار"><meta property="og:url" content="https://td-arabi.com/news/page/12/"><meta property="og:image" content="https://td-arabi.com/img/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"آخر الأخبار","url":"https://td-arabi.com/news/page/12/","inLanguage":"ar","description":"آخر أخبار التقنية والذكاء الاصطناعي بالعربية - صفحة 12: 13 خبراً عن الهواتف والشركات والألعاب والسيارات الكهربائية من TD بالعربي.","isPartOf":{"@type":"WebSite","name":"TD بالعربي","url":"https://td-arabi.com"},"mainEntity":{"@type":"ItemList","numberOfItems":13,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://td-arabi.com/news/openai-hugging-face-haditha-amniya-ghayr-masbuka-lladhkai-al-rr64yu/","name":"OpenAI و Hugging Face تحققان في حادثة أمنية غير مسبوقة للذكاء الاصطناعي"},{"@type":"ListItem","position":2,"url":"https://td-arabi.com/news/amd-anthropic-2-jigawat-fcy4vb/","name":"AMD تتعاون مع Anthropic لزيادة الطاقة الحوسبية إلى 2 جيجاوات"},{"@type":"ListItem","position":3,"url":"https://td-arabi.com/news/galaxy-watch-9-watch-ultra-2-a1xkmn/","name":"سامسونج تكشف عن Galaxy Watch 9 و Watch Ultra 2"},{"@type":"ListItem","position":4,"url":"https://td-arabi.com/news/amd-ryzen-7-7700x3d-hbkcub/","name":"مراجعة معالج AMD Ryzen 7 7700X3D: هل نجحت AMD في إعادة توظيف معمارية Zen 4؟"},{"@type":"ListItem","position":5,"url":"https://td-arabi.com/news/article-roxois/","name":"ثغرة آيفون تفضح بريدك الإلكتروني المخفي"},{"@type":"ListItem","position":6,"url":"https://td-arabi.com/news/ios-2652-25-thgara-amnia-khtira-wd0upi/","name":"تحديث iOS 26.5.2: آبل تحذر من 25 ثغرة أمنية خطيرة في آيفون"},{"@type":"ListItem","position":7,"url":"https://td-arabi.com/news/iphone-ultra-foldable-design-huyo37/","name":"هاتف iPhone Ultra القابل للطي يظهر بتصميم يشبه Galaxy Z Fold7"},{"@type":"ListItem","position":8,"url":"https://td-arabi.com/news/tapplication-openclaw-yasil-ila-hawatif-ayfon-w-android-ujf0au/","name":"تطبيق OpenClaw يصل إلى هواتف آيفون وأندرويد"},{"@type":"ListItem","position":9,"url":"https://td-arabi.com/news/openai-srqt-mohandes-nazrat-abel-wm1d0s/","name":"OpenAI سرقت مهندس نظارات آبل"},{"@type":"ListItem","position":10,"url":"https://td-arabi.com/news/dlss-june-2026-9f7fje/","name":"DLSS في يونيو: قائمة الألعاب الجديدة التي تدعم تقنية DLSS"},{"@type":"ListItem","position":11,"url":"https://td-arabi.com/news/article-39vesg/","name":"دعوى قضائية ضد سامسونغ وإس كيه هاينكس وميكرون بتهمة التلاعب بأسعار ذاكرة DRAM"},{"@type":"ListItem","position":12,"url":"https://td-arabi.com/news/sony-ps6-sirabat-saer-cn5q5j/","name":"سوني في مأزق: جهاز الكونسول PS6 قد يباع بسعر يصل إلى 1000 دولار!"},{"@type":"ListItem","position":13,"url":"https://td-arabi.com/news/xiaomi-18-pro-max-hsokcv/","name":"Xiaomi 18 Pro Max: تفاصيل هاتف جديد يتنافس مع الأفضل"}]}}</script>
 </head>
 <body>
 <header class="sb-header"><div class="sb-container">
@@ -50,7 +53,7 @@
   function b64(v){var s=atob(v.replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
   window.tdPushSubscribe=async function(){
     try{
-      var reg=await navigator.serviceWorker.register('/push-sw.js',{scope:'/'});
+      var reg=await navigator.serviceWorker.register('/sw.js',{scope:'/'});
       var perm=Notification.permission;
       if(perm==='default'){ perm=await Notification.requestPermission(); }
       if(perm!=='granted') return {ok:false,reason:'denied'};

@@ -12,19 +12,21 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
 <meta name="theme-color" content="#ffffff">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@td_arabi">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TD بالعربي">
-<script src="/js/pwa.js?v=54e36805" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="/js/pwa.js?v=9a91495c" defer></script>
+<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/cairo.css">
 <link rel="stylesheet" href="/style.css?v=b3ca46d3">
 <link rel="alternate" type="application/rss+xml" title="TD بالعربي - RSS Feed" href="https://td-arabi.com/rss.xml">
 <script src="/js/analytics.js?v=2" async></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4027440045681924" crossorigin="anonymous"></script>
 <script src="/js/push.js?v=7" defer></script>
 
-<title>دليل GTA 6 بالعربي: المهام والنهايات والسيارات والتحديثات | TD بالعربي</title>
+<title>دليل GTA 6 بالعربي: المهام والنهايات والسيارات… | TD بالعربي</title>
 <meta name="description" content="دليل عربي شامل للعبة GTA 6: أدلة المهام خطوة بخطوة، أماكن السيارات، الكلمات السرية، النهايات، التحديثات والمنصات. كل ما نشرناه محدّث باستمرار.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://td-arabi.com/guides/gta-6/">
@@ -54,7 +56,7 @@
   function b64(v){var s=atob(v.replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
   window.tdPushSubscribe=async function(){
     try{
-      var reg=await navigator.serviceWorker.register('/push-sw.js',{scope:'/'});
+      var reg=await navigator.serviceWorker.register('/sw.js',{scope:'/'});
       var perm=Notification.permission;
       if(perm==='default'){ perm=await Notification.requestPermission(); }
       if(perm!=='granted') return {ok:false,reason:'denied'};

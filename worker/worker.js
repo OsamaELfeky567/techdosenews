@@ -1474,7 +1474,7 @@ fetch('/stats',{cache:'no-store'}).then(function(r){return r.json()}).then(funct
   var t=s.traffic||{};
   document.getElementById('v-today').textContent=f(t.today&&t.today.visitors_sum);
   document.getElementById('v-yest').textContent='إمبارح: '+f(t.yesterday&&t.yesterday.visitors_sum)+(t.stale?' (أرقام '+(t.as_of||'')+')':'');
-  var now=s.followers_now||{}, d7=s.followers_7d||{};
+  var now=s.followers_now||{fb:(s.facebook||{}).followers,ig:(s.instagram||{}).followers,tg:(s.telegram||{}).members,yt:(s.youtube||{}).subscribers}, d7=s.followers_7d||{};
   var rows=[['فيسبوك',now.fb,d7.fb],['إنستغرام',now.ig,d7.ig],['تليجرام',now.tg,d7.tg],['يوتيوب',now.yt,d7.yt],['تيك توك',null,null],['X',null,null]];
   document.getElementById('pf').innerHTML=rows.map(function(r){
     return '<div class="pf"><b>'+r[0]+'</b><div><span class="n">'+f(r[1])+'</span>'+d(r[2])+'</div></div>';

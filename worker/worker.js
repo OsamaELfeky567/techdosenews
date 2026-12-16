@@ -1602,18 +1602,57 @@ async function handleAdminLog(env) {
   return new Response(JSON.stringify(rows), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
 }
 
-async function handleAdminCsv(env) {
+async function handleAdminCsv(env, url) {
   let rows = await readLog(env);
   if (!rows.length) { try { await collectStats(env); rows = await readLog(env); } catch (e) {} }
+  // one day only: /admin/data.csv?date=YYYY-MM-DD (added 16 Dec 2026, owner asked for a per-day export)
+  const want = ((url && url.searchParams.get("date")) || "").trim();
+  if (want) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(want)) return new Response("bad date", { status: 400, headers: { "content-type": "text/plain; charset=utf-8" } });
+    const one = rows.filter((r) => r.date === want);
+    if (!one.length) return new Response("\u0645\u0641\u064a\u0634 \u0635\u0641 \u0644\u0644\u062a\u0627\u0631\u064a\u062e " + want, { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+    rows = one;
+  }
   const esc = (v) => { const t = v === null || v === undefined ? "" : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
   const lines = [LOG_COLS.map((c) => esc(c[1])).join(",")].concat(rows.map((r) => LOG_COLS.map((c) => esc(r[c[0]])).join(",")));
   // BOM so Excel opens the Arabic headers correctly
   const body = "\ufeff" + lines.join("\r\n") + "\r\n";
-  return new Response(body, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="td-arabi-daily-log.csv"', "cache-control": "no-store" } });
+  const name = want ? "td-arabi-" + want + ".csv" : "td-arabi-daily-log.csv";
+  return new Response(body, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="' + name + '"', "cache-control": "no-store" } });
 }
 
 // Public, read-only dashboard for the owner. The numbers live in the daily log table
 // (KV key log:daily, one row per Cairo day); this page only renders them.
+// --- admin auth (16 Dec 2026, owner request via main: password-protect the daily log) ---------------
+// HTTP Basic against the ADMIN_PASS worker secret. No secret set = page stays open, so a missing
+// binding can never lock the owner out of his own log.
+const ADMIN_USER = "td";
+function ctEq(a, b) {
+  const x = String(a || ""), y = String(b || "");
+  let d = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
+  return d === 0;
+}
+function adminAuthed(req, env) {
+  const pw = env.ADMIN_PASS;
+  if (!pw) return true;
+  const h = req.headers.get("authorization") || "";
+  if (!/^Basic /i.test(h)) return false;
+  let dec = "";
+  try { dec = atob(h.slice(6).trim()); } catch (e) { return false; }
+  const i = dec.indexOf(":");
+  if (i < 0) return false;
+  const okUser = ctEq(dec.slice(0, i), ADMIN_USER), okPass = ctEq(dec.slice(i + 1), pw);
+  return okUser && okPass;
+}
+function adminGate(req, env) {
+  if (adminAuthed(req, env)) return null;
+  return new Response("\u0645\u062d\u062a\u0627\u062c \u062a\u0633\u062c\u064a\u0644 \u062f\u062e\u0648\u0644", {
+    status: 401,
+    headers: { "www-authenticate": 'Basic realm="TD admin", charset="UTF-8"', "content-type": "text/plain; charset=UTF-8", "cache-control": "no-store" },
+  });
+}
+
 function handleAdmin(req) {
   const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1641,7 +1680,8 @@ th{color:var(--mut);font-weight:600;font-size:11px;background:#1b222a}
 </style></head><body>
 <h1>سجل أرقام TD بالعربي</h1>
 <div class="sub" id="upd">بيحمّل…</div>
-<div class="btns"><a class="btn" href="/admin/data.csv">تحميل CSV (إكسيل)</a><a class="btn" href="/admin/log">JSON</a></div>
+<div class="btns"><a class="btn" href="/admin/data.csv">تحميل كل الأيام CSV</a><a class="btn" href="/admin/log">JSON</a></div>
+<div class="btns"><input type="date" id="day" aria-label="التاريخ" style="background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:12px;padding:8px 10px;border-radius:10px"><a class="btn" id="dl" href="/admin/data.csv">تنزيل يوم واحد</a></div>
 <div class="grid">
   <div class="card"><div class="k">مقالات النهاردة</div><div class="v" id="a-today">—</div><div class="m" id="a-24"></div></div>
   <div class="card"><div class="k">زوار النهاردة</div><div class="v" id="v-today">—</div><div class="m" id="v-yest"></div></div>
@@ -1665,6 +1705,10 @@ fetch('/admin/log',{cache:'no-store'}).then(function(r){return r.json()}).then(f
   var prev=rows[rows.length-2]||{};
   document.getElementById('v-yest').textContent='إمبارح: '+f(prev.visitors);
   document.getElementById('upd').textContent='آخر صف: '+(today.date||'—')+' · عدد الصفوف: '+rows.length;
+  var dEl=document.getElementById('day'), dlEl=document.getElementById('dl');
+  function syncDay(){var v=(dEl.value||'').trim();dlEl.href='/admin/data.csv'+(v?'?date='+v:'');dlEl.textContent=v?('تنزيل '+v+' CSV'):'تنزيل يوم واحد';}
+  if(!dEl.value&&today.date)dEl.value=today.date;
+  dEl.onchange=syncDay;syncDay();
   var base=rows.length>7?rows[rows.length-8]:rows[0];
   var keys=[['فيسبوك','fb'],['إنستجرام','ig'],['تليجرام','tg'],['يوتيوب','yt']];
   document.getElementById('chg').innerHTML=rows.length<2?'لسه محتاج صفين على الأقل — بيبدأ من أول صف مسجّل':
@@ -1722,13 +1766,13 @@ export default {
     if (req.method === "POST" && url.pathname === "/announce") return handleAnnounce(env, req);
     if (req.method === "POST" && url.pathname === "/ref") return handleRef(env, req);
     if (req.method === "GET" && url.pathname === "/stats") return handleStats(env, ctx);
-    if (req.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/")) return handleAdmin(req);
+    if (req.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/")) return adminGate(req, env) || handleAdmin(req);
     if (req.method === "POST" && url.pathname === "/reel/upload") { const r0 = await handleReelUpload(env, req, url); return r0; }
     if (req.method === "POST" && url.pathname === "/reel/job") return handleReelJob(env, req);
     if (req.method === "GET" && url.pathname === "/reel/list") return handleReelList(env, req, url);
     if (req.method === "POST" && url.pathname === "/reel/publish") return handleReelPublish(env, req, url);
-    if (req.method === "GET" && url.pathname === "/admin/log") return handleAdminLog(env);
-    if (req.method === "GET" && url.pathname === "/admin/data.csv") return handleAdminCsv(env);
+    if (req.method === "GET" && url.pathname === "/admin/log") return adminGate(req, env) || handleAdminLog(env);
+    if (req.method === "GET" && url.pathname === "/admin/data.csv") return adminGate(req, env) || handleAdminCsv(env, url);
     if (req.method === "GET" && url.pathname === "/tokenhealth") return json(await tokenHealth(env));
     // read-only: the exact text the weekly price post would send today (nothing is posted)
     if (req.method === "GET" && url.pathname === "/tgpricepreview") { const d = await pricePostText(env); return json({ ok: !!d.text, as_of: d.as_of, best_as_of: d.best_as_of, models: d.models, chars: d.text ? d.text.length : 0, stale: !!d.stale, error: d.error || null, text: d.text || null }); }

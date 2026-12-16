@@ -1700,6 +1700,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/igstory") return handleIgStory(env, req);
     if (req.method === "POST" && url.pathname === "/fbstory") return handleFbStory(env, req);
+    if (req.method === "GET" && url.pathname === "/fbstorylast") return json(JSON.parse((await env.SUBS.get("fbstory-last")) || "null"));
     if (req.method === "POST" && url.pathname === "/storydelete") return handleStoryDelete(env, req);
     if (req.method === "GET" && url.pathname === "/igcheck") return handleIgCheck(env, url);
     if (req.method === "GET" && url.pathname === "/igstories") return handleIgStories(env);

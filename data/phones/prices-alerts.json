@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T11:48:12.529Z",
+ "at": "2026-12-16T15:31:28.454Z",
  "alerts": [
   {
    "type": "jump",
@@ -9,37 +9,38 @@
    "old": 17065,
    "new": 22500,
    "pct": 31.8,
-   "at": "2026-12-16T11:48:12.529Z"
+   "at": "2026-12-16T15:31:28.454Z"
   },
   {
    "type": "jump",
-   "key": "jumia|honor|هونر X7e 4G|6|256",
-   "name": "هونر X7e 4G",
+   "key": "jumia|samsung|سامسونج جالاكسي A07 4G|4|64",
+   "name": "سامسونج جالاكسي A07 4G",
    "store": "jumia",
-   "old": 12899,
-   "new": 18000,
-   "pct": 39.5,
-   "at": "2026-12-16T11:48:12.529Z"
+   "old": 9485,
+   "new": 19970,
+   "pct": 110.5,
+   "at": "2026-12-16T15:31:28.454Z"
   }
  ],
  "sources": [
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 134,
+   "rows": 133,
    "held": 0
   },
   {
    "id": "miamicenter",
    "ok": true,
-   "rows": 303,
+   "rows": 304,
    "held": 1
   },
   {
    "id": "elhashimstore",
-   "ok": true,
-   "rows": 159,
-   "held": 0
+   "ok": false,
+   "rows": 157,
+   "carried": true,
+   "error": "The operation was aborted due to timeout"
   },
   {
    "id": "elavocatomobile",
@@ -50,7 +51,7 @@
   {
    "id": "smartkoshk",
    "ok": true,
-   "rows": 36,
+   "rows": 37,
    "held": 0
   },
   {
@@ -74,7 +75,7 @@
   {
    "id": "ennap",
    "ok": true,
-   "rows": 36,
+   "rows": 35,
    "held": 0
   },
   {
@@ -86,7 +87,7 @@
   {
    "id": "jumia",
    "ok": true,
-   "rows": 322,
+   "rows": 320,
    "held": 1
   }
  ]

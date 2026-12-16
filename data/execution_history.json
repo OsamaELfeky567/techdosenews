@@ -1,14 +1,14 @@
 [
   {
-    "at": "2026-12-16T10:49:03.737Z",
+    "at": "2026-12-16T10:29:13.186Z",
     "status": "published",
-    "title": "إنجاز في لعبة GTA 6 يتسبب في حظر حسابات لاعبي منصة إكس بوكس",
+    "title": "أسباب تباين جودة التصوير بين الهواتف الذكية رغم تساوي دقة الكاميرات",
     "errors": [
       "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin after dropping unverified numbers (590w)",
-      "thin after dropping unverified numbers (613w)",
-      "thin after dropping unverified numbers (629w)"
+      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (506w)",
+      "thin after dropping unverified numbers (498w)",
+      "thin after dropping unverified numbers (549w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   },
@@ -702,5 +702,18 @@
       "feed coindesk: HTTP 429"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-16T10:49:03.737Z",
+    "status": "published",
+    "title": "إنجاز في لعبة GTA 6 يتسبب في حظر حسابات لاعبي منصة إكس بوكس",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin after dropping unverified numbers (590w)",
+      "thin after dropping unverified numbers (613w)",
+      "thin after dropping unverified numbers (629w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

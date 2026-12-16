@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T11:15:10.751Z",
+    "status": "published",
+    "title": "إصلاح شاشات الهواتف الذكية ذاتيا: التكاليف والأدوات اللازمة ومتى يجب التوقف",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin after dropping unverified numbers (599w)",
+      "thin after dropping unverified numbers (518w)",
+      "thin after dropping unverified numbers (639w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-16T10:29:13.186Z",
     "status": "published",
     "title": "أسباب تباين جودة التصوير بين الهواتف الذكية رغم تساوي دقة الكاميرات",
@@ -693,27 +706,5 @@
       "feed coindesk: HTTP 429"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T05:20:14.970Z",
-    "status": "published",
-    "title": "إلغاء مئات الرحلات الجوية في الهند بسبب عطل تقني مفاجئ",
-    "errors": [
-      "feed coindesk: HTTP 429"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-16T10:49:03.737Z",
-    "status": "published",
-    "title": "إنجاز في لعبة GTA 6 يتسبب في حظر حسابات لاعبي منصة إكس بوكس",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin after dropping unverified numbers (590w)",
-      "thin after dropping unverified numbers (613w)",
-      "thin after dropping unverified numbers (629w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

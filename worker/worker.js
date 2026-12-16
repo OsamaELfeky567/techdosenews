@@ -1488,9 +1488,10 @@ async function handleReelUpload(env, req, url) {
 }
 
 async function handleReelJob(env, req) {
-  const b = await req.json().catch(() => ({}));
+  const rawBody = await req.text().catch(() => "");
+  let b = {}; try { b = JSON.parse(rawBody); } catch (e) {}
   const id = String(b.id || "");
-  if (!reelOk(req, env, id)) return json({ ok: false, error: "forbidden" }, 403);
+  if (!reelOk(req, env, id)) return json({ ok: false, error: "forbidden", got_id_len: id.length, body_len: rawBody.length, ct: req.headers.get("content-type") || "" }, 403);
   const publish_at = String(b.publish_at || "");
   if (!publish_at || isNaN(Date.parse(publish_at))) return json({ ok: false, error: "bad publish_at" }, 400);
   const prev = JSON.parse((await env.SUBS.get(REEL_KEY(id, "meta"))) || "null");

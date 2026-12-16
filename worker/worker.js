@@ -1651,6 +1651,7 @@ async function handleAdminCsv(env, url) {
   return new Response(body, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="' + name + '"', "cache-control": "no-store" } });
 }
 
+const ADMIN_USER = "td";
 function ctEq(a, b) {
   const x = String(a || ""), y = String(b || "");
   let d = x.length ^ y.length;

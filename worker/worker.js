@@ -1488,10 +1488,9 @@ async function handleReelUpload(env, req, url) {
 }
 
 async function handleReelJob(env, req) {
-  const rawBody = await req.text().catch(() => "");
-  let b = {}; try { b = JSON.parse(rawBody); } catch (e) {}
+  const b = await req.json().catch(() => ({}));
   const id = String(b.id || "");
-  if (!reelOk(req, env, id)) return json({ ok: false, error: "forbidden", got_id_len: id.length, body_len: rawBody.length, ct: req.headers.get("content-type") || "" }, 403);
+  if (!reelOk(req, env, id)) return json({ ok: false, error: "forbidden" }, 403);
   const publish_at = String(b.publish_at || "");
   if (!publish_at || isNaN(Date.parse(publish_at))) return json({ ok: false, error: "bad publish_at" }, 400);
   const prev = JSON.parse((await env.SUBS.get(REEL_KEY(id, "meta"))) || "null");
@@ -1569,6 +1568,17 @@ async function reelDue(env) {
 async function handleReelPublish(env, req, url) {
   const id = String(url.searchParams.get("id") || "");
   if (!reelOk(req, env, id)) return json({ ok: false, error: "forbidden" }, 403);
+  // dry=1 runs the upload half only (start + transfer) and never publishes: a safe rehearsal
+  if (url.searchParams.get("dry") === "1") {
+    const raw = await env.SUBS.get(REEL_KEY(id, "meta"));
+    if (!raw) return json({ ok: false, error: "no job" }, 404);
+    const vid = await env.SUBS.get(REEL_KEY(id, "video"), { type: "arrayBuffer" });
+    if (!vid || !vid.byteLength) return json({ ok: false, error: "no video stored" }, 404);
+    const st = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "start", access_token: env.FB_PAGE_TOKEN });
+    if (!st.video_id) return json({ ok: false, error: "start", detail: String(st.error?.message || "").slice(0, 140) }, 502);
+    const up = await (await fetch(`https://rupload.facebook.com/video-upload/v21.0/${st.video_id}`, { method: "POST", headers: { Authorization: "OAuth " + env.FB_PAGE_TOKEN, offset: "0", file_size: String(vid.byteLength) }, body: vid })).json().catch(() => ({}));
+    return json({ ok: !!up.success, dry: true, video_id: st.video_id, uploaded: !!up.success, detail: up.success ? null : JSON.stringify(up).slice(0, 160) }, up.success ? 200 : 502);
+  }
   const r = await publishReel(env, id);
   return json(r, r.ok ? 200 : 502);
 }

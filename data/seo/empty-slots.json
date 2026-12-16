@@ -1,5 +1,44 @@
 [
   {
+    "at": "2026-12-16T05:07:01.620Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 282,
+    "tried": 5,
+    "rejected": [
+      {
+        "title": "Infinix Note 70 Pro key specifications leak",
+        "source": "GSMArena",
+        "reason": "thin after unverified numbers dropped (439w)"
+      },
+      {
+        "title": "Sapphire تلمّح لارتفاع جديد في أسعار كروت Radeon الرسومية",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (551w)"
+      },
+      {
+        "title": "Perplexity تغلق جولة تمويلية عند تقييم 35 مليار دولار بدعم من NVIDIA",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (424w)"
+      },
+      {
+        "title": "Xbox تضيف Elden Ring وسلسلة Dark Souls إلى ميزة Disc-to-Digital!",
+        "source": "عرب هاردوير",
+        "reason": "thin body 335w"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (439w)",
+      "thin after dropping unverified numbers (551w)",
+      "thin after dropping unverified numbers (424w)",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more informat",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` "
+    ]
+  },
+  {
     "at": "2026-12-16T05:01:08.444Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

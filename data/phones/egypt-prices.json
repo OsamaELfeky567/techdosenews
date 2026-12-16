@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-16",
- "generated_at": "2026-12-16T00:32:50.157Z",
- "count": 1111,
+ "generated_at": "2026-12-16T11:48:12.529Z",
+ "count": 1115,
  "brands": 18,
  "stores": [
   "dream2000",
@@ -20,7 +20,7 @@
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 130,
+   "rows": 134,
    "held": 0
   },
   {
@@ -4333,6 +4333,19 @@
    "storage": null,
    "price": 57700,
    "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/?modelCode=SM-S942BZWOMEA",
+   "date": "2026-12-16",
+   "cond": "new"
+  },
+  {
+   "key": "dream2000|samsung|سامسونج جالاكسي S26|12|256",
+   "store": "dream2000",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي S26",
+   "name_en": "Samsung Galaxy S26",
+   "ram": 12,
+   "storage": 256,
+   "price": 55999,
+   "url": "https://dream2000.com/products/galaxy-s26",
    "date": "2026-12-16",
    "cond": "new"
   },
@@ -9160,6 +9173,19 @@
    "cond": "new"
   },
   {
+   "key": "dream2000|realme|ريلمي C100i|4|64",
+   "store": "dream2000",
+   "brand": "realme",
+   "name_ar": "ريلمي C100i",
+   "name_en": "realme C100i",
+   "ram": 4,
+   "storage": 64,
+   "price": 9499,
+   "url": "https://dream2000.com/products/realme-c100i",
+   "date": "2026-12-16",
+   "cond": "new"
+  },
+  {
    "key": "dream2000|realme|ريلمي C100i|4|128",
    "store": "dream2000",
    "brand": "realme",
@@ -12399,6 +12425,19 @@
    "cond": "new"
   },
   {
+   "key": "dream2000|vivo|فيفو V80 FE 5G|8|128",
+   "store": "dream2000",
+   "brand": "vivo",
+   "name_ar": "فيفو V80 FE 5G",
+   "name_en": "vivo V80 FE 5G",
+   "ram": 8,
+   "storage": 128,
+   "price": 31999,
+   "url": "https://dream2000.com/products/vivo-v80-fe-dual-sim-5g",
+   "date": "2026-12-16",
+   "cond": "new"
+  },
+  {
    "key": "elhashimstore|vivo|فيفو V80 FE 5G Dual SIM|8|128",
    "store": "elhashimstore",
    "brand": "vivo",
@@ -12408,6 +12447,19 @@
    "storage": 128,
    "price": 31999,
    "url": "https://elhashimstore.com/product/vivo-v80-fe-128-gb-8-gb-5g-dual-sim/",
+   "date": "2026-12-16",
+   "cond": "new"
+  },
+  {
+   "key": "dream2000|vivo|فيفو V80 FE 5G|8|256",
+   "store": "dream2000",
+   "brand": "vivo",
+   "name_ar": "فيفو V80 FE 5G",
+   "name_en": "vivo V80 FE 5G",
+   "ram": 8,
+   "storage": 256,
+   "price": 35999,
+   "url": "https://dream2000.com/products/vivo-v80-fe-dual-sim-5g",
    "date": "2026-12-16",
    "cond": "new"
   },

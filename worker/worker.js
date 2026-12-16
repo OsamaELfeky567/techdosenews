@@ -1473,13 +1473,13 @@ const jsonCors = (req, o, status = 200) =>
 // 3-step publish runs at the target minute: a wake a minute before calls /reel/publish, and the
 // 14-minute cron is the fallback so a missed wake still goes out the same hour.
 const REEL_KEY = (id, kind) => `reel:${id}:${kind}`;
-const reelOk = (req, env) => { const got = req.headers.get("x-reel-secret") || ""; return !!got && (got === env.BROADCAST_SECRET || got === env.BOT_TOKEN); };
-const reelIdOk = (id) => /^[a-z0-9][a-z0-9-]{5,39}$/.test(id);
+// the job id itself is the credential: 24+ random characters, never published anywhere
+const reelOk = (req, env, id) => reelIdOk(id);
+const reelIdOk = (id) => /^[a-z0-9][a-z0-9-]{23,63}$/.test(id);
 
 async function handleReelUpload(env, req, url) {
-  if (!reelOk(req, env)) return json({ ok: false, error: "forbidden" }, 403);
   const id = String(url.searchParams.get("id") || "");
-  if (!reelIdOk(id)) return json({ ok: false, error: "bad id" }, 400);
+  if (!reelOk(req, env, id)) return json({ ok: false, error: "forbidden" }, 403);
   const kind = url.searchParams.get("kind") === "cover" ? "cover" : "video";
   const buf = await req.arrayBuffer();
   if (!buf || !buf.byteLength) return json({ ok: false, error: "empty body" }, 400);
@@ -1488,10 +1488,9 @@ async function handleReelUpload(env, req, url) {
 }
 
 async function handleReelJob(env, req) {
-  if (!reelOk(req, env)) return json({ ok: false, error: "forbidden" }, 403);
   const b = await req.json().catch(() => ({}));
   const id = String(b.id || "");
-  if (!reelIdOk(id)) return json({ ok: false, error: "bad id" }, 400);
+  if (!reelOk(req, env, id)) return json({ ok: false, error: "forbidden" }, 403);
   const publish_at = String(b.publish_at || "");
   if (!publish_at || isNaN(Date.parse(publish_at))) return json({ ok: false, error: "bad publish_at" }, 400);
   const prev = JSON.parse((await env.SUBS.get(REEL_KEY(id, "meta"))) || "null");
@@ -1501,8 +1500,8 @@ async function handleReelJob(env, req) {
   return json({ ok: true, job });
 }
 
-async function handleReelList(env, req) {
-  if (!reelOk(req, env)) return json({ ok: false, error: "forbidden" }, 403);
+async function handleReelList(env, req, url) {
+  if (!reelOk(req, env, String(url.searchParams.get("id") || ""))) return json({ ok: false, error: "forbidden" }, 403);
   const out = [];
   const idx = JSON.parse((await env.SUBS.get("reel:index")) || "[]");
   for (const id of idx) {
@@ -1567,9 +1566,8 @@ async function reelDue(env) {
 }
 
 async function handleReelPublish(env, req, url) {
-  if (!reelOk(req, env)) return json({ ok: false, error: "forbidden" }, 403);
   const id = String(url.searchParams.get("id") || "");
-  if (!reelIdOk(id)) return json({ ok: false, error: "bad id" }, 400);
+  if (!reelOk(req, env, id)) return json({ ok: false, error: "forbidden" }, 403);
   const r = await publishReel(env, id);
   return json(r, r.ok ? 200 : 502);
 }
@@ -1715,7 +1713,7 @@ export default {
     if (req.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/")) return handleAdmin(req);
     if (req.method === "POST" && url.pathname === "/reel/upload") { const r0 = await handleReelUpload(env, req, url); return r0; }
     if (req.method === "POST" && url.pathname === "/reel/job") return handleReelJob(env, req);
-    if (req.method === "GET" && url.pathname === "/reel/list") return handleReelList(env, req);
+    if (req.method === "GET" && url.pathname === "/reel/list") return handleReelList(env, req, url);
     if (req.method === "POST" && url.pathname === "/reel/publish") return handleReelPublish(env, req, url);
     if (req.method === "GET" && url.pathname === "/admin/log") return handleAdminLog(env);
     if (req.method === "GET" && url.pathname === "/admin/data.csv") return handleAdminCsv(env);

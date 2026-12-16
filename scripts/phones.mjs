@@ -211,7 +211,7 @@ function hubComparePage(cmps) {
   const opts = brands.map(b => `<optgroup label="${esc(brandLabel(b))}">${models.filter(m => m.brand === b).sort((x, y) => x.name_ar.localeCompare(y.name_ar, 'ar')).map(m => `<option value="${esc(m.slug)}">${esc(m.name_ar)}</option>`).join('')}</optgroup>`).join('');
   const tool = `<h2>قارن أي هاتفين بنفسك</h2>
 <p>اختار أي هاتفين من الدليل (${AR(models.length)} موديل) وشوف المواصفات والسعر جنب بعض على طول.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><select id="cpA" aria-label="الهاتف الأول" style="flex:1;min-width:200px;padding:11px 13px;border:1px solid #e5e7eb;border-radius:12px;font:inherit;background:#fff">${opts}</select><select id="cpB" aria-label="الهاتف التاني" style="flex:1;min-width:200px;padding:11px 13px;border:1px solid #e5e7eb;border-radius:12px;font:inherit;background:#fff">${opts}</select></div>
+<div class="cp-pick-row"><select id="cpA" class="cp-pick" aria-label="الهاتف الأول">${opts}</select><select id="cpB" class="cp-pick" aria-label="الهاتف التاني">${opts}</select></div>
 <div id="cpOut"></div>
 <script>
 var CP=${JSON.stringify(toolData)},PATHS=${JSON.stringify(pairPath)},LAB=${JSON.stringify(Object.fromEntries(SPEC_ROWS))};

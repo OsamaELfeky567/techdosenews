@@ -959,7 +959,23 @@ ${jsonLdBest(bs)}
   // The switch is server-rendered links so each country keeps its own title, canonical and hreflang.
   const SWITCH = `<nav class="eg-switch" aria-label="الدولة"><a href="/prices/">السعودية</a><a href="/prices/egypt/" aria-current="page">مصر</a></nav>`;
   const SWITCH_CSS = `<style>.eg-switch{display:flex;gap:8px;margin:0 0 18px}.eg-switch a{flex:1;text-align:center;padding:12px 10px;border:1px solid #e5e7eb;border-radius:12px;font-weight:800;text-decoration:none;color:#0f172a;background:#fff}.eg-switch a[aria-current=page]{background:#0ea5e9;border-color:#0ea5e9;color:#fff}</style>`;
-  const html = h + `<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:1000px;margin:0 auto">${SWITCH_CSS}${SWITCH}${body}</div></div></main>\n` + footPart;
+  // FAQ from the page's own rows: cheapest, dearest, count, currency, update date. Visible + FAQPage.
+  const egItems = items.filter(r => Number(r.price) > 0).sort((a, b) => a.price - b.price);
+  const cheap = egItems[0], dear = egItems[egItems.length - 1];
+  const egFaq = [
+    { q: 'إيه أرخص موبايل في مصر على الصفحة؟',
+      a: `أرخص موديل في الصفحة هو ${cheap ? cheap.name_ar : '—'} بسعر ${cheap ? AR(fmt(cheap.price)) : '—'} جنيه، والأسعار محدّثة ${arDate(data.as_of)}. الأرقام بتتجمّع من المتاجر الرسمية، والسعر النهائي عند الشراء ممكن يختلف لو فيه عرض أو مصاريف شحن. والجدول مرتب من الأرخص للأغلى، ومجمّع من المتاجر الرسمية ومتجر تجزئة كبير.` },
+    { q: 'إيه أغلى موديل في القائمة؟',
+      a: `${dear ? dear.name_ar : '—'} هو أعلى سعر في الصفحة: ${dear ? AR(fmt(dear.price)) : '—'} جنيه. الصفحة فيها ${AR(fmt(egItems.length))} سعر لموديلات مختلفة، ومفيش سعر من غير مصدر، والموديل اللي مالوش سعر حقيقي من متجر مش بيتعرض. وتقدر تدوّر بالموديل أو الماركة من خانة البحث، وتشوف تاريخ آخر تحديث لكل سعر.` },
+    { q: 'الأسعار دي بتتحدّث إمتى؟',
+      a: `الصفحة بتتحدّث يوميًا؛ آخر تحديث ${arDate(data.as_of)}. السعر اللي بيتحرك أكتر من ٣٠٪ في يوم واحد بيتمسك عند الرقم القديم لحد ما يتأكد من المصدر، وبيتسجل في تنبيهات الأسعار بدل ما يتنشر. ولو المصادر كلها فشلت في يوم، الصفحة بتفضل على آخر أرقام مؤكدة بدل ما تنشر صفر.` },
+    { q: 'الأسعار بالجنيه ولا بالريال؟',
+      a: `الصفحة دي بالجنيه المصري. أسعار السعودية بالريال على /prices/ بنفس الطريقة ومحدّثة يوميًا كذلك، وتقدر تتنقل بين الصفحتين من زرار الدولة اللي فوق الجدول، وكل صفحة بتعرض تاريخ آخر تحديث ليها وعملتها. ولو بتقارن بين موديلين، صفحة المقارنات بتوضح الفرق في المواصفات والسعر جنب بعض.` },
+  ];
+  const egFaqHtml = `<section class="eg-faq" style="margin:26px 0;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;background:#fff"><h2 style="margin-top:0;font-size:1.15rem">أسئلة سريعة عن الأسعار</h2>${egFaq.map(x => `<div style="margin:14px 0"><h3 style="font-size:1rem;margin:0 0 6px">${esc(x.q)}</h3><p style="margin:0;color:#475569;line-height:1.9">${esc(x.a)}</p></div>`).join('')}</section>`;
+  const egFaqLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: egFaq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) })}</script>`;
+  h = h.replace('</head>', egFaqLd + '</head>');
+  const html = h + `<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:1000px;margin:0 auto">${SWITCH_CSS}${SWITCH}${body}${egFaqHtml}</div></div></main>\n` + footPart;
   fs.mkdirSync('prices/egypt', { recursive: true });
   fs.writeFileSync('prices/egypt/index.html', html);
   return { html, items: items.length };

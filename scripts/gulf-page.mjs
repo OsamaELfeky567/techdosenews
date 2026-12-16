@@ -148,6 +148,23 @@ const jsonLd = `<script type="application/ld+json">${JSON.stringify({
   })),
 })}</script>`;
 
+// FAQ built only from numbers already on this page: cheapest, dearest, count, currency, update date.
+// Visible block + FAQPage schema (owner audit via main, 16 Dec 2026).
+const cheap = items[0], dear = items[items.length - 1];
+const ARn = n => AR(fmt(n));
+const faq = [
+  { q: 'إيه أرخص موبايل في السعودية على الصفحة؟',
+    a: `أرخص موديل في الصفحة هو ${cheap ? cheap.name : '—'} بسعر ${cheap ? ARn(cheap.price) : '—'} ريال، والأسعار محدّثة ${arDate(asOf)}. الأرقام مجمّعة من كتالوجات المتاجر الرسمية، والسعر النهائي وقت الشراء ممكن يختلف لو فيه عرض أو رسوم شحن، فالتأكيد يكون من المتجر نفسه. والجدول مرتب من الأرخص للأغلى، فتقدر تشوف الفئة السعرية اللي تناسبك على طول.` },
+  { q: 'إيه أغلى موديل في القائمة؟',
+    a: `${dear ? dear.name : '—'} هو أعلى سعر في الصفحة: ${dear ? ARn(dear.price) : '—'} ريال. الصفحة فيها ${ARn(items.length)} موديل من ${AR(brands.length)} ماركة، والوسيط ${ARn(median)} ريال، فتقدر تعرف موقع أي موديل من السوق قبل ما تقارن. وتقدر تدوّر باسم الموديل أو الماركة من خانة البحث، وتفلتر بماركة واحدة من الشرائط فوق الجدول.` },
+  { q: 'الأسعار دي بتتحدّث إمتى؟',
+    a: `الصفحة بتتحدّث يوميًا؛ آخر تحديث ${arDate(asOf)}. كل موديل معاه تاريخ آخر تحديث لسعره، ومفيش سعر من غير مصدر، والموديل اللي مالوش سعر حقيقي من متجر مش بيتعرض في الجدول أصلاً، بدل ما يظهر برقم تقديري يضلّلك، والتحديث اليومي بيحصل في نفس الميعاد تقريباً كل يوم.` },
+  { q: 'الأسعار بالريال ولا بالجنيه؟',
+    a: `الصفحة دي بالريال السعودي. لو بتدور على أسعار مصر بالجنيه المصري، فيه صفحة منفصلة على /prices/egypt/ بنفس الطريقة ومحدّثة يوميًا كذلك، وتقدر تتنقل بينهم من زرار الدولة اللي فوق الجدول، وكل صفحة ليها عنوانها وعملتها وتاريخ تحديثها. ولو محتاج مقارنة بين موديلين، صفحة المقارنات بتوضح الفرق في المواصفات والسعر.` },
+];
+const faqHtml = `<section class="gp-faq" style="margin-top:26px;border:1px solid #e5e7eb;border-radius:14px;padding:16px 18px;background:#fff"><h2 style="margin-top:0;font-size:1.15rem">أسئلة سريعة عن الأسعار</h2>${faq.map(x => `<div style="margin:14px 0"><h3 style="font-size:1rem;margin:0 0 6px">${esc(x.q)}</h3><p style="margin:0;color:#475569;line-height:1.9">${esc(x.a)}</p></div>`).join('')}</section>`;
+const faqLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) })}</script>`;
+
 const title = `أسعار الموبايلات في السعودية ${new Date(asOf).getFullYear()} — بالريال ومحدّثة يوميًا | TD بالعربي`;
 const desc = `أسعار ${AR(items.length)} موديل موبايل في السعودية بالريال، محدّثة ${arDate(asOf)}: ${brands.slice(0, 5).map(brandLabel).join('، ')}، مع تاريخ آخر تحديث لكل سعر.`;
 
@@ -161,7 +178,8 @@ function page(canonical) {
     .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${canonical}">\n<link rel="alternate" hreflang="ar-SA" href="${SA}">\n<link rel="alternate" hreflang="ar-EG" href="${EG}">\n<link rel="alternate" hreflang="x-default" href="${SA}">`)
     .replace(/<meta property="og:title"[^>]*><meta property="og:url"[^>]*>/, `<meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${canonical}">`);
   if (!h.includes('>أسعار الموبايلات</a>')) h = h.replace('<a href="/free-tools/">أدوات</a>', '<a href="/prices/">أسعار الموبايلات</a> <a href="/free-tools/">أدوات</a>');
-  return h + `<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:1000px;margin:0 auto">${body}\n${jsonLd}</div></div></main>\n` + foot;
+  h = h.replace('</head>', faqLd + '</head>');
+  return h + `<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:1000px;margin:0 auto">${body}\n${faqHtml}\n${jsonLd}</div></div></main>\n` + foot;
 }
 
 if (process.argv.includes('--check')) {

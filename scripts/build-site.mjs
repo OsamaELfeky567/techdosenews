@@ -755,6 +755,11 @@ function guidePage(g) {
   const items = matched.slice(0, 40);
   const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
   const secs = (g.sections || []).map(x => `<h2>${esc(x.h2)}</h2>${x.html || ''}`).join('');
+  // FAQ on every guide: questions and answers written from the guide's own sections, 40-60 words each,
+  // visible on the page and mirrored in FAQPage schema (owner audit, 16 Dec 2026)
+  const gfaq = (Array.isArray(g.faq) ? g.faq : []).filter(x => x && x.q && x.a);
+  const faqBlock = gfaq.length ? `<section class="td-faq" style="margin:28px 0;border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:var(--surface)"><h2 style="margin-top:0">أسئلة سريعة</h2>${gfaq.map(x => `<div style="margin:14px 0"><h3 style="font-size:1rem;margin:0 0 6px">${esc(x.q)}</h3><p style="margin:0;color:var(--text-2);line-height:1.9">${esc(x.a)}</p></div>`).join('')}</section>` : '';
+  const faqLd = gfaq.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: gfaq.map(x => ({ '@type': 'Question', name: String(x.q).trim(), acceptedAnswer: { '@type': 'Answer', text: String(x.a).trim() } })) } : null;
   const modified = isoClean(items[0]?.date || new Date());
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: g.h1, description: g.description, url: u, inLanguage: 'ar', dateModified: modified, isPartOf: { '@type': 'WebSite', name: site.site_name, url: BASE }, publisher: { '@type': 'Organization', name: site.site_name, url: BASE, logo: { '@type': 'ImageObject', url: site.logo_url }, sameAs: SOCIAL_URLS } };
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -776,13 +781,14 @@ ${HEAD_COMMON}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(g.h1)}"><meta name="twitter:description" content="${esc(g.description)}">
 <script type="application/ld+json">${jsonLd(ld)}</script>
 <script type="application/ld+json">${jsonLd(crumbs)}</script>
+${faqLd ? `<script type="application/ld+json">${jsonLd(faqLd)}</script>` : ''}
 </head>
 <body>
 ${HEADER}
 <main class="sb-article-main"><div class="sb-container" style="display:block"><article class="sb-article" style="max-width:860px;margin:0 auto">
 <nav aria-label="مسار التنقل" style="font-size:.85rem;color:var(--muted);margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/guides/">أدلة</a></nav>
 <h1>${esc(g.h1)}</h1>
-<div class="sb-article-body">${g.intro || ''}${secs}</div>
+<div class="sb-article-body">${g.intro || ''}${secs}${faqBlock}</div>
 <h2 id="latest">أحدث ما نشرناه</h2>
 <ul class="hub-list">${list}</ul>
 <div class="td-tg"><strong>تابعنا على تيليجرام</strong><br>أهم الأخبار في دقيقة كل يوم<br><a href="https://t.me/TDArabi_News" target="_blank" rel="noopener">تيليجرام TD بالعربي</a></div>

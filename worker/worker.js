@@ -1356,7 +1356,7 @@ async function collectStats(env) {
   // YouTube subscribers: the channel page is public, so no OAuth secret is needed in the worker.
   try {
     const ytHtml = await gt("https://www.youtube.com/channel/UCOvbtKmi6YOa1bHOCdXRIIA?hl=en&gl=US");
-    const mm = ytHtml.match(/"subscriberCountText":\{"accessibility":\{"accessibilityData":\{"label":"([^"]+)"/) || ytHtml.match(/"subscriberCountText":\{"simpleText":"([^"]+)"/);
+    const mm = ytHtml.match(/([\d.,]+[KMB]?)\s+subscribers/i);
     const n = mm ? parseCount(mm[1]) : null;
     out.youtube = { subscribers: n, source: "channel page", at: out.updated };
   } catch (e) { out.youtube = { subscribers: null, error: "yt read failed" }; }
@@ -1454,7 +1454,7 @@ async function readLog(env) {
 
 async function handleAdminLog(env) {
   let rows = await readLog(env);
-  if (!rows.length) { try { await collectStats(env); rows = await readLog(env); } catch (e) {} }
+  if (!rows.length || (rows.length === 1 && rows[0].yt === null)) { try { await collectStats(env); rows = await readLog(env); } catch (e) {} }
   return new Response(JSON.stringify(rows), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
 }
 

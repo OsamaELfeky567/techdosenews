@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T07:11:37.166Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-16T06:43:16.594Z",
     "status": "ai_failed",
     "title": "",
@@ -679,14 +692,5 @@
       "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2874"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-13T18:57:07.196Z",
-    "status": "published",
-    "title": "جوجل تتيح إنشاء مهارات Gemini في Chrome بالمحادثة وتفعيلها تلقائيا",
-    "errors": [
-      "feed coindesk: HTTP 429"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

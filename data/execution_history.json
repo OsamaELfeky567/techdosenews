@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T21:17:04.796Z",
+    "status": "published",
+    "title": "استراتيجية استديو سي دي بروجكت ريد لتطوير لعبة ذا ويتشر الرابعة",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (516w)",
+      "structure: 1 heading(s) with no text under them; 2 duplicated paragraph(s)",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-16T20:43:49.230Z",
     "status": "published",
     "title": "انتهاء الشراكة بين جنرال موتورز وهيونداي في مجال السيارات الكهربائية",
@@ -716,16 +729,6 @@
     "title": "تفاصيل إطلاق أبل لهواتف جديدة وحواسيب محمولة في موعد مبكر",
     "errors": [
       "feed coindesk: HTTP 429"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T15:43:08.512Z",
-    "status": "published",
-    "title": "ريلمي تطلق شعارها الجديد Own Your Game وتوجه تركيزها نحو الألعاب المحمولة",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (591w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

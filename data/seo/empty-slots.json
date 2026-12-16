@@ -1,5 +1,69 @@
 [
   {
+    "at": "2026-12-16T16:15:12.583Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 258,
+    "tried": 9,
+    "rejected": [
+      {
+        "title": "1Root-S26 roots the Galaxy S26 Ultra without unlocking the bootloader",
+        "source": "Android Authority",
+        "reason": "thin after unverified numbers dropped (471w)"
+      },
+      {
+        "title": "Where to Buy a PS5 Before Christmas",
+        "source": "IGN",
+        "reason": "thin after unverified numbers dropped (557w)"
+      },
+      {
+        "title": "شاومي تكشف تفاصيل REDMI Pad 3: شاشة 11 بوصة 2.5K وبطارية تدوم حتى 13 ساعة للفيديو",
+        "source": "التقنية بلا حدود",
+        "reason": "thin after unverified numbers dropped (597w)"
+      },
+      {
+        "title": "سلسلة REDMI Note 18 تصل الصين قريباً مع بطارية ضخمة وكاميرا 50MP",
+        "source": "التقنية بلا حدود",
+        "reason": "structure 1 heading(s) with no text under them"
+      },
+      {
+        "title": "رصد نسخة SU7L من شاومي مع قاعدة عجلات أطول",
+        "source": "التقنية بلا حدود",
+        "reason": "structure 1 empty <li>"
+      },
+      {
+        "title": "هاتف iPhone Duo يتاح للاستلام الفوري في مدن عدة",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (370w)"
+      },
+      {
+        "title": "Sapphire تلمّح لارتفاع جديد في أسعار كروت Radeon الرسومية",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (536w)"
+      },
+      {
+        "title": "جوجل تطلق Lyria 4 لتعديل جزء من الأغنية دون إعادة توليدها",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (578w)"
+      },
+      {
+        "title": "تحديث iOS 27.3 يعيد ثغرة تسريب عنوان IP رغم تفعيل Private Relay",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (610w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (471w)",
+      "thin after dropping unverified numbers (557w)",
+      "thin after dropping unverified numbers (597w)",
+      "structure: 1 heading(s) with no text under them",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "structure: 1 empty <li>",
+      "thin after dropping unverified numbers (370w)"
+    ]
+  },
+  {
     "at": "2026-12-16T07:29:09.027Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

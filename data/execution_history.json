@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T16:15:12.583Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (471w)",
+      "thin after dropping unverified numbers (557w)",
+      "thin after dropping unverified numbers (597w)",
+      "structure: 1 heading(s) with no text under them"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-16T15:24:41.771Z",
     "status": "published",
     "title": "اتفاق أمريكي صيني للتعاون في مجال أشباه الموصلات بعد قمة العشرين",
@@ -704,19 +717,6 @@
     "title": "تسريبات جديدة تكشف تحسينات شاشة الخصوصية في هاتف جالكسي إس 27 ألترا",
     "errors": [
       "feed coindesk: HTTP 429"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T10:43:11.650Z",
-    "status": "published",
-    "title": "مايكروسوفت تعلق على حظر لاعبي إكس بوكس بسبب إنجاز في لعبة",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: fetch failed",
-      "thin after dropping unverified numbers (641w)",
-      "thin after dropping unverified numbers (649w)",
-      "thin after dropping unverified numbers (642w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

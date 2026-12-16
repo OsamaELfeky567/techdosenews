@@ -305,7 +305,16 @@
       "2027"
     ],
     "path": "/news/uk-pm-warns-of-ai-risks-chqcgu/",
-    "layout_variant": 2
+    "layout_variant": 2,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797430563827-chqcgu.mp3",
+      "dur": 319.5,
+      "size": 1917596,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-16T16:35:50.490Z"
+    }
   },
   {
     "id": "art-1797428354324-vqvy4c",

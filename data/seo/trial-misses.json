@@ -1,5 +1,31 @@
 [
   {
+    "at": "2026-12-16T16:15:12.583Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "Android Authority",
+      "IGN",
+      "التقنية بلا حدود",
+      "التقنية بلا حدود",
+      "التقنية بلا حدود",
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "عرب هاردوير"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (471w)",
+      "thin after dropping unverified numbers (557w)",
+      "thin after dropping unverified numbers (597w)",
+      "structure: 1 heading(s) with no text under them",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "structure: 1 empty <li>",
+      "thin after dropping unverified numbers (370w)"
+    ]
+  },
+  {
     "at": "2026-12-16T07:29:09.027Z",
     "status": "ai_failed",
     "words_tried": [],

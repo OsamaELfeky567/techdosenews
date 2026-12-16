@@ -74,7 +74,20 @@ async function main() {
     });
     const j = await r.json();
     if (!r.ok) die('publish failed: ' + JSON.stringify(j).slice(0, 300));
-    console.log(JSON.stringify({ published: PUBLISH, privacy: j.status?.privacyStatus }));
+    // A 200 from the publish call is not proof: on 16 Dec 2026 the step "succeeded" and the video
+    // was still Private. Read the status back and fail unless YouTube really reports public.
+    const chk = await fetch('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + encodeURIComponent(PUBLISH), { headers: auth });
+    const cj = await chk.json().catch(() => ({}));
+    const item = (cj.items || [])[0];
+    if (!chk.ok || !item) die('publish verification failed: ' + JSON.stringify(cj).slice(0, 300));
+    const got = item.status && item.status.privacyStatus;
+    if (got !== 'public') die('publish did not take: YouTube reports privacyStatus=' + got + ' for ' + PUBLISH);
+    // record the public state in the ledger, so a later run can prove the video went out
+    const led = readLedger();
+    const key = KEY || (Object.keys(led).find(k => led[k] && led[k].video_id === PUBLISH)) || PUBLISH;
+    led[key] = { ...(led[key] || {}), video_id: PUBLISH, published_at: new Date().toISOString(), privacy: got };
+    writeLedger(led);
+    console.log(JSON.stringify({ published: PUBLISH, privacy: got, verified: true, ledger_key: key, ledger: LEDGER }));
     return;
   }
 

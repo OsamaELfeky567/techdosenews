@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T12:43:08.754Z",
+    "status": "published",
+    "title": "هجوم سيبراني يستهدف وكلاء البرمجة لسرقة بيانات المطورين",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (632w)",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "thin after dropping unverified numbers (473w)",
+      "thin after dropping unverified numbers (446w)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-16T11:57:11.814Z",
     "status": "published",
     "title": "تقرير تقني حديث يكشف توسع استخدام وكلاء الذكاء الاصطناعي في بيئات العمل",
@@ -697,16 +710,6 @@
     "errors": [
       "feed coindesk: HTTP 429",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T06:57:10.261Z",
-    "status": "published",
-    "title": "رئيس وزراء أستراليا يؤكد ضرورة بقاء الذكاء الاصطناعي تحت السيطرة البشرية",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (605w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

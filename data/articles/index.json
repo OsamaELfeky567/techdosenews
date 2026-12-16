@@ -3698,7 +3698,15 @@
       "1000"
     ],
     "path": "/news/meta-outage-facebook-instagram-messenger-down-hliwwa/",
-    "audio": null,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797228942689-hliwwa.mp3",
+      "dur": 10.97,
+      "size": 66044,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-16T08:17:00.000Z"
+    },
     "layout_variant": 0
   },
   {

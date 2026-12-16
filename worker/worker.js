@@ -1353,18 +1353,30 @@ async function collectStats(env) {
   out.telegram = tgm?.ok ? { members: tgm.result } : {};
   out.gsc = gsc || {}; if (base) out.baseline = base;
   out.referrers = await collectRefs(env);
-  // YouTube subscribers: the channel page is public, so no OAuth secret is needed in the worker.
+  // YouTube: TWO channels, never one "YouTube" number (owner via main, 16 Dec 2026). This used to
+  // scrape UCOvbtKmi6YOa1bHOCdXRIIA, which is أخوكم stickman, and label it YouTube - so the TD site's
+  // daily log carried the Stickman subscriber count. data/youtube-stats.json is written by generate.yml
+  // from the API and names each channel by handle; the worker only reads it.
   try {
-    const ytHtml = await gt("https://www.youtube.com/channel/UCOvbtKmi6YOa1bHOCdXRIIA?hl=en&gl=US");
-    const mm = ytHtml.match(/([\d.,]+[KMB]?)\s+subscribers/i);
-    const n = mm ? parseCount(mm[1]) : null;
-    out.youtube = { subscribers: n, source: "channel page", at: out.updated };
-  } catch (e) { out.youtube = { subscribers: null, error: "yt read failed" }; }
+    const ys = await gj(RAWREPO + "data/youtube-stats.json?t=" + now);
+    const ch = (ys && ys.channels) || {};
+    const pick = (k, fb2) => {
+      const c = ch[k] || {};
+      return { channel_id: c.id || fb2.id, handle: c.handle || fb2.handle, label: c.label || fb2.label,
+        subscribers: typeof c.subscribers === "number" ? c.subscribers : null,
+        views: typeof c.views === "number" ? c.views : null, videos: typeof c.videos === "number" ? c.videos : null };
+    };
+    const ageH2 = ys && ys.updated ? (now - new Date(ys.updated).getTime()) / 36e5 : null;
+    out.youtube = { td: pick("td", YT_TD), stickman: pick("stickman", YT_STICKMAN), as_of: (ys && ys.updated) || null,
+      stale: ageH2 === null || ageH2 > 12, source: "YouTube API via data/youtube-stats.json" };
+  } catch (e) {
+    out.youtube = { td: { ...YT_TD, subscribers: null }, stickman: { ...YT_STICKMAN, subscribers: null }, error: "yt stats read failed" };
+  }
   // One KV write per Cairo day keeps the 7-day change possible without burning the write quota.
   try {
     const snapKey = "followers:snap";
     let snap = JSON.parse((await env.SUBS.get(snapKey)) || "{}");
-    const cur = { fb: fb.followers ?? null, ig: out.instagram?.followers ?? null, tg: out.telegram?.members ?? null, yt: out.youtube?.subscribers ?? null };
+    const cur = { fb: fb.followers ?? null, ig: out.instagram?.followers ?? null, tg: out.telegram?.members ?? null, yt_td: out.youtube?.td?.subscribers ?? null, yt_stickman: out.youtube?.stickman?.subscribers ?? null };
     if (!snap[tdy]) {
       snap[tdy] = cur;
       snap = Object.fromEntries(Object.keys(snap).sort().slice(-60).map((k) => [k, snap[k]]));
@@ -1373,7 +1385,7 @@ async function collectStats(env) {
     const days = Object.keys(snap).sort().filter((k) => k <= tdy);
     const base = days.length > 7 ? days[days.length - 8] : null;
     const d = (a, b) => (typeof a === "number" && typeof b === "number" ? a - b : null);
-    out.followers_7d = { since: base, fb: base ? d(cur.fb, snap[base].fb) : null, ig: base ? d(cur.ig, snap[base].ig) : null, tg: base ? d(cur.tg, snap[base].tg) : null, yt: base ? d(cur.yt, snap[base].yt) : null };
+    out.followers_7d = { since: base, fb: base ? d(cur.fb, snap[base].fb) : null, ig: base ? d(cur.ig, snap[base].ig) : null, tg: base ? d(cur.tg, snap[base].tg) : null, yt_td: base ? d(cur.yt_td, snap[base].yt_td) : null, yt_stickman: base ? d(cur.yt_stickman, snap[base].yt_stickman) : null };
     out.followers_now = cur;
   } catch (e) { out.followers_7d = null; }
   // Daily data log: one row per Cairo day, the owner's reviewable table. Written only when a
@@ -1382,10 +1394,11 @@ async function collectStats(env) {
     let log = JSON.parse((await env.SUBS.get("log:daily")) || "[]");
     const row = { date: tdy, pv: out.traffic?.today?.pv ?? null, sessions: out.traffic?.today?.sessions ?? null, visitors: out.traffic?.today?.visitors_sum ?? null,
       articles_today: perDay[tdy] || 0, articles_24h: out.site.last_24h ?? null,
-      fb: fb.followers ?? null, ig: out.instagram?.followers ?? null, tg: out.telegram?.members ?? null, yt: out.youtube?.subscribers ?? null, tt: null, x: null,
+      fb: fb.followers ?? null, ig: out.instagram?.followers ?? null, tg: out.telegram?.members ?? null,
+      yt_td: out.youtube?.td?.subscribers ?? null, yt_stickman: out.youtube?.stickman?.subscribers ?? null, tt: null, x: null,
       at: out.updated };
     const i = log.findIndex((r) => r.date === tdy);
-    const same = i >= 0 && ["pv", "sessions", "visitors", "articles_today", "articles_24h", "fb", "ig", "tg", "yt"].every((k) => (log[i][k] ?? null) === (row[k] ?? null));
+    const same = i >= 0 && ["pv", "sessions", "visitors", "articles_today", "articles_24h", "fb", "ig", "tg", "yt_td", "yt_stickman"].every((k) => (log[i][k] ?? null) === (row[k] ?? null));
     // at most one refresh an hour, and always when an article count moved: keeps the log cheap
     const fresh = i < 0 || Date.now() - Date.parse(log[i].at || 0) > 55 * 60e3;
     const moved = i >= 0 && (log[i].articles_today !== row.articles_today || log[i].articles_24h !== row.articles_24h);
@@ -1590,7 +1603,10 @@ async function reelIndexAdd(env, id) {
 
 // Public, read-only dashboard for the owner. Renders the same numbers /stats already serves,
 // so it needs no extra fetch of its own and cannot break the admin panel on the site.
-const LOG_COLS = [["date", "التاريخ"], ["pv", "مشاهدات"], ["sessions", "جلسات"], ["visitors", "زوار"], ["articles_today", "مقالات النهاردة"], ["articles_24h", "مقالات ٢٤ ساعة"], ["fb", "فيسبوك"], ["ig", "إنستجرام"], ["tg", "تليجرام"], ["yt", "يوتيوب"], ["tt", "تيك توك"], ["x", "X"], ["at", "وقت التسجيل"]];
+// the two channels this account runs, so nothing has to guess which "YouTube" a number belongs to
+const YT_TD = { id: "UCCwdA7MxZ_O1vhlrem2j6zA", handle: "@tdarabi", label: "TD بالعربي" };
+const YT_STICKMAN = { id: "UCOvbtKmi6YOa1bHOCdXRIIA", handle: "@MuslimStickmanAR", label: "أخوكم stickman" };
+const LOG_COLS = [["date", "التاريخ"], ["pv", "مشاهدات"], ["sessions", "جلسات"], ["visitors", "زوار"], ["articles_today", "مقالات النهاردة"], ["articles_24h", "مقالات ٢٤ ساعة"], ["fb", "فيسبوك"], ["ig", "إنستجرام"], ["tg", "تليجرام"], ["yt_td", "يوتيوب TD (@tdarabi)"], ["yt_stickman", "يوتيوب Stickman (@MuslimStickmanAR)"], ["tt", "تيك توك"], ["x", "X"], ["at", "وقت التسجيل"]];
 
 async function readLog(env) {
   try { const v = JSON.parse((await env.SUBS.get("log:daily")) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
@@ -1598,7 +1614,7 @@ async function readLog(env) {
 
 async function handleAdminLog(env) {
   let rows = await readLog(env);
-  if (!rows.length || (rows.length === 1 && rows[0].yt === null)) { try { await collectStats(env); rows = await readLog(env); } catch (e) {} }
+  if (!rows.length || (rows.length === 1 && rows[0].yt_td === null && rows[0].yt_stickman === null)) { try { await collectStats(env); rows = await readLog(env); } catch (e) {} }
   return new Response(JSON.stringify(rows), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
 }
 
@@ -1691,7 +1707,7 @@ th{color:var(--mut);font-weight:600;font-size:11px;background:#1b222a}
 <div class="scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
 <div class="err" id="err"></div>
 <script>
-var COLS=[["date","التاريخ"],["pv","مشاهدات"],["sessions","جلسات"],["visitors","زوار"],["articles_today","مقالات النهاردة"],["articles_24h","مقالات ٢٤ ساعة"],["fb","فيسبوك"],["ig","إنستجرام"],["tg","تليجرام"],["yt","يوتيوب"],["tt","تيك توك"],["x","X"],["at","وقت التسجيل"]];
+var COLS=[["date","التاريخ"],["pv","مشاهدات"],["sessions","جلسات"],["visitors","زوار"],["articles_today","مقالات النهاردة"],["articles_24h","مقالات ٢٤ ساعة"],["fb","فيسبوك"],["ig","إنستجرام"],["tg","تليجرام"],["yt_td","يوتيوب TD"],["yt_stickman","يوتيوب Stickman"],["tt","تيك توك"],["x","X"],["at","وقت التسجيل"]];
 var f=function(n){return (n===null||n===undefined||n==='')?'—':Number(n).toLocaleString('en-US')};
 fetch('/admin/log',{cache:'no-store'}).then(function(r){return r.json()}).then(function(rows){
   var thead=document.querySelector('#tbl thead'), tbody=document.querySelector('#tbl tbody');
@@ -1710,7 +1726,7 @@ fetch('/admin/log',{cache:'no-store'}).then(function(r){return r.json()}).then(f
   if(!dEl.value&&today.date)dEl.value=today.date;
   dEl.onchange=syncDay;syncDay();
   var base=rows.length>7?rows[rows.length-8]:rows[0];
-  var keys=[['فيسبوك','fb'],['إنستجرام','ig'],['تليجرام','tg'],['يوتيوب','yt']];
+  var keys=[['فيسبوك','fb'],['إنستجرام','ig'],['تليجرام','tg'],['يوتيوب TD','yt_td'],['يوتيوب Stickman','yt_stickman']];
   document.getElementById('chg').innerHTML=rows.length<2?'لسه محتاج صفين على الأقل — بيبدأ من أول صف مسجّل':
     keys.map(function(k){var a=today[k[1]],b=base[k[1]];var d=(typeof a==='number'&&typeof b==='number')?(a-b):null;
       var cls=d>0?'up':(d<0?'dn':'zero');return '<span style="margin-inline-end:12px">'+k[0]+': <span class="'+cls+'">'+(d===null?'—':(d>0?'+':'')+d)+'</span></span>'}).join('')+' <span class="zero">(من '+(base.date||'—')+')</span>';

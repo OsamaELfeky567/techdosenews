@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T19:15:21.947Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (644w)",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+      "thin after dropping unverified numbers (521w)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-16T18:29:14.245Z",
     "status": "published",
     "title": "جوجل تتيح للمدارس تعطيل ميزات الذكاء الاصطناعي في البحث بعد تسوية قانونية بقيمة مليار دولار",
@@ -715,18 +728,5 @@
       "thin after dropping unverified numbers (399w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-14T13:43:10.768Z",
-    "status": "published",
-    "title": "توقعات بحدوث ازدحام مروري عند محطات شحن السيارات الكهربائية",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (517w)",
-      "thin after dropping unverified numbers (613w)",
-      "thin after dropping unverified numbers (629w)",
-      "thin after dropping unverified numbers (604w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -1,5 +1,59 @@
 [
   {
+    "at": "2026-12-16T19:15:21.947Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 276,
+    "tried": 8,
+    "rejected": [
+      {
+        "title": "1Root-S26 roots the Galaxy S26 Ultra without unlocking the bootloader",
+        "source": "Android Authority",
+        "reason": "thin after unverified numbers dropped (644w)"
+      },
+      {
+        "title": "أنثروبيك توقف عملية روسية استغلت Claude في تجنيد أجانب بوعود كاذبة",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (521w)"
+      },
+      {
+        "title": "Where to Buy a PS5 Before Christmas",
+        "source": "IGN",
+        "reason": "thin after unverified numbers dropped (440w)"
+      },
+      {
+        "title": "TSMC تختار تكساس لبناء مجمع رقائق جديد بـ 22.6 مليار دولار",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (390w)"
+      },
+      {
+        "title": "هاتف iPhone Duo يتاح للاستلام الفوري في مدن عدة",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (555w)"
+      },
+      {
+        "title": "NVIDIA تطلق Nemotron 3.5 Decision مفتوح الأوزان لوكلاء الذكاء الاصطناعي",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (647w)"
+      },
+      {
+        "title": "تحديث iOS 27.3 يعيد ثغرة تسريب عنوان IP رغم تفعيل Private Relay",
+        "source": "عرب هاردوير",
+        "reason": "thin body 232w"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (644w)",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more informat",
+      "thin after dropping unverified numbers (521w)",
+      "thin after dropping unverified numbers (440w)",
+      "thin after dropping unverified numbers (390w)",
+      "thin after dropping unverified numbers (555w)"
+    ]
+  },
+  {
     "at": "2026-12-16T17:43:11.023Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

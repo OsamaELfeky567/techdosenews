@@ -1,5 +1,32 @@
 [
   {
+    "at": "2026-12-16T19:15:21.947Z",
+    "status": "ai_failed",
+    "words_tried": [
+      232
+    ],
+    "sources_tried": [
+      "Android Authority",
+      "عرب هاردوير",
+      "IGN",
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "AIT News"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (644w)",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more informat",
+      "thin after dropping unverified numbers (521w)",
+      "thin after dropping unverified numbers (440w)",
+      "thin after dropping unverified numbers (390w)",
+      "thin after dropping unverified numbers (555w)"
+    ]
+  },
+  {
     "at": "2026-12-16T17:43:11.023Z",
     "status": "ai_failed",
     "words_tried": [

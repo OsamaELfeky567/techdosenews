@@ -1,0 +1,93 @@
+{
+ "_doc": "One block per project for the /admin panel. Any owning agent writes only its own project here; the panel renders whatever it finds and never hardcodes a source. TD's block is built live by the worker, so this file carries the other projects. Leave a value null when the source is not connected yet - the panel shows a dash, never a zero. daily: [{date, metrics:{key:value}}] with the same metric keys as the platforms, and daily_cols to name the CSV columns.",
+ "updated": "2026-12-16T21:00:00Z",
+ "projects": [
+  {
+   "key": "stickman",
+   "title": "ستيكمان",
+   "subtitle": "أخوكم stickman",
+   "order": 20,
+   "platforms": [
+    {
+     "key": "yt_stickman",
+     "name": "يوتيوب",
+     "handle": "@MuslimStickmanAR",
+     "metrics": [
+      { "key": "subscribers", "label": "مشتركين", "value": null },
+      { "key": "watch_hours", "label": "ساعات مشاهدة", "value": null },
+      { "key": "shorts_views", "label": "مشاهدات شورتس", "value": null },
+      { "key": "scheduled", "label": "مجدول", "value": null }
+     ],
+     "note": "المشتركين والمشاهدات والفيديوهات من الـAPI. ساعات المشاهدة والشورتس والمجدول محتاجين YouTube Analytics بصلاحية صاحب القناة - مش متاحة للووركر"
+    },
+    {
+     "key": "fb_stickman",
+     "name": "فيسبوك",
+     "handle": "أخوكم stickman",
+     "metrics": [ { "key": "followers", "label": "متابعين", "value": null } ],
+     "note": "بيتكتب من الوكيل المسؤول عن ستيكمان"
+    },
+    {
+     "key": "ig_stickman",
+     "name": "إنستجرام",
+     "handle": "selimtv2023",
+     "metrics": [ { "key": "followers", "label": "متابعين", "value": null } ],
+     "note": "بيتكتب من الوكيل المسؤول عن ستيكمان"
+    }
+   ],
+   "daily_cols": [ [ "yt_stickman_subscribers", "مشتركين يوتيوب" ], [ "fb_stickman_followers", "فيسبوك" ], [ "ig_stickman_followers", "إنستجرام" ] ],
+   "daily": []
+  },
+  {
+   "key": "templatenest",
+   "title": "تمبلت نيست",
+   "subtitle": "TemplateNest",
+   "order": 30,
+   "platforms": [
+    {
+     "key": "gumroad",
+     "name": "Gumroad",
+     "handle": "elfeky3",
+     "metrics": [
+      { "key": "sales", "label": "مبيعات", "value": null },
+      { "key": "revenue_usd", "label": "إيراد $", "value": null },
+      { "key": "visits", "label": "زيارات", "value": null }
+     ],
+     "note": "محتاج ربط حساب Gumroad"
+    },
+    {
+     "key": "payhip",
+     "name": "Payhip",
+     "handle": "TemplateNestShopp",
+     "metrics": [
+      { "key": "sales", "label": "مبيعات", "value": null },
+      { "key": "visits", "label": "زيارات", "value": null }
+     ],
+     "note": "محتاج ربط حساب Payhip"
+    },
+    {
+     "key": "pinterest",
+     "name": "Pinterest",
+     "handle": "templateneststore",
+     "metrics": [
+      { "key": "followers", "label": "متابعين", "value": null },
+      { "key": "views", "label": "مشاهدات", "value": null }
+     ],
+     "note": "محتاج ربط حساب Pinterest"
+    },
+    {
+     "key": "medium",
+     "name": "Medium",
+     "handle": "@templatenest",
+     "metrics": [
+      { "key": "followers", "label": "متابعين", "value": null },
+      { "key": "views", "label": "قراءات", "value": null }
+     ],
+     "note": "محتاج ربط حساب Medium"
+    }
+   ],
+   "daily_cols": [ [ "gumroad_sales", "مبيعات Gumroad" ], [ "gumroad_visits", "زيارات Gumroad" ], [ "payhip_sales", "مبيعات Payhip" ], [ "pinterest_followers", "متابعين Pinterest" ], [ "medium_followers", "متابعين Medium" ] ],
+   "daily": []
+  }
+ ]
+}

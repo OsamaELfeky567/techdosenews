@@ -1376,7 +1376,7 @@ async function collectStats(env) {
   try {
     const snapKey = "followers:snap";
     let snap = JSON.parse((await env.SUBS.get(snapKey)) || "{}");
-    const cur = { fb: fb.followers ?? null, ig: out.instagram?.followers ?? null, tg: out.telegram?.members ?? null, yt_td: out.youtube?.td?.subscribers ?? null, yt_stickman: out.youtube?.stickman?.subscribers ?? null };
+    const cur = { fb: fb.followers ?? null, ig: out.instagram?.followers ?? null, tg: out.telegram?.members ?? null, yt_td: out.youtube?.td?.subscribers ?? null };
     if (!snap[tdy]) {
       snap[tdy] = cur;
       snap = Object.fromEntries(Object.keys(snap).sort().slice(-60).map((k) => [k, snap[k]]));
@@ -1385,7 +1385,7 @@ async function collectStats(env) {
     const days = Object.keys(snap).sort().filter((k) => k <= tdy);
     const base = days.length > 7 ? days[days.length - 8] : null;
     const d = (a, b) => (typeof a === "number" && typeof b === "number" ? a - b : null);
-    out.followers_7d = { since: base, fb: base ? d(cur.fb, snap[base].fb) : null, ig: base ? d(cur.ig, snap[base].ig) : null, tg: base ? d(cur.tg, snap[base].tg) : null, yt_td: base ? d(cur.yt_td, snap[base].yt_td) : null, yt_stickman: base ? d(cur.yt_stickman, snap[base].yt_stickman) : null };
+    out.followers_7d = { since: base, fb: base ? d(cur.fb, snap[base].fb) : null, ig: base ? d(cur.ig, snap[base].ig) : null, tg: base ? d(cur.tg, snap[base].tg) : null, yt_td: base ? d(cur.yt_td, snap[base].yt_td) : null };
     out.followers_now = cur;
   } catch (e) { out.followers_7d = null; }
   // Daily data log: one row per Cairo day, the owner's reviewable table. Written only when a
@@ -1395,10 +1395,10 @@ async function collectStats(env) {
     const row = { date: tdy, pv: out.traffic?.today?.pv ?? null, sessions: out.traffic?.today?.sessions ?? null, visitors: out.traffic?.today?.visitors_sum ?? null,
       articles_today: perDay[tdy] || 0, articles_24h: out.site.last_24h ?? null,
       fb: fb.followers ?? null, ig: out.instagram?.followers ?? null, tg: out.telegram?.members ?? null,
-      yt_td: out.youtube?.td?.subscribers ?? null, yt_stickman: out.youtube?.stickman?.subscribers ?? null, tt: null, x: null,
+      yt_td: out.youtube?.td?.subscribers ?? null, tt: null, x: null,
       at: out.updated };
     const i = log.findIndex((r) => r.date === tdy);
-    const same = i >= 0 && ["pv", "sessions", "visitors", "articles_today", "articles_24h", "fb", "ig", "tg", "yt_td", "yt_stickman"].every((k) => (log[i][k] ?? null) === (row[k] ?? null));
+    const same = i >= 0 && ["pv", "sessions", "visitors", "articles_today", "articles_24h", "fb", "ig", "tg", "yt_td"].every((k) => (log[i][k] ?? null) === (row[k] ?? null));
     // at most one refresh an hour, and always when an article count moved: keeps the log cheap
     const fresh = i < 0 || Date.now() - Date.parse(log[i].at || 0) > 55 * 60e3;
     const moved = i >= 0 && (log[i].articles_today !== row.articles_today || log[i].articles_24h !== row.articles_24h);
@@ -1606,43 +1606,51 @@ async function reelIndexAdd(env, id) {
 // the two channels this account runs, so nothing has to guess which "YouTube" a number belongs to
 const YT_TD = { id: "UCCwdA7MxZ_O1vhlrem2j6zA", handle: "@tdarabi", label: "TD بالعربي" };
 const YT_STICKMAN = { id: "UCOvbtKmi6YOa1bHOCdXRIIA", handle: "@MuslimStickmanAR", label: "أخوكم stickman" };
-const LOG_COLS = [["date", "التاريخ"], ["pv", "مشاهدات"], ["sessions", "جلسات"], ["visitors", "زوار"], ["articles_today", "مقالات النهاردة"], ["articles_24h", "مقالات ٢٤ ساعة"], ["fb", "فيسبوك"], ["ig", "إنستجرام"], ["tg", "تليجرام"], ["yt_td", "يوتيوب TD (@tdarabi)"], ["yt_stickman", "يوتيوب Stickman (@MuslimStickmanAR)"], ["tt", "تيك توك"], ["x", "X"], ["at", "وقت التسجيل"]];
+const LOG_COLS = [["date", "التاريخ"], ["pv", "مشاهدات"], ["sessions", "جلسات"], ["visitors", "زوار"], ["articles_today", "مقالات النهاردة"], ["articles_24h", "مقالات ٢٤ ساعة"], ["fb", "فيسبوك"], ["ig", "إنستجرام"], ["tg", "تليجرام"], ["yt_td", "يوتيوب TD (@tdarabi)"], ["tt", "تيك توك"], ["x", "X"], ["at", "وقت التسجيل"]];
 
 async function readLog(env) {
   try { const v = JSON.parse((await env.SUBS.get("log:daily")) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
 }
 
 async function handleAdminLog(env) {
-  let rows = await readLog(env);
-  if (!rows.length || (rows.length === 1 && rows[0].yt_td === null && rows[0].yt_stickman === null)) { try { await collectStats(env); rows = await readLog(env); } catch (e) {} }
-  return new Response(JSON.stringify(rows), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
+  const d = await adminData(env);
+  return new Response(JSON.stringify({ updated: d.stats_at, projects_file_at: d.file_at, projects: d.projects }, null, 1), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" } });
 }
 
 async function handleAdminCsv(env, url) {
-  let rows = await readLog(env);
-  if (!rows.length) { try { await collectStats(env); rows = await readLog(env); } catch (e) {} }
-  // one day only: /admin/data.csv?date=YYYY-MM-DD (added 16 Dec 2026, owner asked for a per-day export)
-  const want = ((url && url.searchParams.get("date")) || "").trim();
-  if (want) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(want)) return new Response("bad date", { status: 400, headers: { "content-type": "text/plain; charset=utf-8" } });
-    const one = rows.filter((r) => r.date === want);
-    if (!one.length) return new Response("\u0645\u0641\u064a\u0634 \u0635\u0641 \u0644\u0644\u062a\u0627\u0631\u064a\u062e " + want, { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
-    rows = one;
+  const want = ((url.searchParams.get("date")) || "").trim();
+  const wantProj = ((url.searchParams.get("project")) || "").trim();
+  const bad = (msg, code) => new Response(msg, { status: code, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+  if (want && !/^\d{4}-\d{2}-\d{2}$/.test(want)) return bad("bad date", 400);
+  const d = await adminData(env);
+  let list = d.projects;
+  if (wantProj) {
+    list = d.projects.filter((p) => p.key === wantProj);
+    if (!list.length) return bad("unknown project", 404);
   }
+  const multi = list.length > 1;
+  const cols = [["date", "التاريخ"]];
+  const per = list.map((p) => ({ p, cols: adminCols(p) }));
+  for (const it of per) for (const c of it.cols) cols.push([it.p.key + "." + c[0], multi ? it.p.title + " · " + c[1] : c[1]]);
+  const byDate = new Map();
+  for (const it of per) {
+    for (const r of (it.p.daily || [])) {
+      if (!r || !r.date) continue;
+      if (want && r.date !== want) continue;
+      const o = byDate.get(r.date) || { date: r.date };
+      for (const c of it.cols) o[it.p.key + "." + c[0]] = r.metrics ? (r.metrics[c[0]] ?? null) : (r[c[0]] ?? null);
+      byDate.set(r.date, o);
+    }
+  }
+  const rows = [...byDate.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
   const esc = (v) => { const t = v === null || v === undefined ? "" : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
-  const lines = [LOG_COLS.map((c) => esc(c[1])).join(",")].concat(rows.map((r) => LOG_COLS.map((c) => esc(r[c[0]])).join(",")));
+  const lines = [cols.map((c) => esc(c[1])).join(",")].concat(rows.map((r) => cols.map((c) => esc(r[c[0]])).join(",")));
   // BOM so Excel opens the Arabic headers correctly
   const body = "\ufeff" + lines.join("\r\n") + "\r\n";
-  const name = want ? "td-arabi-" + want + ".csv" : "td-arabi-daily-log.csv";
+  const name = (wantProj ? "td-arabi-" + wantProj : "td-arabi-all-projects") + (want ? "-" + want : "") + ".csv";
   return new Response(body, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="' + name + '"', "cache-control": "no-store" } });
 }
 
-// Public, read-only dashboard for the owner. The numbers live in the daily log table
-// (KV key log:daily, one row per Cairo day); this page only renders them.
-// --- admin auth (16 Dec 2026, owner request via main: password-protect the daily log) ---------------
-// HTTP Basic against the ADMIN_PASS worker secret. No secret set = page stays open, so a missing
-// binding can never lock the owner out of his own log.
-const ADMIN_USER = "td";
 function ctEq(a, b) {
   const x = String(a || ""), y = String(b || "");
   let d = x.length ^ y.length;
@@ -1669,68 +1677,160 @@ function adminGate(req, env) {
   });
 }
 
-function handleAdmin(req) {
+// ---- multi-project admin panel (owner via main, 16 Dec 2026) ------------------------------------
+// One login, one page, one section per project. Nothing below hardcodes a source: TD's block is built
+// from the live stats snapshot, and every other project is read from data/projects.json, where each
+// owning agent writes its own block. A section renders whatever metrics it finds, so a fourth project
+// needs a block in that file and no code change here.
+function adminNum(v) { return (v === null || v === undefined || v === "") ? "—" : Number(v).toLocaleString("en-US"); }
+
+async function readProjectsFile(env) {
+  try {
+    const j = await gj(RAWREPO + "data/projects.json?t=" + Date.now());
+    return j && Array.isArray(j.projects) ? j : { projects: [] };
+  } catch (e) { return { projects: [], error: String((e && e.message) || e).slice(0, 90) }; }
+}
+
+function tdAdminProject(stats, log) {
+  const s = stats || {}, tr = s.traffic || {}, today = tr.today || {}, site = s.site || {};
+  const fb = s.facebook || {}, ig = s.instagram || {}, tg = s.telegram || {}, ytd = (s.youtube && s.youtube.td) || {};
+  const last = log.length ? log[log.length - 1] : {};
+  return {
+    key: "td", title: "TD بالعربي", subtitle: "td-arabi.com", order: 10,
+    site: [
+      { key: "visitors", label: "زوار النهاردة", value: today.visitors_sum ?? null },
+      { key: "pv", label: "مشاهدات", value: today.pv ?? null },
+      { key: "sessions", label: "جلسات", value: today.sessions ?? null },
+      { key: "articles_today", label: "مقالات النهاردة", value: last.articles_today ?? null },
+      { key: "articles_24h", label: "مقالات ٢٤ ساعة", value: site.last_24h ?? null },
+    ],
+    platforms: [
+      { key: "fb", name: "فيسبوك", handle: "tdarabi", metrics: [{ key: "followers", label: "متابعين", value: fb.followers ?? null }] },
+      { key: "ig", name: "إنستجرام", handle: "@td_arabi", metrics: [{ key: "followers", label: "متابعين", value: ig.followers ?? null }] },
+      { key: "tg", name: "تليجرام", handle: "@TDArabi_News", metrics: [{ key: "members", label: "أعضاء", value: tg.members ?? null }] },
+      { key: "yt_td", name: "يوتيوب", handle: ytd.handle || "@tdarabi", metrics: [
+        { key: "subscribers", label: "مشتركين", value: ytd.subscribers ?? null },
+        { key: "views", label: "مشاهدات", value: ytd.views ?? null },
+        { key: "videos", label: "فيديوهات", value: ytd.videos ?? null }] },
+      { key: "tt", name: "تيك توك", handle: "@td_arabi", metrics: [{ key: "followers", label: "متابعين", value: null }], note: "مفيش API — رقم يدوي" },
+      { key: "x", name: "X", handle: "@td_arabi", metrics: [{ key: "followers", label: "متابعين", value: null }], note: "مفيش API — رقم يدوي" },
+    ],
+    daily_cols: [["visitors", "زوار"], ["pv", "مشاهدات"], ["sessions", "جلسات"], ["articles_today", "مقالات النهاردة"], ["articles_24h", "مقالات ٢٤ ساعة"], ["fb", "فيسبوك"], ["ig", "إنستجرام"], ["tg", "تليجرام"], ["yt_td", "يوتيوب"]],
+    daily: log.map((r) => ({ date: r.date, metrics: { pv: r.pv, sessions: r.sessions, visitors: r.visitors, articles_today: r.articles_today, articles_24h: r.articles_24h, fb: r.fb, ig: r.ig, tg: r.tg, yt_td: r.yt_td } })),
+  };
+}
+
+// File blocks may leave YouTube numbers null: fill them from the live channel stats by platform key
+// (yt_td, yt_stickman, ...), so a channel number is never typed twice and never guessed.
+function enrichFromStats(project, stats) {
+  const yt = (stats && stats.youtube) || {};
+  for (const pl of (project.platforms || [])) {
+    const m = /^yt_(\w+)$/.exec(pl.key || "");
+    const ch = m && yt[m[1]];
+    if (!ch) continue;
+    if (!pl.handle && ch.handle) pl.handle = ch.handle;
+    for (const mt of (pl.metrics || [])) {
+      if (mt.value === null || mt.value === undefined) {
+        if (typeof ch[mt.key] === "number") mt.value = ch[mt.key];
+        else if (mt.key === "subscribers" && typeof ch.subscribers === "number") mt.value = ch.subscribers;
+      }
+    }
+  }
+  return project;
+}
+
+function adminProjects(stats, file, log) {
+  const out = [tdAdminProject(stats, log)];
+  for (const raw of (file.projects || [])) {
+    if (!raw || !raw.key) continue;
+    const p = enrichFromStats(JSON.parse(JSON.stringify(raw)), stats);
+    const i = out.findIndex((x) => x.key === p.key);
+    if (i >= 0) {
+      const base = out[i], have = new Set((base.platforms || []).map((x) => x.key));
+      base.platforms = (base.platforms || []).concat((p.platforms || []).filter((x) => x && !have.has(x.key)));
+      if (!(base.daily || []).length && Array.isArray(p.daily)) base.daily = p.daily;
+      continue;
+    }
+    out.push(p);
+  }
+  return out.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+}
+
+function adminCols(p) {
+  if (Array.isArray(p.daily_cols) && p.daily_cols.length) return p.daily_cols;
+  const cols = [];
+  for (const pl of (p.platforms || [])) for (const m of (pl.metrics || [])) cols.push([pl.key + "_" + m.key, pl.name + " " + m.label]);
+  for (const it of (p.site || [])) cols.push([it.key, it.label]);
+  return cols;
+}
+
+async function adminData(env) {
+  let log = await readLog(env);
+  if (!log.length) { try { await collectStats(env); log = await readLog(env); } catch (e) {} }
+  const stats = JSON.parse((await env.SUBS.get("stats:latest")) || "null") || {};
+  const file = await readProjectsFile(env);
+  return { projects: adminProjects(stats, file, log), stats_at: stats.updated || null, file_at: file.updated || null, file_error: file.error || null };
+}
+
+async function handleAdmin(env) {
+  const d = await adminData(env);
+  const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let body = "";
+  for (const p of d.projects) {
+    const siteCards = (p.site || []).map((it) => '<div class="card"><div class="k">' + esc(it.label) + '</div><div class="v">' + adminNum(it.value) + "</div></div>").join("");
+    const platRows = (p.platforms || []).map((pl) => "<tr><td><b>" + esc(pl.name) + "</b>" + (pl.handle ? '<div class="h">' + esc(pl.handle) + "</div>" : "") + "</td><td>"
+      + (pl.metrics || []).map((m) => '<span class="chip">' + esc(m.label) + ": <b>" + adminNum(m.value) + "</b></span>").join(" ")
+      + (pl.note ? '<div class="h">' + esc(pl.note) + "</div>" : "") + "</td></tr>").join("");
+    const cols = adminCols(p);
+    const rows = (p.daily || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 30);
+    const head = "<tr><th>التاريخ</th>" + cols.map((c) => "<th>" + esc(c[1]) + "</th>").join("") + "</tr>";
+    const bodyRows = rows.length
+      ? rows.map((r) => "<tr><td>" + esc(r.date) + "</td>" + cols.map((c) => "<td>" + adminNum(r.metrics ? r.metrics[c[0]] : r[c[0]]) + "</td>").join("") + "</tr>").join("")
+      : '<tr><td colspan="' + (cols.length + 1) + '">لسه مفيش صفوف مسجّلة للقسم ده</td></tr>';
+    const q = encodeURIComponent(p.key);
+    body += '<section><h2>' + esc(p.title) + (p.subtitle ? '<span class="sub2">' + esc(p.subtitle) + "</span>" : "") + "</h2>"
+      + (siteCards ? '<div class="grid">' + siteCards + "</div>" : "")
+      + (platRows ? '<div class="scroll"><table class="plat"><tbody>' + platRows + "</tbody></table></div>" : "")
+      + '<div class="btns"><a class="btn" href="/admin/data.csv?project=' + q + '">CSV القسم</a>'
+      + '<input type="date" class="day" data-key="' + esc(p.key) + '"><a class="btn dl" data-key="' + esc(p.key) + '" href="/admin/data.csv?project=' + q + '">تنزيل يوم</a></div>'
+      + '<div class="scroll"><table><thead>' + head + "</thead><tbody>" + bodyRows + "</tbody></table></div></section>";
+  }
   const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>سجل أرقام TD بالعربي</title>
+<title>لوحة أرقام المشاريع</title>
 <style>
-:root{--bg:#0f1216;--card:#171c22;--ink:#eef2f6;--mut:#9aa6b2;--up:#3ddc84;--dn:#ff6b6b;--line:#232b34}
+:root{--bg:#0f1216;--card:#171c22;--ink:#eef2f6;--mut:#9aa6b2;--line:#232b34;--acc:#3d8bdc}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:12px}
-h1{font-size:17px;margin:2px 0 2px}
-.sub{color:var(--mut);font-size:12px;margin-bottom:10px}
-.btns{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+h1{font-size:18px;margin:2px 0 4px}
+.sub{color:var(--mut);font-size:12px;margin-bottom:12px;line-height:1.7}
+section{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;background:#131820}
+section h2{font-size:15px;margin:0 0 10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.sub2{color:var(--mut);font-size:11px;font-weight:400}
+.btns{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;align-items:center}
 a.btn{background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:12px;padding:8px 12px;border-radius:10px}
-.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-bottom:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.card .k{color:var(--mut);font-size:12px;margin-bottom:6px}
-.card .v{font-size:24px;font-weight:700;line-height:1.1}
-.card .m{color:var(--mut);font-size:11px;margin-top:6px}
-table{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);border-radius:12px;overflow:hidden}
-th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+input.day{background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:12px;padding:7px 9px;border-radius:10px}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(2,1fr);margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.card .k{color:var(--mut);font-size:11px;margin-bottom:4px}
+.card .v{font-size:20px;font-weight:700;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:4px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}
 th{color:var(--mut);font-weight:600;font-size:11px;background:#1b222a}
-.up{color:var(--up)}.dn{color:var(--dn)}.zero{color:var(--mut)}
+.h{color:var(--mut);font-size:10px;margin-top:2px;white-space:normal}
+.chip{display:inline-block;background:#1b222a;border:1px solid var(--line);border-radius:8px;padding:3px 7px;margin:1px 0 1px 4px}
 .scroll{overflow-x:auto;border-radius:12px}
-.err{color:var(--dn);font-size:12px;margin-top:10px}
 </style></head><body>
-<h1>سجل أرقام TD بالعربي</h1>
-<div class="sub" id="upd">بيحمّل…</div>
-<div class="btns"><a class="btn" href="/admin/data.csv">تحميل كل الأيام CSV</a><a class="btn" href="/admin/log">JSON</a></div>
-<div class="btns"><input type="date" id="day" aria-label="التاريخ" style="background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:12px;padding:8px 10px;border-radius:10px"><a class="btn" id="dl" href="/admin/data.csv">تنزيل يوم واحد</a></div>
-<div class="grid">
-  <div class="card"><div class="k">مقالات النهاردة</div><div class="v" id="a-today">—</div><div class="m" id="a-24"></div></div>
-  <div class="card"><div class="k">زوار النهاردة</div><div class="v" id="v-today">—</div><div class="m" id="v-yest"></div></div>
-</div>
-<div class="card" style="margin-bottom:12px"><div class="k">تغيّر المتابعين (من أول صف مسجّل)</div><div id="chg" class="m">—</div></div>
-<div class="m" style="color:var(--mut);font-size:11px;margin-bottom:6px">اسحب الجدول لليسار تشوف باقي الأعمدة</div>
-<div class="scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
-<div class="err" id="err"></div>
+<h1>لوحة أرقام المشاريع</h1>
+<div class="sub">لقطة الأرقام: ${esc(d.stats_at || "—")} · ملف المشاريع: ${esc(d.file_at || "—")}${d.file_error ? " · تعذّر قراءة الملف: " + esc(d.file_error) : ""}<br>كل قسم لوحده، وله تصدير CSV خاص + تصدير يوم واحد. <a href="/admin/data.csv" style="color:var(--acc)">تنزيل كل المشاريع CSV</a> · <a href="/admin/log" style="color:var(--acc)">JSON</a></div>
+${body}
 <script>
-var COLS=[["date","التاريخ"],["pv","مشاهدات"],["sessions","جلسات"],["visitors","زوار"],["articles_today","مقالات النهاردة"],["articles_24h","مقالات ٢٤ ساعة"],["fb","فيسبوك"],["ig","إنستجرام"],["tg","تليجرام"],["yt_td","يوتيوب TD"],["yt_stickman","يوتيوب Stickman"],["tt","تيك توك"],["x","X"],["at","وقت التسجيل"]];
-var f=function(n){return (n===null||n===undefined||n==='')?'—':Number(n).toLocaleString('en-US')};
-fetch('/admin/log',{cache:'no-store'}).then(function(r){return r.json()}).then(function(rows){
-  var thead=document.querySelector('#tbl thead'), tbody=document.querySelector('#tbl tbody');
-  thead.innerHTML='<tr>'+COLS.map(function(c){return '<th>'+c[1]+'</th>'}).join('')+'</tr>';
-  var show=rows.slice().reverse().slice(0,30);
-  tbody.innerHTML=show.map(function(r){return '<tr>'+COLS.map(function(c){var v=r[c[0]];return '<td>'+(c[0]==='at'?String(v||'').replace('T',' ').replace('Z',''):(c[0]==='date'?String(v||'—'):f(v)))+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="13">لسه مفيش صفوف — أول صف هيتكتب مع أول تحديث بعد النشر</td></tr>';
-  var today=rows[rows.length-1]||{};
-  document.getElementById('a-today').textContent=f(today.articles_today);
-  document.getElementById('a-24').textContent='آخر ٢٤ ساعة: '+f(today.articles_24h)+' مقال';
-  document.getElementById('v-today').textContent=f(today.visitors);
-  var prev=rows[rows.length-2]||{};
-  document.getElementById('v-yest').textContent='إمبارح: '+f(prev.visitors);
-  document.getElementById('upd').textContent='آخر صف: '+(today.date||'—')+' · عدد الصفوف: '+rows.length;
-  var dEl=document.getElementById('day'), dlEl=document.getElementById('dl');
-  function syncDay(){var v=(dEl.value||'').trim();dlEl.href='/admin/data.csv'+(v?'?date='+v:'');dlEl.textContent=v?('تنزيل '+v+' CSV'):'تنزيل يوم واحد';}
-  if(!dEl.value&&today.date)dEl.value=today.date;
-  dEl.onchange=syncDay;syncDay();
-  var base=rows.length>7?rows[rows.length-8]:rows[0];
-  var keys=[['فيسبوك','fb'],['إنستجرام','ig'],['تليجرام','tg'],['يوتيوب TD','yt_td'],['يوتيوب Stickman','yt_stickman']];
-  document.getElementById('chg').innerHTML=rows.length<2?'لسه محتاج صفين على الأقل — بيبدأ من أول صف مسجّل':
-    keys.map(function(k){var a=today[k[1]],b=base[k[1]];var d=(typeof a==='number'&&typeof b==='number')?(a-b):null;
-      var cls=d>0?'up':(d<0?'dn':'zero');return '<span style="margin-inline-end:12px">'+k[0]+': <span class="'+cls+'">'+(d===null?'—':(d>0?'+':'')+d)+'</span></span>'}).join('')+' <span class="zero">(من '+(base.date||'—')+')</span>';
-}).catch(function(e){document.getElementById('err').textContent='مش قادر أقرأ السجل: '+e});
+document.querySelectorAll('input.day').forEach(function(el){
+  function sync(){var v=(el.value||'').trim();var a=document.querySelector('.dl[data-key="'+el.dataset.key+'"]');
+    if(!a)return;a.href='/admin/data.csv?project='+encodeURIComponent(el.dataset.key)+(v?'&date='+v:'');a.textContent=v?('تنزيل '+v):'تنزيل يوم';}
+  el.onchange=sync;sync();
+});
 </script>
 </body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
@@ -1782,7 +1882,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/announce") return handleAnnounce(env, req);
     if (req.method === "POST" && url.pathname === "/ref") return handleRef(env, req);
     if (req.method === "GET" && url.pathname === "/stats") return handleStats(env, ctx);
-    if (req.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/")) return adminGate(req, env) || handleAdmin(req);
+    if (req.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/")) return adminGate(req, env) || handleAdmin(env);
     if (req.method === "POST" && url.pathname === "/reel/upload") { const r0 = await handleReelUpload(env, req, url); return r0; }
     if (req.method === "POST" && url.pathname === "/reel/job") return handleReelJob(env, req);
     if (req.method === "GET" && url.pathname === "/reel/list") return handleReelList(env, req, url);

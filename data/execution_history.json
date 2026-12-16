@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-16T11:57:11.814Z",
+    "status": "published",
+    "title": "تقرير تقني حديث يكشف توسع استخدام وكلاء الذكاء الاصطناعي في بيئات العمل",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (587w)",
+      "thin after dropping unverified numbers (568w)",
+      "thin after dropping unverified numbers (610w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-16T11:15:10.751Z",
     "status": "published",
     "title": "إصلاح شاشات الهواتف الذكية ذاتيا: التكاليف والأدوات اللازمة ومتى يجب التوقف",
@@ -695,15 +707,6 @@
     "errors": [
       "feed coindesk: HTTP 429",
       "thin after dropping unverified numbers (605w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T06:15:07.374Z",
-    "status": "published",
-    "title": "عطل تقني يضرب خدمات ميتا ويؤثر على آلاف المستخدمين حول العالم",
-    "errors": [
-      "feed coindesk: HTTP 429"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

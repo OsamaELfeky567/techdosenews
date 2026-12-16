@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T08:57:13.726Z",
+    "status": "published",
+    "title": "تقرير حديث يكشف عن ثغرات أمنية في الذكاء الاصطناعي الوكيل",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (366w)",
+      "thin after dropping unverified numbers (649w)",
+      "structure: 2 empty <li>"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-16T08:15:16.691Z",
     "status": "published",
     "title": "إضافة Elden Ring وسلسلة Dark Souls إلى ميزة تحويل الأقراص في Xbox",
@@ -680,19 +693,6 @@
     "title": "تفاصيل تسريبات شاشة الخصوصية في هواتف أبل القادمة",
     "errors": [
       "feed coindesk: HTTP 429"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T21:29:06.761Z",
-    "status": "published",
-    "title": "تفاصيل إطلاق هاتف هونر الجديد مع أكبر بطارية في هواتف الشركة العام المقبل",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (593w)",
-      "thin after dropping unverified numbers (537w)",
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2316",
-      "thin after dropping unverified numbers (599w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

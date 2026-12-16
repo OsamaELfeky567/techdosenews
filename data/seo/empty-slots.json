@@ -1,5 +1,54 @@
 [
   {
+    "at": "2026-12-16T04:01:08.562Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 299,
+    "tried": 7,
+    "rejected": [
+      {
+        "title": "Infinix Note 70 Pro key specifications leak",
+        "source": "GSMArena",
+        "reason": "thin after unverified numbers dropped (620w)"
+      },
+      {
+        "title": "Sapphire تلمّح لارتفاع جديد في أسعار كروت Radeon الرسومية",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (547w)"
+      },
+      {
+        "title": "realme 17 Ultra: Active cooling fan, design revealed ahead of India launch",
+        "source": "Google Trends",
+        "reason": "thin after unverified numbers dropped (531w)"
+      },
+      {
+        "title": "Grand Theft Auto VI on PS5 is discounted for the first time",
+        "source": "The Verge",
+        "reason": "thin after unverified numbers dropped (611w)"
+      },
+      {
+        "title": "Perplexity تغلق جولة تمويلية عند تقييم 35 مليار دولار بدعم من NVIDIA",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (498w)"
+      },
+      {
+        "title": "Xbox تضيف Elden Ring وسلسلة Dark Souls إلى ميزة Disc-to-Digital!",
+        "source": "عرب هاردوير",
+        "reason": "thin body 372w"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (620w)",
+      "thin after dropping unverified numbers (547w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (531w)",
+      "thin after dropping unverified numbers (611w)",
+      "proofread gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
+    ]
+  },
+  {
     "at": "2026-12-16T00:23:13.706Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

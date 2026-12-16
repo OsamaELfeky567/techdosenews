@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T04:01:08.562Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (620w)",
+      "thin after dropping unverified numbers (547w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (531w)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-16T00:23:13.706Z",
     "status": "ai_failed",
     "title": "",
@@ -660,15 +673,6 @@
     "errors": [
       "feed coindesk: HTTP 429",
       "feed decrypt: This operation was aborted"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T14:29:05.794Z",
-    "status": "published",
-    "title": "تسريبات جديدة تكشف اختبار شركة هونر لأكبر بطارية بسعة غير مسبوقة",
-    "errors": [
-      "feed coindesk: HTTP 429"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

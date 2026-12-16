@@ -11,6 +11,23 @@ import path from 'path';
 import { slugify, shortId, articlePath } from './lib/urls.mjs';
 import { ensureAdsenseHead } from './adsense-head.mjs';
 
+// Descriptions must never end mid-sentence: the Facebook poster reads og:description,
+// and a fixed cut produced posts ending on "مجموعة جديدة من" (owner report, 16 Dec 2026).
+function cutSentence(input, max) {
+  const s = String(input || "").replace(/\s+/g, " ").trim();
+  if (s.length <= max) return s;
+  const head = s.slice(0, max + 1);
+  const ends = [...head.matchAll(/[.!?؟…](?=\s|$)/g)];
+  if (ends.length) {
+    const cut = head.slice(0, ends[ends.length - 1].index + 1).trim();
+    if (cut.length >= Math.min(60, max * 0.4)) return cut;
+  }
+  const sp = head.lastIndexOf(" ");
+  const cut = (sp > 0 ? head.slice(0, sp) : head.slice(0, max)).trim().replace(/[،,;:\-–]+$/, "");
+  return cut + "…";
+}
+
+
 const args = process.argv.slice(2);
 const ALL = args.includes('--all');
 // --only=/news/a/,/news/b/ rebuilds just those article pages (used after a hand-pinned internal link
@@ -516,11 +533,16 @@ function articlePage(a) {
   const u = url(a);
   const title = a.title.trim();
   let desc = (a.meta_description || a.excerpt || strip(a.body).slice(0, 155)).trim();
-  if (desc.length < 120) { // short meta descriptions are flagged by Bing: extend with the start of the body, cut at a word boundary
+  if (desc.length < 120) { // short meta descriptions are flagged by Bing: extend with the start of the body, ending on a whole sentence
     const bt = strip(a.body);
     let ext = bt.startsWith(desc.slice(0, 40)) ? bt : (desc + ' ' + bt);
-    if (ext.length > 158) ext = ext.slice(0, 158).replace(/\s+\S*$/, '');
+    ext = cutSentence(ext, 158);
     if (ext.length > desc.length) desc = ext.trim();
+  }
+  // never publish a description that stops mid-sentence: the Facebook poster reads this text
+  if (!/[.!?؟…]$/.test(desc)) {
+    const ends = [...desc.matchAll(/[.!?؟…](?=\s|$)/g)];
+    if (ends.length && ends[ends.length - 1].index >= 90) desc = desc.slice(0, ends[ends.length - 1].index + 1).trim();
   }
   let img = a.image && /^https?:/.test(a.image) ? a.image : BASE + '/img/og-image.png';
   let cardOk = false;
@@ -629,7 +651,7 @@ function articlePage(a) {
 <head>
 ${HEAD_COMMON}
 <title>${esc((a.seo_title || title).slice(0, 70))} | ${esc(site.site_name)}</title>
-<meta name="description" content="${esc(desc.slice(0, 200))}">
+<meta name="description" content="${esc(cutSentence(desc, 200))}">
 <meta name="robots" content="${a.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
 <meta name="author" content="${esc(site.author_name)}">
 <link rel="canonical" href="${u}">
@@ -638,7 +660,7 @@ ${HEAD_COMMON}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="${esc(site.site_name)}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc.slice(0, 200))}">
+<meta property="og:description" content="${esc(cutSentence(desc, 200))}">
 <meta property="og:url" content="${u}">
 <meta property="og:image" content="${esc(img)}">
 ${hasDims ? `<meta property="og:image:width" content="${imgW}">\n<meta property="og:image:height" content="${imgH}">` : ''}
@@ -651,7 +673,7 @@ ${(a.tags || []).slice(0, 5).map(t => `<meta property="article:tag" content="${e
 ${site.social_verified === true && site.facebook_url ? `<meta property="article:publisher" content="${esc(site.facebook_url)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(desc.slice(0, 200))}">
+<meta name="twitter:description" content="${esc(cutSentence(desc, 200))}">
 <meta name="twitter:image" content="${esc(img)}">
 ${PAGE_CSS}
 <script type="application/ld+json">${jsonLd(ld)}</script>

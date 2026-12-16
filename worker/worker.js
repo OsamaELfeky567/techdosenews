@@ -223,7 +223,7 @@ async function handleFbPost(env, req) {
   const logT = async (entry) => { const k = "fbtest-log"; const a = JSON.parse((await env.SUBS.get(k)) || "[]"); a.push({ ...entry, day: dayKey.slice(6), at: new Date().toISOString() }); await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 }); };
   const done = async (id) => { await env.SUBS.put(key, id, { expirationTtl: 60 * 60 * 24 * 90 }); await env.SUBS.put(dayKey, String(dayCount + 1), { expirationTtl: 172800 }); await env.SUBS.put(tKey, String(tCount + 1), { expirationTtl: 172800 }); await env.SUBS.put("fblast", String(Date.now()), { expirationTtl: 172800 }); };
   if (wantPhoto) {
-    const message = [sTitle, desc && desc.slice(0, 220), saves, "الرابط في أول تعليق 👇"].filter(Boolean).join("\n\n");
+    const message = [sTitle, desc && cutSentence(desc, 220), saves, "الرابط في أول تعليق 👇"].filter(Boolean).join("\n\n");
     const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: img, message, access_token: env.FB_PAGE_TOKEN });
     if (f.id) {
       const postId = f.post_id || f.id;
@@ -235,7 +235,7 @@ async function handleFbPost(env, req) {
     // photo failed (image not fetchable): fall through to a normal link post, the slot is not counted as photo
   }
   // keep the message short and link-free (Facebook limits reach of posts with extra external links)
-  const message = [sTitle, desc && desc.slice(0, 220), saves].filter(Boolean).join("\n\n");
+  const message = [sTitle, desc && cutSentence(desc, 220), saves].filter(Boolean).join("\n\n");
   // Owner decision 12 Dec 2026: the link goes in the FIRST COMMENT of every post, never in the body.
   // A link-free post keeps its reach and the comment still carries the tracked URL.
   const r = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, {
@@ -1414,6 +1414,23 @@ async function handleStats(env, ctx) {
   if (t) { stale = Date.now() - new Date(JSON.parse(t).updated).getTime() > 45 * 60 * 1000; }
   if (!t) t = JSON.stringify(await collectStats(env)); else if (stale) ctx.waitUntil(collectStats(env));
   return new Response(t, { headers: { "content-type": "application/json", "access-control-allow-origin": "*", "cache-control": "public, max-age=60" } });
+}
+
+
+// Facebook text must end on a whole sentence: a fixed character cut left posts like
+// "أعلنت منصة Xbox عن ضم مجموعة جديدة من" (owner report, 16 Dec 2026).
+function cutSentence(input, max) {
+  const s = String(input || "").replace(/\s+/g, " ").trim();
+  if (s.length <= max) return s;
+  const head = s.slice(0, max + 1);
+  const ends = [...head.matchAll(/[.!?؟…](?=\s|$)/g)];
+  if (ends.length) {
+    const cut = head.slice(0, ends[ends.length - 1].index + 1).trim();
+    if (cut.length >= Math.min(60, max * 0.4)) return cut;
+  }
+  const sp = head.lastIndexOf(" ");
+  const cut = (sp > 0 ? head.slice(0, sp) : head.slice(0, max)).trim().replace(/[،,;:\-–]+$/, "");
+  return cut + "…";
 }
 
 function parseCount(v) {

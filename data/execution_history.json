@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-16T05:01:08.444Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` "
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-16T04:35:36.827Z",
     "status": "published",
     "title": "تصريحات مثيرة للجدل من إبيك جيمز بشأن تطوير ألعاب مثل جي تي إيه 6 بالذكاء الاصطناعي",
@@ -665,15 +678,6 @@
     "at": "2026-12-13T16:43:06.910Z",
     "status": "published",
     "title": "طرق غير متوقعة لجمع البيانات وكيفية الحد منها",
-    "errors": [
-      "feed coindesk: HTTP 429"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-13T15:57:09.004Z",
-    "status": "published",
-    "title": "تفاصيل ثغرة أمنية جديدة في واتساب أندرويد وطرق حماية الهواتف",
     "errors": [
       "feed coindesk: HTTP 429"
     ],

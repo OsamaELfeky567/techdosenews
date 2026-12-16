@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-12-16T05:07:01.620Z",
-    "status": "ai_failed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (439w)",
-      "thin after dropping unverified numbers (551w)",
-      "thin after dropping unverified numbers (424w)",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,"
-    ],
-    "provider": ""
-  },
-  {
     "at": "2026-12-16T05:01:08.444Z",
     "status": "ai_failed",
     "title": "",
@@ -686,5 +673,40 @@
       "thin after dropping unverified numbers (518w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
+    "at": "2026-12-13T16:43:06.910Z",
+    "status": "published",
+    "title": "طرق غير متوقعة لجمع البيانات وكيفية الحد منها",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-16T05:03:06.765Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (633w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-16T05:07:01.620Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (439w)",
+      "thin after dropping unverified numbers (551w)",
+      "thin after dropping unverified numbers (424w)",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,"
+    ],
+    "provider": ""
   }
 ]

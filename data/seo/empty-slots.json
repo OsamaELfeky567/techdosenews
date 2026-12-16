@@ -280,5 +280,33 @@
       "thin after dropping unverified numbers (364w)",
       "thin after dropping unverified numbers (615w)"
     ]
+  },
+  {
+    "at": "2026-12-16T05:03:06.765Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 282,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "Infinix Note 70 Pro key specifications leak",
+        "source": "GSMArena",
+        "reason": "thin after unverified numbers dropped (633w)"
+      },
+      {
+        "title": "Sapphire تلمّح لارتفاع جديد في أسعار كروت Radeon الرسومية",
+        "source": "عرب هاردوير",
+        "reason": "thin body 560w"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (633w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more informat",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
+      "thin body 560w < 650"
+    ]
   }
 ]

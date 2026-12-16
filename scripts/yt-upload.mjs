@@ -7,6 +7,11 @@
 //   1) node yt-upload.mjs --file out.mp4 --meta out.json --key 2026-12-15-carousel --privacy private
 //      -> uploads, sets the thumbnail, prints {"video_id": "...", "state": "private"}
 //   2) node yt-upload.mjs --publish <video_id>            (run right after the FB/IG post returns ok)
+//   2b) node yt-upload.mjs --verify <video_id>            read-only: exit non-zero unless YouTube says public
+//
+// 16 Dec 2026: this token can upload but videos.update returns 403 insufficient scopes, so the
+// private-then-publish pair silently left every video Private. Workflows now upload with
+// --privacy public after the post and confirm with --verify. --publish stays for a token that allows it.
 //
 // Idempotent: --ledger data/youtube-posted.json records every key; a key already in the ledger is
 // never uploaded twice (exit 0 with {"skipped": "already uploaded"}).
@@ -25,6 +30,7 @@ const KEY = arg('key', '');
 const PRIVACY = arg('privacy', 'private');
 const LEDGER = arg('ledger', 'data/youtube-posted.json');
 const PUBLISH = arg('publish', '');
+const VERIFY = arg('verify', '');
 const CATEGORY = arg('category', '28');           // 28 = Science & Technology
 
 const { YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN } = process.env;
@@ -88,6 +94,21 @@ async function main() {
     led[key] = { ...(led[key] || {}), video_id: PUBLISH, published_at: new Date().toISOString(), privacy: got };
     writeLedger(led);
     console.log(JSON.stringify({ published: PUBLISH, privacy: got, verified: true, ledger_key: key, ledger: LEDGER }));
+    return;
+  }
+
+  if (VERIFY) {
+    const chk = await fetch('https://www.googleapis.com/youtube/v3/videos?part=status&id=' + encodeURIComponent(VERIFY), { headers: auth });
+    const cj = await chk.json().catch(() => ({}));
+    const item = (cj.items || [])[0];
+    if (!chk.ok || !item) die('verify read failed: ' + JSON.stringify(cj).slice(0, 300));
+    const got = item.status && item.status.privacyStatus;
+    if (got !== 'public') die('video ' + VERIFY + ' is ' + got + ', not public');
+    const led = readLedger();
+    const key = KEY || (Object.keys(led).find(k => led[k] && led[k].video_id === VERIFY)) || VERIFY;
+    led[key] = { ...(led[key] || {}), video_id: VERIFY, privacy: got, verified_at: new Date().toISOString() };
+    writeLedger(led);
+    console.log(JSON.stringify({ verified: true, privacy: got, video_id: VERIFY, ledger_key: key }));
     return;
   }
 

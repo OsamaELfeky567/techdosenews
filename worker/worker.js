@@ -1286,11 +1286,25 @@ async function handleRef(env, req) {
   if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host) || host.length > 60) return jsonCors(req, { ok: false }, 400);
   const day = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
   const key = `ref:${day}:${host}`;
-  try {
-    const n = +(await env.SUBS.get(key)) || 0;
-    await env.SUBS.put(key, String(n + 1), { expirationTtl: 60 * 60 * 24 * 45 });
-  } catch (e) { return jsonCors(req, { ok: false }, 200); }
+  // Buffered in memory and flushed by the cron: KV free plan allows 1000 writes/day in total,
+  // and one write per page view burned that quota and silently dropped story/carousel records (13 Dec).
+  try { REF_BUF.set(key, (REF_BUF.get(key) || 0) + 1); } catch (e) {}
   return jsonCors(req, { ok: true });
+}
+const REF_BUF = new Map();
+async function flushRefs(env) {
+  if (!REF_BUF.size) return 0;
+  const batch = Array.from(REF_BUF.entries());
+  REF_BUF.clear();
+  let written = 0;
+  for (const [key, n] of batch) {
+    try {
+      const cur = +(await env.SUBS.get(key)) || 0;
+      await env.SUBS.put(key, String(cur + n), { expirationTtl: 60 * 60 * 24 * 45 });
+      written++;
+    } catch (e) { REF_BUF.set(key, (REF_BUF.get(key) || 0) + n); }
+  }
+  return written;
 }
 async function collectStats(env) {
   const now = Date.now(), out = { updated: new Date(now).toISOString().slice(0, 19) + "Z", notes: [] };
@@ -1447,6 +1461,7 @@ export default {
   },
   async scheduled(event, env, ctx) {
     const cron = (event && event.cron) || "";
+    ctx.waitUntil(flushRefs(env).then((n) => { if (n) console.log("ref flush:", n); }).catch((e) => console.log("ref flush failed:", e.message)));
     if (cron === "30 14,15 * * *") {
       ctx.waitUntil(fbCarouselCron(env, true).then((r) => console.log('fb carousel cron:', JSON.stringify(r))).catch((e) => console.log('fb carousel cron failed:', e.message)));
       return;

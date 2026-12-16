@@ -207,9 +207,9 @@ async function handleFbPost(env, req) {
   // pacing: a new page with few followers looks spammy if it posts every hour. Max 4 posts per day (Cairo), at least 4h apart.
   const dayKey = "fbday:" + new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
   const dayCount = +(await env.SUBS.get(dayKey) || 0), lastAt = +(await env.SUBS.get("fblast") || 0);
-  // A/B test from 29 Nov (approved by the owner): 3 article posts a day, one of them a photo post with the link in the first comment, two plain link posts. 7 days.
+  // A/B test from 29 Nov (approved by the owner): 3 article posts a day, one of them a photo post with the link in the first comment, two plain link posts. 7 days. Raised to 5 article posts a day on 16 Dec 2026 (owner decision: the test ran 17 days without review and 3 posts left half the articles with no reach); the 2.5h gap and the 6-post daily cap stay.
   const tKey = "fbt:" + dayKey.slice(6), tCount = +(await env.SUBS.get(tKey) || 0);
-  if (dayCount >= 6 || tCount >= 3 || Date.now() - lastAt < 2.5 * 3600e3) return json({ ok: true, skipped: "paced", day_count: dayCount, test_count: tCount });
+  if (dayCount >= 6 || tCount >= 5 || Date.now() - lastAt < 2.5 * 3600e3) return json({ ok: true, skipped: "paced", day_count: dayCount, test_count: tCount });
   const page = await fetch(link, { headers: { "user-agent": "td-arabi-fb-poster" } });
   if (!page.ok) return json({ ok: false, error: "page not live", status: page.status }, 404);
   const html = await page.text();

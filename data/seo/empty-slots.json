@@ -1,5 +1,29 @@
 [
   {
+    "at": "2026-12-17T12:57:15.204Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 2,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات آبل آيفون 18 برو ماكس 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "structure 1 heading(s) with no text under them"
+      },
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A37 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "thin body 645w"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "structure: 1 heading(s) with no text under them",
+      "thin body 645w < 650"
+    ]
+  },
+  {
     "at": "2026-12-17T12:15:18.540Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

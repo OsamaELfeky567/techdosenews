@@ -1,5 +1,21 @@
 [
   {
+    "at": "2026-12-17T12:57:15.204Z",
+    "status": "no_article_passed",
+    "words_tried": [
+      645
+    ],
+    "sources_tried": [
+      "رصد أسعار td-arabi",
+      "رصد أسعار td-arabi"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "structure: 1 heading(s) with no text under them",
+      "thin body 645w < 650"
+    ]
+  },
+  {
     "at": "2026-12-17T12:15:18.540Z",
     "status": "no_article_passed",
     "words_tried": [],

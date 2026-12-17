@@ -236,13 +236,28 @@ if (OUT === '.' && globalThis.__lightList) {
     const heroImg = top.hero_image || (/^https?:/.test(top.image || '') ? top.image : '');
     const srcset = top.hero_image && top.hero_image_small ? ` srcset="${esc(top.hero_image_small)} 720w, ${esc(top.hero_image)} 1200w" sizes="(max-width: 768px) 100vw, 800px"` : '';
     const tags = (Array.isArray(top.tags) ? top.tags.slice(0, 2) : []).map(t => `<span class="sb-tag-pill sb-tag-pill-sm">${esc(t)}</span>`).join('');
-    const heroCard = heroImg ? `<div data-ssr="1" tabindex="0" role="button" onclick="goto('${esc(top.id)}')">` +
-      `<img src="${esc(heroImg)}"${srcset} alt="${esc(top.title)}" loading="eager" fetchpriority="high" decoding="async" width="1200" height="675">` +
-      `<div class="sb-hero-overlay"><h2>${esc(top.title)}</h2>` +
-      (top.excerpt ? `<p>${esc(top.excerpt)}</p>` : '') +
-      `<div class="sb-hero-meta"><span>${esc(top.source || 'TD بالعربي')}</span><span>${esc(fmtDate(top.date))}</span></div>` +
-      (tags ? `<div class="sb-hero-tags">${tags}</div>` : '') +
-      `</div></div>` : '';
+    // A generated card already has the headline drawn into the image. Printing the same title over it doubled
+    // the words and overlapped them (seen on the live homepage, 17 Dec 2026), so on a card image the heading
+    // stays for SEO and screen readers but is not painted, and the excerpt is left out too.
+    // A generated card already has the headline drawn into the image: printing the title over it doubled the
+    // words, and cropping the card on a phone cut the drawn headline off. So when the only image is a card,
+    // the hero is a brand gradient with the real headline in the overlay - one headline at every width,
+    // nothing to crop (17 Dec 2026).
+    const cardImg = top.image_source === 'card' || /\/og-v\d*\.jpg(\?|$)/i.test(String(heroImg || ''));
+    const heroCard = cardImg
+      ? `<div class="sb-hero sb-hero-card" data-ssr="1" tabindex="0" role="button" onclick="goto('${esc(top.id)}')">` +
+        `<div class="sb-hero-overlay"><h2>${esc(top.title)}</h2>` +
+        (top.excerpt ? `<p>${esc(top.excerpt)}</p>` : '') +
+        `<div class="sb-hero-meta"><span>${esc(top.source || 'TD بالعربي')}</span><span>${esc(fmtDate(top.date))}</span></div>` +
+        (tags ? `<div class="sb-hero-tags">${tags}</div>` : '') +
+        `</div></div>`
+      : (heroImg ? `<div data-ssr="1" tabindex="0" role="button" onclick="goto('${esc(top.id)}')">` +
+        `<img src="${esc(heroImg)}"${srcset} alt="${esc(top.title)}" loading="eager" fetchpriority="high" decoding="async" width="1200" height="675">` +
+        `<div class="sb-hero-overlay"><h2>${esc(top.title)}</h2>` +
+        (top.excerpt ? `<p>${esc(top.excerpt)}</p>` : '') +
+        `<div class="sb-hero-meta"><span>${esc(top.source || 'TD بالعربي')}</span><span>${esc(fmtDate(top.date))}</span></div>` +
+        (tags ? `<div class="sb-hero-tags">${tags}</div>` : '') +
+        `</div></div>` : '');
     if (/<!--HERO-CARD-START-->[\s\S]*?<!--HERO-CARD-END-->/.test(h)) h = h.replace(/<!--HERO-CARD-START-->[\s\S]*?<!--HERO-CARD-END-->/, () => '<!--HERO-CARD-START-->' + heroCard + '<!--HERO-CARD-END-->');
     if (heroCard && /<div class="sb-hero" id="sbHero"><\/div>/.test(h)) h = h.replace('<div class="sb-hero" id="sbHero"></div>', '<div class="sb-hero" id="sbHero" data-ssr="1"><!--HERO-CARD-START-->' + heroCard + '<!--HERO-CARD-END--></div>');
   }
@@ -360,7 +375,11 @@ const AD_CSS = `<style>.td-ad{margin:14px auto;text-align:center;max-width:100%;
 // Remove the entries and rerun the build to restore the slots (the hand-written markup is kept, commented).
 const ADS_PAUSED = (site.ads_disabled || []).length > 0;
 const AD_PAIR_RE = /<script>\s*atOptions=[\s\S]*?<\/script>\s*<script[^>]*highperformanceformat\.com[^>]*><\/script>/g;
+// Adsterra is off the site entirely (owner decision via main, 17 Dec 2026). data/site.json keeps the
+// switch; this scrub makes sure a stray slot in a template or a hand-written page cannot reach a page.
+const ADSTERRA_SCRUB = /<script[^>]*atOptions[\s\S]*?<\/script>\s*<script[^>]*highperformanceformat\.com[^>]*><\/script>|<script[^>]*highperformanceformat\.com[^>]*><\/script>/g;
 function adState(html) {
+  if (typeof html === 'string' && (site.ads_disabled || []).length) html = html.replace(ADSTERRA_SCRUB, '');
   if (typeof html !== 'string') return html;
   if (ADS_PAUSED) {
     if (html.indexOf('ADPAUSED') !== -1) return html;
@@ -743,7 +762,6 @@ ${adSlot('160x600', 'td-ad-d')}${adSlot('300x250', 'td-ad-d')}
 <script>(function(){var b=document.getElementById('td-progress');addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);b.style.width=Math.min(100,p*100)+'%'},{passive:true})})();</script>
 ${a.audio && a.audio.url ? AUDIO_JS : ''}
 ${FOOTER}
-<script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 <script src="/js/season.js" defer></script>
 </body>
 </html>
@@ -893,7 +911,6 @@ ${AD_HUB_TOP}
 ${AD_HUB_BOTTOM}
 </div></div></main>
 ${FOOTER}
-<script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 <script src="/js/season.js" defer></script>
 </body>
 </html>
@@ -1005,7 +1022,6 @@ ${AD_HUB_TOP}
 ${AD_HUB_BOTTOM}
 </div></div></main>
 ${FOOTER}
-<script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 ${CAT_MORE_JS}
 <script src="/js/season.js" defer></script>
 </body>
@@ -1045,7 +1061,6 @@ ${AD_CSS}
 ${HEADER}
 <main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>${esc(H1)}</h1>${catNav}${AD_HUB_TOP}<ul class="hub-list">${list}</ul>${AD_HUB_BOTTOM}${nav}</div></div></main>
 ${FOOTER}
-<script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 <script src="/js/season.js" defer></script>
 </body>
 </html>

@@ -62,6 +62,9 @@ img{max-width:100%;height:auto}
 
 /* === HERO ROW === */
 .sb-hero-row{display:grid;grid-template-columns:1.6fr 1fr;gap:var(--spacing-lg);margin:var(--spacing-lg) 0}
+.sb-hero-card{background:linear-gradient(135deg,#0b1530 0%,#123a63 55%,#0f6fbf 100%);display:flex;align-items:flex-end}
+.sb-hero-card .sb-hero-overlay{position:static;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sb-hero{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-md);cursor:pointer;transition:transform var(--transition),box-shadow var(--transition);min-height:var(--hero-h)}
 .sb-hero:hover{transform:translateY(-4px);box-shadow:var(--shadow-xl)}
 .sb-hero img{width:100%;height:var(--hero-h);object-fit:cover;display:block;transition:transform .5s cubic-bezier(.4,0,.2,1)}

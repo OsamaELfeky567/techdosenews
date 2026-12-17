@@ -7,7 +7,7 @@ import { cleanBody, hasMarkdownLeak } from './lib/clean-body.mjs';
 import { createRetryState } from './lib/ai-retry.mjs';
 import { growToFloor, wordsOf } from './lib/expand.mjs';
 import { lintTitle } from './title-lint.mjs';
-import { AR_NUMBER_WORDS, bodyFactCheck, structureProblems } from './article-guards.mjs';
+import { AR_NUMBER_WORDS, bodyFactCheck, dropOrphanHeadings, structureProblems } from './article-guards.mjs';
 
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
@@ -1029,6 +1029,9 @@ async function main() {
     // structure quality control: a body that would render blank bullets, an empty heading or a
     // repeated paragraph is dropped here, and only this candidate - the rest of the run continues
     let sp = [];
+    // Remove an empty heading before judging structure: the fix costs nothing and the alternative is losing
+    // a finished article over one stray <h2>.
+    try { const fix = dropOrphanHeadings(a.body); if (fix.removed) { a.body = fix.body; q = check(a, cats); log('  removed ' + fix.removed + ' empty heading(s), words now ' + q.words); } } catch (e) { log('  heading repair failed:', e.message); }
     try { sp = structureProblems(a.body); } catch (e) { log('  structure check failed, publishing as-is:', e.message); }
     if (sp.length) { res.errors.push('structure: ' + sp.join('; ')); log('  structure rejected:', sp.join('; ')); reject(c, 'structure ' + sp.join('; ')); continue; }
     const img = await pickImage(c, a);

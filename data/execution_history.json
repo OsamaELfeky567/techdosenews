@@ -752,5 +752,15 @@
       "thin after dropping unverified numbers (597w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-17T10:59:09.725Z",
+    "status": "published",
+    "title": "سعر ومواصفات هونر 600 5G في مصر",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

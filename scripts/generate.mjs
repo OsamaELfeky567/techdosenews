@@ -201,7 +201,11 @@ ${recentTitles.map(t => '- ' + t).join('\n')}
 {"is_duplicate":false,"title":"","excerpt":"جملتان","body":"<p>..</p>","category":"واحد من: ${cats.join(', ')}","tags":["3 إلى 6 كلمات"],"seo_title":"","meta_description":"140 إلى 160 حرف","seo_slug":"english-lowercase-slug","focus_keyword":"","primary_company":"","telegram_summary":"سطران بدون وسوم","image_query":"English search words for a stock photo","image_fit":"generic","analysis":"القراءة التحريرية الأصلية","hasEgyptImpact":false,"is_rumor":false,"social_title":"","saves":""}`;
 }
 
+// Every provider call goes through callGemini/callGroq. Counting them here is what makes the daily
+// ceiling measurable: .run/result.json now records how many calls a run spent (17 Dec 2026).
+const AI_CALLS = { n: 0 };
 async function callGemini(model, sys, user) {
+  AI_CALLS.n++;
   return RETRY.run('gemini:' + model, async (attempt) => {
     const key = GEMINI_KEYS[Math.min(attempt, GEMINI_KEYS.length - 1)];
     const r = await fetch(`${GEMINI_BASE}/models/${model}:generateContent`, {
@@ -217,6 +221,7 @@ async function callGemini(model, sys, user) {
   });
 }
 async function callGroq(sys, user) {
+  AI_CALLS.n++;
   return RETRY.run('groq:' + GROQ_MODEL, async (attempt) => {
     const key = GROQ_KEYS[Math.min(attempt, GROQ_KEYS.length - 1)];
     const r = await fetch(GROQ_BASE + '/chat/completions', {
@@ -585,7 +590,7 @@ async function main() {
   const now = new Date();
   const res = { status: 'start', dry_run: DRY_RUN, at: now.toISOString(), published: null, errors: [] };
   const finish = (status, extra = {}) => {
-    Object.assign(res, { status }, extra);
+    Object.assign(res, { status, ai_calls: AI_CALLS.n }, extra);
     // One line per run that answers "why did this slot publish or not": how many candidates were tried,
     // how many were rejected and for what.
     try {
@@ -772,6 +777,14 @@ async function main() {
   const MAX_TRY = +(E.MAX_TRY || uniq.length);   // no fixed cap: the time budget is the only stop
   // 17 Dec 2026: three runs in a row died on the first 429 (Groq rate limit + Gemini "high demand") and
   // nothing published for six hours. A provider failure now costs one candidate, not the run.
+  // 17 Dec 2026 (owner via main): the free quota was being spent growing drafts that then failed the
+  // floor anyway - 16 to 19 expansion rounds per published article. Two rules now:
+  //   1. a draft far below the floor is rejected BEFORE any expansion round;
+  //   2. only the first EXPAND_MAX_CANDIDATES candidates in a run may be expanded at all.
+  // The 650-word floor itself does not move.
+  const EXPAND_MIN_RATIO = +(E.EXPAND_MIN_RATIO || 0.5);        // under half the floor: not worth growing
+  const EXPAND_MAX_CANDIDATES = +(E.EXPAND_MAX_CANDIDATES || 2);
+  let expandedCandidates = 0;
   const MAX_PROVIDER_FAILS = +(E.MAX_PROVIDER_FAILS || 3);
   const PROVIDER_BACKOFF_MS = +(E.PROVIDER_BACKOFF_SEC || 25) * 1000;
   let providerFails = 0;
@@ -821,6 +834,19 @@ async function main() {
     log('  quality', q.score, q.reasons.join(','), 'words', q.words);
     // The floor never moves: a short draft is grown in place, one appended section per round.
     if (q.words < MIN_WORDS) {
+      if (q.words < MIN_WORDS * EXPAND_MIN_RATIO) {
+        res.errors.push('thin before expansion ' + q.words + 'w < ' + Math.round(MIN_WORDS * EXPAND_MIN_RATIO));
+        log('  thin draft ' + q.words + 'w is under ' + Math.round(MIN_WORDS * EXPAND_MIN_RATIO) + 'w - rejected without spending expansion rounds');
+        reject(c, 'thin before expansion (' + q.words + 'w)');
+        continue;
+      }
+      if (expandedCandidates >= EXPAND_MAX_CANDIDATES) {
+        res.errors.push('expansion budget spent (' + expandedCandidates + ' candidates already grown)');
+        log('  expansion budget spent - rejecting ' + q.words + 'w draft instead of growing it');
+        reject(c, 'thin, expansion budget spent (' + q.words + 'w)');
+        continue;
+      }
+      expandedCandidates++;
       rounds += await expandInPlace(c, a, res.errors, 'draft');
       q = check(a, cats); log('  after expansion: quality', q.score, q.reasons.join(','), 'words', q.words);
     }
@@ -839,7 +865,8 @@ async function main() {
         log('  retry on another model', alt._provider, ': quality', qa.score, 'words', qa.words);
         if (qa.words > q.words) { a = alt; q = qa; }
       }
-      if (q.words < MIN_WORDS) {
+      if (q.words < MIN_WORDS && expandedCandidates < EXPAND_MAX_CANDIDATES) {
+        expandedCandidates++;
         rounds += await expandInPlace(c, a, res.errors, 'retry draft');
         q = check(a, cats); log('  after retry expansion: quality', q.score, q.reasons.join(','), 'words', q.words);
       }

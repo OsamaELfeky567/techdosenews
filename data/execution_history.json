@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-17T14:29:30.004Z",
+    "status": "published",
+    "title": "سعر ومواصفات آبل آيفون 18 برو ماكس 5G في مصر",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-17T13:43:09.497Z",
     "status": "no_article_passed",
     "title": "",
@@ -733,19 +744,6 @@
       "thin after dropping unverified numbers (531w)",
       "thin after dropping unverified numbers (583w)",
       "thin after dropping unverified numbers (638w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-15T15:15:05.484Z",
-    "status": "published",
-    "title": "تحديثات نظام أندرويد 18 التجريبي تضع أسساً جديدة لمساعدات الذكاء الاصطناعي والأمان الرقمي",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: fetch failed",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (557w)",
-      "structure: 1 heading(s) with no text under them"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   }

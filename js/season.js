@@ -16,7 +16,8 @@
     summer: { count: 60,  shape: 'mote',  colors: ['#f0c860', '#e8b94a', '#f7d98a'],               size: [1.5, 3.0], fall: [-12, -4], sway: 12, spin: 0,  alpha: [0.30, 0.70] },
     autumn: { count: 60,  shape: 'leaf',  colors: ['#d9662e', '#b5501f', '#d99a2b', '#8a5a2b'],   size: [3.5, 7.0], fall: [16, 34], sway: 30, spin: 0.8, alpha: [0.55, 0.90] }
   };
-  var FPS_CAP = 30;
+  var MOBILE = (window.innerWidth || 999) < 768;
+  var FPS_CAP = MOBILE ? 20 : 30;
 
   // The season follows the visitor's calendar date (owner via main, 17 Dec 2026):
   //   winter 1 Dec - 20 Mar, spring 21 Mar - 20 Jun, summer 21 Jun - 20 Sep, autumn 21 Sep - 30 Nov.
@@ -59,7 +60,8 @@
   function make() {
     cfg = PRESETS[name];
     var area = Math.max(1, W * H);
-    var n = Math.min(cfg.count, Math.max(20, Math.round(area / 8000)));
+    var budget = MOBILE ? 55 : 120;                       // a phone gets a smaller, cheaper field
+    var n = Math.min(cfg.count, budget, Math.max(20, Math.round(area / (MOBILE ? 14000 : 8000))));
     parts = [];
     for (var i = 0; i < n; i++) {
       var up = cfg.fall[0] < 0;
@@ -79,7 +81,7 @@
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, MOBILE ? 1 : 2);
     W = window.innerWidth || document.documentElement.clientWidth;
     H = window.innerHeight || document.documentElement.clientHeight;
     canvas.width = Math.round(W * dpr);
@@ -104,9 +106,7 @@
       ctx.globalAlpha = p.a;
       ctx.fillStyle = p.c;
       if (shape === 'dot') {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
-        ctx.fill();
+        ctx.fillRect(p.x, p.y, p.r * 2, p.r * 2);
       } else if (shape === 'mote') {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, 6.2832);

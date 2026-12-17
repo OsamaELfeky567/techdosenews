@@ -18,14 +18,14 @@
   };
   var FPS_CAP = 30;
 
-  // The season follows the visitor's calendar date:
-  //   winter 21 Dec - 20 Mar, spring 21 Mar - 20 Jun, summer 21 Jun - 20 Sep, autumn 21 Sep - 20 Dec.
+  // The season follows the visitor's calendar date (owner via main, 17 Dec 2026):
+  //   winter 1 Dec - 20 Mar, spring 21 Mar - 20 Jun, summer 21 Jun - 20 Sep, autumn 21 Sep - 30 Nov.
   function seasonByDate(d) {
     var k = (d.getMonth() + 1) * 100 + d.getDate();
-    if (k >= 1221 || k <= 320) return 'winter';
+    if (k >= 1201 || k <= 320) return 'winter';
     if (k <= 620) return 'spring';
     if (k <= 920) return 'summer';
-    if (k <= 1220) return 'autumn';
+    if (k <= 1130) return 'autumn';
     return 'winter';
   }
 

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-17T04:43:11.955Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (644w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T04:01:10.572Z",
     "status": "ai_failed",
     "title": "",
@@ -722,17 +735,6 @@
     "title": "عودة توفر أجهزة بلايستيشن 5 وبلايستيشن 5 برو لفترة قصيرة قبل نفاد الكمية",
     "errors": [
       "feed coindesk: HTTP 429"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T19:43:07.513Z",
-    "status": "published",
-    "title": "سلسلة Pura X Max تدعم زخم هواوي في سوق الهواتف الذكية",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (589w)",
-      "thin after dropping unverified numbers (333w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

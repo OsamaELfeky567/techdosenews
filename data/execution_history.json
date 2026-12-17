@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-17T06:29:14.901Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T05:47:47.933Z",
     "status": "ai_failed",
     "title": "",
@@ -734,16 +747,6 @@
     "title": "تأجيل إطلاق مزايا سيري ريكاب وليف ريويند من أبل إلى موعد لاحق",
     "errors": [
       "feed coindesk: HTTP 429"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-15T04:43:08.448Z",
-    "status": "published",
-    "title": "تفاصيل عودة خدمات منصات التواصل الاجتماعي بعد انقطاع فني مفاجئ",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (643w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

@@ -1,5 +1,29 @@
 [
   {
+    "at": "2026-12-17T06:29:14.901Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 240,
+    "tried": 4,
+    "rejected": [
+      {
+        "title": "1Root-S26 roots the Galaxy S26 Ultra without unlocking the bootloader",
+        "source": "Android Authority",
+        "reason": "thin after unverified numbers dropped (389w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` o",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` o",
+      "proofread groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` "
+    ]
+  },
+  {
     "at": "2026-12-17T05:47:47.933Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

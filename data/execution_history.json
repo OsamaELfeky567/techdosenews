@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-17T04:01:10.572Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "thin after dropping unverified numbers (503w)",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+      "thin after dropping unverified numbers (549w)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-16T23:26:31.860Z",
     "status": "published",
     "title": "ريفيان تبدأ إطلاق نظام المساعدة في القيادة لمنافسة تسلا رسميا",
@@ -720,16 +733,6 @@
       "feed coindesk: HTTP 429",
       "thin after dropping unverified numbers (589w)",
       "thin after dropping unverified numbers (333w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T18:57:39.776Z",
-    "status": "published",
-    "title": "رئيس Anthropic يؤكد جاهزية نماذج الذكاء الاصطناعي للطرح",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (634w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

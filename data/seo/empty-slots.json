@@ -1,5 +1,44 @@
 [
   {
+    "at": "2026-12-17T04:01:10.572Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 259,
+    "tried": 5,
+    "rejected": [
+      {
+        "title": "1Root-S26 roots the Galaxy S26 Ultra without unlocking the bootloader",
+        "source": "Android Authority",
+        "reason": "thin after unverified numbers dropped (503w)"
+      },
+      {
+        "title": "آبل تطرح ملحقات Apple Home Collection بأسعار تبدأ من 39.95 دولار",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (549w)"
+      },
+      {
+        "title": "Xbox تعيد بناء تطبيقها على الحاسوب بلغة Rust وتتيحه للمختبرين",
+        "source": "عرب هاردوير",
+        "reason": "structure 1 heading(s) with no text under them"
+      },
+      {
+        "title": "أنثروبيك توقف عملية روسية استغلت Claude في تجنيد أجانب بوعود كاذبة",
+        "source": "عرب هاردوير",
+        "reason": "thin body 246w"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "thin after dropping unverified numbers (503w)",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "thin after dropping unverified numbers (549w)",
+      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "structure: 1 heading(s) with no text under them",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` "
+    ]
+  },
+  {
     "at": "2026-12-16T19:57:11.182Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

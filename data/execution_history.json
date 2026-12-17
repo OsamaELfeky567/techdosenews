@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-17T09:29:13.897Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (361w)",
+      "proofread gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 4278",
+      "thin after dropping unverified numbers (246w)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T08:43:05.177Z",
     "status": "qdesk_debug",
     "title": "",
@@ -739,40 +751,5 @@
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-15T09:15:09.034Z",
-    "status": "published",
-    "title": "سماعات AirPods Max تحتفظ بتصميمها الأصلي بعد ست سنوات من الإطلاق رغم الانتقادات",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2527"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-17T08:43:07.062Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (411w)",
-      "thin after dropping unverified numbers (356w)",
-      "gemini:gemini-3.5-flash-lite: Unexpected token 'م', ...\"plicate\": مفتوح,\n  \"\"... is not valid JSON",
-      "expansion budget spent (2 candidates already grown)"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-15T08:29:19.645Z",
-    "status": "published",
-    "title": "ظهور صور تسريبات هاتف موتورولا القادم ومقارنة مقاساته",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "proofread gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 3041",
-      "thin after dropping unverified numbers (590w)",
-      "thin after dropping unverified numbers (605w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

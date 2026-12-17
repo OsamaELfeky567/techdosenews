@@ -1,5 +1,30 @@
 [
   {
+    "at": "2026-12-17T09:29:13.897Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 2,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات هونر 600 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "thin after unverified numbers dropped (361w)"
+      },
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A37 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "thin after unverified numbers dropped (246w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (361w)",
+      "proofread gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 4278",
+      "thin after dropping unverified numbers (246w)"
+    ]
+  },
+  {
     "at": "2026-12-17T08:43:07.062Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

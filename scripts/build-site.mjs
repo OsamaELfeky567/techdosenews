@@ -154,11 +154,12 @@ for (const a of articles) {
   if (!covered) { archUncovered++; continue; }
   const hasImpressions = gscPages ? gscPages.has(gscNorm(url(a))) : true;
   a.noindex = !hasImpressions;
-  // Group C of the thin-article triage (18 Dec 2026, owner via main): a page with no lasting value
-  // stays live at 200 so outside links never break, but it is noindex and out of the sitemap.
-  if (a.c_group) a.noindex = true;
   if (!hasImpressions) archBlocked++;
 }
+// Group C of the thin-article triage (18 Dec 2026, owner via main): a page with no lasting value stays
+// live at 200 so outside links never break, but it is noindex and out of the sitemap. This applies to any
+// article, archived or not.
+for (const a of articles) if (a.c_group) a.noindex = true;
 if (gscPages) console.log(`gsc rule: ${archCount} archived pages, ${archCount - archBlocked - archUncovered} keep index, ${archBlocked} noindex (zero impressions in 28 days)${archUncovered ? `, ${archUncovered} outside the ${GSC_SNAPSHOT_DATE} snapshot (kept index)` : ''}`);
 // ---------- header nav (direction B) ----------
 const NAV = [['news','/news/','آخر الأخبار'],['crypto','/crypto/','عملات رقمية'],['ai','/ai/','ذكاء اصطناعي'],['guides','/guides/','أدلة'],['reviews','/reviews/','تقارير وتجارب'],['compare','/compare/','مقارنات'],['prices','/prices/','أسعار الموبايلات'],['tools','/free-tools/','أدوات'],['about','/about.html','من نحن'],['contact','/contact.html','تواصل معنا']];

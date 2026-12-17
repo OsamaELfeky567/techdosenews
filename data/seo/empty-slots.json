@@ -1,5 +1,99 @@
 [
   {
+    "at": "2026-12-17T08:43:07.062Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 228,
+    "tried": 115,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات هونر 600 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "thin after unverified numbers dropped (411w)"
+      },
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A37 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "thin after unverified numbers dropped (356w)"
+      },
+      {
+        "title": "1Root-S26 roots the Galaxy S26 Ultra without unlocking the bootloader",
+        "source": "Android Authority",
+        "reason": "thin, expansion budget spent (367w)"
+      },
+      {
+        "title": "Apple turns to Micron for American-made memory",
+        "source": "GSMArena",
+        "reason": "thin, expansion budget spent (325w)"
+      },
+      {
+        "title": "آبل تطرح ملحقات Apple Home Collection بأسعار تبدأ من 39.95 دولار",
+        "source": "عرب هاردوير",
+        "reason": "thin, expansion budget spent (374w)"
+      },
+      {
+        "title": "حمدان بن محمد يلتقي طلبة الذكاء الاصطناعي في دبي بعد فوزهم بمسابقات عالمية",
+        "source": "TECHx Arabic",
+        "reason": "thin, expansion budget spent (395w)"
+      },
+      {
+        "title": "Xbox تعيد بناء تطبيقها على الحاسوب بلغة Rust وتتيحه للمختبرين",
+        "source": "عرب هاردوير",
+        "reason": "thin before expansion (173w)"
+      },
+      {
+        "title": "Elon Musk’s X Money is now available to everyone in the US with Apple Pay support",
+        "source": "GSMArena",
+        "reason": "thin, expansion budget spent (386w)"
+      },
+      {
+        "title": "شاومي تكشف تفاصيل REDMI Pad 3: شاشة 11 بوصة 2.5K وبطارية تدوم حتى 13 ساعة للفيديو",
+        "source": "التقنية بلا حدود",
+        "reason": "thin before expansion (183w)"
+      },
+      {
+        "title": "أنثروبيك توقف عملية روسية استغلت Claude في تجنيد أجانب بوعود كاذبة",
+        "source": "عرب هاردوير",
+        "reason": "thin before expansion (239w)"
+      },
+      {
+        "title": "During the Avengers: Doomsday press tour Anthony Mackie revealed that he had GTA 6 'months",
+        "source": "PC Gamer",
+        "reason": "thin before expansion (324w)"
+      },
+      {
+        "title": "سلسلة REDMI Note 18 تصل الصين قريباً مع بطارية ضخمة وكاميرا 50MP",
+        "source": "التقنية بلا حدود",
+        "reason": "thin, expansion budget spent (325w)"
+      },
+      {
+        "title": "TSMC تختار تكساس لبناء مجمع رقائق جديد بـ 22.6 مليار دولار",
+        "source": "عرب هاردوير",
+        "reason": "thin before expansion (279w)"
+      },
+      {
+        "title": "OpenAI تزعم إثبات تخمين بيل الرياضي | والتحقق الكامل لم يكتمل بعد",
+        "source": "عرب هاردوير",
+        "reason": "thin before expansion (309w)"
+      },
+      {
+        "title": "Tesla kicks off regulatory push to bring robotaxi service to California",
+        "source": "TechCrunch",
+        "reason": "thin, expansion budget spent (416w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (411w)",
+      "thin after dropping unverified numbers (356w)",
+      "gemini:gemini-3.5-flash-lite: Unexpected token 'م', ...\"plicate\": مفتوح,\n  \"\"... is not valid JSON",
+      "expansion budget spent (2 candidates already grown)",
+      "expansion budget spent (2 candidates already grown)",
+      "gemini:gemini-3.5-flash-lite: Unexpected string in JSON at position 3292",
+      "expansion budget spent (2 candidates already grown)"
+    ]
+  },
+  {
     "at": "2026-12-17T08:29:12.857Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

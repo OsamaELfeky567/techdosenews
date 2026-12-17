@@ -5,12 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>const theme=localStorage.getItem('td-theme');if(theme==='dark'||(!theme&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark')</script>
 <meta name="color-scheme" content="light dark">
-<title>جاري التحميل — TD بالعربي</title>
+<title>المقال انتقل — TD بالعربي</title>
 <meta name="description" content="اقرأ المقال كاملاً على TD بالعربي: أخبار التقنية والذكاء الاصطناعي والألعاب والهواتف بالعربية، مع شرح مبسط وروابط للمصادر.">
 <meta name="author" content="TD بالعربي">
 <meta name="news_keywords" content="">
-<link rel="canonical" href="https://td-arabi.com/article.html">
-<link rel="alternate" hreflang="ar" href="https://td-arabi.com/article.html">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TD بالعربي">
@@ -104,7 +102,6 @@ fetch('/data/articles/url-map.json').then(function(r){return r.json()}).then(fun
 <body>
 <div id="loading-spinner" style="display:none;text-align:center;padding:80px 0;">
   <div style="border:3px solid var(--border,#e2e8f0);border-top:3px solid var(--accent,#2563eb);border-radius:50%;width:45px;height:45px;animation:spin .8s linear infinite;margin:0 auto 15px"></div>
-  <p style="color:var(--muted,#64748b);font-family:inherit;">جارٍ التحميل...</p>
 </div>
 <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
 <div id="sbOverlay" class="sb-overlay" onclick="closeMenu()" role="presentation"></div>

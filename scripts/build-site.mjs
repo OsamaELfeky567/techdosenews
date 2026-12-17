@@ -236,10 +236,14 @@ if (OUT === '.' && globalThis.__lightList) {
     const heroImg = top.hero_image || (/^https?:/.test(top.image || '') ? top.image : '');
     const srcset = top.hero_image && top.hero_image_small ? ` srcset="${esc(top.hero_image_small)} 720w, ${esc(top.hero_image)} 1200w" sizes="(max-width: 768px) 100vw, 800px"` : '';
     const tags = (Array.isArray(top.tags) ? top.tags.slice(0, 2) : []).map(t => `<span class="sb-tag-pill sb-tag-pill-sm">${esc(t)}</span>`).join('');
+    // A generated card already has the headline drawn into the image. Printing the same title over it doubled
+    // the words and overlapped them (seen on the live homepage, 17 Dec 2026), so on a card image the heading
+    // stays for SEO and screen readers but is not painted, and the excerpt is left out too.
+    const cardImg = top.image_source === 'card' || /\/og-v\d*\.jpg(\?|$)/i.test(String(heroImg || ''));
     const heroCard = heroImg ? `<div data-ssr="1" tabindex="0" role="button" onclick="goto('${esc(top.id)}')">` +
       `<img src="${esc(heroImg)}"${srcset} alt="${esc(top.title)}" loading="eager" fetchpriority="high" decoding="async" width="1200" height="675">` +
-      `<div class="sb-hero-overlay"><h2>${esc(top.title)}</h2>` +
-      (top.excerpt ? `<p>${esc(top.excerpt)}</p>` : '') +
+      `<div class="sb-hero-overlay">` + (cardImg ? `<h2 class="sr-only">${esc(top.title)}</h2>` : `<h2>${esc(top.title)}</h2>`) +
+      (!cardImg && top.excerpt ? `<p>${esc(top.excerpt)}</p>` : '') +
       `<div class="sb-hero-meta"><span>${esc(top.source || 'TD بالعربي')}</span><span>${esc(fmtDate(top.date))}</span></div>` +
       (tags ? `<div class="sb-hero-tags">${tags}</div>` : '') +
       `</div></div>` : '';

@@ -375,7 +375,11 @@ const AD_CSS = `<style>.td-ad{margin:14px auto;text-align:center;max-width:100%;
 // Remove the entries and rerun the build to restore the slots (the hand-written markup is kept, commented).
 const ADS_PAUSED = (site.ads_disabled || []).length > 0;
 const AD_PAIR_RE = /<script>\s*atOptions=[\s\S]*?<\/script>\s*<script[^>]*highperformanceformat\.com[^>]*><\/script>/g;
+// Adsterra is off the site entirely (owner decision via main, 17 Dec 2026). data/site.json keeps the
+// switch; this scrub makes sure a stray slot in a template or a hand-written page cannot reach a page.
+const ADSTERRA_SCRUB = /<script[^>]*atOptions[\s\S]*?<\/script>\s*<script[^>]*highperformanceformat\.com[^>]*><\/script>|<script[^>]*highperformanceformat\.com[^>]*><\/script>/g;
 function adState(html) {
+  if (typeof html === 'string' && (site.ads_disabled || []).length) html = html.replace(ADSTERRA_SCRUB, '');
   if (typeof html !== 'string') return html;
   if (ADS_PAUSED) {
     if (html.indexOf('ADPAUSED') !== -1) return html;
@@ -758,7 +762,6 @@ ${adSlot('160x600', 'td-ad-d')}${adSlot('300x250', 'td-ad-d')}
 <script>(function(){var b=document.getElementById('td-progress');addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);b.style.width=Math.min(100,p*100)+'%'},{passive:true})})();</script>
 ${a.audio && a.audio.url ? AUDIO_JS : ''}
 ${FOOTER}
-<script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 <script src="/js/season.js" defer></script>
 </body>
 </html>
@@ -908,7 +911,6 @@ ${AD_HUB_TOP}
 ${AD_HUB_BOTTOM}
 </div></div></main>
 ${FOOTER}
-<script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 <script src="/js/season.js" defer></script>
 </body>
 </html>
@@ -1020,7 +1022,6 @@ ${AD_HUB_TOP}
 ${AD_HUB_BOTTOM}
 </div></div></main>
 ${FOOTER}
-<script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 ${CAT_MORE_JS}
 <script src="/js/season.js" defer></script>
 </body>
@@ -1060,7 +1061,6 @@ ${AD_CSS}
 ${HEADER}
 <main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>${esc(H1)}</h1>${catNav}${AD_HUB_TOP}<ul class="hub-list">${list}</ul>${AD_HUB_BOTTOM}${nav}</div></div></main>
 ${FOOTER}
-<script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 <script src="/js/season.js" defer></script>
 </body>
 </html>

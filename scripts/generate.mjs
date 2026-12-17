@@ -135,6 +135,31 @@ const QUESTION_ONLY = E.QUESTION_ONLY === '1';
 const QDESK_MAX = +(E.QDESK_MAX || 3);
 const QDESK_ON = E.QDESK !== '0';
 
+
+// Model matching for the question desk. A substring match put the iPhone 18 Pro's 6.3-inch screen and its
+// 36-hour battery into the Pro Max article, and the Galaxy A17 4G's Helio G99 into the A17 5G article
+// (17 Dec 2026). The rule now: the keyword must appear in the best-seller name, the variant words must be
+// the same on both sides (max / plus / ultra / pro / mini / fe / se, network suffixes ignored), the longest
+// keyword wins, and a tie means no match at all - a missing spec is better than the wrong model's spec.
+const MODEL_VARIANT = new Set(['max', 'plus', 'ultra', 'pro', 'mini', 'fe', 'se']);
+const variantKey = (s) => bsNorm(s).split(/\s+/).filter(t => MODEL_VARIANT.has(t)).sort().join(' ');
+function bestModelMatch(models, nameEn, nameAr) {
+  const targets = [bsNorm(nameEn), bsNorm(nameAr)].filter(Boolean);
+  let best = null, bestLen = 0, tie = false;
+  for (const m of models) {
+    for (const k of (m.keywords || [])) {
+      const kk = bsNorm(k);
+      if (kk.length < 4) continue;
+      const t = targets.find(x => x === kk || x.includes(kk));
+      if (!t) continue;
+      if (variantKey(t) !== variantKey(kk)) continue;
+      if (kk.length > bestLen) { best = m; bestLen = kk.length; tie = false; }
+      else if (kk.length === bestLen && best !== m) tie = true;
+    }
+  }
+  return tie ? null : best;
+}
+
 // Builds question-shaped candidates from our own price and spec data (the same files /prices/ and
 // /phones/ are built from). Every number in the digest is a real recorded reading with its date, so the
 // article stays inside the "numbers from the source only" rule. Store names are never included.
@@ -154,7 +179,7 @@ function questionCandidates(now, index) {
       if (!nameAr || !it.low || !it.avg) continue;
       const nAr = bsNorm(nameAr), nEn = bsNorm(nameEn);
       if (recent.some(t => (nEn && t.includes(nEn)) || (nAr && t.includes(nAr)))) continue;
-      const mm = models.find(m => (m.keywords || []).some(k => { const kk = bsNorm(k); return kk.length >= 4 && (kk === nEn || nEn.includes(kk) || kk === nAr || nAr.includes(kk)); }));
+      const mm = bestModelMatch(models, nameEn, nameAr);
       const gw = String(nameEn || nameAr).replace(/^[a-z]+\s+/i, '').trim();
       const g = gw.length >= 4 ? gulf.find(x => x.price && bsNorm(x.name || '').includes(bsNorm(gw))) : null;
       if (!mm && !g) continue;                       // needs a second real source beside the Egyptian range

@@ -151,7 +151,7 @@ var tdnSc=document.createElement("script");tdnSc.async=true;tdnSc.src="https://w
   ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove'].forEach(function (ev) {
     window.addEventListener(ev, go, { once: true, passive: true });
   });
-  if (document.readyState === 'complete') setTimeout(go, 2000);
-  else window.addEventListener('load', function () { setTimeout(go, 2000); });
-  setTimeout(go, 6000);
+  if (document.readyState === 'complete') setTimeout(go, 4000);
+  else window.addEventListener('load', function () { setTimeout(go, 4000); });
+  setTimeout(go, 8000);
 })();

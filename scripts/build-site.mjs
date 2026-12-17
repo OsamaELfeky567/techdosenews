@@ -744,6 +744,7 @@ ${adSlot('160x600', 'td-ad-d')}${adSlot('300x250', 'td-ad-d')}
 ${a.audio && a.audio.url ? AUDIO_JS : ''}
 ${FOOTER}
 <script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
+<script src="/js/season.js" defer></script>
 </body>
 </html>
 `;
@@ -794,6 +795,7 @@ ${HEADER}
 <div class="td-tg"><strong>تابعنا على تيليجرام</strong><br>أهم الأخبار في دقيقة كل يوم<br><a href="https://t.me/TDArabi_News" target="_blank" rel="noopener">تيليجرام TD بالعربي</a></div>
 </article></div></main>
 ${FOOTER}
+<script src="/js/season.js" defer></script>
 </body>
 </html>
 `;
@@ -838,6 +840,7 @@ ${HEADER}
 <p style="margin-top:20px;font-size:.9rem">اقرأ أيضا: <a href="/about.html">من نحن</a> · <a href="/editorial-policy.html">السياسة التحريرية</a> · <a href="/privacy.html">سياسة الخصوصية</a></p>
 </article></div></main>
 ${FOOTER}
+<script src="/js/season.js" defer></script>
 </body>
 </html>
 `;
@@ -891,6 +894,7 @@ ${AD_HUB_BOTTOM}
 </div></div></main>
 ${FOOTER}
 <script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
+<script src="/js/season.js" defer></script>
 </body>
 </html>
 `;
@@ -1003,6 +1007,7 @@ ${AD_HUB_BOTTOM}
 ${FOOTER}
 <script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
 ${CAT_MORE_JS}
+<script src="/js/season.js" defer></script>
 </body>
 </html>
 `;
@@ -1041,6 +1046,7 @@ ${HEADER}
 <main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>${esc(H1)}</h1>${catNav}${AD_HUB_TOP}<ul class="hub-list">${list}</ul>${AD_HUB_BOTTOM}${nav}</div></div></main>
 ${FOOTER}
 <script>setTimeout(function(){document.querySelectorAll('.td-ad:not(.td-native)').forEach(function(e){if(!e.querySelector('iframe'))e.style.display='none'})},12000)</script>
+<script src="/js/season.js" defer></script>
 </body>
 </html>
 `;
@@ -1095,6 +1101,7 @@ ${HEAD_COMMON}
 ${HEADER}
 <main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>أدلة</h1><p>أدلة عربية محدّثة باستمرار تجمع كل ما نشرناه عن موضوع واحد في صفحة واحدة: الأخبار والشرح خطوة بخطوة في نفس المكان، وكل دليل بيتحدّث تلقائيًا كل ما ننشر جديدًا عن الموضوع.</p><ul class="hub-list">${items}</ul></div></div></main>
 ${FOOTER}
+<script src="/js/season.js" defer></script>
 </body>
 </html>
 `);

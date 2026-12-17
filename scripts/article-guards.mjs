@@ -138,6 +138,23 @@ export function bodyFactCheck(body, c) {
 // generator emitted <li></li> for bullets whose text was dropped, so this blocks a body that would
 // render an empty list item, paragraph, heading, a heading with no text under it, or duplicated
 // paragraphs. It never rewrites content: it reports, and the caller drops that one candidate.
+// An orphan heading (a heading with nothing between it and the next heading, or nothing after it) is a
+// layout defect, not a content defect: removing the heading keeps every sentence and fixes the page. The
+// expansion rounds produced one on the first question articles and it cost the whole candidate (17 Dec 2026).
+export function dropOrphanHeadings(body) {
+  const html = String(body || '');
+  const text = (x) => String(x).replace(/<[^>]+>|&nbsp;|&#160;/g, '').replace(/\s+/g, ' ').trim();
+  const heads = [...html.matchAll(/<h([234])[^>]*>((?:(?!<\/h\1>).)*?)<\/h\1>/gs)].map((m) => ({ at: m.index, end: m.index + m[0].length, t: text(m[2]) }));
+  let out = html, removed = 0;
+  for (let i = heads.length - 1; i >= 0; i--) {
+    const h = heads[i];
+    const next = heads[i + 1];
+    const between = next ? text(out.slice(h.end, next.at)) : text(out.slice(h.end));
+    if (between.length <= h.t.length) { out = out.slice(0, h.at) + out.slice(h.end); removed++; }
+  }
+  return { body: out, removed };
+}
+
 export function structureProblems(body) {
   const html = String(body || '');
   const problems = [];

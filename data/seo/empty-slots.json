@@ -1,5 +1,30 @@
 [
   {
+    "at": "2026-12-17T10:15:09.490Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 2,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات هونر 600 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "thin after unverified numbers dropped (485w)"
+      },
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A37 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "thin after unverified numbers dropped (376w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (485w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (376w)"
+    ]
+  },
+  {
     "at": "2026-12-17T09:29:13.897Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

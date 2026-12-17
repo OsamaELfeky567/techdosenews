@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-17T10:15:09.490Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (485w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (376w)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T09:29:13.897Z",
     "status": "no_article_passed",
     "title": "",
@@ -739,16 +751,6 @@
       "thin after dropping unverified numbers (416w)",
       "gemini:gemini-3.6-flash: Unexpected end of JSON input",
       "thin after dropping unverified numbers (367w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-15T09:57:14.558Z",
-    "status": "published",
-    "title": "تغييرات في سياسات ميتا تجاه مساعدات الذكاء الاصطناعي وتوقعات أمنية لعام 2027",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   }

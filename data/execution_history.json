@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-17T17:13:43.408Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techwd: This operation was aborted",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gate: near-duplicate title of art-1797506937777-tq49t7"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T16:43:11.841Z",
     "status": "no_article_passed",
     "title": "",
@@ -728,19 +740,6 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
       "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
       "thin after dropping unverified numbers (647w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-15T19:43:08.450Z",
-    "status": "published",
-    "title": "مبادرة أردنية طموحة لإشراك 60 ألف عامل في تطوير تقنيات الذكاء الاصطناعي المادي",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin after dropping unverified numbers (609w)",
-      "thin after dropping unverified numbers (410w)",
-      "thin after dropping unverified numbers (585w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   }

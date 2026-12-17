@@ -182,6 +182,7 @@ function questionCandidates(now, index) {
         date: now, geo: 'EG', trend: 0, score: 95,
         bsRank: it.rank || 0, bsName: nameAr,
         qIntent: 'price',
+        singleSourceOk: true,
         qAsk: 'سعر ومواصفات ' + nameAr + ' في مصر' + (g ? ' والسعودية' : ''),
       });
     }

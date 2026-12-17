@@ -115,7 +115,11 @@ export function sourceTexts(c) {
 export function bodyFactCheck(body, c) {
   const texts = sourceTexts(c);
   const sets = texts.map((t) => numbersIn(t));
-  const corroborated = (v) => sets.filter((set) => set.has(v)).length >= 2;
+  // The two-source rule stays for news. A question-desk candidate carries a compiled record instead:
+  // its digest already aggregates the Egyptian price readings from several stores plus the official spec
+  // page, so a number has to appear in that record once, not in two separate news articles (17 Dec 2026).
+  const needSources = c && c.singleSourceOk ? 1 : 2;
+  const corroborated = (v) => sets.filter((set) => set.has(v)).length >= needSources;
   const dropped = [];
   const keep = (text) => String(text).split(/(?<=[.؟!])\s+/).filter((sent) => {
     const bad = [...numbersIn(sent)].filter((v) => !corroborated(v));

@@ -1142,7 +1142,16 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
   const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/runs?per_page=1`, { headers: H });
   if (!r.ok) return { error: "runs " + r.status };
   const run = (await r.json()).workflow_runs?.[0];
-  if (run && (Date.now() - new Date(run.created_at).getTime() < minMin * 60000 || run.status !== "completed")) return { skipped: "recent run" };
+  // A run that ended as ai_failed was spent on a temporary 429 / "high demand", not on a real miss:
+  // retry it in ~12 minutes instead of waiting for the next 40-minute tick (owner via main, 17 Dec 2026).
+  let min = minMin;
+  if (wf === "generate.yml" && run && run.status === "completed") {
+    try {
+      const rr = await fetch(`https://raw.githubusercontent.com/${repo}/main/.run/result.json?t=${Date.now()}`, { headers: { "user-agent": "td-bot" } });
+      if (rr.ok) { const j = await rr.json(); if (j && j.status === "ai_failed") min = Math.min(min, 12); }
+    } catch (e) {}
+  }
+  if (run && (Date.now() - new Date(run.created_at).getTime() < min * 60000 || run.status !== "completed")) return { skipped: "recent run", min };
   const d = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/dispatches`, { method: "POST", headers: H, body: JSON.stringify({ ref: "main" }) });
   return { dispatched: d.status };
 }

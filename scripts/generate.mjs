@@ -248,7 +248,9 @@ async function generate(c, recentTitles, cats, errors, skipProviders) {
     if (skipProviders && skipProviders.has(name)) { log('  skip', name, '(draft came back too short)'); continue; }
     if (RETRY.cooling.has(name)) { log('  skip', name, '(failed earlier in this run)'); continue; }
     try { const out = parseJSON(await fn()); out._provider = name; return out; }
-    catch (e) { errors.push(name + ': ' + String(e.message).slice(0, 200)); log('  AI failed', name, e.message.slice(0, 120)); await sleep(2000); }
+    catch (e) { errors.push(name + ': ' + String(e.message).slice(0, 200)); log('  AI failed', name, e.message.slice(0, 120));
+      // short jittered pause between providers: two calls must not land on the same rate limit together
+      await sleep(2500 + Math.floor(Math.random() * 2500)); }
   }
   return null;
 }
@@ -762,12 +764,17 @@ async function main() {
   uniq.sort(tryOrder);
   log('try order:', uniq.slice(0, 5).map((c, i) => (i + 1) + ') ' + (c.bsRank ? 'best-seller #' + c.bsRank + ' ' : '') + Math.round(c.score) + ' ' + c.title.slice(0, 50)).join(' | '));
   // Leave room for narration and the site build: stop opening new candidates after this long.
-  const RUN_BUDGET_MS = +(E.RUN_BUDGET_MIN || 18) * 60000;
+  const RUN_BUDGET_MS = +(E.RUN_BUDGET_MIN || 22) * 60000;
   const runStart = Date.now();
   // Owner rule (11 Dec): a failed candidate never leaves the slot empty - move to the next one in the same
   // run and keep going until something publishes or the list is spent. Every rejection is recorded with its
   // reason so the slot report can say how many were tried and why they failed.
   const MAX_TRY = +(E.MAX_TRY || uniq.length);   // no fixed cap: the time budget is the only stop
+  // 17 Dec 2026: three runs in a row died on the first 429 (Groq rate limit + Gemini "high demand") and
+  // nothing published for six hours. A provider failure now costs one candidate, not the run.
+  const MAX_PROVIDER_FAILS = +(E.MAX_PROVIDER_FAILS || 3);
+  const PROVIDER_BACKOFF_MS = +(E.PROVIDER_BACKOFF_SEC || 25) * 1000;
+  let providerFails = 0;
   const reject = (c, reason) => { (res.rejected = res.rejected || []).push({ title: String(c.title || '').slice(0, 90), source: c.sourceName || '', reason }); log('  rejected:', reason); };
   res.candidates = uniq.length;
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
@@ -795,7 +802,18 @@ async function main() {
       }
     }
     let a = await generate(c, recentTitles.slice(0, 25), cats, res.errors);
-    if (!a) { if (!E.MOCK_AI) { return finish('ai_failed'); } continue; } // all providers failed: stop the run, do not burn quota
+    // A 429 or a "high demand" answer is temporary: move to the next candidate instead of ending the run.
+    // The run only ends as ai_failed when every provider failed for several candidates in a row.
+    if (!a) {
+      if (E.MOCK_AI) continue;
+      providerFails = (providerFails || 0) + 1;
+      res.provider_failures = providerFails;
+      log('  providers failed for this candidate (' + providerFails + '/' + MAX_PROVIDER_FAILS + ')');
+      if (providerFails >= MAX_PROVIDER_FAILS) { log('  providers refused ' + providerFails + ' candidates in a row - ending the run'); return finish('ai_failed'); }
+      await sleep(PROVIDER_BACKOFF_MS);   // space the calls so the next candidate does not collide with the same limit
+      continue;
+    }
+    providerFails = 0;
     if (a.is_duplicate === true || a.is_duplicate === 'true') { log('  duplicate per AI'); seenLinks.add(c.link); if (!DRY_RUN) { const pl = rj('data/published_links.json', []); pl.push(c.link); wj('data/published_links.json', pl); } reject(c, 'duplicate per AI'); continue; }
     a.body = cleanBody(cleanBody(sanitize(String(a.body || ''))));
     let q = check(a, cats);

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T15:31:28.454Z",
+ "at": "2026-12-17T01:06:40.196Z",
  "alerts": [
   {
    "type": "jump",
@@ -7,40 +7,29 @@
    "name": "فيفو V60 لايت 5G G",
    "store": "miamicenter",
    "old": 17065,
-   "new": 22500,
-   "pct": 31.8,
-   "at": "2026-12-16T15:31:28.454Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|samsung|سامسونج جالاكسي A07 4G|4|64",
-   "name": "سامسونج جالاكسي A07 4G",
-   "store": "jumia",
-   "old": 9485,
-   "new": 19970,
-   "pct": 110.5,
-   "at": "2026-12-16T15:31:28.454Z"
+   "new": 22838,
+   "pct": 33.8,
+   "at": "2026-12-17T01:06:40.196Z"
   }
  ],
  "sources": [
   {
    "id": "dream2000",
    "ok": true,
-   "rows": 133,
+   "rows": 132,
    "held": 0
   },
   {
    "id": "miamicenter",
    "ok": true,
-   "rows": 304,
+   "rows": 306,
    "held": 1
   },
   {
    "id": "elhashimstore",
-   "ok": false,
-   "rows": 157,
-   "carried": true,
-   "error": "The operation was aborted due to timeout"
+   "ok": true,
+   "rows": 159,
+   "held": 0
   },
   {
    "id": "elavocatomobile",
@@ -87,8 +76,8 @@
   {
    "id": "jumia",
    "ok": true,
-   "rows": 320,
-   "held": 1
+   "rows": 321,
+   "held": 0
   }
  ]
 }

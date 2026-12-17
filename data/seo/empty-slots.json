@@ -1,5 +1,27 @@
 [
   {
+    "at": "2026-12-17T05:01:10.403Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 14,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "During the Avengers: Doomsday press tour Anthony Mackie revealed that he had GTA 6 'months",
+        "source": "PC Gamer",
+        "reason": "thin body 596w"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more informat",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
+      "thin body 596w < 650"
+    ]
+  },
+  {
     "at": "2026-12-17T04:43:11.955Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

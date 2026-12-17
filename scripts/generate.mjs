@@ -128,6 +128,10 @@ const Q_INTENTS = [
 ];
 function qIntentOf(t) { const s = String(t || ''); for (const [k, rx] of Q_INTENTS) if (rx.test(s)) return k; return ''; }
 const QUESTION_SHARE_MIN = +(E.QUESTION_SHARE_MIN || 0.5);
+// Owner via main, 17 Dec 2026 (quota emergency): while the provider quota is short, spend it on
+// question-shaped candidates only - one complete article beats three thin ones. QUESTION_ONLY=1 turns the
+// day into question candidates only; it is a temporary switch, not a change to volume or the floor.
+const QUESTION_ONLY = E.QUESTION_ONLY === '1';
 const QDESK_MAX = +(E.QDESK_MAX || 3);
 const QDESK_ON = E.QDESK !== '0';
 
@@ -773,10 +777,16 @@ async function main() {
   if (trendOnly) { cands = cands.filter(c => c.trend >= TREND_MIN); log('trend-only mode (' + todayCount + '/' + MAX_PER_DAY + ' today), trending candidates:', cands.length); }
   // Question desk: when today is short of the question share, real question candidates (built from our own
   // price and spec readings) join the pool and are tried before the news stream.
-  if (needQuestion) {
+  if (needQuestion || QUESTION_ONLY) {
     const qc = questionCandidates(now, index);
     if (qc.length) { cands.push(...qc); log('question desk:', qc.length, 'candidates |', qc.map(c => c.title.slice(0, 45)).join(' || ')); }
     else log('question desk: no candidate (share ' + qShare.toFixed(2) + ')');
+  }
+  if (QUESTION_ONLY) {
+    const before = cands.length;
+    cands = cands.filter(c => !!c.qIntent);
+    log('QUESTION_ONLY: ' + cands.length + ' of ' + before + ' candidates kept (question-shaped only)');
+    if (!cands.length) return finish('no_candidates');
   }
   if (E.QDESK_DEBUG === '1') { log('QDESK_DEBUG:', JSON.stringify((cands.filter(c => c.qIntent) || []).map(c => ({ title: c.title, digest: c.text })), null, 1).slice(0, 5000)); return finish('qdesk_debug'); }
   log('question mix today:', qToday + '/' + todayArts.length, '(share ' + qShare.toFixed(2) + ')', needQuestion ? '-> question candidates boosted' : '-> on target');

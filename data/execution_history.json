@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-17T19:57:10.329Z",
+    "status": "published",
+    "title": "سعر ومواصفات آبل آيفون 17 برو ماكس في مصر والسعودية",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-17T19:15:36.255Z",
     "status": "published",
     "title": "سعر ومواصفات سامسونج جالاكسي A37 5G في مصر",
@@ -720,18 +729,5 @@
       "thin after dropping unverified numbers (565w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-16T04:01:08.562Z",
-    "status": "ai_failed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (620w)",
-      "thin after dropping unverified numbers (547w)",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (531w)"
-    ],
-    "provider": ""
   }
 ]

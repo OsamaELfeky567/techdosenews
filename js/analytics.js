@@ -134,7 +134,41 @@ var tdnSc=document.createElement("script");tdnSc.async=true;tdnSc.src="https://w
 }
 (function () {
   var started = false;
+  // Consent gate for the EEA and the UK (18 Dec 2026). Nothing non-essential runs there until the
+  // visitor says yes: no Analytics, no pixel, no Clarity, no StatCounter and no AdSense loader.
+  var EU = (function () {
+    try {
+      var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+      if (/^Europe\//.test(tz)) return true;
+      var region = String(navigator.language || '').toUpperCase().split('-')[1] || '';
+      return ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','GB','IS','LI','NO','CH'].indexOf(region) >= 0;
+    } catch (e) { return false; }
+  })();
+  var choice = null;
+  try { choice = localStorage.getItem('td_consent'); } catch (e) {}
+  function banner() {
+    if (document.getElementById('tdConsent')) return;
+    var d = document.createElement('div');
+    d.id = 'tdConsent';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-label', 'موافقة الكوكيز');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483001;background:#0f1724;color:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 12px 30px rgba(0,0,0,.35);font-family:Cairo,system-ui,sans-serif;direction:rtl;max-width:680px;margin:0 auto';
+    d.innerHTML = '<div style="font-size:.95rem;line-height:1.7;margin-bottom:10px">نستخدم أدوات قياس وإعلانات (Google Analytics وAdSense وMeta وClarity وStatCounter) لتطوير الموقع. لا تعمل قبل موافقتك، وتقدر ترفض وتقرأ الموقع عادي. <a href="/privacy.html" style="color:#93c5fd">سياسة الخصوصية</a></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="tdConsentYes" style="flex:1;min-width:120px;background:#2563eb;color:#fff;border:0;border-radius:9px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer">موافق</button>' +
+      '<button id="tdConsentNo" style="flex:1;min-width:120px;background:transparent;color:#fff;border:1px solid #475569;border-radius:9px;padding:10px 16px;font:inherit;cursor:pointer">رفض</button></div>';
+    document.body.appendChild(d);
+    document.getElementById('tdConsentYes').onclick = function () { save('granted'); go(); };
+    document.getElementById('tdConsentNo').onclick = function () { save('denied'); };
+  }
+  function save(v) {
+    choice = v;
+    try { localStorage.setItem('td_consent', v); } catch (e) {}
+    var d = document.getElementById('tdConsent');
+    if (d) d.parentNode.removeChild(d);
+  }
+  window.__tdConsentReset = function () { try { localStorage.removeItem('td_consent'); } catch (e) {} location.reload(); };
   function go() {
+    if (EU && choice !== 'granted') return;
     if (started) return; started = true;
     try { __tdBoot(); } catch (e) {}
     try {
@@ -151,6 +185,7 @@ var tdnSc=document.createElement("script");tdnSc.async=true;tdnSc.src="https://w
   ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove'].forEach(function (ev) {
     window.addEventListener(ev, go, { once: true, passive: true });
   });
+  if (EU && !choice) { banner(); return; }
   if (document.readyState === 'complete') setTimeout(go, 4000);
   else window.addEventListener('load', function () { setTimeout(go, 4000); });
   setTimeout(go, 8000);

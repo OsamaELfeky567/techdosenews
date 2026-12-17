@@ -1142,5 +1142,36 @@
    "os": "iOS"
   },
   "bs_key": "apple|iphone air 5g|256"
+ },
+ {
+  "slug": "vivo-y05-4g",
+  "brand": "vivo",
+  "name_ar": "فيفو Y05 4G",
+  "name_en": "vivo Y05 4G",
+  "launch": "2026",
+  "bs_key": "vivo|y05 4g|64",
+  "keywords": [
+   "vivo y05",
+   "y05 4g",
+   "فيفو y05",
+   "فيفو Y05 4G"
+  ],
+  "specs_source": "https://www.vivo.com/in/products/param/y05",
+  "specs_source_name": "vivo (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-17",
+  "specs": {
+   "screen": "6.74 بوصة LCD بدقة HD+ (1600×720) بمعدل تحديث حتى 120Hz",
+   "chip": "Unisoc T7225 ثماني النوى بتصنيع 12 نانومتر",
+   "ram": "4GB (LPDDR4X، مع إمكانية توسيع 4GB إضافية)",
+   "storage": "64GB (eMMC5.1، وmicroSD حتى 2TB)",
+   "camera": "8MP رئيسية بفتحة f/2.0 مع فلاش خلفي",
+   "front": "5MP بفتحة f/2.2",
+   "battery": "6500 مللي أمبير",
+   "charging": "15 واط",
+   "weight": "209 جرام",
+   "thickness": "8.39 مم",
+   "water": "IP65",
+   "os": "OriginOS 6.0 مع أندرويد 16"
+  }
  }
 ]

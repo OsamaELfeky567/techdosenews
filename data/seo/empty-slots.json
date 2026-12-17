@@ -1,5 +1,99 @@
 [
   {
+    "at": "2026-12-17T18:57:13.162Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 22,
+    "tried": 22,
+    "rejected": [
+      {
+        "title": "GTA VI had the biggest game launch in US history",
+        "source": "The Verge",
+        "reason": "thin before expansion (303w)"
+      },
+      {
+        "title": "Surprising no one, GTA 6 had the biggest video game launch in US history - and it lifted u",
+        "source": "Eurogamer",
+        "reason": "thin before expansion (131w)"
+      },
+      {
+        "title": "Witcher 4 Dev &#8220;In Awe&#8221; Of GTA 6, Won&#8217;t Try To Replicate It",
+        "source": "GameSpot",
+        "reason": "thin before expansion (256w)"
+      },
+      {
+        "title": "GTA VI has made me obsessed with virtual photography",
+        "source": "The Verge",
+        "reason": "thin before expansion (182w)"
+      },
+      {
+        "title": "The Rock Would Love To Be In A GTA Movie, But Will It Ever Happen?",
+        "source": "GameSpot",
+        "reason": "thin after unverified numbers dropped (618w)"
+      },
+      {
+        "title": "GTA 6 And Zelda Basically Carried The US Gaming Industry Through November",
+        "source": "GameSpot",
+        "reason": "thin after unverified numbers dropped (384w)"
+      },
+      {
+        "title": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed",
+        "source": "IGN",
+        "reason": "thin, expansion budget spent (456w)"
+      },
+      {
+        "title": "'Sit Tight for the Official PC Version' — Nexus Mods Calls for Patience as GTA 6 Mod Clips",
+        "source": "IGN",
+        "reason": "thin before expansion (309w)"
+      },
+      {
+        "title": "China&#8217;s GTA 6 Ban Expands After Taiwan Flag Controversy",
+        "source": "GameSpot",
+        "reason": "thin before expansion (286w)"
+      },
+      {
+        "title": "GTA 6: Secret fishing lure, Candy Fish location",
+        "source": "VGC",
+        "reason": "thin before expansion (265w)"
+      },
+      {
+        "title": "GTA 6 Trading Cards Are Arriving December 18, With Limited Stock at IGN Store",
+        "source": "IGN",
+        "reason": "thin before expansion (221w)"
+      },
+      {
+        "title": "GTA 6 smashes US sales records, fuelling the games industry&#8217;s biggest November on re",
+        "source": "VGC",
+        "reason": "thin, expansion budget spent (519w)"
+      },
+      {
+        "title": "China Outright Bans GTA 6 From Livestreaming Sites, But Players Are Still Finding Workarou",
+        "source": "IGN",
+        "reason": "thin, expansion budget spent (359w)"
+      },
+      {
+        "title": "GTA 6's Lucia Caminos shows us there is no one way to be Latina",
+        "source": "Eurogamer",
+        "reason": "thin before expansion (292w)"
+      },
+      {
+        "title": "During the Avengers: Doomsday press tour Anthony Mackie revealed that he had GTA 6 'months",
+        "source": "PC Gamer",
+        "reason": "thin, expansion budget spent (327w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 303w < 325",
+      "thin before expansion 131w < 325",
+      "thin before expansion 256w < 325",
+      "thin before expansion 182w < 325",
+      "thin after dropping unverified numbers (618w)",
+      "thin after dropping unverified numbers (384w)",
+      "expansion budget spent (2 candidates already grown)"
+    ]
+  },
+  {
     "at": "2026-12-17T18:29:11.793Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

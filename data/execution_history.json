@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-17T18:57:13.162Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 303w < 325",
+      "thin before expansion 131w < 325",
+      "thin before expansion 256w < 325",
+      "thin before expansion 182w < 325"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T18:29:11.793Z",
     "status": "no_article_passed",
     "title": "",
@@ -724,18 +737,5 @@
       "gemini:gemini-3.6-flash: Unexpected end of JSON input"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-15T21:52:20.021Z",
-    "status": "published",
-    "title": "مشكلات تقنية تواجه مستخدمي جيمناي في إرسال الرسائل الصوتية عبر أندرويد",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (562w)",
-      "thin after dropping unverified numbers (292w)",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (463w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

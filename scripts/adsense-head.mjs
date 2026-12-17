@@ -53,6 +53,9 @@ export function ensureAdsenseHead(root = '.') {
       continue;
     }
     if (h.includes('adsbygoogle.js')) { already++; continue; }
+    // Nothing to inject while the tag is empty: writing an empty line here churned 600 files on every
+    // build and bloated every publish commit (18 Dec 2026).
+    if (!ADSENSE_TAG) { skipped++; continue; }
     const i = h.indexOf('</head>');
     if (i < 0) { skipped++; continue; }
     fs.writeFileSync(file, h.slice(0, i) + ADSENSE_TAG + '\n' + h.slice(i), 'utf8');

@@ -184,6 +184,21 @@
     window.TDSeason = { season: name, count: parts.length, set: function (s) { if (PRESETS[s]) { name = s; resize(); start(); window.TDSeason.season = s; window.TDSeason.count = parts.length; } }, off: function () { ENABLED = false; destroy(); } };
   }
 
-  if (document.body) mount();
-  else document.addEventListener('DOMContentLoaded', mount);
+  // The field is decoration, and it used to start before the first paint, taking main-thread time away
+  // from the hero and the LCP image. It now waits for the load event plus one idle slice, so the first
+  // seconds on a phone stay free for the content (18 Dec 2026).
+  function whenIdle(fn) {
+    if (window.requestIdleCallback) { try { return window.requestIdleCallback(fn, { timeout: 1500 }); } catch (e) {} }
+    return setTimeout(fn, 400);
+  }
+  function boot() {
+    var q = '';
+    try { q = new URLSearchParams(location.search).get('season') || ''; } catch (e) {}
+    if (q) return mount();          // ?season= is a preview, show it at once
+    whenIdle(mount);
+  }
+  if (document.body) { if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot); }
+  else document.addEventListener('DOMContentLoaded', function () {
+    if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
+  });
 })();

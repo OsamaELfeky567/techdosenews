@@ -221,9 +221,14 @@ if (OUT === '.') {
 
 if (OUT === '.' && globalThis.__lightList) {
   const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // The home list draws its thumbnails at 100x70, but the raw Pexels URL is the 940x650 @2x original
+  // (150-250KB each, 1.6MB for the twelve cards). Ask Pexels for a 200x140 WebP instead: 8x fewer bytes,
+  // still 2x the drawn size on a retina phone (18 Dec 2026).
+  const pxThumb = (u, w, h) => /^https?:\/\/(images\.)?pexels\.com\//.test(String(u || ''))
+    ? String(u).split('?')[0] + '?auto=compress&cs=tinysrgb&fm=webp&w=' + w + '&h=' + h + '&fit=crop&dpr=1' : String(u || '');
   const cards = globalThis.__lightList.slice(0, 12).filter(a => a.path).map(a => {
     const cat = Array.isArray(a.tags) && a.tags[0] ? '<span class="sb-latest-cat">' + esc(a.tags[0]) + '</span>' : '';
-    const img = /^https?:/.test(a.image || '') ? '<img src="' + esc(a.image) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async" width="100" height="70">' : '';
+    const img = /^https?:/.test(a.image || '') ? '<img src="' + esc(pxThumb(a.image, 200, 140)) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async" width="100" height="70">' : '';
     return '<a class="sb-latest-item" href="' + esc(a.path) + '">' + img + '<div class="sb-latest-info">' + cat + '<h4>' + esc(a.title) + '</h4></div></a>';
   }).join('');
   const ih = 'index.html';
@@ -233,7 +238,7 @@ if (OUT === '.' && globalThis.__lightList) {
   // CLS ~1.0). With it in the HTML the image is fetched with the document and nothing shifts.
   const top = globalThis.__lightList[0];
   if (top) {
-    const heroImg = top.hero_image || (/^https?:/.test(top.image || '') ? top.image : '');
+    const heroImg = top.hero_image || (/^https?:/.test(top.image || '') ? pxThumb(top.image, 900, 506) : '');
     const srcset = top.hero_image && top.hero_image_small ? ` srcset="${esc(top.hero_image_small)} 720w, ${esc(top.hero_image)} 1200w" sizes="(max-width: 768px) 100vw, 800px"` : '';
     const tags = (Array.isArray(top.tags) ? top.tags.slice(0, 2) : []).map(t => `<span class="sb-tag-pill sb-tag-pill-sm">${esc(t)}</span>`).join('');
     // A generated card already has the headline drawn into the image. Printing the same title over it doubled

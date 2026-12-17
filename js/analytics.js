@@ -1,7 +1,7 @@
 /* Third-party gate (18 Dec 2026). GTM, Clarity, StatCounter, the Meta pixel and the AdSense loader all
    used to run before the page was interactive: 1.0-1.4s of main-thread blocking on a mid-range phone.
-   Nothing here is needed to read the site, so it all starts on the first real interaction, or 2s after
-   load, or 6s at the latest. The gtag stub stays immediate so any inline call still queues. */
+   Nothing here is needed to read the site, so it all starts on the first real interaction, or 4s after
+   load, or 8s at the latest. The gtag stub stays immediate so any inline call still queues. */
 window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 window.adsbygoogle = window.adsbygoogle || [];

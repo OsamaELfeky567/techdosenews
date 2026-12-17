@@ -1,0 +1,8 @@
+# Not deployed. Deploy only after the td-arabi.com record is proxied through Cloudflare (orange cloud),
+# then: cd workers/old-links-redirect && wrangler deploy
+name = "td-old-links"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# The route is added in the dashboard (or with `wrangler routes add`) once the zone is proxied:
+#   td-arabi.com/article.html*  ->  td-old-links

@@ -491,6 +491,11 @@ function check(a, cats) {
 // ---------- quality gate: nothing thin, broken, truncated, duplicate or off-style ships ----------
 const bodyText = h => strip(h || '');
 const bodyToks = h => new Set((bodyText(h).match(/[\p{L}\p{N}]{4,}/gu) || []));
+// Two question titles are only duplicates when they carry the same model number: «جالاكسي A37 5G» and
+// «جالاكسي A17 5G» are different phones even though the template words and the brand are identical.
+const modelNumbers = (t) => new Set((String(t || '').match(/\d{2,}/g) || []));
+const sameModelNumber = (a, b) => { const A = modelNumbers(a), B = modelNumbers(b); if (!A.size || !B.size) return true; for (const x of A) if (B.has(x)) return true; return false; };
+const qTitleCore = (t) => String(t || '').replace(/(سعر|أسعار|اسعار|ومواصفات|مواصفات|في|مصر|والسعودية|أفضل|افضل|مقارنة|بين|موعد|الإطلاق|الاطلاق|هل|يستحق|أماكن|اماكن|الشراء)/g, ' ').replace(/\s+/g, ' ').trim();
 function gate(a, c, index) {
   const t = bodyText(a.body), problems = [];
   if (!/<\/(ul|ol)>\s*$/i.test(String(a.body)) && !/[.!؟?:»"”)…]$/.test(t.trim())) problems.push('truncated body');
@@ -502,7 +507,10 @@ function gate(a, c, index) {
   const bt = bodyToks(a.body);
   for (const x of index.slice(0, 120)) {
     if (x.link && x.link === c.link) { problems.push('same source link as ' + x.id); break; }
-    if (jaccard(x.title, a.title) > 0.4) { problems.push('near-duplicate title of ' + x.id); break; }
+    // Question-desk titles share one template («سعر ومواصفات X في مصر»), so the raw comparison called two
+    // different phones duplicates and blocked every second question article (17 Dec 2026). The template words
+    // are removed before the comparison, so the model name is what decides.
+    if (c.qIntent ? (sameModelNumber(x.title, a.title) && jaccard(qTitleCore(x.title), qTitleCore(a.title)) > 0.4) : jaccard(x.title, a.title) > 0.4) { problems.push('near-duplicate title of ' + x.id); break; }
     if (sameEvent(a, x, index)) { problems.push('same event as ' + x.id + ' (' + String(x.title || '').slice(0, 40) + ')'); break; }
     const xt = bodyToks(x.body); let n = 0; for (const w of bt) if (xt.has(w)) n++;
     if (bt.size && xt.size && n / (bt.size + xt.size - n) >= 0.3) { problems.push('near-duplicate body of ' + x.id); break; }

@@ -11,7 +11,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const ADSENSE_CLIENT = 'ca-pub-4027440045681924';
-export const ADSENSE_TAG = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>`;
+// The AdSense loader is injected by js/analytics.js after the page is readable (18 Dec 2026), so this
+// stays empty; the constant is kept so the callers do not change.
+export const ADSENSE_TAG = '';
 
 const LOADER_RE = /[ \t]*<script[^>]*adsbygoogle\.js[^>]*><\/script>[ \t]*\r?\n?/gi;
 

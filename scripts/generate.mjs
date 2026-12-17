@@ -1159,7 +1159,7 @@ function entityHistoryProblem(c) {
     // Audit 18 Dec, items 3 and 5: a body that is mostly filler, or a figure written in words, is a draft,
     // not an article. The candidate is skipped and the run continues with the next one.
     { const bp = bodyProblem(a.body, { minWords: MIN_WORDS, maxFiller: 0.3 }); if (bp) { res.errors.push('body rejected: ' + bp); log('  body rejected:', bp); reject(c, 'body ' + bp); continue; } }
-    { const sm = summaryProblem(a.excerpt); if (sm) { res.errors.push('summary rejected: ' + sm); log('  summary rejected:', sm); reject(c, 'summary ' + sm); continue; } }
+    { const sm = summaryProblem(a.excerpt, a.tags); if (sm) { res.errors.push('summary rejected: ' + sm); log('  summary rejected:', sm); reject(c, 'summary ' + sm); continue; } }
     // The editorial layer is the publish gate (owner 18 Dec 2026): one added fact with its source plus the
     // site's view, written for this article. No layer, no article - a missing article beats a templated block.
     let analysis = String(a.analysis || '').replace(/\s+/g, ' ').trim();

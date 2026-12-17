@@ -92,11 +92,15 @@ export function wordedNumberProblems(html) {
 // A summary that says "يتراوح السعر بين أسعار محددة" is worse than no summary: require a figure or a
 // named thing. Latin product names and company names count as specific; "شركة كبرى" does not.
 const VAGUE_ENTITY = /شركه كبرى|شركه عالميه|منصه شهيره|احد الشركات|احدي الشركات|مصادر مطلعه|تقارير حديثه/;
-export function summaryProblem(excerpt) {
+export function summaryProblem(excerpt, tags = []) {
   const t = String(excerpt || '').trim();
   if (!t) return 'missing summary';
   if (VAGUE_ENTITY.test(t)) return 'summary names no entity';
-  const specific = /\d/.test(t) || /[A-Za-z][A-Za-z0-9.-]{2,}/.test(t) || /[٠-٩]/.test(t);
+  const namesIt = (Array.isArray(tags) ? tags : []).some((tag) => {
+    const w = String(tag || '').trim();
+    return w.length > 3 && t.includes(w);
+  });
+  const specific = /[\d٠-٩]/.test(t) || /[A-Za-z][A-Za-z0-9.-]{2,}/.test(t) || namesIt;
   if (!specific) return 'summary has no figure or named entity';
   return '';
 }

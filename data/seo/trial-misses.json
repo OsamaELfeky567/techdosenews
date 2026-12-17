@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-17T18:29:11.793Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "رصد أسعار td-arabi"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash empty",
+      "structure: 2 heading(s) with no text under them"
+    ]
+  },
+  {
     "at": "2026-12-17T17:47:52.586Z",
     "status": "no_article_passed",
     "words_tried": [],

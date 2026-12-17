@@ -1,5 +1,24 @@
 [
   {
+    "at": "2026-12-17T18:29:11.793Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 1,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A37 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "structure 2 heading(s) with no text under them"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash empty",
+      "structure: 2 heading(s) with no text under them"
+    ]
+  },
+  {
     "at": "2026-12-17T17:47:52.586Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-17T18:29:11.793Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash empty",
+      "structure: 2 heading(s) with no text under them"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T17:47:52.586Z",
     "status": "no_article_passed",
     "title": "",
@@ -724,19 +735,6 @@
       "thin after dropping unverified numbers (292w)",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
       "thin after dropping unverified numbers (463w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-15T21:29:08.941Z",
-    "status": "published",
-    "title": "جوجل تطلق تحديثات جديدة لتطبيق جيمناي على أجهزة ماك وويندوز لتحسين الإنتاجية",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
-      "groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` on tokens per ",
-      "thin after dropping unverified numbers (417w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   }

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-17T11:57:12.148Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 3684",
+      "thin after dropping unverified numbers (601w)",
+      "thin before expansion 261w < 325",
+      "structure: 1 heading(s) with no text under them"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T11:27:34.710Z",
     "status": "published",
     "title": "سعر ومواصفات سامسونج جالاكسي A17 5G في مصر",
@@ -739,16 +752,5 @@
       "thin after dropping unverified numbers (467w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-15T12:15:11.229Z",
-    "status": "published",
-    "title": "استعراض بنية هواوي التقنية لدعم الذكاء الاصطناعي وتحديات أمن البيانات",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (637w)",
-      "thin after dropping unverified numbers (561w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

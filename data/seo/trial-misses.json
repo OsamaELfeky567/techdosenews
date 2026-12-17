@@ -1,5 +1,33 @@
 [
   {
+    "at": "2026-12-17T11:57:12.148Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "GSMArena",
+      "PC Gamer",
+      "GameSpot",
+      "Google Trends",
+      "Google Trends",
+      "Eurogamer",
+      "VGC",
+      "VGC",
+      "VGC",
+      "VGC",
+      "Google Trends"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 3684",
+      "thin after dropping unverified numbers (601w)",
+      "thin before expansion 261w < 325",
+      "structure: 1 heading(s) with no text under them",
+      "thin before expansion 229w < 325",
+      "thin before expansion 233w < 325",
+      "thin before expansion 265w < 325"
+    ]
+  },
+  {
     "at": "2026-12-17T10:57:10.314Z",
     "status": "no_article_passed",
     "words_tried": [],

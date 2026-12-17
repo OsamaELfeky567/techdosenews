@@ -1,5 +1,79 @@
 [
   {
+    "at": "2026-12-17T11:57:12.148Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 11,
+    "tried": 11,
+    "rejected": [
+      {
+        "title": "Apple turns to Micron for American-made memory",
+        "source": "GSMArena",
+        "reason": "thin after unverified numbers dropped (601w)"
+      },
+      {
+        "title": "During the Avengers: Doomsday press tour Anthony Mackie revealed that he had GTA 6 'months",
+        "source": "PC Gamer",
+        "reason": "thin before expansion (261w)"
+      },
+      {
+        "title": "People Are Using Sticky-Bomb-Covered Deer As Weapons In GTA 6, And It&#8217;s Carnage",
+        "source": "GameSpot",
+        "reason": "structure 1 heading(s) with no text under them"
+      },
+      {
+        "title": "States sue AI companies to block ‘out-of-control’ models",
+        "source": "Google Trends",
+        "reason": "duplicate per AI"
+      },
+      {
+        "title": "Google تطلق نموذج Titanium الذكى لاكتشاف الثغرات السيبرانية الخطيرة",
+        "source": "Google Trends",
+        "reason": "thin before expansion (229w)"
+      },
+      {
+        "title": "Grand Theft Auto 6 is no mockery of \"weird Florida\" - it's a loving homage",
+        "source": "Eurogamer",
+        "reason": "thin before expansion (233w)"
+      },
+      {
+        "title": "GTA 6: When to sell AudaCity’s Dacity Coin for maximum profit",
+        "source": "VGC",
+        "reason": "thin before expansion (265w)"
+      },
+      {
+        "title": "GTA 6: Full Vice City retro easter egg walkthrough, all rewards",
+        "source": "VGC",
+        "reason": "thin before expansion (245w)"
+      },
+      {
+        "title": "GTA 6 Skunk Ape questline walkthrough: All effigy locations and choices",
+        "source": "VGC",
+        "reason": "thin, expansion budget spent (343w)"
+      },
+      {
+        "title": "GTA 6 Chapter 2 Mission List: Every Mission in Order &#038; Point Of No Return",
+        "source": "VGC",
+        "reason": "thin before expansion (258w)"
+      },
+      {
+        "title": "Prediction: Wall Street's Largest-Ever IPO, Anthropic, Will Plunge to This Share Price in ",
+        "source": "Google Trends",
+        "reason": "thin before expansion (250w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 3684",
+      "thin after dropping unverified numbers (601w)",
+      "thin before expansion 261w < 325",
+      "structure: 1 heading(s) with no text under them",
+      "thin before expansion 229w < 325",
+      "thin before expansion 233w < 325",
+      "thin before expansion 265w < 325"
+    ]
+  },
+  {
     "at": "2026-12-17T10:57:10.314Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

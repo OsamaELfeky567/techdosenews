@@ -9,6 +9,7 @@ import { growToFloor, wordsOf } from './lib/expand.mjs';
 import { lintTitle } from './title-lint.mjs';
 import { AR_NUMBER_WORDS, bodyFactCheck, dropOrphanHeadings, structureProblems } from './article-guards.mjs';
 import { layerProblem, factKindOf } from './lib/editorial-layer.mjs';
+import { stripFiller, bodyProblem, summaryProblem, fillerSentenceRatio } from './lib/content-quality.mjs';
 
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
@@ -1009,6 +1010,33 @@ async function main() {
   const MAX_PROVIDER_FAILS = +(E.MAX_PROVIDER_FAILS || 3);
   const PROVIDER_BACKOFF_MS = +(E.PROVIDER_BACKOFF_SEC || 25) * 1000;
   let providerFails = 0;
+
+// Audit 18 Dec, item 3: no entity may fill the day, the same event is never rewritten inside 72 hours,
+// and a US-local story with no Egyptian or Gulf reader is not our news.
+const US_LOCAL = /الضمان الاجتماعي|ميديكير|ميديكيد|401k|ضريبه الدخل الامريكي|ولاية امريكيه|الكونغرس الامريكي|البيت الابيض يعلن/i;
+const GULF_EG_ANGLE = /مصر|السعوديه|الخليج|الامارات|الكويت|قطر|البحرين|عمان|ريال|جنيه|درهم/i;
+function entityKey(c) {
+  const t = [c.title, c.qAsk].filter(Boolean).join(' ');
+  const m = t.match(/[A-Za-z][A-Za-z0-9.+-]{2,}/);
+  if (c.primary_company) return String(c.primary_company).toLowerCase();
+  if (m) return m[0].toLowerCase();
+  return String((c.tags || [])[0] || '').trim().toLowerCase();
+}
+function entityHistoryProblem(c) {
+  const title = String(c.title || '');
+  if (US_LOCAL.test(title + ' ' + String(c.fullText || '').slice(0, 400)) && !GULF_EG_ANGLE.test(title)) return 'US-local story with no Egypt/Gulf angle';
+  const key = entityKey(c);
+  if (!key) return 'no named entity';
+  const now = Date.now(), h24 = 24 * 3600e3, h72 = 72 * 3600e3;
+  const recent = index.filter(a => { const t = a.date ? new Date(a.date).getTime() : 0; return t && now - t < h72; });
+  const ofEntity = recent.filter(a => [a.title, ...(a.tags || []), a.primary_company || ''].join(' ').toLowerCase().includes(key));
+  const day = ofEntity.filter(a => now - new Date(a.date).getTime() < h24);
+  if (day.length >= 3) return `entity daily cap: ${key} already has ${day.length} today`;
+  if (/gta|جي تي ايه/.test(key) && day.length >= 2) return `topic cap: GTA already has ${day.length} today`;
+  if (ofEntity.some(a => sameTopic(a.title, title))) return `same event within 72h: ${key}`;
+  return '';
+}
+
   const reject = (c, reason) => { (res.rejected = res.rejected || []).push({ title: String(c.title || '').slice(0, 90), source: c.sourceName || '', reason }); log('  rejected:', reason); };
   res.candidates = uniq.length;
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
@@ -1016,6 +1044,7 @@ async function main() {
     if (Date.now() - runStart > RUN_BUDGET_MS) { log('time budget spent - stop trying new candidates'); res.errors.push('time budget spent after ' + (res.tried || []).length + ' candidates'); break; }
     log('try:', (c.bsRank ? 'best-seller #' + c.bsRank + ' | ' : '') + c.sourceName, '|', c.title);
     c._used = true;
+    { const eh = entityHistoryProblem(c); if (eh) { res.errors.push('candidate rejected: ' + eh); reject(c, eh); continue; } }
     (res.tried = res.tried || []).push(c.sourceName);
     c.fullText = c.text;
     if (!c.noFetch && c.link) { try { const t = strip(await get('https://r.jina.ai/' + c.link, 15000, { Accept: 'text/plain' })); if (t.length > c.text.length) c.fullText = t.slice(0, 7000); } catch {} }
@@ -1050,6 +1079,9 @@ async function main() {
     providerFails = 0;
     if (a.is_duplicate === true || a.is_duplicate === 'true') { log('  duplicate per AI'); seenLinks.add(c.link); if (!DRY_RUN) { const pl = rj('data/published_links.json', []); pl.push(c.link); wj('data/published_links.json', pl); } reject(c, 'duplicate per AI'); continue; }
     a.body = cleanBody(cleanBody(sanitize(String(a.body || ''))));
+    // Audit 18 Dec, item 3: the filler sections (spec lists, storage/RAM paragraphs, "hardware and software
+    // integration") go before anything is measured, so the word floor is filled with real content.
+    { const cl = stripFiller(a.body); if (cl.removedSections || cl.removedSentences) { log('  filler stripped:', cl.removedSections, 'section(s),', cl.removedSentences, 'sentence(s)'); a.body = cleanBody(cleanBody(sanitize(cl.html))); } }
     let q = check(a, cats);
     let rounds = 0;
     log('  quality', q.score, q.reasons.join(','), 'words', q.words);
@@ -1124,6 +1156,10 @@ async function main() {
     if (sp.length) { res.errors.push('structure: ' + sp.join('; ')); log('  structure rejected:', sp.join('; ')); reject(c, 'structure ' + sp.join('; ')); continue; }
     const img = await pickImage(c, a);
     const dims = img.dims || null;
+    // Audit 18 Dec, items 3 and 5: a body that is mostly filler, or a figure written in words, is a draft,
+    // not an article. The candidate is skipped and the run continues with the next one.
+    { const bp = bodyProblem(a.body, { minWords: MIN_WORDS, maxFiller: 0.3 }); if (bp) { res.errors.push('body rejected: ' + bp); log('  body rejected:', bp); reject(c, 'body ' + bp); continue; } }
+    { const sm = summaryProblem(a.excerpt); if (sm) { res.errors.push('summary rejected: ' + sm); log('  summary rejected:', sm); reject(c, 'summary ' + sm); continue; } }
     // The editorial layer is the publish gate (owner 18 Dec 2026): one added fact with its source plus the
     // site's view, written for this article. No layer, no article - a missing article beats a templated block.
     let analysis = String(a.analysis || '').replace(/\s+/g, ' ').trim();

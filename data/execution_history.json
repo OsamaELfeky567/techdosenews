@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-17T05:39:54.839Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "proofread groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` "
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T05:29:09.095Z",
     "status": "ai_failed",
     "title": "",
@@ -728,17 +741,6 @@
     "errors": [
       "feed coindesk: HTTP 429",
       "thin after dropping unverified numbers (647w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T21:43:11.758Z",
-    "status": "published",
-    "title": "أوبن إيه آي تطلق واجهة سكاي دايف الجديدة لتشغيل الحواسيب بالكلمات",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techwd: This operation was aborted",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

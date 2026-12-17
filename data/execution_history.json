@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-17T20:43:28.468Z",
+    "status": "published",
+    "title": "سعر ومواصفات سامسونج جالاكسي A57 5G في مصر",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-17T19:57:10.329Z",
     "status": "published",
     "title": "سعر ومواصفات آبل آيفون 17 برو ماكس في مصر والسعودية",
@@ -716,18 +726,5 @@
       "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` "
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-16T04:35:36.827Z",
-    "status": "published",
-    "title": "تصريحات مثيرة للجدل من إبيك جيمز بشأن تطوير ألعاب مثل جي تي إيه 6 بالذكاء الاصطناعي",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (570w)",
-      "thin after dropping unverified numbers (570w)",
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 3716",
-      "thin after dropping unverified numbers (565w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

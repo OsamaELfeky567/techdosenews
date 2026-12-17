@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-17T05:29:09.095Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin after dropping unverified numbers (382w)",
+      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "proofread gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T05:01:10.403Z",
     "status": "ai_failed",
     "title": "",
@@ -728,18 +741,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-14T20:54:27.332Z",
-    "status": "published",
-    "title": "نجاح مطورين في كسر حماية شاشة التحكم الخلفية Xiaomi YU7 والكشف عن مواصفات العتاد",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (640w)",
-      "thin after dropping unverified numbers (337w)",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (628w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

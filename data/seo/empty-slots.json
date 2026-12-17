@@ -1,5 +1,30 @@
 [
   {
+    "at": "2026-12-17T13:43:09.497Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 2,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات آبل آيفون 18 برو ماكس 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "structure 1 heading(s) with no text under them"
+      },
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A37 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "gate: near-duplicate title of art-1797506937777-tq49t7"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "structure: 1 heading(s) with no text under them",
+      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "gate: near-duplicate title of art-1797506937777-tq49t7"
+    ]
+  },
+  {
     "at": "2026-12-17T12:57:15.204Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

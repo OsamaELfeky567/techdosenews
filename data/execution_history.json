@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-17T13:43:09.497Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "structure: 1 heading(s) with no text under them",
+      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "gate: near-duplicate title of art-1797506937777-tq49t7"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T12:57:15.204Z",
     "status": "no_article_passed",
     "title": "",
@@ -734,19 +746,6 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
       "thin after dropping unverified numbers (557w)",
       "structure: 1 heading(s) with no text under them"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-15T14:29:24.810Z",
-    "status": "published",
-    "title": "موقع Ars Technica يعلن عن حاجته لتوظيف محرر تقني متخصص في مجال الذكاء الاصطناعي",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: fetch failed",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (621w)",
-      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   }

@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-17T21:57:16.077Z",
+    "slot_utc": "00:17Z",
+    "status": "trend_topic_saturation",
+    "candidates": 0,
+    "tried": 0,
+    "rejected": [],
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ]
+  },
+  {
     "at": "2026-12-17T21:16:18.950Z",
     "slot_utc": "00:17Z",
     "status": "trend_topic_saturation",

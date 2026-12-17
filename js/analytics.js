@@ -1,3 +1,11 @@
+/* Third-party gate (18 Dec 2026). GTM, Clarity, StatCounter, the Meta pixel and the AdSense loader all
+   used to run before the page was interactive: 1.0-1.4s of main-thread blocking on a mid-range phone.
+   Nothing here is needed to read the site, so it all starts on the first real interaction, or 2s after
+   load, or 6s at the latest. The gtag stub stays immediate so any inline call still queues. */
+window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+window.adsbygoogle = window.adsbygoogle || [];
+function __tdBoot() {
 (function() {
   'use strict';
   var id = 'G-XJD3ENNWK9';
@@ -121,4 +129,29 @@ var tdnSc=document.createElement("script");tdnSc.async=true;tdnSc.src="https://w
     }
     fetch(url, { method: 'POST', body: body, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(function () {});
   } catch (e) {}
+})();
+
+}
+(function () {
+  var started = false;
+  function go() {
+    if (started) return; started = true;
+    try { __tdBoot(); } catch (e) {}
+    try {
+      if (!window.__tdAdsLoaded && /^https?:$/.test(location.protocol)) {
+        window.__tdAdsLoaded = true;
+        var a = document.createElement('script');
+        a.async = true;
+        a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4027440045681924';
+        a.crossOrigin = 'anonymous';
+        document.head.appendChild(a);
+      }
+    } catch (e) {}
+  }
+  ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove'].forEach(function (ev) {
+    window.addEventListener(ev, go, { once: true, passive: true });
+  });
+  if (document.readyState === 'complete') setTimeout(go, 2000);
+  else window.addEventListener('load', function () { setTimeout(go, 2000); });
+  setTimeout(go, 6000);
 })();

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-17T05:47:47.933Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 258w < 325",
+      "thin before expansion 244w < 325",
+      "thin before expansion 266w < 325",
+      "thin before expansion 247w < 325"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T05:39:54.839Z",
     "status": "ai_failed",
     "title": "",
@@ -731,16 +744,6 @@
     "errors": [
       "feed coindesk: HTTP 429",
       "thin after dropping unverified numbers (643w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-15T04:01:10.201Z",
-    "status": "published",
-    "title": "استغلال ثغرة في نظام إشراف إكس بوكس لتعليق حسابات اللاعبين بسبب إنجاز في لعبة",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (647w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

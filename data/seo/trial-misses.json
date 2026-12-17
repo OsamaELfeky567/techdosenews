@@ -1,5 +1,32 @@
 [
   {
+    "at": "2026-12-17T05:47:47.933Z",
+    "status": "ai_failed",
+    "words_tried": [
+      364
+    ],
+    "sources_tried": [
+      "Android Authority",
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "GSMArena",
+      "عرب هاردوير",
+      "PC Gamer",
+      "عرب هاردوير",
+      "عرب هاردوير"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 258w < 325",
+      "thin before expansion 244w < 325",
+      "thin before expansion 266w < 325",
+      "thin before expansion 247w < 325",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
+    ]
+  },
+  {
     "at": "2026-12-17T05:39:54.839Z",
     "status": "ai_failed",
     "words_tried": [],

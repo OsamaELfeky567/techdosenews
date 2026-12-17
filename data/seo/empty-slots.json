@@ -1,5 +1,99 @@
 [
   {
+    "at": "2026-12-17T08:29:12.857Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 19,
+    "tried": 19,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات هونر 600 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "thin before expansion (284w)"
+      },
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A37 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "thin before expansion (307w)"
+      },
+      {
+        "title": "Apple turns to Micron for American-made memory",
+        "source": "GSMArena",
+        "reason": "structure 1 empty <li>"
+      },
+      {
+        "title": "\"جيميناي\" ينصح مراهقة بقطع علاقتها بوالديها.. والأم تقاضي جوجل",
+        "source": "Google Trends",
+        "reason": "thin before expansion (227w)"
+      },
+      {
+        "title": "During the Avengers: Doomsday press tour Anthony Mackie revealed that he had GTA 6 'months",
+        "source": "PC Gamer",
+        "reason": "thin before expansion (281w)"
+      },
+      {
+        "title": "People Are Using Sticky-Bomb-Covered Deer As Weapons In GTA 6, And It&#8217;s Carnage",
+        "source": "GameSpot",
+        "reason": "structure 1 empty <li>; 1 heading(s) with no text under them"
+      },
+      {
+        "title": "Consumers see red as power networks get green light for 'EV charger tax'",
+        "source": "Google Trends",
+        "reason": "thin before expansion (217w)"
+      },
+      {
+        "title": "The UAE and its role in the prisoner exchange between Russia and Ukraine",
+        "source": "Google Trends",
+        "reason": "thin before expansion (261w)"
+      },
+      {
+        "title": "Grand Theft Auto 6 is no mockery of \"weird Florida\" - it's a loving homage",
+        "source": "Eurogamer",
+        "reason": "thin before expansion (200w)"
+      },
+      {
+        "title": "GTA 6: Full Vice City retro easter egg walkthrough, all rewards",
+        "source": "VGC",
+        "reason": "thin before expansion (250w)"
+      },
+      {
+        "title": "GTA 6: When to sell AudaCity’s Dacity Coin for maximum profit",
+        "source": "VGC",
+        "reason": "thin before expansion (289w)"
+      },
+      {
+        "title": "GTA 6 Skunk Ape questline walkthrough: All effigy locations and choices",
+        "source": "VGC",
+        "reason": "thin, expansion budget spent (371w)"
+      },
+      {
+        "title": "GTA 6 Chapter 2 Mission List: Every Mission in Order &#038; Point Of No Return",
+        "source": "VGC",
+        "reason": "thin before expansion (237w)"
+      },
+      {
+        "title": "Between the record-breaking launch of GTA 6 and a renewed love for single-player, CD Proje",
+        "source": "Eurogamer",
+        "reason": "duplicate per AI"
+      },
+      {
+        "title": "GTA 6: Full Alien UFO questline walkthrough",
+        "source": "VGC",
+        "reason": "thin, expansion budget spent (355w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 284w < 325",
+      "thin before expansion 307w < 325",
+      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "structure: 1 empty <li>",
+      "thin before expansion 227w < 325",
+      "thin before expansion 281w < 325",
+      "structure: 1 empty <li>; 1 heading(s) with no text under them"
+    ]
+  },
+  {
     "at": "2026-12-17T07:57:17.564Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-17T08:29:12.857Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 284w < 325",
+      "thin before expansion 307w < 325",
+      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "structure: 1 empty <li>"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T07:57:17.564Z",
     "status": "ai_failed",
     "title": "",
@@ -741,19 +754,6 @@
       "thin after dropping unverified numbers (469w)",
       "thin after dropping unverified numbers (647w)",
       "thin after dropping unverified numbers (597w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-15T06:57:09.568Z",
-    "status": "published",
-    "title": "تفاصيل تحديث تطبيق سامسونج نوتس الجديد وتعديلات واجهة الاستخدام",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed aitnews: This operation was aborted",
-      "thin after dropping unverified numbers (617w)",
-      "thin after dropping unverified numbers (632w)",
-      "thin after dropping unverified numbers (516w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

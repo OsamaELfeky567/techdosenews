@@ -1,5 +1,41 @@
 [
   {
+    "at": "2026-12-17T08:29:12.857Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "رصد أسعار td-arabi",
+      "رصد أسعار td-arabi",
+      "GSMArena",
+      "Google Trends",
+      "PC Gamer",
+      "GameSpot",
+      "Google Trends",
+      "Google Trends",
+      "Eurogamer",
+      "VGC",
+      "VGC",
+      "VGC",
+      "VGC",
+      "Eurogamer",
+      "VGC",
+      "Google Trends",
+      "Google Trends",
+      "GameSpot",
+      "Google Trends"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 284w < 325",
+      "thin before expansion 307w < 325",
+      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "structure: 1 empty <li>",
+      "thin before expansion 227w < 325",
+      "thin before expansion 281w < 325",
+      "structure: 1 empty <li>; 1 heading(s) with no text under them"
+    ]
+  },
+  {
     "at": "2026-12-17T07:57:17.564Z",
     "status": "ai_failed",
     "words_tried": [

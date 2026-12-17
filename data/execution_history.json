@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-17T10:59:09.725Z",
+    "status": "published",
+    "title": "سعر ومواصفات هونر 600 5G في مصر",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-17T10:15:09.490Z",
     "status": "no_article_passed",
     "title": "",
@@ -740,18 +750,5 @@
       "thin after dropping unverified numbers (597w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-15T10:43:11.193Z",
-    "status": "published",
-    "title": "كلود يتيح للمستخدمين تصميم أدوات ويدجت مخصصة لهواتف آيفون وأجهزة آيباد عبر الأوامر النصية",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (416w)",
-      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
-      "thin after dropping unverified numbers (367w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

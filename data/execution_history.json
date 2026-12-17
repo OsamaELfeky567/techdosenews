@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-17T15:15:10.826Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed aitnews: This operation was aborted",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gate: near-duplicate title of art-1797506937777-tq49t7"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T14:29:30.004Z",
     "status": "published",
     "title": "سعر ومواصفات آبل آيفون 18 برو ماكس 5G في مصر",
@@ -731,19 +743,6 @@
       "thin after dropping unverified numbers (529w)",
       "thin after dropping unverified numbers (553w)",
       "thin after dropping unverified numbers (591w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-15T16:43:12.151Z",
-    "status": "published",
-    "title": "منصة Public تطلق قائمة انتظار لمنصتها الجديدة للتداول المدعومة بالذكاء الاصطناعي",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin after dropping unverified numbers (531w)",
-      "thin after dropping unverified numbers (583w)",
-      "thin after dropping unverified numbers (638w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   }

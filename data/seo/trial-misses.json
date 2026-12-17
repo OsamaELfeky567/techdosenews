@@ -1,5 +1,19 @@
 [
   {
+    "at": "2026-12-17T15:15:10.826Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "رصد أسعار td-arabi"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "feed aitnews: This operation was aborted",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "gate: near-duplicate title of art-1797506937777-tq49t7"
+    ]
+  },
+  {
     "at": "2026-12-17T13:43:09.497Z",
     "status": "no_article_passed",
     "words_tried": [],

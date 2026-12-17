@@ -1053,12 +1053,32 @@ ${FOOTER}
 }
 
 // ---------- pages ----------
+// Owner rule (17 Dec 2026, via main): nothing publishes under 650 words, ever. A NEW article page whose
+// body is under the floor is never written. Pages that already exist and predate the rule still rebuild,
+// and every live page under the bar is listed at the end so it can be handled deliberately.
+const FLOOR_WORDS = 650;
+const bodyWords = (a) => String(a.body || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const floorBlocked = [];
+const floorThin = [];
 if (!SITEMAPS_ONLY) {
   let n = 0;
   for (const a of articles) {
     const rel = a.path.replace(/^\//, '') + 'index.html';
-    if (ONLY.size ? ONLY.has(a.path) : (ALL || !fs.existsSync(path.join(OUT, rel)))) { write(rel, articlePage(a)); n++; }
+    const exists = fs.existsSync(path.join(OUT, rel));
+    const w = bodyWords(a);
+    // The floor is checked before anything else: a page that does not exist yet and is under the bar is
+    // never written, whatever flag started the build.
+    if (!exists && w < FLOOR_WORDS) { floorBlocked.push({ path: a.path, words: w }); continue; }
+    if (ONLY.size ? ONLY.has(a.path) : (ALL || !exists)) { write(rel, articlePage(a)); n++; }
+    else if (w < FLOOR_WORDS) floorThin.push({ path: a.path, words: w, live: true });
   }
+  if (floorBlocked.length) {
+    console.log('FLOOR: refused to publish ' + floorBlocked.length + ' new article(s) under ' + FLOOR_WORDS + ' words: ' + floorBlocked.map(x => x.path + ' (' + x.words + 'w)').join(', '));
+    // In the real tree this is a stop, not a warning: a page that exists in the data but not on disk would 404.
+    if (OUT === '.' && !ONLY.size) { console.log('FLOOR: build stopped - fix or drop the article above'); process.exit(1); }
+  }
+  const thinLive = floorThin.filter(x => x.live).length;
+  if (thinLive) console.log('FLOOR: ' + thinLive + ' existing page(s) still under ' + FLOOR_WORDS + ' words (predate the rule, listed for the owner, not touched)');
   // prune pages of articles that were deleted or unpublished (only in the real tree)
   if (OUT === '.' && fs.existsSync('news')) {
     const keep = new Set(articles.map(a => a.path.split('/')[2]));

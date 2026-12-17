@@ -158,7 +158,7 @@ for (const a of articles) {
 }
 if (gscPages) console.log(`gsc rule: ${archCount} archived pages, ${archCount - archBlocked - archUncovered} keep index, ${archBlocked} noindex (zero impressions in 28 days)${archUncovered ? `, ${archUncovered} outside the ${GSC_SNAPSHOT_DATE} snapshot (kept index)` : ''}`);
 // ---------- header nav (direction B) ----------
-const NAV = [['news','/news/','آخر الأخبار'],['crypto','/crypto/','عملات رقمية'],['ai','/ai/','ذكاء اصطناعي'],['guides','/guides/','أدلة'],['reviews','/reviews/','مراجعات'],['compare','/compare/','مقارنات'],['prices','/prices/','أسعار الموبايلات'],['tools','/free-tools/','أدوات'],['about','/about.html','من نحن'],['contact','/contact.html','تواصل معنا']];
+const NAV = [['news','/news/','آخر الأخبار'],['crypto','/crypto/','عملات رقمية'],['ai','/ai/','ذكاء اصطناعي'],['guides','/guides/','أدلة'],['reviews','/reviews/','تقارير وتجارب'],['compare','/compare/','مقارنات'],['prices','/prices/','أسعار الموبايلات'],['tools','/free-tools/','أدوات'],['about','/about.html','من نحن'],['contact','/contact.html','تواصل معنا']];
 const NAV_HTML = NAV.map(([, h, l]) => `<a href="${h}">${l}</a>`).join('');
 const navSection = rel => {
   if (rel.startsWith('ai/')) return 'ai';
@@ -905,16 +905,16 @@ ${HEAD_COMMON}
 <link rel="alternate" hreflang="ar" href="${u}">
 ${AD_CSS}
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="${esc(site.site_name)}">
-<meta property="og:title" content="مراجعات وتجارب"><meta property="og:url" content="${u}"><meta property="og:image" content="${esc(site.logo_url)}">
+<meta property="og:title" content="تقارير وتجارب منقولة"><meta property="og:url" content="${u}"><meta property="og:image" content="${esc(site.logo_url)}">
 <script type="application/ld+json">${jsonLd(ld)}</script>
 <script type="application/ld+json">${jsonLd(crumbs)}</script>
 </head>
 <body>
 ${HEADER}
 <main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto">
-<nav aria-label="مسار التنقل" style="font-size:.85rem;color:var(--muted);margin-bottom:8px"><a href="/">الرئيسية</a> › <span>مراجعات وتجارب</span></nav>
-<h1>مراجعات وتجارب</h1>
-<p style="font-size:1.05rem;line-height:1.9;color:var(--text-2)">كل مراجعات ${esc(site.site_name)} وتجاربها العملية في مكان واحد: هواتف وسماعات وألعاب وأجهزة، مع المواصفات والأسعار والانطباع النهائي بعد الاستخدام. المراجعات مرتبة من الأحدث للأقدم.</p>
+<nav aria-label="مسار التنقل" style="font-size:.85rem;color:var(--muted);margin-bottom:8px"><a href="/">الرئيسية</a> › <span>تقارير وتجارب منقولة</span></nav>
+<h1>تقارير وتجارب منقولة</h1>
+<p style="font-size:1.05rem;line-height:1.9;color:var(--text-2)">هذه الصفحة تجمع تقارير وتجارب منقولة عن جهات أخرى، وليست اختبارات أجراها ${esc(site.site_name)} بنفسه. لا نعمل بصحفيين ميدانيين ولا نملك معمل قياس، ولا ندّعي تجربة عملية لم نجريها: كل عنصر هنا إما خبر أو تقرير عن اختبار نشرته جهة أخرى ونذكرها، أو بيانات أسعار جمعناها بأنفسنا من متاجر تعلن أسعارها بتاريخ قراءته. التسريبات تُنشر كأخبار موسومة بأنها غير مؤكدة، لا كتجارب.</p>
 <nav aria-label="أقسام ذات صلة" class="hub-chips"><a href="/news/">كل الأخبار</a><a href="/phones/">أسعار الهواتف</a><a href="/compare/">مقارنات الهواتف</a><a href="/guides/">أدلة الشراء</a></nav>
 ${AD_HUB_TOP}
 <ul class="hub-list">${list || '<li class="hub-item"><p class="hub-ex">لا توجد مراجعات منشورة بعد.</p></li>'}</ul>

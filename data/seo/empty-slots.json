@@ -1,5 +1,99 @@
 [
   {
+    "at": "2026-12-17T15:29:13.965Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 21,
+    "tried": 21,
+    "rejected": [
+      {
+        "title": "GTA VI had the biggest game launch in US history",
+        "source": "The Verge",
+        "reason": "thin before expansion (225w)"
+      },
+      {
+        "title": "Surprising no one, GTA 6 had the biggest video game launch in US history - and it lifted u",
+        "source": "Eurogamer",
+        "reason": "thin before expansion (201w)"
+      },
+      {
+        "title": "GTA VI has made me obsessed with virtual photography",
+        "source": "The Verge",
+        "reason": "thin before expansion (240w)"
+      },
+      {
+        "title": "The Rock Would Love To Be In A GTA Movie, But Will It Ever Happen?",
+        "source": "GameSpot",
+        "reason": "thin after unverified numbers dropped (537w)"
+      },
+      {
+        "title": "GTA 6 And Zelda Basically Carried The US Gaming Industry Through November",
+        "source": "GameSpot",
+        "reason": "thin after unverified numbers dropped (272w)"
+      },
+      {
+        "title": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed",
+        "source": "IGN",
+        "reason": "thin, expansion budget spent (360w)"
+      },
+      {
+        "title": "'Sit Tight for the Official PC Version' — Nexus Mods Calls for Patience as GTA 6 Mod Clips",
+        "source": "IGN",
+        "reason": "thin, expansion budget spent (422w)"
+      },
+      {
+        "title": "GTA 6 smashes US sales records, fuelling the games industry&#8217;s biggest November on re",
+        "source": "VGC",
+        "reason": "thin, expansion budget spent (366w)"
+      },
+      {
+        "title": "China Outright Bans GTA 6 From Livestreaming Sites, But Players Are Still Finding Workarou",
+        "source": "IGN",
+        "reason": "thin, expansion budget spent (376w)"
+      },
+      {
+        "title": "Apple turns to Micron for American-made memory",
+        "source": "GSMArena",
+        "reason": "thin before expansion (250w)"
+      },
+      {
+        "title": "GTA 6's Lucia Caminos shows us there is no one way to be Latina",
+        "source": "Eurogamer",
+        "reason": "thin, expansion budget spent (338w)"
+      },
+      {
+        "title": "GTA 6 Peggy Actor Steals Her Own Mobility Scooter and Gets Scared by an Iguana",
+        "source": "IGN",
+        "reason": "thin, expansion budget spent (347w)"
+      },
+      {
+        "title": "To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17",
+        "source": "Google Trends",
+        "reason": "thin before expansion (302w)"
+      },
+      {
+        "title": "During the Avengers: Doomsday press tour Anthony Mackie revealed that he had GTA 6 'months",
+        "source": "PC Gamer",
+        "reason": "thin, expansion budget spent (333w)"
+      },
+      {
+        "title": "People Are Using Sticky-Bomb-Covered Deer As Weapons In GTA 6, And It&#8217;s Carnage",
+        "source": "GameSpot",
+        "reason": "thin before expansion (304w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "thin before expansion 225w < 325",
+      "thin before expansion 201w < 325",
+      "thin before expansion 240w < 325",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "thin after dropping unverified numbers (537w)",
+      "thin after dropping unverified numbers (272w)"
+    ]
+  },
+  {
     "at": "2026-12-17T15:15:10.826Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-17T15:29:13.965Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "thin before expansion 225w < 325",
+      "thin before expansion 201w < 325",
+      "thin before expansion 240w < 325"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T15:15:10.826Z",
     "status": "no_article_passed",
     "title": "",
@@ -729,19 +742,6 @@
       "feed techxar: fetch failed",
       "feed techwd: This operation was aborted",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (591w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-15T17:29:13.702Z",
-    "status": "published",
-    "title": "تقرير تيك توك لعام 2027 يحدد ثلاثة اتجاهات رئيسية لتطوير المحتوى والتسويق الرقمي",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin after dropping unverified numbers (529w)",
-      "thin after dropping unverified numbers (553w)",
       "thin after dropping unverified numbers (591w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"

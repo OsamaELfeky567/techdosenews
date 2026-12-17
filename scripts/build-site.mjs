@@ -154,6 +154,9 @@ for (const a of articles) {
   if (!covered) { archUncovered++; continue; }
   const hasImpressions = gscPages ? gscPages.has(gscNorm(url(a))) : true;
   a.noindex = !hasImpressions;
+  // Group C of the thin-article triage (18 Dec 2026, owner via main): a page with no lasting value
+  // stays live at 200 so outside links never break, but it is noindex and out of the sitemap.
+  if (a.c_group) a.noindex = true;
   if (!hasImpressions) archBlocked++;
 }
 if (gscPages) console.log(`gsc rule: ${archCount} archived pages, ${archCount - archBlocked - archUncovered} keep index, ${archBlocked} noindex (zero impressions in 28 days)${archUncovered ? `, ${archUncovered} outside the ${GSC_SNAPSHOT_DATE} snapshot (kept index)` : ''}`);

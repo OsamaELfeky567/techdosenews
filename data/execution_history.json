@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-17T11:27:34.710Z",
+    "status": "published",
+    "title": "سعر ومواصفات سامسونج جالاكسي A17 5G في مصر",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "structure: 1 heading(s) with no text under them",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-17T10:57:10.314Z",
     "status": "no_article_passed",
     "title": "",
@@ -737,29 +748,6 @@
       "feed coindesk: HTTP 429",
       "thin after dropping unverified numbers (637w)",
       "thin after dropping unverified numbers (561w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-15T11:29:11.371Z",
-    "status": "published",
-    "title": "تفاصيل قرارات ميتا الجديدة بشأن مساعدات الذكاء الاصطناعي وعودة الخدمات",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (340w)",
-      "thin after dropping unverified numbers (317w)",
-      "gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 1959",
-      "thin after dropping unverified numbers (597w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-17T10:59:09.725Z",
-    "status": "published",
-    "title": "سعر ومواصفات هونر 600 5G في مصر",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

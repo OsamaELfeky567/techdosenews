@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-17T19:15:36.255Z",
+    "status": "published",
+    "title": "سعر ومواصفات سامسونج جالاكسي A37 5G في مصر",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-17T18:57:13.162Z",
     "status": "no_article_passed",
     "title": "",
@@ -722,19 +731,6 @@
       "thin after dropping unverified numbers (547w)",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
       "thin after dropping unverified numbers (531w)"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-16T00:23:13.706Z",
-    "status": "ai_failed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (542w)",
-      "thin after dropping unverified numbers (606w)",
-      "gemini:gemini-3.6-flash: Unexpected end of JSON input"
     ],
     "provider": ""
   }

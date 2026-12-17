@@ -950,12 +950,15 @@ async function main() {
     }
     const before = uniq.length;
     for (let i = uniq.length - 1; i >= 0; i--) {
+      // A question page is a product, not a news story: three Samsung phones are three different pages, while
+      // three stories about one launch are one story. The cluster cap stays for news only (18 Dec 2026).
+      if (uniq[i].qIntent) continue;
       const k = keyOf(uniq[i].title);
       const cap = k === 'gta6' || k === 'playstation' || k === 'xbox' || k === 'nintendo' ? Math.min(2, TOPIC_MAX) : TOPIC_MAX;
       if (k && (counts[k] || 0) >= cap) uniq.splice(i, 1);
     }
     // a cluster that already ran today is demoted, so the day stays mixed instead of following one story
-    for (const c of uniq) { const k = keyOf(c.title); if (k && (counts[k] || 0) >= 1) c.score -= 25; }
+    for (const c of uniq) { if (c.qIntent) continue; const k = keyOf(c.title); if (k && (counts[k] || 0) >= 1) c.score -= 25; }
     // سقف أخبار العملات الرقمية (قرار المالك 13 ديسمبر 2026): ٣ أخبار في اليوم كحد أقصى، والباقي
     // يفضل ملخص جوه صفحة /crypto/ — عشان العملات ما تغرقش أخبار التقنية.
     {

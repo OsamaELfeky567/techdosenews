@@ -338,7 +338,7 @@ function groundFacts(c) {
   try {
     const ai = rj('data/ai/models.json', {});
     for (const m of (ai.models || [])) {
-      const hit = hasTerm(text, m.name) || (m.provider_ar && hasTerm(text, m.provider_ar) && hasTerm(text, m.name));
+      const hit = hasTerm(String(c.title || ''), m.name);
       if (!hit) continue;
       if (m.price_in != null) out.push({ name: 'OpenRouter (أسعار النماذج)', url: m.or_url || 'https://openrouter.ai/models', as_of: ai.as_of, value: `${m.price_in} دولار لكل مليون توكن دخل و${m.price_out} خروج`, label: `سعر استخدام ${m.name} عبر واجهات البرمجة` });
       if (m.context) out.push({ name: 'OpenRouter (أسعار النماذج)', url: m.or_url || 'https://openrouter.ai/models', as_of: ai.as_of, value: `${m.context} توكن`, label: `طول سياق ${m.name}` });
@@ -349,7 +349,7 @@ function groundFacts(c) {
     const co = rj('data/ai/companies.json', {});
     for (const x of (co.companies || [])) {
       const names = [x.name, x.name_en, (x.name || '').replace(/[()]/g, ' ').split(/\s+/).filter(w => w.length > 2)[0]].filter(Boolean);
-      if (!names.some(n => hasTerm(text, n))) continue;
+      if (!names.some(n => hasTerm(String(c.title || ''), n))) continue;
       if (x.market_cap_usd) out.push({ name: 'بيانات السوق (Yahoo Finance)', url: `${BASE}/ai/companies/`, as_of: x.date || co.as_of, value: fmtUsd(x.market_cap_usd), label: `القيمة السوقية لشركة ${x.name}` });
       if (x.price) out.push({ name: 'بيانات السوق (Yahoo Finance)', url: `${BASE}/ai/companies/`, as_of: x.date || co.as_of, value: `${x.price} دولار`, label: `سعر سهم ${x.name}` });
       break;

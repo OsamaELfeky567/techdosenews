@@ -239,14 +239,25 @@ if (OUT === '.' && globalThis.__lightList) {
     // A generated card already has the headline drawn into the image. Printing the same title over it doubled
     // the words and overlapped them (seen on the live homepage, 17 Dec 2026), so on a card image the heading
     // stays for SEO and screen readers but is not painted, and the excerpt is left out too.
+    // A generated card already has the headline drawn into the image: printing the title over it doubled the
+    // words, and cropping the card on a phone cut the drawn headline off. So when the only image is a card,
+    // the hero is a brand gradient with the real headline in the overlay - one headline at every width,
+    // nothing to crop (17 Dec 2026).
     const cardImg = top.image_source === 'card' || /\/og-v\d*\.jpg(\?|$)/i.test(String(heroImg || ''));
-    const heroCard = heroImg ? `<div data-ssr="1" tabindex="0" role="button" onclick="goto('${esc(top.id)}')">` +
-      `<img src="${esc(heroImg)}"${srcset} alt="${esc(top.title)}" loading="eager" fetchpriority="high" decoding="async" width="1200" height="675">` +
-      `<div class="sb-hero-overlay">` + (cardImg ? `<h2 class="sr-only">${esc(top.title)}</h2>` : `<h2>${esc(top.title)}</h2>`) +
-      (!cardImg && top.excerpt ? `<p>${esc(top.excerpt)}</p>` : '') +
-      `<div class="sb-hero-meta"><span>${esc(top.source || 'TD بالعربي')}</span><span>${esc(fmtDate(top.date))}</span></div>` +
-      (tags ? `<div class="sb-hero-tags">${tags}</div>` : '') +
-      `</div></div>` : '';
+    const heroCard = cardImg
+      ? `<div class="sb-hero sb-hero-card" data-ssr="1" tabindex="0" role="button" onclick="goto('${esc(top.id)}')">` +
+        `<div class="sb-hero-overlay"><h2>${esc(top.title)}</h2>` +
+        (top.excerpt ? `<p>${esc(top.excerpt)}</p>` : '') +
+        `<div class="sb-hero-meta"><span>${esc(top.source || 'TD بالعربي')}</span><span>${esc(fmtDate(top.date))}</span></div>` +
+        (tags ? `<div class="sb-hero-tags">${tags}</div>` : '') +
+        `</div></div>`
+      : (heroImg ? `<div data-ssr="1" tabindex="0" role="button" onclick="goto('${esc(top.id)}')">` +
+        `<img src="${esc(heroImg)}"${srcset} alt="${esc(top.title)}" loading="eager" fetchpriority="high" decoding="async" width="1200" height="675">` +
+        `<div class="sb-hero-overlay"><h2>${esc(top.title)}</h2>` +
+        (top.excerpt ? `<p>${esc(top.excerpt)}</p>` : '') +
+        `<div class="sb-hero-meta"><span>${esc(top.source || 'TD بالعربي')}</span><span>${esc(fmtDate(top.date))}</span></div>` +
+        (tags ? `<div class="sb-hero-tags">${tags}</div>` : '') +
+        `</div></div>` : '');
     if (/<!--HERO-CARD-START-->[\s\S]*?<!--HERO-CARD-END-->/.test(h)) h = h.replace(/<!--HERO-CARD-START-->[\s\S]*?<!--HERO-CARD-END-->/, () => '<!--HERO-CARD-START-->' + heroCard + '<!--HERO-CARD-END-->');
     if (heroCard && /<div class="sb-hero" id="sbHero"><\/div>/.test(h)) h = h.replace('<div class="sb-hero" id="sbHero"></div>', '<div class="sb-hero" id="sbHero" data-ssr="1"><!--HERO-CARD-START-->' + heroCard + '<!--HERO-CARD-END--></div>');
   }

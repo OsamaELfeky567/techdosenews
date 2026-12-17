@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-17T17:47:52.586Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "structure: 1 heading(s) with no text under them"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T17:13:43.408Z",
     "status": "no_article_passed",
     "title": "",
@@ -727,19 +737,6 @@
       "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
       "groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` on tokens per ",
       "thin after dropping unverified numbers (417w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-15T20:41:23.544Z",
-    "status": "published",
-    "title": "تجربة واجهة Skydive الجديدة من OpenAI في إدارة المهام الحاسوبية عبر الأوامر الصوتية",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (444w)",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
-      "thin after dropping unverified numbers (647w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   }

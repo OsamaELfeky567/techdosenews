@@ -112,6 +112,79 @@ const BEST_SELLERS = (() => {
   return out;
 })();
 const bestSellerHit = h => { const n = bsNorm(h); return BEST_SELLERS.find(b => b.rx.test(n)) || null; };
+
+// ---------- question desk (owner via main, 17 Dec 2026) -------------------------------------------
+// What earns impressions is question-shaped («سعر …»، «مواصفات …»، «أفضل …»); the announce/launch news
+// stream earns almost nothing. At least half of each day's output must be question-shaped. The daily
+// volume, the 650-word floor and the source rules do not change: this is a targeting change only.
+const Q_INTENTS = [
+  ['price', /سعر|أسعار|اسعار|بكام|price/i],
+  ['specs', /مواصفات|specs|specifications/i],
+  ['best', /أفضل|افضل|أحسن|احسن|\bbest\b/i],
+  ['compare', /مقارنة|مقارنه|\bvs\b|ضد /i],
+  ['launch', /موعد الإطلاق|موعد الاطلاق|متى ينزل|تاريخ الإطلاق|تاريخ الاطلاق|release date/i],
+  ['where', /أماكن الشراء|اماكن الشراء|من أين|من اين|فين أشتري|وين أشتري|where to buy/i],
+  ['worth', /هل يستحق|هل يستاهل|يستحق الشراء|worth it/i],
+];
+function qIntentOf(t) { const s = String(t || ''); for (const [k, rx] of Q_INTENTS) if (rx.test(s)) return k; return ''; }
+const QUESTION_SHARE_MIN = +(E.QUESTION_SHARE_MIN || 0.5);
+const QDESK_MAX = +(E.QDESK_MAX || 3);
+const QDESK_ON = E.QDESK !== '0';
+
+// Builds question-shaped candidates from our own price and spec data (the same files /prices/ and
+// /phones/ are built from). Every number in the digest is a real recorded reading with its date, so the
+// article stays inside the "numbers from the source only" rule. Store names are never included.
+function questionCandidates(now, index) {
+  if (!QDESK_ON) return [];
+  try {
+    const bs = rj('data/phones/best-sellers.json', { items: [] });
+    const models = rj('data/phones/models.json', []);
+    const gulf = (rj('data/phones/gulf-prices.json', { items: [] }).items || []);
+    const egAll = (rj('data/phones/egypt-prices.json', { items: [] }).items || []);
+    const asOf = String(bs.as_of || '').slice(0, 10);
+    const recent = index.filter(a => (Date.now() - (Date.parse(a.date) || 0)) < 45 * 864e5).map(a => bsNorm(a.title || ''));
+    const out = [];
+    for (const it of (bs.items || []).slice(0, 40)) {
+      if (out.length >= QDESK_MAX) break;
+      const nameAr = String(it.name_ar || '').trim(), nameEn = String(it.name_en || '').trim();
+      if (!nameAr || !it.low || !it.avg) continue;
+      const nAr = bsNorm(nameAr), nEn = bsNorm(nameEn);
+      if (recent.some(t => (nEn && t.includes(nEn)) || (nAr && t.includes(nAr)))) continue;
+      const mm = models.find(m => (m.keywords || []).some(k => { const kk = bsNorm(k); return kk.length >= 4 && (kk === nEn || nEn.includes(kk) || kk === nAr || nAr.includes(kk)); }));
+      const gw = String(nameEn || nameAr).replace(/^[a-z]+\s+/i, '').trim();
+      const g = gw.length >= 4 ? gulf.find(x => x.price && bsNorm(x.name || '').includes(bsNorm(gw))) : null;
+      if (!mm && !g) continue;                       // needs a second real source beside the Egyptian range
+      const egRows = egAll.filter(x => bsNorm(x.name_ar || '') === nAr || bsNorm(x.name_en || '') === nEn);
+      const stores = new Set(egRows.map(x => x.store)).size || it.stores || 0;
+      const lines = [];
+      lines.push('بيانات رصد td-arabi (تاريخ الرصد: ' + asOf + ')');
+      lines.push('الهاتف: ' + nameAr + (nameEn ? ' (' + nameEn + ')' : '') + (it.ram ? ' - ' + it.ram + ' جيجا رام' : '') + (it.storage ? ' - ' + it.storage + ' جيجا تخزين' : ''));
+      lines.push('السعر في مصر: أقل سعر ' + it.low + ' جنيه، أعلى سعر ' + it.high + ' جنيه، المتوسط ' + it.avg + ' جنيه، من ' + stores + ' متاجر مصرية.');
+      if (g) lines.push('السعر في السعودية: ' + g.price + ' ' + (g.currency || 'SAR') + ' من متجر سعودي كبير (رصد ' + String(rj('data/phones/gulf-prices.json', {}).as_of || asOf) + ').');
+      if (mm) {
+        const sp = mm.specs || {};
+        lines.push('المواصفات الرسمية (المصدر: ' + (mm.specs_source_name || 'صفحة الشركة الرسمية') + '، مراجعة ' + (mm.specs_checked || '') + '):');
+        for (const k of ['screen', 'chip', 'ram', 'storage', 'camera', 'front', 'battery', 'charging', 'os', 'weight', 'water']) {
+          if (sp[k]) lines.push('- ' + k + ': ' + sp[k]);
+        }
+        if (mm.launch) lines.push('موعد الإطلاق المعلن: ' + mm.launch);
+      }
+      out.push({
+        title: 'سعر ومواصفات ' + nameAr + ' في مصر' + (g ? ' والسعودية' : ''),
+        link: mm ? 'https://td-arabi.com/phones/' + mm.slug + '/' : '',
+        noFetch: true,
+        text: lines.join('\n'),
+        sourceName: 'رصد أسعار td-arabi',
+        date: now, geo: 'EG', trend: 0, score: 95,
+        bsRank: it.rank || 0, bsName: nameAr,
+        qIntent: 'price',
+        qAsk: 'سعر ومواصفات ' + nameAr + ' في مصر' + (g ? ' والسعودية' : ''),
+      });
+    }
+    return out;
+  } catch (e) { log('question desk failed:', e.message); return []; }
+}
+
 const TECH_KW = ['ai', 'artificial intelligence', 'machine learning', 'llm', 'gpt', 'openai', 'anthropic', 'claude', 'gemini', 'chatbot', 'software', 'startup', 'cyber', 'security', 'byd', 'rivian', 'xpeng', 'polestar', 'lucid motors', 'electric car', 'electric truck', 'ev charging', 'oneplus', 'xiaomi', 'huawei', 'oppo', 'vivo', 'realme', 'snapdragon', 'hack', 'breach', 'chip', 'processor', 'nvidia', 'amd', 'intel', 'qualcomm', 'smartphone', 'iphone', 'android', 'samsung', 'pixel', 'windows', 'linux', 'cloud', 'robot', 'tesla', 'electric vehicle', 'ev', 'gpu', 'laptop', 'crypto', 'cryptocurrency', 'bitcoin', 'ethereum', 'blockchain', 'stablecoin', 'defi', 'altcoin', 'binance', 'coinbase', 'solana', 'web3', 'app', 'google', 'apple', 'microsoft', 'meta', 'amazon', 'chatgpt',
   'ذكاء اصطناعي', 'الذكاء الاصطناعي', 'تقنية', 'تكنولوجيا', 'هاتف', 'آيفون', 'أندرويد', 'سامسونج', 'جوجل', 'أبل', 'مايكروسوفت', 'ميتا', 'أمازون', 'إنفيديا', 'معالج', 'شريحة', 'برمجيات', 'تطبيق', 'سيبراني', 'اختراق', 'روبوت', 'سيارات كهربائية', 'ويندوز', 'لابتوب', 'بطارية', 'عملات رقمية', 'بيتكوين', 'إيثريوم', 'كريبتو', 'بلوكتشين'];
 const REJ_KW = ['election', 'president trump', 'senate', 'congress', 'nfl', 'nba', 'soccer', 'football match', 'celebrity', 'horoscope', 'recipe', 'best deals', 'deal alert', 'coupon', 'discount code', 'black friday', 'top 10', 'giveaway', 'review roundup',
@@ -190,6 +263,7 @@ function userPrompt(c, recentTitles, cats) {
 النص:
 ${c.fullText}
 ${(c.extra && c.extra.length) ? '\nتنبيه: هذا المقال مبني على أكثر من مصدر (مذكورة تحت «مصدر إضافي»). اجمع المعلومات من كل المصادر المذكورة فقط، واذكر أسماء المصادر في الفقرة الأخيرة.\n' : ''}${(c.tracked || c.gaming) ? '\nتنبيه تحريري: خبر ألعاب/GTA. اعتمد فقط على ما ورد في المصدر. لو الخبر إشاعة أو ادعاء لاعب أو تسريب غير مؤكد من Rockstar فاكتبه صراحة كادعاء غير مؤكد ولا تذكر تواريخ إصدار أو ميزات كحقائق. لا تخترع تفاصيل.\n' : ''}
+${c.qIntent ? '\nنوع المقال: سؤال/إجابة. العنوان لازم يكون بصيغة البحث نفسها: «' + c.qAsk + '». الفقرة الأولى تجيب على السؤال مباشرة في جملتين، وبعدها قائمة <ul> بأسعار مصر (الأقل والأعلى والمتوسط) وأي سعر خليجي موجود في المصدر، ثم المواصفات الرسمية كما وردت، ثم فقرة «هل يستحق الشراء» مبنية على الأرقام الموجودة فقط. ممنوع ذكر أسماء المتاجر أو أي رقم أو مواصفة غير موجودة حرفيا في المصدر.\n' : ''}
 عناوين منشورة حديثا (لتجنب التكرار):
 ${recentTitles.map(t => '- ' + t).join('\n')}
 
@@ -630,6 +704,11 @@ async function main() {
   const index = rj(INDEX, []);
   const today = now.toISOString().slice(0, 10);
   const todayCount = index.filter(a => (a.date || '').startsWith(today)).length;
+  // Question share of today's output (owner via main, 17 Dec 2026): at least half must be question-shaped.
+  const todayArts = index.filter(a => (a.date || '').startsWith(today));
+  const qToday = todayArts.filter(a => qIntentOf(a.title)).length;
+  const qShare = todayArts.length ? qToday / todayArts.length : 0;
+  const needQuestion = qShare < QUESTION_SHARE_MIN;
   if (TREND_DESK) {
     const cairoH = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(now);
     if (cairoH < 7) return finish('trend_quiet_hours');
@@ -692,6 +771,15 @@ async function main() {
   for (const c of cands) { const t = trendScore(c, pool, hn); c.trend = t.score; c.trendSources = t.sources; c.hnPoints = t.hn; c.score += t.score; if (c.tracked) { c.trend += TRACKED_BOOST; c.score += TRACKED_BOOST; } }
   if (TREND_DESK) cands = cands.filter(c => c.sourceId === 'gtrends' || c.trend >= TREND_MIN);
   if (trendOnly) { cands = cands.filter(c => c.trend >= TREND_MIN); log('trend-only mode (' + todayCount + '/' + MAX_PER_DAY + ' today), trending candidates:', cands.length); }
+  // Question desk: when today is short of the question share, real question candidates (built from our own
+  // price and spec readings) join the pool and are tried before the news stream.
+  if (needQuestion) {
+    const qc = questionCandidates(now, index);
+    if (qc.length) { cands.push(...qc); log('question desk:', qc.length, 'candidates |', qc.map(c => c.title.slice(0, 45)).join(' || ')); }
+    else log('question desk: no candidate (share ' + qShare.toFixed(2) + ')');
+  }
+  if (E.QDESK_DEBUG === '1') { log('QDESK_DEBUG:', JSON.stringify((cands.filter(c => c.qIntent) || []).map(c => ({ title: c.title, digest: c.text })), null, 1).slice(0, 5000)); return finish('qdesk_debug'); }
+  log('question mix today:', qToday + '/' + todayArts.length, '(share ' + qShare.toFixed(2) + ')', needQuestion ? '-> question candidates boosted' : '-> on target');
   log('top trends:', cands.slice().sort((a, b) => b.trend - a.trend).slice(0, 5).map(c => c.trend + ' [' + c.trendSources + ' src, HN ' + c.hnPoints + '] ' + c.title.slice(0, 60)).join(' || '));
   // remove near-duplicates among candidates, best first
   cands.sort((a, b) => b.score - a.score);
@@ -760,6 +848,7 @@ async function main() {
   // 21-40); the rest follow by score, and the longer source only breaks a tie.
   const bsWeight = c => (c.bsRank ? (c.bsRank <= 5 ? 100 : c.bsRank <= 10 ? 80 : c.bsRank <= 20 ? 60 : 15) : 0);
   const tryOrder = (a, b) => {
+    if (needQuestion && !!a.qIntent !== !!b.qIntent) return a.qIntent ? -1 : 1;
     const wa = bsWeight(a), wb = bsWeight(b);
     if (wa !== wb) return wb - wa;
     if (wa > 0 && a.bsRank !== b.bsRank) return a.bsRank - b.bsRank;
@@ -797,7 +886,7 @@ async function main() {
     c._used = true;
     (res.tried = res.tried || []).push(c.sourceName);
     c.fullText = c.text;
-    try { const t = strip(await get('https://r.jina.ai/' + c.link, 15000, { Accept: 'text/plain' })); if (t.length > c.text.length) c.fullText = t.slice(0, 7000); } catch {}
+    if (!c.noFetch && c.link) { try { const t = strip(await get('https://r.jina.ai/' + c.link, 15000, { Accept: 'text/plain' })); if (t.length > c.text.length) c.fullText = t.slice(0, 7000); } catch {} }
     // Combine the story with up to two related sources: a short source needs them to reach MIN_WORDS, and every
     // article needs a second independent source for its numbers (owner rule, 11 Dec: one source is not enough).
     if (true) {

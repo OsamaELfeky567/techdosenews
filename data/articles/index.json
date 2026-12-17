@@ -63,7 +63,16 @@
     "facts_extra_sources": [],
     "path": "/news/samsung-galaxy-a17-5g-price-egypt-tq49t7/",
     "hero_card": true,
-    "layout_variant": 0
+    "layout_variant": 0,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797506937777-tq49t7.mp3",
+      "dur": 373.4,
+      "size": 2240876,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-17T12:17:34.368Z"
+    }
   },
   {
     "id": "art-1797505199019-uraooq",

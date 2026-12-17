@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-17T12:15:18.540Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "structure: 1 heading(s) with no text under them",
+      "gate: near-duplicate title of art-1797506937777-tq49t7"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T11:57:12.148Z",
     "status": "no_article_passed",
     "title": "",
@@ -739,18 +751,5 @@
       "thin after dropping unverified numbers (441w)"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-15T12:57:10.938Z",
-    "status": "published",
-    "title": "جنرال موتورز تعلن خططاً للتوسع العالمي في سيارات بويك إلكترا الكهربائية",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2867",
-      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
-      "thin after dropping unverified numbers (467w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

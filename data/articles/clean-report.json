@@ -1,16 +1,10 @@
 {
-<<<<<<< HEAD
- "at": "2026-12-17T21:57:51.480Z",
+ "at": "2026-12-17T22:14:02.770Z",
  "stats": {
-  "exists": 377,
-  "no-photo": 4
+  "exists": 3
  },
-=======
- "at": "2026-12-17T22:10:09.977Z",
- "stats": {},
->>>>>>> b591c5203 (ads: Adsterra wiring out of the repo; thin pages noindexed and out of the sitemap)
  "chrome": true,
  "convert": true,
- "magick": false,
+ "magick": true,
  "curl": true
 }

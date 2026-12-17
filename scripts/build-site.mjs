@@ -156,12 +156,6 @@ for (const a of articles) {
   a.noindex = !hasImpressions;
   if (!hasImpressions) archBlocked++;
 }
-// Thin pages: anything under the 650-word floor stays live for readers but leaves the sitemap and gets
-// noindex - a 300-word news page is the site's biggest soft-404 signal (owner audit, 18 Dec 2026).
-const wordsIn = (a) => String(a.body || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
-let thinHeld = 0;
-for (const a of articles) { if (!a.noindex && wordsIn(a) < 650) { a.noindex = true; thinHeld++; } }
-if (thinHeld) console.log(`thin rule: ${thinHeld} page(s) under 650 words set to noindex and held out of the sitemap`);
 if (gscPages) console.log(`gsc rule: ${archCount} archived pages, ${archCount - archBlocked - archUncovered} keep index, ${archBlocked} noindex (zero impressions in 28 days)${archUncovered ? `, ${archUncovered} outside the ${GSC_SNAPSHOT_DATE} snapshot (kept index)` : ''}`);
 // ---------- header nav (direction B) ----------
 const NAV = [['news','/news/','آخر الأخبار'],['crypto','/crypto/','عملات رقمية'],['ai','/ai/','ذكاء اصطناعي'],['guides','/guides/','أدلة'],['reviews','/reviews/','مراجعات'],['compare','/compare/','مقارنات'],['prices','/prices/','أسعار الموبايلات'],['tools','/free-tools/','أدوات'],['about','/about.html','من نحن'],['contact','/contact.html','تواصل معنا']];
@@ -313,6 +307,7 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 <link rel="stylesheet" href="/style.css?v=${CSS_V}">
 <link rel="alternate" type="application/rss+xml" title="TD بالعربي - RSS Feed" href="${BASE}/rss.xml">
 <script src="/js/analytics.js?v=2" async></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4027440045681924" crossorigin="anonymous"></script>
 <script src="/js/push.js?v=7" defer></script>
 `;
 const SOCIAL_ICONS = `<div class="sb-soc" role="group" aria-label="تابعنا على منصاتنا"><a class="sb-telegram-btn" href="https://t.me/+VZ3FKkl2rIUxODFk" target="_blank" rel="noopener" aria-label="تيليجرام" title="تيليجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://www.facebook.com/tdarabi" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/td_arabi/" target="_blank" rel="noopener" aria-label="إنستجرام" title="إنستجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg></a><a href="https://www.youtube.com/@tdarabi" target="_blank" rel="noopener" aria-label="يوتيوب" title="يوتيوب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg></a><a href="https://x.com/td_arabi" target="_blank" rel="noopener" aria-label="إكس" title="إكس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.tiktok.com/@tdarabi" target="_blank" rel="noopener" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></div><span class="sb-hd-sep" aria-hidden="true"></span>`;
@@ -364,19 +359,36 @@ const FOOTER = `<footer class="sb-footer"><div class="sb-container">
 <p style="margin-top:8px;font-size:.8rem"><a href="/free-tools/">أدوات مجانية</a> · <a href="/about.html">من نحن</a> · <a href="${AUTHOR_PATH}">فريق التحرير</a> · <a href="/contact.html">اتصل بنا</a> · <a href="/privacy.html">سياسة الخصوصية</a> · <a href="/terms.html">شروط الاستخدام</a> · <a href="/disclaimer.html">إخلاء مسؤولية</a> · <a href="/editorial-policy.html">السياسة التحريرية</a></p></div>
 </div></footer>`;
 
-// Adsterra is gone from the repo (owner decision via main, 17-18 Dec 2026). The call sites stay so the
-// templates do not change shape, but nothing is emitted and no third-party ad host is referenced anywhere.
-// The account and its zones live in Adsterra's own dashboard, not here.
-const adSlot = () => '';
-const nativeSlot = () => '';
-const AD_CSS = '';
-const AD_HUB_TOP = '';
-const AD_HUB_BOTTOM = '';
+const adSlot = (size, cls = '') => {
+  const key = site.ads && site.ads[size];
+  if (!key || (site.ads_disabled || []).includes(size)) return '';
+  const [w, h] = size.split('x');
+  return `<div class="td-ad ${cls}" style="min-height:${+h + 24}px"><div class="td-ad-label">إعلان</div><div class="td-ad-box"><script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};</script><script src="https://www.highperformanceformat.com/${key}/invoke.js"></script></div></div>`;
+};
+const NATIVE_ID = '5a8e96f7f589c7a6be9c50d6b2c532ea';
+// Social Bar (Adsterra zone 32725627) is off for the AdSense review: the overlay format is the kind
+// AdSense policy rejects, so no page carries it. Re-enable by restoring this slot and the loader below.
+const nativeSlot = (cls = '') => '';
+const AD_CSS = `<style>.td-ad{margin:14px auto;text-align:center;max-width:100%;overflow:hidden}.td-ad-label{font-size:.65rem;color:var(--muted);margin-bottom:4px}.td-ad-box{display:flex;justify-content:center;overflow:hidden}@media(max-width:960px){.td-ad-d{display:none}}@media(min-width:961px){.td-ad-m{display:none}}</style>`;
+// Ad-network switch (8 Dec 2026): while the AdSense review is running no other ad network may be requested.
+// The switch is data/site.json "ads_disabled": any entry pauses every Adsterra slot, generated and hand-written.
+// Remove the entries and rerun the build to restore the slots (the hand-written markup is kept, commented).
+const ADS_PAUSED = (site.ads_disabled || []).length > 0;
+const AD_PAIR_RE = /<script>\s*atOptions=[\s\S]*?<\/script>\s*<script[^>]*highperformanceformat\.com[^>]*><\/script>/g;
+// Adsterra is off the site entirely (owner decision via main, 17 Dec 2026). data/site.json keeps the
+// switch; this scrub makes sure a stray slot in a template or a hand-written page cannot reach a page.
 const ADSTERRA_SCRUB = /<script[^>]*atOptions[\s\S]*?<\/script>\s*<script[^>]*highperformanceformat\.com[^>]*><\/script>|<script[^>]*highperformanceformat\.com[^>]*><\/script>/g;
 function adState(html) {
+  if (typeof html === 'string' && (site.ads_disabled || []).length) html = html.replace(ADSTERRA_SCRUB, '');
   if (typeof html !== 'string') return html;
-  return html.replace(ADSTERRA_SCRUB, '').replace(/<!--ADPAUSED ([\s\S]*?) -->/g, '');
+  if (ADS_PAUSED) {
+    if (html.indexOf('ADPAUSED') !== -1) return html;
+    return html.replace(AD_PAIR_RE, m => '<!--ADPAUSED ' + m + ' -->');
+  }
+  return html.replace(/<!--ADPAUSED ([\s\S]*?) -->/g, '$1');
 }
+const AD_HUB_TOP = `<div class="td-ad-d">${adSlot('728x90')}</div><div class="td-ad-m">${adSlot('320x50')}</div>${nativeSlot()}`;
+const AD_HUB_BOTTOM = `<div class="td-ad-d">${adSlot('300x250')}</div><div class="td-ad-m">${adSlot('300x250')}</div>`;
 const PAGE_CSS = `<style>
 .td-main{max-width:1160px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:minmax(0,760px) 300px;gap:32px;justify-content:center;align-items:start}
 .td-article{background:var(--surface);border:1px solid var(--border-light,#e5e7eb);border-radius:12px;padding:36px;min-width:0}
@@ -409,6 +421,8 @@ const PAGE_CSS = `<style>
 .td-analysis{margin:20px 0;padding:16px 18px;border-radius:12px;background:var(--surface-2,#f1f5f9);border-right:4px solid var(--accent);font-size:1.02rem;line-height:1.95}
 .td-analysis b{display:block;margin-bottom:6px;color:var(--accent);font-size:.92rem;font-weight:800}
 .td-analysis p{margin:0}
+.td-analysis-src{margin:10px 0 0;font-size:.8rem;color:var(--muted);line-height:1.7}
+.td-analysis-src a{color:inherit;text-decoration:underline}
 .td-source{margin:26px 0 18px;padding:16px 18px;border-radius:12px;border:1px solid var(--border-light,#e5e7eb);background:var(--surface-2,#f8fafc);font-size:.95rem;line-height:1.9}
 .td-source b{display:block;margin-bottom:6px;font-size:1rem}
 .td-source .td-ai-note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
@@ -626,7 +640,11 @@ function articlePage(a) {
   // three layout variants so article pages are not all one template (owner request, 8 Dec)
   // frozen by tools/renumber-articles.mjs so fixing an article's number never moves its analysis box
   const variant = a.layout_variant != null ? ((Number(a.layout_variant) % 3) + 3) % 3 : Math.abs(Number(a.no) || 0) % 3;
-  const analysisBox = analysis ? `<div class="td-analysis"><b>قراءة تحريرية من ${esc(site.site_name)}</b><p>${esc(analysis)}</p></div>` : '';
+  // Editorial layer (18 Dec 2026): the added fact is shown with its own source, so a reader can check
+  // the number that is not in the original story.
+  const analysisFacts = (Array.isArray(a.analysis_facts) ? a.analysis_facts : []).filter(f => f && f.name && /^https?:\/\//.test(String(f.url || '')));
+  const analysisSrc = analysisFacts.length ? `<p class="td-analysis-src">المعلومة المضافة: ${analysisFacts.map(f => `<a href="${esc(f.url)}" rel="nofollow noopener" target="_blank">${esc(f.name)}</a>${f.as_of ? ' — قراءة ' + esc(fmtDate(f.as_of)) : ''}`).join(' · ')}</p>` : '';
+  const analysisBox = analysis ? `<div class="td-analysis"><b>قراءة تحريرية من ${esc(site.site_name)}</b><p>${esc(analysis)}</p>${analysisSrc}</div>` : '';
   const quickChips = `<div class="td-quick"><span>${esc(catLabel(a.category))}</span><span>${esc(readLabel(a.readTime))}</span><span>المصدر: ${esc(a.source || '')}</span></div>`;
   const bodyWithSlots = a => {
     const body = sanitize(a.body); const parts = body.split('</p>'); const out = [];

@@ -8,6 +8,7 @@ import { createRetryState } from './lib/ai-retry.mjs';
 import { growToFloor, wordsOf } from './lib/expand.mjs';
 import { lintTitle } from './title-lint.mjs';
 import { AR_NUMBER_WORDS, bodyFactCheck, dropOrphanHeadings, structureProblems } from './article-guards.mjs';
+import { layerProblem, factKindOf } from './lib/editorial-layer.mjs';
 
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
@@ -283,9 +284,86 @@ const SYSTEM = `أنت محرر أخبار تقنية عربي محترف في �
 - اللغة إلزامية: العربية الفصحى فقط. أي كلمة عامية مصرية أو خليجية في المتن تعتبر خطأ يرفض المقال، ومنها: مفيش، مافيش، مش، كده، كدة، بتاع، بتاعة، بتوع، عشان، اللي، دلوقتي، حاجة، حاجات، برضه، يعني، خلاص، كمان، زي، بس، أكتر، مهما، عايز، بيقول، دي، دول.
 - راجع القواعد وصيغ الكلمات قبل التسليم: مطابقة الجمع والصفة والفعل، وصيغة كل اسم (مثال صحيح: «واحدة من ثلاثة كتّاب كتبوا القصة»، ومثال خاطئ: «واحدة من ثلاثة كتابة لـ القصة»).
 - إن كان الخبر نفسه منشورا سابقا في قائمة العناوين المعطاة، ضع is_duplicate=true.
-- أضف حقل analysis: قراءة تحريرية أصلية من 3 إلى 5 جمل (من 45 إلى 110 كلمة) بصوت محرر الموقع، تشرح ما يعنيه الخبر للقارئ في مصر والمنطقة العربية: هل يخص الهواتف أو الأسعار أو التوفر في السوق المحلي، ومقارنة سريعة بما ذكره المصدر من بدائل، وما الذي يهم القارئ أن يعرفه قبل أن يقرر. هذا الحقل تحليل لا خبر، لكنه ملتزم بوقائع المصدر وحدها: ممنوع فيه أي رقم أو سعر أو تاريخ أو مواصفة أو اسم منتج غير موجود حرفيا في نص المصدر، وممنوع تحويل العملات أو تقدير سعر بالجنيه أو ادعاء معرفة سعر أو موعد توفر في مصر. لو المصدر لا يذكر السعر فاكتب التحليل بدون أي رقم. لا تكرر نص المقال ولا تعيد صياغة الفقرة الأولى، وابدأ مباشرة بالمعنى.
+- أضف حقل analysis: طبقة تحريرية أصلية من 3 إلى 5 جمل (من 45 إلى 110 كلمة) بصوت محرر الموقع، ومكونة من شيئين فقط: (1) معلومة واحدة ملموسة غير موجودة في نص المصدر، مأخوذة حرفيا من «بيانات موثقة» المعطاة في الرسالة (سعر محلي من رصد أسعارنا، سعر استخدام نموذج، قيمة سوقية، أو مقارنة بموديل سابق) — انقل الرقم كما هو تماما بدون تدوير ولا تحويل عملة ولا حساب، (2) رأي تحريري واضح للموقع في سطر أو سطرين: هل يستحق الخبر الاهتمام، ولمن، وما الذي يغيّره فعلا. ابدأ بالمعلومة مباشرة؛ ممنوع افتتاح عام عن «أهمية الخبر» أو «تسليط الضوء» أو وصف التقرير نفسه، وممنوع أي رقم أو سعر أو تاريخ أو مواصفة غير موجود في المصدر أو في البيانات الموثقة. لو لم تناسب أي معلومة من البيانات الموثقة هذا الخبر فاترك analysis وanalysis_facts فارغين: المقال لن يُنشر، وهذا أفضل من طبقة عامة.
+- أضف حقل analysis_facts: مصفوفة من عنصر إلى عنصرين بالشكل {"name":"اسم المصدر","url":"https://...","value":"الرقم أو العبارة حرفيا من البيانات الموثقة","as_of":"YYYY-MM-DD"}، منقولة حرفيا من البيانات الموثقة وبنفس الرقم المكتوب في analysis.
 - image_fit: اكتب "generic" لو صورة فوتوغرافية عامة من الفئة تناسب الخبر (هاتف على مكتب، خوادم، سيارة كهربائية، لوحة مفاتيح، سماعات)، و"none" لو الخبر عن منتج أو جهاز أو لعبة محددة بالاسم وصورة عامة ستضلل القارئ. وimage_query: من كلمتين إلى أربع كلمات إنجليزية تصف المشهد العام المطلوب من مكتبة صور مجانية، بدون أسماء شركات أو موديلات.
 - الرد JSON فقط بدون أي نص آخر.`;
+
+
+// ---------- editorial grounding ----------
+// The layer has to add a fact the source story does not carry, so the model is given our own dated
+// facts and nothing else: local prices from the price desk, model API prices from OpenRouter, and the
+// market figures in data/ai/companies.json. Every number here is copied from a data file with its date,
+// which is what makes "no invented numbers" enforceable after generation (see lib/editorial-layer.mjs).
+const AR_ESC = (x) => String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function hasTerm(text, term) {
+  const t = String(term || '').trim();
+  if (t.length < 3) return false;
+  return new RegExp('(^|[^\\p{L}\\p{N}])' + AR_ESC(t) + '($|[^\\p{L}\\p{N}])', 'iu').test(text);
+}
+function fmtUsd(n) {
+  const v = Number(n) || 0;
+  if (v >= 1e12) return (v / 1e12).toFixed(2) + ' تريليون دولار';
+  if (v >= 1e9) return (v / 1e9).toFixed(1) + ' مليار دولار';
+  return String(v);
+}
+function groundFacts(c) {
+  const out = [];
+  const text = [c.title, c.qAsk, c.fullText, (c.extra || []).map(x => x.title).join(' ')].filter(Boolean).join(' ');
+  try {
+    const pm = rj('data/phones/prices.json', {});
+    const models = rj('data/phones/models.json', []);
+    const hist = rj('data/phones/egypt-prices-history.json', {});
+    for (const m of models) {
+      if (!(m.keywords || []).some(k => hasTerm(text, k))) continue;
+      const row = (pm.models || {})[m.slug];
+      if (!row) break;
+      for (const [cc, label] of [['SA', 'السعودية'], ['AE', 'الإمارات'], ['EG', 'مصر']]) {
+        const r = row[cc];
+        if (!r || !r.min) continue;
+        out.push({ name: `رصد أسعار td-arabi (${label})`, url: `${BASE}/prices/`, as_of: r.date || pm.as_of, value: `${r.min} ${r.currency}`, label: `أقل سعر مسجّل لهاتف ${m.name_ar} في ${label}` });
+        if (r.max && r.max !== r.min) out.push({ name: `رصد أسعار td-arabi (${label})`, url: `${BASE}/prices/`, as_of: r.date || pm.as_of, value: `${r.max} ${r.currency}`, label: `أعلى سعر مسجّل لهاتف ${m.name_ar} في ${label}` });
+      }
+      for (const k of Object.keys(hist).filter(k => k.includes(m.name_ar)).slice(0, 4)) {
+        const arr = hist[k] || [];
+        if (arr.length < 2) continue;
+        const a0 = arr[0], a1 = arr[arr.length - 1];
+        if (!a0.p || !a1.p || a0.p === a1.p) continue;
+        out.push({ name: 'رصد أسعار td-arabi (حركة السعر)', url: `${BASE}/prices/`, as_of: a1.d, value: `${a0.p} إلى ${a1.p} جنيه`, label: `حركة سعر ${m.name_ar} عند متجر مصري من ${a0.d} إلى ${a1.d}` });
+        break;
+      }
+      break;
+    }
+  } catch (e) { log('grounding phones:', e.message); }
+  try {
+    const ai = rj('data/ai/models.json', {});
+    for (const m of (ai.models || [])) {
+      const hit = hasTerm(text, m.name) || (m.provider_ar && hasTerm(text, m.provider_ar) && hasTerm(text, m.name));
+      if (!hit) continue;
+      if (m.price_in != null) out.push({ name: 'OpenRouter (أسعار النماذج)', url: m.or_url || 'https://openrouter.ai/models', as_of: ai.as_of, value: `${m.price_in} دولار لكل مليون توكن دخل و${m.price_out} خروج`, label: `سعر استخدام ${m.name} عبر واجهات البرمجة` });
+      if (m.context) out.push({ name: 'OpenRouter (أسعار النماذج)', url: m.or_url || 'https://openrouter.ai/models', as_of: ai.as_of, value: `${m.context} توكن`, label: `طول سياق ${m.name}` });
+      if (out.length >= 6) break;
+    }
+  } catch (e) { log('grounding ai models:', e.message); }
+  try {
+    const co = rj('data/ai/companies.json', {});
+    for (const x of (co.companies || [])) {
+      const names = [x.name, x.name_en, (x.name || '').replace(/[()]/g, ' ').split(/\s+/).filter(w => w.length > 2)[0]].filter(Boolean);
+      if (!names.some(n => hasTerm(text, n))) continue;
+      if (x.market_cap_usd) out.push({ name: 'بيانات السوق (Yahoo Finance)', url: `${BASE}/ai/companies/`, as_of: x.date || co.as_of, value: fmtUsd(x.market_cap_usd), label: `القيمة السوقية لشركة ${x.name}` });
+      if (x.price) out.push({ name: 'بيانات السوق (Yahoo Finance)', url: `${BASE}/ai/companies/`, as_of: x.date || co.as_of, value: `${x.price} دولار`, label: `سعر سهم ${x.name}` });
+      break;
+    }
+  } catch (e) { log('grounding companies:', e.message); }
+  return out.slice(0, 8);
+}
+function groundingBlock(c) {
+  const gf = groundFacts(c);
+  c._ground = gf;
+  if (!gf.length) return '\nبيانات موثقة: لا يوجد في بيانات الموقع ما يضيف معلومة لهذا الخبر. اترك analysis وanalysis_facts فارغين.\n';
+  return '\nبيانات موثقة (اختر منها معلومة واحدة فقط لـ analysis، وانقل رقمها حرفيا كما هو، واذكر نفس المصدر والرابط والتاريخ في analysis_facts):\n'
+    + gf.map((f, i) => `${i + 1}. ${f.label}: ${f.value} — المصدر: ${f.name} — ${f.url} — تاريخ القراءة: ${f.as_of || 'غير محدد'}`).join('\n') + '\n';
+}
 
 function userPrompt(c, recentTitles, cats) {
   return `المصدر: ${c.sourceName}
@@ -301,8 +379,10 @@ ${recentTitles.map(t => '- ' + t).join('\n')}
 - social_title: أول سطر لبوست السوشيال. لو الخبر عن شركة أو منتج أو لعبة معروفة، ابدأ بالاسم المعروف نفسه (بالإنجليزي زي ما هو: OpenAI، Samsung، GTA 6) وبعده الخبر. ممنوع تبدأ بـ«شركة» أو «منصة» أو «مطور» أو أي وصف وظيفي. أقصى 100 حرف.
 - saves: لو الخبر أداة أو تطبيق أو خدمة أو إضافة أو موقع، اكتب جملة واحدة تبدأ بـ«ده بيوفرلك» وتقول صراحةً بيوفر وقت إيه، أو فلوس قد إيه، أو كام خطوة. من 8 لـ 18 كلمة، بالمصري، بدون إيموجي ولا هاشتاجات ولا روابط. لو الخبر مش أداة/تطبيق/خدمة سيبها "".
 
+
+${groundingBlock(c)}
 أعد JSON بهذه الحقول بالضبط:
-{"is_duplicate":false,"title":"","excerpt":"جملتان","body":"<p>..</p>","category":"واحد من: ${cats.join(', ')}","tags":["3 إلى 6 كلمات"],"seo_title":"","meta_description":"140 إلى 160 حرف","seo_slug":"english-lowercase-slug","focus_keyword":"","primary_company":"","telegram_summary":"سطران بدون وسوم","image_query":"English search words for a stock photo","image_fit":"generic","analysis":"القراءة التحريرية الأصلية","hasEgyptImpact":false,"is_rumor":false,"social_title":"","saves":""}`;
+{"is_duplicate":false,"title":"","excerpt":"جملتان","body":"<p>..</p>","category":"واحد من: ${cats.join(', ')}","tags":["3 إلى 6 كلمات"],"seo_title":"","meta_description":"140 إلى 160 حرف","seo_slug":"english-lowercase-slug","focus_keyword":"","primary_company":"","telegram_summary":"سطران بدون وسوم","image_query":"English search words for a stock photo","image_fit":"generic","analysis":"الطبقة التحريرية: معلومة مضافة بمصدرها ثم رأي الموقع","analysis_facts":[{"name":"اسم المصدر","url":"https://...","value":"الرقم حرفيا","as_of":"YYYY-MM-DD"}],"hasEgyptImpact":false,"is_rumor":false,"social_title":"","saves":""}`;
 }
 
 // Every provider call goes through callGemini/callGroq. Counting them here is what makes the daily
@@ -420,25 +500,30 @@ async function expandInPlace(c, a, errors, tag) {
   return g.rounds;
 }
 
-// A publish is never allowed to go out without the original analysis (AdSense standard), so a draft
-// whose analysis was dropped gets one focused retry before the candidate is abandoned.
+// A publish never goes out without the editorial layer (owner 18 Dec 2026): one real added fact with its
+// source plus the site's view. A candidate whose layer fails gets one focused retry, then it is dropped.
 async function analysisRetry(c, errors) {
   if (E.MOCK_AI === '1') return null;
   const user = `المصدر: ${c.sourceName}
 عنوان الخبر: ${c.title}
 نص المصدر:
 ${String(c.fullText || '').slice(0, 5000)}
-
-اكتب «قراءة تحريرية» أصلية من 3 إلى 5 جمل (من 45 إلى 110 كلمة) بصوت محرر موقع تقني عربي، تشرح معنى الخبر للقارئ في مصر والمنطقة العربية.
-ممنوع أي رقم أو سعر أو تاريخ أو مواصفة أو اسم منتج غير موجود حرفيا في نص المصدر، وممنوع تحويل عملات أو تقدير سعر. لا تكرر نص المقال ولا تعيد صياغة فقرته الأولى.
-الرد JSON فقط بهذا الشكل: {"analysis":"..."}`;
+${groundingBlock(c)}
+اكتب طبقة تحريرية من 3 إلى 5 جمل (45 إلى 110 كلمة): معلومة واحدة ملموسة من البيانات الموثقة أعلاه (رقمها حرفيا) + رأي واضح للموقع. ابدأ بالمعلومة، بدون مقدمة عامة.
+الرد JSON فقط بهذا الشكل: {"analysis":"...","analysis_facts":[{"name":"...","url":"https://...","value":"...","as_of":"YYYY-MM-DD"}]}`;
   const tries = [];
   if (GEMINI_KEYS.length) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
   if (GROQ_KEYS.length) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
   for (const [name, fn] of tries) {
     if (RETRY.cooling.has(name)) { log('  skip', name, '(failed earlier in this run)'); continue; }
-    try { const out = parseJSON(await fn()); if (out && typeof out.analysis === 'string' && out.analysis.trim()) { log('  analysis retry via', name); return out.analysis.replace(/\s+/g, ' ').trim(); } }
-    catch (e) { errors.push('analysis retry ' + name + ': ' + String(e.message).slice(0, 160)); await sleep(1500); }
+    try {
+      const out = parseJSON(await fn());
+      if (out && typeof out.analysis === 'string' && out.analysis.trim()) {
+        log('  layer retry via', name);
+        return { text: out.analysis.replace(/\s+/g, ' ').trim(), facts: Array.isArray(out.analysis_facts) ? out.analysis_facts : [] };
+      }
+    }
+    catch (e) { errors.push('layer retry ' + name + ': ' + String(e.message).slice(0, 160)); await sleep(1500); }
   }
   return null;
 }
@@ -1036,16 +1121,19 @@ async function main() {
     if (sp.length) { res.errors.push('structure: ' + sp.join('; ')); log('  structure rejected:', sp.join('; ')); reject(c, 'structure ' + sp.join('; ')); continue; }
     const img = await pickImage(c, a);
     const dims = img.dims || null;
-    // Original analysis is required for AdSense; an analysis that invents a number is dropped, never published.
+    // The editorial layer is the publish gate (owner 18 Dec 2026): one added fact with its source plus the
+    // site's view, written for this article. No layer, no article - a missing article beats a templated block.
     let analysis = String(a.analysis || '').replace(/\s+/g, ' ').trim();
-    { const ap = analysisProblem(analysis, c); if (ap) { res.errors.push('analysis dropped: ' + ap); log('  analysis dropped:', ap); analysis = ''; } }
+    let analysisFacts = Array.isArray(a.analysis_facts) ? a.analysis_facts : [];
+    const layerOpts = () => ({ sourceText: [c.fullText, c.title].filter(Boolean).join(' '), articleLink: c.link, others: index.slice(0, 80).map(x => x.analysis).filter(Boolean) });
+    { const lp = layerProblem({ text: analysis, facts: analysisFacts }, layerOpts()); if (lp) { res.errors.push('layer rejected: ' + lp); log('  layer rejected:', lp); analysis = ''; analysisFacts = []; } }
     if (!analysis) {
       const retry = await analysisRetry(c, res.errors);
-      const rp = retry ? analysisProblem(retry, c) : 'retry failed';
-      if (retry && !rp) { analysis = retry; log('  analysis recovered on retry'); }
-      else { log('  analysis retry rejected:', rp); }
+      const rp = retry ? layerProblem({ text: retry.text, facts: retry.facts }, layerOpts()) : 'retry failed';
+      if (retry && !rp) { analysis = retry.text; analysisFacts = retry.facts; log('  layer recovered on retry'); }
+      else { log('  layer retry rejected:', rp); }
     }
-    if (!analysis) { res.errors.push('no analysis for ' + c.sourceName + ' - not publishing without it'); log('  skipping candidate: no analysis'); continue; }
+    if (!analysis) { res.errors.push('no editorial layer for ' + c.sourceName + ' - not publishing without one'); log('  skipping candidate: no editorial layer'); reject(c, 'no editorial layer'); continue; }
     // headline language guard: no foreign-script word, verb prepositions, definite article.
     // A title it cannot fix with certainty stops the article instead of publishing a broken H1.
     { const lt = lintTitle(a.title); if (lt.title !== lt.original) log('  title fixed:', lt.original, '->', lt.title, '|', lt.problems.join('; '));
@@ -1057,7 +1145,7 @@ async function main() {
     const id = 'art-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
     const slug = String(a.seo_slug || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70);
     const entry = {
-      id, no, title: a.title.trim(), excerpt: a.excerpt.trim(), body: a.body, analysis, category: a.category, tags: (a.tags || []).slice(0, 6), image_fit: String(a.image_fit || 'generic'),
+      id, no, title: a.title.trim(), excerpt: a.excerpt.trim(), body: a.body, analysis, analysis_facts: analysisFacts.map(f => ({ name: String(f.name || ''), url: String(f.url || ''), value: String(f.value || ''), as_of: String(f.as_of || '') })), analysis_added: factKindOf(analysisFacts), category: a.category, tags: (a.tags || []).slice(0, 6), image_fit: String(a.image_fit || 'generic'),
       image: img.url, image_source: img.source, image_query: a.image_query || '', date: now.toISOString(),
       readTime: Math.max(2, Math.round(q.words / 200)) + ' min read', views: 0, hasEgyptImpact: !!a.hasEgyptImpact,
       source: c.sourceName, link: c.link, source_title: c.title, techdose_link: '', status: 'published',

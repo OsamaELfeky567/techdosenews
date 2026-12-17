@@ -783,7 +783,16 @@ function guidePage(g) {
   const matched = articles.filter(a => (!g.categories || g.categories.includes(a.category)) && (g.match || []).some(m => ((a.title || '') + ' ' + (a.tags || []).join(' ') + ' ' + (a.excerpt || '')).toLowerCase().includes(String(m).toLowerCase())));
   const items = matched.slice(0, 40);
   const list = items.map(a => `<li class="hub-item"><a class="hub-title" href="${a.path}">${esc(a.title)}</a><div class="hub-meta">${fmtDate(a.date)} · ${esc(catLabel(a.category))}</div><p class="hub-ex">${esc(a.excerpt || '')}</p></li>`).join('');
-  const secs = (g.sections || []).map(x => `<h2>${esc(x.h2)}</h2>${x.html || ''}`).join('');
+  // Audit 18 Dec, item 14: every guide section links to what we actually published on that part of the
+  // subject, instead of describing it with no way to read more.
+  const secWords = (t) => new Set(String(t || '').replace(/<[^>]+>/g, ' ').split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 3));
+  const linksFor = (x) => {
+    const sw = secWords(x.h2 + ' ' + (x.html || ''));
+    const scored = items.map(a => { const aw = secWords(a.title + ' ' + (a.tags || []).join(' ')); let n = 0; for (const w of aw) if (sw.has(w)) n++; return { a, n }; })
+      .filter(z => z.n > 0).sort((p, q) => q.n - p.n).slice(0, 4);
+    return scored.length ? `<div class="td-guide-links" style="margin:10px 0 18px;padding:12px 14px;border:1px solid var(--border);border-radius:12px"><b style="display:block;margin-bottom:6px">روابط من الموقع</b><ul style="margin:0;padding-inline-start:20px;line-height:1.9">${scored.map(z => `<li><a href="${z.a.path}">${esc(z.a.title)}</a></li>`).join('')}</ul></div>` : '';
+  };
+  const secs = (g.sections || []).map(x => `<h2>${esc(x.h2)}</h2>${x.html || ''}${linksFor(x)}`).join('');
   // FAQ on every guide: questions and answers written from the guide's own sections, 40-60 words each,
   // visible on the page and mirrored in FAQPage schema (owner audit, 16 Dec 2026)
   const gfaq = (Array.isArray(g.faq) ? g.faq : []).filter(x => x && x.q && x.a);

@@ -1,5 +1,23 @@
 [
   {
+    "at": "2026-12-17T08:43:05.177Z",
+    "status": "qdesk_debug",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-17T08:42:50.078Z",
+    "status": "qdesk_debug",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-17T08:29:12.857Z",
     "status": "no_article_passed",
     "title": "",
@@ -731,30 +749,5 @@
       "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2527"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-15T08:29:19.645Z",
-    "status": "published",
-    "title": "ظهور صور تسريبات هاتف موتورولا القادم ومقارنة مقاساته",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "proofread gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 3041",
-      "thin after dropping unverified numbers (590w)",
-      "thin after dropping unverified numbers (605w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-15T07:43:09.742Z",
-    "status": "published",
-    "title": "مزايا نظام التشغيل القادم تثير اهتمام مستخدمي الهواتف الذكية",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "expand gemini:gemini-3.5-flash-lite: Unexpected token '<', ...\"addition\":<h2>تفاصيل\"... is not valid JSON",
-      "thin after dropping unverified numbers (469w)",
-      "thin after dropping unverified numbers (647w)",
-      "thin after dropping unverified numbers (597w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

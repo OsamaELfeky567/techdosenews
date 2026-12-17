@@ -1,5 +1,30 @@
 [
   {
+    "at": "2026-12-17T07:15:10.301Z",
+    "status": "ai_failed",
+    "words_tried": [
+      348
+    ],
+    "sources_tried": [
+      "رصد أسعار td-arabi",
+      "رصد أسعار td-arabi",
+      "Android Authority",
+      "GSMArena",
+      "عرب هاردوير",
+      "TECHx Arabic"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 234w < 325",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "thin after dropping unverified numbers (222w)",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
+      "thin body 348w < 650"
+    ]
+  },
+  {
     "at": "2026-12-17T06:29:14.901Z",
     "status": "ai_failed",
     "words_tried": [],

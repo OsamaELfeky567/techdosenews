@@ -36,7 +36,7 @@ for (const [id, layer] of Object.entries(layers)) {
     a.analysis_verified_at = String(layer.verified_at || new Date().toISOString().slice(0, 10));
   }
 }
-if (APPLY) fs.writeFileSync('data/articles/index.json', JSON.stringify(index, null, 1));
+if (APPLY) fs.writeFileSync('data/articles/index.json', JSON.stringify(index, null, 2));
 console.log(`${APPLY ? 'applied' : 'would apply'}: ${applied.length}`);
 for (const x of applied.slice(0, 5)) console.log('  ok', x.no, x.title.slice(0, 60), '|', x.added);
 if (skipped.length) { console.log(`rejected: ${skipped.length}`); for (const s of skipped) console.log('  x', ...s); }

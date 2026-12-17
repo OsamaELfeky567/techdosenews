@@ -923,7 +923,11 @@ async function main() {
     log('  quality', q.score, q.reasons.join(','), 'words', q.words);
     // The floor never moves: a short draft is grown in place, one appended section per round.
     if (q.words < MIN_WORDS) {
-      if (q.words < MIN_WORDS * EXPAND_MIN_RATIO) {
+      // Question-desk candidates are exempt from the pre-expansion rejection: their source is a compact
+      // price/spec digest, so the first draft is short by shape, not by weakness (17 Dec 2026). They still
+      // have to reach the 650 floor through the same expansion rounds, and the two-candidate expansion cap
+      // and the floor itself do not move.
+      if (!c.qIntent && q.words < MIN_WORDS * EXPAND_MIN_RATIO) {
         res.errors.push('thin before expansion ' + q.words + 'w < ' + Math.round(MIN_WORDS * EXPAND_MIN_RATIO));
         log('  thin draft ' + q.words + 'w is under ' + Math.round(MIN_WORDS * EXPAND_MIN_RATIO) + 'w - rejected without spending expansion rounds');
         reject(c, 'thin before expansion (' + q.words + 'w)');

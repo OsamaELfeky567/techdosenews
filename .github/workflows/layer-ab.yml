@@ -1,0 +1,47 @@
+name: Editorial layer A/B (separate vs merged call)
+# Runs the generator once per mode on the same candidate and records both layer answers in the run
+# summary, so the merged single call is only adopted on evidence (owner request, 18 Dec 2026).
+on:
+  workflow_dispatch:
+    inputs:
+      max_try:
+        description: 'candidates to try before stopping (default 3)'
+        default: '3'
+permissions:
+  contents: read
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DRY_RUN: 'true'
+      AB_LAYER: '1'
+      MAX_TRY: ${{ github.event.inputs.max_try || '3' }}
+      MIN_WORDS: '650'
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run the A/B
+        run: |
+          node scripts/generate.mjs 2>&1 | tail -60
+      - name: Summarise
+        if: always()
+        run: |
+          echo '### Editorial layer A/B' >> $GITHUB_STEP_SUMMARY
+          node -e "
+          const fs=require('fs');
+          let r={};try{r=JSON.parse(fs.readFileSync('.run/result.json','utf8'))}catch(e){}
+          const ab=r.layer_ab||null;
+          if(!ab){console.log('no layer_ab in result: '+(r.status||'no run'));process.exit(0)}
+          console.log('separate:',JSON.stringify(ab.separate.reason||'ok'),'| merged:',JSON.stringify(ab.merged.reason||'ok'));
+          console.log('calls:',JSON.stringify(ab.calls));
+          console.log('--- separate ---');console.log(ab.separate.text||'');
+          console.log('--- merged ---');console.log(ab.merged.text||'');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'| mode | valid | words | digits | opinion |\n|---|---|---|---|---|\n');
+          for(const k of ['separate','merged']){const v=ab[k];fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'| '+k+' | '+(v.ok?'yes':'no ('+v.reason+')')+' | '+v.words+' | '+v.digits+' | '+(v.hasOpinion?'yes':'no')+' |\n')}
+          "

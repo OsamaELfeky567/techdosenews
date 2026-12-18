@@ -13,6 +13,9 @@ import { stripFiller, bodyProblem, summaryProblem, fillerSentenceRatio } from '.
 
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
+// 18 Dec 2026: one call may write the editorial layer and the extra paragraphs together (the free AI quota
+// ran out because every article spent a second call on the layer). 'separate' restores the old path.
+const LAYER_MODE = (E.LAYER_MODE || 'merged').toLowerCase();
 
 const MAX_PER_DAY = +(E.MAX_PER_DAY || Infinity); // owner via main 18 Dec 2026: no daily ceiling at all - every candidate that passes the quality gate publishes
 const BASE_PER_DAY = +(E.BASE_PER_DAY || Infinity); // same decision: no base quota, so the trend-only tier never kicks in by count
@@ -525,6 +528,44 @@ ${groundingBlock(c)}
       }
     }
     catch (e) { errors.push('layer retry ' + name + ': ' + String(e.message).slice(0, 160)); await sleep(1500); }
+  }
+  return null;
+}
+
+
+// One call for the two jobs the separate path spent two calls on: the editorial layer, and - only when the
+// body is still under the floor - the paragraphs that reach it. Same rules as appendParagraphs and
+// analysisRetry, in one JSON answer.
+async function finishCall(c, body, need, words, errors) {
+  if (E.MOCK_AI === '1') return null;
+  const user = `المصدر: ${c.sourceName}
+عنوان الخبر الأصلي: ${c.title}
+نص المصدر:
+${String(c.fullText || '').slice(0, 6000)}
+${groundingBlock(c)}
+المقال الحالي (${words} كلمة)، لا تعده كتابة:
+${String(body || '').slice(0, 6000)}
+
+اكتب في رد واحد:
+1) analysis: طبقة تحريرية من 3 إلى 5 جمل (45 إلى 110 كلمة): معلومة واحدة ملموسة من البيانات الموثقة أعلاه بنفس رقمها حرفيا، ثم رأي واضح للموقع. ابدأ بالمعلومة مباشرة، بدون مقدمة عامة، وممنوع أي رقم أو تاريخ غير موجود في المصدر أو في البيانات الموثقة.
+2) analysis_facts: مصدر تلك المعلومة كما ورد في البيانات الموثقة (name وurl وvalue وas_of).
+${need > 0 ? `3) addition: فقرات جديدة تقترب من ${need} كلمة، من نص المصدر فقط، بنفس أسلوب المقال، بدون تكرار أي فكرة أو جملة فيه، وبدون رقم أو اسم غير موجود حرفيا في المصدر. وسوم <p> و<h2> و<ul><li> فقط.` : '3) addition: سلسلة فارغة "" (طول المقال كافٍ).'}
+الرد JSON فقط بهذا الشكل: {"analysis":"...","analysis_facts":[{"name":"...","url":"https://...","value":"...","as_of":"YYYY-MM-DD"}],"addition":""}`;
+  const tries = [];
+  if (GEMINI_KEYS.length) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
+  if (GROQ_KEYS.length) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
+  for (const [name, fn] of tries) {
+    if (RETRY.cooling.has(name)) { log('  skip', name, '(failed earlier in this run)'); continue; }
+    try {
+      const out = parseJSON(await fn());
+      if (!out) continue;
+      const addition = typeof out.addition === 'string' ? out.addition.trim() : '';
+      if (addition && dialectHit(addition)) { log('  merged addition has dialect via', name, '- asking again'); continue; }
+      const text = typeof out.analysis === 'string' ? out.analysis.replace(/\s+/g, ' ').trim() : '';
+      log('  merged finish call via', name, '| addition', wordsOf(addition) + 'w');
+      return { text, facts: Array.isArray(out.analysis_facts) ? out.analysis_facts : [], addition };
+    }
+    catch (e) { errors.push('finish ' + name + ': ' + String(e.message).slice(0, 160)); log('  finish call failed', name, e.message.slice(0, 120)); await sleep(1500); }
   }
   return null;
 }
@@ -1043,6 +1084,7 @@ function entityHistoryProblem(c) {
   return '';
 }
 
+  res.ai_calls_start = AI_CALLS.n;
   const reject = (c, reason) => { (res.rejected = res.rejected || []).push({ title: String(c.title || '').slice(0, 90), source: c.sourceName || '', reason }); log('  rejected:', reason); };
   res.candidates = uniq.length;
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
@@ -1181,12 +1223,52 @@ function entityHistoryProblem(c) {
     let analysisFacts = Array.isArray(a.analysis_facts) ? a.analysis_facts : [];
     const layerOpts = () => ({ sourceText: [c.fullText, c.title].filter(Boolean).join(' '), articleLink: c.link, others: index.slice(0, 80).map(x => x.analysis).filter(Boolean) });
     { const lp = layerProblem({ text: analysis, facts: analysisFacts }, layerOpts()); if (lp) { res.errors.push('layer rejected: ' + lp); log('  layer rejected:', lp); analysis = ''; analysisFacts = []; } }
-    if (!analysis) {
-      const retry = await analysisRetry(c, res.errors);
-      const rp = retry ? layerProblem({ text: retry.text, facts: retry.facts }, layerOpts()) : 'retry failed';
-      if (retry && !rp) { analysis = retry.text; analysisFacts = retry.facts; log('  layer recovered on retry'); }
-      else { log('  layer retry rejected:', rp); }
+    // A/B (18 Dec 2026): with AB_LAYER=1 the same candidate gets both treatments - the separate layer call
+    // and the merged finish call - and both answers are recorded, so the merge is only kept if it holds up.
+    if (E.AB_LAYER === '1') {
+      const need = Math.max(0, MIN_WORDS - q.words);
+      const t0 = AI_CALLS.n;
+      const sep = await analysisRetry(c, res.errors);
+      const t1 = AI_CALLS.n;
+      const mer = await finishCall(c, a.body, need, q.words, res.errors);
+      const t2 = AI_CALLS.n;
+      const judge = (x) => {
+        if (!x || !x.text) return { ok: false, reason: 'no answer' };
+        const problem = layerProblem({ text: x.text, facts: x.facts }, layerOpts());
+        return { ok: !problem, reason: problem || '', words: x.text.split(/\s+/).filter(Boolean).length, hasOpinion: /رأي الموقع|رأينا|موقف الموقع/.test(x.text), digits: (x.text.match(/\d/g) || []).length, text: x.text, facts: x.facts };
+      };
+      res.layer_ab = { title: String(c.title || '').slice(0, 90), separate: judge(sep), merged: judge(mer), calls: { separate: t1 - t0, merged: t2 - t1 } };
+      log('  A/B layer:', JSON.stringify({ separate: res.layer_ab.separate.reason || 'ok', merged: res.layer_ab.merged.reason || 'ok', calls: res.layer_ab.calls }));
     }
+    if (!analysis) {
+      const need = Math.max(0, MIN_WORDS - q.words);
+      const fin = LAYER_MODE === 'separate' ? null : await finishCall(c, a.body, need, q.words, res.errors);
+      if (fin && fin.addition && need > 0) {
+        // the merged call also grew the body: append, then re-run the same checks the expansion path runs
+        const grown = cleanBody(cleanBody(sanitize(String(a.body) + fin.addition)));
+        const qg = check({ ...a, body: grown }, cats);
+        if (qg.words > q.words) {
+          a.body = grown; q = qg;
+          log('  merged call grew the body to', q.words, 'words');
+          // the added paragraphs did not go through the earlier guards: run the number and structure checks now
+          try { const fc3 = bodyFactCheck(a.body, c); if (fc3.dropped && fc3.dropped.length) { a.body = fc3.cleaned; q = check(a, cats); log('  merged addition: dropped ' + fc3.dropped.length + ' unverified sentence(s), words ' + q.words); } } catch (e) { log('  merged number check failed:', e.message); }
+          try { const sp3 = structureProblems(a.body); if (sp3.length) { res.errors.push('structure after merge: ' + sp3.join('; ')); reject(c, 'structure after merge'); continue; } } catch (e) { log('  merged structure check failed:', e.message); }
+        }
+      }
+      if (fin && fin.text) {
+        const rp = layerProblem({ text: fin.text, facts: fin.facts }, layerOpts());
+        if (!rp) { analysis = fin.text; analysisFacts = fin.facts; log('  layer from the merged call'); }
+        else log('  merged layer rejected:', rp);
+      }
+      if (!analysis) {
+        const retry = await analysisRetry(c, res.errors);
+        const rp = retry ? layerProblem({ text: retry.text, facts: retry.facts }, layerOpts()) : 'retry failed';
+        if (retry && !rp) { analysis = retry.text; analysisFacts = retry.facts; log('  layer recovered on retry'); }
+        else { log('  layer retry rejected:', rp); }
+      }
+    }
+    if (analysis && q.words < MIN_WORDS) { res.errors.push('thin body after the merged call (' + q.words + 'w)'); log('  skipping candidate: thin after merged call'); reject(c, 'thin after merged call (' + q.words + 'w)'); continue; }
+    if (analysis) { const bp2 = bodyProblem(a.body, { minWords: MIN_WORDS, maxFiller: 0.3 }); if (bp2) { res.errors.push('body rejected after merge: ' + bp2); reject(c, 'body after merge ' + bp2); continue; } }
     if (!analysis) { res.errors.push('no editorial layer for ' + c.sourceName + ' - not publishing without one'); log('  skipping candidate: no editorial layer'); reject(c, 'no editorial layer'); continue; }
     // headline language guard: no foreign-script word, verb prepositions, definite article.
     // A title it cannot fix with certainty stops the article instead of publishing a broken H1.

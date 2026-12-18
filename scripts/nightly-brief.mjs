@@ -277,7 +277,7 @@ body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;background:#0
 .glow{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(220px);opacity:.30}
 .g1{background:#f97316;top:-520px;right:-420px}.g2{background:#1d4ed8;bottom:-620px;left:-460px;opacity:.35}
 .vig{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,transparent 30%,#050912 100%)}
-.wrap{position:absolute;inset:0;padding:96px 68px 120px;display:flex;flex-direction:column}
+.wrap{position:absolute;inset:0;padding:250px 68px 422px;display:flex;flex-direction:column}
 .bar{display:flex;gap:8px;height:14px;margin-bottom:34px}.bar i{flex:1;background:#1e293b;border-radius:8px}
 .bar i.on{background:#f97316}.bar i.cur{background:#fb923c;box-shadow:0 0 24px #f97316aa}
 .badge{align-self:flex-start;background:#f9731622;border:2px solid #f97316;color:#fdba74;font-size:30px;font-weight:800;padding:10px 30px;border-radius:999px;margin-bottom:48px}

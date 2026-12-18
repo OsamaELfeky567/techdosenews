@@ -87,12 +87,15 @@ async function pickStories() {
   return { picked, usedCount: used.size };
 }
 
+// Story safe area (Instagram, 1080x1920): keep every element between 250px from the top and 340px from
+// the bottom - the top holds the progress bar and the profile row, the bottom the reply box and the CTA.
+// Reels use their own numbers (250 / 422) in nightly-brief.mjs; the two must not share a constant.
 const CSS = `<meta charset=utf-8><style>@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap');
 *{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}
 body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;color:#fff;position:relative;background:#0b1530}
 .bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(26px) brightness(.32)}
 .ov{position:absolute;inset:0;background:linear-gradient(180deg,#0b1530dd,#0b153099 45%,#0b1530ee)}
-.in{position:absolute;inset:0;padding:110px 70px;display:flex;flex-direction:column}
+.in{position:absolute;inset:0;padding:250px 70px 340px;display:flex;flex-direction:column}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:52px;font-weight:800}.logo span{color:#38bdf8}
 .pg{font-size:32px;color:#bae6fd;font-weight:600;direction:ltr}

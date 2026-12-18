@@ -312,6 +312,8 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 <meta name="apple-mobile-web-app-title" content="TD بالعربي">
 <script src="/js/pwa.js?v=${PWA_VER}" defer></script>
 <link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://td-bot.td-arabi.workers.dev" crossorigin>
+<link rel="dns-prefetch" href="https://td-bot.td-arabi.workers.dev">
 <link rel="stylesheet" href="/fonts/cairo.css">
 <link rel="stylesheet" href="/style.css?v=${CSS_V}">
 <link rel="alternate" type="application/rss+xml" title="TD بالعربي - RSS Feed" href="${BASE}/rss.xml">

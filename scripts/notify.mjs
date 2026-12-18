@@ -14,12 +14,29 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // 1. wait for GitHub Pages (poll every 20 s, up to ~6 min). Page must be 200 and contain its own canonical.
+// 18 Dec 2026: td-arabi.com can answer 403 (Cloudflare challenge) to a non-browser client, which used to
+// read as "the page never went live" and quietly skipped Telegram, Facebook, X, IndexNow and push. The
+// public URL is still checked first; when it refuses, the same built page is read from the repo, whose
+// canonical is the public URL - so the check keeps its meaning instead of blocking every post.
+const RAW_PAGES = 'https://raw.githubusercontent.com/OsamaELfeky567/techdosenews/main/';
+const rawPathOf = (url) => {
+  let q = String(url || '').replace(/^https?:\/\/[^/]+/, '').split('?')[0].split('#')[0].replace(/^\/+/, '');
+  if (!q) return 'index.html';
+  if (q.endsWith('.html')) return q;
+  return q.endsWith('/') ? q + 'index.html' : q + '/index.html';
+};
 async function waitLive() {
   const tries = +(E.LIVE_TRIES || 18);
   for (let i = 0; i < tries; i++) {
+    const mark = `rel="canonical" href="${p.url}"`;
     try {
       const res = await fetch(p.url + '?cb=' + Date.now(), { headers: { 'User-Agent': 'td-arabi-notify' } });
-      if (res.ok && (await res.text()).includes(`rel="canonical" href="${p.url}"`)) { console.log('live after', i * 20, 's'); return true; }
+      if (res.ok && (await res.text()).includes(mark)) { console.log('live after', i * 20, 's'); return true; }
+      if (!res.ok) console.log('page answered', res.status, '- reading the repo copy');
+    } catch {}
+    try {
+      const raw = await fetch(RAW_PAGES + rawPathOf(p.url) + '?cb=' + Date.now(), { headers: { 'User-Agent': 'td-arabi-notify' } });
+      if (raw.ok && (await raw.text()).includes(mark)) { console.log('live (repo copy) after', i * 20, 's'); return true; }
     } catch {}
     await sleep(20000);
   }

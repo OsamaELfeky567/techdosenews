@@ -1,27 +1,15 @@
 /* TD بالعربي — ad loader (owner via main, 19 Dec 2026).
-   One place for every Adsterra behaviour on the site:
-   1) Social Bar (zone 32725627) on every page, appended once, after the page is interactive.
-   2) Empty slots collapse: a unit that never fills is hidden and gives its reserved height back,
-      so a blocked or unfilled slot never leaves a hole and never shifts the layout.
+   One place for every Adsterra behaviour on the site: empty slots collapse, so a unit that never
+   fills is hidden and gives its reserved height back (no hole, no layout shift).
    Forbidden by the owner: popunder, interstitials, adult units, anything covering the article. */
 (function () {
   if (window.__tdAds) return;
   window.__tdAds = true;
 
-  function socialBar() {
-    if (window.__tdSocialBar) return;
-    window.__tdSocialBar = true;
-    try {
-      var s = document.createElement('script');
-      s.setAttribute('data-cfasync', 'false');
-      s.async = true;
-      s.src = 'https://bauval.org/14/5d124486f6475971c29e248f3a8010cf';
-      (document.body || document.documentElement).appendChild(s);
-    } catch (e) {}
-  }
-  if ('requestIdleCallback' in window) requestIdleCallback(socialBar, { timeout: 3000 });
-  else setTimeout(socialBar, 1800);
-
+  // Social Bar zone 32725627 is NOT loaded (18 Dec 2026). In a real browser that zone serves an
+  // interstitial overlay (bauval.org/20 -> full-page canvas with a close button) that covers the
+  // article, and the owner forbids interstitials and anything that covers the content. It comes back
+  // only with a zone that does not serve that format.
   // A slot is "filled" when it holds an iframe with real height (banner) or the native container
   // has children. Checked twice: early (3s) and late (9s), because Adsterra fills asynchronously.
   function check() {

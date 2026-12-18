@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-18": {
-   "runs": 15,
+   "runs": 16,
    "rejected": [
     {
      "at": "2026-12-18T06:29:47.001Z",
@@ -1215,17 +1215,18 @@
     "structure N empty <li>; N empty <hN>": 1,
     "duplicate per AI": 1,
     "body number written in words: \"السادس\"": 1,
-    "thin body Nw": 6
+    "thin body Nw": 8
    },
    "ai_failures": {
     "gemini:gemini-3.5-flash-lite :: 429": 2,
     "gemini:gemini-3.6-flash :: other": 6,
-    "gemini:gemini-3.1-flash-lite :: 429": 6,
+    "gemini:gemini-3.1-flash-lite :: 429": 9,
     "groq:openai/gpt-oss-120b :: other": 1,
     "groq:openai/gpt-oss-120b :: 429": 5,
-    "gemini:gemini-3.5-flash-lite :: 503": 8,
-    "gemini:gemini-3.6-flash :: 429": 4,
-    "gemini:gemini-3.5-flash-lite :: other": 1
+    "gemini:gemini-3.5-flash-lite :: 503": 12,
+    "gemini:gemini-3.6-flash :: 429": 7,
+    "gemini:gemini-3.5-flash-lite :: other": 1,
+    "groq:openai/gpt-oss-120b :: other (groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_re)": 9
    },
    "question_only": [
     {
@@ -1244,15 +1245,15 @@
    "statuses": {
     "no_article_passed": 4,
     "published": 3,
-    "ai_failed": 7,
+    "ai_failed": 8,
     "deferred_quota": 1
    },
    "last": {
-    "at": "2026-12-18T15:19:57.879Z",
-    "status": "deferred_quota",
-    "candidates": 276,
-    "tried": 7,
-    "rejected": 1
+    "at": "2026-12-18T16:28:02.586Z",
+    "status": "ai_failed",
+    "candidates": 283,
+    "tried": 9,
+    "rejected": 2
    },
    "runs_list": [
     {
@@ -1324,14 +1325,21 @@
      "rejected": 0,
      "status": "deferred_quota",
      "question_only": null
+    },
+    {
+     "at": "2026-12-18T16:28:02.586Z",
+     "tried": 9,
+     "rejected": 0,
+     "status": "ai_failed",
+     "question_only": null
     }
    ],
    "quality_rejection": {
-    "tried": 359,
+    "tried": 368,
     "rejected": 278,
-    "share": 77.4
+    "share": 75.5
    }
   }
  },
- "updated": "2026-12-18T15:19:57.879Z"
+ "updated": "2026-12-18T16:28:02.586Z"
 }

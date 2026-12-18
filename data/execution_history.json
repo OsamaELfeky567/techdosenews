@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-18T16:20:31.089Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-18T15:43:06.244Z",
     "status": "ai_failed",
     "title": "",
@@ -699,18 +712,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-16T21:43:09.294Z",
-    "status": "published",
-    "title": "عودة ثغرة تسريب عنوان آي بي في هواتف آيفون رغم تفعيل خدمة الخصوصية",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
-      "thin after dropping unverified numbers (497w)",
-      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
-      "thin after dropping unverified numbers (433w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

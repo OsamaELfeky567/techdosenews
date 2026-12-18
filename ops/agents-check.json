@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "updated": "2026-12-18",
   "phase": 1,
   "mode_note": "Phase 1: report only. Set ENFORCE=true (Phase 5) to make violations fail the job. Longest glob wins. One owner per platform (social structure, 18 Dec).",
@@ -18,7 +18,7 @@
     "yt": "يوتيوب وحده",
     "fb": "فيسبوك وحده",
     "ig": "إنستجرام وحده",
-    "tt": "تيك توك وحده (خطوة يدوية)",
+    "tt": "تيك توك وحده (خطوة يدوية، بلا أثر في الريبو اليوم). أي ملف يظهر له مستقبلًا (سجل منشورات مثلًا) ملكه هو",
     "x": "إكس وحده عبر Buffer"
   },
   "globs": [
@@ -374,5 +374,8 @@
         "TG_PER_ARTICLE"
       ]
     }
+  },
+  "interim": {
+    "worker/worker.js": "ملكية مؤقتة (لحقتين): الملف لسه واحد ويضم كود كل المنصات. صاحبه site مؤقتًا لأنه البناء والنشر، وأجزاؤه تُقسم في المرحلة 6 إلى core/publish/media/guard. ممنوع اعتباره ملكًا لأي وكيل منصة قبل التقسيم."
   }
 }

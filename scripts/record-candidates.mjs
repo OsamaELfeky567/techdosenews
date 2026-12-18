@@ -48,7 +48,11 @@ for (const m of text.matchAll(/QUESTION_ONLY:\s*(\d+)\s*of\s*(\d+)\s*candidates 
 for (const m of text.matchAll(/^\s+AI failed\s+(\S+)\s+(.+)$/gm)) {
   const prov = m[1].slice(0, 60);
   const why = m[2].slice(0, 120);
-  const key = prov + ' :: ' + (/429/.test(why) ? '429' : /503/.test(why) ? '503' : /quota|exceed/i.test(why) ? 'quota' : 'other');
+  // 18 Dec 2026: "other" hid the actual error, so a model that failed six times looked like a mystery.
+  // Keep a short tail of the message so the next run says what it was.
+  const tag = /429/.test(why) ? '429' : /503/.test(why) ? '503' : /quota|exceed/i.test(why) ? 'quota' : 'other';
+  const tail = tag === 'other' ? ' (' + why.replace(/\s+/g, ' ').slice(0, 70) + ')' : '';
+  const key = prov + ' :: ' + tag + tail;
   d.ai_failures[key] = (d.ai_failures[key] || 0) + 1;
 }
 

@@ -14,7 +14,8 @@ name: Daily platform health check
 # carousel is missing. Both worker endpoints are idempotent per article URL.
 on:
   schedule:
-    - cron: '0 5 * * *'    # 07:00 Cairo
+    - cron: '0 5 * * *'      # 07:00 Cairo - the health record
+    - cron: '20 */2 * * *'   # every 2 hours - the /admin project board (owner via main, 18 Dec 2026)
   workflow_dispatch:
 
 permissions:
@@ -27,6 +28,8 @@ concurrency:
 
 jobs:
   health:
+    # runs only on the morning schedule; the board job below owns the 2-hourly one
+    if: github.event.schedule == '0 5 * * *' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -66,3 +69,33 @@ jobs:
           git commit -m "health: daily platform check [bot]"
           for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break || sleep 6; done
           echo "record pushed"
+
+  # The /admin project board. No AI, no new workflow: reads data/youtube-stats.json (written above by the
+  # same job's step in the morning run, refreshed here too) and rewrites data/projects.json.
+  board:
+    if: github.event.schedule == '20 */2 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Read the YouTube channels
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node scripts/yt-stats.mjs || echo "::warning::youtube stats read failed - the board keeps the last file"
+      - name: Refresh the board
+        run: node scripts/project-board.mjs
+      - name: Commit
+        run: |
+          git config user.name "TD Bot"
+          git config user.email "bot@td-arabi.com"
+          git add data/projects.json data/youtube-stats.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "admin: refresh the project board"
+          for i in 1 2 3; do git pull --rebase -q --autostash && git push -q && break || sleep 5; done

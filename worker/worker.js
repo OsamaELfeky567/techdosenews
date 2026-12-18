@@ -1931,6 +1931,61 @@ document.querySelectorAll('input.day').forEach(function(el){
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
 }
 
+// ---------- 3.2 (18 Dec 2026): probe heartbeat ----------
+// Runs in its OWN cron invocation and returns before any publishing code, so a beat that throws or
+// times out cannot touch publishing. Read-only against the site; stores one KV key (same key every
+// beat, which does not spend the 1,000-different-keys daily budget). Rollback: `wrangler rollback`.
+async function heartbeatProbe(env) {
+  const now = new Date();
+  const UA_BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+  const UA_GBOT = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
+  const get = async (url, ua) => {
+    try { const r = await fetch(url, { headers: { "user-agent": ua } }); return { status: r.status, body: await r.text() }; }
+    catch (e) { return { status: 0, body: "", error: String((e && e.message) || e) }; }
+  };
+
+  const home = await get(env.SITE + "/", UA_BROWSER);
+  const gbot = await get(env.SITE + "/", UA_GBOT);
+  const idx = await get(env.SITE + "/data/articles/index.json?t=" + Date.now(), UA_BROWSER);
+
+  let newest = null, total = 0;
+  try {
+    const raw = JSON.parse(idx.body);
+    const list = Array.isArray(raw) ? raw : (raw.articles || []);
+    total = list.length;
+    newest = list.map((a) => ({ date: a.date, path: a.path })).filter((a) => a.date)
+      .sort((a, b) => new Date(b.date) - new Date(a.date))[0] || null;
+  } catch (e) {}
+
+  let late = true, slotIso = null;
+  try {
+    const hours = await slotHours();
+    const hs = [...hours].sort((a, b) => a - b);
+    let slot = null;
+    for (const x of hs) {
+      const at = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), x, 17, 0));
+      if (at <= now) slot = at;
+    }
+    if (!slot) {
+      const y = new Date(now.getTime() - 864e5), x = hs[hs.length - 1];
+      slot = new Date(Date.UTC(y.getUTCFullYear(), y.getUTCMonth(), y.getUTCDate(), x, 17, 0));
+    }
+    slotIso = slot.toISOString();
+    const graceMs = 25 * 60000;
+    late = newest ? (now - slot >= graceMs && new Date(newest.date) < slot) : true;
+  } catch (e) {}
+
+  const edgeOk = home.status === 200 && gbot.status === 200;
+  const freshOk = !!newest && !late;
+  const out = {
+    at: now.toISOString(), ok: edgeOk && freshOk,
+    edge: { browser: home.status, googlebot: gbot.status, ok: edgeOk },
+    fresh: { newest: newest && newest.date, path: newest && newest.path, slot: slotIso, late, total, ok: freshOk },
+  };
+  try { await env.SUBS.put("probe:last", JSON.stringify(out)); } catch (e) { out.store_error = String((e && e.message) || e); }
+  return out;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -1988,6 +2043,9 @@ export default {
     // read-only: the exact text the weekly price post would send today (nothing is posted)
     if (req.method === "GET" && url.pathname === "/tgpricepreview") { const d = await pricePostText(env); return json({ ok: !!d.text, as_of: d.as_of, best_as_of: d.best_as_of, models: d.models, chars: d.text ? d.text.length : 0, stale: !!d.stale, error: d.error || null, text: d.text || null }); }
     if (url.pathname === "/health") return json({ ok: true });
+    // 3.2: the last probe beat, read-only. An outside reader watches `at` advance; a frozen
+    // timestamp is how a dead or silently failing beat is detected from outside the worker.
+    if (url.pathname === "/probe") return json(JSON.parse((await env.SUBS.get("probe:last")) || '{"ok":null,"at":null}'));
     // Country of the caller, for the consent gate (owner via main, 18 Dec 2026). The banner used to be
     // decided in the browser from the device timezone and language, so a visitor in Cairo on an
     // en-GB browser got it. Cloudflare knows the country of the request, so the page asks here instead.
@@ -2002,6 +2060,12 @@ export default {
   },
   async scheduled(event, env, ctx) {
     const cron = (event && event.cron) || "";
+    // 3.2 (18 Dec 2026): the probe has its own cron invocation and returns here, before any
+    // publishing code runs. A failing beat cannot reach publishing. Rollback: `wrangler rollback`.
+    if (cron === "7,37 * * * *") {
+      ctx.waitUntil(heartbeatProbe(env).then((r) => console.log("probe beat:", JSON.stringify(r))).catch((e) => console.log("probe beat failed:", e.message)));
+      return;
+    }
     if (cron === "30 14,15 * * *") {
       ctx.waitUntil(fbCarouselCron(env, true).then((r) => console.log('fb carousel cron:', JSON.stringify(r))).catch((e) => console.log('fb carousel cron failed:', e.message)));
       return;

@@ -24,7 +24,7 @@ const MIN_SCORE = +(E.MIN_SCORE || 60);
 // workflow that forgets MIN_WORDS can never quietly lower the gate (12 Dec).
 const MIN_WORDS = +(E.MIN_WORDS || 650);
 const EXPAND_CEILING = +(E.EXPAND_CEILING || 950);  // editorial ceiling for one article
-const EXPAND_ROUNDS = +(E.EXPAND_ROUNDS || 6);      // append-only expansion rounds per draft
+const EXPAND_ROUNDS = +(E.EXPAND_ROUNDS || 4);   // 18 Dec 2026: provider quota is the bottleneck, four rounds is what a 200-350w draft needs      // append-only expansion rounds per draft
 const MULTI_MIN_CHARS = +(E.MULTI_MIN_CHARS || 5000); // a source shorter than this is combined with related sources
 const TREND_DESK = E.TREND_DESK === '1';           // hourly Google Trends desk (owner request 1 Dec): separate cap, quiet hours
 const TREND_DESK_MAX = +(E.TREND_DESK_MAX || 12);
@@ -909,6 +909,15 @@ async function main() {
   cands.sort((a, b) => b.score - a.score);
   const uniq = [];
   for (const c of cands) if (!uniq.some(u => jaccard(u.title, c.title) > 0.55)) uniq.push(c);
+  // 18 Dec 2026 (owner via main): spend the scarce provider quota on the candidates most likely to clear the
+  // floor. A longer source is the best predictor of a longer draft, so the first 25 candidates are re-ordered
+  // by source length, and the score order is kept for the rest.
+  {
+    const head = uniq.slice(0, 25).sort((a, b) => (b.text || '').length - (a.text || '').length);
+    const tail = uniq.slice(25);
+    uniq.length = 0; uniq.push(...head, ...tail);
+    log('quota order: longest sources first ->', head.slice(0, 5).map(c => (c.text || '').length + 'ch ' + c.title.slice(0, 35)).join(' | '));
+  }
   const bsHits = uniq.filter(c => c.bsRank).slice(0, 5);
   if (bsHits.length) log('best-seller stories:', bsHits.map(c => '#' + c.bsRank + ' ' + c.title.slice(0, 55)).join(' || '));
   log('candidates:', uniq.length);
@@ -1004,7 +1013,7 @@ async function main() {
   log('providers: gemini keys=' + GEMINI_KEYS.length + ' models=' + GEMINI_MODELS.join(',') +
       ' | groq keys=' + GROQ_KEYS.length + ' model=' + GROQ_MODEL +
       ' | expand max candidates=' + EXPAND_MAX_CANDIDATES);
-  const MAX_PROVIDER_FAILS = +(E.MAX_PROVIDER_FAILS || 3);
+  const MAX_PROVIDER_FAILS = +(E.MAX_PROVIDER_FAILS || 4);
   const PROVIDER_BACKOFF_MS = +(E.PROVIDER_BACKOFF_SEC || 25) * 1000;
   let providerFails = 0;
 

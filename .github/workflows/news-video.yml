@@ -39,8 +39,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      # 18 Dec 2026: ubuntu-latest already ships ffmpeg. The unconditional apt-get update+install took
+      # anywhere from 17 seconds to 16 minutes depending on the runner and the mirror, and that delay is
+      # what pushed the evening reel past its slot. Install only when the binary is actually missing.
+      - name: Ensure ffmpeg is available
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then
+            echo "ffmpeg present: $(ffmpeg -version | head -1)"
+          else
+            echo "ffmpeg missing - installing"
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
       - name: Fetch licensed track (music Reel only)
         if: inputs.kind == 'midday'
         run: |
@@ -141,6 +150,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
+          set -euo pipefail   # the upload pipes into tee; without pipefail a failed upload read as success (16 Dec)
           V=/tmp/vid/$D/$KIND
           F=$V/news.mp4
           if [ ! -f "$F" ]; then echo "no reel for $KIND - nothing to upload to YouTube"; exit 0; fi
@@ -152,6 +162,8 @@ jobs:
           # to the second. Every other slot keeps going out immediately.
           if [ "$KIND" = "evening" ] || [ "$KIND" = "weekly" ]; then
             AT=$(TZ=Africa/Cairo date -d "$D 21:30" +%Y-%m-%dT%H:%M:%S+02:00)
+            if [ -z "$AT" ]; then echo "::error::could not compute the 21:30 publish time for $D"; exit 1; fi
+            echo "scheduling the reel for $AT (21:30 Cairo)"
             node scripts/yt-upload.mjs --file "$F" --meta /tmp/yt-meta.json --key "$D-$KIND" --privacy private --publish-at "$AT" | tee /tmp/yt.out
           else
             node scripts/yt-upload.mjs --file "$F" --meta /tmp/yt-meta.json --key "$D-$KIND" --privacy public | tee /tmp/yt.out

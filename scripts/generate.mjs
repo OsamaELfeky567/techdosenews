@@ -435,6 +435,27 @@ async function callGemini(model, sys, user) {
   // candidate moves to the next provider; a later candidate tries this one again.
   }, { attempts: 1 });
 }
+// A new key is tried once, alone, before it joins the rotation (owner via main, 18 Dec 2026). A key that
+// answers 401 is dropped here, so the run never spends candidates on it.
+async function probeGroqKeys() {
+  if (!GROQ_KEYS.length) return;
+  const ok = [];
+  for (let i = 0; i < GROQ_KEYS.length; i++) {
+    try {
+      const r = await fetch(GROQ_BASE + '/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + GROQ_KEYS[i] },
+        body: JSON.stringify({ model: GROQ_MODEL, max_tokens: 1, messages: [{ role: 'user', content: 'hi' }] }),
+      });
+      if (r.status === 401 || r.status === 403) { log('groq key #' + (i + 1) + ' INVALID (' + r.status + ') - dropped before the run'); continue; }
+      ok.push(GROQ_KEYS[i]);
+    } catch (e) { log('groq key #' + (i + 1) + ' probe failed: ' + String(e.message).slice(0, 80) + ' - kept'); ok.push(GROQ_KEYS[i]); }
+  }
+  GROQ_KEYS.length = 0;
+  ok.forEach((k) => GROQ_KEYS.push(k));
+  log('groq keys usable: ' + GROQ_KEYS.length);
+}
+
 async function callGroq(sys, user) {
   AI_CALLS.n++;
   return RETRY.run('groq:' + GROQ_MODEL, async (attempt) => {
@@ -1109,6 +1130,7 @@ async function main() {
   const EXPAND_MIN_RATIO = +(E.EXPAND_MIN_RATIO || 0.35);       // 18 Dec 2026: drafts come back at 200-330w; the old half-floor rule rejected them before any expansion
   const EXPAND_MAX_CANDIDATES = +(E.EXPAND_MAX_CANDIDATES || 8);  // 18 Dec 2026: 6 -> 12 -> 8 (owner via main: generate.mjs is one owner's file). A draft needs 2-3 expansion rounds, but at 12 one run spent its whole free quota on growth and every provider ended the run on 429. 8 keeps the growth and leaves quota for the draft calls. Measure a full day before lifting.
   let expandedCandidates = 0;
+  await probeGroqKeys();
   log('providers: gemini keys=' + GEMINI_KEYS.length + ' models=' + GEMINI_MODELS.join(',') +
       ' | groq keys=' + GROQ_KEYS.length + ' model=' + GROQ_MODEL +
       ' | expand max candidates=' + EXPAND_MAX_CANDIDATES);

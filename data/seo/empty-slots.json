@@ -1,5 +1,44 @@
 [
   {
+    "at": "2026-12-18T17:29:10.970Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 295,
+    "tried": 15,
+    "rejected": [
+      {
+        "title": "The Legend Of Zelda Movie Is Getting Its Own Nintendo Direct Next Week",
+        "source": "GameSpot",
+        "reason": "thin body 516w"
+      },
+      {
+        "title": "Epic Games exec doubles down on an AI-generated GTA 6-tier game taking only a few months t",
+        "source": "PC Gamer",
+        "reason": "thin body 231w"
+      },
+      {
+        "title": "Queen's Domain, 2026's best metroidvania, has sold half a million copies",
+        "source": "PC Gamer",
+        "reason": "thin body 590w"
+      },
+      {
+        "title": "'Competition Keeps You Sharp' — IO Interactive CEO Reacts to GTA 6's Game Awards Sweep",
+        "source": "IGN",
+        "reason": "thin body 238w"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
+      "groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n"
+    ]
+  },
+  {
     "at": "2026-12-18T16:43:14.361Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

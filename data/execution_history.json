@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-18T13:57:14.666Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "no editorial layer for GameSpot - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-18T13:15:26.605Z",
     "status": "ai_failed",
     "title": "",
@@ -696,19 +709,6 @@
       "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
       "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
       "thin after dropping unverified numbers (644w)",
-      "thin after dropping unverified numbers (521w)"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-16T19:15:21.947Z",
-    "status": "ai_failed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (644w)",
-      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
-      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
       "thin after dropping unverified numbers (521w)"
     ],
     "provider": ""

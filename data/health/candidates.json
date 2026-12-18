@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-18": {
-   "runs": 12,
+   "runs": 13,
    "rejected": [
     {
      "at": "2026-12-18T06:29:47.001Z",
@@ -1205,17 +1205,17 @@
     }
    ],
    "counts": {
-    "no editorial layer": 15,
-    "thin before expansion": 35,
+    "no editorial layer": 16,
+    "thin before expansion": 36,
     "no named entity": 14,
-    "thin after unverified numbers dropped": 16,
+    "thin after unverified numbers dropped": 17,
     "structure N empty <li>": 4,
     "structure N empty <hN>": 1,
     "thin, expansion budget spent": 264,
     "structure N empty <li>; N empty <hN>": 1,
     "duplicate per AI": 1,
     "body number written in words: \"السادس\"": 1,
-    "thin body Nw": 3
+    "thin body Nw": 4
    },
    "ai_failures": {
     "gemini:gemini-3.5-flash-lite :: 429": 2,
@@ -1223,7 +1223,7 @@
     "gemini:gemini-3.1-flash-lite :: 429": 3,
     "groq:openai/gpt-oss-120b :: other": 1,
     "groq:openai/gpt-oss-120b :: 429": 2,
-    "gemini:gemini-3.5-flash-lite :: 503": 3,
+    "gemini:gemini-3.5-flash-lite :: 503": 4,
     "gemini:gemini-3.6-flash :: 429": 1,
     "gemini:gemini-3.5-flash-lite :: other": 1
    },
@@ -1244,14 +1244,14 @@
    "statuses": {
     "no_article_passed": 4,
     "published": 3,
-    "ai_failed": 5
+    "ai_failed": 6
    },
    "last": {
-    "at": "2026-12-18T13:18:10.536Z",
+    "at": "2026-12-18T14:01:47.686Z",
     "status": "ai_failed",
-    "candidates": 242,
-    "tried": 5,
-    "rejected": 1
+    "candidates": 270,
+    "tried": 8,
+    "rejected": 4
    },
    "runs_list": [
     {
@@ -1302,14 +1302,21 @@
      "rejected": 0,
      "status": "ai_failed",
      "question_only": null
+    },
+    {
+     "at": "2026-12-18T14:01:47.686Z",
+     "tried": 8,
+     "rejected": 0,
+     "status": "ai_failed",
+     "question_only": null
     }
    ],
    "quality_rejection": {
-    "tried": 336,
+    "tried": 344,
     "rejected": 278,
-    "share": 82.7
+    "share": 80.8
    }
   }
  },
- "updated": "2026-12-18T13:18:10.536Z"
+ "updated": "2026-12-18T14:01:47.686Z"
 }

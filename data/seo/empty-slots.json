@@ -1,5 +1,44 @@
 [
   {
+    "at": "2026-12-18T13:57:14.666Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 270,
+    "tried": 8,
+    "rejected": [
+      {
+        "title": "Nexus Mods Has A Message For GTA 6&#8217;s Eager Modding Community: Chill",
+        "source": "GameSpot",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "هواوي تكشف تفاصيل متانة هاتف HUAWEI Pura X Max القابل للطي",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (462w)"
+      },
+      {
+        "title": "Epic Games exec doubles down on an AI-generated GTA 6-tier game taking only a few months t",
+        "source": "PC Gamer",
+        "reason": "thin before expansion (214w)"
+      },
+      {
+        "title": "تسريب: أربعة فلاتر سينمائية جديدة لتصوير الفيديو في تحديث One UI 9.5",
+        "source": "التقنية بلا حدود",
+        "reason": "thin body 231w"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing deta",
+      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "no editorial layer for GameSpot - not publishing without one",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
+      "thin after dropping unverified numbers (462w)",
+      "thin before expansion 214w < 227"
+    ]
+  },
+  {
     "at": "2026-12-18T13:15:26.605Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

@@ -1,5 +1,32 @@
 [
   {
+    "at": "2026-12-18T13:57:14.666Z",
+    "status": "ai_failed",
+    "words_tried": [
+      231
+    ],
+    "sources_tried": [
+      "GameSpot",
+      "عرب هاردوير",
+      "PC Gamer",
+      "التقنية بلا حدود",
+      "IGN",
+      "The Verge",
+      "TECHx Arabic",
+      "The Verge"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing deta",
+      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "no editorial layer for GameSpot - not publishing without one",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
+      "thin after dropping unverified numbers (462w)",
+      "thin before expansion 214w < 227"
+    ]
+  },
+  {
     "at": "2026-12-18T13:15:26.605Z",
     "status": "ai_failed",
     "words_tried": [],

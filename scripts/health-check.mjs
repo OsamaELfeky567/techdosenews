@@ -128,10 +128,22 @@ async function checkInstagram() {
 }
 
 // ---- 5. X: no read path from here ----
-function checkX() {
-  return { key: 'x', ok: null, measured: false,
-    reason: 'X posts go out through Buffer and the worker keeps no readable record of them; nothing here can confirm today\'s post',
-    repair: null };
+async function checkX() {
+  // scripts/x-post.mjs writes data/social/x-last.json after every successful Buffer post, because the
+  // Buffer key and the post ids live only in the worker. A post per article, so a stale record means X
+  // has stopped taking articles.
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/social/x-last.json?t=${Date.now()}`);
+    if (!r.ok) return { key: 'x', ok: null, measured: false, reason: 'no X record yet (data/social/x-last.json is missing; it appears after the first post through the new ledger)', repair: null };
+    const j = await r.json();
+    const age = hrs(j.at);
+    const ok = age != null && age < 26;
+    return { key: 'x', ok, measured: true, last_at: j.at || null, last_url: j.url || null, age_hours: age, posts_recorded: Array.isArray(j.recent) ? j.recent.length : 1,
+      reason: ok ? null : `no X post in the last 26h (last is ${age}h old)`,
+      repair: ok ? null : 'check BUFFER_API_KEY in the td-bot worker and the Buffer free-plan queue' };
+  } catch (e) {
+    return { key: 'x', ok: null, measured: false, reason: 'X record unreadable: ' + e.message, repair: null };
+  }
 }
 
 // ---- 6. YouTube (TD): the nightly news roundup video ----
@@ -241,7 +253,7 @@ const results = [site];
 results.push(await checkTelegram(site));
 results.push(await checkFacebook(site));
 results.push(await checkInstagram());
-results.push(checkX());
+results.push(await checkX());
 results.push(await checkYoutubeTd());
 results.push(checkTikTok());
 results.push(await checkStickman());

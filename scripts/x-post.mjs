@@ -13,6 +13,22 @@
 // Never throws into the publish pipeline: a failure is logged and returned as {ok:false}.
 
 import { pathToFileURL } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// 18 Dec 2026: leave a record the daily health check can read. Without it the check had no way to
+// tell whether X had posted, because the Buffer key and the post ids live only in the worker's KV.
+const LEDGER = process.env.X_LEDGER || 'data/social/x-last.json';
+function record(body, url) {
+  try {
+    const prev = (() => { try { return JSON.parse(fs.readFileSync(LEDGER, 'utf8')); } catch { return {}; } })();
+    const row = { at: new Date().toISOString(), url, post_id: body.post_id || null, status: body.status || null, mode: body.mode || null };
+    const recent = [row, ...(Array.isArray(prev.recent) ? prev.recent : [])].slice(0, 20);
+    fs.mkdirSync(path.dirname(LEDGER), { recursive: true });
+    fs.writeFileSync(LEDGER, JSON.stringify({ ...row, recent }, null, 1) + '\n');
+  } catch (e) { log_safe(e); }
+}
+const log_safe = (e) => console.log('x-post: ledger write failed: ' + e.message);
 
 const ENDPOINT = process.env.XPOST_ENDPOINT || 'https://td-bot.td-arabi.workers.dev/xpost';
 
@@ -28,6 +44,7 @@ export async function postArticleToX(article, opts = {}) {
     });
     const body = await res.json().catch(() => ({}));
     log('x-post: ' + JSON.stringify(body).slice(0, 400));
+    if (body && body.ok && !body.dry_run && !opts.dryRun) record(body, url);
     return body;
   } catch (e) {
     log('x-post error: ' + e.message);

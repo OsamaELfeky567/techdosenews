@@ -145,14 +145,11 @@ function xText(title, desc, link, opinion) {
     }
     return two + "\n\n" + link;
   }
+  // Owner via main, 18 Dec 2026: no og:description in the post. It is a template repeated across every
+  // price article, and the link card already shows the description. Title + link only.
   let t = String(title || "").replace(/\s+/g, " ").trim();
-  let d = String(desc || "").replace(/\s+/g, " ").trim();
-  let left = room;
-  if (t.length > left) t = t.slice(0, Math.max(0, left - 1)).trim() + "…";
-  left -= t.length;
-  let out = t;
-  if (d && left > 60) { const m = Math.min(d.length, left - 2); out += "\n\n" + (d.length > m ? d.slice(0, m - 1).trim() + "…" : d); }
-  return out + "\n\n" + link;
+  if (t.length > room) t = t.slice(0, Math.max(0, room - 1)).trim() + "…";
+  return t + "\n\n" + link;
 }
 
 // ---- reading our own pages ----
@@ -283,13 +280,13 @@ async function handleFbPost(env, req) {
       const postId = f.post_id || f.id;
       const c = await postJson(`https://graph.facebook.com/v21.0/${postId}/comments`, { message: "الخبر كامل: " + tracked, access_token: env.FB_PAGE_TOKEN });
       await done(postId);
-      await logT({ type: "photo", post_id: postId, comment_id: c.id || null, comment_error: c.error?.message || null, url: tracked });
+      await logT({ type: "photo", post_id: postId, comment_id: c.id || null, comment_error: c.error?.message || null, url: tracked, caption: message.slice(0, 200) });
       return json({ ok: true, post_id: postId, type: "photo", comment_id: c.id || null, comment_error: c.error?.message || null });
     }
     // photo failed (image not fetchable): fall through to a normal link post, the slot is not counted as photo
   }
   // keep the message short and link-free (Facebook limits reach of posts with extra external links)
-  const message = [sTitle, desc && cutSentence(desc, 220), saves].filter(Boolean).join("\n\n");
+  const message = [sTitle, "td-arabi.com", desc && cutSentence(desc, 220), saves].filter(Boolean).join("\n\n");
   // Owner decision 12 Dec 2026: the link goes in the FIRST COMMENT of every post, never in the body.
   // A link-free post keeps its reach and the comment still carries the tracked URL.
   const r = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, {
@@ -301,7 +298,7 @@ async function handleFbPost(env, req) {
   if (!r.ok || !j.id) return json({ ok: false, error: "graph error", detail: j.error?.message || r.status }, 502);
   const c = await postJson(`https://graph.facebook.com/v21.0/${j.id}/comments`, { message: "الخبر كامل: " + tracked, access_token: env.FB_PAGE_TOKEN }).catch((e) => ({ error: { message: e.message } }));
   await done(j.id);
-  await logT({ type: "link-comment", post_id: j.id, comment_id: c.id || null, comment_error: c.error?.message || null, url: tracked });
+  await logT({ type: "link-comment", post_id: j.id, comment_id: c.id || null, comment_error: c.error?.message || null, url: tracked, caption: message.slice(0, 200) });
   return json({ ok: true, post_id: j.id, type: "link-comment", comment_id: c.id || null, comment_error: c.error?.message || null });
 }
 

@@ -99,6 +99,8 @@ const clip = (s, n) => {
 };
 
 // story: { title, desc, section }; opts: { kind: 'video'|'post', others: how many more stories ride along }
+const SITE_LINE = 'td-arabi.com — الخبر كامل بالرابط في البايو';
+
 export function buildCaption(story, opts = {}) {
   const kind = opts.kind === 'post' ? 'post' : 'video';
   const others = Math.max(0, Number(opts.others) || 0);
@@ -122,7 +124,9 @@ export function buildCaption(story, opts = {}) {
   if (!fifth || FIXED_TAGS.includes(fifth)) fifth = '#أخبار_اليوم';
   const tags = [...FIXED_TAGS, fifth, '#TD_بالعربي'];
   // The saving line sits right before the send line, which is where the link would go.
-  return [head, detail, benefit, saves, SEND_LINE[kind], '', tags.join(' ')].filter(l => l !== '').join('\n');
+  // Fixed site line right after the headline (owner via main, 18 Dec 2026): the reader sees where the
+  // full story lives before anything else, and the rest of the caption is unchanged.
+  return [head, SITE_LINE, detail, benefit, saves, SEND_LINE[kind], '', tags.join(' ')].filter(l => l !== '').join('\n');
 }
 
 export function hashtagsOf(caption) {

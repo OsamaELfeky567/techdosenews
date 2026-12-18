@@ -145,7 +145,7 @@ jobs:
           F=$V/news.mp4
           if [ ! -f "$F" ]; then echo "no reel for $KIND - nothing to upload to YouTube"; exit 0; fi
           # 18 Dec 2026: "الرابط في البايو" is Instagram wording - on YouTube the link is in the description.
-          jq '{title: (.title // ((.caption // "") | split("\n")[0])), description: (((.caption // "") | gsub("الرابط في البايو"; "الرابط في الوصف")) + "\n\n🌐 https://td-arabi.com" | .[0:4900]), tags: ["TD بالعربي","موجز التقنية","أخبار التقنية"]}' "$V/meta.json" > /tmp/yt-meta.json
+          jq '{title: (((if .kind == "weekly" then "حصاد الأسبوع" else "موجز الليلة" end) + " | " + ((.stories[0].title // "أخبار التقنية") | .[0:80])) | .[0:100]), description: ((((.stories // []) | map(.title) | join(" · ")) + "\n\n🌐 https://td-arabi.com\n\n" + ((.caption // "") | gsub("الرابط في البايو"; "الرابط في الوصف"))) | .[0:4900]), tags: ["TD بالعربي","موجز التقنية","أخبار التقنية"]}' "$V/meta.json" > /tmp/yt-meta.json
           if [ -f "$V/cover.jpg" ]; then cp "$V/cover.jpg" /tmp/yt-cover.jpg; jq '. + {thumbnail: "/tmp/yt-cover.jpg"}' /tmp/yt-meta.json > /tmp/yt-meta2.json && mv /tmp/yt-meta2.json /tmp/yt-meta.json; fi
           # The evening roundup is scheduled, not published on the spot: the runner can be late (22:53 on
           # 15 Dec, 21:49 on 16 Dec) and the slot is 21:30 Cairo. YouTube holds it and releases it at 21:30

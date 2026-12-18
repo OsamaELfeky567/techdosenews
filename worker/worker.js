@@ -1993,7 +1993,7 @@ export default {
     // en-GB browser got it. Cloudflare knows the country of the request, so the page asks here instead.
     // Nothing is stored and nothing is logged: the answer is the country code and nothing else.
     if (url.pathname === "/geo") {
-      const c = (request.cf && request.cf.country) || "";
+      const c = (req.cf && req.cf.country) || "";
       return new Response(JSON.stringify({ country: c }), {
         headers: { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": "*" },
       });

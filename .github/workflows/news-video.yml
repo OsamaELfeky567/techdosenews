@@ -76,6 +76,31 @@ jobs:
           jq -e '.ok == true' /tmp/vid.json
           [ "$(jq -r .date /tmp/vid.json)" = "$D" ]
           ls -l /tmp/vid/$D/$KIND
+      - name: Install ffmpeg-skill (pinned)
+        if: env.skip != 'thin'
+        run: |
+          git clone -q https://github.com/kajisho5/ffmpeg-skill /tmp/ffs
+          git -C /tmp/ffs checkout -q d8a69b088574b0595fdc038ecb7b62c4e4590ef2
+
+      - name: Loudness and sample rate for delivery (-14 LUFS, 48 kHz)
+        if: env.skip != 'thin'
+        run: |
+          F=/tmp/vid/$D/$KIND/news.mp4
+          if [ ! -f "$F" ]; then echo "no reel for this slot"; exit 0; fi
+          python3 /tmp/ffs/scripts/loudness.py "$F" -I -14 --sample-rate 48000 -o "$F.ln.mp4" \
+            || { echo "::warning::loudness step failed, uploading the original"; rm -f "$F.ln.mp4"; exit 0; }
+          mv "$F.ln.mp4" "$F"
+          echo "normalised: $(ffprobe -v error -show_entries stream=sample_rate -of csv=p=0 "$F" | head -1) Hz"
+
+      - name: Platform check (report only, never blocks the slot)
+        if: env.skip != 'thin'
+        continue-on-error: true
+        run: |
+          F=/tmp/vid/$D/$KIND/news.mp4
+          if [ ! -f "$F" ]; then exit 0; fi
+          python3 /tmp/ffs/scripts/check.py "$F" --platform reels \
+            || echo "::warning::reels delivery check reported a failure (see the log above)"
+
       - name: Update the /videos library
         if: always()
         run: |

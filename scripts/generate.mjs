@@ -415,7 +415,11 @@ ${groundingBlock(c)}
 
 // Every provider call goes through callGemini/callGroq. Counting them here is what makes the daily
 // ceiling measurable: .run/result.json now records how many calls a run spent (17 Dec 2026).
+// Two counters on purpose (owner via main, 18 Dec 2026): AI_CALLS counts attempts, AI_OK counts the calls
+// that actually came back with text. The daily budget is charged on AI_OK only - a 401 from a bad key or a
+// 429 from a spent quota returned nothing, so charging the budget for it spends the day on failures.
 const AI_CALLS = { n: 0 };
+const AI_OK = { n: 0 };
 async function callGemini(model, sys, user) {
   AI_CALLS.n++;
   return RETRY.run('gemini:' + model, async (attempt) => {
@@ -429,6 +433,7 @@ async function callGemini(model, sys, user) {
     const j = await r.json();
     const t = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
     if (!t) throw new Error('gemini ' + model + ' empty');
+    AI_OK.n++;
     return t;
   // 18 Dec 2026: one attempt per model, not three. Nine attempts per candidate (3 models x 3 tries) burned
   // the whole quota inside a single candidate. A 429 now sends this model to the cooldown in ai-retry and the
@@ -469,6 +474,7 @@ async function callGroq(sys, user) {
     const j = await r.json();
     const t = j.choices?.[0]?.message?.content || '';
     if (!t) throw new Error('groq empty');
+    AI_OK.n++;
     return t;
   }, { attempts: 1 });   // 18 Dec 2026: one attempt per provider, see callGemini
 }
@@ -897,7 +903,7 @@ async function main() {
     return finish('deferred_quota');
   }
   const finish = (status, extra = {}) => {
-    Object.assign(res, { status, ai_calls: AI_CALLS.n }, extra);
+    Object.assign(res, { status, ai_calls: AI_OK.n, ai_attempts: AI_CALLS.n }, extra);
     // One line per run that answers "why did this slot publish or not": how many candidates were tried,
     // how many were rejected and for what.
     try {
@@ -906,10 +912,10 @@ async function main() {
     } catch (e) {}
     wj('.run/result.json', res);
     // spend the day's budget with what this run actually used
-    if (!DRY_RUN && AI_CALLS.n > 0) {
+    if (!DRY_RUN && AI_OK.n > 0) {
       try {
         const b = budgetState();
-        b.calls = +(b.calls || 0) + AI_CALLS.n;
+        b.calls = +(b.calls || 0) + AI_OK.n;
         b.runs = +(b.runs || 0) + 1;
         b.budget = AI_DAILY_BUDGET;
         wj(AI_BUDGET_FILE, b);
@@ -1174,9 +1180,9 @@ function entityHistoryProblem(c) {
   res.candidates = uniq.length;
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
   for (const c of uniq.slice(0, MAX_TRY)) {
-    if (AI_CALLS.n + budget.calls >= AI_DAILY_BUDGET) {
-      log('daily AI budget reached (' + (AI_CALLS.n + budget.calls) + '/' + AI_DAILY_BUDGET + ') - stopping instead of spending tomorrow\'s quota');
-      res.deferred = { reason: 'ai_budget', used: AI_CALLS.n + budget.calls, budget: AI_DAILY_BUDGET };
+    if (AI_OK.n + budget.calls >= AI_DAILY_BUDGET) {
+      log('daily AI budget reached (' + (AI_OK.n + budget.calls) + '/' + AI_DAILY_BUDGET + ') - stopping instead of spending tomorrow\'s quota');
+      res.deferred = { reason: 'ai_budget', used: AI_OK.n + budget.calls, budget: AI_DAILY_BUDGET };
       return finish('deferred_quota');
     }
     if (Date.now() - runStart > RUN_BUDGET_MS) { log('time budget spent - stop trying new candidates'); res.errors.push('time budget spent after ' + (res.tried || []).length + ' candidates'); break; }

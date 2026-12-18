@@ -9,13 +9,18 @@
 //   node scripts/ai-budget.mjs spend   -> adds this run's AI calls (from .run/result.json) to the day.
 //   node scripts/ai-budget.mjs status  -> prints the day's line (for the health check and the report).
 //
-// Env: AI_DAILY_BUDGET (default 300), BUDGET_TZ_OFFSET_MIN (default 120 = Cairo), BUDGET_WINDOW_START (7),
+// Rule (owner via main, 18 Dec 2026): every numeric limit in this pipeline is built on real consumption,
+// never on failed attempts. The budget is charged on calls that came back with text (result.json ai_calls);
+// a 401, a 429 or a network failure returned nothing and must not spend the day's allowance. The real
+// governor is the provider's own 429, not this number.
+//
+// Env: AI_DAILY_BUDGET (default 600), BUDGET_TZ_OFFSET_MIN (default 120 = Cairo), BUDGET_WINDOW_START (7),
 //      BUDGET_WINDOW_END (23), GITHUB_OUTPUT, FORCE=1 (a forced run skips the gate but still spends).
 
 import fs from 'node:fs';
 
 const FILE = 'data/ai-budget.json';
-const BUDGET = +(process.env.AI_DAILY_BUDGET || 300);
+const BUDGET = +(process.env.AI_DAILY_BUDGET || 600);
 const TZ_MIN = +(process.env.BUDGET_TZ_OFFSET_MIN || 120);
 const WSTART = +(process.env.BUDGET_WINDOW_START || 7);
 const WEND = +(process.env.BUDGET_WINDOW_END || 23);

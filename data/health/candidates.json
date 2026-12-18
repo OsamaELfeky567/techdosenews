@@ -1,17 +1,75 @@
 {
  "days": {
   "2026-12-18": {
-   "runs": 2,
+   "runs": 3,
    "rejected": [
     {
      "at": "2026-12-18T06:29:47.001Z",
      "reason": "no editorial layer"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "thin before expansion (170w)"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "thin before expansion (251w)"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "no named entity"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "thin before expansion (264w)"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "thin before expansion (264w)"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "thin before expansion (194w)"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "thin before expansion (323w)"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "thin before expansion (280w)"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "thin after unverified numbers dropped (528w)"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "thin after unverified numbers dropped (159w)"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "no named entity"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "thin after unverified numbers dropped (460w)"
+    },
+    {
+     "at": "2026-12-18T07:18:56.080Z",
+     "reason": "thin after unverified numbers dropped (546w)"
     }
    ],
    "counts": {
-    "no editorial layer": 1
+    "no editorial layer": 1,
+    "thin before expansion": 7,
+    "no named entity": 2,
+    "thin after unverified numbers dropped": 4
    },
-   "ai_failures": {},
+   "ai_failures": {
+    "gemini:gemini-3.5-flash-lite :: 429": 1,
+    "gemini:gemini-3.6-flash :: other": 3
+   },
    "question_only": [
     {
      "at": "2026-12-18T06:29:47.001Z",
@@ -27,17 +85,17 @@
     }
    ],
    "statuses": {
-    "no_article_passed": 1,
+    "no_article_passed": 2,
     "published": 1
    },
    "last": {
-    "at": "2026-12-18T06:44:38.890Z",
-    "status": "published",
-    "candidates": 1,
-    "tried": 1,
-    "rejected": 0
+    "at": "2026-12-18T07:18:56.080Z",
+    "status": "no_article_passed",
+    "candidates": 271,
+    "tried": 11,
+    "rejected": 13
    }
   }
  },
- "updated": "2026-12-18T06:44:38.890Z"
+ "updated": "2026-12-18T07:18:56.080Z"
 }

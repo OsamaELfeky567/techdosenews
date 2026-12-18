@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-18T06:54:22.512Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 170w < 325",
+      "thin before expansion 251w < 325",
+      "candidate rejected: no named entity",
+      "thin before expansion 264w < 325"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-18T06:35:27.784Z",
     "status": "published",
     "title": "سعر ومواصفات سامسونج جالاكسي A37 5G في مصر",
@@ -697,19 +710,6 @@
       "thin after dropping unverified numbers (599w)",
       "thin after dropping unverified numbers (518w)",
       "thin after dropping unverified numbers (639w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-16T10:29:13.186Z",
-    "status": "published",
-    "title": "أسباب تباين جودة التصوير بين الهواتف الذكية رغم تساوي دقة الكاميرات",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (506w)",
-      "thin after dropping unverified numbers (498w)",
-      "thin after dropping unverified numbers (549w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
   }

@@ -1,5 +1,33 @@
 [
   {
+    "at": "2026-12-18T06:54:22.512Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "التقنية بلا حدود",
+      "TECHx Arabic",
+      "عرب هاردوير",
+      "IGN",
+      "عرب هاردوير",
+      "GameSpot",
+      "عرب هاردوير",
+      "GameSpot",
+      "GameSpot",
+      "PC Gamer",
+      "GameSpot"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 170w < 325",
+      "thin before expansion 251w < 325",
+      "candidate rejected: no named entity",
+      "thin before expansion 264w < 325",
+      "thin before expansion 264w < 325",
+      "thin before expansion 194w < 325",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor"
+    ]
+  },
+  {
     "at": "2026-12-18T06:29:12.879Z",
     "status": "no_article_passed",
     "words_tried": [],

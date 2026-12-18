@@ -1,5 +1,89 @@
 [
   {
+    "at": "2026-12-18T06:54:22.512Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 271,
+    "tried": 11,
+    "rejected": [
+      {
+        "title": "تسريب: أربعة فلاتر سينمائية جديدة لتصوير الفيديو في تحديث One UI 9.5",
+        "source": "التقنية بلا حدود",
+        "reason": "thin before expansion (170w)"
+      },
+      {
+        "title": "Core42 Signature Private Cloud تستهدف استضافة أعباء العمل السرية والحساسة",
+        "source": "TECHx Arabic",
+        "reason": "thin before expansion (251w)"
+      },
+      {
+        "title": "كوريا الجنوبية تعتزم مضاعفة عقوبات الاختراقات السيبرانية مع تصاعد الهجمات",
+        "source": "TECHx Arabic",
+        "reason": "no named entity"
+      },
+      {
+        "title": "مراجعة لوحة المفاتيح Steel series APEX Pro TKL Gen 3",
+        "source": "عرب هاردوير",
+        "reason": "thin before expansion (264w)"
+      },
+      {
+        "title": "Rockstar Teams Up With Sideshow for GTA 6 Collectibles, RSVP List Now Open",
+        "source": "IGN",
+        "reason": "thin before expansion (264w)"
+      },
+      {
+        "title": "CES 2027: شاشة LG UltraGear evo GX9 بسطوع 1700 شمعة ومساعد ذكي",
+        "source": "عرب هاردوير",
+        "reason": "thin before expansion (194w)"
+      },
+      {
+        "title": "Witcher 4 Dev &#8220;In Awe&#8221; Of GTA 6, Won&#8217;t Try To Replicate It",
+        "source": "GameSpot",
+        "reason": "thin before expansion (323w)"
+      },
+      {
+        "title": "OnePlus تطلق هاتفي Turbo 7 و Turbo 7 Pro | تبريد بمروحة وبطارية ضخمة!",
+        "source": "عرب هاردوير",
+        "reason": "thin before expansion (280w)"
+      },
+      {
+        "title": "The Rock Would Love To Be In A GTA Movie, But Will It Ever Happen?",
+        "source": "GameSpot",
+        "reason": "thin after unverified numbers dropped (528w)"
+      },
+      {
+        "title": "GTA 6 And Zelda Basically Carried The US Gaming Industry Through November",
+        "source": "GameSpot",
+        "reason": "thin after unverified numbers dropped (159w)"
+      },
+      {
+        "title": "لأول مرة منذ 2013… شحنات الهواتف الذكية تهبط دون المليار جهاز في 2027",
+        "source": "التقنية بلا حدود",
+        "reason": "no named entity"
+      },
+      {
+        "title": "The first 10 GTA 6 mods we want when it comes to PC",
+        "source": "PC Gamer",
+        "reason": "thin after unverified numbers dropped (460w)"
+      },
+      {
+        "title": "China&#8217;s GTA 6 Ban Expands After Taiwan Flag Controversy",
+        "source": "GameSpot",
+        "reason": "thin after unverified numbers dropped (546w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 170w < 325",
+      "thin before expansion 251w < 325",
+      "candidate rejected: no named entity",
+      "thin before expansion 264w < 325",
+      "thin before expansion 264w < 325",
+      "thin before expansion 194w < 325",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor"
+    ]
+  },
+  {
     "at": "2026-12-18T06:29:12.879Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

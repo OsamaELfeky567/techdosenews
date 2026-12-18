@@ -181,16 +181,9 @@ var tdnSc=document.createElement("script");tdnSc.async=true;tdnSc.src="https://w
     if (EU && choice !== 'granted') return;
     if (started) return; started = true;
     try { __tdBoot(); } catch (e) {}
-    try {
-      if (!window.__tdAdsLoaded && /^https?:$/.test(location.protocol)) {
-        window.__tdAdsLoaded = true;
-        var a = document.createElement('script');
-        a.async = true;
-        a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4027440045681924';
-        a.crossOrigin = 'anonymous';
-        document.head.appendChild(a);
-      }
-    } catch (e) {}
+    // No AdSense code before the account accepts the site (owner via main, 19 Dec 2026), and never two
+    // ad networks on one page: Adsterra is the network that runs now, so the AdSense loader is gone.
+    // Restore it the day AdSense approves and Adsterra comes off.
   }
   ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove'].forEach(function (ev) {
     window.addEventListener(ev, go, { once: true, passive: true });

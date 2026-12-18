@@ -62,24 +62,9 @@ async function loadTelegramConfig() {
 }
 document.addEventListener('DOMContentLoaded', loadTelegramConfig);
 
-/* ── Adsterra Ad Helper ── */
-function createAdsterra(key, format, height, width) {
-  const div = document.createElement('div');
-  div.className = 'ad-container ad-rectangle';
-  div.style.cssText = 'text-align:center;margin:20px auto;max-width:' + width + 'px';
-  const label = document.createElement('div');
-  label.className = 'sb-ad-label';
-  label.textContent = 'إعلان';
-  div.appendChild(label);
-  const s1 = document.createElement('script');
-  s1.text = 'atOptions = { "key" : "' + key + '", "format" : "' + format + '", "height" : ' + height + ', "width" : ' + width + ', "params" : {} };';
-  div.appendChild(s1);
-  const s2 = document.createElement('script');
-  s2.src = 'https://www.highperformanceformat.com/' + key + '/invoke.js';
-  s2.async = true;
-  div.appendChild(s2);
-  return div;
-}
+/* ── Adsterra helper removed 18 Dec 2026: the network is out of the site for the AdSense review.
+   The function stays as a no-op so the call sites below cannot inject an iframe by accident. ── */
+function createAdsterra() { return document.createElement('div'); }
 
 let allArticles = [];
 let filteredArticles = [];
@@ -1033,20 +1018,7 @@ async function loadArticle() {
       '<div class="sb-ad-sticky"><div id="ad-sidebar-skyscraper"></div></div></aside></div>';
 
     const adBeforeRelated = document.getElementById('ad-before-related');
-    if (adBeforeRelated) adBeforeRelated.replaceWith(createAdsterra('8650abbaa1fd85a5ced9afc2f1f57777', 'iframe', 250, 300));
     const adSkyscraper = document.getElementById('ad-sidebar-skyscraper');
-    if (adSkyscraper) {
-      const wrap = createAdsterra('c229277af38c3a4d4544dfc44e87757f', 'iframe', 600, 160);
-      wrap.className = 'ad-container';
-      wrap.style.cssText = 'text-align:center;margin:0;position:sticky;top:80px';
-      adSkyscraper.replaceWith(wrap);
-    }
-    document.querySelectorAll('.ad-inline-placeholder').forEach(function(el) {
-      const pos = el.getAttribute('data-ad-pos');
-      if (pos === 'after-intro') { el.replaceWith(createAdsterra('8650abbaa1fd85a5ced9afc2f1f57777', 'iframe', 250, 300)); }
-      else if (pos === 'middle') { el.replaceWith(createAdsterra('dc29c63238688f937f7bb9cfb4bf3962', 'iframe', 90, 728)); }
-      else if (pos === 'before-end') { el.replaceWith(createAdsterra('8650abbaa1fd85a5ced9afc2f1f57777', 'iframe', 250, 300)); }
-    });
     var copyBtn = document.getElementById('sb-copy-link-btn');
     if (copyBtn) copyBtn.addEventListener('click', copyArticleLink);
     renderRelatedArticles(a);

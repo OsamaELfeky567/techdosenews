@@ -115,6 +115,7 @@ function checkOwnership() {
     if (!owner) { verdict = 'بلا مالك — يحتاج المالك'; violations.push({ file: f, reason: 'unowned' }); }
     else if (agent && agent !== owner) { verdict = `خارج المنطقة (المالك ${owner})`; violations.push({ file: f, reason: 'out-of-lane', owner }); }
     else if (!agent) verdict = owner ? `المالك ${owner}` : verdict;
+    if (CFG.interim && CFG.interim[f]) verdict += ' · **ملكية مؤقتة**';
     rows.push(`| \`${f}\` | ${owner || '—'} | ${isProtected(f) ? 'محمي' : ''} | ${verdict} |`);
   }
   say('\n| الملف | المالك | محمي | النتيجة |\n|---|---|---|---|');

@@ -102,6 +102,10 @@ jobs:
       - name: Notify (Telegram + IndexNow)
         if: env.DRY_RUN != 'true'
         env:
+          # 18 Dec 2026: same fix as generate.yml - notify.mjs reads this flag, and without it in this
+          # step no article reaches the Telegram channel. The trend desk is the main publishing path
+          # now, so this is the line that was keeping the channel quiet.
+          TG_PER_ARTICLE: '1'
           ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
         run: |

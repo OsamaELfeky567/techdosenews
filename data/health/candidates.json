@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-18": {
-   "runs": 6,
+   "runs": 7,
    "rejected": [
     {
      "at": "2026-12-18T06:29:47.001Z",
@@ -318,13 +318,33 @@
     {
      "at": "2026-12-18T09:37:17.913Z",
      "reason": "thin, expansion budget spent (247w)"
+    },
+    {
+     "at": "2026-12-18T10:03:25.116Z",
+     "reason": "no editorial layer"
+    },
+    {
+     "at": "2026-12-18T10:03:25.116Z",
+     "reason": "thin before expansion (216w)"
+    },
+    {
+     "at": "2026-12-18T10:03:25.116Z",
+     "reason": "thin after unverified numbers dropped (593w)"
+    },
+    {
+     "at": "2026-12-18T10:03:25.116Z",
+     "reason": "no editorial layer"
+    },
+    {
+     "at": "2026-12-18T10:03:25.116Z",
+     "reason": "thin after unverified numbers dropped (548w)"
     }
    ],
    "counts": {
-    "no editorial layer": 4,
-    "thin before expansion": 17,
+    "no editorial layer": 6,
+    "thin before expansion": 18,
     "no named entity": 14,
-    "thin after unverified numbers dropped": 10,
+    "thin after unverified numbers dropped": 12,
     "structure N empty <li>": 2,
     "structure N empty <hN>": 1,
     "thin, expansion budget spent": 31
@@ -353,15 +373,15 @@
    ],
    "statuses": {
     "no_article_passed": 3,
-    "published": 1,
+    "published": 2,
     "ai_failed": 2
    },
    "last": {
-    "at": "2026-12-18T09:37:17.913Z",
-    "status": "no_article_passed",
-    "candidates": 256,
-    "tried": 46,
-    "rejected": 57
+    "at": "2026-12-18T10:03:25.116Z",
+    "status": "published",
+    "candidates": 258,
+    "tried": 6,
+    "rejected": 5
    },
    "runs_list": [
     {
@@ -370,14 +390,21 @@
      "rejected": 57,
      "status": "no_article_passed",
      "question_only": null
+    },
+    {
+     "at": "2026-12-18T10:03:25.116Z",
+     "tried": 6,
+     "rejected": 5,
+     "status": "published",
+     "question_only": null
     }
    ],
    "quality_rejection": {
-    "tried": 46,
-    "rejected": 57,
-    "share": 123.9
+    "tried": 52,
+    "rejected": 62,
+    "share": 119.2
    }
   }
  },
- "updated": "2026-12-18T09:37:17.913Z"
+ "updated": "2026-12-18T10:03:25.116Z"
 }

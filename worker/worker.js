@@ -1365,6 +1365,9 @@ async function collectStats(env) {
   const arts = Array.isArray(idx) ? idx : [];
   const ageH = (a) => (now - new Date(a.date).getTime()) / 36e5;
   const perDay = {}; for (const a of arts) perDay[a.date.slice(0, 10)] = (perDay[a.date.slice(0, 10)] || 0) + 1;
+  // Audience number the owner asks for every day: devices that accepted web push (self-hosted, not
+  // OneSignal - see the note above handlePushNotify). Read from the same counter /push/count serves.
+  out.push = { subscribers: +(await env.SUBS.get("push:count") || 0), source: "self-hosted web push" };
   out.site = { articles_total: arts.length, last_24h: arts.filter((a) => ageH(a) < 24).length, last_7d: arts.filter((a) => ageH(a) < 168).length,
     gaming_total: arts.filter((a) => a.category === "gaming").length, per_day: Object.fromEntries(Object.entries(perDay).sort().slice(-14)) };
   if (runs?.workflow_runs) {

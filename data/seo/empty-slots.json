@@ -1,5 +1,54 @@
 [
   {
+    "at": "2026-12-18T15:57:12.476Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 280,
+    "tried": 25,
+    "rejected": [
+      {
+        "title": "Nexus Mods Has A Message For GTA 6&#8217;s Eager Modding Community: Chill",
+        "source": "GameSpot",
+        "reason": "thin body 465w"
+      },
+      {
+        "title": "تسريب: أربعة فلاتر سينمائية جديدة لتصوير الفيديو في تحديث One UI 9.5",
+        "source": "التقنية بلا حدود",
+        "reason": "thin body 626w"
+      },
+      {
+        "title": "ملخص الأسبوع | نموذج جديد من GPT وليدي غاغا شخصية في لعبة",
+        "source": "عرب هاردوير",
+        "reason": "thin before expansion (161w)"
+      },
+      {
+        "title": "Motorola Razr Flex 27 to be powered by an upcoming 'advanced' Snapdragon chip",
+        "source": "GSMArena",
+        "reason": "thin body 457w"
+      },
+      {
+        "title": "Core42 Signature Private Cloud تستهدف استضافة أعباء العمل السرية والحساسة",
+        "source": "TECHx Arabic",
+        "reason": "thin body 419w"
+      },
+      {
+        "title": "Rockstar Teams Up With Sideshow for GTA 6 Collectibles, RSVP List Now Open",
+        "source": "IGN",
+        "reason": "thin, expansion budget spent (275w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more informat",
+      "groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
+      "groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
+    ]
+  },
+  {
     "at": "2026-12-18T15:43:06.244Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

@@ -1,0 +1,68 @@
+name: Daily platform health check
+
+# One question every morning at 07:00 Cairo (05:00 UTC): did every platform publish what it should?
+# The answer is written to data/health/latest.json and one row is appended to docs/HEALTH-LOG.md,
+# both committed to the repo, so the record survives and the owner can read it any time.
+#
+# Started by: the td-publish-keeper worker at 07:00 Cairo (GitHub's own cron is unreliable in this
+# repo - the Actions disruption of 7 Dec 2026 left it firing a couple of times a day at best), the
+# cron below as a backstop, and workflow_dispatch by hand.
+#
+# The gate step makes a double dispatch harmless: if today's record already exists, the run exits.
+# Repairs it may make on its own: re-post the newest article to Telegram (/tgpost) or Facebook
+# (/fbpost) when that platform has been silent, and dispatch carousel.yml when the Instagram
+# carousel is missing. Both worker endpoints are idempotent per article URL.
+on:
+  schedule:
+    - cron: '0 5 * * *'    # 07:00 Cairo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: health-check
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Skip when today's check already ran
+        id: gate
+        run: |
+          D=$(TZ=Africa/Cairo date +%F)
+          if [ -f data/health/latest.json ] && grep -q "\"date\": \"$D\"" data/health/latest.json; then
+            echo "already checked today ($D) - nothing to do"
+            echo "run=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run the check
+        if: steps.gate.outputs.run == 'yes'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node scripts/health-check.mjs
+
+      - name: Commit the record
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          git config user.name 'td-bot'
+          git config user.email 'td-bot@td-arabi.com'
+          git add data/health docs/HEALTH-LOG.md
+          if git diff --staged --quiet; then echo "no change to commit"; exit 0; fi
+          git commit -m "health: daily platform check [bot]"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break || sleep 6; done
+          echo "record pushed"

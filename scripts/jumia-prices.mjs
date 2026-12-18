@@ -6,7 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const UA = 'TDArabiPriceBot/1.0 (+https://td-arabi.com/prices/; osamaelfeky.fl@gmail.com)';
+const UA = 'TDArabiPriceBot/1.0 (+https://td-arabi.com/prices/; contact@td-arabi.com)';
 const LIST = 'https://www.jumia.com.eg/mobile-phones/';
 const DELAY_MS = 1300;               // ≈46 طلب/دقيقة، والحد المسموح أقل من ٢٠٠
 const OUT = process.env.JUMIA_OUT || 'data/phones/jumia-prices.json';

@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-18": {
-   "runs": 4,
+   "runs": 5,
    "rejected": [
     {
      "at": "2026-12-18T06:29:47.001Z",
@@ -74,16 +74,34 @@
     {
      "at": "2026-12-18T07:35:40.572Z",
      "reason": "thin after unverified numbers dropped (462w)"
+    },
+    {
+     "at": "2026-12-18T07:49:40.876Z",
+     "reason": "structure 1 empty <li>"
+    },
+    {
+     "at": "2026-12-18T07:49:40.876Z",
+     "reason": "no named entity"
+    },
+    {
+     "at": "2026-12-18T07:49:40.876Z",
+     "reason": "structure 1 empty <h2>"
+    },
+    {
+     "at": "2026-12-18T07:49:40.876Z",
+     "reason": "thin after unverified numbers dropped (465w)"
     }
    ],
    "counts": {
     "no editorial layer": 1,
     "thin before expansion": 7,
-    "no named entity": 2,
-    "thin after unverified numbers dropped": 8
+    "no named entity": 3,
+    "thin after unverified numbers dropped": 9,
+    "structure N empty <li>": 1,
+    "structure N empty <hN>": 1
    },
    "ai_failures": {
-    "gemini:gemini-3.5-flash-lite :: 429": 1,
+    "gemini:gemini-3.5-flash-lite :: 429": 2,
     "gemini:gemini-3.6-flash :: other": 6,
     "gemini:gemini-3.1-flash-lite :: 429": 1,
     "groq:openai/gpt-oss-120b :: other": 1,
@@ -106,16 +124,16 @@
    "statuses": {
     "no_article_passed": 2,
     "published": 1,
-    "ai_failed": 1
+    "ai_failed": 2
    },
    "last": {
-    "at": "2026-12-18T07:35:40.572Z",
+    "at": "2026-12-18T07:49:40.876Z",
     "status": "ai_failed",
-    "candidates": 250,
-    "tried": 8,
+    "candidates": 267,
+    "tried": 6,
     "rejected": 4
    }
   }
  },
- "updated": "2026-12-18T07:35:40.572Z"
+ "updated": "2026-12-18T07:49:40.876Z"
 }

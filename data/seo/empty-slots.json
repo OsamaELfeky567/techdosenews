@@ -1,5 +1,44 @@
 [
   {
+    "at": "2026-12-18T07:40:51.814Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 267,
+    "tried": 6,
+    "rejected": [
+      {
+        "title": "تسريب: أربعة فلاتر سينمائية جديدة لتصوير الفيديو في تحديث One UI 9.5",
+        "source": "التقنية بلا حدود",
+        "reason": "structure 1 empty <li>"
+      },
+      {
+        "title": "كوريا الجنوبية تعتزم مضاعفة عقوبات الاختراقات السيبرانية مع تصاعد الهجمات",
+        "source": "TECHx Arabic",
+        "reason": "no named entity"
+      },
+      {
+        "title": "Core42 Signature Private Cloud تستهدف استضافة أعباء العمل السرية والحساسة",
+        "source": "TECHx Arabic",
+        "reason": "structure 1 empty <h2>"
+      },
+      {
+        "title": "مراجعة لوحة المفاتيح Steel series APEX Pro TKL Gen 3",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (465w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "structure: 1 empty <li>",
+      "candidate rejected: no named entity",
+      "structure: 1 empty <h2>",
+      "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` "
+    ]
+  },
+  {
     "at": "2026-12-18T07:21:14.418Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-18T07:40:51.814Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "structure: 1 empty <li>",
+      "candidate rejected: no named entity"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-18T07:21:14.418Z",
     "status": "ai_failed",
     "title": "",
@@ -700,17 +713,5 @@
       "thin after dropping unverified numbers (446w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-16T11:57:11.814Z",
-    "status": "published",
-    "title": "تقرير تقني حديث يكشف توسع استخدام وكلاء الذكاء الاصطناعي في بيئات العمل",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (587w)",
-      "thin after dropping unverified numbers (568w)",
-      "thin after dropping unverified numbers (610w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

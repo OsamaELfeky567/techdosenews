@@ -7,6 +7,11 @@ Disallow: /server/
 Disallow: /scripts/
 Disallow: /node_modules/
 Disallow: /admin_config.json
+Disallow: /data/admin_config.json
 Disallow: /data/execution_history.json
+Disallow: /data/internal-pins.json
+Disallow: /data/gsc-status.json
+Disallow: /data/deleted-articles.json
+Disallow: /data/content_hashes.json
 
 Sitemap: https://td-arabi.com/sitemap.xml

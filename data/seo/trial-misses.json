@@ -1,5 +1,36 @@
 [
   {
+    "at": "2026-12-18T05:01:11.349Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "رصد أسعار td-arabi",
+      "IGN",
+      "GameSpot",
+      "GameSpot",
+      "GameSpot",
+      "PC Gamer",
+      "GameSpot",
+      "VGC",
+      "VGC",
+      "Android Authority",
+      "Eurogamer",
+      "Eurogamer",
+      "Google Trends",
+      "Google Trends"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "layer rejected: too short (27w)",
+      "no editorial layer for رصد أسعار td-arabi - not publishing without one",
+      "thin before expansion 306w < 325",
+      "thin before expansion 222w < 325",
+      "thin before expansion 258w < 325",
+      "thin before expansion 284w < 325",
+      "layer rejected: missing"
+    ]
+  },
+  {
     "at": "2026-12-18T04:43:22.359Z",
     "status": "no_article_passed",
     "words_tried": [],

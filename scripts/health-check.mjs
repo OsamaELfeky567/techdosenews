@@ -1,0 +1,265 @@
+#!/usr/bin/env node
+// TD-Arabi daily platform health check (owner via main, 18 Dec 2026).
+//
+// One question per platform: did today's expected post go out? If not, repair it here when the
+// repair is free and safe (re-post through the worker's own endpoints, or dispatch the workflow
+// that owns that slot). Whatever cannot be repaired is written down with the reason.
+//
+// Output: data/health/latest.json (machine + human readable) and one appended row in
+// docs/HEALTH-LOG.md. Both are committed by .github/workflows/health-check.yml, so the record
+// is readable at https://td-arabi.com/data/health/latest.json and in the repo.
+//
+// Read-only sources: data/articles/index.json, data/videos.json, the td-bot worker's public
+// /stats, the public Telegram channel preview, and the YouTube Data API.
+// Repairs: POST /tgpost, POST /fbpost (both idempotent per article URL), dispatch carousel.yml.
+//
+// Env: GITHUB_TOKEN (contents+actions write), YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN
+//      (optional: only for the YouTube channel reads; skipped when missing).
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const REPO = 'OsamaELfeky567/techdosenews';
+const W = 'https://td-bot.td-arabi.workers.dev';
+const SITE = 'https://td-arabi.com';
+const TG_CHANNEL = 'TDArabi_News';
+const YT_STICKMAN = 'UCOvbtKmi6YOa1bHOCdXRIIA';
+const YT_TD = 'UCCwdA7MxZ_O1vhlrem2j6zA';
+const OUT_DIR = 'data/health';
+const OUT_FILE = path.join(OUT_DIR, 'latest.json');
+const LOG_FILE = 'docs/HEALTH-LOG.md';
+const HOUR = 3600e3;
+
+const now = new Date();
+const cairo = (d = now) => {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d);
+  const o = {}; for (const x of p) o[x.type] = x.value; return o;
+};
+const c = cairo();
+const TODAY = `${c.year}-${c.month}-${c.day}`;
+const CAIRO_NOW = `${c.hour}:${c.minute}`;
+const hrs = (iso) => { const t = Date.parse(iso || ''); return isNaN(t) ? null : Math.round(((now - t) / HOUR) * 10) / 10; };
+const log = (...a) => console.log('[health]', ...a);
+
+// ---- 1. the site: an article published in the last 12 hours ----
+async function checkSite() {
+  const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/articles/index.json?t=${Date.now()}`);
+  if (!r.ok) return { key: 'site', ok: false, reason: 'article index unreadable (HTTP ' + r.status + ')', repair: null };
+  const idx = await r.json();
+  const dates = idx.map((a) => a.date).filter(Boolean).sort();
+  const newest = dates[dates.length - 1] || null;
+  const age = hrs(newest);
+  const dayOf = (iso) => { const d = new Date(iso); if (isNaN(d)) return null; const p = cairo(d); return `${p.year}-${p.month}-${p.day}`; };
+  const yp = cairo(new Date(now.getTime() - 86400e3));
+  const YESTERDAY = `${yp.year}-${yp.month}-${yp.day}`;
+  const todayCount = idx.filter((a) => dayOf(a.date) === TODAY).length;
+  const yest = idx.filter((a) => dayOf(a.date) === YESTERDAY).length;
+  const ok = age != null && age < 12;
+  return {
+    key: 'site', ok, newest, age_hours: age, today: todayCount, yesterday: yest, target_per_day: 8, total: idx.length,
+    newest_url: newest ? (idx.filter((a) => a.date === newest)[0] || {}).techdose_link || null : null,
+    reason: ok ? null : `no article published in the last 12h (newest is ${age}h old)`,
+    repair: ok ? null : 'generate.yml is dispatched by the td-bot worker every 40 minutes; nothing to do here',
+  };
+}
+
+// ---- 2. Telegram: a channel post in the last 12 hours ----
+async function checkTelegram(site) {
+  let posts = [];
+  try {
+    const r = await fetch(`https://t.me/s/${TG_CHANNEL}?t=${Date.now()}`, { headers: { 'user-agent': 'Mozilla/5.0 (td-arabi-health)' } });
+    const html = await r.text();
+    posts = [...html.matchAll(/<time[^>]*datetime="([^"]+)"/g)].map((m) => m[1]).sort();
+  } catch (e) {
+    return { key: 'telegram', ok: false, reason: 'channel preview unreadable: ' + e.message, repair: null };
+  }
+  if (!posts.length) return { key: 'telegram', ok: false, reason: 'channel preview returned no posts', repair: null };
+  const newest = posts[posts.length - 1];
+  const age = hrs(newest);
+  const ok = age != null && age < 12;
+  const out = { key: 'telegram', ok, newest, age_hours: age, posts_on_page: posts.length, repair: null,
+    reason: ok ? null : `no channel post in the last 12h (newest is ${age}h old)` };
+  // Repair: the newest article was never announced -> post it through the worker (idempotent per URL).
+  if (!ok && site && site.newest_url) {
+    try {
+      const res = await fetch(W + '/tgpost', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: site.newest_url }) });
+      const j = await res.json().catch(() => ({}));
+      out.repair = { action: 'tgpost', url: site.newest_url, status: res.status, ok: !!j.ok, detail: j.skipped || j.error || (j.message_id ? 'message ' + j.message_id : '') };
+    } catch (e) { out.repair = { action: 'tgpost', ok: false, detail: e.message }; }
+  }
+  return out;
+}
+
+// ---- 3. Facebook: a page post in the last 24 hours ----
+async function checkFacebook(site) {
+  let s = null;
+  try { const r = await fetch(W + '/stats?t=' + Date.now()); s = await r.json(); }
+  catch (e) { return { key: 'facebook', ok: false, reason: 'worker /stats unreadable: ' + e.message, repair: null }; }
+  const fb = (s && s.facebook) || {};
+  const posts = fb.posts || {};
+  const ok = (posts.last_24h || 0) > 0;
+  const out = { key: 'facebook', ok, last_24h: posts.last_24h ?? null, last_7d: posts.last_7d ?? null, followers: fb.followers ?? null, repair: null,
+    reason: ok ? null : 'no Facebook page post in the last 24h' };
+  if (!ok && site && site.newest_url) {
+    try {
+      const res = await fetch(W + '/fbpost', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: site.newest_url }) });
+      const j = await res.json().catch(() => ({}));
+      out.repair = { action: 'fbpost', url: site.newest_url, status: res.status, ok: !!j.ok, detail: j.skipped || j.error || j.id || '' };
+    } catch (e) { out.repair = { action: 'fbpost', ok: false, detail: e.message }; }
+  }
+  return out;
+}
+
+// ---- 4. Instagram: the nightly carousel ----
+async function checkInstagram() {
+  let s = null;
+  try { const r = await fetch(W + '/stats?t=' + Date.now()); s = await r.json(); }
+  catch (e) { return { key: 'instagram', ok: false, reason: 'worker /stats unreadable: ' + e.message, repair: null }; }
+  const ig = (s && s.instagram) || {};
+  const last = ig.last_carousel || {};
+  const age = last.date ? hrs(last.at || (last.date + 'T18:45:00Z')) : null;
+  const ok = !!last.ok && age != null && age < 30;
+  const out = { key: 'instagram', ok, last_carousel: last.date || null, last_status: last.status || null, permalink: last.permalink || null, followers: ig.followers ?? null, repair: null,
+    reason: ok ? null : 'no Instagram carousel in the last 30h' };
+  if (!ok) {
+    out.repair = await dispatch('carousel.yml');
+  }
+  return out;
+}
+
+// ---- 5. X: no read path from here ----
+function checkX() {
+  return { key: 'x', ok: null, measured: false,
+    reason: 'X posts go out through Buffer and the worker keeps no readable record of them; nothing here can confirm today\'s post',
+    repair: null };
+}
+
+// ---- 6. YouTube (TD): the nightly news roundup video ----
+async function checkYoutubeTd() {
+  let v = [];
+  try { v = JSON.parse(fs.readFileSync('data/videos.json', 'utf8')); } catch (e) { return { key: 'youtube_td', ok: false, reason: 'data/videos.json unreadable', repair: null }; }
+  if (!Array.isArray(v) || !v.length) return { key: 'youtube_td', ok: false, reason: 'no videos in the library', repair: null };
+  const newest = v.map((x) => x.date).filter(Boolean).sort().pop();
+  const age = newest ? hrs(newest + 'T19:30:00Z') : null;
+  const ok = age != null && age < 36;
+  return { key: 'youtube_td', ok, last_date: newest || null, age_hours: age, count: v.length,
+    reason: ok ? null : 'no news video in the last 36h (the evening roundup slot is empty)',
+    repair: ok ? null : 'news-video.yml is dispatched by the td-bot worker at 21:30 Cairo; nothing to do here' };
+}
+
+// ---- 7. TikTok ----
+function checkTikTok() {
+  return { key: 'tiktok', ok: null, measured: false,
+    reason: 'TikTok is not connected: no account, no token, nothing publishes there',
+    repair: 'needs Osama: a TikTok account plus an API app or an upload route' };
+}
+
+// ---- 8. Stickman: the last episode that actually went public ----
+async function ytToken() {
+  const { YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN } = process.env;
+  if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) return null;
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: YT_CLIENT_ID, client_secret: YT_CLIENT_SECRET, refresh_token: YT_REFRESH_TOKEN, grant_type: 'refresh_token' }),
+  });
+  const j = await r.json().catch(() => ({}));
+  return j.access_token || null;
+}
+async function uploadsOf(channelId, token, n = 5) {
+  const playlist = 'UU' + channelId.slice(2);
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=${n}&playlistId=${playlist}`, { headers: { authorization: 'Bearer ' + token } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+  return (j.items || []).map((it) => ({
+    title: (it.snippet && it.snippet.title) || '',
+    published: (it.snippet && it.snippet.publishedAt) || null,
+  }));
+}
+async function checkStickman() {
+  const token = await ytToken();
+  if (!token) return { key: 'stickman', ok: null, measured: false, reason: 'YouTube credentials are not set in this workflow', repair: null };
+  try {
+    const up = await uploadsOf(YT_STICKMAN, token, 5);
+    if (!up.length) return { key: 'stickman', ok: false, measured: true, reason: 'the channel returned no uploads', repair: null };
+    const newest = up[0];
+    const age = hrs(newest.published);
+    // the schedule is a long video every day at 19:00 Cairo and a Short at 10:00
+    const ok = age != null && age < 26;
+    return {
+      key: 'stickman', ok, measured: true, newest_title: newest.title, newest_published: newest.published, age_hours: age,
+      recent: up.slice(0, 3).map((u) => u.published),
+      reason: ok ? null : `no new upload in the last 26h (newest is ${age}h old) - the daily 19:00 slot looks empty`,
+      repair: ok ? null : 'needs Osama/Instinct: schedule the next episode in YouTube Studio (a scheduled slot is not visible to this check)',
+      note: 'scheduled (private/upcoming) videos are not visible here; this reads what is already public',
+    };
+  } catch (e) {
+    return { key: 'stickman', ok: null, measured: false, reason: 'YouTube read failed: ' + e.message, repair: null };
+  }
+}
+
+// ---- repair helper: dispatch a workflow ----
+async function dispatch(wf) {
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) return { action: 'dispatch ' + wf, ok: false, detail: 'no GITHUB_TOKEN' };
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${wf}/dispatches`, {
+      method: 'POST',
+      headers: { authorization: 'Bearer ' + token, accept: 'application/vnd.github+json', 'user-agent': 'td-arabi-health', 'content-type': 'application/json' },
+      body: JSON.stringify({ ref: 'main' }),
+    });
+    return { action: 'dispatch ' + wf, status: r.status, ok: r.status === 204 };
+  } catch (e) { return { action: 'dispatch ' + wf, ok: false, detail: e.message }; }
+}
+
+// ---- run ----
+const site = await checkSite();
+const results = [site];
+results.push(await checkTelegram(site));
+results.push(await checkFacebook(site));
+results.push(await checkInstagram());
+results.push(checkX());
+results.push(await checkYoutubeTd());
+results.push(checkTikTok());
+results.push(await checkStickman());
+
+const broken = results.filter((r) => r.ok === false);
+const unmeasured = results.filter((r) => r.ok === null);
+const repaired = results.filter((r) => r.repair && r.repair.ok === true);
+const overall = broken.length === 0 ? 'ok' : (site.ok ? 'degraded' : 'broken');
+
+const report = {
+  date: TODAY,
+  checked_at: now.toISOString(),
+  cairo_time: CAIRO_NOW,
+  overall,
+  summary: `${results.length - broken.length - unmeasured.length}/${results.length} platforms published on time`
+    + (broken.length ? `, ${broken.length} down` : '') + (unmeasured.length ? `, ${unmeasured.length} not measurable` : ''),
+  repaired: repaired.map((r) => r.key),
+  platforms: Object.fromEntries(results.map((r) => [r.key, r])),
+};
+
+fs.mkdirSync(OUT_DIR, { recursive: true });
+fs.writeFileSync(OUT_FILE, JSON.stringify(report, null, 1) + '\n');
+
+// one row per day in a markdown log the owner can read straight from the repo
+const mark = (v) => (v === true ? '✅' : v === false ? '❌' : '➖');
+const row = `| ${TODAY} ${CAIRO_NOW} | ${mark(site.ok)} | ${mark(report.platforms.telegram.ok)} | ${mark(report.platforms.facebook.ok)} | ${mark(report.platforms.instagram.ok)} | ${mark(report.platforms.youtube_td.ok)} | ${mark(report.platforms.stickman.ok)} | ${mark(report.platforms.x.ok)} | ${mark(report.platforms.tiktok.ok)} | ${repaired.length ? 'repaired: ' + repaired.map((r) => r.key).join(', ') : (broken.length ? broken.map((r) => r.key + ' (' + r.reason + ')').join('; ') : '-')} |`;
+const HEAD = [
+  '# TD بالعربي - الفحص اليومي للمنصات',
+  '',
+  'سطر واحد كل يوم ٧ الصبح (القاهرة). ✅ نشر في وقته، ❌ واقف، ➖ مفيش طريقة للقياس.',
+  'التفاصيل الكاملة: [data/health/latest.json](../data/health/latest.json)',
+  '',
+  '| التاريخ | الموقع | تيليجرام | فيسبوك | إنستجرام | يوتيوب (الموجز) | ستيكمان | X | تيك توك | الحالة / الإصلاح |',
+  '|---|---|---|---|---|---|---|---|---|---|',
+].join('\n');
+let logBody = '';
+try { logBody = fs.readFileSync(LOG_FILE, 'utf8'); } catch (e) { logBody = HEAD + '\n'; }
+if (!logBody.includes('| التاريخ |')) logBody = HEAD + '\n';
+if (!logBody.includes(`| ${TODAY} `)) logBody = logBody.replace(/\s*$/, '\n') + row + '\n';
+fs.mkdirSync(path.dirname(LOG_FILE), { recursive: true });
+fs.writeFileSync(LOG_FILE, logBody);
+
+for (const r of results) log(r.key.padEnd(11), r.ok === true ? 'OK' : r.ok === false ? 'DOWN' : 'n/a', r.reason || '', r.repair && r.repair.ok ? '-> repaired' : '');
+log('overall:', overall, '|', report.summary);
+log('written:', OUT_FILE, 'and', LOG_FILE);

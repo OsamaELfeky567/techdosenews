@@ -1,13 +1,16 @@
 [
   {
-    "at": "2026-12-18T05:07:32.692Z",
-    "status": "published",
-    "title": "سعر ومواصفات سامسونج جالاكسي A17 5G في مصر",
+    "at": "2026-12-18T05:01:11.349Z",
+    "status": "no_article_passed",
+    "title": "",
     "errors": [
       "feed coindesk: HTTP 429",
-      "layer rejected: too short (33w)"
+      "layer rejected: too short (27w)",
+      "no editorial layer for رصد أسعار td-arabi - not publishing without one",
+      "thin before expansion 306w < 325",
+      "thin before expansion 222w < 325"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
+    "provider": ""
   },
   {
     "at": "2026-12-18T04:43:22.359Z",
@@ -712,5 +715,15 @@
       "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
     ],
     "provider": ""
+  },
+  {
+    "at": "2026-12-18T05:07:32.692Z",
+    "status": "published",
+    "title": "سعر ومواصفات سامسونج جالاكسي A17 5G في مصر",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "layer rejected: too short (33w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

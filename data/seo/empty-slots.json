@@ -1,5 +1,94 @@
 [
   {
+    "at": "2026-12-18T05:01:11.349Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 14,
+    "tried": 14,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A17 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Rockstar Teams Up With Sideshow for GTA 6 Collectibles, RSVP List Now Open",
+        "source": "IGN",
+        "reason": "thin before expansion (306w)"
+      },
+      {
+        "title": "Witcher 4 Dev &#8220;In Awe&#8221; Of GTA 6, Won&#8217;t Try To Replicate It",
+        "source": "GameSpot",
+        "reason": "thin before expansion (222w)"
+      },
+      {
+        "title": "The Rock Would Love To Be In A GTA Movie, But Will It Ever Happen?",
+        "source": "GameSpot",
+        "reason": "thin before expansion (258w)"
+      },
+      {
+        "title": "GTA 6 And Zelda Basically Carried The US Gaming Industry Through November",
+        "source": "GameSpot",
+        "reason": "thin before expansion (284w)"
+      },
+      {
+        "title": "The first 10 GTA 6 mods we want when it comes to PC",
+        "source": "PC Gamer",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "China&#8217;s GTA 6 Ban Expands After Taiwan Flag Controversy",
+        "source": "GameSpot",
+        "reason": "thin before expansion (313w)"
+      },
+      {
+        "title": "GTA 6: Secret fishing lure, Candy Fish location",
+        "source": "VGC",
+        "reason": "thin before expansion (210w)"
+      },
+      {
+        "title": "GTA 6 smashes US sales records, fuelling the games industry&#8217;s biggest November on re",
+        "source": "VGC",
+        "reason": "thin, expansion budget spent (338w)"
+      },
+      {
+        "title": "Google Search now forces you to log in after 3 pages of results (Update: Google confirms)",
+        "source": "Android Authority",
+        "reason": "thin before expansion (259w)"
+      },
+      {
+        "title": "GTA 6's Lucia Caminos shows us there is no one way to be Latina",
+        "source": "Eurogamer",
+        "reason": "thin, expansion budget spent (373w)"
+      },
+      {
+        "title": "Surprising no one, GTA 6 had the biggest video game launch in US history - and it lifted u",
+        "source": "Eurogamer",
+        "reason": "thin before expansion (228w)"
+      },
+      {
+        "title": "Anthropic offers $100m in grants to test AI-generated biology",
+        "source": "Google Trends",
+        "reason": "thin, expansion budget spent (393w)"
+      },
+      {
+        "title": "Some Apple TV 4K models have an eARC-breaking hardware defect",
+        "source": "Google Trends",
+        "reason": "thin before expansion (299w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "layer rejected: too short (27w)",
+      "no editorial layer for رصد أسعار td-arabi - not publishing without one",
+      "thin before expansion 306w < 325",
+      "thin before expansion 222w < 325",
+      "thin before expansion 258w < 325",
+      "thin before expansion 284w < 325",
+      "layer rejected: missing"
+    ]
+  },
+  {
     "at": "2026-12-18T04:43:22.359Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

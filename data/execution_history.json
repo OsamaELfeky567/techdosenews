@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-18T11:13:52.018Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (564w)",
+      "structure: 2 empty <li>",
+      "layer rejected: missing"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-18T10:33:53.397Z",
     "status": "no_article_passed",
     "title": "",
@@ -702,18 +715,5 @@
       "structure: 1 heading(s) with no text under them"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-16T15:24:41.771Z",
-    "status": "published",
-    "title": "اتفاق أمريكي صيني للتعاون في مجال أشباه الموصلات بعد قمة العشرين",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: fetch failed",
-      "feed gsmarena: HTTP 429",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (578w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

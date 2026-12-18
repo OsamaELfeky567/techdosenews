@@ -32,6 +32,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write     # the 07:00 health dispatch below
 
 jobs:
   generate:
@@ -48,6 +49,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      # Owner via main, 18 Dec 2026: one daily check that says whether every platform published what
+      # it should, repairs what it can and writes the reason where it can be read. GitHub's own cron is
+      # unreliable in this repo, so the check is started from here - this workflow is dispatched by the
+      # td-bot worker every ~40 minutes all day, so a run inside the 07:00 Cairo hour is the normal case.
+      # health-check.yml refuses to run twice in a day, so an extra dispatch costs one job that exits.
+      - name: Start the daily platform health check (07:00 Cairo)
+        continue-on-error: true
+        env:
+          GH: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          H=$(TZ=Africa/Cairo date +%H); M=$(TZ=Africa/Cairo date +%M)
+          if [ "$H" != "07" ] || [ "$M" -ge 40 ]; then echo "not the 07:00 Cairo window ($H:$M)"; exit 0; fi
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+            -H "authorization: Bearer $GH" -H "accept: application/vnd.github+json" -H "content-type: application/json" \
+            "https://api.github.com/repos/$REPO/actions/workflows/health-check.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "health dispatch status: $CODE"
 
       - name: Generate article
         env:
@@ -181,6 +201,9 @@ jobs:
       - name: Notify (Telegram + IndexNow)
         if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''
         env:
+          # 18 Dec 2026: this used to sit in the "Generate article" step only, where notify.mjs never
+          # read it, so no article reached the channel - only the worker's own daily posts did.
+          TG_PER_ARTICLE: '1'
           ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
         run: |

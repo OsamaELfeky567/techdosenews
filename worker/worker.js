@@ -338,6 +338,20 @@ async function handlePushSubscribe(env, req) {
   await env.SUBS.put('push:count', String(n + 1));
   return jsonCors(req, { ok: true, id });
 }
+// Live subscriptions. The old counter (push:count) only ever went up: it counted every device that
+// ever accepted and never lost one, so /push/count read 22 while only 7 keys existed (owner caught the
+// gap on 18 Dec 2026 when a send reported total 7). The truth is the key list, so count that.
+async function pushSubCount(env) {
+  let n = 0;
+  try {
+    const list = await env.SUBS.list({ prefix: 'push:' });
+    for (const k of list.keys) {
+      if (k.name === 'push:count' || k.name === 'push:latest' || k.name === 'push:lastsend' || k.name === 'push:dailycap') continue;
+      if (await env.SUBS.get(k.name)) n++;
+    }
+  } catch (e) { return +(await env.SUBS.get('push:count') || 0); }
+  return n;
+}
 async function pushSend(env, title, url) {
   if (!env.PUSH_PRIVATE || !env.PUSH_PUBLIC) return { ok: false, error: 'push keys not configured' };
   const list = await env.SUBS.list({ prefix: 'push:' });
@@ -1369,7 +1383,7 @@ async function collectStats(env) {
   const perDay = {}; for (const a of arts) perDay[a.date.slice(0, 10)] = (perDay[a.date.slice(0, 10)] || 0) + 1;
   // Audience number the owner asks for every day: devices that accepted web push (self-hosted, not
   // OneSignal - see the note above handlePushNotify). Read from the same counter /push/count serves.
-  out.push = { subscribers: +(await env.SUBS.get("push:count") || 0), source: "self-hosted web push" };
+  out.push = { subscribers: await pushSubCount(env), source: "self-hosted web push (live keys)" };
   out.site = { articles_total: arts.length, last_24h: arts.filter((a) => ageH(a) < 24).length, last_7d: arts.filter((a) => ageH(a) < 168).length,
     gaming_total: arts.filter((a) => a.category === "gaming").length, per_day: Object.fromEntries(Object.entries(perDay).sort().slice(-14)) };
   if (runs?.workflow_runs) {
@@ -2028,7 +2042,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/push/receipt") return handlePushReceipt(env, req);
     if (req.method === "GET" && url.pathname === "/push/latest") { const v = await env.SUBS.get("push:latest"); return jsonCors(req, v ? JSON.parse(v) : { title: "", url: env.SITE }); }
     if (req.method === "GET" && url.pathname === "/push/key") return jsonCors(req, { key: env.PUSH_PUBLIC || null });
-    if (req.method === "GET" && url.pathname === "/push/count") return jsonCors(req, { count: +(await env.SUBS.get("push:count") || 0) });
+    if (req.method === "GET" && url.pathname === "/push/count") return jsonCors(req, { count: await pushSubCount(env) });
     if (req.method === "GET" && url.pathname === "/push/lastsend") { const v = await env.SUBS.get("push:lastsend"); return jsonCors(req, v ? JSON.parse(v) : { note: "no send recorded yet" }); }
     if (req.method === "POST" && url.pathname === "/pushtest") return handlePushTest(env, req);
     if (req.method === "POST" && url.pathname === "/pushnotify") return handlePushNotify(env, req);

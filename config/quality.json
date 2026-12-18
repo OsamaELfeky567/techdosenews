@@ -1,0 +1,34 @@
+{
+  "_note": "أرضية الجودة كما هي اليوم في الكود، مكتوبة هنا كمرجع واحد. لا شيء يقرأ هذا الملف بعد: توصيل generate.mjs به خطوة منفصلة تحتاج موافقة المالك لأن أي خطأ فيه يوقف النشر.",
+  "_floor_locked": true,
+  "_locked_means": "لا وكيل ولا إصلاح ولا تجربة تخفض أي رقم هنا. تغييره يحتاج المالك، والاختبار tests/quality-floor.test.mjs يفشل إن نزل تحت الأرضية.",
+  "_source_of_truth_today": "scripts/generate.mjs (الثوابت في أعلى الملف) و scripts/lib/content-quality.mjs و scripts/article-guards.mjs",
+  "updated": "2026-12-18",
+  "version": 1,
+  "article": {
+    "min_words": 650,
+    "max_words": 950,
+    "min_quality_score": 60,
+    "multi_source_min_chars": 5000,
+    "min_gap_minutes": 20,
+    "max_provider_fails": 4,
+    "expand": {
+      "min_ratio": 0.35,
+      "max_candidates": 6
+    }
+  },
+  "image": {
+    "min_width_px": 560
+  },
+  "required": {
+    "source_line": true,
+    "editorial_layer": true,
+    "no_copy_from_source": true,
+    "numeric_check": true,
+    "duplicate_check": true
+  },
+  "volume": {
+    "daily_cap": null,
+    "daily_cap_note": "بلا سقف (قرار المالك D-20261218-07). النوافذ في data/slots.json هي الإيقاع."
+  }
+}

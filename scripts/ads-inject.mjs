@@ -39,7 +39,7 @@ const banner = (size, key) => {
   const [w, h] = size.split('x');
   return `<div class="td-ad td-ad-${w}" data-ad="banner-${size}" data-tdads="1" style="min-height:${+h + 24}px"><div class="td-ad-label">إعلان</div><div class="td-ad-box"><script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};</script><script src="https://www.highperformanceformat.com/${key}/invoke.js"></script></div></div>`;
 };
-const native = () => `<div class="td-ad td-native" data-ad="native" data-tdads="1" style="min-height:280px"><div class="td-ad-label">إعلان</div><script async fetchpriority="low" data-cfasync="false" src="https://bauval.org/21/${NATIVE}"></script><div id="container-${NATIVE}"></div></div>`;
+const native = () => ''; const _nativeOff = () => `<div class="td-ad td-native" data-ad="native" data-tdads="1" style="min-height:280px"><div class="td-ad-label">إعلان</div><script async fetchpriority="low" data-cfasync="false" src="https://bauval.org/21/${NATIVE}"></script><div id="container-${NATIVE}"></div></div>`;
 const anchor = () => `<div class="td-anchor" data-ad="anchor" data-tdads="1"><div class="td-ad-label">إعلان</div><div class="td-ad-box"><script>atOptions={'key':'${KEY_320}','format':'iframe','height':50,'width':320,'params':{}};</script><script src="https://www.highperformanceformat.com/${KEY_320}/invoke.js"></script></div></div>`;
 
 // strip anything this script injected on an earlier run
@@ -89,10 +89,10 @@ function transform(rel, html) {
   let before = out;
 
   if (isArticle) {
-    const withBody = articleBody(out);
+    const withBody = null;
     if (withBody) out = withBody;
     // desktop sidebar: 300x250 at the top of the sticky column
-    const side = out.indexOf('class="td-side"');
+    const side = -1;
     if (side !== -1) {
       const j = out.indexOf('>', side) + 1;
       out = out.slice(0, j) + `<div class="td-side-ad">${banner('300x250', KEY_300)}</div>` + out.slice(j);
@@ -103,7 +103,7 @@ function transform(rel, html) {
     const m = out.indexOf('<main');
     const j = m === -1 ? -1 : out.indexOf('>', m) + 1;
     if (j > 0) out = out.slice(0, j) + `<div class="td-ad-wrap">${banner('728x90', KEY_728)}${banner('320x50', KEY_320)}</div>` + out.slice(j);
-    out = insertBefore(out, '</main>', `${native()}${banner('300x250', KEY_300)}`) || out;
+    out = insertBefore(out, '</main>', `${banner('300x250', KEY_300)}`) || out;
   }
   out = insertBefore(out, '</body>', anchor()) || out;
   if (!/js\/ads\.js/.test(out)) out = insertBefore(out, '</head>', `${CSS}<script src="/js/ads.js?v=2" defer></script>`) || out;

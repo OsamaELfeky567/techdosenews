@@ -6,7 +6,7 @@
 
 | Criteria | Status | Evidence |
 |----------|--------|----------|
-| n8n access working | ✅ | Login via API with Abc@rino0, HTTP 200, role: global:owner |
+| n8n access working | ✅ | Login via API with [redacted], HTTP 200, role: global:owner |
 | Manual execution loop completed | ✅ | 20 executions (2342, 2348-2372) |
 | 3 consecutive successful publications | ❌ | Quality consistently < 80 — not a pipeline bug |
 | Blocking operational issues fixed | ✅ | 4 issues identified and resolved |

@@ -8,9 +8,9 @@
 ## Validation Results
 
 ### 1. Authentication
-- ✅ n8n admin login: `osamaelfeky.fl@gmail.com` (global:owner)
+- ✅ n8n admin login: owner account (kept outside the repo)
 - ✅ API access: REST API responds with HTTP 200
-- ✅ Password: `Abc@rino0` (confirmed working)
+- ✅ Password: stored outside the repo (not recorded here)
 
 ### 2. Workflow Integrity
 - ✅ All 58 workflows preserved

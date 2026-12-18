@@ -1005,8 +1005,11 @@ async function main() {
   //   2. only the first EXPAND_MAX_CANDIDATES candidates in a run may be expanded at all.
   // The 650-word floor itself does not move.
   const EXPAND_MIN_RATIO = +(E.EXPAND_MIN_RATIO || 0.5);        // under half the floor: not worth growing
-  const EXPAND_MAX_CANDIDATES = +(E.EXPAND_MAX_CANDIDATES || 2);
+  const EXPAND_MAX_CANDIDATES = +(E.EXPAND_MAX_CANDIDATES || 6);   // 18 Dec 2026: raised from 2 - the drafts now come back at 200-350w, so two expansion slots per run could never reach the floor
   let expandedCandidates = 0;
+  log('providers: gemini keys=' + GEMINI_KEYS.length + ' models=' + GEMINI_MODELS.join(',') +
+      ' | groq keys=' + GROQ_KEYS.length + ' model=' + GROQ_MODEL +
+      ' | expand max candidates=' + EXPAND_MAX_CANDIDATES);
   const MAX_PROVIDER_FAILS = +(E.MAX_PROVIDER_FAILS || 3);
   const PROVIDER_BACKOFF_MS = +(E.PROVIDER_BACKOFF_SEC || 25) * 1000;
   let providerFails = 0;

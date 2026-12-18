@@ -1,0 +1,39 @@
+{
+ "at": "2026-12-19T00:15:00+02:00",
+ "flag": "Needs attention — Low-value content (same flag recorded 4 Dec; application 8 Dec)",
+ "diagnosis": {
+  "published_pages": 460,
+  "live_index": 200,
+  "archive": 260,
+  "under_650_words_live": 24,
+  "under_650_words_all": 279,
+  "median_words_live": 680,
+  "median_words_archive": 322,
+  "articles_in_sitemap_before": 384,
+  "articles_in_sitemap_after": 179,
+  "images_pexels_live": 135,
+  "images_own_card_live": 62,
+  "images_shared_between_articles_before": 54,
+  "images_shared_between_articles_after": 0,
+  "hubs_in_sitemap": 196
+ },
+ "at_8_dec_commit_942ef9eda": {
+  "live_index": 199,
+  "under_650_words_live": 182,
+  "archive": 145,
+  "articles_in_sitemap": 314,
+  "hub_pages_in_sitemap": 60,
+  "news_dirs": 349
+ },
+ "executed_18_19_dec": [
+  "data/noindex.json expanded from 3 to 278 ids: every page under the 650-word floor is noindex and out of every sitemap, page stays live at 200",
+  "85 articles that shared a stock photo with another article switched to their own branded og card (0 shared images left in the live index)",
+  "rebuilt pages and sitemaps: sitemap-articles 384 -> 179 URLs",
+  "index.json repaired after a rebase conflict was committed with markers"
+ ],
+ "still_open": [
+  "24 live articles under 650 words: deepen them (editorial agent) and remove their ids from data/noindex.json one by one",
+  "90 of the 460 published articles still have no editorial analysis layer (none of them is indexed)",
+  "re-submit to AdSense only after the deepening is done; repeated submissions on the same state make acceptance harder"
+ ]
+}

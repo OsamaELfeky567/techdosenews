@@ -163,10 +163,22 @@ async function writeStory(html, caption, stories) {
   fs.rmSync(work, { recursive: true, force: true });
   console.log(JSON.stringify({ ok: true, date: today, kind: KIND, type: 'story' }));
 }
+// Today's reel meta, newest slot first: the evening brief, then the weekly (Friday), then midday.
+async function newestVideoMeta() {
+  for (const k of ['evening', 'weekly', 'midday']) {
+    const v = JSON.parse(await get(`${WORKER}/vmeta/${today}/${k}?c=${Date.now()}`).catch(() => 'null') || 'null');
+    if (v && (v.stories || []).length) return { ...v, kind: v.kind || k };
+  }
+  return null;
+}
 if (KIND === 'tease') {
-  const ev = JSON.parse(await get(`${WORKER}/vmeta/${today}/evening?c=${Date.now()}`).catch(() => 'null') || 'null');
+  // The tease points at the reel that went out in the 21:30 slot. On Friday that slot is the weekly
+  // brief, not the evening one (18 Dec 2026: the tease failed six times in a row because it asked for
+  // /vmeta/<date>/evening on a day that only ever produced weekly).
+  const ev = await newestVideoMeta();
   if (!ev || !(ev.stories || []).length) { console.log(JSON.stringify({ ok: false, skipped: 'no evening video meta' })); process.exit(0); }
-  await writeStory(headHtml('ريل الليلة<br><span>نزل 🎧</span>', 'اتفرج عليه في صفحتنا', ev.stories.slice(0, 4).map(x => x.title)), '', ev.stories);
+  const headline = ev.kind === 'weekly' ? 'الموجز الأسبوعي<br><span>نزل 🎧</span>' : 'ريل الليلة<br><span>نزل 🎧</span>';
+  await writeStory(headHtml(headline, 'اتفرج عليه في صفحتنا', ev.stories.slice(0, 4).map(x => x.title)), '', ev.stories);
   process.exit(0);
 }
 const { picked, usedCount } = await pickStories();

@@ -294,6 +294,7 @@ body{font-family:Cairo,'Noto Sans Arabic',sans-serif;direction:rtl;background:#0
 .center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:36px;text-align:center}
 .big{font-size:104px;font-weight:800;line-height:1.25}.big span{color:#f97316}
 .chip{background:#ffffff1f;border:2px solid #ffffff44;border-radius:40px;padding:12px 44px;font-size:40px;font-weight:700;color:#cbd5e1}
+.chip.cta{font-size:36px;padding:14px 34px;color:#fff;background:#f97316;border-color:#fb923c;font-weight:800}
 </style>`;
 function render(html, png) {
   const f = path.resolve(work, '_f.html'); fs.writeFileSync(f, html);
@@ -312,8 +313,12 @@ ${bars(idx, n)}<div class="badge">${esc(s.sec || 'تقنية')}</div>
 const introHtml = n => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
 ${bars(-1, n)}<div class="center"><div class="chip">${esc(arDate)}</div><div class="big">${WEEKLY ? 'حصاد<br><span>الأسبوع</span>' : 'موجز<br><span>الليلة</span>'}</div>
 <div class="chip">${AR_DIGITS(n)} أخبار في أقل من دقيقة</div></div><div class="site"><div>TD بالعربي</div></div></div>`;
+// End-card subscribe ask (owner via main, 18 Dec 2026, YouTube's wording): a third chip under the site
+// and channel chips, plain Arabic, no tashkeel, never spoken in the narration. The daily promises the
+// 9:30 brief; the weekly promises the Friday harvest, since that is the slot it belongs to.
+const OUTRO_SUB = WEEKLY ? 'اشترك، حصاد الأسبوع كل جمعة ٩:٣٠' : 'اشترك، كل ليلة ٩:٣٠ موجز أخبار التقنية';
 const outroHtml = n => `${CSS}<div class="glow g1"></div><div class="glow g2"></div><div class="vig"></div><div class="wrap">
-${bars(n, n)}<div class="center"><div class="big">الخبر كامل<br>على <span>الموقع</span></div><div class="chip">td-arabi.com</div><div class="chip">t.me/TDArabi_News</div></div>
+${bars(n, n)}<div class="center"><div class="big">الخبر كامل<br>على <span>الموقع</span></div><div class="chip">td-arabi.com</div><div class="chip">t.me/TDArabi_News</div><div class="chip cta">${OUTRO_SUB}</div></div>
 <div class="site"><div>TD بالعربي</div></div></div>`;
 
 /* ---------- 5. build ---------- */
@@ -361,7 +366,8 @@ for (let i = 0; i < scenes.length; i++) {
   stills.push([a, d / 2], [b, d / 2]); clips.push([seg, d]);
 }
 const ctaSeg = CTA ? narr.byIdx[scenes.length] : null;
-const outroD = (ctaSeg && fs.existsSync(ctaSeg) && probe(ctaSeg) > 0.8) ? probe(ctaSeg) : 2.6;
+// At least 3 s on the end card (owner via main, 18 Dec 2026) so the subscribe chip can be read.
+const outroD = Math.max(3.0, (ctaSeg && fs.existsSync(ctaSeg) && probe(ctaSeg) > 0.8) ? probe(ctaSeg) : 2.6);
 const outro = path.join(work, 'outro.png'); render(outroHtml(scenes.length), outro); stills.push([outro, outroD]); clips.push([ctaSeg, outroD]);
 
 const list = path.join(work, 'vlist.txt');

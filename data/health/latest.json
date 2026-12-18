@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-18",
+ "checked_at": "2026-12-18T05:18:16.216Z",
+ "cairo_time": "07:18",
+ "overall": "ok",
+ "summary": "7/9 platforms published on time, 2 not measurable",
+ "repaired": [],
+ "alerts": [],
+ "platforms": {
+  "site": {
+   "key": "site",
+   "ok": true,
+   "newest": "2026-12-18T05:07:32.692Z",
+   "age_hours": 0.2,
+   "today": 1,
+   "yesterday": 4,
+   "target_per_day": 8,
+   "total": 198,
+   "newest_url": "https://td-arabi.com/news/samsung-galaxy-a17-5g-price-egypt-7ta4l7/",
+   "reason": null,
+   "repair": null
+  },
+  "telegram": {
+   "key": "telegram",
+   "ok": true,
+   "newest": "2026-12-18T05:03:33+00:00",
+   "age_hours": 0.2,
+   "posts_on_page": 20,
+   "repair": null,
+   "reason": null
+  },
+  "facebook": {
+   "key": "facebook",
+   "ok": true,
+   "last_24h": 9,
+   "last_7d": 54,
+   "followers": 88,
+   "repair": null,
+   "reason": null
+  },
+  "instagram": {
+   "key": "instagram",
+   "ok": true,
+   "last_carousel": "2026-12-17",
+   "last_status": "published",
+   "permalink": "https://www.instagram.com/p/DhD2jGfmXKO/",
+   "followers": 35,
+   "repair": null,
+   "reason": null
+  },
+  "x": {
+   "key": "x",
+   "ok": null,
+   "measured": false,
+   "reason": "X posts go out through Buffer and the worker keeps no readable record of them; nothing here can confirm today's post",
+   "repair": null
+  },
+  "youtube_td": {
+   "key": "youtube_td",
+   "ok": true,
+   "last_date": "2026-12-17",
+   "age_hours": 9.8,
+   "count": 16,
+   "reason": null,
+   "repair": null
+  },
+  "tiktok": {
+   "key": "tiktok",
+   "ok": null,
+   "measured": false,
+   "exists": true,
+   "reason": "the account exists (@tdarabi) but the upload is manual through the browser - no token, no API path, so today's post cannot be confirmed from here",
+   "repair": "needs a free automated route (or the browser upload stays a daily manual step)"
+  },
+  "stickman": {
+   "key": "stickman",
+   "ok": true,
+   "measured": true,
+   "newest_title": "السيرة في الصحيحين | الحلقة العاشرة: ما يكذب محمد إذا حدث",
+   "newest_published": "2026-12-17T17:00:13Z",
+   "age_hours": 12.3,
+   "recent": [
+    "2026-12-17T17:00:13Z",
+    "2026-12-17T08:00:08Z",
+    "2026-12-16T17:00:08Z"
+   ],
+   "reason": null,
+   "repair": null,
+   "note": "scheduled (private/upcoming) videos are not visible here; this reads what is already public"
+  },
+  "worker": {
+   "key": "worker",
+   "ok": true,
+   "stats_age_hours": 0.1,
+   "reason": null,
+   "repair": null
+  }
+ }
+}

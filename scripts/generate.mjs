@@ -464,7 +464,8 @@ ${body}
 قواعد الإضافة:
 - معلومات جديدة من نص المصدر فقط، وبدون أي رقم أو اسم أو تاريخ أو سعر أو مواصفة غير موجودة حرفيا فيه.
 - ممنوع تكرار جملة أو معلومة أو فكرة موجودة في المقال الحالي، وممنوع إعادة صياغة فقراته أو عنوانه.
-- من فقرة إلى ثلاث فقرات، كل فقرة من 3 إلى 5 جمل، ويمكن أن تبدأ بعنوان فرعي واحد على الأكثر <h2> قصير وواضح.
+- ${need > 200 ? 'من 4 إلى 6 فقرات' : 'من فقرة إلى ثلاث فقرات'}، كل فقرة من 3 إلى 5 جمل، ويمكن أن تبدأ بعنوان فرعي واحد على الأكثر <h2> قصير وواضح.
+- الطلب ده (${need} كلمة) هو الحد الأدنى المطلوب: اكتب فقرات كفاية توصلك له، ومتقللش عنه.
 - تناول ما لم يتناوله المقال: سياق الخبر، الأرقام التي ذكرها المصدر نفسه، ما قالته الجهة المعنية، البدائل التي ذكرها المصدر، وما لم يتأكد بعد.
 - بدون حشو ولا تكرار ولا جمل إنشائية، وبدون فقرة تذكر اسم المصدر (المقال يذكر المصدر في فقرته الأخيرة).
 - وسوم HTML المسموحة فقط: <p> و <h2> و <ul><li> و <strong>. بدون <h1> وبدون روابط وبدون صور.
@@ -1058,7 +1059,7 @@ async function main() {
   //   2. only the first EXPAND_MAX_CANDIDATES candidates in a run may be expanded at all.
   // The 650-word floor itself does not move.
   const EXPAND_MIN_RATIO = +(E.EXPAND_MIN_RATIO || 0.35);       // 18 Dec 2026: drafts come back at 200-330w; the old half-floor rule rejected them before any expansion
-  const EXPAND_MAX_CANDIDATES = +(E.EXPAND_MAX_CANDIDATES || 6);   // 18 Dec 2026: raised from 2 - the drafts now come back at 200-350w, so two expansion slots per run could never reach the floor
+  const EXPAND_MAX_CANDIDATES = +(E.EXPAND_MAX_CANDIDATES || 12);  // 18 Dec 2026: 6 -> 12. Measured over 66 expansion rounds: a draft needs 2-3 rounds at ~150 words each, so 6 candidates a run left ~250 thin drafts rejected unexpanded. Owner via main: measure a full day at 12 before lifting it entirely.
   let expandedCandidates = 0;
   log('providers: gemini keys=' + GEMINI_KEYS.length + ' models=' + GEMINI_MODELS.join(',') +
       ' | groq keys=' + GROQ_KEYS.length + ' model=' + GROQ_MODEL +

@@ -136,14 +136,24 @@ var tdnSc=document.createElement("script");tdnSc.async=true;tdnSc.src="https://w
   var started = false;
   // Consent gate for the EEA and the UK (18 Dec 2026). Nothing non-essential runs there until the
   // visitor says yes: no Analytics, no pixel, no Clarity, no StatCounter and no AdSense loader.
+  // Which countries need the banner: the EEA, the UK and Switzerland.
+  var EEA = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','GB','IS','LI','NO','CH'];
+  // The country comes from the worker, which reads Cloudflare's own geo of the request (18 Dec 2026).
+  // The old version guessed from the device timezone and browser language, so a visitor in Cairo on an
+  // en-GB browser saw a banner they did not need. The guess stays only as a fallback if /geo fails.
   var EU = (function () {
+    try {
+      var c = localStorage.getItem('td_geo');
+      if (c) return EEA.indexOf(c) >= 0;
+    } catch (e) {}
     try {
       var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
       if (/^Europe\//.test(tz)) return true;
       var region = String(navigator.language || '').toUpperCase().split('-')[1] || '';
-      return ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','GB','IS','LI','NO','CH'].indexOf(region) >= 0;
+      return EEA.indexOf(region) >= 0;
     } catch (e) { return false; }
   })();
+  var geoDone = false;
   var choice = null;
   try { choice = localStorage.getItem('td_consent'); } catch (e) {}
   function banner() {
@@ -185,8 +195,31 @@ var tdnSc=document.createElement("script");tdnSc.async=true;tdnSc.src="https://w
   ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove'].forEach(function (ev) {
     window.addEventListener(ev, go, { once: true, passive: true });
   });
-  if (EU && !choice) { banner(); return; }
-  if (document.readyState === 'complete') setTimeout(go, 4000);
-  else window.addEventListener('load', function () { setTimeout(go, 4000); });
-  setTimeout(go, 8000);
+  // Resolve the country first, then decide: the banner shows only for an EEA/UK visitor who has not
+  // answered yet, and tracking waits for that answer there.
+  function decide() {
+    if (geoDone) return;
+    geoDone = true;
+    if (EU && !choice) { banner(); return; }
+    if (document.readyState === 'complete') setTimeout(go, 4000);
+    else window.addEventListener('load', function () { setTimeout(go, 4000); });
+    setTimeout(go, 8000);
+  }
+  var done = false;
+  function finish() { if (done) return; done = true; decide(); }
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(finish, 1200);
+  try {
+    fetch('https://td-bot.td-arabi.workers.dev/geo', ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var c = String((j && j.country) || '').toUpperCase();
+        if (/^[A-Z]{2}$/.test(c)) {
+          EU = EEA.indexOf(c) >= 0;
+          try { localStorage.setItem('td_geo', c); } catch (e) {}
+        }
+      })
+      .catch(function () {})
+      .then(function () { clearTimeout(timer); finish(); });
+  } catch (e) { clearTimeout(timer); finish(); }
 })();

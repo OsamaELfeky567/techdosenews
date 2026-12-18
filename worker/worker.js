@@ -1988,6 +1988,16 @@ export default {
     // read-only: the exact text the weekly price post would send today (nothing is posted)
     if (req.method === "GET" && url.pathname === "/tgpricepreview") { const d = await pricePostText(env); return json({ ok: !!d.text, as_of: d.as_of, best_as_of: d.best_as_of, models: d.models, chars: d.text ? d.text.length : 0, stale: !!d.stale, error: d.error || null, text: d.text || null }); }
     if (url.pathname === "/health") return json({ ok: true });
+    // Country of the caller, for the consent gate (owner via main, 18 Dec 2026). The banner used to be
+    // decided in the browser from the device timezone and language, so a visitor in Cairo on an
+    // en-GB browser got it. Cloudflare knows the country of the request, so the page asks here instead.
+    // Nothing is stored and nothing is logged: the answer is the country code and nothing else.
+    if (url.pathname === "/geo") {
+      const c = (req.cf && req.cf.country) || "";
+      return new Response(JSON.stringify({ country: c }), {
+        headers: { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": "*" },
+      });
+    }
     return new Response("not found", { status: 404 });
   },
   async scheduled(event, env, ctx) {

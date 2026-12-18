@@ -160,6 +160,13 @@ for (const a of articles) {
 // live at 200 so outside links never break, but it is noindex and out of the sitemap. This applies to any
 // article, archived or not.
 for (const a of articles) if (a.c_group) a.noindex = true;
+// Thin-page list (18 Dec 2026): an article under the 650-word floor keeps its page at 200 but is noindex
+// and drops out of every sitemap. The list is data/noindex.json so a human can read and edit it.
+let thinList = [];
+try { thinList = (JSON.parse(fs.readFileSync('data/noindex.json', 'utf8')) || {}).ids || []; } catch (e) {}
+const THIN = new Set(thinList);
+for (const a of articles) if (THIN.has(a.id)) a.noindex = true;
+if (THIN.size) console.log(`thin list: ${articles.filter(a => THIN.has(a.id)).length} of ${THIN.size} listed article(s) set noindex`);
 if (gscPages) console.log(`gsc rule: ${archCount} archived pages, ${archCount - archBlocked - archUncovered} keep index, ${archBlocked} noindex (zero impressions in 28 days)${archUncovered ? `, ${archUncovered} outside the ${GSC_SNAPSHOT_DATE} snapshot (kept index)` : ''}`);
 // ---------- header nav (direction B) ----------
 const NAV = [['news','/news/','آخر الأخبار'],['crypto','/crypto/','عملات رقمية'],['ai','/ai/','ذكاء اصطناعي'],['guides','/guides/','أدلة'],['reviews','/reviews/','تقارير وتجارب'],['compare','/compare/','مقارنات'],['prices','/prices/','أسعار الموبايلات'],['tools','/free-tools/','أدوات'],['about','/about.html','من نحن'],['contact','/contact.html','تواصل معنا']];

@@ -225,7 +225,7 @@
 
 <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="display:none" aria-label="العودة للأعلى">↑</button>
 <script src="script.js?v=ux1a2b3c" defer></script>
-<script>
+<script>window.addEventListener('load',function(){setTimeout(function(){
 /* Web push, self-hosted. The permission prompt is only ever opened from a real tap
    (js/push.js "تفعيل" button) - owner 13 Dec 2026. A visitor who already allowed
    notifications earlier is re-registered silently, with no prompt at all. */
@@ -258,7 +258,7 @@
   // already allowed before this visit: refresh the stored subscription silently (no prompt)
   if(Notification.permission==='granted'){ window.tdPushSubscribe(); }
 })();
-</script>
+},350)});</script>
 <script src="/js/season.js" defer></script>
 </body>
 </html>

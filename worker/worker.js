@@ -118,14 +118,40 @@ const metaOf = (html, prop) => {
 // out, sent immediately (shareNow) instead of being queued, so a busy day never drops the X post.
 // Each URL posts once: a KV marker plus Buffer's own posts list both guard against a double post.
 const X_URL_WEIGHT = 23, X_MAX = 275;   // X counts every link as 23 characters
-function xText(title, desc, link) {
+// 18 Dec 2026 (main): X counts original content for reach, and a post that just repeats the article's
+// own description reads as aggregated. Every post now opens with two sentences of our own editorial
+// reading - the analysis box the site already publishes under "قراءة تحريرية من TD بالعربي" - and then
+// the link. If a page has no analysis box, it falls back to the old title+description post.
+const plainHtml = (t) => String(t || "")
+  .replace(/<[^>]*>/g, " ")
+  .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+  .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
+  .replace(/\s+/g, " ").trim();
+function analysisOf(html) {
+  const m = String(html || "").match(/<div class="td-analysis">[\s\S]*?<p>([\s\S]*?)<\/p>/);
+  return m ? plainHtml(m[1]) : "";
+}
+function xText(title, desc, link, opinion) {
+  const room = X_MAX - X_URL_WEIGHT - 2;
+  const op = String(opinion || "").replace(/\s+/g, " ").trim();
+  if (op.length >= 60) {
+    // the first two sentences carry the reading; the rest stays on the site
+    let two = op.split(/(?<=[.!؟…])\s+/).slice(0, 2).join(" ").trim();
+    if (two.length > room) {
+      two = two.slice(0, Math.max(0, room - 1));
+      const sp = two.lastIndexOf(" ");
+      if (sp > 120) two = two.slice(0, sp);
+      two = two.trim() + "…";
+    }
+    return two + "\n\n" + link;
+  }
   let t = String(title || "").replace(/\s+/g, " ").trim();
   let d = String(desc || "").replace(/\s+/g, " ").trim();
-  let room = X_MAX - X_URL_WEIGHT - 2;
-  if (t.length > room) t = t.slice(0, Math.max(0, room - 1)).trim() + "…";
-  room -= t.length;
+  let left = room;
+  if (t.length > left) t = t.slice(0, Math.max(0, left - 1)).trim() + "…";
+  left -= t.length;
   let out = t;
-  if (d && room > 60) { const m = Math.min(d.length, room - 2); out += "\n\n" + (d.length > m ? d.slice(0, m - 1).trim() + "…" : d); }
+  if (d && left > 60) { const m = Math.min(d.length, left - 2); out += "\n\n" + (d.length > m ? d.slice(0, m - 1).trim() + "…" : d); }
   return out + "\n\n" + link;
 }
 const xLit = s => String(s).replace(/[^A-Za-z0-9_-]/g, "");
@@ -149,7 +175,7 @@ async function handleXPost(env, req) {
   if (!title) return json({ ok: false, error: "no title" }, 422);
   // X traffic is measured separately from the site's other social traffic (owner, 11 Dec 2026)
   const utm = link + (link.includes("?") ? "&" : "?") + "utm_source=x&utm_medium=social";
-  const text = xText(title, metaOf(html, "og:description"), utm);
+  const text = xText(title, metaOf(html, "og:description"), utm, analysisOf(html));
   if (body.dry_run === true) return json({ ok: true, dry_run: true, text });
   try {
     const d = await bufferGql(env, `query { account { organizations { id name } } }`);

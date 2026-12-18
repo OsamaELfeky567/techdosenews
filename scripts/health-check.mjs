@@ -6,7 +6,7 @@
 // that owns that slot). Whatever cannot be repaired is written down with the reason.
 //
 // Output: data/health/latest.json (machine + human readable) and one appended row in
-// data/health/HEALTH-LOG.md. Both are committed by .github/workflows/health-check.yml, so the record
+// docs/HEALTH-LOG.md. Both are committed by .github/workflows/health-check.yml, so the record
 // is readable at https://td-arabi.com/data/health/latest.json and in the repo.
 //
 // Read-only sources: data/articles/index.json, data/videos.json, the td-bot worker's public
@@ -149,9 +149,11 @@ async function checkYoutubeTd() {
 
 // ---- 7. TikTok ----
 function checkTikTok() {
-  return { key: 'tiktok', ok: null, measured: false,
-    reason: 'TikTok is not connected: no account, no token, nothing publishes there',
-    repair: 'needs Osama: a TikTok account plus an API app or an upload route' };
+  // The account exists (@tdarabi, 3 videos) but the upload is done by hand through the browser:
+  // there is no token and no API path, so nothing here can confirm today's upload.
+  return { key: 'tiktok', ok: null, measured: false, exists: true,
+    reason: 'the account exists (@tdarabi) but the upload is manual through the browser - no token, no API path, so today\'s post cannot be confirmed from here',
+    repair: 'needs a free automated route (or the browser upload stays a daily manual step)' };
 }
 
 // ---- 8. Stickman: the last episode that actually went public ----
@@ -197,6 +199,28 @@ async function checkStickman() {
   }
 }
 
+// ---- 9. the worker itself: everything above depends on it ----
+// td-bot is the only scheduler left (GitHub's cron is dead in this repo), so a dead worker means
+// nothing publishes anywhere and no alert would say so. /health answers, /stats carries the time
+// of the last stats refresh; a stale timestamp means the cron has stopped ticking.
+async function checkWorker() {
+  try {
+    const h = await fetch(W + '/health', { headers: { 'user-agent': 'td-arabi-health' } });
+    const hj = await h.json().catch(() => ({}));
+    if (!h.ok || hj.ok !== true) return { key: 'worker', ok: false, reason: 'the worker did not answer /health (HTTP ' + h.status + ')', repair: null };
+    let age = null;
+    try { const s = await (await fetch(W + '/stats?t=' + Date.now())).json(); age = hrs(s && s.updated); } catch (e) {}
+    const ok = age == null ? true : age < 2.5;
+    return {
+      key: 'worker', ok, stats_age_hours: age,
+      reason: ok ? null : `the worker answers but its cron looks stopped (stats last refreshed ${age}h ago)`,
+      repair: ok ? null : 'needs Osama/Instinct: check the td-bot worker in the Cloudflare dashboard',
+    };
+  } catch (e) {
+    return { key: 'worker', ok: false, reason: 'the worker is unreachable: ' + e.message, repair: 'needs Osama/Instinct: the Cloudflare worker is down - nothing publishes while it is' };
+  }
+}
+
 // ---- repair helper: dispatch a workflow ----
 async function dispatch(wf) {
   const token = process.env.GITHUB_TOKEN;
@@ -221,12 +245,14 @@ results.push(checkX());
 results.push(await checkYoutubeTd());
 results.push(checkTikTok());
 results.push(await checkStickman());
+results.push(await checkWorker());
 
 const broken = results.filter((r) => r.ok === false);
 const unmeasured = results.filter((r) => r.ok === null);
 const repaired = results.filter((r) => r.repair && r.repair.ok === true);
 const overall = broken.length === 0 ? 'ok' : (site.ok ? 'degraded' : 'broken');
 
+const alerts = broken.map((r) => `${r.key}: ${r.reason}` + (r.repair && r.repair.ok ? ' (repaired)' : ''));
 const report = {
   date: TODAY,
   checked_at: now.toISOString(),
@@ -235,6 +261,7 @@ const report = {
   summary: `${results.length - broken.length - unmeasured.length}/${results.length} platforms published on time`
     + (broken.length ? `, ${broken.length} down` : '') + (unmeasured.length ? `, ${unmeasured.length} not measurable` : ''),
   repaired: repaired.map((r) => r.key),
+  alerts,
   platforms: Object.fromEntries(results.map((r) => [r.key, r])),
 };
 
@@ -243,7 +270,8 @@ fs.writeFileSync(OUT_FILE, JSON.stringify(report, null, 1) + '\n');
 
 // one row per day in a markdown log the owner can read straight from the repo
 const mark = (v) => (v === true ? '✅' : v === false ? '❌' : '➖');
-const row = `| ${TODAY} ${CAIRO_NOW} | ${mark(site.ok)} | ${mark(report.platforms.telegram.ok)} | ${mark(report.platforms.facebook.ok)} | ${mark(report.platforms.instagram.ok)} | ${mark(report.platforms.youtube_td.ok)} | ${mark(report.platforms.stickman.ok)} | ${mark(report.platforms.x.ok)} | ${mark(report.platforms.tiktok.ok)} | ${repaired.length ? 'repaired: ' + repaired.map((r) => r.key).join(', ') : (broken.length ? broken.map((r) => r.key + ' (' + r.reason + ')').join('; ') : '-')} |`;
+const workerNote = report.platforms.worker && report.platforms.worker.ok === false ? 'الووركر: ' + report.platforms.worker.reason + ' | ' : '';
+const row = `| ${TODAY} ${CAIRO_NOW} | ${mark(site.ok)} | ${mark(report.platforms.telegram.ok)} | ${mark(report.platforms.facebook.ok)} | ${mark(report.platforms.instagram.ok)} | ${mark(report.platforms.youtube_td.ok)} | ${mark(report.platforms.stickman.ok)} | ${mark(report.platforms.x.ok)} | ${mark(report.platforms.tiktok.ok)} | ${workerNote}${repaired.length ? 'repaired: ' + repaired.map((r) => r.key).join(', ') : (broken.length ? broken.map((r) => r.key + ' (' + r.reason + ')').join('; ') : '-')} |`;
 const HEAD = [
   '# TD بالعربي - الفحص اليومي للمنصات',
   '',
@@ -262,4 +290,5 @@ fs.writeFileSync(LOG_FILE, logBody);
 
 for (const r of results) log(r.key.padEnd(11), r.ok === true ? 'OK' : r.ok === false ? 'DOWN' : 'n/a', r.reason || '', r.repair && r.repair.ok ? '-> repaired' : '');
 log('overall:', overall, '|', report.summary);
+if (alerts.length) { log('RED:'); for (const a of alerts) log('  -', a); } else log('RED: none');
 log('written:', OUT_FILE, 'and', LOG_FILE);

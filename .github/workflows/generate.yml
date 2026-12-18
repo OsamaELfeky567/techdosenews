@@ -61,8 +61,13 @@ jobs:
           GH: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          H=$(TZ=Africa/Cairo date +%H); M=$(TZ=Africa/Cairo date +%M)
-          if [ "$H" != "07" ] || [ "$M" -ge 40 ]; then echo "not the 07:00 Cairo window ($H:$M)"; exit 0; fi
+          H=$(TZ=Africa/Cairo date +%H)
+          D=$(TZ=Africa/Cairo date +%F)
+          if [ "$H" -lt 7 ] || [ "$H" -gt 11 ]; then echo "outside the 07:00-11:59 Cairo window ($H:00)"; exit 0; fi
+          # once today's record exists the check is done, so no more dispatches until tomorrow
+          if curl -s -m 20 "https://raw.githubusercontent.com/$REPO/main/data/health/latest.json?t=$(date +%s)" | grep -q "\"date\": \"$D\""; then
+            echo "today's check is already recorded ($D)"; exit 0
+          fi
           CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
             -H "authorization: Bearer $GH" -H "accept: application/vnd.github+json" -H "content-type: application/json" \
             "https://api.github.com/repos/$REPO/actions/workflows/health-check.yml/dispatches" \

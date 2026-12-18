@@ -537,17 +537,10 @@ async function fetchJumia() {
   }));
 }
 
+// Owner via main, 18 Dec 2026: one price source per market. Egypt reads Jumia only; the other
+// retailers below are kept as adapters but are no longer part of the daily pull, so no row on the
+// page can come from two different stores. Saudi Arabia reads extra.com only (scripts/gulf-prices.mjs).
 const ADAPTERS = [
-  ['dream2000', fetchDream2000],
-  ['miamicenter', () => fetchWoo('miamicenter', 'https://miamicenters.com')],
-  ['elhashimstore', () => fetchWoo('elhashimstore', 'https://elhashimstore.com')],
-  ['elavocatomobile', () => fetchWoo('elavocatomobile', 'https://elavocatomobile.net')],
-  ['smartkoshk', () => fetchShopify('smartkoshk', 'https://smartkoshk.com', ['latest-smartphones', 'android-phones', 'samsung-phones', 'iphone', 'oppo-smartphones', 'mi-phones'])],
-  ['gadedly', () => fetchShopify('gadedly', 'https://gadedly.com', ['android-mobile-phones', 'iphones'])],
-  ['ehabgroup', () => fetchWoo('ehabgroup', 'https://ehabgroup.com')],
-  ['itoucheg', () => fetchWoo('itoucheg', 'https://itoucheg.com')],
-  ['ennap', () => fetchShopify('ennap', 'https://ennap.com', ['mobile-phones'])],
-  ['samsung', fetchSamsung],
   ['jumia', fetchJumia],
 ];
 
@@ -680,7 +673,7 @@ function rowsHtml(items) {
 <td data-label="الهاتف"><b>${esc(r.name_ar)}</b>${r.name_en && r.name_en !== r.name_ar ? `<span class="eg-en">${esc(r.name_en)}</span>` : ''}${cmpLink(r) ? `<a href="${cmpLink(r)}" style="display:inline-block;margin-top:4px;font-size:.85rem;font-weight:700;color:#1d4ed8;text-decoration:none">⚖️ قارن مع منافسه</a>` : ''}</td>
 <td data-label="الذاكرة">${r.storage ? esc(cap(r.storage)) : '—'}${r.ram ? `<span class="eg-ram">رام ${esc(cap(r.ram))}</span>` : ''}</td>
 <td data-label="السعر" class="eg-price">${AR(fmt(r.price))} <small>جنيه</small></td>
-<td data-label="المتجر"><a href="${esc(r.url)}" rel="nofollow noopener" target="_blank">${esc(store.short)}</a>${r.held ? ' <span class="eg-held" title="سعر لم يتأكد تحديثه اليوم">مُعلَّق</span>' : ''}</td>
+<td data-label="الحالة">${r.held ? '<span class="eg-held" title="سعر لم يتأكد تحديثه اليوم">مُعلَّق</span>' : 'سعر معلن'}</td>
 <td data-label="آخر تحديث">${arDate(r.date)}</td></tr>`;
   }).join('');
 }

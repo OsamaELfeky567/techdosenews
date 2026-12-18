@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-18T12:15:30.175Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "thin before expansion 222w < 227",
+      "thin before expansion 164w < 227",
+      "thin before expansion 178w < 227"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-18T11:47:48.257Z",
     "status": "published",
     "title": "مايكروسوفت تحذر من خلل في تحديث ويندوز 11 يتطلب إعادة تثبيته",
@@ -696,19 +709,6 @@
       "proofread gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
       "thin after dropping unverified numbers (401w)",
       "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-16T16:57:12.824Z",
-    "status": "ai_failed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin after dropping unverified numbers (522w)",
-      "thin after dropping unverified numbers (522w)",
-      "thin after dropping unverified numbers (505w)"
     ],
     "provider": ""
   }

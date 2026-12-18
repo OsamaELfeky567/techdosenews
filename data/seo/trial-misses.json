@@ -1,31 +1,49 @@
 [
   {
-    "at": "2026-12-18T16:20:31.089Z",
-    "status": "ai_failed",
+    "at": "2026-12-18T15:57:12.476Z",
+    "status": "no_article_passed",
     "words_tried": [
-      627,
-      642
+      465,
+      626,
+      457,
+      419
     ],
     "sources_tried": [
-      "GameSpot",
+      "Google Trends",
       "GameSpot",
       "GameSpot",
       "عرب هاردوير",
       "PC Gamer",
-      "PC Gamer",
       "IGN",
       "التقنية بلا حدود",
-      "IGN"
+      "GameSpot",
+      "The Verge",
+      "IGN",
+      "The Verge",
+      "عرب هاردوير",
+      "TECHx Arabic",
+      "Ars Technica",
+      "Android Authority",
+      "The Verge",
+      "GSMArena",
+      "عرب هاردوير",
+      "TECHx Arabic",
+      "TECHx Arabic",
+      "Eurogamer",
+      "عرب هاردوير",
+      "IGN",
+      "GSMArena",
+      "Android Authority"
     ],
     "reasons": [
       "feed coindesk: HTTP 429",
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more informat",
+      "groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
+      "groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
       "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
-      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
-      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
-      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
-      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
-      "proofread groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n"
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
     ]
   },
   {
@@ -2345,6 +2363,35 @@
       "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
       "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
       "thin body 387w < 650"
+    ]
+  },
+  {
+    "at": "2026-12-18T16:20:31.089Z",
+    "status": "ai_failed",
+    "words_tried": [
+      627,
+      642
+    ],
+    "sources_tried": [
+      "GameSpot",
+      "GameSpot",
+      "GameSpot",
+      "عرب هاردوير",
+      "PC Gamer",
+      "PC Gamer",
+      "IGN",
+      "التقنية بلا حدود",
+      "IGN"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
+      "proofread groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n"
     ]
   }
 ]

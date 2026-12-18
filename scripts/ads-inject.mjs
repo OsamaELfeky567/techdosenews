@@ -106,7 +106,7 @@ function transform(rel, html) {
     out = insertBefore(out, '</main>', `${native()}${banner('300x250', KEY_300)}`) || out;
   }
   out = insertBefore(out, '</body>', anchor()) || out;
-  if (!/js\/ads\.js/.test(out)) out = insertBefore(out, '</head>', `${CSS}<script src="/js/ads.js" defer></script>`) || out;
+  if (!/js\/ads\.js/.test(out)) out = insertBefore(out, '</head>', `${CSS}<script src="/js/ads.js?v=2" defer></script>`) || out;
   else out = insertBefore(out, '</head>', CSS) || out;
   return out === before ? null : out;
 }

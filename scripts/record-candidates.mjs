@@ -28,6 +28,8 @@ db.days = db.days || {};
 const d = (db.days[day] = db.days[day] || { runs: 0, rejected: [], counts: {}, ai_failures: {}, question_only: [], statuses: {} });
 
 d.runs += 1;
+d.runs_list = d.runs_list || [];
+let thisRun = { at: now.toISOString(), tried: null, rejected: 0, status: null, question_only: null };
 
 // "  rejected: thin body 512w"  /  "  rejected: duplicate per AI"
 for (const m of text.matchAll(/^\s+rejected:\s*(.+)$/gm)) {
@@ -52,6 +54,16 @@ for (const m of text.matchAll(/^\s+AI failed\s+(\S+)\s+(.+)$/gm)) {
 
 // the run's own verdict: "slot summary: {...}" carries status and counts
 const sm = text.match(/slot summary:\s*(\{.*\})/);
+if (sm) { try { const s0 = JSON.parse(sm[1]); thisRun.tried = s0.tried ?? null; thisRun.status = s0.status || null; } catch (e) {} }
+const q0 = (d.question_only || []).slice(-1)[0];
+if (q0 && q0.at === thisRun.at) thisRun.question_only = { kept: q0.kept, dropped: q0.dropped };
+thisRun.rejected = d.rejected.filter((x) => x.at === thisRun.at).length;
+if (thisRun.rejected || thisRun.tried || thisRun.status) d.runs_list.push(thisRun);
+if (d.runs_list.length > 40) d.runs_list = d.runs_list.slice(-40);
+// rolling ratio: how much of what the run actually tried the quality gates refused
+const tried = d.runs_list.reduce((a, r) => a + (r.tried || 0), 0);
+const rej = d.runs_list.reduce((a, r) => a + (r.rejected || 0), 0);
+d.quality_rejection = { tried, rejected: rej, share: tried ? Math.round((rej / tried) * 1000) / 10 : null };
 if (sm) {
   try {
     const s = JSON.parse(sm[1]);

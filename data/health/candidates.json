@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-18": {
-   "runs": 9,
+   "runs": 10,
    "rejected": [
     {
      "at": "2026-12-18T06:29:47.001Z",
@@ -1240,15 +1240,15 @@
    ],
    "statuses": {
     "no_article_passed": 4,
-    "published": 2,
+    "published": 3,
     "ai_failed": 3
    },
    "last": {
-    "at": "2026-12-18T11:30:16.148Z",
-    "status": "ai_failed",
-    "candidates": 258,
-    "tried": 95,
-    "rejected": 91
+    "at": "2026-12-18T11:48:24.423Z",
+    "status": "published",
+    "candidates": 262,
+    "tried": 1,
+    "rejected": 0
    },
    "runs_list": [
     {
@@ -1278,14 +1278,21 @@
      "rejected": 68,
      "status": "ai_failed",
      "question_only": null
+    },
+    {
+     "at": "2026-12-18T11:48:24.423Z",
+     "tried": 1,
+     "rejected": 0,
+     "status": "published",
+     "question_only": null
     }
    ],
    "quality_rejection": {
-    "tried": 295,
+    "tried": 296,
     "rejected": 278,
-    "share": 94.2
+    "share": 93.9
    }
   }
  },
- "updated": "2026-12-18T11:30:16.148Z"
+ "updated": "2026-12-18T11:48:24.423Z"
 }

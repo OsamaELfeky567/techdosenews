@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-18T11:47:48.257Z",
+    "status": "published",
+    "title": "مايكروسوفت تحذر من خلل في تحديث ويندوز 11 يتطلب إعادة تثبيته",
+    "errors": [
+      "feed coindesk: HTTP 429"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-18T11:13:52.018Z",
     "status": "ai_failed",
     "title": "",
@@ -700,19 +709,6 @@
       "thin after dropping unverified numbers (522w)",
       "thin after dropping unverified numbers (522w)",
       "thin after dropping unverified numbers (505w)"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-16T16:15:12.583Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (471w)",
-      "thin after dropping unverified numbers (557w)",
-      "thin after dropping unverified numbers (597w)",
-      "structure: 1 heading(s) with no text under them"
     ],
     "provider": ""
   }

@@ -7,39 +7,45 @@
 name: Probes (shadow, read only)
 
 on:
-  # الجدولة مضافة هنا عمدًا: الفحص لازم يقول إنه هو نفسه ما اشتغلش. كرون GitHub best-effort،
-  # وفحص P8 يقيس الفجوة بين تشغيلين ويفشل لو زادت عن 45 دقيقة — فالتأخير يبان بدل ما يبقى صامتًا.
-  schedule:
-    - cron: '*/20 * * * *'
-  push:
-    branches: [main]
-    paths:
-      - 'ops/probes/**'
-      - '.github/workflows/probes.yml'
-  workflow_dispatch:
+ # الجدولة مضافة هنا عمدًا: الفحص لازم يقول إنه هو نفسه ما اشتغلش. كرون GitHub best-effort،
+ # وفحص P8 يقيس الفجوة بين تشغيلين ويفشل لو زادت عن 45 دقيقة — فالتأخير يبان بدل ما يبقى صامتًا.
+ schedule:
+ - cron: '*/20 * * * *'
+ push:
+ branches: [main]
+ paths:
+ - 'ops/probes/**'
+ - '.github/workflows/probes.yml'
+ # إطلاق من تشغيل انتهى: كرون GitHub في هذا الريبو لا يضرب (٤ تشغيلات كلها push،
+ # ولا واحدة schedule). فالمجسّ يشتغل عند نهاية كل تشغيل توليد — حدث داخلي في GitHub،
+ # لا يعتمد على المجدول. ١٨ ديسمبر ٢٠٢٦.
+ workflow_run:
+ workflows: ["Generate and publish article"]
+ types: [completed]
+ workflow_dispatch:
 
 permissions:
-  contents: read
+ contents: read
 
 concurrency:
-  group: probes
-  cancel-in-progress: true
+ group: probes
+ cancel-in-progress: true
 
 jobs:
-  probe:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    continue-on-error: true
-    steps:
-      - name: Checkout (ops only)
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-          sparse-checkout: |
-            ops
+ probe:
+ runs-on: ubuntu-latest
+ timeout-minutes: 10
+ continue-on-error: true
+ steps:
+ - name: Checkout (ops only)
+ uses: actions/checkout@v4
+ with:
+ fetch-depth: 1
+ sparse-checkout: |
+ ops
 
-      - name: Run the probe (shadow, never fails the job)
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node ops/probes/probe.mjs
+ - name: Run the probe (shadow, never fails the job)
+ continue-on-error: true
+ env:
+ GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+ run: node ops/probes/probe.mjs

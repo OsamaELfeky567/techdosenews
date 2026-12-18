@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-18": {
-   "runs": 13,
+   "runs": 14,
    "rejected": [
     {
      "at": "2026-12-18T06:29:47.001Z",
@@ -1205,7 +1205,7 @@
     }
    ],
    "counts": {
-    "no editorial layer": 16,
+    "no editorial layer": 17,
     "thin before expansion": 36,
     "no named entity": 14,
     "thin after unverified numbers dropped": 17,
@@ -1215,16 +1215,16 @@
     "structure N empty <li>; N empty <hN>": 1,
     "duplicate per AI": 1,
     "body number written in words: \"السادس\"": 1,
-    "thin body Nw": 4
+    "thin body Nw": 5
    },
    "ai_failures": {
     "gemini:gemini-3.5-flash-lite :: 429": 2,
     "gemini:gemini-3.6-flash :: other": 6,
-    "gemini:gemini-3.1-flash-lite :: 429": 3,
+    "gemini:gemini-3.1-flash-lite :: 429": 4,
     "groq:openai/gpt-oss-120b :: other": 1,
-    "groq:openai/gpt-oss-120b :: 429": 2,
-    "gemini:gemini-3.5-flash-lite :: 503": 4,
-    "gemini:gemini-3.6-flash :: 429": 1,
+    "groq:openai/gpt-oss-120b :: 429": 3,
+    "gemini:gemini-3.5-flash-lite :: 503": 5,
+    "gemini:gemini-3.6-flash :: 429": 2,
     "gemini:gemini-3.5-flash-lite :: other": 1
    },
    "question_only": [
@@ -1244,14 +1244,14 @@
    "statuses": {
     "no_article_passed": 4,
     "published": 3,
-    "ai_failed": 6
+    "ai_failed": 7
    },
    "last": {
-    "at": "2026-12-18T14:01:47.686Z",
+    "at": "2026-12-18T14:29:52.772Z",
     "status": "ai_failed",
     "candidates": 270,
     "tried": 8,
-    "rejected": 4
+    "rejected": 2
    },
    "runs_list": [
     {
@@ -1309,14 +1309,21 @@
      "rejected": 0,
      "status": "ai_failed",
      "question_only": null
+    },
+    {
+     "at": "2026-12-18T14:29:52.772Z",
+     "tried": 8,
+     "rejected": 0,
+     "status": "ai_failed",
+     "question_only": null
     }
    ],
    "quality_rejection": {
-    "tried": 344,
+    "tried": 352,
     "rejected": 278,
-    "share": 80.8
+    "share": 79
    }
   }
  },
- "updated": "2026-12-18T14:01:47.686Z"
+ "updated": "2026-12-18T14:29:52.772Z"
 }

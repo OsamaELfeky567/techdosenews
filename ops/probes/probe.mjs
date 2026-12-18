@@ -90,7 +90,7 @@ async function checkWorkflows() {
   const nowW = new Date();
   const rows = [], problems = [];
   for (const [file, cfg] of Object.entries(reg.workflows)) {
-    if ((reg.on_demand || []).includes(file)) continue;
+    if (cfg.on_demand || (reg.on_demand || []).includes(file)) continue;
     const list = (byName.get(file) || []).slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     const last = list.find((x) => x.created_at);
     const lastOk = list.find((x) => x.conclusion === 'success');
@@ -209,23 +209,24 @@ async function main() {
     record('P6', 'أحدث مقال على الرئيسية', false, 'لا يوجد مقال حديث للمقارنة');
   }
 
-  // 7) ساعة الوركر: أقوى دليل على أن الجدولة حية من بره. لو تجمّدت الجدولة،
-  // stats.updated يقف، وموزّع النشر (workflow_dispatch) يقف كمان. بنفشل فقط لو
-  // الاتنين واقفين، لأن stats.updated مش بيتكتب لو مفيش تغيير في الأرقام.
-  let statsAge = null, dispatchAge = null;
-  if (statsOk && st.body) {
-    try { statsAge = Math.round((now - new Date(JSON.parse(st.body).updated)) / 60000); } catch {}
+  // 7) نبضة الوركر: /beat بيرجع وقت آخر scheduled اتنفذ فعلًا (أي كرون، بأي نتيجة).
+  // stats.updated مش نبضة: الإحصاءات بتتجمع لما حد يطلب /stats، فبتفضل قديمة والجدولة شغالة.
+  const beat = await get(`${WORKER}/beat`, UA_WORKER);
+  let beatObj = null;
+  try { beatObj = JSON.parse(beat.body); } catch {}
+  if (beat.status !== 200 || !beatObj) {
+    record('P7', 'نبضة الوركر (/beat)', false, `status=${beat.status} — لا نبضة مقروءة`);
+  } else if (!beatObj.last) {
+    record('P7', 'نبضة الوركر (/beat)', false,
+      `لا نبضة مسجّلة بعد (last=null) · الكرونات: ${Object.keys(beatObj.by_cron || {}).join(' · ')} — لو عدّى ١٦ دقيقة على النشر تبقى الجدولة ميتة`);
+  } else {
+    const ageMin = Math.round((Date.now() - new Date(beatObj.last).getTime()) / 60000);
+    const dead = ageMin > 16;
+    const perCron = Object.entries(beatObj.by_cron || {})
+      .map(([c, t]) => `${c}: ${t ? Math.round((Date.now() - new Date(t).getTime()) / 60000) + 'د' : '—'}`).join(' · ');
+    record('P7', 'نبضة الوركر (/beat)', !dead,
+      `آخر scheduled نُفِّذ عمره ${ageMin} دقيقة (الحد 16 = 14 كرون + 2 سماح)${dead ? ' · **الجدولة ميتة**' : ''} · لكل كرون: ${perCron}`);
   }
-  try {
-    const r = await get('https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/generate.yml/runs?per_page=5', UA_WORKER);
-    if (r.status === 200) {
-      const runs = (JSON.parse(r.body).workflow_runs || []).filter((x) => x.event === 'workflow_dispatch');
-      if (runs.length) dispatchAge = Math.round((now - new Date(runs[0].created_at)) / 60000);
-    }
-  } catch {}
-  const clockAlive = (statsAge !== null && statsAge <= 20) || (dispatchAge !== null && dispatchAge <= 45);
-  record('P7', 'ساعة الوركر (الجدولة حية)', clockAlive,
-    `stats.updated عمره ${statsAge === null ? '؟' : statsAge + ' دقيقة'} · آخر إطلاق من الموزّع عمره ${dispatchAge === null ? '؟' : dispatchAge + ' دقيقة'} · الحكم: ${clockAlive ? 'الجدولة حية' : '**الجدولة تبدو واقفة**'}`);
 
   // 8) الفحص نفسه: هل أنا شغال؟ لو الفحص ما اشتغلش، مفيش حد هيعرف إنه ما اشتغلش.
   // بنقرأ تشغيلات هذا الـworkflow من GitHub ونقيس الفجوة بين آخر تشغيل ودلوقتي.

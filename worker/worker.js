@@ -338,6 +338,20 @@ async function handlePushSubscribe(env, req) {
   await env.SUBS.put('push:count', String(n + 1));
   return jsonCors(req, { ok: true, id });
 }
+// Why a device did not get a push, in words the daily report can print (owner via main, 18 Dec 2026).
+// A push service that answers 5xx or a fetch that never completes is the device/network side, not a
+// dead subscription: say that plainly instead of "failed".
+function pushFailReason(f) {
+  const st = Number(f.status || 0);
+  if (!st && f.error) return 'الجهاز مش متصل أو الشبكة قطعت (' + String(f.error).slice(0, 40) + ')';
+  if (st === 404 || st === 410) return 'اشتراك منتهي';
+  if (st === 401 || st === 403) return 'مفتاح الإرسال غير مقبول';
+  if (st === 413) return 'حجم الرسالة كبير';
+  if (st === 429) return 'تجاوز حد الإرسال عند المتصفح';
+  if (st >= 500) return 'خدمة الإشعارات عند المتصفح رجّعت خطأ ' + st;
+  return 'كود ' + st;
+}
+
 // Live subscriptions. The old counter (push:count) only ever went up: it counted every device that
 // ever accepted and never lost one, so /push/count read 22 while only 7 keys existed (owner caught the
 // gap on 18 Dec 2026 when a send reported total 7). The truth is the key list, so count that.
@@ -370,6 +384,13 @@ async function pushSend(env, title, url) {
   }
   // The reason a device did not get the push, kept for the last send only (owner asks for it, 18 Dec 2026).
   try { await env.SUBS.put('push:lastsend', JSON.stringify({ at: new Date().toISOString(), title: String(title || '').slice(0, 120), sent, gone, failed, total: subs.length, fails }), { expirationTtl: 60 * 60 * 24 * 14 }); } catch (e) {}
+  // Per-article history the daily report reads: one row per send, newest first, bounded.
+  try {
+    let log = [];
+    try { log = JSON.parse((await env.SUBS.get('push:log')) || '[]'); } catch (e) { log = []; }
+    log.unshift({ at: new Date().toISOString(), path: String((url || '')).replace(env.SITE || '', ''), title: String(title || '').slice(0, 120), sent, gone, failed, total: subs.length, reasons: [...new Set(fails.map(pushFailReason))] });
+    await env.SUBS.put('push:log', JSON.stringify(log.slice(0, 200)));
+  } catch (e) {}
   return { ok: true, sent, gone, failed, total: subs.length, fails };
 }
 function timingSafeEqualStr(a, b) {
@@ -2044,6 +2065,14 @@ export default {
     if (req.method === "GET" && url.pathname === "/push/key") return jsonCors(req, { key: env.PUSH_PUBLIC || null });
     if (req.method === "GET" && url.pathname === "/push/count") return jsonCors(req, { count: await pushSubCount(env) });
     if (req.method === "GET" && url.pathname === "/push/lastsend") { const v = await env.SUBS.get("push:lastsend"); return jsonCors(req, v ? JSON.parse(v) : { note: "no send recorded yet" }); }
+    if (req.method === "GET" && url.pathname === "/push/log") {
+      let log = [];
+      try { log = JSON.parse((await env.SUBS.get("push:log")) || "[]"); } catch (e) { log = []; }
+      const day = url.searchParams.get("day") || new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
+      const rows = log.filter((r) => String(r.at || "").slice(0, 10) === day || String(new Date(new Date(r.at).getTime() + 2 * 3600e3).toISOString()).slice(0, 10) === day);
+      const sum = { day, articles: rows.length, sent: rows.reduce((a, r) => a + (r.sent || 0), 0), failed: rows.reduce((a, r) => a + (r.failed || 0), 0), total: rows.reduce((a, r) => a + (r.total || 0), 0), reasons: [...new Set(rows.flatMap((r) => r.reasons || []))] };
+      return jsonCors(req, { summary: sum, rows: rows.slice(0, 50) });
+    }
     if (req.method === "POST" && url.pathname === "/pushtest") return handlePushTest(env, req);
     if (req.method === "POST" && url.pathname === "/pushnotify") return handlePushNotify(env, req);
     if (req.method === "GET" && url.pathname === "/videolast") { const o = {}; for (const k of Object.keys(MEDIA)) o[k] = JSON.parse((await env.SUBS.get("vid-last:" + k)) || "null"); return json(o); }

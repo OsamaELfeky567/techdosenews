@@ -49,17 +49,14 @@ async function checkSite() {
   const dates = idx.map((a) => a.date).filter(Boolean).sort();
   const newest = dates[dates.length - 1] || null;
   const age = hrs(newest);
-  const todayCount = idx.filter((a) => {
-    const d = new Date(a.date); if (isNaN(d)) return false;
-    const p = cairo(d); return `${p.year}-${p.month}-${p.day}` === TODAY;
-  }).length;
-  const yest = idx.filter((a) => {
-    const d = new Date(a.date); if (isNaN(d)) return false;
-    const p = cairo(new Date(d.getTime() - 86400e3)); return `${p.year}-${p.month}-${p.day}` === TODAY;
-  }).length;
+  const dayOf = (iso) => { const d = new Date(iso); if (isNaN(d)) return null; const p = cairo(d); return `${p.year}-${p.month}-${p.day}`; };
+  const yp = cairo(new Date(now.getTime() - 86400e3));
+  const YESTERDAY = `${yp.year}-${yp.month}-${yp.day}`;
+  const todayCount = idx.filter((a) => dayOf(a.date) === TODAY).length;
+  const yest = idx.filter((a) => dayOf(a.date) === YESTERDAY).length;
   const ok = age != null && age < 12;
   return {
-    key: 'site', ok, newest, age_hours: age, today: todayCount, yesterday: yest, total: idx.length,
+    key: 'site', ok, newest, age_hours: age, today: todayCount, yesterday: yest, target_per_day: 8, total: idx.length,
     newest_url: newest ? (idx.filter((a) => a.date === newest)[0] || {}).techdose_link || null : null,
     reason: ok ? null : `no article published in the last 12h (newest is ${age}h old)`,
     repair: ok ? null : 'generate.yml is dispatched by the td-bot worker every 40 minutes; nothing to do here',

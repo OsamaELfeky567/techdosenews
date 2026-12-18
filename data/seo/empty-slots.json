@@ -1,5 +1,99 @@
 [
   {
+    "at": "2026-12-18T10:33:53.397Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 254,
+    "tried": 148,
+    "rejected": [
+      {
+        "title": "مايكروسوفت تحذر من خلل في تحديث ويندوز 11 قد يتطلب إعادة تثبيته",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (570w)"
+      },
+      {
+        "title": "تسريب: أربعة فلاتر سينمائية جديدة لتصوير الفيديو في تحديث One UI 9.5",
+        "source": "التقنية بلا حدود",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "GTA 6 Exploit Lets You Permanently Register a Tank, Or Any Other Restricted Vehicle of You",
+        "source": "IGN",
+        "reason": "structure 1 empty <li>; 1 empty <h2>"
+      },
+      {
+        "title": "NTT DATA تعيّن بورجاك سويدان قائداً للذكاء الاصطناعي في الشرق الأوسط وأفريقيا",
+        "source": "TECHx Arabic",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Motorola Razr Flex 27 to be powered by an upcoming 'advanced' Snapdragon chip",
+        "source": "GSMArena",
+        "reason": "thin, expansion budget spent (299w)"
+      },
+      {
+        "title": "فتح الحجز المسبق لهاتف HONOR X90 Pro Max في الصين بمزايا رائدة",
+        "source": "عرب هاردوير",
+        "reason": "thin, expansion budget spent (352w)"
+      },
+      {
+        "title": "Core42 Signature Private Cloud تستهدف استضافة أعباء العمل السرية والحساسة",
+        "source": "TECHx Arabic",
+        "reason": "thin, expansion budget spent (296w)"
+      },
+      {
+        "title": "كوريا الجنوبية تعتزم مضاعفة عقوبات الاختراقات السيبرانية مع تصاعد الهجمات",
+        "source": "TECHx Arabic",
+        "reason": "thin, expansion budget spent (319w)"
+      },
+      {
+        "title": "مراجعة لوحة المفاتيح Steel series APEX Pro TKL Gen 3",
+        "source": "عرب هاردوير",
+        "reason": "thin, expansion budget spent (278w)"
+      },
+      {
+        "title": "Rockstar Teams Up With Sideshow for GTA 6 Collectibles, RSVP List Now Open",
+        "source": "IGN",
+        "reason": "thin, expansion budget spent (315w)"
+      },
+      {
+        "title": "Motorola Razr Flex 27 tipped to feature an unannounced Snapdragon 8 Gen 5 &#8216;Advanced&",
+        "source": "Android Authority",
+        "reason": "thin, expansion budget spent (308w)"
+      },
+      {
+        "title": "Witcher 4 Dev &#8220;In Awe&#8221; Of GTA 6, Won&#8217;t Try To Replicate It",
+        "source": "GameSpot",
+        "reason": "thin, expansion budget spent (381w)"
+      },
+      {
+        "title": "CES 2027: شاشة LG UltraGear evo GX9 بسطوع 1700 شمعة ومساعد ذكي",
+        "source": "عرب هاردوير",
+        "reason": "thin, expansion budget spent (311w)"
+      },
+      {
+        "title": "OnePlus تطلق هاتفي Turbo 7 و Turbo 7 Pro | تبريد بمروحة وبطارية ضخمة!",
+        "source": "عرب هاردوير",
+        "reason": "thin, expansion budget spent (319w)"
+      },
+      {
+        "title": "The Rock Would Love To Be In A GTA Movie, But Will It Ever Happen?",
+        "source": "GameSpot",
+        "reason": "thin, expansion budget spent (335w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (570w)",
+      "layer rejected: missing",
+      "no editorial layer for التقنية بلا حدود - not publishing without one",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more informat",
+      "structure: 1 empty <li>; 1 empty <h2>",
+      "layer rejected: missing"
+    ]
+  },
+  {
     "at": "2026-12-18T09:15:12.008Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

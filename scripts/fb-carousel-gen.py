@@ -29,9 +29,15 @@ https://td-arabi.com/carousel/fb-<date>/meta.json - never post by hand.
 
 Every fact must be checkable against a named source; no store names, no politics, religion,
 gambling or medicine, and no other site's logo or watermark in the images.
+
+RTL safety: every Latin run in the config text is auto-wrapped in <span class="ltr">
+(dir=ltr, unicode-bidi:isolate) so Arabic text cannot reorder it. Never glue a lone
+Arabic conjunction straight onto a Latin name ("وPixel 7"): it renders as a floating
+و between two Latin words and reads wrong. Attach the conjunction to an Arabic word
+instead ("وهواتف Pixel 7"). Render and look at every slide before committing.
 Needs headless google-chrome and the Cairo font (loaded from Google Fonts at render time).
 """
-import argparse, json, pathlib, subprocess, html
+import argparse, json, pathlib, subprocess, html, re
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--config', required=True)
@@ -44,6 +50,30 @@ DARK = '#0b1530'
 LIGHT = '#f5f7fa'
 FOOT = 'TD بالعربي&nbsp; | &nbsp;تابعنا للمزيد'
 esc = html.escape
+
+LATRUN = re.compile(r"[A-Za-z][A-Za-z0-9\.\+\-&'’]*(?:[ ][A-Za-z0-9][A-Za-z0-9\.\+\-&'’]*)*")
+
+
+def iso(s):
+    """Isolate every Latin run so RTL text cannot reorder it.
+
+    A run inside an existing <span class="ltr"> is left alone. Latin names in an
+    Arabic line ('وPixel 7', 'Galaxy 7g Pixel') otherwise flip order at render time.
+    """
+    if not s:
+        return s
+    out, ltr = [], 0
+    for part in re.split(r'(<[^>]+>)', s):
+        if part.startswith('<') and part.endswith('>'):
+            if re.match(r'<span[^>]*class="ltr"', part):
+                ltr += 1
+            elif part == '</span>' and ltr:
+                ltr -= 1
+            out.append(part)
+        else:
+            out.append(part if ltr else LATRUN.sub(lambda m: f'<span class="ltr">{m.group(0)}</span>', part))
+    return ''.join(out)
+
 
 
 def page(n, body, bg, cls=''):
@@ -121,26 +151,26 @@ def evidence(ev):
         return ''
     k = ev.get('kind')
     if k == 'chips':
-        inner = ''.join(f'<div class="chip"><b>{i["v"]}</b><span>{i["k"]}</span>{("<i>" + i["u"] + "</i>") if i.get("u") else ""}</div>' for i in ev['items'])
+        inner = ''.join(f'<div class="chip"><b>{iso(i["v"])}</b><span>{iso(i["k"])}</span>{("<i>" + iso(i["u"]) + "</i>") if i.get("u") else ""}</div>' for i in ev['items'])
         body = f'<div class="chips">{inner}</div>'
     elif k == 'specs':
-        body = ''.join(f'<div class="row"><span class="k">{r[0]}</span><span class="v">{r[1]}</span></div>' for r in ev['rows'])
+        body = ''.join(f'<div class="row"><span class="k">{iso(r[0])}</span><span class="v">{iso(r[1])}</span></div>' for r in ev['rows'])
     elif k == 'bars':
         mx = ev.get('max') or max(i['value'] for i in ev['items'])
         body = ''.join(
-            f'<div class="bar"><div class="bl"><span>{i["label"]}</span><span>{i["value"]} {i.get("unit","")}</span></div>'
+            f'<div class="bar"><div class="bl"><span>{iso(i["label"])}</span><span>{i["value"]} {i.get("unit","")}</span></div>'
             f'<div class="bt"><div class="bf" style="width:{max(6, round(i["value"]/mx*100))}%"></div></div></div>'
             for i in ev['items'])
     elif k == 'timeline':
         body = '<div class="tl">' + ''.join(
-            f'<div class="it"><div class="d">{i["date"]}</div><div class="l">{i["label"]}</div></div>' for i in ev['items']) + '</div>'
+            f'<div class="it"><div class="d">{iso(i["date"])}</div><div class="l">{iso(i["label"])}</div></div>' for i in ev['items']) + '</div>'
     elif k == 'prices':
         body = '<div class="price">' + ''.join(
-            f'<div class="pc"><div class="pv">{i["value"]}</div><div class="pu">{ev.get("unit","")}</div>'
-            f'<div class="pl">{i["label"]}</div></div>' for i in ev['items']) + '</div>'
+            f'<div class="pc"><div class="pv">{iso(i["value"])}</div><div class="pu">{ev.get("unit","")}</div>'
+            f'<div class="pl">{iso(i["label"])}</div></div>' for i in ev['items']) + '</div>'
     else:
         body = ''
-    foot = f'<div class="evfoot">{ev["foot"]}</div>' if ev.get('foot') else ''
+    foot = f'<div class="evfoot">{iso(ev["foot"])}</div>' if ev.get('foot') else ''
     return f'<div class="ev">{body}{foot}</div>'
 
 
@@ -148,19 +178,19 @@ slides = {}
 cov = cfg['cover']
 slides['01-cover.png'] = page(1, f"""
 <div class="pill">{cfg['category']}</div>
-<h1>{cov['title']}</h1>
-<div class="sub">{cov['sub']}</div>
+<h1>{iso(cov['title'])}</h1>
+<div class="sub">{iso(cov['sub'])}</div>
 <div class="swipe">اسحب ←</div>
-<div class="src">{cov.get('source','')}</div>""", DARK)
+<div class="src">{iso(cov.get('source',''))}</div>""", DARK)
 
 n = 2
 for p in cfg['points']:
     stat = ''
     if p.get('stat'):
         stat = f'<div class="stat"><b>{p["stat"]}</b><span>{p.get("unit","")}</span></div>'
-    note = f'<div class="note">{p["note"]}</div>' if p.get('note') else ''
+    note = f'<div class="note">{iso(p["note"])}</div>' if p.get('note') else ''
     slides[f'{n:02d}-point-{n-1}.png'] = page(n, f"""
-<h1>{p["title"]}</h1>
+<h1>{iso(p["title"])}</h1>
 {stat}
 {evidence(p.get('evidence'))}
 {note}""", LIGHT, 'light')
@@ -168,8 +198,8 @@ for p in cfg['points']:
 
 cl = cfg['close']
 slides[f'{n:02d}-close.png'] = page(n, f"""
-<div class="close"><h1>{cl['line']}</h1></div>
-<div class="cta">{cl.get('cta','')}</div>
+<div class="close"><h1>{iso(cl['line'])}</h1></div>
+<div class="cta">{iso(cl.get('cta',''))}</div>
 <div class="site">td-arabi.com</div>""", DARK)
 
 for name, doc in slides.items():

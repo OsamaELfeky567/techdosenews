@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /reports/
+Disallow: /docs/
+Disallow: /admin/
+Disallow: /server/
+Disallow: /scripts/
+Disallow: /node_modules/
+Disallow: /admin_config.json
+Disallow: /data/execution_history.json
 
 Sitemap: https://td-arabi.com/sitemap.xml

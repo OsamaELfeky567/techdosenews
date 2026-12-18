@@ -6,7 +6,7 @@
 // that owns that slot). Whatever cannot be repaired is written down with the reason.
 //
 // Output: data/health/latest.json (machine + human readable) and one appended row in
-// docs/HEALTH-LOG.md. Both are committed by .github/workflows/health-check.yml, so the record
+// data/health/HEALTH-LOG.md. Both are committed by .github/workflows/health-check.yml, so the record
 // is readable at https://td-arabi.com/data/health/latest.json and in the repo.
 //
 // Read-only sources: data/articles/index.json, data/videos.json, the td-bot worker's public
@@ -27,7 +27,7 @@ const YT_STICKMAN = 'UCOvbtKmi6YOa1bHOCdXRIIA';
 const YT_TD = 'UCCwdA7MxZ_O1vhlrem2j6zA';
 const OUT_DIR = 'data/health';
 const OUT_FILE = path.join(OUT_DIR, 'latest.json');
-const LOG_FILE = 'docs/HEALTH-LOG.md';
+const LOG_FILE = 'data/health/HEALTH-LOG.md';
 const HOUR = 3600e3;
 
 const now = new Date();

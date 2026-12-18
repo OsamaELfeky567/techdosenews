@@ -19,6 +19,8 @@
 <meta name="apple-mobile-web-app-title" content="TD بالعربي">
 <script src="/js/pwa.js?v=9a91495c" defer></script>
 <link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://td-bot.td-arabi.workers.dev" crossorigin>
+<link rel="dns-prefetch" href="https://td-bot.td-arabi.workers.dev">
 <link rel="stylesheet" href="/fonts/cairo.css">
 <link rel="stylesheet" href="/style.css?v=fb98906e">
 <link rel="alternate" type="application/rss+xml" title="TD بالعربي - RSS Feed" href="https://td-arabi.com/rss.xml">
@@ -123,7 +125,14 @@
 </select></div>
 <div class="ai-chips" id="aiChips"><button class="ai-chip" aria-pressed="true" data-p="">الكل (٥٤)</button><button class="ai-chip" aria-pressed="false" data-p="openai">أوبن إيه آي (١٠)</button><button class="ai-chip" aria-pressed="false" data-p="google">جوجل (٦)</button><button class="ai-chip" aria-pressed="false" data-p="anthropic">أنثروبيك (٦)</button><button class="ai-chip" aria-pressed="false" data-p="meta">ميتا (٥)</button><button class="ai-chip" aria-pressed="false" data-p="qwen">علي بابا (كوين) (٥)</button><button class="ai-chip" aria-pressed="false" data-p="mistralai">ميسترال (٣)</button><button class="ai-chip" aria-pressed="false" data-p="z-ai">زد إيه آي (٣)</button><button class="ai-chip" aria-pressed="false" data-p="xiaomi">شاومي (٣)</button><button class="ai-chip" aria-pressed="false" data-p="deepseek">ديب سيك (٢)</button><button class="ai-chip" aria-pressed="false" data-p="minimax">مينيماكس (٢)</button><button class="ai-chip" aria-pressed="false" data-p="tencent">تينسنت (٢)</button><button class="ai-chip" aria-pressed="false" data-p="x-ai">إكس إيه آي (٢)</button><button class="ai-chip" aria-pressed="false" data-p="amazon">أمازون (١)</button><button class="ai-chip" aria-pressed="false" data-p="moonshotai">مونشوت (كيمي) (١)</button><button class="ai-chip" aria-pressed="false" data-p="nvidia">إنفيديا (١)</button><button class="ai-chip" aria-pressed="false" data-p="cohere">كوهير (١)</button><button class="ai-chip" aria-pressed="false" data-p="bytedance-seed">بايت دانس (١)</button></div>
 <p id="aiCount" style="font-weight:700;color:#475569">٥٤ نموذج</p>
-<div class="ai-w"><table class="ai-t ai-idx" id="aiTable"><thead><tr><th>النموذج</th><th>الشركة</th><th>الإصدار</th><th>السياق</th><th>الدخل</th><th>الخروج</th><th>الذكاء</th></tr></thead><tbody><tr class="ai-row" data-p="mistralai" data-q="mistral 5 flash ميسترال mistralai/mistral-5-flash" data-created="2026-12-17" data-in="0.084" data-out="0.24" data-ctx="1048576" data-aa="40">
+<div class="ai-w"><table class="ai-t ai-idx" id="aiTable"><thead><tr><th>النموذج</th><th>الشركة</th><th>الإصدار</th><th>السياق</th><th>الدخل</th><th>الخروج</th><th>الذكاء</th></tr></thead><tbody><tr class="ai-row" data-p="google" data-q="gemini helium جوجل google/gemini-helium" data-created="2026-12-18" data-in="1.5" data-out="7.5" data-ctx="1048576" data-aa="-1">
+<td data-label="النموذج"><a href="/ai/models/gemini-helium/"><b>Gemini Helium</b></a></td>
+<td data-label="الشركة">جوجل</td>
+<td data-label="الإصدار">١٨ ديسمبر ٢٠٢٦</td>
+<td data-label="السياق">١.٠٥ مليون توكن</td>
+<td data-label="الدخل">١٫٥ $</td>
+<td data-label="الخروج">٧٫٥ $</td>
+<td data-label="الذكاء">—</td></tr><tr class="ai-row" data-p="mistralai" data-q="mistral 5 flash ميسترال mistralai/mistral-5-flash" data-created="2026-12-17" data-in="0.084" data-out="0.24" data-ctx="1048576" data-aa="40">
 <td data-label="النموذج"><a href="/ai/models/mistral-5-flash/"><b>Mistral 5 Flash</b></a></td>
 <td data-label="الشركة">ميسترال</td>
 <td data-label="الإصدار">١٧ ديسمبر ٢٠٢٦</td>
@@ -137,13 +146,13 @@
 <td data-label="السياق">١.٠٥ مليون توكن</td>
 <td data-label="الدخل">٠٫٠٤٢ $</td>
 <td data-label="الخروج">٠٫١٢ $</td>
-<td data-label="الذكاء">٣٦</td></tr><tr class="ai-row" data-p="deepseek" data-q="deepseek v4.1 flash 1214 ديب سيك deepseek/deepseek-v4.1-flash-1214" data-created="2026-12-14" data-in="0.034" data-out="0.46" data-ctx="1048576" data-aa="41">
+<td data-label="الذكاء">٣٦</td></tr><tr class="ai-row" data-p="deepseek" data-q="deepseek v4.1 flash 1214 ديب سيك deepseek/deepseek-v4.1-flash-1214" data-created="2026-12-14" data-in="0.034" data-out="0.6" data-ctx="1048576" data-aa="41">
 <td data-label="النموذج"><a href="/ai/models/deepseek-v4-1-flash/"><b>DeepSeek V4.1 Flash 1214</b></a></td>
 <td data-label="الشركة">ديب سيك</td>
 <td data-label="الإصدار">١٤ ديسمبر ٢٠٢٦</td>
 <td data-label="السياق">١.٠٥ مليون توكن</td>
 <td data-label="الدخل">٠٫٠٣٤ $</td>
-<td data-label="الخروج">٠٫٤٦ $</td>
+<td data-label="الخروج">٠٫٦ $</td>
 <td data-label="الذكاء">٤١</td></tr><tr class="ai-row" data-p="openai" data-q="gpt-6.3 astra أوبن إيه آي openai/gpt-6.3-astra" data-created="2026-12-11" data-in="8" data-out="40" data-ctx="1050000" data-aa="64">
 <td data-label="النموذج"><a href="/ai/models/gpt-6-3-astra/"><b>GPT-6.3 Astra</b></a></td>
 <td data-label="الشركة">أوبن إيه آي</td>
@@ -151,14 +160,7 @@
 <td data-label="السياق">١.٠٥ مليون توكن</td>
 <td data-label="الدخل">٨ $</td>
 <td data-label="الخروج">٤٠ $</td>
-<td data-label="الذكاء">٦٤</td></tr><tr class="ai-row" data-p="google" data-q="nano banana 3 جوجل google/gemini-nano-banana-3" data-created="2026-12-08" data-in="1.5" data-out="7.5" data-ctx="131072" data-aa="-1">
-<td data-label="النموذج"><a href="/ai/models/gemini-nano-banana-3/"><b>Nano Banana 3</b></a></td>
-<td data-label="الشركة">جوجل</td>
-<td data-label="الإصدار">٨ ديسمبر ٢٠٢٦</td>
-<td data-label="السياق">١٣١ ألف توكن</td>
-<td data-label="الدخل">١٫٥ $</td>
-<td data-label="الخروج">٧٫٥ $</td>
-<td data-label="الذكاء">—</td></tr><tr class="ai-row" data-p="meta" data-q="muse ember 1.1 ميتا meta/muse-ember-1.1" data-created="2026-12-08" data-in="0.07" data-out="0.35" data-ctx="1048576" data-aa="41">
+<td data-label="الذكاء">٦٤</td></tr><tr class="ai-row" data-p="meta" data-q="muse ember 1.1 ميتا meta/muse-ember-1.1" data-created="2026-12-08" data-in="0.07" data-out="0.35" data-ctx="1048576" data-aa="41">
 <td data-label="النموذج"><a href="/ai/models/muse-ember-1-1/"><b>Muse Ember 1.1</b></a></td>
 <td data-label="الشركة">ميتا</td>
 <td data-label="الإصدار">٨ ديسمبر ٢٠٢٦</td>
@@ -284,13 +286,13 @@
 <td data-label="السياق">١.٠٥ مليون توكن</td>
 <td data-label="الدخل">٠٫٢٠٧ $</td>
 <td data-label="الخروج">٨٫١ $</td>
-<td data-label="الذكاء">٤٧</td></tr><tr class="ai-row" data-p="minimax" data-q="minimax m3.1 flash مينيماكس minimax/minimax-m3.1-flash" data-created="2026-10-19" data-in="0.15" data-out="0.6" data-ctx="1048576" data-aa="29">
+<td data-label="الذكاء">٤٧</td></tr><tr class="ai-row" data-p="minimax" data-q="minimax m3.1 flash مينيماكس minimax/minimax-m3.1-flash" data-created="2026-10-19" data-in="0.075" data-out="0.3" data-ctx="1048576" data-aa="29">
 <td data-label="النموذج"><a href="/ai/models/minimax-m3-1-flash/"><b>MiniMax M3.1 Flash</b></a></td>
 <td data-label="الشركة">مينيماكس</td>
 <td data-label="الإصدار">١٩ أكتوبر ٢٠٢٦</td>
 <td data-label="السياق">١.٠٥ مليون توكن</td>
-<td data-label="الدخل">٠٫١٥ $</td>
-<td data-label="الخروج">٠٫٦ $</td>
+<td data-label="الدخل">٠٫٠٧٥ $</td>
+<td data-label="الخروج">٠٫٣ $</td>
 <td data-label="الذكاء">٢٩</td></tr><tr class="ai-row" data-p="meta" data-q="muse spark open ميتا meta/muse-spark-open" data-created="2026-10-15" data-in="1.25" data-out="4.25" data-ctx="1048576" data-aa="25">
 <td data-label="النموذج"><a href="/ai/models/muse-spark-open/"><b>Muse Spark Open</b></a></td>
 <td data-label="الشركة">ميتا</td>
@@ -466,13 +468,13 @@
 <td data-label="السياق">٢٦٢ ألف توكن</td>
 <td data-label="الدخل">٠٫٥ $</td>
 <td data-label="الخروج">٢٫٥ $</td>
-<td data-label="الذكاء">—</td></tr><tr class="ai-row" data-p="deepseek" data-q="deepseek v4 pro 0813 ديب سيك deepseek/deepseek-v4-pro-0813" data-created="2026-08-12" data-in="1.32" data-out="3.96" data-ctx="1048576" data-aa="23">
+<td data-label="الذكاء">—</td></tr><tr class="ai-row" data-p="deepseek" data-q="deepseek v4 pro 0813 ديب سيك deepseek/deepseek-v4-pro-0813" data-created="2026-08-12" data-in="0.66" data-out="1.98" data-ctx="1048576" data-aa="23">
 <td data-label="النموذج"><a href="/ai/models/deepseek-v4-pro/"><b>DeepSeek V4 Pro 0813</b></a></td>
 <td data-label="الشركة">ديب سيك</td>
 <td data-label="الإصدار">١٢ أغسطس ٢٠٢٦</td>
 <td data-label="السياق">١.٠٥ مليون توكن</td>
-<td data-label="الدخل">١٫٣٢ $</td>
-<td data-label="الخروج">٣٫٩٦ $</td>
+<td data-label="الدخل">٠٫٦٦ $</td>
+<td data-label="الخروج">١٫٩٨ $</td>
 <td data-label="الذكاء">٢٣</td></tr><tr class="ai-row" data-p="x-ai" data-q="grok 4.6 إكس إيه آي x-ai/grok-4.6" data-created="2026-08-12" data-in="2" data-out="6" data-ctx="500000" data-aa="31">
 <td data-label="النموذج"><a href="/ai/models/grok-4-6/"><b>Grok 4.6</b></a></td>
 <td data-label="الشركة">إكس إيه آي</td>

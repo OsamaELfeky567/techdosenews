@@ -1140,7 +1140,16 @@ function entityHistoryProblem(c) {
       a.body = fc.cleaned;
       q = check(a, cats);
       log('  after number check:', q.words, 'words, quality', q.score);
-      if (q.words < MIN_WORDS) { res.errors.push('thin after dropping unverified numbers (' + q.words + 'w)'); log('  skipping candidate: unverified numbers left it thin'); reject(c, 'thin after unverified numbers dropped (' + q.words + 'w)'); continue; }
+      if (q.words < MIN_WORDS) {
+        // 18 Dec 2026: dropping an unverified sentence can take a finished 690w body back under the floor.
+        // Grow it again (the floor and the number rule both stay), then re-run the same number check once.
+        log('  thin after the number check (' + q.words + 'w) - one more expansion pass');
+        rounds += await expandInPlace(c, a, res.errors, 'post-number');
+        q = check(a, cats);
+        try { const fc2 = bodyFactCheck(a.body, c); if (fc2.dropped && fc2.dropped.length) { a.body = fc2.cleaned; q = check(a, cats); log('  second number check dropped ' + fc2.dropped.length + ' sentence(s), words ' + q.words); } } catch (e) { log('  second number check failed:', e.message); }
+        if (q.words < MIN_WORDS) { res.errors.push('thin after dropping unverified numbers (' + q.words + 'w)'); log('  skipping candidate: unverified numbers left it thin'); reject(c, 'thin after unverified numbers dropped (' + q.words + 'w)'); continue; }
+        log('  recovered after the number check: ' + q.words + ' words');
+      }
     }
     if (fc.dropped.length) log('  numbers not in two sources:', fc.dropped.join(' | '), '| sources used:', fc.sources);
     // structure quality control: a body that would render blank bullets, an empty heading or a

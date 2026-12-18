@@ -1728,14 +1728,24 @@ async function handleFbStats(env, url, req) {
     if (!d) return null;
     return (d.values || []).reduce((a, v) => a + (+v.value || 0), 0);
   };
-  const ins = await (await fetch(`${igG}${P}/insights?metric=page_impressions_unique,page_post_engagements,page_follows&period=day&since=${since}&until=${until}&access_token=${T}`)).json().catch(() => ({}));
-  const feed = await (await fetch(`${igG}${P}/posts?fields=id,created_time,insights.metric(post_impressions_unique,post_reactions_by_type_total)&limit=25&since=${since}&access_token=${T}`)).json().catch(() => ({}));
+  // Metric names differ by API version and by how much history the page has, so try the modern set and
+  // then the older names before reporting a null.
+  let ins = await (await fetch(`${igG}${P}/insights?metric=page_impressions_unique,page_post_engagements,page_follows&period=day&since=${since}&until=${until}&access_token=${T}`)).json().catch(() => ({}));
+  if (!(ins.data || []).length) ins = await (await fetch(`${igG}${P}/insights?metric=page_impressions,page_engaged_users,page_fan_adds&period=day&since=${since}&until=${until}&access_token=${T}`)).json().catch(() => ({}));
+  const feed = await (await fetch(`${igG}${P}/posts?fields=id,created_time,shares,comments.summary(true),reactions.summary(true),insights.metric(post_impressions_unique)&limit=25&since=${since}&access_token=${T}`)).json().catch(() => ({}));
   const posts = (feed.data || []).map((p) => {
     const ins2 = (p.insights && p.insights.data) || [];
     const pick = (n) => { const d = ins2.find((x) => x.name === n); return d ? (+d.values?.[0]?.value || 0) : null; };
     const rx = ins2.find((x) => x.name === "post_reactions_by_type_total");
     const reactions = rx && rx.values && rx.values[0] && rx.values[0].value ? Object.values(rx.values[0].value).reduce((a, b) => a + (+b || 0), 0) : null;
-    return { post_id: p.id, created_time: p.created_time, reach: pick("post_impressions_unique"), reactions, comments: null, shares: null };
+    return {
+      post_id: p.id,
+      created_time: p.created_time,
+      reach: pick("post_impressions_unique"),
+      reactions: reactions !== null ? reactions : (p.reactions && p.reactions.summary ? p.reactions.summary.total_count : null),
+      comments: p.comments && p.comments.summary ? p.comments.summary.total_count : null,
+      shares: p.shares ? p.shares.count : null,
+    };
   });
   const out = {
     ok: true,

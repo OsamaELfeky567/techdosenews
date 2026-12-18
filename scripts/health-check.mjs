@@ -53,10 +53,11 @@ async function checkSite() {
   const yp = cairo(new Date(now.getTime() - 86400e3));
   const YESTERDAY = `${yp.year}-${yp.month}-${yp.day}`;
   const todayCount = idx.filter((a) => dayOf(a.date) === TODAY).length;
+  const last24 = idx.filter((a) => { const t = Date.parse(a.date); return !isNaN(t) && now - t < 86400e3; }).length;
   const yest = idx.filter((a) => dayOf(a.date) === YESTERDAY).length;
   const ok = age != null && age < 12;
   return {
-    key: 'site', ok, newest, age_hours: age, today: todayCount, yesterday: yest, target_per_day: 8, total: idx.length,
+    key: 'site', ok, newest, age_hours: age, today: todayCount, yesterday: yest, last_24h: last24, target_per_day: '3-4', total: idx.length,
     newest_url: newest ? (idx.filter((a) => a.date === newest)[0] || {}).techdose_link || null : null,
     reason: ok ? null : `no article published in the last 12h (newest is ${age}h old)`,
     repair: ok ? null : 'generate.yml is dispatched by the td-bot worker every 40 minutes; nothing to do here',
@@ -211,6 +212,40 @@ async function checkStickman() {
   }
 }
 
+// ---- 8b. volume: 3-4 quality articles a day is the owner's target for AdSense ----
+// Owner via main, 18 Dec 2026: 1-3 a day is the chosen direction (quality over quantity) and the slot
+// gate that produces it stays. What must not happen is quietly sliding under 3. This says so out loud,
+// with the number of publish runs in the same window so a thin day can be read against its cause.
+async function checkVolume(site) {
+  const target = 3;
+  const n = site.last_24h || 0;
+  const ok = n >= target;
+  let runs = null;
+  try {
+    const token = process.env.GITHUB_TOKEN;
+    const since = now.getTime() - 86400e3;
+    let total = 0, failed = 0, empty = 0;
+    for (const wf of ['generate.yml', 'trend-desk.yml']) {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${wf}/runs?per_page=60`, {
+        headers: { authorization: 'Bearer ' + token, accept: 'application/vnd.github+json', 'user-agent': 'td-arabi-health' },
+      });
+      const j = await r.json().catch(() => ({}));
+      for (const run of (j.workflow_runs || [])) {
+        if (Date.parse(run.created_at) < since) continue;
+        total++;
+        if (run.conclusion === 'failure') failed++;
+      }
+    }
+    runs = { total, failed };
+  } catch (e) { runs = { error: e.message }; }
+  return {
+    key: 'volume', ok, last_24h: n, target: '3-4', runs_24h: runs,
+    reason: ok ? null : `only ${n} article(s) in the last 24h against the 3-4 target`
+      + (runs && !runs.error ? ` (${runs.total} publish runs in that window, ${runs.failed} failed)` : ''),
+    repair: ok ? null : 'read the publish runs for the cause: Gemini 503/429, no candidate past the quality gates, or the slot gate',
+  };
+}
+
 // ---- 9. the worker itself: everything above depends on it ----
 // td-bot is the only scheduler left (GitHub's cron is dead in this repo), so a dead worker means
 // nothing publishes anywhere and no alert would say so. /health answers, /stats carries the time
@@ -257,6 +292,7 @@ results.push(await checkX());
 results.push(await checkYoutubeTd());
 results.push(checkTikTok());
 results.push(await checkStickman());
+results.push(await checkVolume(site));
 results.push(await checkWorker());
 
 const broken = results.filter((r) => r.ok === false);

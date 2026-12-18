@@ -1,5 +1,99 @@
 [
   {
+    "at": "2026-12-18T09:15:12.008Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 256,
+    "tried": 46,
+    "rejected": [
+      {
+        "title": "تسريب: أربعة فلاتر سينمائية جديدة لتصوير الفيديو في تحديث One UI 9.5",
+        "source": "التقنية بلا حدود",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Core42 Signature Private Cloud تستهدف استضافة أعباء العمل السرية والحساسة",
+        "source": "TECHx Arabic",
+        "reason": "structure 1 empty <li>"
+      },
+      {
+        "title": "كوريا الجنوبية تعتزم مضاعفة عقوبات الاختراقات السيبرانية مع تصاعد الهجمات",
+        "source": "TECHx Arabic",
+        "reason": "no named entity"
+      },
+      {
+        "title": "مراجعة لوحة المفاتيح Steel series APEX Pro TKL Gen 3",
+        "source": "عرب هاردوير",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "كيف تستخدم ميزة \"ميوز\" الجديدة من \"ميتا\" لإنشاء الصور والفيديو؟",
+        "source": "Google Trends",
+        "reason": "no named entity"
+      },
+      {
+        "title": "Rockstar Teams Up With Sideshow for GTA 6 Collectibles, RSVP List Now Open",
+        "source": "IGN",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Witcher 4 Dev &#8220;In Awe&#8221; Of GTA 6, Won&#8217;t Try To Replicate It",
+        "source": "GameSpot",
+        "reason": "thin before expansion (222w)"
+      },
+      {
+        "title": "CES 2027: شاشة LG UltraGear evo GX9 بسطوع 1700 شمعة ومساعد ذكي",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (621w)"
+      },
+      {
+        "title": "OnePlus تطلق هاتفي Turbo 7 و Turbo 7 Pro | تبريد بمروحة وبطارية ضخمة!",
+        "source": "عرب هاردوير",
+        "reason": "thin before expansion (219w)"
+      },
+      {
+        "title": "The Rock Would Love To Be In A GTA Movie, But Will It Ever Happen?",
+        "source": "GameSpot",
+        "reason": "thin before expansion (191w)"
+      },
+      {
+        "title": "GTA 6 And Zelda Basically Carried The US Gaming Industry Through November",
+        "source": "GameSpot",
+        "reason": "thin, expansion budget spent (446w)"
+      },
+      {
+        "title": "لأول مرة منذ 2013… شحنات الهواتف الذكية تهبط دون المليار جهاز في 2027",
+        "source": "التقنية بلا حدود",
+        "reason": "no named entity"
+      },
+      {
+        "title": "بولت تصل إلى الدار البيضاء وسط صراع بين سيارات الأجرة وخدمات النقل عبر التطبيقات",
+        "source": "Google Trends",
+        "reason": "no named entity"
+      },
+      {
+        "title": "The first 10 GTA 6 mods we want when it comes to PC",
+        "source": "PC Gamer",
+        "reason": "thin before expansion (203w)"
+      },
+      {
+        "title": "China&#8217;s GTA 6 Ban Expands After Taiwan Flag Controversy",
+        "source": "GameSpot",
+        "reason": "thin before expansion (223w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "layer rejected: missing",
+      "no editorial layer for التقنية بلا حدود - not publishing without one",
+      "structure: 1 empty <li>",
+      "candidate rejected: no named entity",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "no editorial layer for عرب هاردوير - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-18T08:59:32.087Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

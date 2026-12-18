@@ -347,14 +347,16 @@ async function pushSend(env, title, url) {
     const v = await env.SUBS.get(k.name);
     if (v) { try { subs.push({ key: k.name, ...JSON.parse(v) }); } catch (e) {} }
   }
-  let sent = 0, gone = 0, failed = 0;
+  let sent = 0, gone = 0, failed = 0; const fails = [];
   for (const s of subs) {
     const r = await pushOne(env, s);
     if (r.ok) sent++;
     else if (r.gone) gone++;
-    else failed++;
+    else { failed++; fails.push({ status: r.status || 0, error: String(r.error || r.body || '').slice(0, 120), aud: (() => { try { return new URL(s.endpoint).origin; } catch (e) { return ''; } })() }); }
   }
-  return { ok: true, sent, gone, failed, total: subs.length };
+  // The reason a device did not get the push, kept for the last send only (owner asks for it, 18 Dec 2026).
+  try { await env.SUBS.put('push:lastsend', JSON.stringify({ at: new Date().toISOString(), title: String(title || '').slice(0, 120), sent, gone, failed, total: subs.length, fails }), { expirationTtl: 60 * 60 * 24 * 14 }); } catch (e) {}
+  return { ok: true, sent, gone, failed, total: subs.length, fails };
 }
 function timingSafeEqualStr(a, b) {
   const x = String(a), y = String(b);
@@ -2027,6 +2029,7 @@ export default {
     if (req.method === "GET" && url.pathname === "/push/latest") { const v = await env.SUBS.get("push:latest"); return jsonCors(req, v ? JSON.parse(v) : { title: "", url: env.SITE }); }
     if (req.method === "GET" && url.pathname === "/push/key") return jsonCors(req, { key: env.PUSH_PUBLIC || null });
     if (req.method === "GET" && url.pathname === "/push/count") return jsonCors(req, { count: +(await env.SUBS.get("push:count") || 0) });
+    if (req.method === "GET" && url.pathname === "/push/lastsend") { const v = await env.SUBS.get("push:lastsend"); return jsonCors(req, v ? JSON.parse(v) : { note: "no send recorded yet" }); }
     if (req.method === "POST" && url.pathname === "/pushtest") return handlePushTest(env, req);
     if (req.method === "POST" && url.pathname === "/pushnotify") return handlePushNotify(env, req);
     if (req.method === "GET" && url.pathname === "/videolast") { const o = {}; for (const k of Object.keys(MEDIA)) o[k] = JSON.parse((await env.SUBS.get("vid-last:" + k)) || "null"); return json(o); }

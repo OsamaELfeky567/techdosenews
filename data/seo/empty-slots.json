@@ -1,5 +1,24 @@
 [
   {
+    "at": "2026-12-18T06:29:12.879Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 1,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A37 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "layer rejected: too short (38w)",
+      "no editorial layer for رصد أسعار td-arabi - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-18T05:47:58.626Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

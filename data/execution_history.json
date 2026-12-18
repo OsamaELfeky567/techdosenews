@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-18T06:29:12.879Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "layer rejected: too short (38w)",
+      "no editorial layer for رصد أسعار td-arabi - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-18T05:47:58.626Z",
     "status": "no_article_passed",
     "title": "",
@@ -702,18 +713,5 @@
       "thin after dropping unverified numbers (528w)"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-16T08:57:13.726Z",
-    "status": "published",
-    "title": "تقرير حديث يكشف عن ثغرات أمنية في الذكاء الاصطناعي الوكيل",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (366w)",
-      "thin after dropping unverified numbers (649w)",
-      "structure: 2 empty <li>"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-18T06:29:12.879Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "رصد أسعار td-arabi"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "layer rejected: too short (38w)",
+      "no editorial layer for رصد أسعار td-arabi - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-18T05:47:58.626Z",
     "status": "no_article_passed",
     "words_tried": [],

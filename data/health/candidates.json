@@ -1,0 +1,36 @@
+{
+ "days": {
+  "2026-12-18": {
+   "runs": 1,
+   "rejected": [
+    {
+     "at": "2026-12-18T06:29:47.001Z",
+     "reason": "no editorial layer"
+    }
+   ],
+   "counts": {
+    "no editorial layer": 1
+   },
+   "ai_failures": {},
+   "question_only": [
+    {
+     "at": "2026-12-18T06:29:47.001Z",
+     "kept": 3,
+     "dropped": 271,
+     "total": 274
+    }
+   ],
+   "statuses": {
+    "no_article_passed": 1
+   },
+   "last": {
+    "at": "2026-12-18T06:29:47.001Z",
+    "status": "no_article_passed",
+    "candidates": 1,
+    "tried": 1,
+    "rejected": 1
+   }
+  }
+ },
+ "updated": "2026-12-18T06:29:47.001Z"
+}

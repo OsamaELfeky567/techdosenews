@@ -2065,6 +2065,13 @@ export default {
     if (req.method === "GET" && url.pathname === "/push/key") return jsonCors(req, { key: env.PUSH_PUBLIC || null });
     if (req.method === "GET" && url.pathname === "/push/count") return jsonCors(req, { count: await pushSubCount(env) });
     if (req.method === "GET" && url.pathname === "/push/lastsend") { const v = await env.SUBS.get("push:lastsend"); return jsonCors(req, v ? JSON.parse(v) : { note: "no send recorded yet" }); }
+    if (req.method === "GET" && url.pathname === "/beat") {
+      let last = null; try { last = JSON.parse((await env.SUBS.get("beat:last")) || "null"); } catch (e) {}
+      const by = {};
+      for (const c of ["*/14 * * * *", "32 5,11,17 * * *", "30 14,15 * * *", "7,37 * * * *"]) by[c] = (await env.SUBS.get("beat:" + c)) || null;
+      const ageMin = last ? Math.round((Date.now() - new Date(last.at).getTime()) / 60000) : null;
+      return jsonCors(req, { last, age_minutes: ageMin, by_cron: by, now: new Date().toISOString() });
+    }
     if (req.method === "GET" && url.pathname === "/push/log") {
       let log = [];
       try { log = JSON.parse((await env.SUBS.get("push:log")) || "[]"); } catch (e) { log = []; }
@@ -2109,6 +2116,12 @@ export default {
   },
   async scheduled(event, env, ctx) {
     const cron = (event && event.cron) || "";
+    // Heartbeat on EVERY scheduled invocation, before any branch (owner via main, 18 Dec 2026):
+    // /stats.updated only moves when a stats collection runs, so it never proved the cron fired.
+    // This writes the cron name and the time whatever the outcome, so a silent schedule is visible.
+    const beatAt = new Date().toISOString();
+    ctx.waitUntil(env.SUBS.put("beat:last", JSON.stringify({ cron, at: beatAt })).catch(() => {}));
+    if (cron) ctx.waitUntil(env.SUBS.put("beat:" + cron, beatAt).catch(() => {}));
     // 3.2 (18 Dec 2026): the probe has its own cron invocation and returns here, before any
     // publishing code runs. A failing beat cannot reach publishing. Rollback: `wrangler rollback`.
     if (cron === "7,37 * * * *") {

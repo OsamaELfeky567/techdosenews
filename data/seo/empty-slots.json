@@ -1,5 +1,44 @@
 [
   {
+    "at": "2026-12-18T15:43:06.244Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 22,
+    "tried": 13,
+    "rejected": [
+      {
+        "title": "\"هونر\" تكشف عن هاتف Power 3 بفلاشين وتصميم يشبه مصابيح السيارات",
+        "source": "Google Trends",
+        "reason": "thin before expansion (214w)"
+      },
+      {
+        "title": "GTA 5 Saw Sales Surge During GTA 6 Launch Month",
+        "source": "GameSpot",
+        "reason": "thin body 286w"
+      },
+      {
+        "title": "GTA 6: Gallivanter Baller ST-D vehicle location",
+        "source": "VGC",
+        "reason": "thin body 286w"
+      },
+      {
+        "title": "Epic's Tim Sweeney claims AI building a GTA 6-tier game is only a matter of time",
+        "source": "Google Trends",
+        "reason": "thin after unverified numbers dropped (560w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "thin before expansion 214w < 227",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
+      "thin body 286w < 650",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail"
+    ]
+  },
+  {
     "at": "2026-12-18T15:15:12.997Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

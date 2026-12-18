@@ -246,6 +246,25 @@ async function checkVolume(site) {
   };
 }
 
+// ---- 8c. what the pipeline refused today (data/health/candidates.json) ----
+// Written by scripts/record-candidates.mjs from each publish run's log. It is the answer to "is
+// QUESTION_ONLY costing us stories?" - kept vs dropped, and the reasons the quality gates gave.
+async function candidatesSummary() {
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/health/candidates.json?t=${Date.now()}`);
+    if (!r.ok) return null;
+    const j = await r.json();
+    const yp = cairo(new Date(now.getTime() - 86400e3));
+    const yKey = `${yp.year}-${yp.month}-${yp.day}`;
+    const d = (j.days && (j.days[TODAY] || j.days[yKey])) || null;
+    if (!d) return null;
+    const q = (d.question_only || []).reduce((a, x) => ({ kept: a.kept + x.kept, dropped: a.dropped + x.dropped }), { kept: 0, dropped: 0 });
+    const top = Object.entries(d.counts || {}).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `${k} x${v}`);
+    const ai = Object.entries(d.ai_failures || {}).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k} x${v}`);
+    return { day: d === (j.days && j.days[TODAY]) ? TODAY : yKey, runs: d.runs || 0, question_only: q, top_rejections: top, ai_failures: ai, statuses: d.statuses || {} };
+  } catch (e) { return { error: e.message }; }
+}
+
 // ---- 9. the worker itself: everything above depends on it ----
 // td-bot is the only scheduler left (GitHub's cron is dead in this repo), so a dead worker means
 // nothing publishes anywhere and no alert would say so. /health answers, /stats carries the time
@@ -301,6 +320,7 @@ const repaired = results.filter((r) => r.repair && r.repair.ok === true);
 const overall = broken.length === 0 ? 'ok' : (site.ok ? 'degraded' : 'broken');
 
 const alerts = broken.map((r) => `${r.key}: ${r.reason}` + (r.repair && r.repair.ok ? ' (repaired)' : ''));
+const candidates = await candidatesSummary();
 const report = {
   date: TODAY,
   checked_at: now.toISOString(),
@@ -310,6 +330,7 @@ const report = {
     + (broken.length ? `, ${broken.length} down` : '') + (unmeasured.length ? `, ${unmeasured.length} not measurable` : ''),
   repaired: repaired.map((r) => r.key),
   alerts,
+  candidates,
   platforms: Object.fromEntries(results.map((r) => [r.key, r])),
 };
 

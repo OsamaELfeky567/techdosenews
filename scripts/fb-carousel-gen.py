@@ -51,7 +51,15 @@ LIGHT = '#f5f7fa'
 FOOT = 'TD بالعربي&nbsp; | &nbsp;تابعنا للمزيد'
 esc = html.escape
 
-LATRUN = re.compile(r"[A-Za-z][A-Za-z0-9\.\+\-&'’]*(?:[ ][A-Za-z0-9][A-Za-z0-9\.\+\-&'’]*)*")
+LATRUN = re.compile(r"[A-Za-z0-9][A-Za-z0-9\.\+\-&'’]*(?:[ ][A-Za-z0-9][A-Za-z0-9\.\+\-&'’]*)*")
+HASLAT = re.compile(r"[A-Za-z]")
+
+
+def _iso_run(m):
+    """Wrap a run only when it carries a Latin letter: bare numbers stay plain."""
+    t = m.group(0)
+    return f'<span class="ltr">{t}</span>' if HASLAT.search(t) else t
+
 
 
 def iso(s):
@@ -71,7 +79,7 @@ def iso(s):
                 ltr -= 1
             out.append(part)
         else:
-            out.append(part if ltr else LATRUN.sub(lambda m: f'<span class="ltr">{m.group(0)}</span>', part))
+            out.append(part if ltr else LATRUN.sub(_iso_run, part))
     return ''.join(out)
 
 

@@ -994,7 +994,7 @@ async function main() {
   uniq.sort(tryOrder);
   log('try order:', uniq.slice(0, 5).map((c, i) => (i + 1) + ') ' + (c.bsRank ? 'best-seller #' + c.bsRank + ' ' : '') + Math.round(c.score) + ' ' + c.title.slice(0, 50)).join(' | '));
   // Leave room for narration and the site build: stop opening new candidates after this long.
-  const RUN_BUDGET_MS = +(E.RUN_BUDGET_MIN || 30) * 60000;
+  const RUN_BUDGET_MS = +(E.RUN_BUDGET_MIN || 22) * 60000;   // stays under the job's 30-minute timeout: a killed job never commits, so the run must end on its own
   const runStart = Date.now();
   // Owner rule (11 Dec): a failed candidate never leaves the slot empty - move to the next one in the same
   // run and keep going until something publishes or the list is spent. Every rejection is recorded with its

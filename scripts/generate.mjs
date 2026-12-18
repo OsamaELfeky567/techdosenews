@@ -469,7 +469,12 @@ ${body}
 - بدون حشو ولا تكرار ولا جمل إنشائية، وبدون فقرة تذكر اسم المصدر (المقال يذكر المصدر في فقرته الأخيرة).
 - وسوم HTML المسموحة فقط: <p> و <h2> و <ul><li> و <strong>. بدون <h1> وبدون روابط وبدون صور.
 - ممنوع أي كلمة عامية مصرية أو خليجية.
-الرد JSON فقط بهذا الشكل: {"addition":"<h2>عنوان فرعي</h2><p>..</p><p>..</p>"}`;
+${LAYER_MODE === 'separate' ? '' : `${groundingBlock(c)}
+واكتب معها في نفس الرد:
+- analysis: طبقة تحريرية من 3 إلى 5 جمل (45 إلى 110 كلمة): معلومة واحدة ملموسة من البيانات الموثقة أعلاه بنفس رقمها حرفيا، ثم رأي واضح للموقع. ابدأ بالمعلومة مباشرة، وممنوع أي رقم أو تاريخ غير موجود في المصدر أو في البيانات الموثقة.
+- analysis_facts: مصدر تلك المعلومة كما ورد في البيانات الموثقة (name وurl وvalue وas_of).
+`}
+الرد JSON فقط بهذا الشكل: {"addition":"<h2>عنوان فرعي</h2><p>..</p><p>..</p>"${LAYER_MODE === 'separate' ? '' : ',"analysis":"...","analysis_facts":[{"name":"...","url":"https://...","value":"...","as_of":"YYYY-MM-DD"}]'}}`;
   const tries = [];
   if (GEMINI_KEYS.length) for (const m of GEMINI_MODELS) tries.push(['gemini:' + m, () => callGemini(m, SYSTEM, user)]);
   if (GROQ_KEYS.length) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
@@ -481,6 +486,10 @@ ${body}
       if (wordsOf(add) >= 40) {
         const dw = dialectHit(add);
         if (dw) { log('  addition has dialect ("' + dw + '") via', name, '- asking again'); continue; }
+        if (LAYER_MODE !== 'separate' && out && typeof out.analysis === 'string' && out.analysis.trim()) {
+          c._layer = { text: out.analysis.replace(/\s+/g, ' ').trim(), facts: Array.isArray(out.analysis_facts) ? out.analysis_facts : [] };
+          log('  layer came back with the addition via', name);
+        }
         log('  added paragraphs via', name); return add;
       }
       log('  addition too short via', name, wordsOf(add) + 'w');
@@ -1067,7 +1076,12 @@ function entityKey(c) {
   const m = t.match(/[A-Za-z][A-Za-z0-9.+-]{2,}/);
   if (c.primary_company) return String(c.primary_company).toLowerCase();
   if (m) return m[0].toLowerCase();
-  return String((c.tags || [])[0] || '').trim().toLowerCase();
+  const tag = String((c.tags || [])[0] || '').trim();
+  if (tag) return tag.toLowerCase();
+  // no Latin name and no tag yet (tags are written by the model later): use the first significant word
+  const stop = new Set(['هذه', 'هذا', 'بعد', 'قبل', 'حول', 'خلال', 'ضد', 'بين', 'على', 'إلى', 'من', 'في', 'عن', 'كيف', 'لماذا', 'أفضل', 'جديد', 'جديدة']);
+  const w = String(c.title || '').split(/\s+/).find((x) => x.length > 4 && !stop.has(x));
+  return w ? w.toLowerCase() : '';
 }
 function entityHistoryProblem(c) {
   const title = String(c.title || '');
@@ -1219,8 +1233,8 @@ function entityHistoryProblem(c) {
     { const sm = summaryProblem(a.excerpt, a.tags); if (sm) { res.errors.push('summary rejected: ' + sm); log('  summary rejected:', sm); reject(c, 'summary ' + sm); continue; } }
     // The editorial layer is the publish gate (owner 18 Dec 2026): one added fact with its source plus the
     // site's view, written for this article. No layer, no article - a missing article beats a templated block.
-    let analysis = String(a.analysis || '').replace(/\s+/g, ' ').trim();
-    let analysisFacts = Array.isArray(a.analysis_facts) ? a.analysis_facts : [];
+    let analysis = String((c._layer && c._layer.text) || a.analysis || '').replace(/\s+/g, ' ').trim();
+    let analysisFacts = (c._layer && c._layer.facts && c._layer.facts.length) ? c._layer.facts : (Array.isArray(a.analysis_facts) ? a.analysis_facts : []);
     const layerOpts = () => ({ sourceText: [c.fullText, c.title].filter(Boolean).join(' '), articleLink: c.link, others: index.slice(0, 80).map(x => x.analysis).filter(Boolean) });
     { const lp = layerProblem({ text: analysis, facts: analysisFacts }, layerOpts()); if (lp) { res.errors.push('layer rejected: ' + lp); log('  layer rejected:', lp); analysis = ''; analysisFacts = []; } }
     // A/B (18 Dec 2026): with AB_LAYER=1 the same candidate gets both treatments - the separate layer call
@@ -1241,8 +1255,11 @@ function entityHistoryProblem(c) {
       log('  A/B layer:', JSON.stringify({ separate: res.layer_ab.separate.reason || 'ok', merged: res.layer_ab.merged.reason || 'ok', calls: res.layer_ab.calls }));
     }
     if (!analysis) {
+      // finishCall is the merged repair path: it only earns its call when the body still needs words. A layer
+      // that came back with the expansion call and failed is repaired by the plain layer call below, never by
+      // two attempts in a row.
       const need = Math.max(0, MIN_WORDS - q.words);
-      const fin = LAYER_MODE === 'separate' ? null : await finishCall(c, a.body, need, q.words, res.errors);
+      const fin = (LAYER_MODE !== 'separate' && need > 0) ? await finishCall(c, a.body, need, q.words, res.errors) : null;
       if (fin && fin.addition && need > 0) {
         // the merged call also grew the body: append, then re-run the same checks the expansion path runs
         const grown = cleanBody(cleanBody(sanitize(String(a.body) + fin.addition)));

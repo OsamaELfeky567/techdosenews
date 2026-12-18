@@ -84,7 +84,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}   # optional second key: used as soon as the first answers 503/429
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          QUESTION_ONLY: '0'   # 18 Dec 2026: the 17 Dec quota emergency switch is off - measured test on main's order (see data/health). Put it back to '1' if Gemini starts answering 429.
+          QUESTION_ONLY: '1'   # 17 Dec 2026 quota emergency: question-shaped candidates only. 18 Dec: turned off for one measured cycle (run 637, force=1) - it ran 22 minutes and published nothing, so the switch is back until the quota is visibly healthy.
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: node scripts/generate.mjs

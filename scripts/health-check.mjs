@@ -333,6 +333,29 @@ results.push(checkTikTok());
 results.push(await checkStickman());
 results.push(await checkVolume(site));
 results.push(await checkPageRead(site));
+
+// ---- AI budget (owner via main, 18 Dec 2026) ----
+// The day's AI calls are a pool shared by every run. This is the number the owner asked for in the daily
+// report: how much of the pool is spent, and how many runs stood down waiting for it instead of failing.
+{
+  let b = {};
+  try { b = JSON.parse(fs.readFileSync('data/ai-budget.json', 'utf8')); } catch (e) { b = {}; }
+  const budget = +(b.budget || 300);
+  const calls = +(b.calls || 0);
+  const deferred = +(b.deferred_runs || 0);
+  const today = new Date(Date.now() + 120 * 60000).toISOString().slice(0, 10);
+  const fresh = b.day === today;
+  results.push({
+    key: 'ai_budget',
+    ok: fresh ? calls < budget : true,
+    measured: fresh,
+    calls: fresh ? calls : 0,
+    budget,
+    deferred_runs: fresh ? deferred : 0,
+    reason: fresh ? (calls + '/' + budget + ' AI calls used today, ' + deferred + ' run(s) deferred for quota') : 'no budget record for today yet',
+    repair: null,
+  });
+}
 results.push(await checkWorker());
 
 const broken = results.filter((r) => r.ok === false);

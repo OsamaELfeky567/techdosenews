@@ -31,7 +31,10 @@ const PRIVACY = arg('privacy', 'private');
 const LEDGER = arg('ledger', 'data/youtube-posted.json');
 const PUBLISH = arg('publish', '');
 const VERIFY = arg('verify', '');
-const CATEGORY = arg('category', '28');           // 28 = Science & Technology
+const CATEGORY = arg('category', '28');
+// 18 Dec 2026 (main): the evening roundup must go live at 21:30 Cairo to the second, not whenever the
+// runner got there. Upload private with publishAt and let YouTube do the scheduling.
+const PUBLISH_AT = arg('publish-at', '');           // 28 = Science & Technology
 
 const { YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN } = process.env;
 
@@ -103,12 +106,14 @@ async function main() {
     const item = (cj.items || [])[0];
     if (!chk.ok || !item) die('verify read failed: ' + JSON.stringify(cj).slice(0, 300));
     const got = item.status && item.status.privacyStatus;
-    if (got !== 'public') die('video ' + VERIFY + ' is ' + got + ', not public');
+    const at = item.status && item.status.publishAt;
+    const scheduled = got === 'private' && !!at;
+    if (got !== 'public' && !scheduled) die('video ' + VERIFY + ' is ' + got + (at ? ' (publishAt ' + at + ')' : '') + ', not public and not scheduled');
     const led = readLedger();
     const key = KEY || (Object.keys(led).find(k => led[k] && led[k].video_id === VERIFY)) || VERIFY;
-    led[key] = { ...(led[key] || {}), video_id: VERIFY, privacy: got, verified_at: new Date().toISOString() };
+    led[key] = { ...(led[key] || {}), video_id: VERIFY, privacy: got, publish_at: at || null, verified_at: new Date().toISOString() };
     writeLedger(led);
-    console.log(JSON.stringify({ verified: true, privacy: got, video_id: VERIFY, ledger_key: key }));
+    console.log(JSON.stringify({ verified: true, privacy: got, scheduled, publish_at: at || null, video_id: VERIFY, ledger_key: key }));
     return;
   }
 
@@ -129,7 +134,7 @@ async function main() {
     headers: { ...auth, 'content-type': 'application/json', 'x-upload-content-type': 'video/mp4', 'x-upload-content-length': String(size) },
     body: JSON.stringify({
       snippet: { title, description, tags, categoryId: CATEGORY, defaultLanguage: 'ar', defaultAudioLanguage: 'ar' },
-      status: { privacyStatus: PRIVACY, selfDeclaredMadeForKids: false, embeddable: true },
+      status: { privacyStatus: PRIVACY, ...(PUBLISH_AT ? { publishAt: PUBLISH_AT } : {}), selfDeclaredMadeForKids: false, embeddable: true },
     }),
   });
   if (!init.ok) die('upload init failed: ' + (await init.text()).slice(0, 400));

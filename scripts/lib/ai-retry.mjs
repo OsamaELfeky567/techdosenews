@@ -7,6 +7,9 @@
 
 export const TRANSIENT_STATUS = new Set([429, 500, 502, 503, 504]);
 
+// How long a model that answered 429/503 stays out before it is tried again.
+export const COOLDOWN_MS = +(process.env.AI_COOLDOWN_SEC || 75) * 1000;
+
 export function createRetryState({ sleep, log = () => {}, waits = [2000, 6000], budgetMs = 90000 } = {}) {
   const state = {
     spentMs: 0,
@@ -29,8 +32,14 @@ export function createRetryState({ sleep, log = () => {}, waits = [2000, 6000], 
           }
         }
       }
+      // 18 Dec 2026: a cooldown, not a death sentence. This used to ban the model for the whole run, so one
+      // rate-limit burst from every provider ended the run as ai_failed with 35 candidates untouched. Now the
+      // model steps aside for a while and is tried again on a later candidate, which is what a 429 actually is:
+      // temporary. COOLDOWN_MS keeps it out of the next couple of candidates and lets it back in after that.
       state.cooling.add(name);
-      log('  ' + name + ' gave up for this run');
+      const t = setTimeout(() => state.cooling.delete(name), COOLDOWN_MS);
+      if (t && typeof t.unref === 'function') t.unref();
+      log('  ' + name + ' cooling down for ' + Math.round(COOLDOWN_MS / 1000) + 's');
       throw last;
     },
   };

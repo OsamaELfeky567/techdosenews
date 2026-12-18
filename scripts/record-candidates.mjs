@@ -71,6 +71,12 @@ d.quality_rejection = { tried, rejected: rej, share: tried ? Math.round((rej / t
 if (sm) {
   try {
     const s = JSON.parse(sm[1]);
+    // Owner via main, 18 Dec 2026: a run that stopped because every provider was out of quota is waiting,
+    // not broken. Record it as deferred so no report calls it an outage.
+    const quotaOnly = s.status === 'ai_failed' && Object.keys(d.ai_failures).length > 0 &&
+      Object.keys(d.ai_failures).every((k) => /429|503|quota|exceed|high demand|other/.test(k)) &&
+      !Object.keys(d.ai_failures).some((k) => /HTTP 4(0[0-8]|1[0-9])|empty|parse/i.test(k));
+    if (quotaOnly) { s.status = 'deferred_quota'; thisRun.status = 'deferred_quota'; }
     d.statuses[s.status || 'unknown'] = (d.statuses[s.status || 'unknown'] || 0) + 1;
     d.last = { at: now.toISOString(), status: s.status || null, candidates: s.candidates ?? null, tried: s.tried ?? null, rejected: s.rejected ?? null };
   } catch (e) { /* the summary is a nicety */ }

@@ -220,14 +220,21 @@ async function main() {
     record('P7', 'نبضة الوركر (/beat)', false,
       `لا نبضة مسجّلة بعد (last=null) · الكرونات: ${Object.keys(beatObj.by_cron || {}).join(' · ')} — لو عدّى ١٦ دقيقة على النشر تبقى الجدولة ميتة`);
   } else {
-    const ageMin = Math.round((Date.now() - new Date(beatObj.last).getTime()) / 60000);
-    const dead = ageMin > 16;
+    // الشكل: {"last":{"cron":"*/14 * * * *","at":"..."},"age_minutes":1,"by_cron":{...}}
+    const lastAt = typeof beatObj.last === 'object' ? beatObj.last.at : beatObj.last;
+    const lastCron = typeof beatObj.last === 'object' ? beatObj.last.cron : '';
+    const ageMin = Number.isFinite(beatObj.age_minutes) ? beatObj.age_minutes
+      : Math.round((Date.now() - new Date(lastAt).getTime()) / 60000);
     const perCron = Object.entries(beatObj.by_cron || {})
       .map(([c, t]) => `${c}: ${t ? Math.round((Date.now() - new Date(t).getTime()) / 60000) + 'د' : '—'}`).join(' · ');
-    record('P7', 'نبضة الوركر (/beat)', !dead,
-      `آخر scheduled نُفِّذ عمره ${ageMin} دقيقة (الحد 16 = 14 كرون + 2 سماح)${dead ? ' · **الجدولة ميتة**' : ''} · لكل كرون: ${perCron}`);
+    if (!Number.isFinite(ageMin)) {
+      record('P7', 'نبضة الوركر (/beat)', false, `النبضة موجودة لكن عمرها غير قابل للحساب (last=${JSON.stringify(beatObj.last)}) — الحالة غير معروفة`);
+    } else {
+      const dead = ageMin > 16;
+      record('P7', 'نبضة الوركر (/beat)', !dead,
+        `آخر scheduled نُفِّذ عمره ${ageMin} دقيقة${lastCron ? ` (${lastCron})` : ''} · الحد 16 = 14 كرون + 2 سماح${dead ? ' · **الجدولة ميتة**' : ''} · لكل كرون: ${perCron}`);
+    }
   }
-
   // 8) الفحص نفسه: هل أنا شغال؟ لو الفحص ما اشتغلش، مفيش حد هيعرف إنه ما اشتغلش.
   // بنقرأ تشغيلات هذا الـworkflow من GitHub ونقيس الفجوة بين آخر تشغيل ودلوقتي.
   try {

@@ -46,13 +46,37 @@ const live = await waitLive();
 if (!live) console.log('WARNING: page not live after wait; skipping Telegram/IndexNow so no dead link is shared');
 
 if (live && process.env.TG_PER_ARTICLE === '1') {
-  // Per-article Telegram posting is OFF by default (main, 5 Dec): the channel now gets one daily digest
-  // via /tgdigest (see .github/workflows/tg-digest.yml). Set TG_PER_ARTICLE=1 to restore per-article posts.
-  // Telegram channel post goes through the worker (bot token lives only there; it posts to our channel only, once per URL)
+  // Telegram channel post goes through the worker first (it holds the bot token, posts to our channel
+  // only, and keeps one post per URL). If the worker cannot reach the page - 18 Dec 2026: td-arabi.com
+  // started answering 403 to it - fall back to posting straight from the article data the pipeline
+  // already has, which needs no page fetch at all and no Cloudflare change. That path needs
+  // TELEGRAM_BOT_TOKEN in the repo secrets; without it the failure is logged, never silent.
+  let posted = false;
   try {
     const res = await fetch('https://td-bot.td-arabi.workers.dev/tgpost', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: p.url }) });
-    console.log('telegram:', res.status, (await res.text()).slice(0, 200));
-  } catch (e) { console.log('telegram error', e.message); }
+    const j = await res.json().catch(() => ({}));
+    posted = !!j.ok;
+    console.log('telegram (worker):', res.status, JSON.stringify(j).slice(0, 200));
+  } catch (e) { console.log('telegram worker error', e.message); }
+
+  if (!posted && E.TELEGRAM_BOT_TOKEN && p.title) {
+    const chat = E.TELEGRAM_CHANNEL_ID || '@TDArabi_News';
+    const text = `<b>${esc(p.title)}</b>\n\n${esc(String(p.telegram_summary || '').slice(0, 220))}\n\n🔗 ${p.url}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: https://td-arabi.com`;
+    const img = p.image && !/og-image\.png$/.test(p.image) ? p.image : '';
+    const send = async (method, payload) => {
+      const r = await fetch(`https://api.telegram.org/bot${E.TELEGRAM_BOT_TOKEN}/${method}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const b = await r.json().catch(() => ({}));
+      console.log('telegram (direct ' + method + '):', r.status, b.ok ? 'ok' : JSON.stringify(b).slice(0, 160));
+      return !!b.ok;
+    };
+    try {
+      posted = img ? await send('sendPhoto', { chat_id: chat, photo: img, caption: text, parse_mode: 'HTML', disable_notification: true }) : false;
+      if (!posted) posted = await send('sendMessage', { chat_id: chat, text, parse_mode: 'HTML', disable_notification: true });
+      if (!posted) posted = await send('sendMessage', { chat_id: chat, text: String(text).replace(/<[^>]*>/g, ''), disable_notification: true });
+    } catch (e) { console.log('telegram direct error', e.message); }
+  } else if (!posted) {
+    console.log('telegram: worker could not post and TELEGRAM_BOT_TOKEN is not set - the article reached no channel');
+  }
 }
 
 if (live) {

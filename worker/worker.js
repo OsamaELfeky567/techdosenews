@@ -283,7 +283,9 @@ async function handleFbPost(env, req) {
   const logT = async (entry) => { const k = "fbtest-log"; const a = JSON.parse((await env.SUBS.get(k)) || "[]"); a.push({ ...entry, day: dayKey.slice(6), at: new Date().toISOString() }); await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 }); };
   const done = async (id) => { await env.SUBS.put(key, id, { expirationTtl: 60 * 60 * 24 * 90 }); await env.SUBS.put(dayKey, String(dayCount + 1), { expirationTtl: 172800 }); await env.SUBS.put(tKey, String(tCount + 1), { expirationTtl: 172800 }); await env.SUBS.put("fblast", String(Date.now()), { expirationTtl: 172800 }); };
   if (wantPhoto) {
-    const message = [sTitle, desc && cutSentence(desc, 220), saves, "الرابط في أول تعليق 👇"].filter(Boolean).join("\n\n");
+    // Owner via main, 18 Dec 2026: no og:description in the caption - it is the same template on every
+    // price article, so every such post read alike. Title + site line + the saving line only.
+    const message = [sTitle, "td-arabi.com", saves, "الرابط في أول تعليق 👇"].filter(Boolean).join("\n\n");
     const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: img, message, access_token: env.FB_PAGE_TOKEN });
     if (f.id) {
       const postId = f.post_id || f.id;
@@ -295,7 +297,7 @@ async function handleFbPost(env, req) {
     // photo failed (image not fetchable): fall through to a normal link post, the slot is not counted as photo
   }
   // keep the message short and link-free (Facebook limits reach of posts with extra external links)
-  const message = [sTitle, "td-arabi.com", desc && cutSentence(desc, 220), saves].filter(Boolean).join("\n\n");
+  const message = [sTitle, "td-arabi.com", saves].filter(Boolean).join("\n\n");
   // Owner decision 12 Dec 2026: the link goes in the FIRST COMMENT of every post, never in the body.
   // A link-free post keeps its reach and the comment still carries the tracked URL.
   const r = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, {
@@ -1118,7 +1120,9 @@ async function handleTgPost(env, req) {
   const html = page.html;
   const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const title = metaOf(html, "og:title"), desc = metaOf(html, "og:description"), img = metaOf(html, "og:image");
-  const text = `<b>${esc(title)}</b>\n\n${esc(desc.slice(0, 220))}\n\n🔗 ${link}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: ${env.SITE}`;
+  // Same rule on Telegram (owner via main, 18 Dec 2026): the og:description is a template shared by
+  // every price article, so the channel post carries the headline, the link and the site line only.
+  const text = `<b>${esc(title)}</b>\n\n🔗 ${link}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: ${env.SITE}`;
   let r = img && !/og-image\.png$/.test(img) ? await tg(env, "sendPhoto", { chat_id: env.CHANNEL, photo: img, caption: text, parse_mode: "HTML", disable_notification: true }) : null;
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_notification: true });
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_notification: true });

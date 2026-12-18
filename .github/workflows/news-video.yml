@@ -119,15 +119,24 @@ jobs:
           V=/tmp/vid/$D/$KIND
           F=$V/news.mp4
           if [ ! -f "$F" ]; then echo "no reel for $KIND - nothing to upload to YouTube"; exit 0; fi
-          jq '{title: (.title // ((.caption // "") | split("\n")[0])), description: (((.caption // "") + "\n\n🌐 https://td-arabi.com") | .[0:4900]), tags: ["TD بالعربي","موجز التقنية","أخبار التقنية"]}' "$V/meta.json" > /tmp/yt-meta.json
+          # 18 Dec 2026: "الرابط في البايو" is Instagram wording - on YouTube the link is in the description.
+          jq '{title: (.title // ((.caption // "") | split("\n")[0])), description: (((.caption // "") | gsub("الرابط في البايو"; "الرابط في الوصف")) + "\n\n🌐 https://td-arabi.com" | .[0:4900]), tags: ["TD بالعربي","موجز التقنية","أخبار التقنية"]}' "$V/meta.json" > /tmp/yt-meta.json
           if [ -f "$V/cover.jpg" ]; then cp "$V/cover.jpg" /tmp/yt-cover.jpg; jq '. + {thumbnail: "/tmp/yt-cover.jpg"}' /tmp/yt-meta.json > /tmp/yt-meta2.json && mv /tmp/yt-meta2.json /tmp/yt-meta.json; fi
-          node scripts/yt-upload.mjs --file "$F" --meta /tmp/yt-meta.json --key "$D-$KIND" --privacy public | tee /tmp/yt.out
+          # The evening roundup is scheduled, not published on the spot: the runner can be late (22:53 on
+          # 15 Dec, 21:49 on 16 Dec) and the slot is 21:30 Cairo. YouTube holds it and releases it at 21:30
+          # to the second. Every other slot keeps going out immediately.
+          if [ "$KIND" = "evening" ] || [ "$KIND" = "weekly" ]; then
+            AT=$(TZ=Africa/Cairo date -d "$D 21:30" +%Y-%m-%dT%H:%M:%S+02:00)
+            node scripts/yt-upload.mjs --file "$F" --meta /tmp/yt-meta.json --key "$D-$KIND" --privacy private --publish-at "$AT" | tee /tmp/yt.out
+          else
+            node scripts/yt-upload.mjs --file "$F" --meta /tmp/yt-meta.json --key "$D-$KIND" --privacy public | tee /tmp/yt.out
+          fi
           VID=$(jq -r '.video_id // empty' /tmp/yt.out)
           if [ -z "$VID" ]; then echo "::error::YouTube upload returned no video_id"; exit 1; fi
           node scripts/yt-upload.mjs --verify "$VID" --key "$D-$KIND" | tee /tmp/yt-ver.out
           grep -q '"verified":true' /tmp/yt-ver.out || { echo "::error::YouTube did not confirm the reel is public"; exit 1; }
           test -f data/youtube-posted.json || { echo "data/youtube-posted.json was not written"; exit 1; }
-          jq -e --arg k "$D-$KIND" '.[$k].video_id != null and .[$k].privacy == "public"' data/youtube-posted.json >/dev/null || { echo "ledger has no public entry for $D-$KIND"; exit 1; }
+          jq -e --arg k "$D-$KIND" '.[$k].video_id != null and (.[$k].privacy == "public" or (.[$k].privacy == "private" and .[$k].publish_at != null))' data/youtube-posted.json >/dev/null || { echo "ledger has no public or scheduled entry for $D-$KIND"; exit 1; }
           git config user.name "td-bot"; git config user.email "td-bot@td-arabi.com"
           git add data/youtube-posted.json
           git diff --cached --quiet || git commit -q -m "yt: $D $KIND [bot]"
@@ -140,4 +149,4 @@ jobs:
         run: |
           V=/tmp/vid/$D/$KIND
           if [ ! -f "$V/news.mp4" ]; then echo "no reel for $KIND - nothing expected on YouTube"; exit 0; fi
-          jq -e --arg k "$D-$KIND" '.[$k].video_id != null and .[$k].privacy == "public"' data/youtube-posted.json >/dev/null || { echo "reel exists but YouTube has no public entry for $D-$KIND"; exit 1; }
+          jq -e --arg k "$D-$KIND" '.[$k].video_id != null and (.[$k].privacy == "public" or (.[$k].privacy == "private" and .[$k].publish_at != null))' data/youtube-posted.json >/dev/null || { echo "reel exists but YouTube has no public or scheduled entry for $D-$KIND"; exit 1; }

@@ -24,7 +24,7 @@ const MIN_SCORE = +(E.MIN_SCORE || 60);
 // workflow that forgets MIN_WORDS can never quietly lower the gate (12 Dec).
 const MIN_WORDS = +(E.MIN_WORDS || 650);
 const EXPAND_CEILING = +(E.EXPAND_CEILING || 950);  // editorial ceiling for one article
-const EXPAND_ROUNDS = +(E.EXPAND_ROUNDS || 4);      // append-only expansion rounds per draft
+const EXPAND_ROUNDS = +(E.EXPAND_ROUNDS || 6);      // append-only expansion rounds per draft
 const MULTI_MIN_CHARS = +(E.MULTI_MIN_CHARS || 5000); // a source shorter than this is combined with related sources
 const TREND_DESK = E.TREND_DESK === '1';           // hourly Google Trends desk (owner request 1 Dec): separate cap, quiet hours
 const TREND_DESK_MAX = +(E.TREND_DESK_MAX || 12);
@@ -985,7 +985,7 @@ async function main() {
   uniq.sort(tryOrder);
   log('try order:', uniq.slice(0, 5).map((c, i) => (i + 1) + ') ' + (c.bsRank ? 'best-seller #' + c.bsRank + ' ' : '') + Math.round(c.score) + ' ' + c.title.slice(0, 50)).join(' | '));
   // Leave room for narration and the site build: stop opening new candidates after this long.
-  const RUN_BUDGET_MS = +(E.RUN_BUDGET_MIN || 22) * 60000;
+  const RUN_BUDGET_MS = +(E.RUN_BUDGET_MIN || 30) * 60000;
   const runStart = Date.now();
   // Owner rule (11 Dec): a failed candidate never leaves the slot empty - move to the next one in the same
   // run and keep going until something publishes or the list is spent. Every rejection is recorded with its
@@ -998,7 +998,7 @@ async function main() {
   //   1. a draft far below the floor is rejected BEFORE any expansion round;
   //   2. only the first EXPAND_MAX_CANDIDATES candidates in a run may be expanded at all.
   // The 650-word floor itself does not move.
-  const EXPAND_MIN_RATIO = +(E.EXPAND_MIN_RATIO || 0.5);        // under half the floor: not worth growing
+  const EXPAND_MIN_RATIO = +(E.EXPAND_MIN_RATIO || 0.35);       // 18 Dec 2026: drafts come back at 200-330w; the old half-floor rule rejected them before any expansion
   const EXPAND_MAX_CANDIDATES = +(E.EXPAND_MAX_CANDIDATES || 6);   // 18 Dec 2026: raised from 2 - the drafts now come back at 200-350w, so two expansion slots per run could never reach the floor
   let expandedCandidates = 0;
   log('providers: gemini keys=' + GEMINI_KEYS.length + ' models=' + GEMINI_MODELS.join(',') +

@@ -265,6 +265,26 @@ async function candidatesSummary() {
   } catch (e) { return { error: e.message }; }
 }
 
+// ---- 8d. can the pipeline read our own pages? ----
+// 18 Dec 2026: Cloudflare's Bot fight mode started answering 403 to the worker and to every script that
+// read an article page, which silently killed per-article posts on Telegram, Facebook and X for over an
+// hour. Nothing in the check noticed. This probe reads the newest article the same way the pipeline does.
+async function checkPageRead(site) {
+  const url = site && site.newest_url;
+  if (!url) return { key: 'page_read', ok: null, measured: false, reason: 'no article URL to probe' };
+  try {
+    const r = await fetch(url, { headers: { 'user-agent': 'td-arabi-health' } });
+    const ok = r.ok;
+    return {
+      key: 'page_read', ok, status: r.status, url,
+      reason: ok ? null : `the site answered ${r.status} to a plain request - every per-article post fails behind this`,
+      repair: ok ? null : 'check the zone: Bot fight mode / a WAF challenge on td-arabi.com',
+    };
+  } catch (e) {
+    return { key: 'page_read', ok: false, reason: 'page fetch failed: ' + e.message, repair: null };
+  }
+}
+
 // ---- 9. the worker itself: everything above depends on it ----
 // td-bot is the only scheduler left (GitHub's cron is dead in this repo), so a dead worker means
 // nothing publishes anywhere and no alert would say so. /health answers, /stats carries the time
@@ -312,6 +332,7 @@ results.push(await checkYoutubeTd());
 results.push(checkTikTok());
 results.push(await checkStickman());
 results.push(await checkVolume(site));
+results.push(await checkPageRead(site));
 results.push(await checkWorker());
 
 const broken = results.filter((r) => r.ok === false);

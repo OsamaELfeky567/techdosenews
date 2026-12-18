@@ -1203,5 +1203,35 @@
    "water": "غير مذكور على صفحة المنتج",
    "os": "Android مع One UI"
   }
+ },
+ {
+  "slug": "iphone-16",
+  "brand": "Apple",
+  "name_ar": "آيفون 16",
+  "name_en": "iPhone 16",
+  "launch": "2024",
+  "bs_key": "apple|iphone 16|",
+  "keywords": [
+   "iphone 16",
+   "آيفون 16",
+   "ايفون 16"
+  ],
+  "specs_source": "https://support.apple.com/en-us/121029",
+  "specs_source_name": "Apple (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-18",
+  "specs": {
+   "screen": "6.1 بوصة OLED (Super Retina XDR) من غير تردد عالي (60Hz)",
+   "chip": "A18",
+   "ram": "غير معلن رسميًا",
+   "storage": "128GB / 256GB / 512GB",
+   "camera": "كاميرتان: 48MP رئيسية (Fusion) + 12MP فائقة اتساع",
+   "front": "12MP",
+   "battery": "تشغيل فيديو حتى 22 ساعة (لا تعلن Apple السعة بالمللي أمبير)",
+   "charging": "شحن 50% في نحو 30 دقيقة (محول 20W أو أكثر)",
+   "weight": "170 جرام",
+   "thickness": "7.80 مم",
+   "water": "IP68",
+   "os": "iOS 26"
+  }
  }
 ]

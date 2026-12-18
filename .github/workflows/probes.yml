@@ -7,6 +7,10 @@
 name: Probes (shadow, read only)
 
 on:
+  # الجدولة مضافة هنا عمدًا: الفحص لازم يقول إنه هو نفسه ما اشتغلش. كرون GitHub best-effort،
+  # وفحص P8 يقيس الفجوة بين تشغيلين ويفشل لو زادت عن 45 دقيقة — فالتأخير يبان بدل ما يبقى صامتًا.
+  schedule:
+    - cron: '*/20 * * * *'
   push:
     branches: [main]
     paths:
@@ -36,4 +40,6 @@ jobs:
 
       - name: Run the probe (shadow, never fails the job)
         continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node ops/probes/probe.mjs

@@ -110,3 +110,16 @@ jobs:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
         run: |
           node scripts/notify.mjs
+
+      # The X ledger is written during Notify, which runs after the commit above, so it needs its own
+      # commit or it is thrown away with the runner (18 Dec 2026: data/social/x-last.json never landed).
+      - name: Commit the X ledger
+        if: env.DRY_RUN != 'true'
+        continue-on-error: true
+        run: |
+          git config user.name 'td-bot'
+          git config user.email 'td-bot@td-arabi.com'
+          git add data/social 2>/dev/null || exit 0
+          if git diff --staged --quiet; then echo "no X record to commit"; exit 0; fi
+          git commit -q -m "x: post recorded [bot]"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break || sleep 6; done

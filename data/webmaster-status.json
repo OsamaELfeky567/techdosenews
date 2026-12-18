@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T21:23:00+02:00",
+ "updated": "2026-12-18T21:53:55+02:00",
  "bing": {
   "status": "needs Microsoft login, no data",
   "note": "Bing Webmaster cannot be read without a Microsoft account. Osama has it as a manual item (main, 12 Dec 2026). No nightly re-check until a login exists; earlier readings are in git history."
@@ -15,15 +15,21 @@
   "pages_in_search_changes": {
    "added": 13,
    "removed": 0,
-   "as_of": "2026-12-14"
+   "as_of": "2026-12-18"
   },
   "reindex_sent_today": 0,
-  "unread_notifications": 56,
-  "note": "لا تغيير عن قراءة 16 ديسمبر: Summary موقوف من عند ياندكس، SQI مفيش بيانات، الصفحات في البحث 13 مضافة / 0 محذوفة (نافذة 2–14 ديسمبر)، 0 مشاكل و1 توصية (2 وصف مكرر)، 56 إشعار غير مقروء، آخر تحديث بحث 14 ديسمبر.",
-  "read_at": "2026-12-17 21:23 Cairo",
+  "unread_notifications": 55,
+  "note": "Summary لسه موقوف من عند ياندكس (رسالتهم: البيانات مش بتتحدث مؤقتا). SQI مفيش بيانات كافية. الصفحات في البحث: 13 مضافة و0 محذوفة، وآخر تحديث 18 ديسمبر 03:00 (أول تغيير إيجابي بعد تجمد من 14 ديسمبر). زحف 18 ديسمبر رجّع 200 لصفحات جديدة. 0 مشاكل، توصية واحدة (2 وصف مكرر). 55 إشعار غير مقروء.",
+  "read_at": "2026-12-18 21:53 Cairo",
   "crawl": {
-   "last_crawl_date": "2026-12-14",
-   "last_change": "/news/microsoft-admits-ai-moderation-xbox-ban-gta-6-dkq5tv/ N/A -> 200"
+   "last_crawl_date": "2026-12-18",
+   "last_change": "/news/android-18-beta-1-ai-features-and-security-h4imu8/ N/A -> 200"
+  },
+  "crawl_window": {
+   "from": "2026-11-23",
+   "to": "2026-12-18",
+   "http_2xx": 104,
+   "http_4xx": 0
   }
  }
 }

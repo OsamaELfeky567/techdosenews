@@ -1,7 +1,7 @@
 name: Daily platform health check
 
 # One question every morning at 07:00 Cairo (05:00 UTC): did every platform publish what it should?
-# The answer is written to data/health/latest.json and one row is appended to docs/HEALTH-LOG.md,
+# The answer is written to data/health/latest.json and one row is appended to data/health/HEALTH-LOG.md,
 # both committed to the repo, so the record survives and the owner can read it any time.
 #
 # Started by: the td-publish-keeper worker at 07:00 Cairo (GitHub's own cron is unreliable in this

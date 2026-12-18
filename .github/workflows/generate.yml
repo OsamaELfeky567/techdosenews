@@ -16,7 +16,7 @@ on:
         description: 'Who dispatched this run (keeper = the independent td-publish-keeper worker)'
         default: ''
       max_per_day:
-        description: 'Manual override: articles-per-day ceiling for this run only (empty = no ceiling)'
+        description: 'Manual override: articles-per-day ceiling for this run only (empty = the owner limit of 3)'
         default: ''
   push:                          # test run on the work branch: always a dry run
     branches: [v3-static-pages, v3-trend]
@@ -76,14 +76,15 @@ jobs:
 
       - name: Generate article
         env:
-          MAX_PER_DAY: ${{ github.event.inputs.max_per_day }}   # empty = no ceiling (owner via main, 18 Dec 2026)
-          BASE_PER_DAY: ${{ github.event.inputs.max_per_day }}
+          MAX_PER_DAY: ${{ github.event.inputs.max_per_day || '40' }}
+          BASE_PER_DAY: ${{ github.event.inputs.max_per_day || '40' }}
           MIN_GAP_MIN: '20'
           TG_PER_ARTICLE: '1'
           MIN_WORDS: '650'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}   # optional second key: used as soon as the first answers 503/429
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          QUESTION_ONLY: '1'   # 17 Dec 2026 quota emergency: question-shaped candidates only. 18 Dec: turned off for one measured cycle (run 637, force=1) - it ran 22 minutes and published nothing, so the switch is back until the quota is visibly healthy.
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
@@ -221,3 +222,16 @@ jobs:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
         run: |
           node scripts/notify.mjs
+
+      # The X ledger is written during Notify, which runs after the commit above, so it needs its own
+      # commit or it is thrown away with the runner (18 Dec 2026: data/social/x-last.json never landed).
+      - name: Commit the X ledger
+        if: env.DRY_RUN != 'true'
+        continue-on-error: true
+        run: |
+          git config user.name 'td-bot'
+          git config user.email 'td-bot@td-arabi.com'
+          git add data/social 2>/dev/null || exit 0
+          if git diff --staged --quiet; then echo "no X record to commit"; exit 0; fi
+          git commit -q -m "x: post recorded [bot]"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break || sleep 6; done

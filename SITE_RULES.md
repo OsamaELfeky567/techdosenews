@@ -11,7 +11,7 @@
 - Every article ends with a clear, polite source block: the outlet name, the original headline and a link with rel="nofollow noopener".
 - Every article carries an original `analysis` paragraph with an Egypt/Arab-reader angle: price only if the source states it, availability, quick comparison. Strictly no number, price or date that is not in the source, and no EGP conversion or invented local price. If the source has no price, the analysis carries no number.
 - Byline: one named editor (pen name "أحمد سمير"), author page at /author/ahmed-samir/. No anonymous "team" byline.
-- Volume: no daily cap (owner via main, 18 Dec 2026). The publish windows in data/slots.json are the rhythm: 04, 07, 09, 11, 13, 15, 17 UTC (06:17, 09:17, 11:17, 13:17, 15:17, 17:17, 19:17 Cairo), plus at most 1 Google Trends article. Any candidate that passes the quality gate publishes, whatever the count. Quality gate unchanged.
+- Volume: no daily cap (owner, 18 Dec 2026). The publish windows in data/slots.json are the rhythm: 04, 07, 09, 11, 13, 15, 17 UTC. Any candidate that passes the quality gate publishes, whatever the count. Quality gate unchanged.
 
 ## Trending topics
 - GTA 6 is a tracked topic (boost, bypasses the tech filter). Gaming is a standing category ("ألعاب") with GameSpot and VGC feeds, gated to gaming keywords.

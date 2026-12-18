@@ -67,7 +67,10 @@ const RETRY = createRetryState({ sleep, log });
 // would allow, and it stops adding candidates once the day's total is reached. A run that finds the line
 // already reached waits for tomorrow and is recorded as deferred, never as a failure.
 const AI_BUDGET_FILE = 'data/ai-budget.json';
-const AI_DAILY_BUDGET = +(E.AI_DAILY_BUDGET || 300);   // 3 articles a day plus the drafts and retries they cost; tune from data/ai-budget.json
+// One number for the whole pipeline (18 Dec 2026): the gate in scripts/ai-budget.mjs used to default to
+// 600 while this script defaulted to 300, so the gate started runs that this script then deferred. Resolve
+// it from the env, then from the budget file, then 300, in both scripts.
+const AI_DAILY_BUDGET = +(E.AI_DAILY_BUDGET || (rj('data/ai-budget.json', {}) || {}).budget || 300);
 const BUDGET_TZ_MIN = +(E.BUDGET_TZ_OFFSET_MIN || 120);   // Cairo
 const BUDGET_WINDOW = [7, 23];                            // local hours the publishing day runs
 const budgetNow = () => new Date(Date.now() + BUDGET_TZ_MIN * 60000);
@@ -892,16 +895,6 @@ async function main() {
   fs.mkdirSync('.run', { recursive: true });
   const now = new Date();
   const res = { status: 'start', dry_run: DRY_RUN, at: now.toISOString(), published: null, errors: [] };
-  const budget = budgetState();
-  const allowance = budgetAllowance();
-  if (!DRY_RUN && E.MOCK_AI !== '1' && budget.calls >= allowance) {
-    log('AI budget: ' + budget.calls + '/' + AI_DAILY_BUDGET + ' calls used today, ' + allowance + ' allowed by this hour - deferring this run to tomorrow');
-    budget.deferred_runs = +(budget.deferred_runs || 0) + 1;
-    budget.budget = AI_DAILY_BUDGET;
-    wj(AI_BUDGET_FILE, budget);
-    res.deferred = { reason: 'ai_budget', used: budget.calls, budget: AI_DAILY_BUDGET, allowance };
-    return finish('deferred_quota');
-  }
   const finish = (status, extra = {}) => {
     Object.assign(res, { status, ai_calls: AI_OK.n, ai_attempts: AI_CALLS.n }, extra);
     // One line per run that answers "why did this slot publish or not": how many candidates were tried,
@@ -951,6 +944,19 @@ async function main() {
     log('RESULT', status, res.published?.title || '', res.errors.join(' | '));
   };
 
+  // Budget gate runs after finish() is defined (18 Dec 2026: the gate used to sit above the
+  // declaration and crashed with "Cannot access 'finish' before initialization", turning every
+  // deferral into a failed run).
+  const budget = budgetState();
+  const allowance = budgetAllowance();
+  if (!DRY_RUN && E.MOCK_AI !== '1' && budget.calls >= allowance) {
+    log('AI budget: ' + budget.calls + '/' + AI_DAILY_BUDGET + ' calls used today, ' + allowance + ' allowed by this hour - deferring this run to tomorrow');
+    budget.deferred_runs = +(budget.deferred_runs || 0) + 1;
+    budget.budget = AI_DAILY_BUDGET;
+    wj(AI_BUDGET_FILE, budget);
+    res.deferred = { reason: 'ai_budget', used: budget.calls, budget: AI_DAILY_BUDGET, allowance };
+    return finish('deferred_quota');
+  }
   const index = rj(INDEX, []);
   const today = now.toISOString().slice(0, 10);
   const todayCount = index.filter(a => (a.date || '').startsWith(today)).length;

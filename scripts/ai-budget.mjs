@@ -20,7 +20,11 @@
 import fs from 'node:fs';
 
 const FILE = 'data/ai-budget.json';
-const BUDGET = +(process.env.AI_DAILY_BUDGET || 600);
+const readRaw = () => { try { return JSON.parse(fs.readFileSync(FILE, 'utf8')) || {}; } catch { return {}; } };
+// One number for the whole pipeline (18 Dec 2026): this gate defaulted to 600 while scripts/generate.mjs
+// defaulted to 300, so the gate launched runs the script then deferred (and, until today, crashed on).
+// Same resolution order in both: env, then the budget file, then 300.
+const BUDGET = +(process.env.AI_DAILY_BUDGET || readRaw().budget || 300);
 const TZ_MIN = +(process.env.BUDGET_TZ_OFFSET_MIN || 120);
 const WSTART = +(process.env.BUDGET_WINDOW_START || 7);
 const WEND = +(process.env.BUDGET_WINDOW_END || 23);

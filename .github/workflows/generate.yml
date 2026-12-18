@@ -149,7 +149,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data images/hero news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
+          git add data/social data images/hero news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
           [ -d stories ] && git add stories || true
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "auto: publish article [bot]"
@@ -158,7 +158,7 @@ jobs:
           for i in 1 2 3; do
             # A rebuild earlier in the job can leave generated pages dirty; a dirty tree aborts
             # the merge and the push retry then fails. Commit the generated paths first.
-            git add data images/hero news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml 2>/dev/null || true
+            git add data/social data images/hero news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml 2>/dev/null || true
             [ -d stories ] && git add stories || true
             git commit -m "auto: publish article [bot]" || true
             git fetch -q origin main
@@ -173,7 +173,7 @@ jobs:
             # The article number is display-only, but two runs can still read the same counter;
             # assign it from the merged index so one number is never used twice.
             node tools/renumber-articles.mjs --assign
-            git add data images/hero news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
+            git add data/social data images/hero news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
           [ -d stories ] && git add stories || true
             if git diff --cached --name-only -z | xargs -0 grep -l '^<<<<<<<' 2>/dev/null; then
               echo "conflict markers left - aborting merge"

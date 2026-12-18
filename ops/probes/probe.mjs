@@ -14,14 +14,19 @@ const WORKER = process.env.PROBE_WORKER || 'https://td-bot.td-arabi.workers.dev'
 const UA_CHROME = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const UA_GOOGLEBOT = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
 const UA_WORKER = 'td-arabi-probe/1.0';
+// في Actions بنقرأ GitHub API بتوكن الـworkflow (5,000 طلب/ساعة بدل 60) عشان P8 ما يبقاش
+// «غير معروف» بسبب حد المعدل. محليًا التوكين مش موجود، فالحكم يبقى غير معروف بصراحة.
+const GH_TOKEN = process.env.GITHUB_TOKEN || '';
 
 const results = [];
 const say = (s = '') => console.log(s);
 
 async function get(url, ua, ms = 20000) {
   const t = new Date();
+  const headers = { 'user-agent': ua };
+  if (GH_TOKEN && url.startsWith('https://api.github.com/')) headers.authorization = 'Bearer ' + GH_TOKEN;
   try {
-    const r = await fetch(url, { headers: { 'user-agent': ua }, signal: AbortSignal.timeout(ms) });
+    const r = await fetch(url, { headers, signal: AbortSignal.timeout(ms) });
     const body = await r.text();
     return { ok: true, status: r.status, body, ms: Date.now() - t.getTime() };
   } catch (e) {
@@ -136,6 +141,43 @@ async function main() {
       shown ? `ظاهر (${newest.path})` : `غير ظاهر · أول رابط في الرئيسية: ${firstLink || 'لا يوجد'} · المتوقع ${newest.path}`);
   } else {
     record('P6', 'أحدث مقال على الرئيسية', false, 'لا يوجد مقال حديث للمقارنة');
+  }
+
+  // 7) ساعة الوركر: أقوى دليل على أن الجدولة حية من بره. لو تجمّدت الجدولة،
+  // stats.updated يقف، وموزّع النشر (workflow_dispatch) يقف كمان. بنفشل فقط لو
+  // الاتنين واقفين، لأن stats.updated مش بيتكتب لو مفيش تغيير في الأرقام.
+  let statsAge = null, dispatchAge = null;
+  if (statsOk && st.body) {
+    try { statsAge = Math.round((now - new Date(JSON.parse(st.body).updated)) / 60000); } catch {}
+  }
+  try {
+    const r = await get('https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/generate.yml/runs?per_page=5', UA_WORKER);
+    if (r.status === 200) {
+      const runs = (JSON.parse(r.body).workflow_runs || []).filter((x) => x.event === 'workflow_dispatch');
+      if (runs.length) dispatchAge = Math.round((now - new Date(runs[0].created_at)) / 60000);
+    }
+  } catch {}
+  const clockAlive = (statsAge !== null && statsAge <= 20) || (dispatchAge !== null && dispatchAge <= 45);
+  record('P7', 'ساعة الوركر (الجدولة حية)', clockAlive,
+    `stats.updated عمره ${statsAge === null ? '؟' : statsAge + ' دقيقة'} · آخر إطلاق من الموزّع عمره ${dispatchAge === null ? '؟' : dispatchAge + ' دقيقة'} · الحكم: ${clockAlive ? 'الجدولة حية' : '**الجدولة تبدو واقفة**'}`);
+
+  // 8) الفحص نفسه: هل أنا شغال؟ لو الفحص ما اشتغلش، مفيش حد هيعرف إنه ما اشتغلش.
+  // بنقرأ تشغيلات هذا الـworkflow من GitHub ونقيس الفجوة بين آخر تشغيل ودلوقتي.
+  try {
+    const r = await get('https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/probes.yml/runs?per_page=5', UA_WORKER);
+    if (r.status !== 200) {
+      // «مش عارف» مش «سليم»: لو GitHub رفض القراءة، الحكم غير متاح والإشارة تبقى حمراء.
+      record('P8', 'الفحص نفسه شغال', false, `تعذّر التحقق: GitHub API أعاد ${r.status || r.error || 'لا رد'} — الحالة غير معروفة، ولا تُقرأ كسليمة`);
+    } else {
+      const runs = (JSON.parse(r.body).workflow_runs || []);
+      const prev = runs.find((x) => x.created_at && new Date(x.created_at) < now);
+      const gap = prev ? Math.round((now - new Date(prev.created_at)) / 60000) : null;
+      const selfOk = gap !== null && gap <= 45;
+      record('P8', 'الفحص نفسه شغال', selfOk,
+        gap === null ? 'لا يوجد تشغيل سابق للفحص — الجدولة لم تعمل أبدًا' : `آخر تشغيل للفحص قبلي عمره ${gap} دقيقة (المسموح 45) · التشغيل ${prev.id}`);
+    }
+  } catch (e) {
+    record('P8', 'الفحص نفسه شغال', false, `تعذّر قراءة تشغيلات الفحص: ${e.message}`);
   }
 
   // الملخص

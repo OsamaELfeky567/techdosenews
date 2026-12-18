@@ -1,0 +1,39 @@
+# اختبار أرضية الجودة — تقرير فقط
+# ملف جديد، كل خطواته continue-on-error، ولا يعمل إلا على تغييرات الكود أو يدويًا.
+# وظيفته أن يفشل بصوت عالٍ لو نزل رقم تحت الأرضية (650 كلمة، سطر مصدر، منع نسخ، طبقة تحريرية)
+# أو لو اختلفت config/quality.json عن الكود أو عن data/slots.json.
+# المرجع: المواصفة المدمجة §0 (الثوابت) و§7 (المرحلة 2).
+name: Quality floor test (report only)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'config/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'SITE_RULES.md'
+      - 'data/slots.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-floor
+  cancel-in-progress: true
+
+jobs:
+  floor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Run the floor test
+        continue-on-error: true
+        run: node --test tests/quality-floor.test.mjs

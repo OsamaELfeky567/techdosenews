@@ -1,0 +1,20 @@
+{
+  "_note": "الحدود المجانية التي يعتمد عليها التصميم، بصيغة يقرأها وكيل. التحقق من المصدر مسجَّل في كل صف. المصدر البشري: limits/FREE-TIER.md على فرع memory.",
+  "updated": "2026-12-18",
+  "version": 1,
+  "limits": [
+    { "id": "L1", "resource": "GitHub Actions (public repo)", "free": { "minutes": null, "concurrent_jobs": 20, "job_hours": 6 }, "on_hit": "late or dropped slot; the worker dispatches", "verified": true, "source": "https://docs.github.com/en/actions/reference/limits" },
+    { "id": "L2", "resource": "GitHub REST API", "free": { "per_repo_per_hour": 1000, "per_pat_per_hour": 5000 }, "on_hit": "403/429; back off per Retry-After", "verified": false, "source": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api" },
+    { "id": "L3", "resource": "Cloudflare Workers", "free": { "requests_per_day": 100000, "cpu_ms": 10, "subrequests_per_request": 50, "cron_triggers_per_account": 5, "workers": 100 }, "on_hit": "Error 1027 until 00:00 UTC, or 1102 on CPU", "verified": true, "source": "https://developers.cloudflare.com/workers/platform/limits/" },
+    { "id": "L4", "resource": "Workers KV", "free": { "reads_per_day": 100000, "writes_per_day": 1000, "writes_per_key_per_sec": 1, "storage_gb": 1 }, "on_hit": "write throws, dedupe marker is lost", "verified": true, "source": "https://developers.cloudflare.com/kv/platform/limits/" },
+    { "id": "L5", "resource": "GitHub Pages", "free": { "site_gb": 1, "bandwidth_gb_per_month": 100, "builds_per_hour": 10, "deploy_timeout_minutes": 10 }, "on_hit": "deploys delayed or queued", "verified": true, "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" },
+    { "id": "L6", "resource": "Git repository", "free": { "recommended_gb": 1, "file_mb": 100 }, "on_hit": "push refused or warned", "verified": false, "source": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" },
+    { "id": "L7", "resource": "Gemini / Groq", "free": { "rpm": null, "rpd": null }, "on_hit": "429/503; fallback chain and questions-only mode", "verified": false, "source": "provider consoles" },
+    { "id": "L8", "resource": "Buffer", "free": { "channels": null, "queue": null }, "on_hit": "posts dropped with no visible error", "verified": false, "source": "buffer.com pricing" },
+    { "id": "L9", "resource": "Search Console API", "free": { "url_inspections_per_day": 2000 }, "on_hit": "sample instead of every URL", "verified": false, "source": "https://developers.google.com/webmaster-tools/limits" },
+    { "id": "L10", "resource": "Claude plan (agents only)", "free": { "usage_cap": null }, "on_hit": "agents pause; publishing continues", "verified": false, "source": "owner plan" },
+    { "id": "L11", "resource": "OneSignal", "free": { "subscribers": 10000 }, "on_hit": "external push stops; VAPID path remains", "verified": false, "source": "onesignal.com pricing" },
+    { "id": "L12", "resource": "Gmail API (techdose.online)", "free": { "daily_send": null }, "on_hit": "send refused", "verified": false, "source": "undocumented in the technical guide" },
+    { "id": "L13", "resource": "Cloudflare Email Routing", "free": { "routing": "unlimited on the domain" }, "on_hit": "no practical quota; the real limit is L12", "verified": false, "source": "https://developers.cloudflare.com/email-routing/" }
+  ]
+}

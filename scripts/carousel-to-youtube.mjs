@@ -73,7 +73,8 @@ const sidecar = {
   file: outFile, date, slides: files.length, seconds: +(files.length * SECS).toFixed(1),
   size: `${W}x${H}`,
   title: lines[0] || `موجز ${date}`,
-  description: [cap, '', 'td-arabi.com'].filter(Boolean).join('\n').slice(0, 4900),
+  // 18 Dec 2026: "الرابط في البايو" is Instagram wording; on YouTube the link is in the description.
+  description: [cap.replace(/الرابط في البايو/g, 'الرابط في الوصف'), '', 'td-arabi.com'].filter(Boolean).join('\n').slice(0, 4900),
   tags: ['تقنية', 'أخبار التقنية', 'TD بالعربي', 'ذكاء اصطناعي', 'هواتف'],
   thumbnail: thumbFile || undefined,
   slides_src: files.map(f => path.basename(f)),

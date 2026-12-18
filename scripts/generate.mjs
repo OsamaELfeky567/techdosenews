@@ -17,8 +17,8 @@ const DRY_RUN = E.DRY_RUN === 'true';
 // ran out because every article spent a second call on the layer). 'separate' restores the old path.
 const LAYER_MODE = (E.LAYER_MODE || 'merged').toLowerCase();
 
-const MAX_PER_DAY = +(E.MAX_PER_DAY || Infinity); // owner via main 18 Dec 2026: no daily ceiling at all - every candidate that passes the quality gate publishes
-const BASE_PER_DAY = +(E.BASE_PER_DAY || Infinity); // same decision: no base quota, so the trend-only tier never kicks in by count
+const MAX_PER_DAY = +(E.MAX_PER_DAY || 6); // owner via main 19 Dec 2026: 4-6 articles a day, quality first - the ceiling is 6
+const BASE_PER_DAY = +(E.BASE_PER_DAY || 6); // same decision: the base quota is the same 6, so the trend-only tier never kicks in by count
 const TREND_MIN = +(E.TREND_MIN || 25);          // trend score needed for articles beyond BASE_PER_DAY
 const FRESH_HOURS = +(E.FRESH_HOURS || 36);
 const MIN_SCORE = +(E.MIN_SCORE || 60);
@@ -791,13 +791,9 @@ async function imgOk(url) { const d = await measure(url); return d && d.w >= MIN
 // AdSense-safe imagery only: our own licensed stock photo when a generic scene fits the story,
 // otherwise our own branded card rendered from the headline. A source site's photo is never used.
 async function pickImage(c, a) {
-  const generic = String(a.image_fit || '').toLowerCase() !== 'none';
-  if (E.PEXELS_API_KEY && generic && a.image_query && !isRumor(a)) {
-    try {
-      const j = JSON.parse(await get('https://api.pexels.com/v1/search?per_page=5&orientation=landscape&query=' + encodeURIComponent((c.gaming || c.tracked ? 'video game ' : '') + a.image_query), 12000, { Authorization: E.PEXELS_API_KEY }));
-      for (const p of (j.photos || [])) { const u = p.src.large2x || p.src.original || p.src.large, d = await imgOk(u); if (d) return { url: u, source: 'pexels', dims: d }; }
-    } catch {}
-  }
+  // Every article now carries our own branded card (owner via main, 19 Dec 2026: "صورة من عندنا").
+  // Stock photos were 173 of the 200 live articles and 54 of them repeated another article's photo,
+  // which is exactly the low-value signal AdSense flagged. The card is rendered from the headline.
   return { url: '', source: 'card' };
 }
 
@@ -1139,7 +1135,7 @@ async function main() {
   //   1. a draft far below the floor is rejected BEFORE any expansion round;
   //   2. only the first EXPAND_MAX_CANDIDATES candidates in a run may be expanded at all.
   // The 650-word floor itself does not move.
-  const EXPAND_MIN_RATIO = +(E.EXPAND_MIN_RATIO || 0.35);       // 18 Dec 2026: drafts come back at 200-330w; the old half-floor rule rejected them before any expansion
+  const EXPAND_MIN_RATIO = +(E.EXPAND_MIN_RATIO || 0.22);       // 19 Dec 2026: drafts come back at 144-222w; 0.35 rejected 22 of them in one day, so any draft over ~145w gets one expansion round instead of a rejection
   const EXPAND_MAX_CANDIDATES = +(E.EXPAND_MAX_CANDIDATES || 8);  // 18 Dec 2026: 6 -> 12 -> 8 (owner via main: generate.mjs is one owner's file). A draft needs 2-3 expansion rounds, but at 12 one run spent its whole free quota on growth and every provider ended the run on 429. 8 keeps the growth and leaves quota for the draft calls. Measure a full day before lifting.
   let expandedCandidates = 0;
   await probeGroqKeys();

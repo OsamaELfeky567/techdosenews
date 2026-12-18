@@ -2148,7 +2148,22 @@ export default {
           const n = +(await env.SUBS.get("probe:tick") || 0) + 1;
           await env.SUBS.put("probe:tick", String(n));
           if (n % 4 === 0) {
-            const r = await autoDispatch(env, "probes.yml", 50);
+            // Not autoDispatch: that skips whenever ANY recent run exists, and probes.yml also runs on
+            // every push to main, so all afternoon it read "recent run" and never dispatched (18 Dec).
+            // Only our own dispatches count as recent here; a push run does not mean the schedule ran.
+            const H = { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" };
+            let r = { skipped: "no token" };
+            if (env.GH_DISPATCH_TOKEN) {
+              const lr = await fetch("https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/probes.yml/runs?per_page=20", { headers: H });
+              const runs = lr.ok ? ((await lr.json()).workflow_runs || []) : [];
+              const mine = runs.filter((x) => x.event === "workflow_dispatch");
+              const recent = mine.find((x) => Date.now() - new Date(x.created_at).getTime() < 45 * 60e3);
+              if (recent) r = { skipped: "our dispatch is recent", run: recent.id, at: recent.created_at };
+              else {
+                const d = await fetch("https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/probes.yml/dispatches", { method: "POST", headers: H, body: JSON.stringify({ ref: "main" }) });
+                r = { dispatched: d.status };
+              }
+            }
             await env.SUBS.put("probe:dispatch", JSON.stringify({ at: new Date().toISOString(), tick: n, r }));
             console.log("probes dispatch:", JSON.stringify(r));
           }

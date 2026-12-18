@@ -1,0 +1,60 @@
+# فحص الوكلاء — المرحلة 1: تقرير فقط
+# يضيف ثلاثة فحوص تحذيرية: ملكية الملفات، عقد المتغيرات، وانحراف الجدولة.
+# لا يكتب شيئًا، ولا يمسّ أي مسار نشر، ولا يفشل أي مهمة (كل الخطوات continue-on-error).
+# المرجع: المواصفة المدمجة §3 و§7 (المرحلة 1). التحويل إلى مانع في المرحلة 5 عبر ENFORCE=true.
+name: Agents check (report only)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/**'
+      - 'scripts/**'
+      - 'worker/**'
+      - 'workers/**'
+      - '.github/workflows/**'
+      - 'SITE_RULES.md'
+      - 'PROJECT_GOVERNANCE.md'
+      - 'data/slots.json'
+      - 'data/keywords.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agents-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - name: Checkout (sparse, two commits)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            ops
+            .github/workflows
+
+      - name: Collect changed files
+        run: |
+          git diff --name-only HEAD^ HEAD > "$RUNNER_TEMP/changed.txt" || : > "$RUNNER_TEMP/changed.txt"
+          echo "changed files: $(wc -l < "$RUNNER_TEMP/changed.txt")"
+
+      - name: Ownership (warning only)
+        continue-on-error: true
+        env:
+          CHANGED_FILES: ${{ runner.temp }}/changed.txt
+        run: node ops/agents-check/check.mjs ownership
+
+      - name: Env contract (warning only)
+        continue-on-error: true
+        run: node ops/agents-check/check.mjs env
+
+      - name: Schedule drift (warning only)
+        continue-on-error: true
+        run: node ops/agents-check/check.mjs schedule

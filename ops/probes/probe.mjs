@@ -9,6 +9,7 @@
  * لا يكتب في الريبو ولا في KV، ولا يبعت تنبيهًا، ولا يعمل أي إصلاح.
  */
 const STRICT = process.argv.includes('--strict');
+const MODE = process.argv.includes('workflows') ? 'workflows' : 'all';
 const SITE = process.env.PROBE_SITE || 'https://td-arabi.com';
 const WORKER = process.env.PROBE_WORKER || 'https://td-bot.td-arabi.workers.dev';
 const UA_CHROME = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -34,9 +35,12 @@ async function get(url, ua, ms = 20000) {
   }
 }
 
-function record(id, name, healthy, detail) {
-  results.push({ id, name, healthy, detail });
-  say(`${healthy ? 'OK  ' : 'FAIL'} ${id} ${name} — ${detail}`);
+function record(id, name, healthy, detail, level) {
+  // level: 'ok' | 'warn' | 'fail'. التحذير ما بيفشلش التشغيل، والفشل بيفشّله في الوضع الصارم.
+  const lv = level || (healthy ? 'ok' : 'fail');
+  results.push({ id, name, level: lv, healthy: lv === 'ok', detail });
+  const tag = lv === 'ok' ? 'OK  ' : lv === 'warn' ? 'WARN' : 'FAIL';
+  say(`${tag} ${id} ${name} — ${detail}`);
 }
 
 /** آخر فتحة مرت (ساعة UTC من data/slots.json). */
@@ -53,6 +57,62 @@ function lastPassedSlot(nowUtc, slots) {
     last = new Date(Date.UTC(y.getUTCFullYear(), y.getUTCMonth(), y.getUTCDate(), h, 17, 0));
   }
   return last;
+}
+
+
+/* ---------- فحص كل workflow على حدة ---------- */
+async function checkWorkflows() {
+  say('\n### الـworkflows: مين شغال، مين متأخر، مين واقف');
+  const fs = await import('node:fs');
+  let reg = null;
+  try { reg = JSON.parse(fs.readFileSync('ops/workflows-schedule.json', 'utf8')); }
+  catch { try { const r = await get('https://raw.githubusercontent.com/OsamaELfeky567/techdosenews/main/ops/workflows-schedule.json?t=' + Date.now(), UA_WORKER); reg = JSON.parse(r.body); } catch {} }
+  if (!reg) { record('W0', 'سجل المواعيد', false, 'ops/workflows-schedule.json غير مقروء'); return; }
+
+  let runs = [];
+  if (process.env.PROBE_RUNS_JSON) {
+    try { runs = JSON.parse(fs.readFileSync(process.env.PROBE_RUNS_JSON, 'utf8')).workflow_runs || []; } catch {}
+  } else {
+    for (const page of [1, 2]) {
+      const r = await get(`https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/runs?per_page=100&page=${page}`, UA_WORKER);
+      if (r.status !== 200) { record('W0', 'قراءة التشغيلات', false, `GitHub API أعاد ${r.status || r.error} — الحالة غير معروفة، ولا تُقرأ كسليمة`); return; }
+      try { runs = runs.concat(JSON.parse(r.body).workflow_runs || []); } catch {}
+    }
+  }
+
+  const byName = new Map();
+  for (const run of runs) {
+    const key = run.path ? run.path.split('/').pop() : run.name;
+    if (!byName.has(key)) byName.set(key, []);
+    byName.get(key).push(run);
+  }
+
+  const nowW = new Date();
+  const rows = [], problems = [];
+  for (const [file, cfg] of Object.entries(reg.workflows)) {
+    if ((reg.on_demand || []).includes(file)) continue;
+    const list = (byName.get(file) || []).slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    const last = list.find((x) => x.created_at);
+    const lastOk = list.find((x) => x.conclusion === 'success');
+    const gap = last ? Math.round((nowW - new Date(last.created_at)) / 60000) : null;
+    const maxGap = cfg.max_gap_minutes || reg.default_max_gap_minutes;
+    // «واقف» للحاجة اللي المفروض تشتغل خلال ٢٤ ساعة. واللي موعده أطول (تغيير كود مثلًا)
+    // ما ينفعش يتحاسب على غيابه، فيتكتب «لم يعمل في آخر ٢٤ ساعة» بلا حكم.
+    const verdict = !last ? (maxGap <= 1440 ? 'stopped' : 'idle') : gap > maxGap ? 'late' : 'ok';
+    const label = verdict === 'ok' ? 'شغال' : verdict === 'late' ? '**متأخر**' : verdict === 'stopped' ? '**واقف**' : 'لم يعمل في ٢٤ ساعة';
+    rows.push(`| \`${file}\` | ${last ? last.created_at.replace('T', ' ').slice(0, 16) : '—'} | ${gap === null ? '—' : gap + ' د'} | ${maxGap} د | ${lastOk ? lastOk.created_at.replace('T', ' ').slice(0, 16) : '—'} | ${label} |`);
+    if (verdict === 'late' || verdict === 'stopped') problems.push({ file, verdict, gap, maxGap });
+  }
+
+  say('\n| workflow | آخر تشغيل | الفجوة | المسموح | آخر نجاح | الحكم |\n|---|---|---|---|---|---|');
+  rows.forEach(say);
+  const late = problems.filter((x) => x.verdict === 'late');
+  const stopped = problems.filter((x) => x.verdict === 'stopped');
+  say('');
+  record('W1', 'workflows متأخرة', late.length === 0,
+    late.length ? late.map((x) => `${x.file} (${x.gap}د > ${x.maxGap}د)`).join(' · ') : 'لا شيء', late.length ? 'fail' : 'ok');
+  record('W2', 'workflows واقفة (لا تشغيل في آخر ٢٤ ساعة)', stopped.length === 0,
+    stopped.length ? stopped.map((x) => x.file).join(' · ') : 'لا شيء', stopped.length ? 'fail' : 'ok');
 }
 
 async function main() {
@@ -98,12 +158,18 @@ async function main() {
 
   if (newest) {
     const slot = lastPassedSlot(now, slots);
-    const graceMs = 25 * 60000; // الفتحة عند :17، والتوليد بياخد دقايق. قبل انتهاء السماح مش متأخر.
+    const graceMs = 25 * 60000;
     const withinGrace = now - slot < graceMs;
-    const ageMin = Math.round((now - new Date(newest.date)) / 60000);
-    const late = !withinGrace && new Date(newest.date) < slot;
-    record('P2', 'الحداثة', !late,
-      `أحدث مقال ${newest.no || ''} بتاريخ ${newest.date} (عمره ${ageMin} دقيقة) · آخر فتحة ${slot.toISOString()}${withinGrace ? ' (داخل فترة السماح)' : late ? ' · **متأخر عن الفتحة**' : ''} · إجمالي ${count}`);
+    const ageMs = now - new Date(newest.date);
+    const ageMin = Math.round(ageMs / 60000);
+    const lateVsSlot = !withinGrace && new Date(newest.date) < slot;
+    const overTwoHours = ageMs > 2 * 60 * 60000;
+    // قرار المالك (18 Dec): التأخر عن الفتحة تحذير، والوصول لساعتين فشل. الفلاتر ترفض
+    // مرشحين بشكل مشروع، فما ينفعش كل رفض يبقى إنذارًا؛ لكن ساعتين بلا مقال يعني أن النشر وقف.
+    const level = overTwoHours ? 'fail' : lateVsSlot ? 'warn' : 'ok';
+    record('P2', 'الحداثة', level === 'ok',
+      `أحدث مقال ${newest.no || ''} بتاريخ ${newest.date} (عمره ${ageMin} دقيقة) · آخر فتحة ${slot.toISOString()}${withinGrace ? ' (داخل فترة السماح)' : lateVsSlot ? ' · متأخر عن الفتحة' : ''}${overTwoHours ? ' · **تجاوز ساعتين = النشر واقف**' : ''} · إجمالي ${count}`,
+      level);
   }
 
   // 3) الكاناري: صفحة أحدث مقال كاملة
@@ -180,10 +246,15 @@ async function main() {
     record('P8', 'الفحص نفسه شغال', false, `تعذّر قراءة تشغيلات الفحص: ${e.message}`);
   }
 
+  if (MODE === 'all') await checkWorkflows();
+
   // الملخص
-  const failed = results.filter((r) => !r.healthy);
-  say(`\n**الخلاصة:** ${results.length - failed.length}/${results.length} سليم.`);
-  if (failed.length) say(`غير سليم: ${failed.map((f) => f.id).join(', ')}`);
+  const failed = results.filter((r) => r.level === 'fail');
+  const warned = results.filter((r) => r.level === 'warn');
+  const okCount = results.filter((r) => r.level === 'ok').length;
+  say(`\n**الخلاصة:** ${okCount}/${results.length} سليم${warned.length ? ` · ${warned.length} تحذير` : ''}${failed.length ? ` · ${failed.length} فشل` : ''}.`);
+  if (warned.length) say(`تحذير: ${warned.map((f) => f.id).join(', ')}`);
+  if (failed.length) say(`فشل: ${failed.map((f) => f.id).join(', ')}`);
 
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (summaryPath) {
@@ -193,9 +264,9 @@ async function main() {
       '',
       '| # | الفحص | النتيجة | التفصيل |',
       '|---|---|---|---|',
-      ...results.map((r) => `| ${r.id} | ${r.name} | ${r.healthy ? 'سليم' : '**مش سليم**'} | ${String(r.detail).replace(/\|/g, '\\|')} |`),
+      ...results.map((r) => `| ${r.id} | ${r.name} | ${r.level === 'ok' ? 'سليم' : r.level === 'warn' ? 'تحذير' : '**مش سليم**'} | ${String(r.detail).replace(/\|/g, '\\|')} |`),
       '',
-      `**${results.length - failed.length}/${results.length} سليم.**`,
+      `**${okCount}/${results.length} سليم**${warned.length ? ` · ${warned.length} تحذير` : ''}${failed.length ? ` · ${failed.length} فشل` : ''}.`,
     ].join('\n');
     try { fs.appendFileSync(summaryPath, md + '\n'); } catch {}
   }
@@ -203,7 +274,25 @@ async function main() {
   if (STRICT && failed.length) process.exitCode = 1;
 }
 
-main().catch((e) => {
+(async () => {
+  if (MODE === 'workflows') {
+    // وضع الـworkflows: بلا فحوص الموقع، وبملخص مكتوب بنفس الصيغة.
+    say(`# فحص الـworkflows — ${new Date().toISOString()}`);
+    await checkWorkflows();
+    const failedW = results.filter((r) => r.level === 'fail');
+    say(`\n**الخلاصة:** ${results.filter((r) => r.level === 'ok').length}/${results.length} سليم${failedW.length ? ` · ${failedW.length} فشل` : ''}.`);
+    const sp = process.env.GITHUB_STEP_SUMMARY;
+    if (sp) {
+      const fs2 = await import('node:fs');
+      const md = ['## فحص الـworkflows — ' + new Date().toISOString(), '', '| # | الفحص | النتيجة | التفصيل |', '|---|---|---|---|',
+        ...results.map((r) => `| ${r.id} | ${r.name} | ${r.level === 'ok' ? 'سليم' : r.level === 'warn' ? 'تحذير' : '**مش سليم**'} | ${String(r.detail).replace(/\|/g, '\\|')} |`)].join('\n');
+      try { fs2.appendFileSync(sp, md + '\n'); } catch {}
+    }
+    if (STRICT && failedW.length) process.exitCode = 1;
+    return;
+  }
+  await main();
+})().catch((e) => {
   say(`خطأ في المجسّ نفسه: ${e && e.message}`);
   if (STRICT) process.exitCode = 1;
 });

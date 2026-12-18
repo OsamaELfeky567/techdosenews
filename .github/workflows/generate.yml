@@ -155,8 +155,13 @@ jobs:
         run: |
           node scripts/hero-assets.mjs 4 || echo "hero assets skipped"
           node scripts/build-site.mjs --all
-          node scripts/ads-inject.mjs
           node tools/generate-rss.mjs
+
+      # Owner via main, 19 Dec 2026: the source block (name, link, date) is on every article page.
+      - name: Ensure the source block on every article
+        if: env.DRY_RUN != 'true'
+        continue-on-error: true
+        run: node scripts/ensure-sources.mjs
 
       - name: Story card for trend articles
         if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''

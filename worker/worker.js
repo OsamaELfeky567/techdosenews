@@ -258,9 +258,18 @@ async function handleFbPost(env, req) {
   // pacing: a new page with few followers looks spammy if it posts every hour. Max 4 posts per day (Cairo), at least 4h apart.
   const dayKey = "fbday:" + new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
   const dayCount = +(await env.SUBS.get(dayKey) || 0), lastAt = +(await env.SUBS.get("fblast") || 0);
+  // Owner via main, 18 Dec 2026: every article gets its post. The old 2.5-hour gap silently dropped two
+  // articles in one day (A37 at 06:35 and the Windows 11 bug at 11:47) and nothing recorded it. The gap
+  // is now 10 minutes, and a skip is always written to the log as a miss instead of vanishing.
+  const FB_GAP_MS = +(await env.SUBS.get("fb:gapmin") || 10) * 60e3;
+  const force = String(body.force || "") === "1";
   // A/B test from 29 Nov (approved by the owner): 3 article posts a day, one of them a photo post with the link in the first comment, two plain link posts. 7 days. Raised to 5 article posts a day on 16 Dec 2026 (owner decision: the test ran 17 days without review and 3 posts left half the articles with no reach); the 2.5h gap and the 6-post daily cap stay.
   const tKey = "fbt:" + dayKey.slice(6), tCount = +(await env.SUBS.get(tKey) || 0);
-  if (dayCount >= 6 || tCount >= 5 || Date.now() - lastAt < 2.5 * 3600e3) return json({ ok: true, skipped: "paced", day_count: dayCount, test_count: tCount });
+  if (!force && (dayCount >= 6 || tCount >= 5 || Date.now() - lastAt < FB_GAP_MS)) {
+    const miss = { type: "missed", reason: dayCount >= 6 || tCount >= 5 ? "daily cap" : "gap", gap_min: Math.round((Date.now() - lastAt) / 60e3), day_count: dayCount, test_count: tCount, url: tracked, at: new Date().toISOString() };
+    try { await logT(miss); } catch (e) {}
+    return json({ ok: true, skipped: "paced", ...miss });
+  }
   const page = await pageHtml(env, link, "td-arabi-fb-poster");
   if (!page.ok) return json({ ok: false, error: "page not live", status: page.status || null, via: page.via }, 404);
   const html = page.html;

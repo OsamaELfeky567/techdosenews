@@ -1,5 +1,99 @@
 [
   {
+    "at": "2026-12-18T05:23:56.946Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 274,
+    "tried": 157,
+    "rejected": [
+      {
+        "title": "تسريب: أربعة فلاتر سينمائية جديدة لتصوير الفيديو في تحديث One UI 9.5",
+        "source": "التقنية بلا حدود",
+        "reason": "thin before expansion (221w)"
+      },
+      {
+        "title": "مراجعة لوحة المفاتيح Steel series APEX Pro TKL Gen 3",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (537w)"
+      },
+      {
+        "title": "Rockstar Teams Up With Sideshow for GTA 6 Collectibles, RSVP List Now Open",
+        "source": "IGN",
+        "reason": "thin before expansion (287w)"
+      },
+      {
+        "title": "CES 2027: شاشة LG UltraGear evo GX9 بسطوع 1700 شمعة ومساعد ذكي",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (211w)"
+      },
+      {
+        "title": "Witcher 4 Dev &#8220;In Awe&#8221; Of GTA 6, Won&#8217;t Try To Replicate It",
+        "source": "GameSpot",
+        "reason": "thin before expansion (231w)"
+      },
+      {
+        "title": "OnePlus تطلق هاتفي Turbo 7 و Turbo 7 Pro | تبريد بمروحة وبطارية ضخمة!",
+        "source": "عرب هاردوير",
+        "reason": "thin before expansion (320w)"
+      },
+      {
+        "title": "The Rock Would Love To Be In A GTA Movie, But Will It Ever Happen?",
+        "source": "GameSpot",
+        "reason": "thin before expansion (290w)"
+      },
+      {
+        "title": "GTA 6 And Zelda Basically Carried The US Gaming Industry Through November",
+        "source": "GameSpot",
+        "reason": "thin before expansion (278w)"
+      },
+      {
+        "title": "لأول مرة منذ 2013… شحنات الهواتف الذكية تهبط دون المليار جهاز في 2027",
+        "source": "التقنية بلا حدود",
+        "reason": "no named entity"
+      },
+      {
+        "title": "The first 10 GTA 6 mods we want when it comes to PC",
+        "source": "PC Gamer",
+        "reason": "thin before expansion (164w)"
+      },
+      {
+        "title": "China&#8217;s GTA 6 Ban Expands After Taiwan Flag Controversy",
+        "source": "GameSpot",
+        "reason": "thin before expansion (235w)"
+      },
+      {
+        "title": "Remedy تطلق نسخة تجريبية مجانية من لعبة CONTROL Resonant",
+        "source": "عرب هاردوير",
+        "reason": "thin before expansion (210w)"
+      },
+      {
+        "title": "Apple and Micron announce $8.5 billion deal for American-made memory",
+        "source": "Ars Technica",
+        "reason": "thin before expansion (226w)"
+      },
+      {
+        "title": "Google releases Android 18 Beta 2 for Pixel phones",
+        "source": "Android Authority",
+        "reason": "thin before expansion (323w)"
+      },
+      {
+        "title": "HONOR تجمع نايلة الخاجة وكيران راو ووسام سميرة حول هاتف Magic9 Pro Max",
+        "source": "عرب هاردوير",
+        "reason": "thin before expansion (260w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 221w < 325",
+      "thin after dropping unverified numbers (537w)",
+      "thin before expansion 287w < 325",
+      "thin after dropping unverified numbers (211w)",
+      "thin before expansion 231w < 325",
+      "thin before expansion 320w < 325",
+      "thin before expansion 290w < 325"
+    ]
+  },
+  {
     "at": "2026-12-18T05:01:11.349Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

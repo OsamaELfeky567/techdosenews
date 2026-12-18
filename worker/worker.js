@@ -2071,6 +2071,7 @@ export default {
     if (req.method === "GET" && url.pathname === "/push/key") return jsonCors(req, { key: env.PUSH_PUBLIC || null });
     if (req.method === "GET" && url.pathname === "/push/count") return jsonCors(req, { count: await pushSubCount(env) });
     if (req.method === "GET" && url.pathname === "/push/lastsend") { const v = await env.SUBS.get("push:lastsend"); return jsonCors(req, v ? JSON.parse(v) : { note: "no send recorded yet" }); }
+    if (req.method === "GET" && url.pathname === "/probe-dispatch") { const v = await env.SUBS.get("probe:dispatch"); return jsonCors(req, v ? JSON.parse(v) : { note: "no dispatch yet" }); }
     if (req.method === "GET" && url.pathname === "/beat") {
       let last = null; try { last = JSON.parse((await env.SUBS.get("beat:last")) || "null"); } catch (e) {}
       const by = {};
@@ -2133,6 +2134,22 @@ export default {
     if (cron === "7,37 * * * *") {
       ctx.waitUntil(heartbeatProbe(env).then((r) => console.log("probe beat:", JSON.stringify(r))).catch((e) => console.log("probe beat failed:", e.message)));
       return;
+    }
+    // The probes workflow must be dispatched from here: its own GitHub cron never fires in this repo
+    // (4 runs on 18 Dec, all from pushes, none from the schedule), so the monitoring was blind.
+    // Every 4th */14 beat = roughly hourly. Its own try/catch: a failed dispatch can never touch publishing.
+    if (cron === "*/14 * * * *") {
+      ctx.waitUntil((async () => {
+        try {
+          const n = +(await env.SUBS.get("probe:tick") || 0) + 1;
+          await env.SUBS.put("probe:tick", String(n));
+          if (n % 4 === 0) {
+            const r = await autoDispatch(env, "probes.yml", 50);
+            await env.SUBS.put("probe:dispatch", JSON.stringify({ at: new Date().toISOString(), tick: n, r }));
+            console.log("probes dispatch:", JSON.stringify(r));
+          }
+        } catch (e) { console.log("probes dispatch failed:", e && e.message); }
+      })());
     }
     if (cron === "30 14,15 * * *") {
       ctx.waitUntil(fbCarouselCron(env, true).then((r) => console.log('fb carousel cron:', JSON.stringify(r))).catch((e) => console.log('fb carousel cron failed:', e.message)));

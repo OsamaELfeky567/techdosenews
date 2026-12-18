@@ -15,7 +15,8 @@ const DESC = process.argv[3] || 'سلسلة قصص الصحابة على قنا�
 const OUT = process.env.OUT || 'data/yt-playlist.json';
 const EXPECTED_CHANNEL_ID = 'UCCwdA7MxZ_O1vhlrem2j6zA'; // TD بالعربي
 
-const die = (m) => { console.error('yt-playlist: ' + m); process.exit(1); };
+const writeOut = (o) => { try { fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, JSON.stringify({ at: new Date().toISOString(), ...o }, null, 1) + '\n'); } catch (e) { console.error('write failed', e.message); } };
+const die = (m) => { console.error('yt-playlist: ' + m); writeOut({ error: String(m) }); process.exit(1); };
 const { YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN } = process.env;
 if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) die('missing YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN');
 

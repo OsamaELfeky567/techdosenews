@@ -450,7 +450,11 @@ h1{font-size:88px;font-weight:800;line-height:1.35}
   ff(['-i', path.join(work, 'cover.png'), '-q:v', '3', path.join(dir, 'cover.jpg')]);
 } catch (e) { console.error('cover failed', String(e).slice(0, 160)); }
 
-const caption = `${WEEKLY ? 'حصاد الأسبوع' : 'موجز الليلة'} 🎧 ${AR_DIGITS(scenes.length)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية\n\nموسيقى: NewsSting – Kevin MacLeod (incompetech.com) CC BY 3.0\nالتعليق الصوتي في هذا الفيديو مولّد بالذكاء الاصطناعي.`;
+// The first sentence names the top story, not the format (owner via main, 19 Dec 2026): a caption that
+// opens with «حصاد الأسبوع» tells the reader the shape of the video and nothing about the news.
+const captionLead = String((scenes[0] && scenes[0].head) || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+const captionTag = WEEKLY ? 'حصاد الأسبوع' : 'موجز الليلة';
+const caption = `${captionLead ? captionLead + ' — ' : ''}${captionTag} 🎧 ${AR_DIGITS(scenes.length)} أخبار في أقل من دقيقة.\nالتفاصيل كاملة على td-arabi.com (الرابط في البايو)\n\n#تقنية #ذكاء_اصطناعي #أخبار_التقنية\n\nموسيقى: NewsSting – Kevin MacLeod (incompetech.com) CC BY 3.0\nالتعليق الصوتي في هذا الفيديو مولّد بالذكاء الاصطناعي.`;
 fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({
   date: today, kind: KIND, duration: vt, engine: narr.engine, style: 'kinetic-brief',
   caption, stories: scenes.map(s => ({ url: s.url, title: s.head, sec: s.sec })),

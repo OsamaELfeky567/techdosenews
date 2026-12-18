@@ -118,6 +118,14 @@
 | `worker/src/publish/ig*`, `scripts/ig-carousel.mjs`, `scripts/ig-story.mjs`, `data/social/ig*.json`, `.github/workflows/carousel.yml` | ig |
 | لا ملفات اليوم (خطوة يدوية). أول أتمتة تُنشأ تُسند له | tt |
 | `scripts/x-post.mjs`, `worker/src/publish/x*`, `data/social/x-last.json`, `.github/workflows/x-post.yml` | x |
+
+**قاعدة التصادم (١٨ ديسمبر ٢٠٢٦، بعد تصادم فعلي):** الملف الذي يعدّله وكيلان في نفس النافذة الزمنية يفقد تعديل أحدهما بصمت — كل واحد يكتب فوق الآخر. حدث هذا مرتين في دقيقة واحدة على `scripts/generate.mjs`. لذلك:
+
+1. **`scripts/generate.mjs` ملك وكيل المحتوى (`prod`) وحده.** لا وكيل الموقع ولا sre ولا أي وكيل آخر يعدّله. من يرى فيه مشكلة **يبلّغ وكيل المحتوى**، ولا يصلحها بنفسه.
+2. **قبل تعديل أي ملف، السؤال الأول: مين مالكه؟** الجدول أعلاه هو الجواب. لو الملف غير مذكور، أو مذكور لأكثر من وكيل، أو تعديله يمسّ مسارًا يملكه غيرك — **يُسأل المالك (عبر المدير) قبل الكتابة**، لا بعدها.
+3. **الملفات المؤقتة الملكية (`data/slots.json`) تُعامَل كملك للمالك المكتوب، لا كمنطقة حرة.** أي تعديل عليها يمرّ بنفس السؤال.
+4. **التحقق بعد الكتابة إجباري:** اقرأ الملف من الفرع بعد الكوميت. تعديلان متتاليان يعنيان أن أحدهما قد يكون ضاع، والقراءة هي اللي تكشفها.
+
 | `scripts/news-video.mjs`, `scripts/nightly-brief.mjs`, `scripts/ig-carousel.mjs`, `scripts/ig-story.mjs`, `scripts/fb-story-gen.py`, `scripts/videos-library.mjs`, `scripts/carousel-to-youtube.mjs`, `data/videos.json`, `data/youtube-posted.json`, `worker/src/media/**`, `.github/workflows/{carousel,news-video}.yml` | video |
 | `data/seo/**`, `data/gsc-status.json`, `data/webmaster-status.json`, `sitemap*.xml`, `rss.xml` (كمخرجات), `data/keywords.json`, `ads.txt`, `scripts/adsense-head.mjs`, `js/analytics.js` | growth |
 | `data/phones/**`, `data/crypto/**`, `data/ai-models/**`, `data/companies/**`, `data/prices/**`, `scripts/jumia-prices*`, `scripts/crypto-prices*`, `scripts/ai-*` | refdata |

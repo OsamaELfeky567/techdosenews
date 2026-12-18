@@ -1,0 +1,30 @@
+{
+ "updated": "2026-12-18T23:30:00+02:00",
+ "schedule": "Sat/Tue/Thu 20:30 Cairo (Osama's voice note, 16 Dec 2026; restated by main 18 Dec 23:27)",
+ "note": "The worker reel job ids keep their original, swapped episode labels (ep2-samsung, ep3-xiaomi). They are internal credentials, never published, and the video and cover bytes are stored under them, so the ids are not renamed. publish_at decides when a reel goes out.",
+ "episodes": [
+  {
+   "episode": 1,
+   "device": "OMO-X self-balancing e-bike",
+   "aired": "2026-12-17T20:30:00+02:00",
+   "youtube": "rc2Z-26GRfU",
+   "article": null
+  },
+  {
+   "episode": 2,
+   "device": "Xiaomi 18 Pro Max",
+   "aired": "2026-12-19T20:30:00+02:00",
+   "reel_job": "tdlab-ep3-xiaomi-309a8d75b9ba13212d03",
+   "article": "/news/xiaomi-18-pro-max-saudi-preorder-69bidj/",
+   "youtube": null
+  },
+  {
+   "episode": 3,
+   "device": "Samsung Intelligent Eyewear",
+   "aired": "2026-12-22T20:30:00+02:00",
+   "reel_job": "tdlab-ep2-samsung-7147ba8100924038a9e0",
+   "article": "/news/samsung-intelligent-eyewear-launch-y8sxud/",
+   "youtube": null
+  }
+ ]
+}

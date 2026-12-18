@@ -162,11 +162,11 @@ async function checkYoutubeTd() {
 
 // ---- 7. TikTok ----
 function checkTikTok() {
-  // The account exists (@tdarabi, 3 videos) but the upload is done by hand through the browser:
-  // there is no token and no API path, so nothing here can confirm today's upload.
-  return { key: 'tiktok', ok: null, measured: false, exists: true,
-    reason: 'the account exists (@tdarabi) but the upload is manual through the browser - no token, no API path, so today\'s post cannot be confirmed from here',
-    repair: 'needs a free automated route (or the browser upload stays a daily manual step)' };
+  // Owner via main, 18 Dec 2026: TikTok belongs to the TikTok platform agent, not to this machine. The line
+  // stays so the report never implies otherwise, but nothing here uploads, schedules or measures it.
+  return { key: 'tiktok', ok: null, measured: false, exists: true, owner: 'tiktok-platform-agent',
+    reason: 'TikTok is the TikTok platform agent\'s responsibility, not the content machine\'s - no token, no API path, nothing measured here',
+    repair: null };
 }
 
 // ---- 8. Stickman: the last episode that actually went public ----

@@ -1678,6 +1678,81 @@ async function publishReel(env, id) {
   return { ok: true, video_id: st.video_id, cover: job.cover || null, published_at: job.published_at };
 }
 
+
+// ---- Facebook Reels + page numbers for the Facebook platform team (owner via main, 19 Dec 2026) ----
+// The page token in the old vault entry is dead (OAuth 190/460); the worker holds the working one, so
+// these two endpoints are the supported route: post a reel by date, read the page's numbers.
+//   POST /fbreel?date=YYYY-MM-DD&caption=<urlencoded>[&dry=1]   body: raw mp4
+//   GET  /fbstats?days=7
+async function handleFbReel(env, req, url) {
+  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
+  const now = cairoNow();
+  const date = String(url.searchParams.get("date") || now.date);
+  const caption = String(url.searchParams.get("caption") || "").slice(0, 2000);
+  const dry = url.searchParams.get("dry") === "1";
+  if (date !== now.date) return json({ ok: false, error: "date is not today (Cairo)", today: now.date }, 400);
+  if (!caption) return json({ ok: false, error: "no caption" }, 422);
+  const key = "fbreel:" + date;
+  const prev = await env.SUBS.get(key);
+  if (prev) { const p = JSON.parse(prev); return json({ ok: true, skipped: "already posted", post_id: p.post_id, video_id: p.video_id }); }
+  const buf = await req.arrayBuffer().catch(() => null);
+  if (!buf || buf.byteLength < 20000) return json({ ok: false, error: "empty or too small body", bytes: buf ? buf.byteLength : 0 }, 400);
+  const st = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "start", access_token: env.FB_PAGE_TOKEN });
+  if (!st.video_id) return json({ ok: false, error: "start", detail: String(st.error?.message || "").slice(0, 160) }, 502);
+  const up = await (await fetch(`https://rupload.facebook.com/video-upload/v21.0/${st.video_id}`, {
+    method: "POST",
+    headers: { Authorization: "OAuth " + env.FB_PAGE_TOKEN, offset: "0", file_size: String(buf.byteLength) },
+    body: buf,
+  })).json().catch(() => ({}));
+  if (!up.success) return json({ ok: false, error: "upload", detail: JSON.stringify(up).slice(0, 200) }, 502);
+  if (dry) return json({ ok: true, dry: true, video_id: st.video_id, bytes: buf.byteLength });
+  await new Promise((r) => setTimeout(r, 15000));
+  const fin = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "finish", video_id: st.video_id, video_state: "PUBLISHED", description: caption, access_token: env.FB_PAGE_TOKEN });
+  if (!fin.success) return json({ ok: false, error: "finish", detail: String(fin.error?.message || "").slice(0, 200) }, 502);
+  const post_id = fin.post_id || `${env.FB_PAGE_ID}_${st.video_id}`;
+  const rec = { date, post_id, video_id: st.video_id, bytes: buf.byteLength, at: new Date().toISOString() };
+  await env.SUBS.put(key, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 30 });
+  await env.SUBS.put("fbreel-last", JSON.stringify(rec));
+  return json({ ok: true, post_id, video_id: st.video_id });
+}
+
+async function handleFbStats(env, url, req) {
+  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
+  const days = Math.max(1, Math.min(28, +(url.searchParams.get("days") || 7)));
+  const until = Math.floor(Date.now() / 1000);
+  const since = until - days * 86400;
+  const T = env.FB_PAGE_TOKEN, P = env.FB_PAGE_ID;
+  const page = await (await fetch(`${igG}${P}?fields=followers_count,fan_count&access_token=${T}`)).json().catch(() => ({}));
+  const sum = (ins, metric) => {
+    const d = (ins.data || []).find((x) => x.name === metric);
+    if (!d) return null;
+    return (d.values || []).reduce((a, v) => a + (+v.value || 0), 0);
+  };
+  const ins = await (await fetch(`${igG}${P}/insights?metric=page_impressions_unique,page_post_engagements,page_follows&period=day&since=${since}&until=${until}&access_token=${T}`)).json().catch(() => ({}));
+  const feed = await (await fetch(`${igG}${P}/posts?fields=id,created_time,insights.metric(post_impressions_unique,post_reactions_by_type_total)&limit=25&since=${since}&access_token=${T}`)).json().catch(() => ({}));
+  const posts = (feed.data || []).map((p) => {
+    const ins2 = (p.insights && p.insights.data) || [];
+    const pick = (n) => { const d = ins2.find((x) => x.name === n); return d ? (+d.values?.[0]?.value || 0) : null; };
+    const rx = ins2.find((x) => x.name === "post_reactions_by_type_total");
+    const reactions = rx && rx.values && rx.values[0] && rx.values[0].value ? Object.values(rx.values[0].value).reduce((a, b) => a + (+b || 0), 0) : null;
+    return { post_id: p.id, created_time: p.created_time, reach: pick("post_impressions_unique"), reactions, comments: null, shares: null };
+  });
+  const out = {
+    ok: true,
+    days,
+    followers: page.followers_count ?? page.fan_count ?? null,
+    followers_delta: sum(ins, "page_follows"),
+    reach: sum(ins, "page_impressions_unique"),
+    engagements: sum(ins, "page_post_engagements"),
+    posts,
+    since: new Date(since * 1000).toISOString(),
+    until: new Date(until * 1000).toISOString(),
+  };
+  if (page.error) out.error = String(page.error.message || "").slice(0, 160);
+  if (ins.error) out.insights_error = String(ins.error.message || "").slice(0, 160);
+  return jsonCors(req, out);
+}
+
 // called from the cron: publish anything whose minute has come and that is still pending
 async function reelDue(env) {
   const idx = JSON.parse((await env.SUBS.get("reel:index")) || "[]");
@@ -2053,9 +2128,11 @@ export default {
     }
     if (req.method === "POST" && url.pathname === `/broadcast/${env.BROADCAST_SECRET}`)
       return handleBroadcast(env, req);
-    if (req.method === "GET" && url.pathname === "/fbtest") return json(JSON.parse((await env.SUBS.get("fbtest-log")) || "[]"));
+    if (req.method === "GET" && url.pathname === "/fbtest") return json((JSON.parse((await env.SUBS.get("fbtest-log")) || "[]")).map((r) => ({ ...r, caption: r.caption || "" })));
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
     if (req.method === "POST" && url.pathname === "/fbcarousel") return handleFbCarousel(env, req);
+    if (req.method === "POST" && url.pathname === "/fbreel") return handleFbReel(env, req, url);
+    if (req.method === "GET" && url.pathname === "/fbstats") return handleFbStats(env, url, req);
     if (req.method === "POST" && url.pathname === "/xpost") return handleXPost(env, req);
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/igstory") return handleIgStory(env, req);

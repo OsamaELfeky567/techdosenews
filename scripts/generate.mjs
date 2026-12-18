@@ -406,7 +406,10 @@ async function callGemini(model, sys, user) {
     const t = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
     if (!t) throw new Error('gemini ' + model + ' empty');
     return t;
-  });
+  // 18 Dec 2026: one attempt per model, not three. Nine attempts per candidate (3 models x 3 tries) burned
+  // the whole quota inside a single candidate. A 429 now sends this model to the cooldown in ai-retry and the
+  // candidate moves to the next provider; a later candidate tries this one again.
+  }, { attempts: 1 });
 }
 async function callGroq(sys, user) {
   AI_CALLS.n++;
@@ -422,7 +425,7 @@ async function callGroq(sys, user) {
     const t = j.choices?.[0]?.message?.content || '';
     if (!t) throw new Error('groq empty');
     return t;
-  });
+  }, { attempts: 1 });   // 18 Dec 2026: one attempt per provider, see callGemini
 }
 function parseJSON(t) {
   t = t.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
@@ -1059,13 +1062,13 @@ async function main() {
   //   2. only the first EXPAND_MAX_CANDIDATES candidates in a run may be expanded at all.
   // The 650-word floor itself does not move.
   const EXPAND_MIN_RATIO = +(E.EXPAND_MIN_RATIO || 0.35);       // 18 Dec 2026: drafts come back at 200-330w; the old half-floor rule rejected them before any expansion
-  const EXPAND_MAX_CANDIDATES = +(E.EXPAND_MAX_CANDIDATES || 8);   // 18 Dec 2026: 6 -> 12 -> 8. A draft needs 2-3 expansion rounds, but at 12 the run spent its whole AI quota on expansion and every provider ended the run on 429; 8 keeps the growth and leaves room for the draft calls. Measure a full day before lifting.
+  const EXPAND_MAX_CANDIDATES = +(E.EXPAND_MAX_CANDIDATES || 12);  // 18 Dec 2026: 6 -> 12. Measured over 66 expansion rounds: a draft needs 2-3 rounds at ~150 words each, so 6 candidates a run left ~250 thin drafts rejected unexpanded. Owner via main: measure a full day at 12 before lifting it entirely.
   let expandedCandidates = 0;
   log('providers: gemini keys=' + GEMINI_KEYS.length + ' models=' + GEMINI_MODELS.join(',') +
       ' | groq keys=' + GROQ_KEYS.length + ' model=' + GROQ_MODEL +
       ' | expand max candidates=' + EXPAND_MAX_CANDIDATES);
-  const MAX_PROVIDER_FAILS = +(E.MAX_PROVIDER_FAILS || 6);   // 18 Dec 2026: 4 -> 6, paired with the 75s model cooldown in ai-retry so a rate-limit burst is waited out, not turned into a dead run
-  const PROVIDER_BACKOFF_MS = +(E.PROVIDER_BACKOFF_SEC || 40) * 1000;   // 18 Dec 2026: 25s -> 40s, long enough for a cooling model to come back
+  const MAX_PROVIDER_FAILS = +(E.MAX_PROVIDER_FAILS || 4);
+  const PROVIDER_BACKOFF_MS = +(E.PROVIDER_BACKOFF_SEC || 25) * 1000;
   let providerFails = 0;
 
 // Audit 18 Dec, item 3: no entity may fill the day, the same event is never rewritten inside 72 hours,

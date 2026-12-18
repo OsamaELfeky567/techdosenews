@@ -154,6 +154,34 @@ function xText(title, desc, link, opinion) {
   if (d && left > 60) { const m = Math.min(d.length, left - 2); out += "\n\n" + (d.length > m ? d.slice(0, m - 1).trim() + "…" : d); }
   return out + "\n\n" + link;
 }
+
+// ---- reading our own pages ----
+// 18 Dec 2026: td-arabi.com started answering 403 (cf-mitigated: challenge) to the worker's requests,
+// which silently broke every per-article post (Telegram, Facebook, X all read the page's og tags). The
+// public URL is still tried first; when it refuses, the same built page is read from the repo, which is
+// the identical HTML. Links sent to people are always the public td-arabi.com URL.
+const RAW_PAGES = "https://raw.githubusercontent.com/OsamaELfeky567/techdosenews/main/";
+function rawPathOf(env, link) {
+  let p = String(link || "");
+  if (p.startsWith(env.SITE)) p = p.slice(env.SITE.length);
+  p = p.split("?")[0].split("#")[0].replace(/^\/+/, "");
+  if (!p) return "index.html";
+  if (p.endsWith(".html")) return p;
+  return p.endsWith("/") ? p + "index.html" : p + "/index.html";
+}
+async function pageHtml(env, link, ua) {
+  try {
+    const r = await fetch(link, { headers: { "user-agent": ua || "td-arabi-bot" } });
+    if (r.ok) return { ok: true, html: await r.text(), via: "site" };
+    console.error("page fetch refused", r.status, "-> reading the repo copy");
+  } catch (e) { console.error("page fetch failed:", e.message); }
+  try {
+    const r2 = await fetch(RAW_PAGES + rawPathOf(env, link), { headers: { "user-agent": "td-arabi-bot" } });
+    if (!r2.ok) return { ok: false, status: r2.status, via: "repo" };
+    return { ok: true, html: await r2.text(), via: "repo" };
+  } catch (e) { return { ok: false, error: e.message, via: "repo" }; }
+}
+
 const xLit = s => String(s).replace(/[^A-Za-z0-9_-]/g, "");
 async function bufferGql(env, query) {
   const r = await fetch("https://api.buffer.com", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + env.BUFFER_API_KEY }, body: JSON.stringify({ query }) });
@@ -168,9 +196,9 @@ async function handleXPost(env, req) {
   if (!link.startsWith(env.SITE + "/news/") || link.length > 300) return json({ ok: false, error: "bad url" }, 400);
   const marker = "xpost:" + link;
   if (await env.SUBS.get(marker)) return json({ ok: true, skipped: "already posted" });
-  const page = await fetch(link, { headers: { "user-agent": "td-arabi-x-poster" } });
-  if (!page.ok) return json({ ok: false, error: "page not live", status: page.status }, 404);
-  const html = await page.text();
+  const page = await pageHtml(env, link, "td-arabi-x-poster");
+  if (!page.ok) return json({ ok: false, error: "page not live", status: page.status || null, via: page.via }, 404);
+  const html = page.html;
   const title = metaOf(html, "td:social_title") || metaOf(html, "og:title");
   if (!title) return json({ ok: false, error: "no title" }, 422);
   // X traffic is measured separately from the site's other social traffic (owner, 11 Dec 2026)
@@ -236,9 +264,9 @@ async function handleFbPost(env, req) {
   // A/B test from 29 Nov (approved by the owner): 3 article posts a day, one of them a photo post with the link in the first comment, two plain link posts. 7 days. Raised to 5 article posts a day on 16 Dec 2026 (owner decision: the test ran 17 days without review and 3 posts left half the articles with no reach); the 2.5h gap and the 6-post daily cap stay.
   const tKey = "fbt:" + dayKey.slice(6), tCount = +(await env.SUBS.get(tKey) || 0);
   if (dayCount >= 6 || tCount >= 5 || Date.now() - lastAt < 2.5 * 3600e3) return json({ ok: true, skipped: "paced", day_count: dayCount, test_count: tCount });
-  const page = await fetch(link, { headers: { "user-agent": "td-arabi-fb-poster" } });
-  if (!page.ok) return json({ ok: false, error: "page not live", status: page.status }, 404);
-  const html = await page.text();
+  const page = await pageHtml(env, link, "td-arabi-fb-poster");
+  if (!page.ok) return json({ ok: false, error: "page not live", status: page.status || null, via: page.via }, 404);
+  const html = page.html;
   const title = metaOf(html, "og:title"), desc = metaOf(html, "og:description"), img = metaOf(html, "og:image");
   // Known name first + the saving line before the link (owner, 7 Dec 2026).
   const sTitle = metaOf(html, "td:social_title") || title, saves = metaOf(html, "td:saves");
@@ -1042,9 +1070,9 @@ async function handleTgPost(env, req) {
     }
   } catch (e) {}
   try { const pr = await pushSend(env); console.log('push:', JSON.stringify(pr)); } catch (e) { console.log('push failed:', e.message); }
-  const page = await fetch(link, { headers: { "user-agent": "td-arabi-tg-poster" } });
-  if (!page.ok) return json({ ok: false, error: "page not live", status: page.status }, 404);
-  const html = await page.text();
+  const page = await pageHtml(env, link, "td-arabi-tg-poster");
+  if (!page.ok) return json({ ok: false, error: "page not live", status: page.status || null, via: page.via }, 404);
+  const html = page.html;
   const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const title = metaOf(html, "og:title"), desc = metaOf(html, "og:description"), img = metaOf(html, "og:image");
   const text = `<b>${esc(title)}</b>\n\n${esc(desc.slice(0, 220))}\n\n🔗 ${link}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: ${env.SITE}`;

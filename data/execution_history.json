@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-18T05:07:32.692Z",
+    "status": "published",
+    "title": "سعر ومواصفات سامسونج جالاكسي A17 5G في مصر",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "layer rejected: too short (33w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-18T04:43:22.359Z",
     "status": "no_article_passed",
     "title": "",
@@ -700,19 +710,6 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
       "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
       "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-16T07:11:37.166Z",
-    "status": "ai_failed",
-    "title": "",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "feed coindesk: HTTP 429",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
-      "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
     ],
     "provider": ""
   }

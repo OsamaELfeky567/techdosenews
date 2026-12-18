@@ -839,7 +839,7 @@ function buildPage(data, articles) {
 <td data-label="آخر تحديث">${arDate(m.date)}</td>
 <td data-label="المنتج"><a href="${esc(m.url)}" rel="nofollow noopener" target="_blank">شوفه في المتجر</a></td></tr>`).join('');
   const jumSection = jumModels.length ? `<h2 style="font-size:1.1rem;margin:24px 0 10px">أسعار الموبايلات — آخر تحديث ${arDate(jum.as_of || data.as_of)}</h2>
-<p class="eg-note">دي أسعار الموبايلات المعلنة، كل صف فيه سعر المنتج ولينك الصفحة وتاريخ آخر سحب. السعر بيتغير، اتأكد من المتجر قبل الشراء.</p><p class="eg-note">لو ميزانيتك محددة، شوف <a href="/guides/best-phone-under-20000/">أفضل موبايل في حدود 20 ألف جنيه</a> — نفس الأرقام دي مرتبة بالإجابة المباشرة.</p>
+<p class="eg-note">دي أسعار الموبايلات المعلنة، كل صف فيه سعر المنتج ولينك الصفحة وتاريخ آخر سحب. السعر بيتغير، اتأكد من المتجر قبل الشراء.</p><p class="eg-note">لو ميزانيتك محددة، شوف أدلة الفئات: <a href="/guides/best-phone-under-5000/">5 آلاف</a> · <a href="/guides/best-phone-under-10000/">10 آلاف</a> · <a href="/guides/best-phone-under-15000/">15 ألف</a> · <a href="/guides/best-phone-under-20000/">20 ألف</a> · <a href="/guides/best-phone-under-30000/">30 ألف</a> · <a href="/guides/best-phone-under-40000/">40 ألف</a> · <a href="/guides/best-phone-under-50000/">50 ألف</a> — نفس الأرقام دي مرتبة بإجابة مباشرة.</p>
 <div class="eg-scroll" style="overflow-x:auto"><table class="eg-t"><thead><tr><th>الهاتف</th><th>الذاكرة</th><th>السعر</th><th>آخر تحديث</th><th>المنتج</th></tr></thead><tbody>${jumRows}</tbody></table></div>` : '';
 
   // Used / refurbished / ABM listings: their own section, never mixed into the new-price tables or ranges above.

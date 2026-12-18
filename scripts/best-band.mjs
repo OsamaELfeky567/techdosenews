@@ -66,11 +66,8 @@ function band(limit, slug, title, extra) {
 }
 
 const guides = JSON.parse(fs.readFileSync('data/guides.json', 'utf8'));
-const wanted = [
-  band(15000, 'best-phone-under-15000', 'أفضل موبايل في حدود 15 ألف جنيه في مصر', { match: ['أفضل موبايل', '15 ألف', '15000'] }),
-  band(20000, 'best-phone-under-20000', 'أفضل موبايل في حدود 20 ألف جنيه في مصر', { match: ['أفضل موبايل', '20 ألف', '20000'] }),
-  band(30000, 'best-phone-under-30000', 'أفضل موبايل في حدود 30 ألف جنيه في مصر', { match: ['أفضل موبايل', '30 ألف', '30000'] }),
-].filter(Boolean);
+const BANDS = [5000, 10000, 15000, 20000, 30000, 40000, 50000];
+const wanted = BANDS.map(n => band(n, `best-phone-under-${n}`, `أفضل موبايل في حدود ${n / 1000} ألف جنيه في مصر`, { match: ['أفضل موبايل', `${n / 1000} ألف`, String(n)] })).filter(Boolean);
 let changed = 0;
 for (const g of wanted) {
   const i = guides.findIndex(x => x.slug === g.slug);

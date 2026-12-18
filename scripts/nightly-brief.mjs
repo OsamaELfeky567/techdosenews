@@ -65,6 +65,8 @@ async function pexels(section) {
   return '';
 }
 let lastPool = { count: 0, window_h: 0 };
+import { gulfRank } from './gulf-order.mjs';
+
 async function pickStories() {
   const used = new Set();
   for (const p of [`${SITE}/carousel/${today}/meta.json`, ...[ 'evening', 'midday', 'am', 'pm' ].filter(k => k !== KIND).map(k => `${WORKER}/vmeta/${today}/${k}`)]) {
@@ -95,7 +97,8 @@ async function pickStories() {
   }
   lastPool = { count: pool.length, window_h: usedWin };
   console.error('brief pool: ' + pool.length + ' in ' + usedWin + 'h');
-  pool.sort((a, b) => b.pub - a.pub);
+  // Same Gulf-first ordering as the carousel: rank first, then newest.
+  pool.sort((a, b) => (gulfRank(a) - gulfRank(b)) || (b.pub - a.pub));
   const picked = [], sec = {};
   for (const cap of [1, 2, 3]) for (const i of pool) { if (picked.length >= WANT) break; if (!picked.includes(i) && (sec[i.section] || 0) < cap) { sec[i.section] = (sec[i.section] || 0) + 1; picked.push(i); } }
   for (const s of picked) {

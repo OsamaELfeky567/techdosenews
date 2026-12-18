@@ -26,6 +26,7 @@ jobs:
           node scripts/hero-assets.mjs 4 || true
           node scripts/build-site.mjs --all
           node scripts/generate-sitemap.js
+          node scripts/ads-inject.mjs
       - name: Commit and push
         run: |
           git config user.name 'github-actions[bot]'

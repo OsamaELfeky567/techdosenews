@@ -106,6 +106,11 @@ jobs:
           # step no article reaches the Telegram channel. The trend desk is the main publishing path
           # now, so this is the line that was keeping the channel quiet.
           TG_PER_ARTICLE: '1'
+          # 18 Dec 2026: lets notify.mjs post straight to the channel from the article data when the
+          # worker cannot read the page (td-arabi.com answering 403). Optional: without it the worker path
+          # is still the only one, and a failure is logged instead of being silent.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: '@TDArabi_News'
           ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
         run: |

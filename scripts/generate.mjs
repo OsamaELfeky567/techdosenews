@@ -60,6 +60,30 @@ const log = (...a) => console.log(...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const RETRY = createRetryState({ sleep, log });
 
+// ---- daily AI budget (owner via main, 18 Dec 2026) ----
+// The free quotas are a daily pool, not a per-run one. Before this, the morning runs spent the whole pool
+// and every afternoon run died on 429 as if the providers were down. The budget is spent at a pace: a run
+// may only start while today's calls are behind the line that the elapsed part of the publishing window
+// would allow, and it stops adding candidates once the day's total is reached. A run that finds the line
+// already reached waits for tomorrow and is recorded as deferred, never as a failure.
+const AI_BUDGET_FILE = 'data/ai-budget.json';
+const AI_DAILY_BUDGET = +(E.AI_DAILY_BUDGET || 300);   // 3 articles a day plus the drafts and retries they cost; tune from data/ai-budget.json
+const BUDGET_TZ_MIN = +(E.BUDGET_TZ_OFFSET_MIN || 120);   // Cairo
+const BUDGET_WINDOW = [7, 23];                            // local hours the publishing day runs
+const budgetNow = () => new Date(Date.now() + BUDGET_TZ_MIN * 60000);
+function budgetState() {
+  const day = budgetNow().toISOString().slice(0, 10);
+  const st = rj(AI_BUDGET_FILE, {}) || {};
+  if (st.day !== day) return { day, calls: 0, deferred_runs: 0, runs: 0 };
+  return { day, calls: +(st.calls || 0), deferred_runs: +(st.deferred_runs || 0), runs: +(st.runs || 0) };
+}
+function budgetAllowance() {
+  const t = budgetNow();
+  const h = t.getUTCHours() + t.getUTCMinutes() / 60;
+  const frac = Math.min(1, Math.max(0, (h - BUDGET_WINDOW[0]) / (BUDGET_WINDOW[1] - BUDGET_WINDOW[0])));
+  return Math.floor(AI_DAILY_BUDGET * frac);
+}
+
 // Tracked trending topics (owner request): always pass the tech filter, get a trend boost, and may publish beyond the base quota.
 const TRACKED_RX = /\bgta\s?(6|vi)\b|grand theft auto\s?(6|vi)\b|\brockstar games\b|جي ?تي ?اي? ?(6|٦)|جاتا ?(6|٦)|جراند ثيفت أوتو/i;
 const GAMING_RX = /\b(gta|playstation|ps5|ps6|xbox|nintendo|switch 2|steam deck|steam|rockstar|esports|nvidia geforce|gpu|game pass|call of duty|fortnite|minecraft|elden ring|zelda|mario|battlefield|assassin's creed|resident evil|valve)\b|ألعاب|لعبة|بلايستيشن|إكس بوكس|نينتندو/i;
@@ -841,6 +865,16 @@ async function main() {
   fs.mkdirSync('.run', { recursive: true });
   const now = new Date();
   const res = { status: 'start', dry_run: DRY_RUN, at: now.toISOString(), published: null, errors: [] };
+  const budget = budgetState();
+  const allowance = budgetAllowance();
+  if (!DRY_RUN && E.MOCK_AI !== '1' && budget.calls >= allowance) {
+    log('AI budget: ' + budget.calls + '/' + AI_DAILY_BUDGET + ' calls used today, ' + allowance + ' allowed by this hour - deferring this run to tomorrow');
+    budget.deferred_runs = +(budget.deferred_runs || 0) + 1;
+    budget.budget = AI_DAILY_BUDGET;
+    wj(AI_BUDGET_FILE, budget);
+    res.deferred = { reason: 'ai_budget', used: budget.calls, budget: AI_DAILY_BUDGET, allowance };
+    return finish('deferred_quota');
+  }
   const finish = (status, extra = {}) => {
     Object.assign(res, { status, ai_calls: AI_CALLS.n }, extra);
     // One line per run that answers "why did this slot publish or not": how many candidates were tried,
@@ -850,6 +884,17 @@ async function main() {
       log('slot summary:', JSON.stringify({ status, candidates: res.candidates || 0, tried: (res.tried || []).length, rejected: rej.length, reasons: rej.slice(0, 8).map(r => r.reason) }));
     } catch (e) {}
     wj('.run/result.json', res);
+    // spend the day's budget with what this run actually used
+    if (!DRY_RUN && AI_CALLS.n > 0) {
+      try {
+        const b = budgetState();
+        b.calls = +(b.calls || 0) + AI_CALLS.n;
+        b.runs = +(b.runs || 0) + 1;
+        b.budget = AI_DAILY_BUDGET;
+        wj(AI_BUDGET_FILE, b);
+        log('AI budget after this run: ' + b.calls + '/' + AI_DAILY_BUDGET + ' calls');
+      } catch (e) { log('budget write failed', e.message); }
+    }
     if (!DRY_RUN) { const h = rj('data/execution_history.json', []); h.unshift({ at: res.at, status, title: res.published?.title || '', errors: res.errors.slice(0, 5), provider: res.provider || '' }); wj('data/execution_history.json', h.slice(0, 60)); }
     // trial log: every empty slot is a data point, keep the reason
     if (!DRY_RUN && ['no_article_passed', 'ai_failed', 'no_candidates', 'trend_topic_saturation'].includes(status)) {
@@ -1107,6 +1152,11 @@ function entityHistoryProblem(c) {
   res.candidates = uniq.length;
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
   for (const c of uniq.slice(0, MAX_TRY)) {
+    if (AI_CALLS.n + budget.calls >= AI_DAILY_BUDGET) {
+      log('daily AI budget reached (' + (AI_CALLS.n + budget.calls) + '/' + AI_DAILY_BUDGET + ') - stopping instead of spending tomorrow\'s quota');
+      res.deferred = { reason: 'ai_budget', used: AI_CALLS.n + budget.calls, budget: AI_DAILY_BUDGET };
+      return finish('deferred_quota');
+    }
     if (Date.now() - runStart > RUN_BUDGET_MS) { log('time budget spent - stop trying new candidates'); res.errors.push('time budget spent after ' + (res.tried || []).length + ' candidates'); break; }
     log('try:', (c.bsRank ? 'best-seller #' + c.bsRank + ' | ' : '') + c.sourceName, '|', c.title);
     c._used = true;

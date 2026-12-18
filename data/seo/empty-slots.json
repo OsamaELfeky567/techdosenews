@@ -1,5 +1,25 @@
 [
   {
+    "at": "2026-12-18T04:43:22.359Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 1,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A17 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: HTTP 403",
+      "layer rejected: too short (28w)",
+      "no editorial layer for رصد أسعار td-arabi - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-18T04:01:12.436Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

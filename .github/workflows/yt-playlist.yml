@@ -34,7 +34,9 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TITLE: ${{ inputs.title }}
           DESC: ${{ inputs.description }}
-        run: node scripts/yt-playlist.mjs "$TITLE" "$DESC" | tee /tmp/out.json
+        run: |
+          set -o pipefail
+          node scripts/yt-playlist.mjs "$TITLE" "$DESC" | tee /tmp/out.json
       - name: Commit the result
         if: always()
         run: |

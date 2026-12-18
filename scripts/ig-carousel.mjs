@@ -32,6 +32,8 @@ async function get(url) {
   return r.text();
 }
 
+import { gulfRank } from './gulf-order.mjs';
+
 async function pickStories() {
   const sm = await get(SITE + '/news-sitemap.xml');
   const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).slice(0, 40);
@@ -61,7 +63,8 @@ async function pickStories() {
     if (h === 48) eligible48h = pool.length; else eligible72h = pool.length;
   }
   // score: newest first, one story per section before repeating, topic clusters capped
-  pool.sort((a, b) => b.pub - a.pub);
+  // Gulf first, then newest inside each rank: the rank decides the order, the time breaks the tie.
+  pool.sort((a, b) => (gulfRank(a) - gulfRank(b)) || (b.pub - a.pub));
   const picked = [], sec = {}, clu = {};
   const take = (i, secCap) => {
     if (picked.includes(i) || picked.length >= MAX) return;

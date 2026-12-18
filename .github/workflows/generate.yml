@@ -74,7 +74,16 @@ jobs:
             -d '{"ref":"main"}')
           echo "health dispatch status: $CODE"
 
+      # Owner via main, 18 Dec 2026: the free AI quotas are one daily pool. This gate spends it at a pace
+      # across the publishing day instead of letting the morning runs empty it, so an afternoon run waits for
+      # tomorrow rather than dying on 429 and looking like an outage.
+      - name: AI budget gate
+        id: budget
+        if: env.DRY_RUN != 'true'
+        run: node scripts/ai-budget.mjs gate
+
       - name: Generate article
+        if: env.DRY_RUN == 'true' || steps.budget.outputs.defer != 'true'
         env:
           MAX_PER_DAY: ${{ github.event.inputs.max_per_day }}   # empty = no ceiling (owner via main, 18 Dec 2026)
           BASE_PER_DAY: ${{ github.event.inputs.max_per_day }}
@@ -96,6 +105,12 @@ jobs:
         if: env.DRY_RUN != 'true'
         continue-on-error: true
         run: node scripts/record-candidates.mjs
+
+      # What this run actually spent goes back into the day's pool, even when the run was deferred.
+      - name: Record the AI budget spend
+        if: env.DRY_RUN != 'true'
+        continue-on-error: true
+        run: node scripts/ai-budget.mjs spend
 
       - name: Narrate the article (Gemini TTS, free tier)
         if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''

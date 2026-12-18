@@ -14,8 +14,8 @@ import { stripFiller, bodyProblem, summaryProblem, fillerSentenceRatio } from '.
 const E = process.env;
 const DRY_RUN = E.DRY_RUN === 'true';
 
-const MAX_PER_DAY = +(E.MAX_PER_DAY || 40);      // hard ceiling approved by the owner
-const BASE_PER_DAY = +(E.BASE_PER_DAY || 30);     // up to this many/day on normal quality; above it only real trends
+const MAX_PER_DAY = +(E.MAX_PER_DAY || Infinity); // owner via main 18 Dec 2026: no daily ceiling at all - every candidate that passes the quality gate publishes
+const BASE_PER_DAY = +(E.BASE_PER_DAY || Infinity); // same decision: no base quota, so the trend-only tier never kicks in by count
 const TREND_MIN = +(E.TREND_MIN || 25);          // trend score needed for articles beyond BASE_PER_DAY
 const FRESH_HOURS = +(E.FRESH_HOURS || 36);
 const MIN_SCORE = +(E.MIN_SCORE || 60);
@@ -133,7 +133,7 @@ const QUESTION_SHARE_MIN = +(E.QUESTION_SHARE_MIN || 0.5);
 // Owner via main, 17 Dec 2026 (quota emergency): while the provider quota is short, spend it on
 // question-shaped candidates only - one complete article beats three thin ones. QUESTION_ONLY=1 turns the
 // day into question candidates only; it is a temporary switch, not a change to volume or the floor.
-const QUESTION_ONLY = E.QUESTION_ONLY === '1';
+const QUESTION_ONLY = false;   // owner via main 18 Dec 2026: the question-only switch is removed; the question desk still adds its candidates
 const QDESK_MAX = +(E.QDESK_MAX || 3);
 const QDESK_ON = E.QDESK !== '0';
 
@@ -901,12 +901,6 @@ async function main() {
     const qc = questionCandidates(now, index);
     if (qc.length) { cands.push(...qc); log('question desk:', qc.length, 'candidates |', qc.map(c => c.title.slice(0, 45)).join(' || ')); }
     else log('question desk: no candidate (share ' + qShare.toFixed(2) + ')');
-  }
-  if (QUESTION_ONLY) {
-    const before = cands.length;
-    cands = cands.filter(c => !!c.qIntent);
-    log('QUESTION_ONLY: ' + cands.length + ' of ' + before + ' candidates kept (question-shaped only)');
-    if (!cands.length) return finish('no_candidates');
   }
   if (E.QDESK_DEBUG === '1') { log('QDESK_DEBUG:', JSON.stringify((cands.filter(c => c.qIntent) || []).map(c => ({ title: c.title, digest: c.text })), null, 1).slice(0, 5000)); return finish('qdesk_debug'); }
   log('question mix today:', qToday + '/' + todayArts.length, '(share ' + qShare.toFixed(2) + ')', needQuestion ? '-> question candidates boosted' : '-> on target');

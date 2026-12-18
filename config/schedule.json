@@ -1,0 +1,14 @@
+{
+  "_note": "النوافذ كما هي في data/slots.json اليوم. هذا الملف مرجع وصفي للمرحلة 2؛ المصدر الذي يقرأه الكود فعليًا هو data/slots.json، والانتقال النهائي في المرحلة 6 مع فحص الانحراف.",
+  "updated": "2026-12-18",
+  "version": 1,
+  "timezone_of_record": "UTC",
+  "timezones_of_audience": ["Asia/Riyadh", "Africa/Cairo"],
+  "article_slots_utc": [4, 7, 9, 11, 13, 15, 17],
+  "article_cron": "17 4,7,9,11,13,15,17 * * *",
+  "daily_cap": null,
+  "notes": [
+    "ساعات cron دائمًا UTC. أي تعليق في workflow يسمّي القاهرة على ساعة UTC خطأ يجب تصحيحه.",
+    "الفتحة الفارغة بلا سبب مسجَّل إشارة عطل، لا سقفًا يعمل."
+  ]
+}

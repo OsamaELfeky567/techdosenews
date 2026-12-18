@@ -1,0 +1,79 @@
+#!/usr/bin/env node
+// The day's AI calls are one pool (owner via main, 18 Dec 2026). The free quotas are daily, so a morning
+// run that spends everything turns every afternoon run into a fake outage. This gate spreads the pool over
+// the publishing day and records what was spent.
+//
+//   node scripts/ai-budget.mjs gate    -> prints defer=true|false to $GITHUB_OUTPUT and, when deferring,
+//                                         counts a deferred run. Exit code is always 0: waiting for quota
+//                                         is not a failure.
+//   node scripts/ai-budget.mjs spend   -> adds this run's AI calls (from .run/result.json) to the day.
+//   node scripts/ai-budget.mjs status  -> prints the day's line (for the health check and the report).
+//
+// Env: AI_DAILY_BUDGET (default 300), BUDGET_TZ_OFFSET_MIN (default 120 = Cairo), BUDGET_WINDOW_START (7),
+//      BUDGET_WINDOW_END (23), GITHUB_OUTPUT, FORCE=1 (a forced run skips the gate but still spends).
+
+import fs from 'node:fs';
+
+const FILE = 'data/ai-budget.json';
+const BUDGET = +(process.env.AI_DAILY_BUDGET || 300);
+const TZ_MIN = +(process.env.BUDGET_TZ_OFFSET_MIN || 120);
+const WSTART = +(process.env.BUDGET_WINDOW_START || 7);
+const WEND = +(process.env.BUDGET_WINDOW_END || 23);
+
+const now = () => new Date(Date.now() + TZ_MIN * 60000);
+const day = () => now().toISOString().slice(0, 10);
+const read = () => { try { return JSON.parse(fs.readFileSync(FILE, 'utf8')) || {}; } catch { return {}; } };
+const write = (v) => { try { fs.mkdirSync('data', { recursive: true }); fs.writeFileSync(FILE, JSON.stringify(v, null, 1) + '\n'); } catch (e) { console.error('ai-budget: write failed', e.message); } };
+
+function state() {
+  const s = read();
+  if (s.day !== day()) return { day: day(), calls: 0, deferred_runs: 0, runs: 0, budget: BUDGET };
+  return { day: s.day, calls: +(s.calls || 0), deferred_runs: +(s.deferred_runs || 0), runs: +(s.runs || 0), budget: BUDGET };
+}
+function allowance() {
+  const t = now();
+  const h = t.getUTCHours() + t.getUTCMinutes() / 60;
+  const frac = Math.min(1, Math.max(0, (h - WSTART) / (WEND - WSTART)));
+  return Math.floor(BUDGET * frac);
+}
+
+const cmd = process.argv[2] || 'status';
+const s = state();
+const line = allowance();
+
+if (cmd === 'gate') {
+  const forced = ['1', 'true'].includes(String(process.env.FORCE || ''));
+  const defer = !forced && s.calls >= line;
+  if (defer) {
+    s.deferred_runs = +(s.deferred_runs || 0) + 1;
+    write(s);
+  }
+  if (process.env.GITHUB_OUTPUT) {
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `defer=${defer}\nused=${s.calls}\nallowance=${line}\nbudget=${BUDGET}\n`);
+  }
+  console.log('ai-budget: ' + s.calls + '/' + BUDGET + ' calls today, ' + line + ' allowed by this hour -> ' + (defer ? 'deferring this run' : 'running'));
+  process.exit(0);
+}
+
+if (cmd === 'spend') {
+  let calls = 0;
+  let status = '';
+  try {
+    const r = JSON.parse(fs.readFileSync('.run/result.json', 'utf8'));
+    calls = +(r.ai_calls || 0);
+    status = String(r.status || '');
+  } catch (e) { /* a run that never wrote a result spent nothing worth counting */ }
+  if (calls > 0) {
+    const cur = state();
+    cur.calls = +(cur.calls || 0) + calls;
+    cur.runs = +(cur.runs || 0) + 1;
+    if (status === 'deferred_quota') cur.deferred_runs = +(cur.deferred_runs || 0) + 1;
+    write(cur);
+    console.log('ai-budget: this run spent ' + calls + ' calls (' + status + ') -> ' + cur.calls + '/' + BUDGET + ' today');
+  } else {
+    console.log('ai-budget: this run spent no AI calls (' + (status || 'no result') + ')');
+  }
+  process.exit(0);
+}
+
+console.log(JSON.stringify({ ...s, allowance: line, remaining: Math.max(0, BUDGET - s.calls) }));

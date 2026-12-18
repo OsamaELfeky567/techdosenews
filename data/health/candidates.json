@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-18": {
-   "runs": 11,
+   "runs": 12,
    "rejected": [
     {
      "at": "2026-12-18T06:29:47.001Z",
@@ -1208,7 +1208,7 @@
     "no editorial layer": 15,
     "thin before expansion": 35,
     "no named entity": 14,
-    "thin after unverified numbers dropped": 15,
+    "thin after unverified numbers dropped": 16,
     "structure N empty <li>": 4,
     "structure N empty <hN>": 1,
     "thin, expansion budget spent": 264,
@@ -1223,7 +1223,7 @@
     "gemini:gemini-3.1-flash-lite :: 429": 3,
     "groq:openai/gpt-oss-120b :: other": 1,
     "groq:openai/gpt-oss-120b :: 429": 2,
-    "gemini:gemini-3.5-flash-lite :: 503": 2,
+    "gemini:gemini-3.5-flash-lite :: 503": 3,
     "gemini:gemini-3.6-flash :: 429": 1,
     "gemini:gemini-3.5-flash-lite :: other": 1
    },
@@ -1244,14 +1244,14 @@
    "statuses": {
     "no_article_passed": 4,
     "published": 3,
-    "ai_failed": 4
+    "ai_failed": 5
    },
    "last": {
-    "at": "2026-12-18T12:43:02.701Z",
+    "at": "2026-12-18T13:18:10.536Z",
     "status": "ai_failed",
-    "candidates": 257,
-    "tried": 35,
-    "rejected": 31
+    "candidates": 242,
+    "tried": 5,
+    "rejected": 1
    },
    "runs_list": [
     {
@@ -1295,14 +1295,21 @@
      "rejected": 0,
      "status": "ai_failed",
      "question_only": null
+    },
+    {
+     "at": "2026-12-18T13:18:10.536Z",
+     "tried": 5,
+     "rejected": 0,
+     "status": "ai_failed",
+     "question_only": null
     }
    ],
    "quality_rejection": {
-    "tried": 331,
+    "tried": 336,
     "rejected": 278,
-    "share": 84
+    "share": 82.7
    }
   }
  },
- "updated": "2026-12-18T12:43:02.701Z"
+ "updated": "2026-12-18T13:18:10.536Z"
 }

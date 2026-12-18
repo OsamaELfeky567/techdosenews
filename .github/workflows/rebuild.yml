@@ -27,6 +27,9 @@ jobs:
           node scripts/build-site.mjs --all
           node scripts/generate-sitemap.js
           node scripts/ads-inject.mjs
+      # Owner via main, 19 Dec 2026: every article page carries a visible source block (name, link, date).
+      - name: Ensure the source block on every article
+        run: node scripts/ensure-sources.mjs
       - name: Commit and push
         run: |
           git config user.name 'github-actions[bot]'

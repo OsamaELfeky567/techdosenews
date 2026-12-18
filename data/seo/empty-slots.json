@@ -1,5 +1,99 @@
 [
   {
+    "at": "2026-12-18T08:59:32.087Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 18,
+    "tried": 16,
+    "rejected": [
+      {
+        "title": "Rockstar Teams Up With Sideshow for GTA 6 Collectibles, RSVP List Now Open",
+        "source": "IGN",
+        "reason": "thin before expansion (200w)"
+      },
+      {
+        "title": "كيف تستخدم ميزة \"ميوز\" الجديدة من \"ميتا\" لإنشاء الصور والفيديو؟",
+        "source": "Google Trends",
+        "reason": "no named entity"
+      },
+      {
+        "title": "Witcher 4 Dev &#8220;In Awe&#8221; Of GTA 6, Won&#8217;t Try To Replicate It",
+        "source": "GameSpot",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "The Rock Would Love To Be In A GTA Movie, But Will It Ever Happen?",
+        "source": "GameSpot",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "GTA 6 And Zelda Basically Carried The US Gaming Industry Through November",
+        "source": "GameSpot",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "The first 10 GTA 6 mods we want when it comes to PC",
+        "source": "PC Gamer",
+        "reason": "summary summary has no figure or named entity"
+      },
+      {
+        "title": "بولت تصل إلى الدار البيضاء وسط صراع بين سيارات الأجرة وخدمات النقل عبر التطبيقات",
+        "source": "Google Trends",
+        "reason": "no named entity"
+      },
+      {
+        "title": "China&#8217;s GTA 6 Ban Expands After Taiwan Flag Controversy",
+        "source": "GameSpot",
+        "reason": "thin after unverified numbers dropped (633w)"
+      },
+      {
+        "title": "GTA 6: Secret fishing lure, Candy Fish location",
+        "source": "VGC",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "GTA 6 smashes US sales records, fuelling the games industry&#8217;s biggest November on re",
+        "source": "VGC",
+        "reason": "thin, expansion budget spent (368w)"
+      },
+      {
+        "title": "Google Search now forces you to log in after 3 pages of results (Update: Google confirms)",
+        "source": "Android Authority",
+        "reason": "thin, expansion budget spent (343w)"
+      },
+      {
+        "title": "Mark Zuckerberg announces birth of son with photo in which he wears Meta glasses",
+        "source": "Google Trends",
+        "reason": "thin before expansion (192w)"
+      },
+      {
+        "title": "Surprising no one, GTA 6 had the biggest video game launch in US history - and it lifted u",
+        "source": "Eurogamer",
+        "reason": "thin, expansion budget spent (342w)"
+      },
+      {
+        "title": "GTA 6's Lucia Caminos shows us there is no one way to be Latina",
+        "source": "Eurogamer",
+        "reason": "thin, expansion budget spent (356w)"
+      },
+      {
+        "title": "Andrew Garfield Can’t Help but Laugh as Humanity’s Future Rests in the Hands of AI",
+        "source": "Google Trends",
+        "reason": "thin before expansion (221w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 200w < 227",
+      "candidate rejected: no named entity",
+      "layer rejected: missing",
+      "no editorial layer for GameSpot - not publishing without one",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "no editorial layer for GameSpot - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-18T07:40:51.814Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

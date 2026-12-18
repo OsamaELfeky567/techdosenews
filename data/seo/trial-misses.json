@@ -1,5 +1,38 @@
 [
   {
+    "at": "2026-12-18T08:59:32.087Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "IGN",
+      "GameSpot",
+      "GameSpot",
+      "GameSpot",
+      "PC Gamer",
+      "GameSpot",
+      "VGC",
+      "VGC",
+      "Android Authority",
+      "Google Trends",
+      "Eurogamer",
+      "Eurogamer",
+      "Google Trends",
+      "Google Trends",
+      "Google Trends",
+      "Google Trends"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "thin before expansion 200w < 227",
+      "candidate rejected: no named entity",
+      "layer rejected: missing",
+      "no editorial layer for GameSpot - not publishing without one",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "no editorial layer for GameSpot - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-18T07:40:51.814Z",
     "status": "ai_failed",
     "words_tried": [],

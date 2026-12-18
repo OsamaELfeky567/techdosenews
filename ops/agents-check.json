@@ -1,96 +1,309 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-18",
   "phase": 1,
-  "mode_note": "Phase 1: report only. Set ENFORCE=true (Phase 5) to make violations fail the job. Longest glob wins.",
+  "mode_note": "Phase 1: report only. Set ENFORCE=true (Phase 5) to make violations fail the job. Longest glob wins. One owner per platform (social structure, 18 Dec).",
   "agents": {
     "site": "البناء والنشر والقوالب وإعداد الحافة",
     "edit": "أرضية الجودة والبوابة والمراجعة",
     "prod": "خط إنتاج المحتوى والكاتب الوحيد لـ data/articles",
     "refdata": "البيانات الرقمية المؤرخة (أسعار، كريبتو، موديلات)",
-    "pub": "توصيل كل manifest لكل منصة مرة واحدة",
     "video": "أصول الفيديو والريلز والقصص ومكتبة الفيديو",
     "growth": "الفهرسة والقياس وAdSense (قراءة)",
     "mail": "فرز contact@ ومسودات الردود",
     "sre": "الحوادث والإصلاح والفحص الصحي",
     "learn": "الذاكرة والمراجعة الأسبوعية والدروس",
-    "sched": "الجدولة والنوافذ"
+    "sched": "الجدولة والنوافذ",
+    "social": "مدير السوشيال: يستقبل تقارير المنصات ويتحقق منها ويطلع تقريرًا واحدًا. ومالك تيليجرام",
+    "yt": "يوتيوب وحده",
+    "fb": "فيسبوك وحده",
+    "ig": "إنستجرام وحده",
+    "tt": "تيك توك وحده (خطوة يدوية)",
+    "x": "إكس وحده عبر Buffer"
   },
   "globs": [
-    { "glob": "data/articles/**", "owner": "prod" },
-    { "glob": "data/published_topics.json", "owner": "prod" },
-    { "glob": "data/published_links.json", "owner": "prod" },
-    { "glob": "data/editorial-layers.json", "owner": "prod" },
-    { "glob": "data/content_hashes.json", "owner": "prod" },
-    { "glob": "data/rss_sources.json", "owner": "prod" },
-    { "glob": "data/keywords.json", "owner": "growth" },
-    { "glob": "data/slots.json", "owner": "sched" },
-    { "glob": "data/social/**", "owner": "pub" },
-    { "glob": "data/videos.json", "owner": "video" },
-    { "glob": "data/youtube-posted.json", "owner": "video" },
-    { "glob": "data/seo/**", "owner": "growth" },
-    { "glob": "data/gsc-status.json", "owner": "growth" },
-    { "glob": "data/webmaster-status.json", "owner": "growth" },
-    { "glob": "data/health/**", "owner": "sre" },
-    { "glob": "data/incidents/**", "owner": "sre" },
-    { "glob": "data/phones/**", "owner": "refdata" },
-    { "glob": "data/prices/**", "owner": "refdata" },
-    { "glob": "data/crypto/**", "owner": "refdata" },
-    { "glob": "data/ai-*.json", "owner": "refdata" },
-    { "glob": "data/companies*.json", "owner": "refdata" },
-    { "glob": "data/projects.json", "owner": "growth" },
-    { "glob": "scripts/generate.mjs", "owner": "prod" },
-    { "glob": "scripts/lib/expand.mjs", "owner": "prod" },
-    { "glob": "scripts/lib/ai-retry.mjs", "owner": "prod" },
-    { "glob": "scripts/build-site.mjs", "owner": "site" },
-    { "glob": "scripts/article-guards.mjs", "owner": "edit" },
-    { "glob": "scripts/lib/content-quality.mjs", "owner": "edit" },
-    { "glob": "scripts/lib/editorial-layer.mjs", "owner": "edit" },
-    { "glob": "scripts/lib/gates/**", "owner": "edit" },
-    { "glob": "scripts/title-lint.mjs", "owner": "edit" },
-    { "glob": "scripts/notify.mjs", "owner": "pub" },
-    { "glob": "scripts/x-post.mjs", "owner": "pub" },
-    { "glob": "scripts/yt-upload.mjs", "owner": "pub" },
-    { "glob": "scripts/submit-indexnow.js", "owner": "pub" },
-    { "glob": "scripts/news-video.mjs", "owner": "video" },
-    { "glob": "scripts/nightly-brief.mjs", "owner": "video" },
-    { "glob": "scripts/ig-*.mjs", "owner": "video" },
-    { "glob": "scripts/fb-story-gen.py", "owner": "video" },
-    { "glob": "scripts/adsense-head.mjs", "owner": "growth" },
-    { "glob": "scripts/health-check*", "owner": "sre" },
-    { "glob": "worker/src/core/**", "owner": "site" },
-    { "glob": "worker/src/publish/**", "owner": "pub" },
-    { "glob": "worker/src/media/**", "owner": "video" },
-    { "glob": "worker/src/guard/**", "owner": "sre" },
-    { "glob": "worker/src/orchestrator/**", "owner": "sched" },
-    { "glob": "worker/worker.js", "owner": "site" },
-    { "glob": "workers/**", "owner": "site" },
-    { "glob": "ops/**", "owner": "sre" },
-    { "glob": "style.css", "owner": "site" },
-    { "glob": "index.html", "owner": "site" },
-    { "glob": "article.html", "owner": "site" },
-    { "glob": "script.js", "owner": "site" },
-    { "glob": "admin/**", "owner": "site" },
-    { "glob": "server/**", "owner": "site" },
-    { "glob": "SITE_RULES.md", "owner": "edit" },
-    { "glob": "topics.md", "owner": "edit" },
-    { "glob": "ads.txt", "owner": "growth" },
-    { "glob": "js/analytics.js", "owner": "growth" }
+    {
+      "glob": "data/articles/**",
+      "owner": "prod"
+    },
+    {
+      "glob": "data/published_topics.json",
+      "owner": "prod"
+    },
+    {
+      "glob": "data/published_links.json",
+      "owner": "prod"
+    },
+    {
+      "glob": "data/editorial-layers.json",
+      "owner": "prod"
+    },
+    {
+      "glob": "data/content_hashes.json",
+      "owner": "prod"
+    },
+    {
+      "glob": "data/rss_sources.json",
+      "owner": "prod"
+    },
+    {
+      "glob": "data/keywords.json",
+      "owner": "growth"
+    },
+    {
+      "glob": "data/slots.json",
+      "owner": "sched"
+    },
+    {
+      "glob": "data/videos.json",
+      "owner": "video"
+    },
+    {
+      "glob": "data/seo/**",
+      "owner": "growth"
+    },
+    {
+      "glob": "data/gsc-status.json",
+      "owner": "growth"
+    },
+    {
+      "glob": "data/webmaster-status.json",
+      "owner": "growth"
+    },
+    {
+      "glob": "data/health/**",
+      "owner": "sre"
+    },
+    {
+      "glob": "data/incidents/**",
+      "owner": "sre"
+    },
+    {
+      "glob": "data/phones/**",
+      "owner": "refdata"
+    },
+    {
+      "glob": "data/prices/**",
+      "owner": "refdata"
+    },
+    {
+      "glob": "data/crypto/**",
+      "owner": "refdata"
+    },
+    {
+      "glob": "data/ai-*.json",
+      "owner": "refdata"
+    },
+    {
+      "glob": "data/companies*.json",
+      "owner": "refdata"
+    },
+    {
+      "glob": "data/projects.json",
+      "owner": "growth"
+    },
+    {
+      "glob": "scripts/generate.mjs",
+      "owner": "prod"
+    },
+    {
+      "glob": "scripts/lib/expand.mjs",
+      "owner": "prod"
+    },
+    {
+      "glob": "scripts/lib/ai-retry.mjs",
+      "owner": "prod"
+    },
+    {
+      "glob": "scripts/build-site.mjs",
+      "owner": "site"
+    },
+    {
+      "glob": "scripts/article-guards.mjs",
+      "owner": "edit"
+    },
+    {
+      "glob": "scripts/lib/content-quality.mjs",
+      "owner": "edit"
+    },
+    {
+      "glob": "scripts/lib/editorial-layer.mjs",
+      "owner": "edit"
+    },
+    {
+      "glob": "scripts/lib/gates/**",
+      "owner": "edit"
+    },
+    {
+      "glob": "scripts/title-lint.mjs",
+      "owner": "edit"
+    },
+    {
+      "glob": "scripts/submit-indexnow.js",
+      "owner": "pub"
+    },
+    {
+      "glob": "scripts/news-video.mjs",
+      "owner": "video"
+    },
+    {
+      "glob": "scripts/nightly-brief.mjs",
+      "owner": "video"
+    },
+    {
+      "glob": "scripts/fb-story-gen.py",
+      "owner": "video"
+    },
+    {
+      "glob": "scripts/adsense-head.mjs",
+      "owner": "growth"
+    },
+    {
+      "glob": "scripts/health-check*",
+      "owner": "sre"
+    },
+    {
+      "glob": "worker/src/core/**",
+      "owner": "site"
+    },
+    {
+      "glob": "worker/src/media/**",
+      "owner": "video"
+    },
+    {
+      "glob": "worker/src/guard/**",
+      "owner": "sre"
+    },
+    {
+      "glob": "worker/src/orchestrator/**",
+      "owner": "sched"
+    },
+    {
+      "glob": "worker/worker.js",
+      "owner": "site"
+    },
+    {
+      "glob": "workers/**",
+      "owner": "site"
+    },
+    {
+      "glob": "ops/**",
+      "owner": "sre"
+    },
+    {
+      "glob": "style.css",
+      "owner": "site"
+    },
+    {
+      "glob": "index.html",
+      "owner": "site"
+    },
+    {
+      "glob": "article.html",
+      "owner": "site"
+    },
+    {
+      "glob": "script.js",
+      "owner": "site"
+    },
+    {
+      "glob": "admin/**",
+      "owner": "site"
+    },
+    {
+      "glob": "server/**",
+      "owner": "site"
+    },
+    {
+      "glob": "SITE_RULES.md",
+      "owner": "edit"
+    },
+    {
+      "glob": "topics.md",
+      "owner": "edit"
+    },
+    {
+      "glob": "ads.txt",
+      "owner": "growth"
+    },
+    {
+      "glob": "js/analytics.js",
+      "owner": "growth"
+    },
+    {
+      "glob": "scripts/notify.mjs",
+      "owner": "social"
+    },
+    {
+      "glob": "worker/src/publish/tg*",
+      "owner": "social"
+    },
+    {
+      "glob": "worker/src/publish/fb*",
+      "owner": "fb"
+    },
+    {
+      "glob": "worker/src/publish/ig*",
+      "owner": "ig"
+    },
+    {
+      "glob": "worker/src/publish/x*",
+      "owner": "x"
+    },
+    {
+      "glob": "worker/src/publish/yt*",
+      "owner": "yt"
+    },
+    {
+      "glob": "data/reports/social/**",
+      "owner": "social"
+    },
+    {
+      "glob": "data/social/**",
+      "owner": "social"
+    },
+    {
+      "glob": "data/social/fb*.json",
+      "owner": "fb"
+    },
+    {
+      "glob": "data/social/ig*.json",
+      "owner": "ig"
+    },
+    {
+      "glob": "data/social/x-last.json",
+      "owner": "x"
+    },
+    {
+      "glob": "scripts/ig-*.mjs",
+      "owner": "ig"
+    },
+    {
+      "glob": "scripts/x-post.mjs",
+      "owner": "x"
+    },
+    {
+      "glob": "scripts/yt-upload.mjs",
+      "owner": "yt"
+    },
+    {
+      "glob": "data/youtube-posted.json",
+      "owner": "yt"
+    }
   ],
   "workflow_owners": {
     "generate.yml": "prod",
     "trend-desk.yml": "prod",
     "phone-prices.yml": "prod",
     "tts-article.yml": "prod",
-    "publish-keeper.yml": "pub",
-    "auto-publish.yml": "pub",
-    "indexnow-bulk.yml": "pub",
-    "x-post.yml": "pub",
-    "fb-story.yml": "pub",
-    "fb-tools-post.yml": "pub",
-    "tg-digest.yml": "pub",
-    "push-manual.yml": "pub",
-    "carousel.yml": "video",
+    "auto-publish.yml": "social",
+    "indexnow-bulk.yml": "growth",
+    "x-post.yml": "x",
+    "fb-story.yml": "fb",
+    "fb-tools-post.yml": "fb",
+    "tg-digest.yml": "social",
+    "push-manual.yml": "social",
+    "carousel.yml": "ig",
     "news-video.yml": "video",
     "rebuild.yml": "site",
     "validate.yml": "site",
@@ -106,7 +319,8 @@
     "tts-gemini.yml": "site",
     "tts-keeper.yml": "site",
     "layer-ab.yml": "edit",
-    "agents-check.yml": "sre"
+    "agents-check.yml": "sre",
+    "publish-keeper.yml": "social"
   },
   "protected": [
     ".github/workflows/**",
@@ -121,16 +335,44 @@
     "osamaelfeky567",
     "omarassistant10"
   ],
-  "exempt_suffixes": ["[bot]"],
+  "exempt_suffixes": [
+    "[bot]"
+  ],
   "env_contract": {
-    "builtin_secrets": ["GITHUB_TOKEN"],
+    "builtin_secrets": [
+      "GITHUB_TOKEN"
+    ],
     "note": "secrets.* التي يقرأها كل workflow. ما يُستخدم ولا يُعلن هنا يظهر كتحذير، وما يُعلن ولا يُستخدم يظهر كسطر قديم.",
     "workflows": {
-      "generate.yml": { "secrets": ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GROQ_API_KEY", "GROQ_API_KEY_2", "PEXELS_API_KEY", "TELEGRAM_BOT_TOKEN", "ONESIGNAL_API_KEY", "ONESIGNAL_APP_ID", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"] },
-      "notify.mjs": { "secrets": ["TELEGRAM_BOT_TOKEN"] }
+      "generate.yml": {
+        "secrets": [
+          "GEMINI_API_KEY",
+          "GEMINI_API_KEY_2",
+          "GROQ_API_KEY",
+          "GROQ_API_KEY_2",
+          "PEXELS_API_KEY",
+          "TELEGRAM_BOT_TOKEN",
+          "ONESIGNAL_API_KEY",
+          "ONESIGNAL_APP_ID",
+          "YT_CLIENT_ID",
+          "YT_CLIENT_SECRET",
+          "YT_REFRESH_TOKEN"
+        ]
+      },
+      "notify.mjs": {
+        "secrets": [
+          "TELEGRAM_BOT_TOKEN"
+        ]
+      }
     },
     "critical_vars": {
-      "generate.yml": ["MAX_PER_DAY", "BASE_PER_DAY", "MIN_WORDS", "MIN_GAP_MIN", "TG_PER_ARTICLE"]
+      "generate.yml": [
+        "MAX_PER_DAY",
+        "BASE_PER_DAY",
+        "MIN_WORDS",
+        "MIN_GAP_MIN",
+        "TG_PER_ARTICLE"
+      ]
     }
   }
 }

@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-18": {
-   "runs": 10,
+   "runs": 11,
    "rejected": [
     {
      "at": "2026-12-18T06:29:47.001Z",
@@ -1205,24 +1205,27 @@
     }
    ],
    "counts": {
-    "no editorial layer": 11,
-    "thin before expansion": 31,
+    "no editorial layer": 15,
+    "thin before expansion": 35,
     "no named entity": 14,
-    "thin after unverified numbers dropped": 14,
-    "structure N empty <li>": 3,
+    "thin after unverified numbers dropped": 15,
+    "structure N empty <li>": 4,
     "structure N empty <hN>": 1,
-    "thin, expansion budget spent": 247,
+    "thin, expansion budget spent": 264,
     "structure N empty <li>; N empty <hN>": 1,
-    "duplicate per AI": 1
+    "duplicate per AI": 1,
+    "body number written in words: \"السادس\"": 1,
+    "thin body Nw": 3
    },
    "ai_failures": {
     "gemini:gemini-3.5-flash-lite :: 429": 2,
     "gemini:gemini-3.6-flash :: other": 6,
-    "gemini:gemini-3.1-flash-lite :: 429": 2,
+    "gemini:gemini-3.1-flash-lite :: 429": 3,
     "groq:openai/gpt-oss-120b :: other": 1,
     "groq:openai/gpt-oss-120b :: 429": 2,
-    "gemini:gemini-3.5-flash-lite :: 503": 1,
-    "gemini:gemini-3.6-flash :: 429": 1
+    "gemini:gemini-3.5-flash-lite :: 503": 2,
+    "gemini:gemini-3.6-flash :: 429": 1,
+    "gemini:gemini-3.5-flash-lite :: other": 1
    },
    "question_only": [
     {
@@ -1241,14 +1244,14 @@
    "statuses": {
     "no_article_passed": 4,
     "published": 3,
-    "ai_failed": 3
+    "ai_failed": 4
    },
    "last": {
-    "at": "2026-12-18T11:48:24.423Z",
-    "status": "published",
-    "candidates": 262,
-    "tried": 1,
-    "rejected": 0
+    "at": "2026-12-18T12:43:02.701Z",
+    "status": "ai_failed",
+    "candidates": 257,
+    "tried": 35,
+    "rejected": 31
    },
    "runs_list": [
     {
@@ -1285,14 +1288,21 @@
      "rejected": 0,
      "status": "published",
      "question_only": null
+    },
+    {
+     "at": "2026-12-18T12:43:02.701Z",
+     "tried": 35,
+     "rejected": 0,
+     "status": "ai_failed",
+     "question_only": null
     }
    ],
    "quality_rejection": {
-    "tried": 296,
+    "tried": 331,
     "rejected": 278,
-    "share": 93.9
+    "share": 84
    }
   }
  },
- "updated": "2026-12-18T11:48:24.423Z"
+ "updated": "2026-12-18T12:43:02.701Z"
 }

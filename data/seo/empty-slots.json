@@ -1,5 +1,99 @@
 [
   {
+    "at": "2026-12-18T12:29:11.677Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 257,
+    "tried": 35,
+    "rejected": [
+      {
+        "title": "تسريب: أربعة فلاتر سينمائية جديدة لتصوير الفيديو في تحديث One UI 9.5",
+        "source": "التقنية بلا حدود",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "GTA 6 Exploit Lets You Permanently Register a Tank, Or Any Other Restricted Vehicle of You",
+        "source": "IGN",
+        "reason": "structure 1 empty <li>"
+      },
+      {
+        "title": "NTT DATA تعيّن بورجاك سويدان قائداً للذكاء الاصطناعي في الشرق الأوسط وأفريقيا",
+        "source": "TECHx Arabic",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Rivian thinks it can shrink Tesla’s self-driving lead — here’s how",
+        "source": "The Verge",
+        "reason": "thin before expansion (212w)"
+      },
+      {
+        "title": "Motorola Razr Flex 27 to be powered by an upcoming 'advanced' Snapdragon chip",
+        "source": "GSMArena",
+        "reason": "body number written in words: \"السادس\""
+      },
+      {
+        "title": "فتح الحجز المسبق لهاتف HONOR X90 Pro Max في الصين بمزايا رائدة",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (618w)"
+      },
+      {
+        "title": "Core42 Signature Private Cloud تستهدف استضافة أعباء العمل السرية والحساسة",
+        "source": "TECHx Arabic",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "كوريا الجنوبية تعتزم مضاعفة عقوبات الاختراقات السيبرانية مع تصاعد الهجمات",
+        "source": "TECHx Arabic",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "مراجعة لوحة المفاتيح Steel series APEX Pro TKL Gen 3",
+        "source": "عرب هاردوير",
+        "reason": "thin body 393w"
+      },
+      {
+        "title": "Rockstar Teams Up With Sideshow for GTA 6 Collectibles, RSVP List Now Open",
+        "source": "IGN",
+        "reason": "thin before expansion (223w)"
+      },
+      {
+        "title": "Motorola Razr Flex 27 tipped to feature an unannounced Snapdragon 8 Gen 5 &#8216;Advanced&",
+        "source": "Android Authority",
+        "reason": "thin body 362w"
+      },
+      {
+        "title": "The Rivian R2 Is Getting A Native YouTube App",
+        "source": "InsideEVs",
+        "reason": "thin body 275w"
+      },
+      {
+        "title": "Witcher 4 Dev &#8220;In Awe&#8221; Of GTA 6, Won&#8217;t Try To Replicate It",
+        "source": "GameSpot",
+        "reason": "thin, expansion budget spent (461w)"
+      },
+      {
+        "title": "CES 2027: شاشة LG UltraGear evo GX9 بسطوع 1700 شمعة ومساعد ذكي",
+        "source": "عرب هاردوير",
+        "reason": "thin, expansion budget spent (511w)"
+      },
+      {
+        "title": "OnePlus تطلق هاتفي Turbo 7 و Turbo 7 Pro | تبريد بمروحة وبطارية ضخمة!",
+        "source": "عرب هاردوير",
+        "reason": "thin, expansion budget spent (288w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed mitrev: This operation was aborted",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "layer rejected: missing",
+      "no editorial layer for التقنية بلا حدود - not publishing without one",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2860",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "structure: 1 empty <li>"
+    ]
+  },
+  {
     "at": "2026-12-18T12:15:30.175Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

@@ -1,5 +1,61 @@
 [
   {
+    "at": "2026-12-18T12:29:11.677Z",
+    "status": "ai_failed",
+    "words_tried": [
+      393,
+      362,
+      275
+    ],
+    "sources_tried": [
+      "التقنية بلا حدود",
+      "IGN",
+      "TECHx Arabic",
+      "The Verge",
+      "GSMArena",
+      "عرب هاردوير",
+      "TECHx Arabic",
+      "TECHx Arabic",
+      "عرب هاردوير",
+      "IGN",
+      "Android Authority",
+      "InsideEVs",
+      "GameSpot",
+      "عرب هاردوير",
+      "عرب هاردوير",
+      "Android Authority",
+      "Android Authority",
+      "GameSpot",
+      "Android Authority",
+      "GameSpot",
+      "Android Authority",
+      "التقنية بلا حدود",
+      "PC Gamer",
+      "TECHx Arabic",
+      "GameSpot",
+      "Android Authority",
+      "Android Authority",
+      "عرب هاردوير",
+      "Android Authority",
+      "GSMArena",
+      "GSMArena",
+      "عرب هاردوير",
+      "Android Authority",
+      "Android Authority",
+      "Android Authority"
+    ],
+    "reasons": [
+      "feed coindesk: HTTP 429",
+      "feed mitrev: This operation was aborted",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
+      "layer rejected: missing",
+      "no editorial layer for التقنية بلا حدود - not publishing without one",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2860",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "structure: 1 empty <li>"
+    ]
+  },
+  {
     "at": "2026-12-18T12:15:30.175Z",
     "status": "no_article_passed",
     "words_tried": [

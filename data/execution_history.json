@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-18T07:21:14.418Z",
+    "status": "ai_failed",
+    "title": "",
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "thin after dropping unverified numbers (567w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "thin after dropping unverified numbers (480w)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-18T06:54:22.512Z",
     "status": "no_article_passed",
     "title": "",
@@ -699,18 +712,5 @@
       "thin after dropping unverified numbers (610w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-16T11:15:10.751Z",
-    "status": "published",
-    "title": "إصلاح شاشات الهواتف الذكية ذاتيا: التكاليف والأدوات اللازمة ومتى يجب التوقف",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin after dropping unverified numbers (599w)",
-      "thin after dropping unverified numbers (518w)",
-      "thin after dropping unverified numbers (639w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

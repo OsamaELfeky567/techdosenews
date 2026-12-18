@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-18": {
-   "runs": 3,
+   "runs": 4,
    "rejected": [
     {
      "at": "2026-12-18T06:29:47.001Z",
@@ -58,17 +58,36 @@
     {
      "at": "2026-12-18T07:18:56.080Z",
      "reason": "thin after unverified numbers dropped (546w)"
+    },
+    {
+     "at": "2026-12-18T07:35:40.572Z",
+     "reason": "thin after unverified numbers dropped (567w)"
+    },
+    {
+     "at": "2026-12-18T07:35:40.572Z",
+     "reason": "thin after unverified numbers dropped (480w)"
+    },
+    {
+     "at": "2026-12-18T07:35:40.572Z",
+     "reason": "thin after unverified numbers dropped (425w)"
+    },
+    {
+     "at": "2026-12-18T07:35:40.572Z",
+     "reason": "thin after unverified numbers dropped (462w)"
     }
    ],
    "counts": {
     "no editorial layer": 1,
     "thin before expansion": 7,
     "no named entity": 2,
-    "thin after unverified numbers dropped": 4
+    "thin after unverified numbers dropped": 8
    },
    "ai_failures": {
     "gemini:gemini-3.5-flash-lite :: 429": 1,
-    "gemini:gemini-3.6-flash :: other": 3
+    "gemini:gemini-3.6-flash :: other": 6,
+    "gemini:gemini-3.1-flash-lite :: 429": 1,
+    "groq:openai/gpt-oss-120b :: other": 1,
+    "groq:openai/gpt-oss-120b :: 429": 1
    },
    "question_only": [
     {
@@ -86,16 +105,17 @@
    ],
    "statuses": {
     "no_article_passed": 2,
-    "published": 1
+    "published": 1,
+    "ai_failed": 1
    },
    "last": {
-    "at": "2026-12-18T07:18:56.080Z",
-    "status": "no_article_passed",
-    "candidates": 271,
-    "tried": 11,
-    "rejected": 13
+    "at": "2026-12-18T07:35:40.572Z",
+    "status": "ai_failed",
+    "candidates": 250,
+    "tried": 8,
+    "rejected": 4
    }
   }
  },
- "updated": "2026-12-18T07:18:56.080Z"
+ "updated": "2026-12-18T07:35:40.572Z"
 }

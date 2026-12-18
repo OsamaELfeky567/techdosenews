@@ -1,5 +1,44 @@
 [
   {
+    "at": "2026-12-18T07:21:14.418Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 250,
+    "tried": 8,
+    "rejected": [
+      {
+        "title": "تسريب: أربعة فلاتر سينمائية جديدة لتصوير الفيديو في تحديث One UI 9.5",
+        "source": "التقنية بلا حدود",
+        "reason": "thin after unverified numbers dropped (567w)"
+      },
+      {
+        "title": "مراجعة لوحة المفاتيح Steel series APEX Pro TKL Gen 3",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (480w)"
+      },
+      {
+        "title": "Rockstar Teams Up With Sideshow for GTA 6 Collectibles, RSVP List Now Open",
+        "source": "IGN",
+        "reason": "thin after unverified numbers dropped (425w)"
+      },
+      {
+        "title": "Witcher 4 Dev &#8220;In Awe&#8221; Of GTA 6, Won&#8217;t Try To Replicate It",
+        "source": "GameSpot",
+        "reason": "thin after unverified numbers dropped (462w)"
+      }
+    ],
+    "errors": [
+      "feed coindesk: HTTP 429",
+      "feed techxar: fetch failed",
+      "thin after dropping unverified numbers (567w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
+      "thin after dropping unverified numbers (480w)",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "gemini:gemini-3.6-flash: Unexpected end of JSON input",
+      "proofread gemini:gemini-3.6-flash: Unexpected end of JSON input"
+    ]
+  },
+  {
     "at": "2026-12-18T06:54:22.512Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

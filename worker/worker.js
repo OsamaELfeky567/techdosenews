@@ -840,8 +840,11 @@ async function tgDigestCron(env) {
 // Week coverage widened 11 Dec (owner): Friday morning story, Saturday afternoon story, and a light midday Reel on Wed+Sat. A slot with no fresh story renders nothing at all, so the gap stays empty rather than carrying a weak post.
 // The licensed music track lives in KV ("music-news-intro") and is only handed to the workflow with a one-day HMAC token, so it is never a public file.
 const MEDIA = {
-  evening: { type: "reel", from: 21 * 60 + 30, to: 23 * 60 + 15, days: [0, 1, 2, 3, 4, 6], tg: true },
-  weekly: { type: "reel", from: 21 * 60 + 30, to: 23 * 60 + 15, days: [5], tg: true },
+  // 18 Dec 2026 (main): the evening roundup is dispatched at 21:05, not 21:30, and the YouTube upload is
+  // scheduled with publishAt = 21:30 Cairo, so a slow runner makes the video late on our side but YouTube
+  // still releases it at the slot. Before this the slot landed 21:49-22:53.
+  evening: { type: "reel", from: 21 * 60 + 5, to: 23 * 60 + 15, days: [0, 1, 2, 3, 4, 6], tg: true },
+  weekly: { type: "reel", from: 21 * 60 + 5, to: 23 * 60 + 15, days: [5], tg: true },
   midday: { type: "reel", from: 12 * 60 + 30, to: 15 * 60, days: [0, 2, 3, 4, 6] },
   am: { type: "story", from: 9 * 60, to: 11 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6] },
   pm: { type: "story", from: 16 * 60, to: 18 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6] },
@@ -1182,7 +1185,7 @@ async function pipelineGuard(env) {
   return { ok: false, fails: fails.length, alerted: true, newest: fails[0].run_number };
 }
 
-// ---------- layer 2: cadence dispatcher. Own cron trigger; dispatches when the newest article is older than 40 minutes ----------
+// ---------- layer 2: slot+15 dispatcher. Own cron trigger; dispatches only when the slot is empty ----------
 // Publish slots come from data/slots.json in the repo, so the workflow and this worker can never drift apart
 // again (11 Dec: the worker dispatched 04/09/13 while the workflow only accepted 05/11/17, and two slots a day
 // were rejected as "outside the scheduled slots"). Falls back to the owner's list if the fetch fails.
@@ -1209,21 +1212,19 @@ async function slotDispatch(env) {
   const H = { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" };
   const now = Date.now();
   const d = new Date(now);
-  // Owner via main, 18 Dec 2026: no daily ceiling and no publish slots. The dispatcher now runs on a plain
-  // cadence: if the newest article is older than GAP_MIN minutes and no run started inside that window,
-  // dispatch generate.yml - whatever the hour, as long as it is inside the working day.
-  const cairoH = +new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hour12: false, timeZone: "Africa/Cairo" }).format(d);
-  if (cairoH < 6 || cairoH >= 23) return { skipped: "quiet hours" };
-  const GAP_MS = 40 * 60e3;
-  const iso = new Date(now).toISOString();
+  const SLOT_HOURS_UTC = await slotHours();
+  let slot = null;
+  for (const h of SLOT_HOURS_UTC) { const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h, 17); if (t <= now && (slot === null || t > slot)) slot = t; }
+  if (slot === null) slot = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - 1, 20, 17);
+  const iso = new Date(slot).toISOString();
   const rec = async (o) => { try { await env.SUBS.put("slot-dispatch-last", JSON.stringify(Object.assign({ slot: iso, at: new Date().toISOString() }, o)), { expirationTtl: 86400 }); } catch (e) {} return o; };
   const idx = await gj(RAWREPO + "data/articles/index.json?t=" + now);
   const arts = Array.isArray(idx) ? idx : [];
   const newest = arts.reduce((m, a) => Math.max(m, new Date(a.date).getTime() || 0), 0);
-  if (newest && now - newest < GAP_MS) return rec({ skipped: "newest article is fresh", gap_min: Math.round((now - newest) / 60000) });
+  if (newest >= slot - 5 * 60e3) return rec({ skipped: "slot already published" });
   const runs = await gj(`https://api.github.com/repos/${repo}/actions/workflows/generate.yml/runs?per_page=5`, { headers: H });
-  const recent = (runs?.workflow_runs || []).filter((r) => new Date(r.created_at).getTime() >= now - GAP_MS);
-  if (recent.length) return rec({ skipped: "a run started in the last 40 minutes" });
+  const live = (runs?.workflow_runs || []).filter((r) => r.status !== "completed" && new Date(r.created_at).getTime() >= slot - 5 * 60e3);
+  if (live.length) return rec({ skipped: "run already queued or running" });
   const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/generate.yml/dispatches`, { method: "POST", headers: H, body: JSON.stringify({ ref: "main", inputs: { via: "dispatcher" } }) });
   return rec({ dispatched: res.status });
 }

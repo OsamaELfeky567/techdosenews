@@ -3,9 +3,12 @@
 // run that spends everything turns every afternoon run into a fake outage. This gate spreads the pool over
 // the publishing day and records what was spent.
 //
-//   node scripts/ai-budget.mjs gate    -> prints defer=true|false to $GITHUB_OUTPUT and, when deferring,
-//                                         counts a deferred run. Exit code is always 0: waiting for quota
-//                                         is not a failure.
+//   node scripts/ai-budget.mjs gate    -> prints defer/tight/candidates to $GITHUB_OUTPUT. Exit code is
+//                                         always 0: waiting for quota is not a failure.
+//                                         19 Dec 2026 (owner via main): a tight pool no longer stops the
+//                                         run. Behind the pacing curve the gate answers tight=true and
+//                                         candidates=1, and the run publishes with one candidate instead of
+//                                         three; only an exhausted pool (calls >= the day's budget) defers.
 //   node scripts/ai-budget.mjs spend   -> adds this run's AI calls (from .run/result.json) to the day.
 //   node scripts/ai-budget.mjs status  -> prints the day's line (for the health check and the report).
 //
@@ -52,15 +55,25 @@ const line = allowance();
 
 if (cmd === 'gate') {
   const forced = ['1', 'true'].includes(String(process.env.FORCE || ''));
-  const defer = !forced && s.calls >= line;
+  // Two different states, two different answers. `hard` means the day's pool is actually gone, so there is
+  // nothing to spend and the run waits. `tight` means the run is behind the pacing curve: it still publishes,
+  // with one candidate instead of three, because a site that publishes nothing is worse than a cheap article.
+  const hard = s.calls >= BUDGET;
+  const tight = !hard && s.calls >= line;
+  const defer = !forced && hard;
+  const candidates = (!defer && tight) ? 1 : '';
   if (defer) {
     s.deferred_runs = +(s.deferred_runs || 0) + 1;
     write(s);
+  } else if (tight) {
+    s.tight_runs = +(s.tight_runs || 0) + 1;
+    write(s);
   }
   if (process.env.GITHUB_OUTPUT) {
-    fs.appendFileSync(process.env.GITHUB_OUTPUT, `defer=${defer}\nused=${s.calls}\nallowance=${line}\nbudget=${BUDGET}\n`);
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `defer=${defer}\ntight=${tight}\ncandidates=${candidates}\nused=${s.calls}\nallowance=${line}\nbudget=${BUDGET}\n`);
   }
-  console.log('ai-budget: ' + s.calls + '/' + BUDGET + ' calls today, ' + line + ' allowed by this hour -> ' + (defer ? 'deferring this run' : 'running'));
+  console.log('ai-budget: ' + s.calls + '/' + BUDGET + ' calls today, ' + line + ' allowed by this hour -> ' +
+    (defer ? 'deferring this run (pool spent)' : (tight ? 'running with 1 candidate (pacing)' : 'running')));
   process.exit(0);
 }
 

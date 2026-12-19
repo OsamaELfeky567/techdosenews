@@ -89,6 +89,9 @@ jobs:
         if: env.DRY_RUN == 'true' || steps.budget.outputs.defer != 'true'
         env:
           MAX_PER_DAY: ${{ github.event.inputs.max_per_day }}   # empty = no ceiling (owner via main, 18 Dec 2026)
+          # 19 Dec 2026 (owner via main): a tight pool publishes with one candidate instead of deferring the
+          # whole run. Empty on a normal run, so generate.mjs keeps its own default.
+          MAX_TRY: ${{ steps.budget.outputs.candidates }}
           BASE_PER_DAY: ${{ github.event.inputs.max_per_day }}
           MIN_GAP_MIN: '20'
           TG_PER_ARTICLE: '1'

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-19T11:14:10.844Z",
+    "status": "run_cap",
+    "title": "",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 2034",
+      "thin after dropping unverified numbers (596w)",
+      "thin after dropping unverified numbers (647w)",
+      "body rejected: too short (642w)",
+      "thin before expansion 139w < 143"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T10:43:11.036Z",
     "status": "run_cap",
     "title": "",
@@ -688,19 +701,6 @@
     "title": "",
     "errors": [
       "feed coindesk: HTTP 429"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-17T08:29:12.857Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin before expansion 284w < 325",
-      "thin before expansion 307w < 325",
-      "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
-      "structure: 1 empty <li>"
     ],
     "provider": ""
   }

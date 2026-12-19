@@ -297,6 +297,7 @@ const SYSTEM = `أنت محرر أخبار تقنية عربي محترف في �
 قواعد صارمة:
 - لا تترجم حرفيا ولا تنسخ. أعد الصياغة بأسلوب صحفي واضح.
 - لا تضف أي رقم أو اسم أو تاريخ أو سعر غير موجود حرفيا في نص المصدر. إذا لم يذكر المصدر شيئا لا تخمنه، ولا تقربه ولا تجمعه ولا تحسبه من أرقام أخرى.
+- السنة نفسها رقم: أي سنة (2023، 2026، 2027…) لازم تكون مكتوبة حرفيا في المصدر. لو المصدر مش ذاكر السنة اكتب «العام المقبل» أو «السنة الجارية» بدل الرقم، لأن أي جملة فيها سنة غير موجودة في المصدر بتتشال من المقال.
 - أي رقم في المقال (عدد جوائز، عدد ترشيحات، سعر، نسبة، تاريخ، عدد سنوات) لازم يكون مكتوبا بنفس القيمة في نص المصدر. لو المصدر ذكر رقمين متشابهين فاستخدم الرقم الذي يقوله المصدر حرفيا عن الفئة التي تكتب عنها، ولا تخلط بينهما.
 - في الأخبار التي فيها ثلاثة أرقام أو أكثر (جوائز، أسعار، إحصائيات): استخدم مصدرين مستقلين لو متاحين، واذكر اسم كل مصدر في الفقرة الأخيرة. لو مصدر واحد فقط متاح فاذكر أقل عدد ممكن من الأرقام، وفقط ما ورد حرفيا فيه.
 - اذكر اسم المصدر في الفقرة الأخيرة (مثال: بحسب تقرير لموقع X).
@@ -549,7 +550,7 @@ async function generate(c, recentTitles, cats, errors, skipProviders) {
 // Append-only expansion (owner rule, 9 Dec): a draft under the word floor is never rewritten from
 // scratch. One round asks a model for NEW paragraphs built from the source text only, and the loop in
 // expandInPlace repeats that until the piece clears the floor. Returns the added HTML or ''.
-async function appendParagraphs(c, body, need, words, errors) {
+async function appendParagraphs(c, body, need, words, errors, opts) {
   const user = `المصدر: ${c.sourceName}
 عنوان الخبر الأصلي: ${c.title}
 نص المصدر الأصلي:
@@ -561,6 +562,7 @@ ${body}
 المطلوب: أضف إلى هذا المقال فقرات جديدة من عندك تقترب من ${need} كلمة إضافية، بنفس أسلوب المقال وبالعربية الفصحى.
 قواعد الإضافة:
 - معلومات جديدة من نص المصدر فقط، وبدون أي رقم أو اسم أو تاريخ أو سعر أو مواصفة غير موجودة حرفيا فيه.
+- السنة رقم هنا كمان: ممنوع أي سنة مش مكتوبة حرفيا في المصدر، اكتب «العام المقبل» أو «السنة الجارية» بدلها.${opts && opts.noNumbers ? '\n- الإضافة دي بدون أي رقم خالص: لا سنة ولا نسبة ولا سعر ولا رقم قياسي. كلام نوعي مبني على وقائع المصدر بس.' : ''}
 - ممنوع تكرار جملة أو معلومة أو فكرة موجودة في المقال الحالي، وممنوع إعادة صياغة فقراته أو عنوانه.
 - ${need > 200 ? 'من 4 إلى 6 فقرات' : 'من فقرة إلى ثلاث فقرات'}، كل فقرة من 3 إلى 5 جمل، ويمكن أن تبدأ بعنوان فرعي واحد على الأكثر <h2> قصير وواضح.
 - الطلب ده (${need} كلمة) هو الحد الأدنى المطلوب: اكتب فقرات كفاية توصلك له، ومتقللش عنه.
@@ -600,11 +602,11 @@ ${LAYER_MODE === 'separate' ? '' : `${groundingBlock(c)}
 
 // One append-only expansion pass over a draft: grows the same article round by round until it clears
 // the word floor. Returns the number of rounds that actually added words.
-async function expandInPlace(c, a, errors, tag) {
+async function expandInPlace(c, a, errors, tag, opts) {
   const before = wordsOf(a.body);
   const g = await growToFloor({
     body: a.body, floor: MIN_WORDS, ceiling: EXPAND_CEILING, maxRounds: EXPAND_ROUNDS, log,
-    ask: ({ need, words, body }) => appendParagraphs(c, body, need, words, errors),
+    ask: ({ need, words, body }) => appendParagraphs(c, body, need, words, errors, opts),
   });
   if (!g.rounds) return 0;
   a.body = cleanBody(cleanBody(sanitize(g.body)));
@@ -1416,7 +1418,7 @@ function entityHistoryProblem(c) {
         // 18 Dec 2026: dropping an unverified sentence can take a finished 690w body back under the floor.
         // Grow it again (the floor and the number rule both stay), then re-run the same number check once.
         log('  thin after the number check (' + q.words + 'w) - one more expansion pass');
-        rounds += await expandInPlace(c, a, res.errors, 'post-number');
+        rounds += await expandInPlace(c, a, res.errors, 'post-number', { noNumbers: true });
         q = check(a, cats);
         try { const fc2 = bodyFactCheck(a.body, c); if (fc2.dropped && fc2.dropped.length) { a.body = fc2.cleaned; q = check(a, cats); log('  second number check dropped ' + fc2.dropped.length + ' sentence(s), words ' + q.words); } } catch (e) { log('  second number check failed:', e.message); }
         if (q.words < MIN_WORDS) { res.errors.push('thin after dropping unverified numbers (' + q.words + 'w)'); log('  skipping candidate: unverified numbers left it thin'); reject(c, 'thin after unverified numbers dropped (' + q.words + 'w)'); continue; }

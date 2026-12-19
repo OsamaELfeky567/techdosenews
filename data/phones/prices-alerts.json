@@ -1,73 +1,63 @@
 {
-  "at": "2026-12-19T08:50:42.150Z",
-  "alerts": [
-    {
-      "type": "jump",
-      "key": "jumia|honor|هونر X7d 5G|8|256",
-      "name": "هونر X7d 5G",
-      "store": "jumia",
-      "old": 18399,
-      "new": 30000,
-      "pct": 63.1,
-      "at": "2026-12-19T08:50:42.150Z"
-    },
-    {
-      "type": "jump",
-      "key": "jumia|samsung|سامسونج جالاكسي A07 4G|4|64",
-      "name": "سامسونج جالاكسي A07 4G",
-      "store": "jumia",
-      "old": 9685,
-      "new": 19970,
-      "pct": 106.2,
-      "at": "2026-12-19T08:50:42.150Z"
-    },
-    {
-      "type": "jump",
-      "key": "jumia|samsung|سامسونج جالاكسي A17 5G|6|128",
-      "name": "سامسونج جالاكسي A17 5G",
-      "store": "jumia",
-      "old": 16666,
-      "new": 31700,
-      "pct": 90.2,
-      "at": "2026-12-19T08:50:42.150Z"
-    },
-    {
-      "type": "jump",
-      "key": "jumia|xiaomi|شاومي ريدمي نوت 15 5G|8|256",
-      "name": "شاومي ريدمي نوت 15 5G",
-      "store": "jumia",
-      "old": 19766,
-      "new": 30000,
-      "pct": 51.8,
-      "at": "2026-12-19T08:50:42.150Z"
-    },
-    {
-      "type": "jump",
-      "key": "jumia|honor|هونر X7e بلس 5G|8|256",
-      "name": "هونر X7e بلس 5G",
-      "store": "jumia",
-      "old": 20333,
-      "new": 30000,
-      "pct": 47.5,
-      "at": "2026-12-19T08:50:42.150Z"
-    },
-    {
-      "type": "jump",
-      "key": "jumia|realme|ريلمي نوت 60X|3|64",
-      "name": "ريلمي نوت 60X",
-      "store": "jumia",
-      "old": 8500,
-      "new": 12000,
-      "pct": 41.2,
-      "at": "2026-12-19T08:50:42.150Z"
-    }
-  ],
-  "sources": [
-    {
-      "id": "jumia",
-      "ok": true,
-      "rows": 328,
-      "held": 6
-    }
-  ]
+ "at": "2026-12-19T09:01:03.364Z",
+ "alerts": [
+  {
+   "type": "jump",
+   "key": "jumia|infinix|إنفينكس سمارت 10 4G|4|64",
+   "name": "إنفينكس سمارت 10 4G",
+   "store": "jumia",
+   "old": 35950,
+   "new": 17000,
+   "pct": 52.7,
+   "at": "2026-12-19T09:01:03.364Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|honor|هونر X7e بلس 5G|8|256",
+   "name": "هونر X7e بلس 5G",
+   "store": "jumia",
+   "old": 20333,
+   "new": 30000,
+   "pct": 47.5,
+   "at": "2026-12-19T09:01:03.364Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|honor|هونر X7d 5G|8|256",
+   "name": "هونر X7d 5G",
+   "store": "jumia",
+   "old": 18399,
+   "new": 30000,
+   "pct": 63.1,
+   "at": "2026-12-19T09:01:03.364Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|xiaomi|شاومي ريدمي نوت 15 5G|8|256",
+   "name": "شاومي ريدمي نوت 15 5G",
+   "store": "jumia",
+   "old": 19766,
+   "new": 30000,
+   "pct": 51.8,
+   "at": "2026-12-19T09:01:03.364Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|realme|ريلمي نوت 60X|3|64",
+   "name": "ريلمي نوت 60X",
+   "store": "jumia",
+   "old": 8500,
+   "new": 12000,
+   "pct": 41.2,
+   "at": "2026-12-19T09:01:03.364Z"
+  }
+ ],
+ "sources": [
+  {
+   "id": "jumia",
+   "ok": true,
+   "rows": 329,
+   "held": 5
+  }
+ ]
 }

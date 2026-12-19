@@ -595,6 +595,71 @@ else if (s.includes(S27_OPEN_ANCHOR) && s.includes(S27_FN_ANCHOR) && s.includes(
   applied.push('opening clause trim + Arabic social-line guard');
 } else missing.push('opening trim + social guard');
 
+
+// 28) the trim from section 27 cut at any comma and left sentence fragments (main, 20 Dec 2026)
+// Checked offline against the 200 published bodies before the 07:00 run: 73 would have been cut, and the ones I
+// read came out as fragments ("حيث بات بإمكان...", "وذلك في ظل..."). The cut now happens only when what remains
+// opens with a reporting verb, and never when it leaves fewer than 5 words.
+const S28_A = "function trimOpeningClauses(body) {";
+const S28_B = "function check(a, cats) {";
+const S28_FN = String.raw`const OPENING_VERB = /^(و?قد\s+)?(أعلنت|أعلن|كشفت|كشف|أطلقت|أطلق|قالت|قال|أضافت|أضاف|بدأت|بدأ|أتاحت|أتاح|أكدت|أكد|أجرت|أجرى|طرحت|طرح|أصدرت|أصدر|وقعت|وقع|قررت|قرر|اتفقت|اتفق|توصلت|توصل|أقرت|أقر|رفعت|رفع|خفضت|خفض|سجلت|سجل|حققت|حقق|أوقفت|أوقف|علقت|علق|تعتزم|تنوي|تخطط|أوضحت|أوضح|ذكرت|ذكر|أشارت|أشار|لفتت|نشرت|نشر|دشنت|دشن|أبرمت|أبرم|منحت|منح|حصلت|حصل|ستطلق|ستعلن|تستعد)\b/;
+// A first sentence that opens with a subordinate clause is cut only when what remains can stand on its own:
+// it has to start with a reporting verb. Cutting at any comma left fragments like "حيث بات بإمكان" and
+// "وذلك في ظل" in the 200 published bodies (offline check, 20 Dec 2026). A broken sentence is worse than a long one.
+function trimOpeningClauses(body) {
+  const html = String(body || '');
+  const m = html.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+  if (!m) return { body: html, changed: false, dropped: 0, words: 0 };
+  const strip = (t) => String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const sentences = strip(m[1]).split(/(?<=[.!؟])\s+/).filter(Boolean);
+  if (!sentences.length) return { body: html, changed: false, dropped: 0, words: 0 };
+  const wc = (t) => t.split(' ').filter(Boolean).length;
+  let first = sentences[0];
+  let dropped = 0;
+  for (let i = 0; i < 2; i++) {
+    const parts = first.split(/\s*،\s*/);
+    if (parts.length < 2) break;
+    const head = parts[0].trim();
+    const rest = parts.slice(1).join('، ').trim();
+    if (OPENING_FACT.test(head)) break;
+    if (wc(head) < 3) break;
+    if (!OPENING_VERB.test(rest)) break;
+    if (wc(rest) < 6) break;
+    first = rest; dropped++;
+    if (wc(first) <= 22) break;
+  }
+  const words = wc(first);
+  if (!dropped || words < 5) return { body: html, changed: false, dropped: 0, words };
+  const rebuilt = [first, ...sentences.slice(1)].join(' ');
+  return { body: html.replace(m[0], '<p>' + rebuilt + '</p>'), changed: true, dropped, words };
+}
+
+`;
+if (s.includes('OPENING_VERB') || !s.includes('trimOpeningClauses(a.body)')) { /* nothing to do */ }
+else {
+  const a = s.indexOf(S28_A), b = s.indexOf(S28_B);
+  if (a >= 0 && b > a) { s = s.slice(0, a) + S28_FN + s.slice(b); applied.push('trim only before a reporting verb, never below 5 words'); }
+  else missing.push('trim rewrite');
+}
+
+
+// 29) the clause trim is withdrawn (main, 20 Dec 2026). Offline against the 200 published bodies: the wide
+// version cut 73 openings and left fragments in every one I read; the narrow version cut 0 of 200. So the trim
+// cannot help this corpus and can only damage it. The gate is a quality signal, not a publish blocker, so the
+// fix goes to the prompt: a hard length bound on the first sentence, which is what the rejection measures.
+const S29_CALL = "    { const tr = trimOpeningClauses(a.body); if (tr.changed) { a.body = cleanBody(cleanBody(sanitize(tr.body))); log('  opening trimmed: ' + tr.dropped + ' leading clause(s) removed, first sentence now ' + tr.words + ' words'); } }\n";
+const S29_PROMPT_OLD = "- الجملتان الأولى إلزاميتان وبالشكل ده:";
+const S29_PROMPT_NEW = "- الجملتان الأولى إلزاميتان وبحد أقصى 20 كلمة للجملة الأولى و40 كلمة للجملتين معاً، وممنوع أي شق تمهيدي قبل الواقعة، وبالشكل ده:";
+if (s.includes(S29_PROMPT_NEW)) { /* already there */ }
+else if (s.includes(S29_CALL) && s.includes(S29_PROMPT_OLD)) {
+  s = s.replace(S29_CALL, '');
+  const a = s.indexOf('const OPENING_VERB');
+  const b = s.indexOf('function check(a, cats) {');
+  if (a >= 0 && b > a) s = s.slice(0, a) + s.slice(b);
+  s = s.replace(S29_PROMPT_OLD, S29_PROMPT_NEW);
+  applied.push('clause trim withdrawn, first-sentence length bound added to the prompt');
+} else missing.push('trim withdrawal');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

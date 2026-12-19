@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-19T07:53:49.598Z",
+    "status": "run_cap",
+    "title": "",
+    "errors": [
+      "thin after dropping unverified numbers (507w)",
+      "thin after dropping unverified numbers (576w)",
+      "layer rejected: missing",
+      "no editorial layer for عرب هاردوير - not publishing without one",
+      "thin after dropping unverified numbers (634w)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T07:29:29.668Z",
     "status": "no_article_passed",
     "title": "",
@@ -695,19 +708,6 @@
       "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
       "expand gemini:gemini-3.6-flash: Unexpected end of JSON input",
       "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-17T05:47:47.933Z",
-    "status": "ai_failed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin before expansion 258w < 325",
-      "thin before expansion 244w < 325",
-      "thin before expansion 266w < 325",
-      "thin before expansion 247w < 325"
     ],
     "provider": ""
   }

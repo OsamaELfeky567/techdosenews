@@ -1173,6 +1173,10 @@ async function main() {
   const MAX_PROVIDER_FAILS = +(E.MAX_PROVIDER_FAILS || 6);  // 18 Dec 2026: 4 -> 6. Six candidates in a row with no provider answering is a real outage, not a burst; below that the run keeps looking instead of dying on one 429 wave.
   const PROVIDER_BACKOFF_MS = +(E.PROVIDER_BACKOFF_SEC || 40) * 1000;  // 18 Dec 2026: 25s -> 40s, long enough for a model in its 75s cooldown to come back. The 22-minute RUN_BUDGET_MS still caps the whole run.
   let providerFails = 0;
+  // 19 Dec 2026: the count of candidates that failed only on quota. It was assigned without ever being
+  // declared, so the first provider-exhausted candidate ended the run with a ReferenceError instead of a
+  // clean deferral (and the run went red, so nothing was committed).
+  let quotaFails = 0;
 
 // Audit 18 Dec, item 3: no entity may fill the day, the same event is never rewritten inside 72 hours,
 // and a US-local story with no Egyptian or Gulf reader is not our news.

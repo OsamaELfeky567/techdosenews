@@ -97,6 +97,7 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
           set -o pipefail
+          mkdir -p .run
           node scripts/generate.mjs 2>&1 | tee .run/generate.log
 
       # Owner via main, 18 Dec 2026: keep a record of what this run refused and why (rejected candidates,

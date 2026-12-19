@@ -422,10 +422,16 @@ ${groundingBlock(c)}
 // Two counters on purpose (owner via main, 18 Dec 2026): AI_CALLS counts attempts, AI_OK counts the calls
 // that actually came back with text. The daily budget is charged on AI_OK only - a 401 from a bad key or a
 // 429 from a spent quota returned nothing, so charging the budget for it spends the day on failures.
+// 19 Dec 2026: 8 calls in 25 seconds on the first article of the morning is what turns a per-minute limit into
+// a 429 wave that kills the run. One call every AI_MIN_GAP_MS keeps a run under the free tier's requests/minute.
+const AI_MIN_GAP_MS = +(E.AI_MIN_GAP_MS || 2500);
+let lastAiCall = 0;
+async function paceAi() { const gap = Date.now() - lastAiCall; if (gap < AI_MIN_GAP_MS) await sleep(AI_MIN_GAP_MS - gap); lastAiCall = Date.now(); }
 const AI_CALLS = { n: 0 };
 const AI_OK = { n: 0 };
 async function callGemini(model, sys, user) {
   AI_CALLS.n++;
+  await paceAi();
   return RETRY.run('gemini:' + model, async (attempt) => {
     const key = GEMINI_KEYS[Math.min(attempt, GEMINI_KEYS.length - 1)];
     const r = await fetch(`${GEMINI_BASE}/models/${model}:generateContent`, {
@@ -474,6 +480,7 @@ async function probeGroqKeys() {
 
 async function callGroq(sys, user) {
   AI_CALLS.n++;
+  await paceAi();
   return RETRY.run('groq:' + GROQ_MODEL, async (attempt) => {
     const key = GROQ_KEYS[Math.min(attempt, GROQ_KEYS.length - 1)];
     const r = await fetch(GROQ_BASE + '/chat/completions', {
@@ -1155,7 +1162,10 @@ async function main() {
   // Owner rule (11 Dec): a failed candidate never leaves the slot empty - move to the next one in the same
   // run and keep going until something publishes or the list is spent. Every rejection is recorded with its
   // reason so the slot report can say how many were tried and why they failed.
-  const MAX_TRY = +(E.MAX_TRY || uniq.length);   // no fixed cap: the time budget is the only stop
+  // 19 Dec 2026: a run used to walk every candidate until the 22-minute budget ran out. One run spent 31
+  // drafts + 9 expansions + 10 proofreads and published nothing, and the project's free requests were gone by
+  // 07:00. Eight candidates is enough for one article; the dispatcher brings another run in under an hour.
+  const MAX_TRY = +(E.MAX_TRY || Math.min(uniq.length, 8));
   // 17 Dec 2026: three runs in a row died on the first 429 (Groq rate limit + Gemini "high demand") and
   // nothing published for six hours. A provider failure now costs one candidate, not the run.
   // 17 Dec 2026 (owner via main): the free quota was being spent growing drafts that then failed the
@@ -1177,6 +1187,7 @@ async function main() {
   // declared, so the first provider-exhausted candidate ended the run with a ReferenceError instead of a
   // clean deferral (and the run went red, so nothing was committed).
   let quotaFails = 0;
+  let quotaStreak = 0;
 
 // Audit 18 Dec, item 3: no entity may fill the day, the same event is never rewritten inside 72 hours,
 // and a US-local story with no Egyptian or Gulf reader is not our news.
@@ -1255,6 +1266,11 @@ function entityHistoryProblem(c) {
       const mine = res.errors.slice(errsBefore).map(String);
       const quotaThis = mine.length > 0 && mine.every(e => /429|quota|exceed|rate limit|503|high demand/i.test(e));
       if (quotaThis) quotaFails = (quotaFails || 0) + 1;
+      // Two candidates in a row where every provider answered 429/503 means the project's daily requests are
+      // gone (they reset at 00:00 Pacific = 10:00 Cairo). Until now the run kept trying for twenty minutes:
+      // the 07:22 run made ~90 attempts, none could succeed, and every run after it was just as stuck.
+      quotaStreak = quotaThis ? quotaStreak + 1 : 0;
+      if (quotaStreak >= 2) { log('  two candidates in a row with no provider answering - the quota is spent, ending the run'); return finish('deferred_quota'); }
       res.provider_failures = providerFails;
       log('  providers failed for this candidate (' + providerFails + '/' + MAX_PROVIDER_FAILS + ')');
       if (providerFails >= MAX_PROVIDER_FAILS) {

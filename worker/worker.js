@@ -1263,7 +1263,7 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
 // ---------- pipeline guard: a workflow that keeps failing must be visible in the same hour ----------
 // 11 Dec 2026: one bad character in generate.yml (a colon inside a step name) made 30 runs fail in a row
 // and the site was dark for two and a half hours, with nothing telling anyone. This checks the last four
-// generate.yml runs on every cron tick and posts one Telegram alert (at most once an hour) when three or
+// generate.yml runs on every cron tick and DMs the owner one alert (at most once an hour) when three or
 // more of them failed. It never dispatches and never changes the workflow.
 async function pipelineGuard(env) {
   if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
@@ -1281,9 +1281,17 @@ async function pipelineGuard(env) {
   const text = "⚠️ خط النشر واقع: آخر " + runs.length + " لفات من generate.yml، منهم " + fails.length + " فاشلة.\n" +
     "آخر لفة فاشلة: #" + fails[0].run_number + " الساعة " + new Date(fails[0].created_at).toLocaleString("en-GB", { timeZone: "Africa/Cairo" }) + " (القاهرة)\n" +
     "افتح Actions وشوف الخطأ، والموقع مش بينشر طول ما ده شغال.";
-  await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, disable_web_page_preview: true });
+  // 19 Dec 2026 (owner via main): this alert belongs to the owner, not to the channel. Four of them sat in
+  // @TDArabi_News on 18-19 Dec where every subscriber could read them. It goes to the owner's own chat with
+  // the bot - ALERT_CHAT (worker var) or the "alert-chat" KV key - and NEVER falls back to the channel.
+  const alertChat = String(env.ALERT_CHAT || "").trim() || (await env.SUBS.get("alert-chat")) || "";
   await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 86400 });
-  return { ok: false, fails: fails.length, alerted: true, newest: fails[0].run_number };
+  if (!alertChat) {
+    console.log("pipeline guard: no private alert chat set - alert kept in the log only: " + text.replace(/\n/g, " | "));
+    return { ok: false, fails: fails.length, alerted: "no private chat", newest: fails[0].run_number };
+  }
+  const sent = await tg(env, "sendMessage", { chat_id: alertChat, text, disable_web_page_preview: true });
+  return { ok: false, fails: fails.length, alerted: !!(sent && sent.ok), newest: fails[0].run_number, private_chat: true, error: sent && sent.ok ? undefined : (sent && sent.description) };
 }
 
 // ---------- layer 2: slot+15 dispatcher. Own cron trigger; dispatches only when the slot is empty ----------

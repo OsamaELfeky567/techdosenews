@@ -391,6 +391,18 @@ function groundingBlock(c) {
     + gf.map((f, i) => `${i + 1}. ${f.label}: ${f.value} — المصدر: ${f.name} — ${f.url} — تاريخ القراءة: ${f.as_of || 'غير محدد'}`).join('\n') + '\n';
 }
 
+// Every number that appears in the source, as the only numbers the article may use (owner via main, 19 Dec 2026).
+function allowedNumbers(c) {
+  const text = [c.title, c.fullText, (c.extra || []).map(x => x.text || x.title).join(' ')].filter(Boolean).join(' ');
+  const out = [];
+  for (const m of String(text).match(/[0-9]+(?:[.,][0-9]+)?/g) || []) {
+    const v = m.replace(/,/g, '');
+    if (!out.includes(v)) out.push(v);
+    if (out.length >= 40) break;
+  }
+  return out;
+}
+
 function userPrompt(c, recentTitles, cats) {
   return `المصدر: ${c.sourceName}
 عنوان الخبر الأصلي: ${c.title}
@@ -408,7 +420,7 @@ ${recentTitles.map(t => '- ' + t).join('\n')}
 
 ${groundingBlock(c)}
 - كل رقم في المقال لازم يكون مكتوبا حرفيا في المصدر أو في «بيانات موثقة» أعلاه. ممنوع أي تقدير أو حساب من عندك، وممنوع «حوالي» أو «أكثر من» لأي رقم غير مذكور، وممنوع رقم من معرفتك العامة.
-أعد JSON بهذه الحقول بالضبط:
+${(() => { const nums = allowedNumbers(c); return nums.length ? '- الأرقام المسموحة في هذا المقال هي دي فقط: ' + nums.join('، ') + '. أي رقم غير موجود في القائمة ممنوع تماما، حتى لو كنت متأكدا منه.\n' : ''; })()}أعد JSON بهذه الحقول بالضبط:
 {"is_duplicate":false,"title":"","excerpt":"جملتان","body":"<p>..</p>","category":"واحد من: ${cats.join(', ')}","tags":["3 إلى 6 كلمات"],"seo_title":"","meta_description":"140 إلى 160 حرف","seo_slug":"english-lowercase-slug","focus_keyword":"","primary_company":"","telegram_summary":"سطران بدون وسوم","image_query":"English search words for a stock photo","image_fit":"generic","analysis":"الطبقة التحريرية: معلومة مضافة بمصدرها ثم رأي الموقع","analysis_facts":[{"name":"اسم المصدر","url":"https://...","value":"الرقم حرفيا","as_of":"YYYY-MM-DD"}],"hasEgyptImpact":false,"is_rumor":false,"social_title":"","saves":""}`;
 }
 
@@ -679,8 +691,15 @@ ${body}
   if (GROQ_KEYS.length) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
   for (const [name, fn] of tries) {
     if (RETRY.cooling.has(name)) { log('  skip', name, '(failed earlier in this run)'); continue; }
-    try { const out = parseJSON(await fn()); if (out && typeof out.body === 'string' && out.body.length > 100) { log('  proofread via', name); return out.body; } }
-    catch (e) { errors.push('proofread ' + name + ': ' + String(e.message).slice(0, 160)); await sleep(1500); }
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try { const out = parseJSON(await fn()); if (out && typeof out.body === 'string' && out.body.length > 100) { log('  proofread via', name); return out.body; } break; }
+      catch (e) {
+        const msg = String(e.message).slice(0, 160);
+        // a 503 is the provider being busy, not the article being wrong: wait and try the same call again
+        if (e.status === 503 && attempt < 3) { log('  proofread ' + name + ' 503 - retry ' + attempt + '/2'); await sleep(4000 * attempt); continue; }
+        errors.push('proofread ' + name + ': ' + msg); await sleep(1500); break;
+      }
+    }
   }
   return null;
 }

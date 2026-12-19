@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-19T16:04:45.504Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "عرب هاردوير"
+    ],
+    "reasons": [
+      "feed decrypt: This operation was aborted",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "duplicate source link already published: https://arabhardware.net/news/microsoft-post-quantum-cryptography-2027"
+    ]
+  },
+  {
     "at": "2026-12-19T15:54:47.189Z",
     "status": "no_article_passed",
     "words_tried": [],

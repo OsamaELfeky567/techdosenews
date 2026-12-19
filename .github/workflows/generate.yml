@@ -212,10 +212,23 @@ jobs:
               continue
             fi
             git commit -m "auto: publish article [bot]" || true
-            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
-            sleep 10
+            # Owner via main, 19 Dec 2026: a social run can push between our merge and our push.
+            # Rebase onto whatever landed in that window (autostash keeps the generated tree), then push.
+            if git pull --rebase --autostash -q origin main 2>/dev/null; then :; else
+              echo "rebase before push failed on attempt $i"
+              git rebase --abort 2>/dev/null || true
+            fi
+            if git push origin HEAD:main; then
+              git fetch -q origin main
+              if git merge-base --is-ancestor HEAD origin/main; then
+                echo "pushed on attempt $i and verified on origin ($(git rev-parse --short HEAD))"
+                exit 0
+              fi
+              echo "push reported ok but HEAD is not on origin - retrying"
+            fi
+            sleep $((i * 10))
           done
-          echo "push failed after 3 attempts"
+          echo "::error::push failed after 3 attempts - this run's article is NOT on main"
           exit 1
 
       # Owner via main, 16 Dec 2026: the TD channel and the Stickman channel stay separate everywhere.

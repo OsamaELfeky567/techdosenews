@@ -40,7 +40,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: tts-articles
+  group: generate
   cancel-in-progress: false
 
 jobs:

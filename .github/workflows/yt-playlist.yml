@@ -1,5 +1,9 @@
 name: Create a YouTube playlist (one-off)
 
+concurrency:
+  group: yt-playlist
+  cancel-in-progress: false
+
 # Manual only. The Studio UI refused to create the «قصص الصحابة» playlist, so it is created through the
 # API with the same token the uploader uses. Safe to re-run: an existing playlist with the same title is
 # reused, never duplicated. The result lands in data/yt-playlist.json so it can be read without the log.

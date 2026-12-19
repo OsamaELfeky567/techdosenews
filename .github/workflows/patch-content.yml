@@ -1,5 +1,9 @@
 name: Patch the generator (content rules)
 
+concurrency:
+  group: patch-content
+  cancel-in-progress: false
+
 # Manual only. Applies the content-rule edits to scripts/generate.mjs inside the runner, because the GitHub
 # web editor silently drops a paste into a file this size. Idempotent: a second run changes nothing.
 on:

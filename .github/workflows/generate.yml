@@ -113,7 +113,7 @@ jobs:
         run: node scripts/ai-budget.mjs spend
 
       - name: Narrate the article (Gemini TTS, free tier)
-        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''
+        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == '' && steps.budget.outputs.defer != 'true'
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -147,11 +147,11 @@ jobs:
           node scripts/tts-article.mjs --limit 1 --max-age-hours 6
 
       - name: Install ImageMagick before the build (og cards and Discover images are rendered with it)
-        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''
+        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == '' && steps.budget.outputs.defer != 'true'
         run: sudo apt-get install -y -qq imagemagick
 
       - name: Build static pages, sitemaps and rss
-        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''
+        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == '' && steps.budget.outputs.defer != 'true'
         run: |
           node scripts/hero-assets.mjs 4 || echo "hero assets skipped"
           node scripts/build-site.mjs --all
@@ -159,22 +159,22 @@ jobs:
 
       # Owner via main, 19 Dec 2026: the source block (name, link, date) is on every article page.
       - name: Ensure the source block on every article
-        if: env.DRY_RUN != 'true'
+        if: env.DRY_RUN != 'true' && steps.budget.outputs.defer != 'true'
         continue-on-error: true
         run: node scripts/ensure-sources.mjs
 
       - name: Story card for trend articles
-        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''
+        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == '' && steps.budget.outputs.defer != 'true'
         run: |
           rm -f .run/story.json .run/story-args.json
-          node -e "const r=require('./.run/result.json'); if(!(r.published&&r.published.trend_desk)){console.log('not a trend article - no story');process.exit(0);} require('fs').writeFileSync('.run/story-args.json',JSON.stringify({url:r.published.url,path:r.published.url.replace(/^https?:\/\/[^/]+/,'').replace(/^\//,'')+'index.html',id:r.published.id||''}));"
+          node -e "const fs=require('fs'); if(!fs.existsSync('./.run/result.json')){console.log('no run result (generate skipped) - no story');process.exit(0);} const r=JSON.parse(fs.readFileSync('./.run/result.json','utf8')); if(!(r.published&&r.published.trend_desk)){console.log('not a trend article - no story');process.exit(0);} fs.writeFileSync('.run/story-args.json',JSON.stringify({url:r.published.url,path:r.published.url.replace(/^https?:\/\/[^/]+/,'').replace(/^\//,'')+'index.html',id:r.published.id||''}));"
           if [ -f .run/story-args.json ]; then
             node scripts/ig-story.mjs "$(node -p "require('./.run/story-args.json').path")" "$(node -p "require('./.run/story-args.json').id")" > .run/story.json || echo '{"ok":false}' > .run/story.json
             cat .run/story.json
           fi
 
       - name: Commit and push
-        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''
+        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == '' && steps.budget.outputs.defer != 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'

@@ -80,7 +80,7 @@ else missing.push('opening gate pass line');
 // body fell under it. Asking for 750-950 leaves room for that removal without moving the floor itself.
 const WORDS_OLD = "- طول المقال إلزامي: لا يقل أبداً عن 650 كلمة ولا يزيد عن 950 كلمة.";
 const WORDS_NEW = "- طول المقال إلزامي: لا يقل أبداً عن 750 كلمة ولا يزيد عن 950 كلمة (استهدف 800).";
-if (s.includes(WORDS_NEW)) { /* already there */ }
+if (s.includes(WORDS_NEW) || s.includes('وهو نتيجة مباشرة للأقسام الستة')) { /* already there */ }
 else if (s.includes(WORDS_OLD)) { s = s.replace(WORDS_OLD, WORDS_NEW); applied.push('writer aims at 800 words instead of 650'); }
 else missing.push('writer word target');
 
@@ -307,6 +307,23 @@ if (s.includes('budget.calls')) {
   if (!s.includes('budget.calls')) applied.push('removed the dead budget.calls reference');
   else missing.push('remove the dead budget.calls reference');
 }
+
+
+// 19) length is enforced by structure, not by asking (owner via main, 19 Dec 2026)
+// The prompt asked for 750-950 words and 3-5 <h2> sections with 3-5 sentences each. Four sections of two
+// paragraphs is ~400 words, which is exactly what the drafts came back at (median 387) while the length line
+// was ignored. The structure now implies the length: six sections, two paragraphs each, 120-160 words per
+// section. The floor itself does not move.
+const STRUCT_OLD = "- بنية المقال بالترتيب: (1) ماذا حدث في فقرة افتتاحية واضحة، (2) لماذا يهم القارئ العربي (استنتاج مبني فقط على وقائع المصدر، بدون اختلاق تأثير على مصر أو الأسواق العربية)، (3) أبرز النقاط في قائمة <ul>، (4) ما الذي لم يتأكد بعد أو ما الخطوة التالية.";
+const STRUCT_NEW = "- بنية المقال إلزامية وعدد الأقسام جزء منها: ستة أقسام على الأقل، لكل قسم عنوان <h2> قصير وفقرتان على الأقل، وكل فقرة من 3 إلى 5 جمل (120 إلى 160 كلمة للقسم). ترتيب الأقسام: (1) ماذا حدث في فقرة افتتاحية واضحة، (2) لماذا يهم القارئ العربي (استنتاج مبني فقط على وقائع المصدر، بدون اختلاق تأثير على مصر أو الأسواق العربية)، (3) أبرز النقاط في قائمة <ul>، (4) التفاصيل التقنية أو الأرقام كما وردت في المصدر، (5) المقارنة بما سبقه أو بمنافسيه مما ذكره المصدر فقط، (6) ما لم يتأكد بعد والخطوة التالية. لو كان المصدر لا يحتمل أحد الأقسام فاكتبه عن تفصيل آخر من المصدر نفسه، ولا تحذف القسم ولا تقصّر المقال.";
+const LEN_OLD = "- طول المقال إلزامي: لا يقل أبداً عن 750 كلمة ولا يزيد عن 950 كلمة (استهدف 800).";
+const LEN_NEW = "- طول المقال إلزامي: لا يقل أبداً عن 750 كلمة ولا يزيد عن 950 كلمة (استهدف 800)، وهو نتيجة مباشرة للأقسام الستة: 6 × 120 إلى 160 كلمة = 720 إلى 960 كلمة.";
+if (s.includes('بنية المقال إلزامية وعدد الأقسام')) { /* already there */ }
+else if (s.includes(STRUCT_OLD) && s.includes(LEN_OLD)) {
+  s = s.replace(STRUCT_OLD, STRUCT_NEW);
+  s = s.replace(LEN_OLD, LEN_NEW);
+  applied.push('six-section structure that implies the word floor');
+} else missing.push('six-section structure');
 
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }

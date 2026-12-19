@@ -1,30 +1,60 @@
 {
- "date": "2026-12-18",
- "checked_at": "2026-12-18T05:18:16.216Z",
- "cairo_time": "07:18",
- "overall": "ok",
- "summary": "7/9 platforms published on time, 2 not measurable",
+ "date": "2026-12-19",
+ "checked_at": "2026-12-19T05:02:27.269Z",
+ "cairo_time": "07:02",
+ "overall": "broken",
+ "summary": "10/12 platforms published on time, 1 down, 1 not measurable",
  "repaired": [],
- "alerts": [],
+ "alerts": [
+  "site: no article published in the last 12h (newest is 17.2h old)"
+ ],
+ "candidates": {
+  "day": "2026-12-18",
+  "runs": 18,
+  "question_only": {
+   "kept": 6,
+   "dropped": 543
+  },
+  "top_rejections": [
+   "thin, expansion budget spent x264",
+   "thin before expansion x36",
+   "no editorial layer x17",
+   "thin after unverified numbers dropped x17",
+   "no named entity x14"
+  ],
+  "ai_failures": [
+   "groq:openai/gpt-oss-120b :: other (groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_re) x30",
+   "gemini:gemini-3.1-flash-lite :: 429 x17",
+   "gemini:gemini-3.5-flash-lite :: 503 x17",
+   "gemini:gemini-3.6-flash :: 429 x14"
+  ],
+  "statuses": {
+   "no_article_passed": 4,
+   "published": 3,
+   "ai_failed": 10,
+   "deferred_quota": 1
+  }
+ },
  "platforms": {
   "site": {
    "key": "site",
-   "ok": true,
-   "newest": "2026-12-18T05:07:32.692Z",
-   "age_hours": 0.2,
-   "today": 1,
+   "ok": false,
+   "newest": "2026-12-18T11:47:48.257Z",
+   "age_hours": 17.2,
+   "today": 0,
    "yesterday": 4,
-   "target_per_day": 8,
-   "total": 198,
-   "newest_url": "https://td-arabi.com/news/samsung-galaxy-a17-5g-price-egypt-7ta4l7/",
-   "reason": null,
-   "repair": null
+   "last_24h": 4,
+   "target_per_day": "3-4",
+   "total": 200,
+   "newest_url": "https://td-arabi.com/news/microsoft-warns-windows-11-update-bug-wzl1hu/",
+   "reason": "no article published in the last 12h (newest is 17.2h old)",
+   "repair": "generate.yml is dispatched by the td-bot worker every 40 minutes; nothing to do here"
   },
   "telegram": {
    "key": "telegram",
    "ok": true,
-   "newest": "2026-12-18T05:03:33+00:00",
-   "age_hours": 0.2,
+   "newest": "2026-12-18T20:56:52+00:00",
+   "age_hours": 8.1,
    "posts_on_page": 20,
    "repair": null,
    "reason": null
@@ -32,35 +62,39 @@
   "facebook": {
    "key": "facebook",
    "ok": true,
-   "last_24h": 9,
-   "last_7d": 54,
-   "followers": 88,
+   "last_24h": 7,
+   "last_7d": 55,
+   "followers": 91,
    "repair": null,
    "reason": null
   },
   "instagram": {
    "key": "instagram",
    "ok": true,
-   "last_carousel": "2026-12-17",
+   "last_carousel": "2026-12-18",
    "last_status": "published",
-   "permalink": "https://www.instagram.com/p/DhD2jGfmXKO/",
-   "followers": 35,
+   "permalink": "https://www.instagram.com/p/DhGbYYtD_X6/",
+   "followers": 36,
    "repair": null,
    "reason": null
   },
   "x": {
    "key": "x",
-   "ok": null,
-   "measured": false,
-   "reason": "X posts go out through Buffer and the worker keeps no readable record of them; nothing here can confirm today's post",
+   "ok": true,
+   "measured": true,
+   "last_at": "2026-12-18T11:50:09.677Z",
+   "last_url": "https://td-arabi.com/news/microsoft-warns-windows-11-update-bug-wzl1hu/",
+   "age_hours": 17.2,
+   "posts_recorded": 2,
+   "reason": null,
    "repair": null
   },
   "youtube_td": {
    "key": "youtube_td",
    "ok": true,
-   "last_date": "2026-12-17",
-   "age_hours": 9.8,
-   "count": 16,
+   "last_date": "2026-12-18",
+   "age_hours": 9.5,
+   "count": 17,
    "reason": null,
    "repair": null
   },
@@ -69,29 +103,60 @@
    "ok": null,
    "measured": false,
    "exists": true,
-   "reason": "the account exists (@tdarabi) but the upload is manual through the browser - no token, no API path, so today's post cannot be confirmed from here",
-   "repair": "needs a free automated route (or the browser upload stays a daily manual step)"
+   "owner": "tiktok-platform-agent",
+   "reason": "TikTok is the TikTok platform agent's responsibility, not the content machine's - no token, no API path, nothing measured here",
+   "repair": null
   },
   "stickman": {
    "key": "stickman",
    "ok": true,
    "measured": true,
-   "newest_title": "السيرة في الصحيحين | الحلقة العاشرة: ما يكذب محمد إذا حدث",
-   "newest_published": "2026-12-17T17:00:13Z",
-   "age_hours": 12.3,
+   "newest_title": "السيرة في الصحيحين | الحلقة الحادية عشرة: دعا ربه يوم بدر، ونادى القتلى في القليب",
+   "newest_published": "2026-12-18T17:00:33Z",
+   "age_hours": 12,
    "recent": [
-    "2026-12-17T17:00:13Z",
-    "2026-12-17T08:00:08Z",
-    "2026-12-16T17:00:08Z"
+    "2026-12-18T17:00:33Z",
+    "2026-12-18T08:00:29Z",
+    "2026-12-17T17:00:13Z"
    ],
    "reason": null,
    "repair": null,
    "note": "scheduled (private/upcoming) videos are not visible here; this reads what is already public"
   },
+  "volume": {
+   "key": "volume",
+   "ok": true,
+   "last_24h": 4,
+   "target": "3-4",
+   "runs_24h": {
+    "total": 43,
+    "failed": 7
+   },
+   "reason": null,
+   "repair": null
+  },
+  "page_read": {
+   "key": "page_read",
+   "ok": true,
+   "status": 200,
+   "url": "https://td-arabi.com/news/microsoft-warns-windows-11-update-bug-wzl1hu/",
+   "reason": null,
+   "repair": null
+  },
+  "ai_budget": {
+   "key": "ai_budget",
+   "ok": true,
+   "measured": true,
+   "calls": 0,
+   "budget": 600,
+   "deferred_runs": 2,
+   "reason": "0/600 AI calls used today, 2 run(s) deferred for quota",
+   "repair": null
+  },
   "worker": {
    "key": "worker",
    "ok": true,
-   "stats_age_hours": 0.1,
+   "stats_age_hours": 0.3,
    "reason": null,
    "repair": null
   }

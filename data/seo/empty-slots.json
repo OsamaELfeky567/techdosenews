@@ -1,5 +1,60 @@
 [
   {
+    "at": "2026-12-19T12:29:23.413Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 195,
+    "tried": 8,
+    "rejected": [
+      {
+        "title": "GTA 6 تحصد ثماني كؤوس بلاتينية في جوائز مدونة PlayStation 2026",
+        "source": "عرب هاردوير",
+        "reason": "opening gate: the first two sentences run 52 words before the answer"
+      },
+      {
+        "title": "Expanding our safeguards on AI research",
+        "source": "Google Trends",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "How to Play the Grand Theft Auto Games in Order",
+        "source": "IGN",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      },
+      {
+        "title": "New Halo Movie And Warcraft TV Series Announced By Skydance",
+        "source": "GameSpot",
+        "reason": "opening gate: the first two sentences run 62 words before the answer"
+      },
+      {
+        "title": "تحديث Chrome 159 يصلح 16 ثغرة أخرى بعد يومين من الإصدار السابق",
+        "source": "عرب هاردوير",
+        "reason": "opening gate: the first two sentences run 52 words before the answer"
+      },
+      {
+        "title": "GTA 5 Saw Sales Surge During GTA 6 Launch Month",
+        "source": "GameSpot",
+        "reason": "opening gate: the first two sentences run 56 words before the answer"
+      },
+      {
+        "title": "Your new phone might not be as new as you think. Here&#8217;s how to check",
+        "source": "Android Authority",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      },
+      {
+        "title": "iPhone Air 2, 18 and 18e dummy units detail their design changes",
+        "source": "GSMArena",
+        "reason": "opening gate: the first two sentences run 58 words before the answer"
+      }
+    ],
+    "errors": [
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.6-flash: fetch failed",
+      "no editorial layer for Google Trends - not publishing without one",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo"
+    ]
+  },
+  {
     "at": "2026-12-19T11:57:17.744Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

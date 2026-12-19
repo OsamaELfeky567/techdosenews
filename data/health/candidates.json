@@ -1356,7 +1356,7 @@
    }
   },
   "2026-12-19": {
-   "runs": 10,
+   "runs": 11,
    "rejected": [
     {
      "at": "2026-12-19T07:07:38.271Z",
@@ -1473,14 +1473,46 @@
     {
      "at": "2026-12-19T11:49:13.088Z",
      "reason": "opening gate: the first two sentences run 64 words before the answer"
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "reason": "opening gate: the first two sentences run 52 words before the answer"
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "reason": "no editorial layer"
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "reason": "opening gate: the first two sentences run 62 words before the answer"
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "reason": "opening gate: the first two sentences run 52 words before the answer"
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "reason": "opening gate: the first two sentences run 56 words before the answer"
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "reason": "opening gate: the first two sentences run 58 words before the answer"
     }
    ],
    "counts": {
     "thin body Nw": 2,
-    "opening gate: the first two sentences run N words before the answer": 11,
+    "opening gate: the first two sentences run N words before the answer": 16,
     "thin after unverified numbers dropped": 8,
-    "no editorial layer": 2,
-    "opening gate: the first two sentences carry no fact": 2,
+    "no editorial layer": 3,
+    "opening gate: the first two sentences carry no fact": 4,
     "body too short": 1,
     "thin before expansion": 2,
     "structure N empty <p>": 1
@@ -1491,7 +1523,7 @@
     "gemini:gemini-3.6-flash :: 429": 7,
     "groq:openai/gpt-oss-120b :: 429": 5,
     "groq:openai/gpt-oss-120b :: other (groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_re)": 1,
-    "gemini:gemini-3.5-flash-lite :: 503": 5,
+    "gemini:gemini-3.5-flash-lite :: 503": 6,
     "gemini:gemini-3.6-flash :: other (fetch failed)": 1,
     "gemini:gemini-3.5-flash-lite :: other (Expected double-quoted property name in JSON at position 2034)": 1,
     "gemini:gemini-3.5-flash-lite :: other (Expected double-quoted property name in JSON at position 2278)": 1
@@ -1500,7 +1532,7 @@
    "statuses": {
     "ai_failed": 2,
     "published": 3,
-    "no_article_passed": 2,
+    "no_article_passed": 3,
     "run_cap": 3
    },
    "runs_list": [
@@ -1613,16 +1645,27 @@
       "passed": 2,
       "rejected": 6
      }
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "tried": 8,
+     "rejected": 8,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 7
+     }
     }
    ],
    "opening_gate": {
-    "passed": 19,
-    "rejected": 13,
+    "passed": 20,
+    "rejected": 20,
     "reasons": {
-     "the first two sentences run N words before the answer": 11,
-     "the first two sentences carry no fact (no number, company or product)": 2
+     "the first two sentences run N words before the answer": 16,
+     "the first two sentences carry no fact (no number, company or product)": 4
     },
-    "share_passed": 59.4
+    "share_passed": 50
    },
    "drafts": [
     {
@@ -2362,21 +2405,105 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 3298
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 3347
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2457
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2141
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2251
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2041
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2017
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2582
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2169
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3352
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3130
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3334
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3600
+    },
+    {
+     "at": "2026-12-19T12:36:03.423Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3677
     }
    ],
    "quality_rejection": {
-    "tried": 50,
-    "rejected": 29,
-    "share": 58
+    "tried": 58,
+    "rejected": 37,
+    "share": 63.8
    },
    "last": {
-    "at": "2026-12-19T11:49:13.088Z",
+    "at": "2026-12-19T12:36:03.423Z",
     "status": "no_article_passed",
-    "candidates": 198,
+    "candidates": 195,
     "tried": 8,
     "rejected": 8
    }
   }
  },
- "updated": "2026-12-19T11:49:13.088Z"
+ "updated": "2026-12-19T12:36:03.423Z"
 }

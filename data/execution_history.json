@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-19T12:29:23.413Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.6-flash: fetch failed",
+      "no editorial layer for Google Trends - not publishing without one",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T11:57:17.744Z",
     "status": "no_article_passed",
     "title": "",
@@ -695,18 +707,6 @@
       "thin after dropping unverified numbers (485w)",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
       "thin after dropping unverified numbers (376w)"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-17T09:29:13.897Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (361w)",
-      "proofread gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 4278",
-      "thin after dropping unverified numbers (246w)"
     ],
     "provider": ""
   }

@@ -247,7 +247,10 @@ jobs:
           for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break || sleep 6; done
 
       - name: Notify (Telegram + IndexNow)
-        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == ''
+        # 19 Dec 2026: notify.mjs reads .run/result.json, and a run deferred by the budget gate never
+        # writes it - the step then died on ENOENT and failed the whole run (13:56Z). Same guard as
+        # every other step that needs an article.
+        if: env.DRY_RUN != 'true' && hashFiles('.run/skip') == '' && steps.budget.outputs.defer != 'true'
         env:
           # 18 Dec 2026: this used to sit in the "Generate article" step only, where notify.mjs never
           # read it, so no article reached the channel - only the worker's own daily posts did.

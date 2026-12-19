@@ -187,6 +187,244 @@ rules:
   - pattern: "ads.txt"
     owner: owner
 
+  # ── مكمّل ١٩ ديسمبر: كل سطر هنا له دليل من السكربت أو الـworkflow الذي يكتب الملف ──
+  - pattern: ".github/workflows/health-check.yml"
+    owner: sre
+  - pattern: ".github/workflows/tests-workflow.yml"
+    owner: sre
+  - pattern: ".github/workflows/indexnow-bulk.yml"
+    owner: site
+  - pattern: ".github/workflows/layer-ab.yml"
+    owner: edit
+  - pattern: ".github/workflows/patch-content.yml"
+    owner: prod
+  - pattern: ".github/workflows/tts-keeper.yml"
+    owner: prod
+  - pattern: ".github/workflows/yt-playlist.yml"
+    owner: yt
+
+  # جذر وملفات ثابتة
+  - pattern: "sw.js"
+    owner: site
+  - pattern: "push-sw.js"
+    owner: site
+  - pattern: "OneSignalSDKWorker.js"
+    owner: site
+  - pattern: "robots.txt"
+    owner: site
+  - pattern: "llms.txt"
+    owner: site
+  - pattern: "manifest.webmanifest"
+    owner: site
+  - pattern: "pt-*/**"
+    owner: site
+  - pattern: "favicon-16.png"
+    owner: site
+  - pattern: "favicon-32.png"
+    owner: site
+  - pattern: "admin_config.json"
+    owner: site
+  - pattern: ".gitignore"
+    owner: owner
+  - pattern: ".nojekyll"
+    owner: owner
+  - pattern: "skills-lock.json"
+    owner: owner
+  - pattern: "opencode.json"
+    owner: owner
+  - pattern: "30b3490761e54946bcce8a978d5d218c.txt"
+    owner: owner
+  - pattern: "pipeline_production.js"
+    owner: prod
+  - pattern: ".run/**"
+    owner: sre
+  - pattern: "config/limits.json"
+    owner: sre
+  - pattern: "config/schedule.json"
+    owner: sre
+  - pattern: "assets/**"
+    owner: prod
+  - pattern: "tools/**"
+    owner: sre
+  - pattern: "video/test/**"
+    owner: yt
+
+  # بيانات: المالك = من يكتبها (مأخوذ من مراجع السكربتات)
+  - pattern: "data/ai-budget.json"
+    owner: prod
+  - pattern: "data/article-counter.json"
+    owner: prod
+  - pattern: "data/execution_history.json"
+    owner: prod
+  - pattern: "data/keywords.json"
+    owner: prod
+  - pattern: "data/source_statistics.json"
+    owner: prod
+  - pattern: "data/baseline/**"
+    owner: site
+  - pattern: "data/daily-tools.json"
+    owner: site
+  - pattern: "data/deleted-articles.json"
+    owner: site
+  - pattern: "data/gsc-status.json"
+    owner: site
+  - pattern: "data/guides.json"
+    owner: site
+  - pattern: "data/hero.json"
+    owner: site
+  - pattern: "data/indexnow-submitted.json"
+    owner: site
+  - pattern: "data/internal-pins.json"
+    owner: site
+  - pattern: "data/noindex.json"
+    owner: site
+  - pattern: "data/projects.json"
+    owner: site
+  - pattern: "data/webmaster-status.json"
+    owner: site
+  - pattern: "data/adsense-fix-2026-12-18.json"
+    owner: site
+  - pattern: "data/tdlab-episodes.json"
+    owner: yt
+  - pattern: "data/videos.json"
+    owner: yt
+  - pattern: "data/youtube-stats.json"
+    owner: yt
+  - pattern: "data/telegram-links.json"
+    owner: social
+
+  # سكربتات: المالك = الـworkflow الذي يشغّلها أو نطاقها الوظيفي
+  - pattern: "scripts/ads-inject.mjs"
+    owner: site
+  - pattern: "scripts/adsense-backfill.mjs"
+    owner: site
+  - pattern: "scripts/adsense-head.mjs"
+    owner: site
+  - pattern: "scripts/ai-budget.mjs"
+    owner: prod
+  - pattern: "scripts/ai-companies.mjs"
+    owner: site
+  - pattern: "scripts/ai-guard.mjs"
+    owner: site
+  - pattern: "scripts/ai-models.mjs"
+    owner: site
+  - pattern: "scripts/archive-noindex.mjs"
+    owner: site
+  - pattern: "scripts/backfill-social.mjs"
+    owner: social
+  - pattern: "scripts/best-band.mjs"
+    owner: site
+  - pattern: "scripts/build-tools.mjs"
+    owner: site
+  - pattern: "scripts/check-video-audio.mjs"
+    owner: yt
+  - pattern: "scripts/content-cleanup.mjs"
+    owner: prod
+  - pattern: "scripts/crypto-prices.mjs"
+    owner: site
+  - pattern: "scripts/editorial-backfill.mjs"
+    owner: edit
+  - pattern: "scripts/egypt-prices.mjs"
+    owner: site
+  - pattern: "scripts/ensure-sources.mjs"
+    owner: prod
+  - pattern: "scripts/fb-carousel-gen.py"
+    owner: fb
+  - pattern: "scripts/fb-story-gen.py"
+    owner: fb
+  - pattern: "scripts/figures.mjs"
+    owner: site
+  - pattern: "scripts/fix-empty-nodes.mjs"
+    owner: prod
+  - pattern: "scripts/fix-piped-categories.mjs"
+    owner: prod
+  - pattern: "scripts/generate-sitemap.js"
+    owner: site
+  - pattern: "scripts/gulf-order.mjs"
+    owner: site
+  - pattern: "scripts/gulf-page.mjs"
+    owner: site
+  - pattern: "scripts/gulf-prices.mjs"
+    owner: site
+  - pattern: "scripts/health-check.mjs"
+    owner: sre
+  - pattern: "scripts/hero-assets.mjs"
+    owner: site
+  - pattern: "scripts/indexnow-bulk.mjs"
+    owner: site
+  - pattern: "scripts/jumia-prices.mjs"
+    owner: site
+  - pattern: "scripts/lib/clean-body.mjs"
+    owner: prod
+  - pattern: "scripts/lib/ig-caption.mjs"
+    owner: ig
+  - pattern: "scripts/lib/og-card.mjs"
+    owner: site
+  - pattern: "scripts/lib/same-event.mjs"
+    owner: prod
+  - pattern: "scripts/lib/urls.mjs"
+    owner: prod
+  - pattern: "scripts/lib/video-audio-gate.mjs"
+    owner: yt
+  - pattern: "scripts/news-video.mjs"
+    owner: yt
+  - pattern: "scripts/nightly-brief.mjs"
+    owner: yt
+  - pattern: "scripts/normalize_categories.js"
+    owner: prod
+  - pattern: "scripts/old-links-map.mjs"
+    owner: site
+  - pattern: "scripts/phase8b-cleanup.js"
+    owner: prod
+  - pattern: "scripts/phones.mjs"
+    owner: site
+  - pattern: "scripts/prices-alert.mjs"
+    owner: site
+  - pattern: "scripts/project-board.mjs"
+    owner: site
+  - pattern: "scripts/record-candidates.mjs"
+    owner: prod
+  - pattern: "scripts/repair-bodies.mjs"
+    owner: prod
+  - pattern: "scripts/rss-coverage-intelligence.js"
+    owner: prod
+  - pattern: "scripts/social-card.mjs"
+    owner: social
+  - pattern: "scripts/social-metrics.mjs"
+    owner: social
+  - pattern: "scripts/submit-indexnow.js"
+    owner: site
+  - pattern: "scripts/summary-fix.mjs"
+    owner: prod
+  - pattern: "scripts/tts-article.mjs"
+    owner: prod
+  - pattern: "scripts/tts-edge-batch.mjs"
+    owner: prod
+  - pattern: "scripts/tts-edge.mjs"
+    owner: prod
+  - pattern: "scripts/tts-gemini.mjs"
+    owner: prod
+  - pattern: "scripts/videos-library.mjs"
+    owner: yt
+  - pattern: "scripts/yt-playlist.mjs"
+    owner: yt
+  - pattern: "scripts/yt-stats.mjs"
+    owner: yt
+
+  # اختبارات
+  - pattern: "test/ai-retry.test.mjs"
+    owner: prod
+  - pattern: "test/retry-live.mjs"
+    owner: prod
+  - pattern: "test/content-quality.test.mjs"
+    owner: edit
+  - pattern: "test/editorial-layer.test.mjs"
+    owner: edit
+  - pattern: "test/video-audio-gate.test.mjs"
+    owner: yt
+  - pattern: "tests/quality-floor.test.mjs"
+    owner: edit
+
 # مخرجات مولّدة: يكتبها سكربت أو workflow، ولا تُحرَّر يدويًا، فتُستثنى من سؤال «مين المالك».
 generated:
   - "news/**"
@@ -219,3 +457,18 @@ generated:
   - "data/backups/**"
   - "data/seo/**"
   - "worker/__pycache__/**"
+  # مكمّل ١٩ ديسمبر — بدليل كتابة فعلي (المرجع في التعليق فوق كل مجموعة):
+  # scripts/build-site.mjs:1148
+  - "author/**"
+  # scripts/build-site.mjs:1156
+  - "reviews/index.html"
+  # scripts/crypto-prices.mjs:249
+  - "crypto/index.html"
+  # scripts/build-site.mjs:1211
+  - "news-sitemap.xml"
+  # tools/generate-rss.mjs:34
+  - "rss.xml"
+  # tools/generate-favicon.mjs:21
+  - "favicon.png"
+  # tools/generate-favicon.mjs:25
+  - "favicon.ico"

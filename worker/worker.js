@@ -1294,6 +1294,41 @@ async function pipelineGuard(env) {
   return { ok: false, fails: fails.length, alerted: !!(sent && sent.ok), newest: fails[0].run_number, private_chat: true, error: sent && sent.ok ? undefined : (sent && sent.description) };
 }
 
+// ---------- one-off, 19 Dec 2026: four pipeline alerts sat in the public channel ----------
+// pipelineGuard posted them before it was moved to the owner's chat (743bdf9b), so 112-115 were readable by
+// every subscriber. This runs once from the cron with the bot's own token: it stores the channel owner's
+// chat as "alert-chat" (what pipelineGuard DMs), deletes those four, DMs the owner one line, and records the
+// outcome under "leak-cleanup-v1" (read it at /alert-status). Idempotent: the KV key stops a second pass.
+async function leakCleanup(env) {
+  if (await env.SUBS.get("leak-cleanup-v1")) return { skipped: "done" };
+  const out = { at: new Date().toISOString(), owner: null, deleted: [], dm: null };
+  try {
+    const a = await tg(env, "getChatAdministrators", { chat_id: env.CHANNEL });
+    const list = (a && a.result) || [];
+    const owner = list.find((x) => x.status === "creator") || list.find((x) => !x.user.is_bot);
+    if (!owner) out.owner_error = (a && a.description) || "no owner in the admin list";
+    for (const id of [112, 113, 114, 115]) {
+      const d = await tg(env, "deleteMessage", { chat_id: env.CHANNEL, message_id: id });
+      out.deleted.push({ id, ok: !!(d && d.ok), error: d && d.ok ? undefined : ((d && d.description) || "unknown") });
+    }
+    if (owner) {
+      const chatId = String(owner.user.id);
+      await env.SUBS.put("alert-chat", chatId);
+      out.owner = "set";
+      const s = await tg(env, "sendMessage", {
+        chat_id: chatId,
+        text: "تنبيهات خط النشر بقت توصلك هنا في الشات ده بدل القناة العامة ✅\nوالتنبيهات القديمة اللي كانت في القناة اتشالت.",
+        disable_web_page_preview: true,
+      });
+      out.dm = !!(s && s.ok);
+      if (!out.dm) out.dm_error = (s && s.description) || "unknown";
+    }
+  } catch (e) { out.error = String((e && e.message) || e); }
+  await env.SUBS.put("leak-cleanup-v1", JSON.stringify(out), { expirationTtl: 60 * 60 * 24 * 30 });
+  console.log("leak cleanup:", JSON.stringify(out));
+  return out;
+}
+
 // ---------- layer 2: slot+15 dispatcher. Own cron trigger; dispatches only when the slot is empty ----------
 // Publish slots come from data/slots.json in the repo, so the workflow and this worker can never drift apart
 // again (11 Dec: the worker dispatched 04/09/13 while the workflow only accepted 05/11/17, and two slots a day
@@ -2208,6 +2243,7 @@ export default {
     // 3.2: the last probe beat, read-only. An outside reader watches `at` advance; a frozen
     // timestamp is how a dead or silently failing beat is detected from outside the worker.
     if (url.pathname === "/probe") return json(JSON.parse((await env.SUBS.get("probe:last")) || '{"ok":null,"at":null}'));
+    if (url.pathname === "/alert-status") return json(JSON.parse((await env.SUBS.get("leak-cleanup-v1")) || '{"note":"not run"}'));
     // Country of the caller, for the consent gate (owner via main, 18 Dec 2026). The banner used to be
     // decided in the browser from the device timezone and language, so a visitor in Cairo on an
     // en-GB browser got it. Cloudflare knows the country of the request, so the page asks here instead.
@@ -2228,6 +2264,8 @@ export default {
     const beatAt = new Date().toISOString();
     ctx.waitUntil(env.SUBS.put("beat:last", JSON.stringify({ cron, at: beatAt })).catch(() => {}));
     if (cron) ctx.waitUntil(env.SUBS.put("beat:" + cron, beatAt).catch(() => {}));
+    // Awaited, so "alert-chat" is set before pipelineGuard can run in this same invocation (19 Dec 2026).
+    try { await leakCleanup(env); } catch (e) { console.log("leak cleanup failed:", e && e.message); }
     // 3.2 (18 Dec 2026): the probe has its own cron invocation and returns here, before any
     // publishing code runs. A failing beat cannot reach publishing. Rollback: `wrangler rollback`.
     if (cron === "7,37 * * * *") {

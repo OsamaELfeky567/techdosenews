@@ -4,6 +4,11 @@
 // Owner via main, 18 Dec 2026: while QUESTION_ONLY=1 is on, we need to see exactly what the switch
 // keeps out and what the quality gates reject - otherwise "the quota is capped" is a guess.
 //
+// 19 Dec 2026 (content-machine task agent): the AdSense work needs two numbers the log already writes but
+// nothing kept - how many drafts got past the opening gate against how many it refused (opening_gate), and
+// the shape of every answer (drafts: finishReason + chars), so a draft cut at the token ceiling is never
+// read as a lazy one. Both are accumulated per day; drafts keep the last 500 of the day.
+//
 // Reads .run/generate.log (the generate step is piped through tee) and appends to
 // data/health/candidates.json, one block per Cairo day, keeping a week.
 //
@@ -56,13 +61,38 @@ for (const m of text.matchAll(/^\s+AI failed\s+(\S+)\s+(.+)$/gm)) {
   d.ai_failures[key] = (d.ai_failures[key] || 0) + 1;
 }
 
+// ---- opening gate: refused vs passed (19 Dec 2026) ----
+// "  opening gate: the first two sentences run 63 words before the answer" is a refusal;
+// "  opening gate pass" is a draft that cleared it and went on to the quality check.
+d.opening_gate = d.opening_gate || { passed: 0, rejected: 0, reasons: {} };
+let gateRejected = 0, gatePassed = 0;
+for (const m of text.matchAll(/^\s+opening gate:\s*(.+)$/gm)) {
+  gateRejected += 1;
+  const k = m[1].trim().replace(/\d+/g, 'N').slice(0, 70);
+  d.opening_gate.reasons[k] = (d.opening_gate.reasons[k] || 0) + 1;
+}
+for (const m of text.matchAll(/^\s+opening gate pass\s*$/gm)) gatePassed += 1;
+d.opening_gate.rejected += gateRejected;
+d.opening_gate.passed += gatePassed;
+const gateTried = d.opening_gate.passed + d.opening_gate.rejected;
+d.opening_gate.share_passed = gateTried ? Math.round((d.opening_gate.passed / gateTried) * 1000) / 10 : null;
+
+// ---- shape of every answer: finishReason + chars (19 Dec 2026) ----
+// "  gemini <model> finishReason=STOP chars=4210". MAX_TOKENS means the draft was cut at the ceiling.
+d.drafts = d.drafts || [];
+for (const m of text.matchAll(/^\s+gemini\s+(\S+)\s+finishReason=(\S+)\s+chars=(\d+)\s*$/gm)) {
+  d.drafts.push({ at: now.toISOString(), model: m[1].slice(0, 40), finish: m[2], chars: +m[3] });
+}
+if (d.drafts.length > 500) d.drafts = d.drafts.slice(-500);
+
 // the run's own verdict: "slot summary: {...}" carries status and counts
 const sm = text.match(/slot summary:\s*(\{.*\})/);
 if (sm) { try { const s0 = JSON.parse(sm[1]); thisRun.tried = s0.tried ?? null; thisRun.status = s0.status || null; } catch (e) {} }
 const q0 = (d.question_only || []).slice(-1)[0];
 if (q0 && q0.at === thisRun.at) thisRun.question_only = { kept: q0.kept, dropped: q0.dropped };
 thisRun.rejected = d.rejected.filter((x) => x.at === thisRun.at).length;
-if (thisRun.rejected || thisRun.tried || thisRun.status) d.runs_list.push(thisRun);
+if (gateTried) thisRun.opening_gate = { passed: gatePassed, rejected: gateRejected };
+if (thisRun.rejected || thisRun.tried || thisRun.status || gateTried) d.runs_list.push(thisRun);
 if (d.runs_list.length > 40) d.runs_list = d.runs_list.slice(-40);
 // rolling ratio: how much of what the run actually tried the quality gates refused
 const tried = d.runs_list.reduce((a, r) => a + (r.tried || 0), 0);
@@ -86,4 +116,4 @@ const keys = Object.keys(db.days).sort();
 while (keys.length > 7) delete db.days[keys.shift()];
 db.updated = now.toISOString();
 fs.writeFileSync(OUT, JSON.stringify(db, null, 1) + '\n');
-console.log('record-candidates:', JSON.stringify({ day, runs: d.runs, rejected: d.rejected.length, question_only: d.question_only.slice(-1)[0] || null }));
+console.log('record-candidates:', JSON.stringify({ day, runs: d.runs, rejected: d.rejected.length, opening_gate: { passed: d.opening_gate.passed, rejected: d.opening_gate.rejected, share: d.opening_gate.share_passed }, drafts: d.drafts.length, question_only: d.question_only.slice(-1)[0] || null }));

@@ -46,7 +46,7 @@
     ]
    }
   },
-  "bs_key": "apple|iphone 17 pro max 5g|1024"
+  "bs_key": null
  },
  {
   "slug": "galaxy-s26-ultra",
@@ -241,7 +241,7 @@
   "name_ar": "سامسونج جالاكسي A07",
   "name_en": "Samsung Galaxy A07",
   "launch": "",
-  "bs_key": "samsung|a07 4g|128",
+  "bs_key": null,
   "keywords": [
    "galaxy a07",
    "جالكسي A07",
@@ -271,7 +271,7 @@
   "name_ar": "شاومي ريدمي A7 برو",
   "name_en": "Redmi A7 Pro",
   "launch": "",
-  "bs_key": "xiaomi|mi a7 pro 4g|128",
+  "bs_key": null,
   "keywords": [
    "redmi a7 pro",
    "ريدمي A7 برو",
@@ -361,7 +361,7 @@
   "name_ar": "سامسونج جالاكسي A57 5G",
   "name_en": "Samsung Galaxy A57 5G",
   "launch": "",
-  "bs_key": "samsung|a57 5g|256",
+  "bs_key": "samsung|a57 5g|512",
   "keywords": [
    "galaxy a57",
    "جالكسي A57",
@@ -510,7 +510,7 @@
   "name_ar": "آيفون 16 بلس",
   "name_en": "iPhone 16 Plus",
   "launch": "2024",
-  "bs_key": "apple|iphone 16 plus|128",
+  "bs_key": null,
   "keywords": [
    "iphone 16 plus",
    "آيفون 16 بلس",
@@ -721,7 +721,7 @@
   "name_ar": "سامسونج جالاكسي A27 5G",
   "name_en": "Samsung Galaxy A27 5G",
   "launch": "2026",
-  "bs_key": null,
+  "bs_key": "samsung|a27 5g|128",
   "keywords": [
    "galaxy a27",
    "جالاكسي a27",
@@ -813,7 +813,7 @@
   "name_ar": "سامسونج جالاكسي A07s",
   "name_en": "Samsung Galaxy A07s",
   "launch": "2026",
-  "bs_key": null,
+  "bs_key": "samsung|a07s 4g|64",
   "keywords": [
    "galaxy a07s",
    "جالاكسي a07s",
@@ -1029,7 +1029,7 @@
   "name_ar": "آيفون 15",
   "name_en": "iPhone 15",
   "launch": "سبتمبر 2023",
-  "bs_key": "apple|iphone 15 5g|128",
+  "bs_key": null,
   "keywords": [
    "iphone 15",
    "آيفون 15",
@@ -1081,7 +1081,7 @@
    "water": "IP64",
    "os": "غير محدد الإصدار على الصفحة الرسمية"
   },
-  "bs_key": "honor|x7e 4g|256"
+  "bs_key": null
  },
  {
   "slug": "vivo-y11d",
@@ -1210,7 +1210,7 @@
   "name_ar": "آيفون 16",
   "name_en": "iPhone 16",
   "launch": "2024",
-  "bs_key": null,
+  "bs_key": "apple|iphone 16|128",
   "keywords": [
    "iphone 16",
    "آيفون 16",

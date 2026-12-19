@@ -1356,7 +1356,7 @@
    }
   },
   "2026-12-19": {
-   "runs": 14,
+   "runs": 15,
    "rejected": [
     {
      "at": "2026-12-19T07:07:38.271Z",
@@ -1537,12 +1537,16 @@
     {
      "at": "2026-12-19T14:46:37.840Z",
      "reason": "thin after unverified numbers dropped (477w)"
+    },
+    {
+     "at": "2026-12-19T15:35:33.845Z",
+     "reason": "thin after unverified numbers dropped (647w)"
     }
    ],
    "counts": {
     "thin body Nw": 2,
     "opening gate: the first two sentences run N words before the answer": 16,
-    "thin after unverified numbers dropped": 13,
+    "thin after unverified numbers dropped": 14,
     "no editorial layer": 5,
     "opening gate: the first two sentences carry no fact": 4,
     "body too short": 1,
@@ -1556,7 +1560,7 @@
     "gemini:gemini-3.6-flash :: 429": 7,
     "groq:openai/gpt-oss-120b :: 429": 5,
     "groq:openai/gpt-oss-120b :: other (groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_re)": 1,
-    "gemini:gemini-3.5-flash-lite :: 503": 7,
+    "gemini:gemini-3.5-flash-lite :: 503": 8,
     "gemini:gemini-3.6-flash :: other (fetch failed)": 1,
     "gemini:gemini-3.5-flash-lite :: other (Expected double-quoted property name in JSON at position 2034)": 1,
     "gemini:gemini-3.5-flash-lite :: other (Expected double-quoted property name in JSON at position 2278)": 1
@@ -1565,7 +1569,7 @@
    "statuses": {
     "ai_failed": 2,
     "published": 3,
-    "no_article_passed": 3,
+    "no_article_passed": 4,
     "run_cap": 5,
     "deferred_quota": 1
    },
@@ -1723,17 +1727,28 @@
       "passed": 0,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-19T15:35:33.845Z",
+     "tried": 1,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 0,
+      "rejected": 2
+     }
     }
    ],
    "opening_gate": {
     "passed": 22,
-    "rejected": 28,
+    "rejected": 30,
     "reasons": {
-     "the first two sentences run N words before the answer": 22,
+     "the first two sentences run N words before the answer": 23,
      "the first two sentences carry no fact (no number, company or product)": 4,
-     "still weak after the reorder (the first two sentences run N words befo": 2
+     "still weak after the reorder (the first two sentences run N words befo": 3
     },
-    "share_passed": 44
+    "share_passed": 42.3
    },
    "drafts": [
     {
@@ -2893,21 +2908,51 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 2077
+    },
+    {
+     "at": "2026-12-19T15:35:33.845Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 4114
+    },
+    {
+     "at": "2026-12-19T15:35:33.845Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2766
+    },
+    {
+     "at": "2026-12-19T15:35:33.845Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1670
+    },
+    {
+     "at": "2026-12-19T15:35:33.845Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 6245
+    },
+    {
+     "at": "2026-12-19T15:35:33.845Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1730
     }
    ],
    "quality_rejection": {
-    "tried": 66,
-    "rejected": 45,
-    "share": 68.2
+    "tried": 67,
+    "rejected": 46,
+    "share": 68.7
    },
    "last": {
-    "at": "2026-12-19T14:57:11.673Z",
-    "status": "deferred_quota",
-    "candidates": 0,
-    "tried": 0,
-    "rejected": 0
+    "at": "2026-12-19T15:35:33.845Z",
+    "status": "no_article_passed",
+    "candidates": 14,
+    "tried": 1,
+    "rejected": 1
    }
   }
  },
- "updated": "2026-12-19T14:57:11.673Z"
+ "updated": "2026-12-19T15:35:33.845Z"
 }

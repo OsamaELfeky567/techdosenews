@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-19T15:34:50.923Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "عرب هاردوير"
+    ],
+    "reasons": [
+      "feed decrypt: This operation was aborted",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "thin after dropping unverified numbers (647w)"
+    ]
+  },
+  {
     "at": "2026-12-19T12:29:23.413Z",
     "status": "no_article_passed",
     "words_tried": [],

@@ -230,6 +230,25 @@ else if (s.includes(GATE2_OLD) && s.includes(PUB_OLD)) {
   applied.push('weak opening publishes with a review record');
 } else missing.push('weak opening publishes with a review record');
 
+
+// 13) the day never goes silent (owner via main, 19 Dec 2026)
+// The pacing allowance is spend against the clock: once a run's spend runs ahead of it, every later run is
+// deferred and the site stops publishing while the budget is still half full. Publishing stopped at 11:15 and
+// stayed stopped for five hours for exactly this reason. When nothing has been published for three hours, one
+// run may proceed even if the pacing allowance is behind - the hard daily budget still binds.
+const PACE_OLD = "  if (!DRY_RUN && E.MOCK_AI !== '1' && budget.calls >= allowance) {";
+const PACE_NEW = `  // three silent hours lift the pacing gate (the hard budget still binds)
+  const lastPubAt = (rj(INDEX, []) || []).map(a => a.date).filter(Boolean).sort().pop() || '';
+  const silentHours = lastPubAt ? (Date.now() - Date.parse(lastPubAt)) / 3600000 : 99;
+  const silentTooLong = silentHours >= 3 && budget.calls < AI_DAILY_BUDGET;
+  if (silentTooLong && budget.calls >= allowance) log('  pacing: ' + Math.round(silentHours) + 'h since the last publish - this run proceeds even though the allowance is ' + allowance);
+  if (!DRY_RUN && E.MOCK_AI !== '1' && budget.calls >= allowance && !silentTooLong) {`;
+if (s.includes('silentTooLong')) { /* already there */ }
+else if (s.includes(PACE_OLD)) {
+  s = s.replace(PACE_OLD, PACE_NEW);
+  applied.push('three silent hours lift the pacing gate');
+} else missing.push('three silent hours lift the pacing gate');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

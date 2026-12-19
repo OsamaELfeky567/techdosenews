@@ -296,6 +296,18 @@ if (s.includes('function budgetAllowance()')) {
   else missing.push('remove the in-file quota gate');
 } else if (s.includes('Budget gate runs')) { missing.push('remove the in-file quota gate'); }
 
+
+// 18) the dead reference left by section 17 (owner via main, 19 Dec 2026)
+// Removing the pacing gate took `const budget = budgetState()` with it, but the per-candidate check still read
+// budget.calls: every run died with "ReferenceError: budget is not defined" before trying a single candidate.
+// That check was a second quota rule anyway, so it goes too - ai-budget.mjs is the only place that decides.
+const DEAD_RE = /\n    if \(AI_OK\.n \+ budget\.calls >= AI_DAILY_BUDGET\) \{[\s\S]*?\n      return finish\('deferred_quota'\);\n    \}/;
+if (s.includes('budget.calls')) {
+  s = s.replace(DEAD_RE, '');
+  if (!s.includes('budget.calls')) applied.push('removed the dead budget.calls reference');
+  else missing.push('remove the dead budget.calls reference');
+}
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

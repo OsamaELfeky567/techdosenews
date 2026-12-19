@@ -165,7 +165,16 @@
     ],
     "path": "/news/google-announces-gemini-helium-to-replace-hydrogen-w6pubn/",
     "hero_card": true,
-    "layout_variant": 0
+    "layout_variant": 0,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797669043571-w6pubn.mp3",
+      "dur": 339.1,
+      "size": 2035100,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-19T10:52:39.810Z"
+    }
   },
   {
     "id": "art-1797668865043-f9u130",

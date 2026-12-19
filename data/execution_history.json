@@ -1,11 +1,11 @@
 [
   {
-    "at": "2026-12-19T15:56:32.721Z",
+    "at": "2026-12-19T15:54:47.189Z",
     "status": "no_article_passed",
     "title": "",
     "errors": [
       "feed decrypt: This operation was aborted",
-      "layer rejected: the text does not carry any declared fact",
+      "layer rejected: too short (38w)",
       "no editorial layer for عرب هاردوير - not publishing without one"
     ],
     "provider": ""
@@ -696,6 +696,17 @@
     "errors": [
       "feed coindesk: HTTP 429",
       "gate: near-duplicate title of art-1797506937777-tq49t7"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-19T15:56:32.721Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed decrypt: This operation was aborted",
+      "layer rejected: the text does not carry any declared fact",
+      "no editorial layer for عرب هاردوير - not publishing without one"
     ],
     "provider": ""
   }

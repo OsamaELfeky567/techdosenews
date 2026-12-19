@@ -1,6 +1,6 @@
 [
   {
-    "at": "2026-12-19T15:56:32.721Z",
+    "at": "2026-12-19T15:54:47.189Z",
     "status": "no_article_passed",
     "words_tried": [],
     "sources_tried": [
@@ -8,7 +8,7 @@
     ],
     "reasons": [
       "feed decrypt: This operation was aborted",
-      "layer rejected: the text does not carry any declared fact",
+      "layer rejected: too short (38w)",
       "no editorial layer for عرب هاردوير - not publishing without one"
     ]
   },
@@ -2705,6 +2705,19 @@
       "groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
       "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor"
+    ]
+  },
+  {
+    "at": "2026-12-19T15:56:32.721Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "عرب هاردوير"
+    ],
+    "reasons": [
+      "feed decrypt: This operation was aborted",
+      "layer rejected: the text does not carry any declared fact",
+      "no editorial layer for عرب هاردوير - not publishing without one"
     ]
   }
 ]

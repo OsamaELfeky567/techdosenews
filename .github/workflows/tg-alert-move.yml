@@ -1,0 +1,91 @@
+name: Move pipeline alerts to a private chat (one-off)
+
+# One-off, 19 Dec 2026. The pipeline guard posted its alerts to the public channel and four of them
+# (messages 112-115) were readable by every subscriber. This run deletes those four, finds the channel
+# owner's Telegram id, stores it in the worker's KV as "alert-chat" (the guard DMs it instead of posting),
+# and commits the outcome to data/alert-setup.json. Removed once the outcome is recorded.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tg-alert-move.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Move the alerts
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CHAT: '@TDArabi_News'
+          KV_NS: a075f1b2d78941188cde4af2c31a2354
+          MSG_IDS: '112,113,114,115'
+        run: |
+          cat > /tmp/move.mjs <<'JS'
+          import fs from 'fs';
+          const E = process.env;
+          const out = { at: new Date().toISOString(), owner_id: null, deleted: [], kv: null, dm: null, errors: [] };
+          const tg = async (m, p) => {
+            const r = await fetch(`https://api.telegram.org/bot${E.BOT_TOKEN}/${m}`, {
+              method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(p),
+            });
+            const j = await r.json().catch(() => ({}));
+            return { ok: !!j.ok, status: r.status, result: j.result, description: j.description };
+          };
+          if (!E.BOT_TOKEN) out.errors.push('TELEGRAM_BOT_TOKEN is not set in the repo secrets');
+          else {
+            const admins = await tg('getChatAdministrators', { chat_id: E.CHAT });
+            const list = admins.result || [];
+            const owner = list.find((a) => a.status === 'creator') || list.find((a) => !a.user.is_bot);
+            if (owner) {
+              out.owner_id = owner.user.id;
+              out.owner = { id: owner.user.id, username: owner.user.username || null, status: owner.status };
+            } else out.errors.push('no owner found in the channel admins: ' + (admins.description || admins.status));
+            for (const id of String(E.MSG_IDS).split(',').map((s) => Number(s.trim())).filter(Boolean)) {
+              const d = await tg('deleteMessage', { chat_id: E.CHAT, message_id: id });
+              out.deleted.push({ message_id: id, ok: d.ok, error: d.ok ? null : (d.description || d.status) });
+            }
+          }
+          if (!E.CF_TOKEN || !E.CF_ACCOUNT) out.kv = { ok: false, error: 'Cloudflare secrets missing' };
+          else if (!out.owner_id) out.kv = { ok: false, error: 'no owner id to store' };
+          else {
+            const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${E.CF_ACCOUNT}/storage/kv/namespaces/${E.KV_NS}/values/alert-chat`, {
+              method: 'PUT', headers: { authorization: 'Bearer ' + E.CF_TOKEN }, body: String(out.owner_id),
+            });
+            const j = await r.json().catch(() => ({}));
+            out.kv = { ok: r.ok && j.success !== false, status: r.status, error: r.ok ? null : JSON.stringify(j.errors || j).slice(0, 300) };
+          }
+          if (E.BOT_TOKEN && out.owner_id && out.kv && out.kv.ok) {
+            const s = await tg('sendMessage', {
+              chat_id: out.owner_id,
+              text: 'تنبيهات خط النشر بقت توصلك هنا في الشات ده بدل القناة العامة ✅',
+              disable_web_page_preview: true,
+            });
+            out.dm = { ok: s.ok, error: s.ok ? null : (s.description || s.status) };
+          }
+          fs.mkdirSync('data', { recursive: true });
+          fs.writeFileSync('data/alert-setup.json', JSON.stringify(out, null, 2) + '\n');
+          console.log(JSON.stringify(out));
+          JS
+          node /tmp/move.mjs
+      - name: Record the outcome
+        run: |
+          git config user.name 'TD Bot'
+          git config user.email 'bot@td-arabi.com'
+          git add data/alert-setup.json
+          if git diff --staged --quiet; then echo "nothing to record"; exit 0; fi
+          git commit -m "ops: move pipeline alerts off the public channel [bot]"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break || sleep 6; done
+          echo recorded

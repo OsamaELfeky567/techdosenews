@@ -446,8 +446,16 @@ const VENDOR_RE = /\b(samsung|apple|xiaomi|oppo|realme|honor|infinix|tecno|vivo|
 function modelSlug(r) {
   let s = ' ' + String(r.name_ar || '').toLowerCase() + ' ';
   for (const [re, to] of WORDMAP) s = s.replace(re, to);
+  // the same Samsung phone is listed as "Galaxy A37", "A37" and "A37 8G": the line name is not part of the
+  // model, so it goes too and the three listings land in one row (19 Dec 2026)
+  s = s.replace(/\bgalaxy\b/g, ' ');
   s = s.replace(/[\u0600-\u06ff]+/g, ' ');          // leftover Arabic is brand or filler
   s = s.replace(VENDOR_RE, ' ').replace(COLOR_RE, ' ');
+  // 19 Dec 2026 (owner via main): "Samsung A37 8G 5G" kept its RAM shorthand, so modelSlug gave "a37 8g 5g"
+  // and the same phone split into a second best-seller row - one offer per row instead of the three 256 GB
+  // offers the scrape actually had. A bare "8G" is stripped only when another token proves it is the RAM
+  // (followed by 4G/5G or by a capacity); a trailing "5G" is the phone's own name and stays.
+  s = s.replace(/\b\d+\s*g\b(?=\s*(?:4g|5g|\d+\s*(?:gb|tb))\b)/g, ' ');
   s = s.replace(/\b\d+\s*(gb|tb)\b/g, ' ').replace(/\b\d+\s*\/\s*\d+\b/g, ' ');
   s = s.replace(/\b(32|64|128|256|512|1024)\b/g, ' ');          // a bare capacity is not part of the model name
   s = s.replace(/[^a-z0-9+ ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -509,7 +517,10 @@ function buildBestSellers(items, rankLists) {
     rows.push({
       key: mk, brand: rep.brand, name_ar: tidyName(rep.name_ar), name_en: tidyName(rep.name_en || ''),
       ram: rep.ram, storage: rep.storage,
-      high, low, avg: Math.round((high + low) / 2),
+      // 19 Dec 2026 (owner via main): the row must say how many offers it stands on, and the average is the mean
+      // of them - the old value was the midpoint of min and max, which is not an average of anything.
+      high, low, avg: Math.round(vals.reduce((a, b) => a + b, 0) / vals.length),
+      offers: base.length,
       stores: new Set(base.map(p => p.store)).size,
       score: Math.round(sc * 100) / 100,
       cond: fresh.length ? 'new' : 'used',

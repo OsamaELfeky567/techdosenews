@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-19T11:47:47.302Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "thin before expansion 141w < 143",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "structure: 1 empty <p>"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T11:14:10.844Z",
     "status": "run_cap",
     "title": "",
@@ -688,15 +699,6 @@
   },
   {
     "at": "2026-12-17T08:43:05.177Z",
-    "status": "qdesk_debug",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-17T08:42:50.078Z",
     "status": "qdesk_debug",
     "title": "",
     "errors": [

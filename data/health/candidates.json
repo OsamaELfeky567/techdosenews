@@ -1356,7 +1356,7 @@
    }
   },
   "2026-12-19": {
-   "runs": 6,
+   "runs": 7,
    "rejected": [
     {
      "at": "2026-12-19T07:07:38.271Z",
@@ -1412,12 +1412,12 @@
     "gemini:gemini-3.6-flash :: 429": 7,
     "groq:openai/gpt-oss-120b :: 429": 5,
     "groq:openai/gpt-oss-120b :: other (groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_re)": 1,
-    "gemini:gemini-3.5-flash-lite :: 503": 2
+    "gemini:gemini-3.5-flash-lite :: 503": 3
    },
    "question_only": [],
    "statuses": {
     "ai_failed": 2,
-    "published": 2,
+    "published": 3,
     "no_article_passed": 1,
     "run_cap": 1
    },
@@ -1487,16 +1487,27 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-19T09:15:33.224Z",
+     "tried": 1,
+     "rejected": 0,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 9,
+    "passed": 10,
     "rejected": 3,
     "reasons": {
      "the first two sentences run N words before the answer": 2,
      "the first two sentences carry no fact (no number, company or product)": 1
     },
-    "share_passed": 75
+    "share_passed": 76.9
    },
    "drafts": [
     {
@@ -1786,21 +1797,45 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 1403
+    },
+    {
+     "at": "2026-12-19T09:15:33.224Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3235
+    },
+    {
+     "at": "2026-12-19T09:15:33.224Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2631
+    },
+    {
+     "at": "2026-12-19T09:15:33.224Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2147
+    },
+    {
+     "at": "2026-12-19T09:15:33.224Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 5598
     }
    ],
    "quality_rejection": {
-    "tried": 30,
+    "tried": 31,
     "rejected": 10,
-    "share": 33.3
+    "share": 32.3
    },
    "last": {
-    "at": "2026-12-19T08:27:45.326Z",
+    "at": "2026-12-19T09:15:33.224Z",
     "status": "published",
-    "candidates": 225,
+    "candidates": 219,
     "tried": 1,
     "rejected": 0
    }
   }
  },
- "updated": "2026-12-19T08:27:45.326Z"
+ "updated": "2026-12-19T09:15:33.224Z"
 }

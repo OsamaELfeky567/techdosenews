@@ -150,6 +150,16 @@ const bsByTokens = m => {
 const BS_CORE_DROP = new Set(['samsung', 'galaxy', 'apple', 'iphone', 'xiaomi', 'redmi', 'oppo', 'vivo', 'realme', 'honor', 'infinix', 'tecno', 'google', 'pixel', 'oneplus', 'huawei', 'nokia', 'motorola', 'lenovo', '4g', '5g', 'lte', '4', '5']);
 const RAM_TOKEN = /^(2|3|4|6|8|12|16|18|24)g$/;   // "8G" in a listing name is RAM, not the model
 const coreTokens = s => normName(s).split(' ').filter(w => w.length > 1 && !BS_CORE_DROP.has(w) && !RAM_TOKEN.test(w)).join(' ');
+// brand family and connectivity are dropped from the core tokens, so they have to be checked separately:
+// without this, "OnePlus 16" took an iPhone row and "A17 5G" took the 4G price.
+const brandFam = b => { const x = String(b || '').toLowerCase().trim(); return ({ redmi: 'xiaomi', poco: 'xiaomi', mi: 'xiaomi' })[x] || x; };
+const connOf = s => { const n = normName(s); return / 5g/.test(n) ? '5g' : (/ 4g/.test(n) ? '4g' : ''); };
+const sameVariant = (m, r) => {
+  const mb = brandFam(m.brand), rb = brandFam(r.brand);
+  if (mb && rb && mb !== rb) return false;
+  const mc = connOf(m.name_en || ''), rc = connOf(r.name_en || '');
+  return !mc || mc === rc;
+};
 const bsByCore = m => {
   if (!m || !m.name_en) return null;
   const want = coreTokens(m.name_en);
@@ -158,10 +168,66 @@ const bsByCore = m => {
   return hit ? (bsIndex.get(hit.key) || hit) : null;
 };
 const bsFor = m => (m && m.bs_key && bsIndex.get(m.bs_key)) || bsByTokens(m) || bsByCore(m);
+
+// 19 Dec 2026 (owner via main): the build now owns bs_key. It used to be written by the price pipeline, which
+// keys rows without the line name ("samsung|a37 5g|256"), so every stored key went stale and the pages lost
+// their Egypt price. The build picks the row for each model: same core name, and a storage variant the model
+// actually ships; among those, the row with the most offers (the most representative price).
+// 19 Dec 2026: the best-seller list is capped at 40 models, so 25 of our 39 pages had no row at all and said
+// "no trusted price" under a headline promising one. The daily Egypt scrape holds every offer, so when no
+// best-seller row matches, the page is built from those offers - same rule: one storage variant, min-max-mean,
+// and the number of offers it stands on.
+// lazy on purpose: normName is declared further down, so reading the file at module load hit a TDZ error
+// that the try/catch swallowed, and the fallback silently returned nothing.
+let _egOffers = null;
+function egOffers() {
+  if (_egOffers) return _egOffers;
+  try {
+    const j = JSON.parse(fs.readFileSync('data/phones/egypt-prices.json', 'utf8'));
+    _egOffers = { as_of: j.as_of || null, rows: (j.items || []).map(r => ({ ...r, _core: coreTokens(r.name_en || r.name_ar || '') })) };
+  } catch { _egOffers = { as_of: null, rows: [] }; }
+  return _egOffers;
+}
+function egFromOffers(m) {
+  const OFFERS = egOffers();
+  if (!m || !m.name_en || !OFFERS.rows.length) return null;
+  const want = coreTokens(m.name_en);
+  if (!want) return null;
+  let rows = OFFERS.rows.filter(r => r._core === want && r.price > 0 && sameVariant(m, r));
+  if (!rows.length) return null;
+  const caps = (String((m.specs && m.specs.storage) || '').match(/\d+/g) || []).map(Number);
+  const withCap = caps.length ? rows.filter(r => r.storage && caps.includes(+r.storage)) : [];
+  if (withCap.length) rows = withCap;
+  const byCap = new Map();
+  for (const r of rows) { const c = r.storage || 0; if (!byCap.has(c)) byCap.set(c, []); byCap.get(c).push(r); }
+  const group = [...byCap.values()].sort((a, b) => b.length - a.length)[0];
+  const prices = group.map(r => +r.price).sort((a, b) => a - b);
+  const sum = prices.reduce((a, b) => a + b, 0);
+  return {
+    currency: 'EGP', min: prices[0], max: prices[prices.length - 1],
+    avg: Math.round(sum / prices.length), n: new Set(group.map(r => r.store)).size,
+    offers: prices.length, date: OFFERS.as_of, source: 'offers',
+    storage: group[0].storage || null,
+  };
+}
+function bsKeyFor(m) {
+  if (!m || !m.name_en) return null;
+  const want = coreTokens(m.name_en);
+  if (!want) return null;
+  const cands = bsItems.filter(r => coreTokens(r.name_en) === want && sameVariant(m, r));
+  if (!cands.length) return null;
+  const caps = (String((m.specs && m.specs.storage) || '').match(/\d+/g) || []).map(Number);
+  const allowed = cands.filter(r => !r.storage || !caps.length || caps.includes(+r.storage));
+  const pool = allowed.length ? allowed : cands;
+  const best = pool.slice().sort((a, b) => (b.offers || 0) - (a.offers || 0) || (b.stores || 0) - (a.stores || 0))[0];
+  return best ? best.key : null;
+}
 // Egypt price: our own store scrape when we have it, otherwise the best-seller row (high/low/average across stores)
 function egPrice(m, prices) {
   const own = (((prices || {}).models || {})[m.slug] || {}).EG;
   if (own) return own;
+  const fromOffers = egFromOffers(m);
+  if (fromOffers) return fromOffers;
   const b = bsFor(m);
   // 19 Dec 2026 (owner via main): the same model is sold as 128 and 256 GB at prices that differ by a quarter,
   // so a bare number reads as a wrong price. The row's storage travels with the price and is printed next to it.
@@ -323,6 +389,18 @@ function build() {
   const pairs = rj('data/phones/compare.json', []);
   const list = rj('data/articles/list.json', []); const arts = Array.isArray(list) ? list : (list.articles || []);
   const cmps = pairs.filter(([x, y]) => bySlug[x] && bySlug[y]).map(([x, y]) => ({ ...comparePage(bySlug[x], bySlug[y], prices), a: bySlug[x], b: bySlug[y] }));
+  // bs_key first: the page reads it, so it has to be right before anything is rendered
+  // a key that no longer resolves is cleared, not left behind: a stale key pointed the iPhone 17 page at a
+  // Xiaomi row, which is worse than showing no best-seller badge at all
+  let bsFixed = 0;
+  for (const m of models) {
+    const k = bsKeyFor(m) || null;
+    if (k !== (m.bs_key || null)) { m.bs_key = k; bsFixed++; }
+  }
+  if (bsFixed) {
+    fs.writeFileSync('data/phones/models.json', JSON.stringify(models, null, 1) + '\n');
+    console.log(`phones: bs_key written for ${bsFixed} model(s) from the best-seller rows`);
+  }
   const urls = [];
   for (const m of models) {
     const cm = cmps.filter(c => c.path.includes(m.slug)).map(c => ({ path: c.path, title: c.title }));

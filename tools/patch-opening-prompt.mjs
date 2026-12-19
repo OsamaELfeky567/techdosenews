@@ -414,6 +414,56 @@ else if (s.includes(YEAR_OLD) && s.includes(ADD_OLD) && s.includes(APPEND_SIG_OL
   applied.push('year rule in both prompts + number-free recovery expansion');
 } else missing.push('year rule');
 
+
+// 23) the current year is a clock fact, and one duplicated paragraph must not cost the article (owner via main, 19 Dec 2026)
+// Run 50507358205: the number-free recovery worked (592 -> 703 words, "recovered after the number check"), then the
+// article died on "structure 1 duplicated paragraph(s)". And the sentence drops were still all years (2026, 2027,
+// 2029, 2014, 2023, 2024) because the two-source rule cannot corroborate a calendar year. The current year is now
+// read from the Cairo clock and treated as allowed, and a paragraph the merge appended twice is removed in code.
+const S23_ALLOW_OLD = "    if (out.length >= 40) break;\n  }\n  return out;\n}";
+const S23_ALLOW_NEW = "    if (out.length >= 40) break;\n  }\n  const cy = cairoYear(); if (!out.includes(cy)) out.push(cy);\n  return out;\n}";
+const S23_HELPER_OLD = "function allowedNumbers(c) {";
+const S23_HELPER_NEW = `function cairoYear() { return new Intl.DateTimeFormat('en-GB', { year: 'numeric', timeZone: 'Africa/Cairo' }).format(new Date()); }
+// A year is read from the clock, not from the source: append the current one so the two-source rule can corroborate it.
+function withClockYears(c) {
+  const y = cairoYear();
+  const copy = Object.assign({}, c);
+  copy.fullText = String(c.fullText || '') + ' ' + y;
+  copy.extra = (c.extra || []).map(x => Object.assign({}, x, { text: String(x.text || '') + ' ' + y }));
+  return copy;
+}
+// The structure check flags a paragraph whose first 80 characters repeat one already in the body. Removing the
+// repeat is the repair; losing a finished article over it is not.
+function dedupeParagraphs(html) {
+  const seen = new Set(); let removed = 0;
+  const body = String(html || '').replace(/<p[^>]*>((?:(?!<\\/p>).)*?)<\\/p>/gs, (m, inner) => {
+    const key = String(inner).replace(/<[^>]+>|&nbsp;|&#160;/g, '').replace(/\\s+/g, ' ').trim().slice(0, 80);
+    if (key.length <= 60) return m;
+    if (seen.has(key)) { removed++; return ''; }
+    seen.add(key); return m;
+  });
+  return { body, removed };
+}
+function allowedNumbers(c) {`;
+const S23_FC1_OLD = "try { fc = bodyFactCheck(a.body, c); }";
+const S23_FC1_NEW = "try { fc = bodyFactCheck(a.body, withClockYears(c)); }";
+const S23_FC2_OLD = "const fc2 = bodyFactCheck(a.body, c);";
+const S23_FC2_NEW = "const fc2 = bodyFactCheck(a.body, withClockYears(c));";
+const S23_FC3_OLD = "const fc3 = bodyFactCheck(a.body, c);";
+const S23_FC3_NEW = "const fc3 = bodyFactCheck(a.body, withClockYears(c));";
+const S23_STRUCT_OLD = "    try { sp = structureProblems(a.body); } catch (e) { log('  structure check failed, publishing as-is:', e.message); }";
+const S23_STRUCT_NEW = "    try { const dd = dedupeParagraphs(a.body); if (dd.removed) { a.body = dd.body; q = check(a, cats); log('  removed ' + dd.removed + ' duplicated paragraph(s), words now ' + q.words); if (q.words < MIN_WORDS) { rounds += await expandInPlace(c, a, res.errors, 'post-dedupe', { noNumbers: true }); q = check(a, cats); log('  after dedupe expansion: ' + q.words + ' words'); } } } catch (e) { log('  dedupe failed:', e.message); }\n" + S23_STRUCT_OLD;
+if (s.includes('dedupeParagraphs(a.body)')) { /* already there */ }
+else if (s.includes(S23_ALLOW_OLD) && s.includes(S23_HELPER_OLD) && s.includes(S23_FC1_OLD) && s.includes(S23_FC2_OLD) && s.includes(S23_FC3_OLD) && s.includes(S23_STRUCT_OLD)) {
+  s = s.replace(S23_ALLOW_OLD, S23_ALLOW_NEW);
+  s = s.replace(S23_HELPER_OLD, S23_HELPER_NEW);
+  s = s.replace(S23_FC1_OLD, S23_FC1_NEW);
+  s = s.replace(S23_FC2_OLD, S23_FC2_NEW);
+  s = s.replace(S23_FC3_OLD, S23_FC3_NEW);
+  s = s.replace(S23_STRUCT_OLD, S23_STRUCT_NEW);
+  applied.push('current year allowed + duplicated paragraph removed in code');
+} else missing.push('current year + dedupe');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

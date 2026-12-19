@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-19T19:53:25.142Z",
+    "status": "published",
+    "title": "بدء اختبارات نظام شاومي HyperOS 4.1 Beta لعشرة أجهزة",
+    "errors": [
+      "feed decrypt: This operation was aborted",
+      "candidate rejected: same event within 72h: ومواصفات",
+      "layer rejected: too short (34w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-19T19:29:19.242Z",
     "status": "no_article_passed",
     "title": "",
@@ -675,15 +686,6 @@
       "feed coindesk: HTTP 429",
       "layer rejected: too short (32w)",
       "no editorial layer for رصد أسعار td-arabi - not publishing without one"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-17T21:57:16.077Z",
-    "status": "trend_topic_saturation",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429"
     ],
     "provider": ""
   }

@@ -759,12 +759,14 @@ async function handleIgInsights(env, url, req) {
   const insightQuery = async (v, set, id) =>
     fetch(`https://graph.facebook.com/${v}/${id}/insights?metric=${set}&access_token=${T}`).then((x) => x.json()).catch(() => null);
   let chosen = null, probeErr = null;
+  const probeTried = [];
   if (media.data.length) {
     for (const set of METRIC_SETS) {
       for (const v of INS_VERSIONS) {
         const r = await insightQuery(v, set, media.data[0].id);
         if (r && Array.isArray(r.data)) { chosen = { v, set }; break; }
         probeErr = (r && r.error && r.error.message) || "no data";
+        probeTried.push(v + " " + set + ": " + String(probeErr).slice(0, 120));
       }
       if (chosen) break;
     }
@@ -805,6 +807,9 @@ async function handleIgInsights(env, url, req) {
     media_count: acct.media_count ?? null,
     count: posts.length,
     totals: { reach: sum("reach"), views: sum("views") },
+    metric_set: chosen ? chosen.set : null,
+    api_version: chosen ? chosen.v : null,
+    probe_errors: probeTried.length ? probeTried.slice(-6) : undefined,
     posts,
     at: new Date().toISOString(),
   };

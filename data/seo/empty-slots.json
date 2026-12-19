@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-19T17:47:50.329Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 16,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A07s 4G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "gate: near-duplicate title of art-1797665071444-klannd"
+      }
+    ],
+    "errors": [
+      "gate: near-duplicate title of art-1797665071444-klannd"
+    ]
+  },
+  {
     "at": "2026-12-19T17:15:13.198Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

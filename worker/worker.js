@@ -775,31 +775,40 @@ async function handleIgInsights(env, url, req) {
       if (chosen) break;
     }
   }
+  const PER_METRIC = ["reach", "views", "likes", "comments", "shares", "saved", "total_interactions"];
+  const pickValue = (d) => {
+    const raw = (d.values && d.values[0] && d.values[0].value !== undefined) ? d.values[0].value
+      : (d.total_value && d.total_value.value !== undefined ? d.total_value.value : null);
+    return (raw === null || raw === undefined) ? null : ((typeof raw === "object") ? raw : +raw);
+  };
   const one = async (m) => {
-    const out = { id: m.id, timestamp: m.timestamp, media_type: m.media_type, media_product_type: m.media_product_type || null, permalink: m.permalink || null, caption: String(m.caption || "").slice(0, 90), reach: null, views: null, interactions: null, metrics: {}, metric_set: null, api_version: null, error: null };
-    const sets = chosen ? [[chosen.v, chosen.set]] : [];
-    // a story or a carousel can refuse a metric that a reel answers, so the chosen set falls back to plain reach
-    for (const v of INS_VERSIONS) sets.push([v, "reach"]);
+    const out = { id: m.id, timestamp: m.timestamp, media_type: m.media_type, media_product_type: m.media_product_type || null, permalink: m.permalink || null, caption: String(m.caption || "").slice(0, 90), reach: null, views: null, likes: null, comments: null, shares: null, saved: null, interactions: null, metrics: {}, metric_set: null, api_version: null, error: null };
     let lastErr = null;
-    for (const [v, set] of sets) {
-      const r = await insightQuery(v, set, m.id);
-      if (r && Array.isArray(r.data)) {
-        out.metric_set = set; out.api_version = v;
-        for (const d of r.data) {
-          const raw = (d.values && d.values[0] && d.values[0].value !== undefined) ? d.values[0].value
-            : (d.total_value && d.total_value.value !== undefined ? d.total_value.value : null);
-          if (raw !== null && raw !== undefined) out.metrics[d.name] = (typeof raw === "object") ? raw : +raw;
-        }
-        out.reach = out.metrics.reach ?? null;
-        out.views = out.metrics.views ?? out.metrics.plays ?? out.metrics.video_views ?? out.metrics.impressions ?? null;
-        const eng = ["likes", "comments", "shares", "saved"].reduce((a, k) => a + (typeof out.metrics[k] === "number" ? out.metrics[k] : 0), 0);
-        out.interactions = out.metrics.total ?? out.metrics.total_interactions ?? (typeof out.metrics.likes === "number" ? eng : null);
-        out.saves = out.metrics.saved ?? out.metrics.saves ?? null;
-        break;
-      }
+    const r = chosen ? await insightQuery(chosen.v, chosen.set, m.id) : null;
+    if (r && Array.isArray(r.data)) {
+      out.metric_set = chosen.set; out.api_version = chosen.v;
+      for (const d of r.data) { const v = pickValue(d); if (v !== null) out.metrics[d.name] = v; }
+    } else {
       lastErr = (r && r.error && r.error.message) || "no data";
+      // A carousel or a story can refuse one metric that a reel answers, and a refused metric must not
+      // cost the post every other number: ask for each metric on its own and leave the refused ones null.
+      const v = (chosen && chosen.v) || INS_VERSIONS[0];
+      out.metric_set = "per-metric"; out.api_version = v;
+      for (const name of PER_METRIC) {
+        const rr = await insightQuery(v, name, m.id);
+        if (rr && Array.isArray(rr.data) && rr.data.length) { const val = pickValue(rr.data[0]); if (val !== null) out.metrics[name] = val; }
+      }
     }
-    if (!out.metric_set) out.error = String(lastErr || "").slice(0, 160);
+    out.reach = out.metrics.reach ?? null;
+    out.views = out.metrics.views ?? out.metrics.plays ?? out.metrics.video_views ?? null;
+    out.likes = out.metrics.likes ?? null;
+    out.comments = out.metrics.comments ?? null;
+    out.shares = out.metrics.shares ?? null;
+    out.saved = out.metrics.saved ?? out.metrics.saves ?? null;
+    out.saves = out.saved;
+    const eng = ["likes", "comments", "shares", "saved"].reduce((a, k) => a + (typeof out.metrics[k] === "number" ? out.metrics[k] : 0), 0);
+    out.interactions = out.metrics.total_interactions ?? out.metrics.total ?? (out.likes === null && out.comments === null && out.shares === null && out.saved === null ? null : eng);
+    if (!Object.keys(out.metrics).length) out.error = String(lastErr || "no metrics returned").slice(0, 160);
     return out;
   };
   const posts = await Promise.all(media.data.map(one));
@@ -812,7 +821,7 @@ async function handleIgInsights(env, url, req) {
     followers: acct.followers_count ?? null,
     media_count: acct.media_count ?? null,
     count: posts.length,
-    totals: { reach: sum("reach"), views: sum("views") },
+    totals: { reach: sum("reach"), views: sum("views"), likes: sum("likes"), comments: sum("comments"), shares: sum("shares"), saved: sum("saved") },
     metric_set: chosen ? chosen.set : null,
     api_version: chosen ? chosen.v : null,
     probe_errors: probeTried.length ? probeTried.slice(-12) : undefined,

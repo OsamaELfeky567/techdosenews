@@ -235,10 +235,63 @@ async function handleXPost(env, req) {
     return json({ ok: false, error: "buffer error", detail: String((e && e.message) || e) }, 502);
   }
 }
+// A post with no article link: plain text, or an image with a caption (owner via main, 20 Dec 2026).
+// The 27 Nov plan asked for link-free posts and this worker only ever published article links, so the
+// Facebook agent had no way to run one. Same pacing as an article post, and the same words are never
+// posted twice.
+async function handleFbText(env, { text, imageUrl, force }) {
+  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
+  if (!text && !imageUrl) return json({ ok: false, error: "message or image_url required" }, 400);
+  if (text.length > 5000) return json({ ok: false, error: "message too long", max: 5000 }, 400);
+  if (imageUrl && !/^https:\/\//.test(imageUrl)) return json({ ok: false, error: "image_url must be https" }, 400);
+  const dayKey = "fbday:" + new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
+  const dayCount = +(await env.SUBS.get(dayKey) || 0), lastAt = +(await env.SUBS.get("fblast") || 0);
+  const gapMs = +(await env.SUBS.get("fb:gapmin") || 10) * 60e3;
+  if (!force && (dayCount >= 6 || Date.now() - lastAt < gapMs)) {
+    return json({ ok: true, skipped: "paced", day_count: dayCount, gap_min: Math.round((Date.now() - lastAt) / 60e3) });
+  }
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text + "|" + imageUrl));
+  const sig = [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+  const key = "fbtext:" + sig;
+  const seen = await env.SUBS.get(key);
+  if (seen && !force) return json({ ok: true, skipped: "already posted", post_id: seen });
+  const type = imageUrl ? "photo-text" : "text";
+  let postId = null;
+  if (imageUrl) {
+    const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: imageUrl, message: text, access_token: env.FB_PAGE_TOKEN });
+    if (!f.id) return json({ ok: false, error: "graph error", detail: String(f.error?.message || "photo").slice(0, 160) }, 502);
+    postId = f.post_id || f.id;
+  } else {
+    const r = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ message: text, access_token: env.FB_PAGE_TOKEN }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.id) return json({ ok: false, error: "graph error", detail: String(j.error?.message || r.status).slice(0, 160) }, 502);
+    postId = j.id;
+  }
+  await env.SUBS.put(key, postId, { expirationTtl: 60 * 60 * 24 * 90 });
+  await env.SUBS.put(dayKey, String(dayCount + 1), { expirationTtl: 172800 });
+  await env.SUBS.put("fblast", String(Date.now()), { expirationTtl: 172800 });
+  try {
+    const k = "fbtest-log";
+    const a = JSON.parse((await env.SUBS.get(k)) || "[]");
+    a.push({ type, post_id: postId, url: "", caption: text.slice(0, 200), day: dayKey.slice(6), at: new Date().toISOString() });
+    await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
+  } catch (e) {}
+  return json({ ok: true, post_id: postId, type });
+}
 async function handleFbPost(env, req) {
   if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
   const body = await req.json().catch(() => ({}));
   const link = String(body.url || "");
+  if (!link) {
+    return handleFbText(env, {
+      text: String(body.message || body.text || "").trim(),
+      imageUrl: String(body.image_url || body.image || "").trim(),
+      force: String(body.force || "") === "1",
+    });
+  }
   if (!link.startsWith(env.SITE + "/news/") || link.length > 300) return json({ ok: false, error: "bad url" }, 400);
   // Facebook campaign tags (owner, 10 Dec 2026) so page traffic is measurable in GA4. The post id only
   // exists after publishing, so utm_content carries the article slug instead: one value per post.
@@ -1939,7 +1992,9 @@ async function handleFbStats(env, url, req) {
   // then the older names before reporting a null.
   let ins = await (await fetch(`${igG}${P}/insights?metric=page_impressions_unique,page_post_engagements,page_follows&period=day&since=${since}&until=${until}&access_token=${T}`)).json().catch(() => ({}));
   if (!(ins.data || []).length) ins = await (await fetch(`${igG}${P}/insights?metric=page_impressions,page_engaged_users,page_fan_adds&period=day&since=${since}&until=${until}&access_token=${T}`)).json().catch(() => ({}));
-  const feed = await (await fetch(`${igG}${P}/posts?fields=id,created_time,shares,comments.summary(true),reactions.summary(true),insights.metric(post_impressions_unique)&limit=25&since=${since}&access_token=${T}`)).json().catch(() => ({}));
+  // 20 Dec 2026 (owner via main): the page shows a login wall to anyone reading it, so the Facebook agent
+  // could not confirm a single caption. The post's own text comes back here instead of a browser.
+  const feed = await (await fetch(`${igG}${P}/posts?fields=id,created_time,message,permalink_url,shares,comments.summary(true),reactions.summary(true),insights.metric(post_impressions_unique)&limit=25&since=${since}&access_token=${T}`)).json().catch(() => ({}));
   const posts = (feed.data || []).map((p) => {
     const ins2 = (p.insights && p.insights.data) || [];
     const pick = (n) => { const d = ins2.find((x) => x.name === n); return d ? (+d.values?.[0]?.value || 0) : null; };
@@ -1948,6 +2003,8 @@ async function handleFbStats(env, url, req) {
     return {
       post_id: p.id,
       created_time: p.created_time,
+      message: p.message || null,
+      permalink_url: p.permalink_url || null,
       reach: pick("post_impressions_unique"),
       reactions: reactions !== null ? reactions : (p.reactions && p.reactions.summary ? p.reactions.summary.total_count : null),
       comments: p.comments && p.comments.summary ? p.comments.summary.total_count : null,

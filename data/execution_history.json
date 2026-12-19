@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-19T17:15:13.198Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "gate: near-duplicate title of art-1797665071444-klannd"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T16:57:10.703Z",
     "status": "no_article_passed",
     "title": "",
@@ -681,16 +690,6 @@
       "feed coindesk: HTTP 429",
       "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash empty",
       "structure: 2 heading(s) with no text under them"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-17T17:47:52.586Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "structure: 1 heading(s) with no text under them"
     ],
     "provider": ""
   }

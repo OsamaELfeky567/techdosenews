@@ -1356,7 +1356,7 @@
    }
   },
   "2026-12-19": {
-   "runs": 18,
+   "runs": 19,
    "rejected": [
     {
      "at": "2026-12-19T07:07:38.271Z",
@@ -1553,12 +1553,16 @@
     {
      "at": "2026-12-19T15:44:42.734Z",
      "reason": "structure 3 empty <li>"
+    },
+    {
+     "at": "2026-12-19T15:48:26.139Z",
+     "reason": "thin after unverified numbers dropped (604w)"
     }
    ],
    "counts": {
     "thin body Nw": 2,
     "opening gate: the first two sentences run N words before the answer": 16,
-    "thin after unverified numbers dropped": 16,
+    "thin after unverified numbers dropped": 17,
     "no editorial layer": 5,
     "opening gate: the first two sentences carry no fact": 4,
     "body too short": 1,
@@ -1582,7 +1586,7 @@
    "statuses": {
     "ai_failed": 2,
     "published": 3,
-    "no_article_passed": 7,
+    "no_article_passed": 8,
     "run_cap": 5,
     "deferred_quota": 1
    },
@@ -1784,17 +1788,28 @@
       "passed": 0,
       "rejected": 2
      }
+    },
+    {
+     "at": "2026-12-19T15:48:26.139Z",
+     "tried": 1,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 23,
+    "passed": 24,
     "rejected": 33,
     "reasons": {
      "the first two sentences run N words before the answer": 25,
      "the first two sentences carry no fact (no number, company or product)": 4,
      "still weak after the reorder (the first two sentences run N words befo": 4
     },
-    "share_passed": 41.1
+    "share_passed": 42.1
    },
    "drafts": [
     {
@@ -3050,15 +3065,45 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 7522
+    },
+    {
+     "at": "2026-12-19T15:48:26.139Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 6402
+    },
+    {
+     "at": "2026-12-19T15:48:26.139Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4460
+    },
+    {
+     "at": "2026-12-19T15:48:26.139Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 4954
+    },
+    {
+     "at": "2026-12-19T15:48:26.139Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1259
+    },
+    {
+     "at": "2026-12-19T15:48:26.139Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1545
     }
    ],
    "quality_rejection": {
-    "tried": 70,
-    "rejected": 49,
-    "share": 70
+    "tried": 71,
+    "rejected": 50,
+    "share": 70.4
    },
    "last": {
-    "at": "2026-12-19T15:44:42.734Z",
+    "at": "2026-12-19T15:48:26.139Z",
     "status": "no_article_passed",
     "candidates": 14,
     "tried": 1,
@@ -3066,5 +3111,5 @@
    }
   }
  },
- "updated": "2026-12-19T15:44:42.734Z"
+ "updated": "2026-12-19T15:48:26.139Z"
 }

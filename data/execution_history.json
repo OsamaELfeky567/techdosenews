@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-19T15:47:48.884Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed techxar: fetch failed",
+      "feed decrypt: This operation was aborted",
+      "thin after dropping unverified numbers (604w)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T15:44:09.864Z",
     "status": "no_article_passed",
     "title": "",
@@ -691,16 +702,5 @@
       "gate: near-duplicate title of art-1797506937777-tq49t7"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-17T14:29:30.004Z",
-    "status": "published",
-    "title": "سعر ومواصفات آبل آيفون 18 برو ماكس 5G في مصر",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: fetch failed",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

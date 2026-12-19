@@ -124,7 +124,7 @@ async function openingRepair(c, a, errors) {
 `;
 const GATE_LINE = "    { const op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); reject(c, 'opening gate: ' + op); continue; } log('  opening gate pass'); }";
 const GATE_REPAIR = `    { let op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); const fixed = await openingRepair(c, a, res.errors); if (fixed) { a.body = cleanBody(cleanBody(sanitize(fixed))); op = openingProblem(a.body); } if (op) { reject(c, 'opening gate: ' + op); continue; } log('  opening gate pass after repair'); } else log('  opening gate pass'); }`;
-if (s.includes('async function openingRepair(')) { /* already there */ }
+if (s.includes('async function openingRepair(') || s.includes('function openingRepairNoAi(')) { /* already there */ }
 else if (s.includes(GATE_LINE)) {
   s = s.replace('function check(a, cats) {', REPAIR_FN + 'function check(a, cats) {');
   s = s.replace(GATE_LINE, GATE_REPAIR);
@@ -155,6 +155,56 @@ else if (s.includes(TRY_OLD) && s.includes(LOOP_OLD)) {
   s = s.replace(LOOP_OLD, LOOP_NEW);
   applied.push('quota guard on candidates per run');
 } else missing.push('quota guard on candidates per run');
+
+
+// 11) the opening repair becomes a code rule, not an AI call (owner via main, 19 Dec 2026)
+// A rejected opening is a sentence-order problem, and the sentences already exist in the draft: the one that
+// carries the fact (a number or a company name) moves to the front with the sentence after it. No generation,
+// no extra call, nothing invented. The AI repair cost one call per rejected candidate and doubled the day's
+// spend, which stopped publishing for four hours - that trade is not worth it.
+const AI_REPAIR_RE = /\n\/\/ Section 9 \(content-machine task agent[\s\S]*?\nasync function openingRepair\(c, a, errors\) \{[\s\S]*?\n\}\n\n/;
+const REPAIR2_FN = `// Section 11 (owner via main, 19 Dec 2026): the opening repair costs no AI call. A rejected opening is a
+// sentence-order problem, and the sentences already exist in the draft: the one carrying the fact (a number
+// or a company name) moves to the front, with the sentence after it. Nothing is generated and nothing invented.
+function openingRepairNoAi(a) {
+  const body = String(a.body || '');
+  const paras = [...body.matchAll(/<p[^>]*>([\\s\\S]*?)<\\/p>/gi)];
+  if (!paras.length) return null;
+  const stripTags = (t) => String(t || '').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();
+  const sentences = (t) => stripTags(t).split(/(?<=[.!؟])\\s+/).filter(Boolean);
+  const fits = (s) => s.split(' ').filter(Boolean).length <= 35;
+  const first = sentences(paras[0][1]);
+  const f1 = first.findIndex((s) => OPENING_FACT.test(s) && fits(s));
+  if (f1 >= 0) {
+    const head = f1 === 0 ? first.slice(0, 2)
+      : [first[f1], (first[f1 + 1] && fits(first[f1 + 1]) ? first[f1 + 1] : first[0])].filter(Boolean);
+    const rest = first.filter((s) => !head.includes(s));
+    return body.replace(paras[0][0], '<p>' + head.join(' ') + '</p>' + (rest.length ? '<p>' + rest.join(' ') + '</p>' : ''));
+  }
+  for (let i = 1; i < paras.length; i++) {
+    const ss = sentences(paras[i][1]);
+    const k = ss.findIndex((s) => OPENING_FACT.test(s) && fits(s));
+    if (k < 0) continue;
+    const moved = [ss[k]];
+    if (ss[k + 1] && fits(ss[k + 1])) moved.push(ss[k + 1]);
+    const remain = ss.filter((s) => !moved.includes(s));
+    let out = body.replace(paras[i][0], remain.length ? '<p>' + remain.join(' ') + '</p>' : '');
+    out = out.replace(paras[0][0], '<p>' + moved.join(' ') + '</p>' + paras[0][0]);
+    return out;
+  }
+  return null;
+}
+
+`;
+const CALL_OLD = "const fixed = await openingRepair(c, a, res.errors);";
+const CALL_NEW = "const fixed = openingRepairNoAi(a);";
+if (s.includes('function openingRepairNoAi(a)')) { /* already there */ }
+else if (s.includes(CALL_OLD)) {
+  s = s.replace(AI_REPAIR_RE, '\n');
+  s = s.replace('function check(a, cats) {', REPAIR2_FN + 'function check(a, cats) {');
+  s = s.replace(CALL_OLD, CALL_NEW);
+  applied.push('opening repair without an AI call');
+} else missing.push('opening repair without an AI call');
 
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }

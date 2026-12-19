@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-18",
+ "as_of": "2026-12-19",
  "source": {
   "quotes": "Yahoo Finance quote API (price × shares outstanding)",
   "fx": "Yahoo Finance FX pairs",
@@ -12,10 +12,10 @@
    "name_en": "Apple Inc.",
    "role": "أجهزة ومساعد ذكي",
    "currency": "USD",
-   "price": 328.73,
-   "prev": 326.57,
-   "market_cap_usd": 4777164406784,
-   "date": "2026-12-18",
+   "price": 337.76,
+   "prev": 328.73,
+   "market_cap_usd": 4908390023168,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -24,10 +24,10 @@
    "name_en": "Alphabet Inc.",
    "role": "جيميناي وشرائح TPU",
    "currency": "USD",
-   "price": 279.92,
-   "prev": 266,
-   "market_cap_usd": 3441336516608,
-   "date": "2026-12-18",
+   "price": 282.49,
+   "prev": 279.92,
+   "market_cap_usd": 3472931946496,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -36,10 +36,10 @@
    "name_en": "NVIDIA Corporation",
    "role": "المعالجات اللي بتدرّب النماذج",
    "currency": "USD",
-   "price": 137.77,
-   "prev": 123.28,
-   "market_cap_usd": 3306480205824,
-   "date": "2026-12-18",
+   "price": 141.22,
+   "prev": 137.77,
+   "market_cap_usd": 3389279961088,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -48,10 +48,10 @@
    "name_en": "Microsoft Corporation",
    "role": "Azure وشريك أوبن إيه آي",
    "currency": "USD",
-   "price": 439.2,
-   "prev": 422.29,
-   "market_cap_usd": 3261584637952,
-   "date": "2026-12-18",
+   "price": 452.15,
+   "prev": 439.2,
+   "market_cap_usd": 3357753737216,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -60,10 +60,10 @@
    "name_en": "Amazon.com, Inc.",
    "role": "AWS ومستثمر في أنثروبيك",
    "currency": "USD",
-   "price": 259.43,
-   "prev": 250.29,
-   "market_cap_usd": 2805252227072,
-   "date": "2026-12-18",
+   "price": 264.38,
+   "prev": 259.43,
+   "market_cap_usd": 2858777575424,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -72,10 +72,22 @@
    "name_en": "Space Exploration Technologies Corp.",
    "role": "ستارلينك وبنية تحتية للحوسبة",
    "currency": "USD",
-   "price": 152.41,
-   "prev": 147.21,
-   "market_cap_usd": 2069890072576,
-   "date": "2026-12-18",
+   "price": 154,
+   "prev": 152.41,
+   "market_cap_usd": 2091483922432,
+   "date": "2026-12-19",
+   "fx": null
+  },
+  {
+   "symbol": "ANT",
+   "name": "أنثروبيك",
+   "name_en": "Anthropic, PBC Class A Common Stock",
+   "role": "كلود والنماذج التجارية",
+   "currency": "USD",
+   "price": 155.07,
+   "prev": 137.5,
+   "market_cap_usd": 2072765399040,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -84,10 +96,10 @@
    "name_en": "Broadcom Inc.",
    "role": "شرائح مراكز البيانات",
    "currency": "USD",
-   "price": 389.05,
-   "prev": 360.68,
-   "market_cap_usd": 1857180663808,
-   "date": "2026-12-18",
+   "price": 391.05,
+   "prev": 389.05,
+   "market_cap_usd": 1870773878784,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -96,22 +108,10 @@
    "name_en": "Taiwan Semiconductor Manufacturing Company Limited",
    "role": "تصنيع شرائح الذكاء الاصطناعي",
    "currency": "USD",
-   "price": 357.07,
-   "prev": 333.4,
-   "market_cap_usd": 1851933982720,
-   "date": "2026-12-18",
-   "fx": null
-  },
-  {
-   "symbol": "ANT",
-   "name": "أنثروبيك",
-   "name_en": "Anthropic, PBC",
-   "role": "كلود والنماذج التجارية",
-   "currency": "USD",
-   "price": 137.5,
-   "prev": 131.4,
-   "market_cap_usd": 1837913341952,
-   "date": "2026-12-18",
+   "price": 355.06,
+   "prev": 357.07,
+   "market_cap_usd": 1841509040128,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -120,10 +120,10 @@
    "name_en": "Meta Platforms, Inc.",
    "role": "نماذج مفتوحة ومراكز بيانات",
    "currency": "USD",
-   "price": 703.8,
-   "prev": 677.91,
-   "market_cap_usd": 1799082475520,
-   "date": "2026-12-18",
+   "price": 712.46,
+   "prev": 703.8,
+   "market_cap_usd": 1821219618816,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -132,10 +132,10 @@
    "name_en": "Tesla, Inc.",
    "role": "قيادة ذاتية وروبوت",
    "currency": "USD",
-   "price": 376.03,
-   "prev": 363.56,
-   "market_cap_usd": 1486355562496,
-   "date": "2026-12-18",
+   "price": 393.33,
+   "prev": 376.03,
+   "market_cap_usd": 1554738315264,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -144,10 +144,10 @@
    "name_en": "Micron Technology, Inc.",
    "role": "ذاكرة HBM",
    "currency": "USD",
-   "price": 859.81,
-   "prev": 801.79,
-   "market_cap_usd": 975827828736,
-   "date": "2026-12-18",
+   "price": 806.37,
+   "prev": 859.81,
+   "market_cap_usd": 915176947712,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -156,10 +156,10 @@
    "name_en": "Advanced Micro Devices, Inc.",
    "role": "معالجات منافسة",
    "currency": "USD",
-   "price": 507.18,
-   "prev": 454.45,
-   "market_cap_usd": 839416152064,
-   "date": "2026-12-18",
+   "price": 512.84,
+   "prev": 507.18,
+   "market_cap_usd": 848783867904,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -171,7 +171,7 @@
    "price": 178100,
    "prev": 179000,
    "market_cap_usd": 811842019734,
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "fx": {
     "code": "KRW",
     "rate": 0.0007
@@ -183,10 +183,10 @@
    "name_en": "Palantir Technologies Inc.",
    "role": "برمجيات ذكاء اصطناعي للمؤسسات",
    "currency": "USD",
-   "price": 194.8,
-   "prev": 182.96,
-   "market_cap_usd": 469370142720,
-   "date": "2026-12-18",
+   "price": 204.26,
+   "prev": 194.8,
+   "market_cap_usd": 492163956736,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -198,7 +198,7 @@
    "price": 341,
    "prev": 342,
    "market_cap_usd": 391804866370,
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "fx": {
     "code": "HKD",
     "rate": 0.1276
@@ -210,10 +210,10 @@
    "name_en": "Oracle Corporation",
    "role": "سحابة لتدريب النماذج",
    "currency": "USD",
-   "price": 120.01,
-   "prev": 112.42,
-   "market_cap_usd": 376765054976,
-   "date": "2026-12-18",
+   "price": 120.46,
+   "prev": 120.01,
+   "market_cap_usd": 378177781760,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -222,22 +222,10 @@
    "name_en": "Intel Corporation",
    "role": "معالجات وسحب",
    "currency": "USD",
-   "price": 58.59,
-   "prev": 53.65,
-   "market_cap_usd": 311405838336,
-   "date": "2026-12-18",
-   "fx": null
-  },
-  {
-   "symbol": "IBM",
-   "name": "آي بي إم",
-   "name_en": "International Business Machines Corporation",
-   "role": "ذكاء اصطناعي للمؤسسات",
-   "currency": "USD",
-   "price": 270.82,
-   "prev": 267.77,
-   "market_cap_usd": 255957630976,
-   "date": "2026-12-18",
+   "price": 58.8,
+   "prev": 58.59,
+   "market_cap_usd": 312521981952,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -246,22 +234,22 @@
    "name_en": "CrowdStrike Holdings, Inc.",
    "role": "أمن سيبراني بالذكاء الاصطناعي",
    "currency": "USD",
-   "price": 241.1,
-   "prev": 235.13,
-   "market_cap_usd": 248476827648,
-   "date": "2026-12-18",
+   "price": 255.14,
+   "prev": 241.1,
+   "market_cap_usd": 262946406400,
+   "date": "2026-12-19",
    "fx": null
   },
   {
-   "symbol": "BABA",
-   "name": "علي بابا",
-   "name_en": "Alibaba Group Holding Limited",
-   "role": "نماذج كوين وسحابة",
+   "symbol": "IBM",
+   "name": "آي بي إم",
+   "name_en": "International Business Machines Corporation",
+   "role": "ذكاء اصطناعي للمؤسسات",
    "currency": "USD",
-   "price": 83.58,
-   "prev": 82.92,
-   "market_cap_usd": 208074096640,
-   "date": "2026-12-18",
+   "price": 276.58,
+   "prev": 270.82,
+   "market_cap_usd": 261401509888,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -270,10 +258,22 @@
    "name_en": "Arm Holdings plc",
    "role": "تصميم معالجات",
    "currency": "USD",
-   "price": 192.6,
-   "prev": 170.79,
-   "market_cap_usd": 206081998848,
-   "date": "2026-12-18",
+   "price": 195.25,
+   "prev": 192.6,
+   "market_cap_usd": 208917495808,
+   "date": "2026-12-19",
+   "fx": null
+  },
+  {
+   "symbol": "BABA",
+   "name": "علي بابا",
+   "name_en": "Alibaba Group Holding Limited",
+   "role": "نماذج كوين وسحابة",
+   "currency": "USD",
+   "price": 83.64,
+   "prev": 83.58,
+   "market_cap_usd": 208223469568,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -282,10 +282,10 @@
    "name_en": "QUALCOMM Incorporated",
    "role": "شرائح الهواتف",
    "currency": "USD",
-   "price": 168.01,
-   "prev": 157.21,
-   "market_cap_usd": 179770687488,
-   "date": "2026-12-18",
+   "price": 168.85,
+   "prev": 168.01,
+   "market_cap_usd": 180669513728,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -294,10 +294,10 @@
    "name_en": "Salesforce, Inc.",
    "role": "وكلاء للمبيعات",
    "currency": "USD",
-   "price": 159.24,
-   "prev": 156.33,
-   "market_cap_usd": 126755045376,
-   "date": "2026-12-18",
+   "price": 157.66,
+   "prev": 159.24,
+   "market_cap_usd": 125497360384,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -306,10 +306,10 @@
    "name_en": "Snowflake Inc.",
    "role": "منصات بيانات",
    "currency": "USD",
-   "price": 285.05,
-   "prev": 280.84,
-   "market_cap_usd": 101534801920,
-   "date": "2026-12-18",
+   "price": 294.88,
+   "prev": 285.05,
+   "market_cap_usd": 105036259328,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -318,10 +318,10 @@
    "name_en": "ServiceNow, Inc.",
    "role": "أتمتة العمليات",
    "currency": "USD",
-   "price": 79.14,
-   "prev": 75.91,
-   "market_cap_usd": 82140749824,
-   "date": "2026-12-18",
+   "price": 79.49,
+   "prev": 79.14,
+   "market_cap_usd": 82504015872,
+   "date": "2026-12-19",
    "fx": null
   },
   {
@@ -333,7 +333,7 @@
    "price": 24.22,
    "prev": 24.16,
    "market_cap_usd": 79452447939,
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "fx": {
     "code": "HKD",
     "rate": 0.1276

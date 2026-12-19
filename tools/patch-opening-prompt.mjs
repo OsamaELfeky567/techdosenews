@@ -74,6 +74,16 @@ if (s.includes(GATE_NEW)) { /* already there */ }
 else if (s.includes(GATE_OLD)) { s = s.replace(GATE_OLD, GATE_NEW); applied.push('opening gate pass line'); }
 else missing.push('opening gate pass line');
 
+// 8) the writer aims higher than the floor (content-machine task agent, 19 Dec 2026)
+// Three of six candidates in one run died at "thin after unverified numbers dropped" at 507w, 576w and 634w:
+// the draft reached the 650 floor, then the number rule removed the sentences it could not verify and the
+// body fell under it. Asking for 750-950 leaves room for that removal without moving the floor itself.
+const WORDS_OLD = "- طول المقال إلزامي: لا يقل أبداً عن 650 كلمة ولا يزيد عن 950 كلمة.";
+const WORDS_NEW = "- طول المقال إلزامي: لا يقل أبداً عن 750 كلمة ولا يزيد عن 950 كلمة (استهدف 800).";
+if (s.includes(WORDS_NEW)) { /* already there */ }
+else if (s.includes(WORDS_OLD)) { s = s.replace(WORDS_OLD, WORDS_NEW); applied.push('writer aims at 800 words instead of 650'); }
+else missing.push('writer word target');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

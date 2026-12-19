@@ -131,6 +131,31 @@ else if (s.includes(GATE_LINE)) {
   applied.push('two-sentence opening repair');
 } else missing.push('two-sentence opening repair');
 
+
+// 10) quota guard on the number of candidates (owner via main, 19 Dec 2026)
+// Half the day's allowance was spent by mid-afternoon, and the opening repair adds one call for every rejected
+// candidate. When the day has spent 450 calls before 20:00 local, a run takes fewer candidates. The quality
+// rules, the word floor and the retry limits do not move: only how many candidates one run may try.
+const TRY_OLD = "  const MAX_TRY = +(E.MAX_TRY || Math.min(uniq.length, 8));";
+const TRY_NEW = `  const MAX_TRY = +(E.MAX_TRY || Math.min(uniq.length, 8));
+  // Quota guard (owner via main, 19 Dec 2026): publishing every day matters more than the number of articles.
+  // At 450 calls before 20:00 Cairo this run takes fewer candidates - the floors and the retries never move.
+  const spendNow = (() => { try { return +((rj(AI_BUDGET_FILE, {}) || {}).calls) || 0; } catch { return 0; } })();
+  const cairoHour = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date());
+  const CAND_CAP_SPEND = +(E.CAND_CAP_SPEND || 450);
+  const CAND_CAP_LATE = +(E.CAND_CAP_LATE || 3);
+  const lateSpend = spendNow >= CAND_CAP_SPEND && cairoHour < 20;
+  const TRY_LIMIT = lateSpend ? Math.min(MAX_TRY, CAND_CAP_LATE) : MAX_TRY;
+  if (lateSpend) log('  quota guard: ' + spendNow + ' calls used before 20:00 - this run takes ' + TRY_LIMIT + ' candidate(s) instead of ' + MAX_TRY);`;
+const LOOP_OLD = "  for (const c of uniq.slice(0, MAX_TRY)) {";
+const LOOP_NEW = "  for (const c of uniq.slice(0, TRY_LIMIT)) {";
+if (s.includes('const TRY_LIMIT = lateSpend')) { /* already there */ }
+else if (s.includes(TRY_OLD) && s.includes(LOOP_OLD)) {
+  s = s.replace(TRY_OLD, TRY_NEW);
+  s = s.replace(LOOP_OLD, LOOP_NEW);
+  applied.push('quota guard on candidates per run');
+} else missing.push('quota guard on candidates per run');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

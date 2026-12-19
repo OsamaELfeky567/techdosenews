@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-19T16:26:47.266Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "gate: near-duplicate title of art-1797665071444-klannd"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T16:01:12.777Z",
     "status": "published",
     "title": "مايكروسوفت تقدم جدولها الزمني للتشفير المقاوم للحوسبة الكمية",
@@ -687,27 +696,5 @@
       "gate: near-duplicate title of art-1797506937777-tq49t7"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-17T16:43:11.841Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "gate: near-duplicate title of art-1797506937777-tq49t7"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-19T16:04:45.504Z",
-    "status": "no_article_passed",
-    "title": "مايكروسوفت تعجل خطتها للانتقال إلى التشفير المقاوم للحوسبة الكمية لنهاية 2027",
-    "errors": [
-      "feed decrypt: This operation was aborted",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "duplicate source link already published: https://arabhardware.net/news/microsoft-post-quantum-cryptography-2027"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

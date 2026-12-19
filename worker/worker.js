@@ -749,11 +749,14 @@ async function handleIgInsights(env, url, req) {
   // `views` only exists from v22 on, and which metrics a media item answers depends on its product type,
   // so one probe on the newest item picks the version and metric set that work, and every other item
   // reuses that answer instead of burning a dozen calls each.
-  const INS_VERSIONS = ["v23.0", "v22.0", "v21.0"];
+  const INS_VERSIONS = ["v25.0", "v24.0", "v23.0", "v22.0", "v21.0"];
+  // Names differ by version: this app answers reels with `impressions, reach, replies, saved, likes,
+  // comments, shares, total` and refuses `saves`, `plays` and `total_interactions`. Views only exists on
+  // the newer versions, so the newest version that answers wins.
   const METRIC_SETS = [
-    "reach,views,total_interactions,likes,comments,saves,shares",
-    "reach,plays,total_interactions,likes,comments,saves,shares",
-    "reach,impressions,total_interactions",
+    "reach,views,impressions,likes,comments,shares,saved,total",
+    "reach,likes,comments,shares,saved,total",
+    "reach,impressions,total",
     "reach",
   ];
   const insightQuery = async (v, set, id) =>
@@ -788,7 +791,8 @@ async function handleIgInsights(env, url, req) {
         }
         out.reach = out.metrics.reach ?? null;
         out.views = out.metrics.views ?? out.metrics.plays ?? out.metrics.video_views ?? out.metrics.impressions ?? null;
-        out.interactions = out.metrics.total_interactions ?? null;
+        out.interactions = out.metrics.total ?? out.metrics.total_interactions ?? null;
+        out.saves = out.metrics.saved ?? out.metrics.saves ?? null;
         break;
       }
       lastErr = (r && r.error && r.error.message) || "no data";

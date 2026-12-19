@@ -754,9 +754,10 @@ async function handleIgInsights(env, url, req) {
   // comments, shares, total` and refuses `saves`, `plays` and `total_interactions`. Views only exists on
   // the newer versions, so the newest version that answers wins.
   const METRIC_SETS = [
-    "reach,views,impressions,likes,comments,shares,saved,total",
-    "reach,likes,comments,shares,saved,total",
-    "reach,impressions,total",
+    "reach,views,likes,comments,shares,saved",
+    "reach,plays,likes,comments,shares,saved",
+    "reach,video_views,likes,comments,shares,saved",
+    "reach,likes,comments,shares,saved",
     "reach",
   ];
   const insightQuery = async (v, set, id) =>
@@ -791,7 +792,8 @@ async function handleIgInsights(env, url, req) {
         }
         out.reach = out.metrics.reach ?? null;
         out.views = out.metrics.views ?? out.metrics.plays ?? out.metrics.video_views ?? out.metrics.impressions ?? null;
-        out.interactions = out.metrics.total ?? out.metrics.total_interactions ?? null;
+        out.interactions = out.metrics.total ?? out.metrics.total_interactions
+          ?? (((out.metrics.likes || 0) + (out.metrics.comments || 0) + (out.metrics.shares || 0) + (out.metrics.saved || 0)) || null);
         out.saves = out.metrics.saved ?? out.metrics.saves ?? null;
         break;
       }
@@ -813,7 +815,7 @@ async function handleIgInsights(env, url, req) {
     totals: { reach: sum("reach"), views: sum("views") },
     metric_set: chosen ? chosen.set : null,
     api_version: chosen ? chosen.v : null,
-    probe_errors: probeTried.length ? probeTried.slice(-6) : undefined,
+    probe_errors: probeTried.length ? probeTried.slice(-12) : undefined,
     posts,
     at: new Date().toISOString(),
   };

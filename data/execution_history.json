@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-19T18:07:58.468Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "gate: near-duplicate title of art-1797665071444-klannd"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T17:47:50.329Z",
     "status": "no_article_passed",
     "title": "",
@@ -677,18 +686,5 @@
       "feed coindesk: HTTP 429"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-17T18:57:13.162Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin before expansion 303w < 325",
-      "thin before expansion 131w < 325",
-      "thin before expansion 256w < 325",
-      "thin before expansion 182w < 325"
-    ],
-    "provider": ""
   }
 ]

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-19T15:54:47.189Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "عرب هاردوير"
+    ],
+    "reasons": [
+      "feed decrypt: This operation was aborted",
+      "layer rejected: too short (38w)",
+      "no editorial layer for عرب هاردوير - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-19T15:52:00.250Z",
     "status": "no_article_passed",
     "words_tried": [],

@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-19T15:54:47.189Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed decrypt: This operation was aborted",
+      "layer rejected: too short (38w)",
+      "no editorial layer for عرب هاردوير - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T15:52:00.250Z",
     "status": "no_article_passed",
     "title": "",
@@ -685,19 +696,6 @@
     "errors": [
       "feed coindesk: HTTP 429",
       "gate: near-duplicate title of art-1797506937777-tq49t7"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-17T15:29:13.965Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: fetch failed",
-      "thin before expansion 225w < 325",
-      "thin before expansion 201w < 325",
-      "thin before expansion 240w < 325"
     ],
     "provider": ""
   }

@@ -1148,6 +1148,21 @@ async function main() {
   cands.sort((a, b) => b.score - a.score);
   const uniq = [];
   for (const c of cands) if (!uniq.some(u => jaccard(u.title, c.title) > 0.55)) uniq.push(c);
+  // 26) drop candidates that repeat a published title before any AI call (main, 19 Dec 2026)
+  {
+    const clashTitle = (c) => {
+      for (const x of index.slice(0, 120)) {
+        if (!x || !x.title) continue;
+        try {
+          if (c.qIntent ? (sameModelNumber(x.title, c.title) && jaccard(qTitleCore(x.title), qTitleCore(c.title)) > 0.4) : jaccard(x.title, c.title) > 0.4) return x.id;
+        } catch { }
+      }
+      return '';
+    };
+    const kept = []; const hits = [];
+    for (const c of uniq) { const hit = clashTitle(c); if (hit) hits.push(hit); else kept.push(c); }
+    if (hits.length) { uniq.length = 0; uniq.push(...kept); log('  title pre-filter: ' + hits.length + ' candidate(s) repeat a published title (' + [...new Set(hits)].slice(0, 3).join(', ') + ')'); }
+  }
   // 18 Dec 2026 (owner via main): spend the scarce provider quota on the candidates most likely to clear the
   // floor. A longer source is the best predictor of a longer draft, so the first 25 candidates are re-ordered
   // by source length, and the score order is kept for the rest.

@@ -1,12 +1,11 @@
 [
   {
-    "at": "2026-12-19T08:29:59.998Z",
+    "at": "2026-12-19T08:27:21.374Z",
     "status": "published",
-    "title": "جوجل تعلن عن نموذج جيميني هيليوم ليحل محل هيدروجين خلال عام 2026",
+    "title": "سلسلة هواتف سامسونج جالاكسي S27 قد تتخلى عن تقنيات الذاكرة والتخزين الحديثة",
     "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
-      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` "
+      "feed techxar: fetch failed",
+      "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1017"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   },
@@ -708,5 +707,16 @@
       "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo"
     ],
     "provider": ""
+  },
+  {
+    "at": "2026-12-19T08:29:59.998Z",
+    "status": "published",
+    "title": "جوجل تعلن عن نموذج جيميني هيليوم ليحل محل هيدروجين خلال عام 2026",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` "
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

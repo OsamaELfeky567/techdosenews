@@ -1356,7 +1356,7 @@
    }
   },
   "2026-12-19": {
-   "runs": 5,
+   "runs": 6,
    "rejected": [
     {
      "at": "2026-12-19T07:07:38.271Z",
@@ -1417,7 +1417,7 @@
    "question_only": [],
    "statuses": {
     "ai_failed": 2,
-    "published": 1,
+    "published": 2,
     "no_article_passed": 1,
     "run_cap": 1
    },
@@ -1476,16 +1476,27 @@
       "passed": 4,
       "rejected": 2
      }
+    },
+    {
+     "at": "2026-12-19T08:27:45.326Z",
+     "tried": 1,
+     "rejected": 0,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 8,
+    "passed": 9,
     "rejected": 3,
     "reasons": {
      "the first two sentences run N words before the answer": 2,
      "the first two sentences carry no fact (no number, company or product)": 1
     },
-    "share_passed": 72.7
+    "share_passed": 75
    },
    "drafts": [
     {
@@ -1739,21 +1750,57 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 1141
+    },
+    {
+     "at": "2026-12-19T08:27:45.326Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 3158
+    },
+    {
+     "at": "2026-12-19T08:27:45.326Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1957
+    },
+    {
+     "at": "2026-12-19T08:27:45.326Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2346
+    },
+    {
+     "at": "2026-12-19T08:27:45.326Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4920
+    },
+    {
+     "at": "2026-12-19T08:27:45.326Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1153
+    },
+    {
+     "at": "2026-12-19T08:27:45.326Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1403
     }
    ],
    "quality_rejection": {
-    "tried": 29,
+    "tried": 30,
     "rejected": 10,
-    "share": 34.5
+    "share": 33.3
    },
    "last": {
-    "at": "2026-12-19T07:57:36.419Z",
-    "status": "run_cap",
-    "candidates": 241,
-    "tried": 6,
-    "rejected": 6
+    "at": "2026-12-19T08:27:45.326Z",
+    "status": "published",
+    "candidates": 225,
+    "tried": 1,
+    "rejected": 0
    }
   }
  },
- "updated": "2026-12-19T07:57:36.419Z"
+ "updated": "2026-12-19T08:27:45.326Z"
 }

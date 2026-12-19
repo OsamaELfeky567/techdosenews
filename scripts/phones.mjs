@@ -74,7 +74,7 @@ const CT = { EG: ['مصر', 'جنيه مصري'], SA: ['السعودية', 'ري
 const shell = fs.readFileSync('category/gaming/index.html', 'utf8');
 const headPart = shell.slice(0, shell.indexOf('<main'));
 const footPart = shell.slice(shell.indexOf('<footer'));
-function page({ title, desc, path, body }) {
+function page({ title, desc, path, body, head = '', dropShellSchema = false }) {
   let h = headPart
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(desc)}">`)
@@ -83,6 +83,10 @@ function page({ title, desc, path, body }) {
   // PWA + dark-mode bootstrap, kept here so a shell change can never drop it from phone pages
   if (!/js\/pwa\.js/.test(h)) h = h.replace('</head>', '<script src="/js/pwa.js" defer></script>\n</head>');
   if (!/rel="manifest"/.test(h)) h = h.replace('</head>', '<link rel="manifest" href="/manifest.webmanifest">\n<meta name="theme-color" content="#ffffff">\n<meta name="color-scheme" content="light dark">\n</head>');
+  // the shell carries a CollectionPage schema written for the news category pages ("أخبار ألعاب"); on a phone
+  // comparison it describes the wrong thing, so the answer pages drop it before adding their own
+  if (dropShellSchema) h = h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+  if (head) h = h.replace('</head>', `${head}\n</head>`);
   return h + `<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto">${body}<div style="margin:26px 0;padding:18px;border-radius:12px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;text-align:center"><b style="font-size:1.1rem">📲 تابع أسعار الهواتف وأخبارها على تيليجرام</b><br><span style="font-size:.92rem;opacity:.92">أسعار محدثة وأحدث الإطلاقات في قناة واحدة.</span><br><a href="${(site.telegram_links && site.telegram_links.phones) || 'https://t.me/TDArabi_News'}" target="_blank" rel="noopener" style="display:inline-block;background:#fff;color:#1d4ed8;font-weight:800;padding:10px 26px;border-radius:8px;margin-top:8px">انضم للقناة مجانًا</a></div></div></div></main>\n` + footPart;
 }
 const CSS = `<style>.pt{width:100%;border-collapse:collapse;margin:14px 0;font-size:1rem}.pt th,.pt td{border:1px solid #cbd5e1;padding:10px;text-align:right;vertical-align:top}.pt th{background:#0b1530;color:#fff}.pt td:first-child{font-weight:700;background:rgba(14,165,233,.08);width:26%}.pn{font-size:.85rem;color:#64748b;margin:6px 0 18px}.pw{overflow-x:auto}</style>`;
@@ -281,6 +285,63 @@ function verdict(a, b) {
   if (ta && tb && ta !== tb) out.push(`الأنحف: ${(ta < tb ? a : b).name_ar} (${ta < tb ? ta : tb} مم مقابل ${ta < tb ? tb : ta} مم).`);
   return out;
 }
+// ── Answer-first block (owner via main, 19 Dec 2026): our pages answer the buying question in the first
+// sentence, carry Product + FAQPage schema, and lead the table with the difference that decides the choice.
+// Every number here is read from the same price and spec data the page already prints, so it moves with each
+// rebuild instead of being typed by hand. Rolling out on five pages first.
+const ANSWER_PAGES = new Set([
+  'galaxy-a17-vs-oppo-a6x',
+  'galaxy-a26-5g-vs-vivo-y31d',
+  'galaxy-a27-5g-vs-vivo-y31d',
+  'redmi-15c-vs-oppo-a6x',
+  'honor-x7e-vs-galaxy-a17',
+]);
+const egAvg = p => (p ? (p.avg || p.min) : null);
+const mAh = s => { const x = String(s || '').match(/(\d{4})/); return x ? +x[1] : null; };
+const bandOf = n => Math.round(n / 5000) * 5000;
+const bandWords = b => `${AR(b / 1000)} ألف`;
+const egText = p => (p.min === p.max ? `${AR(fmt(p.min))} جنيه` : `من ${AR(fmt(p.min))} إلى ${AR(fmt(p.max))} جنيه (المتوسط ${AR(fmt(p.avg || p.min))})`);
+function answerPick(a, b, ea, eb) {
+  const pa = egAvg(ea), pb = egAvg(eb);
+  if (!pa || !pb) return null;
+  const ma = mAh(a.specs.battery), mb = mAh(b.specs.battery);
+  const cheap = pa <= pb ? a : b;
+  const cheapP = Math.min(pa, pb), dearP = Math.max(pa, pb);
+  const gap = dearP - cheapP, pct = Math.round((gap / dearP) * 100);
+  const cheapM = pa <= pb ? ma : mb, dearM = pa <= pb ? mb : ma;
+  // the cheaper phone keeps the answer only when it is not giving away much battery; otherwise the answer
+  // names the battery winner and says what it costs, because "أفضل" has to survive being quoted
+  const batteryWin = (cheapM && dearM && dearM > cheapM * 1.1) ? (pa <= pb ? b : a) : cheap;
+  return { cheap, cheapP, dearP, gap, pct, cheapM, dearM, batteryWin, ma, mb, pa, pb };
+}
+function answerSentence(a, b, ea, eb) {
+  const k = answerPick(a, b, ea, eb);
+  if (!k) return null;
+  const band = bandWords(bandOf(k.dearP));
+  const other = k.cheap === a ? b : a;
+  const win = k.batteryWin;
+  const winP = win === a ? k.pa : k.pb;
+  const winM = win === a ? k.ma : k.mb;
+  const loseM = win === a ? k.mb : k.ma;
+  const lose = win === a ? b : a;
+  const parts = [];
+  parts.push(`أفضل موبايل في حدود ${band} جنيه في مصر هو ${win.name_ar} بسعر ${AR(fmt(winP))} جنيه`);
+  if (win !== k.cheap) parts.push(`لأن بطاريته ${AR(fmt(winM))} مللي أمبير مقابل ${AR(fmt(loseM))} في ${lose.name_ar}، وده يستاهل فرق ${AR(fmt(k.gap))} جنيه`);
+  else if (winM && loseM && winM >= loseM) parts.push(`لأنه أرخص من ${other.name_ar} بـ${AR(fmt(k.gap))} جنيه (${AR(k.pct)}%) وبطاريته أكبر: ${AR(fmt(winM))} مللي أمبير مقابل ${AR(fmt(loseM))}`);
+  else parts.push(`لأنه أرخص من ${other.name_ar} بـ${AR(fmt(k.gap))} جنيه (${AR(k.pct)}%)، وبطاريته ${AR(fmt(winM || 0))} مللي أمبير مقابل ${AR(fmt(loseM || 0))}`);
+  return { text: parts.join('، ') + '.', win, lose, k };
+}
+const faqPriceAnswer = (m, p) => (p
+  ? `${m.name_ar} سعره في مصر ${egText(p)}${p.storage ? ` — نسخة ${AR(p.storage)} جيجا` : ''}${p.offers && p.offers > 1 ? ` — بين ${AR(p.offers)} عروض` : ''}، بتاريخ ${p.date ? ARD(p.date) : 'آخر تحديث'}.`
+  : `${m.name_ar} مالوش سعر مرصود في مصر في آخر تحديث لجدول الأسعار.`);
+function productSchema(m, p) {
+  const price = egAvg(p);
+  const o = { '@context': 'https://schema.org', '@type': 'Product', name: m.name_en, brand: { '@type': 'Brand', name: brandLabel(m.brand) }, url: `${BASE}/phones/${m.slug}/` };
+  if (price) o.offers = { '@type': 'Offer', price, priceCurrency: 'EGP', availability: 'https://schema.org/InStock', url: `${BASE}/phones/${m.slug}/` };
+  return o;
+}
+const schemaTag = o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+const faqSchema = items => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) });
 function comparePage(a, b, prices) {
   const ea = egPrice(a, prices), eb = egPrice(b, prices);
   const pa = { ...(prices.models[a.slug] || {}), ...(ea ? { EG: ea } : {}) };
@@ -288,15 +349,43 @@ function comparePage(a, b, prices) {
   const v = verdict(a, b);
   const vd = VERDICTS[`${a.slug}-vs-${b.slug}`] || null;
   const path = `/compare/${a.slug}-vs-${b.slug}/`;
+  const key = `${a.slug}-vs-${b.slug}`;
+  const ans = ANSWER_PAGES.has(key) ? answerSentence(a, b, ea, eb) : null;
+  // the row that decides the choice goes first: price gap and battery gap, the two things people actually pick on
+  const decideRow = ans ? (() => {
+    const k = ans.k;
+    const aIsWin = ans.win.slug === a.slug;
+    const cell = m => {
+      const isWin = m.slug === ans.win.slug;
+      const bits = [];
+      if (m.slug === k.cheap.slug) bits.push(`أرخص بـ${AR(fmt(k.gap))} جنيه (${AR(k.pct)}%)`);
+      else bits.push(`أغلى بـ${AR(fmt(k.gap))} جنيه`);
+      const mm = mAh(m.specs.battery);
+      if (mm) bits.push(`بطارية ${AR(fmt(mm))} مللي أمبير`);
+      return `${bits.join(' · ')}${isWin ? ' <b style="color:#c62828">← الاختيار</b>' : ''}`;
+    };
+    return `<tr><td>الفرق اللي يحسم الاختيار</td><td>${cell(a)}</td><td>${cell(b)}</td></tr>`;
+  })() : '';
   const body = `${CSS}<nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/phones/">هواتف ذكية</a> › <a href="/compare/">مقارنات</a> › مقارنة</nav>
 <h1>مقارنة ${esc(a.name_ar)} مع ${esc(b.name_ar)}: المواصفات والسعر</h1>
+${ans ? `<p style="margin:0 0 16px;padding:14px 16px;border-radius:12px;background:#f1f5f9;border-right:4px solid #c62828;font-size:1.06rem"><b>الإجابة باختصار:</b> ${esc(ans.text)}</p>` : ''}
 <p>مقارنة بين <a href="/phones/${a.slug}/">${esc(a.name_ar)}</a> و<a href="/phones/${b.slug}/">${esc(b.name_ar)}</a> من حيث الشاشة والمعالج والكاميرا والبطارية والسعر في مصر والسعودية والإمارات. المواصفات من الصفحات الرسمية للشركتين.</p>
 ${bsBadge(a)}${bsBadge(b)}
-<h2>جدول المقارنة</h2><div class="pw"><table class="pt"><thead><tr><th></th><th>${esc(a.name_ar)}</th><th>${esc(b.name_ar)}</th></tr></thead><tbody>${SPEC_ROWS.map(([k, l]) => `<tr><td>${l}</td><td>${esc(a.specs[k] || '—')}</td><td>${esc(b.specs[k] || '—')}</td></tr>`).join('')}${['EG', 'SA', 'AE'].map(cc => `<tr><td>السعر في ${CT[cc][0]}</td><td>${priceCell(pa[cc], cc)}</td><td>${priceCell(pb[cc], cc)}</td></tr>`).join('')}</tbody></table></div>${NOTE(prices.as_of)}
+<h2>جدول المقارنة</h2><div class="pw"><table class="pt"><thead><tr><th></th><th>${esc(a.name_ar)}</th><th>${esc(b.name_ar)}</th></tr></thead><tbody>${decideRow}${SPEC_ROWS.map(([k, l]) => `<tr><td>${l}</td><td>${esc(a.specs[k] || '—')}</td><td>${esc(b.specs[k] || '—')}</td></tr>`).join('')}${['EG', 'SA', 'AE'].map(cc => `<tr><td>السعر في ${CT[cc][0]}</td><td>${priceCell(pa[cc], cc)}</td><td>${priceCell(pb[cc], cc)}</td></tr>`).join('')}</tbody></table></div>${NOTE(prices.as_of)}
 ${vd ? `<h2>مين يكسب في إيه؟</h2>${vd.lead ? `<p>${esc(vd.lead)}</p>` : ''}<div class="pw"><table class="pt"><thead><tr><th>الفئة</th><th>الأفضل</th><th>ليه</th></tr></thead><tbody>${vd.rows.map(r => `<tr><td>${esc(r.label)}</td><td><b>${esc(r.winner === 'a' ? a.name_ar : r.winner === 'b' ? b.name_ar : 'متقارب')}</b></td><td>${esc(r.text)}</td></tr>`).join('')}</tbody></table></div><h2>الخلاصة</h2><p>${esc(vd.bottom)}</p>` : ''}
 ${v.length ? `<h2>أبرز الفروق</h2><ul>${v.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 <p class="pn">المصادر: <a href="${esc(a.specs_source)}" rel="nofollow noopener" target="_blank">${esc(a.specs_source_name)}</a> · <a href="${esc(b.specs_source)}" rel="nofollow noopener" target="_blank">${esc(b.specs_source_name)}</a></p>`;
-  return { path, title: `مقارنة ${a.name_ar} مع ${b.name_ar}: المواصفات والسعر`, html: page({ title: `مقارنة ${a.name_ar} مع ${b.name_ar}: المواصفات والسعر | TD بالعربي`, desc: `مقارنة ${a.name_en} و${b.name_en}: الشاشة والمعالج والكاميرا والبطارية والسعر في مصر والسعودية والإمارات.`, path, body }) };
+  // FAQ in the page and in schema, both generated from the same numbers; questions are phrased the way people
+  // actually search them in Egypt, not as marketing headings
+  const faq = ans ? [
+    [`إيه أفضل موبايل في حدود ${bandWords(bandOf(ans.k.dearP))} جنيه في مصر؟`, ans.text],
+    [`كام سعر ${a.name_ar} في مصر؟`, faqPriceAnswer(a, ea)],
+    [`كام سعر ${b.name_ar} في مصر؟`, faqPriceAnswer(b, eb)],
+    [`${a.name_ar} ولا ${b.name_ar}: أيهما أفضل؟`, `${ans.text} ${ans.k.cheapM && ans.k.dearM ? `البطارية: ${AR(fmt(ans.k.ma || 0))} مقابل ${AR(fmt(ans.k.mb || 0))} مللي أمبير.` : ''}`.trim()],
+  ] : [];
+  const faqHtml = faq.length ? `<h2>أسئلة شائعة</h2>${faq.map(([q, t]) => `<h3 style="font-size:1.02rem;margin:16px 0 6px">${esc(q)}</h3><p>${esc(t)}</p>`).join('')}` : '';
+  const head = ans ? schemaTag(productSchema(a, ea)) + schemaTag(productSchema(b, eb)) + schemaTag(faqSchema(faq)) : '';
+  return { path, title: `مقارنة ${a.name_ar} مع ${b.name_ar}: المواصفات والسعر`, html: page({ title: `مقارنة ${a.name_ar} مع ${b.name_ar}: المواصفات والسعر | TD بالعربي`, desc: ans ? ans.text.slice(0, 300) : `مقارنة ${a.name_en} و${b.name_en}: الشاشة والمعالج والكاميرا والبطارية والسعر في مصر والسعودية والإمارات.`, path, body: body + faqHtml, head, dropShellSchema: !!ans }) };
 }
 
 const priceSummary = (pr) => ['EG', 'SA', 'AE'].filter(c => pr && pr[c])

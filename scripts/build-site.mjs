@@ -7,6 +7,7 @@
 import { ensureCard, ensureCleanCard, isWatermarked, lastCleanStatus, binAvailable } from './lib/og-card.mjs';
 import fs from 'fs';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import path from 'path';
 import { slugify, shortId, articlePath } from './lib/urls.mjs';
 import { ensureAdsenseHead } from './adsense-head.mjs';
@@ -1213,3 +1214,8 @@ console.log(`sitemaps: ${articles.filter(a => !a.noindex && pageExists(a)).lengt
 syncCssVersion();
 // every page carries the AdSense loader in <head> (owner request, 8 Dec 2026)
 ensureAdsenseHead('.');
+// Adsterra units are injected by the build itself (19 Dec 2026): a generator that rebuilt the pages
+// without a separate ads step silently wiped every unit from the site, so the units now come from the
+// one place that writes the pages. scripts/ads-inject.mjs is idempotent.
+try { execFileSync(process.execPath, ['scripts/ads-inject.mjs'], { stdio: 'inherit' }); }
+catch (e) { console.error('ads-inject failed:', String(e.message).slice(0, 200)); }

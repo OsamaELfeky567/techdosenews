@@ -1356,15 +1356,20 @@
    }
   },
   "2026-12-19": {
-   "runs": 2,
+   "runs": 3,
    "rejected": [
     {
      "at": "2026-12-19T07:07:38.271Z",
      "reason": "thin body 307w"
+    },
+    {
+     "at": "2026-12-19T07:24:31.868Z",
+     "reason": "opening gate: the first two sentences run 57 words before the answer"
     }
    ],
    "counts": {
-    "thin body Nw": 1
+    "thin body Nw": 1,
+    "opening gate: the first two sentences run N words before the answer": 1
    },
    "ai_failures": {
     "gemini:gemini-3.5-flash-lite :: 429": 5,
@@ -1376,7 +1381,8 @@
    },
    "question_only": [],
    "statuses": {
-    "ai_failed": 2
+    "ai_failed": 2,
+    "published": 1
    },
    "runs_list": [
     {
@@ -1400,28 +1406,66 @@
       "passed": 0,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-19T07:24:31.868Z",
+     "tried": 2,
+     "rejected": 1,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 1
+     }
     }
    ],
    "opening_gate": {
-    "passed": 1,
-    "rejected": 0,
-    "reasons": {},
-    "share_passed": 100
-   },
-   "drafts": [],
-   "quality_rejection": {
-    "tried": 13,
+    "passed": 2,
     "rejected": 1,
-    "share": 7.7
+    "reasons": {
+     "the first two sentences run N words before the answer": 1
+    },
+    "share_passed": 66.7
+   },
+   "drafts": [
+    {
+     "at": "2026-12-19T07:24:31.868Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 3753
+    },
+    {
+     "at": "2026-12-19T07:24:31.868Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 3400
+    },
+    {
+     "at": "2026-12-19T07:24:31.868Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2592
+    },
+    {
+     "at": "2026-12-19T07:24:31.868Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1714
+    }
+   ],
+   "quality_rejection": {
+    "tried": 15,
+    "rejected": 2,
+    "share": 13.3
    },
    "last": {
-    "at": "2026-12-19T07:16:03.432Z",
-    "status": "ai_failed",
+    "at": "2026-12-19T07:24:31.868Z",
+    "status": "published",
     "candidates": 246,
-    "tried": 6,
-    "rejected": 0
+    "tried": 2,
+    "rejected": 1
    }
   }
  },
- "updated": "2026-12-19T07:16:03.432Z"
+ "updated": "2026-12-19T07:24:31.868Z"
 }

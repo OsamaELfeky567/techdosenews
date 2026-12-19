@@ -144,7 +144,20 @@ const bsByTokens = m => {
   // print "best seller number undefined"
   return hit ? (bsIndex.get(hit.key) || hit) : null;
 };
-const bsFor = m => (m && m.bs_key && bsIndex.get(m.bs_key)) || bsByTokens(m);
+// 19 Dec 2026: the best-seller keys lost the "galaxy" token (one row per phone now), so models.json's stored
+// bs_key no longer matches and the exact lookup misses. The core tokens - brand and line words removed - are
+// what identify the phone, and they survive either spelling.
+const BS_CORE_DROP = new Set(['samsung', 'galaxy', 'apple', 'iphone', 'xiaomi', 'redmi', 'oppo', 'vivo', 'realme', 'honor', 'infinix', 'tecno', 'google', 'pixel', 'oneplus', 'huawei', 'nokia', 'motorola', 'lenovo', '4g', '5g', 'lte', '4', '5']);
+const RAM_TOKEN = /^(2|3|4|6|8|12|16|18|24)g$/;   // "8G" in a listing name is RAM, not the model
+const coreTokens = s => normName(s).split(' ').filter(w => w.length > 1 && !BS_CORE_DROP.has(w) && !RAM_TOKEN.test(w)).join(' ');
+const bsByCore = m => {
+  if (!m || !m.name_en) return null;
+  const want = coreTokens(m.name_en);
+  if (!want) return null;
+  const hit = bsItems.find(r => coreTokens(r.name_en) === want);
+  return hit ? (bsIndex.get(hit.key) || hit) : null;
+};
+const bsFor = m => (m && m.bs_key && bsIndex.get(m.bs_key)) || bsByTokens(m) || bsByCore(m);
 // Egypt price: our own store scrape when we have it, otherwise the best-seller row (high/low/average across stores)
 function egPrice(m, prices) {
   const own = (((prices || {}).models || {})[m.slug] || {}).EG;

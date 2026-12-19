@@ -281,6 +281,21 @@ else if (s.includes(POOL_OLD) && s.includes(PROMPT_OLD)) {
   applied.push('source gate before generation + numbers only from the source');
 } else missing.push('source gate before generation');
 
+
+// 17) the last quota gate leaves generate.mjs (owner via main, 19 Dec 2026)
+// This file still deferred its own run with "AI budget: 419/600 calls used today, 373 allowed by this hour",
+// which is a second quota rule and the thing that stopped publishing at 11:15. ai-budget.mjs owns that
+// decision now (it continues with one candidate when the day is tight and refuses only at the hard ceiling),
+// so the pacing gate and the allowance it reads are removed here.
+const GATE3_RE = /\n  \/\/ Budget gate runs after finish\(\) is defined[\s\S]*?\n    return finish\('deferred_quota'\);\n  \}/;
+const ALLOW_RE = /\nfunction budgetAllowance\(\) \{[\s\S]*?\n\}\n/;
+if (s.includes('function budgetAllowance()')) {
+  s = s.replace(GATE3_RE, '');
+  s = s.replace(ALLOW_RE, '\n');
+  if (!s.includes('Budget gate runs') && !s.includes('function budgetAllowance')) applied.push('removed the in-file quota gate and its allowance');
+  else missing.push('remove the in-file quota gate');
+} else if (s.includes('Budget gate runs')) { missing.push('remove the in-file quota gate'); }
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

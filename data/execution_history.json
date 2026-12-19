@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-19T16:57:10.703Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "gate: near-duplicate title of art-1797665071444-klannd"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T16:26:47.266Z",
     "status": "no_article_passed",
     "title": "",
@@ -682,18 +691,6 @@
     "errors": [
       "feed coindesk: HTTP 429",
       "structure: 1 heading(s) with no text under them"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-17T17:13:43.408Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techwd: This operation was aborted",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gate: near-duplicate title of art-1797506937777-tq49t7"
     ],
     "provider": ""
   }

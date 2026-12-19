@@ -720,33 +720,34 @@ function openingProblem(body) {
   return null;
 }
 
-// Section 9 (content-machine task agent, 19 Dec 2026): the opening gate rejected 16 of 20 drafts in one
-// afternoon for "the first two sentences run N words before the answer" - a defect in two sentences, not in
-// the article. The candidate is not thrown away: the first paragraph alone is rewritten to the gate's shape
-// and the same gate re-reads it. The rest of the body, its facts and its sources stay exactly as they were.
-async function openingRepair(c, a, errors) {
-  if (E.MOCK_AI === '1') return null;
-  const m = String(a.body || '').match(/<p[^>]*>([\s\S]*?)<\/p>/i);
-  if (!m) return null;
-  const first = m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  const user = 'عنوان الخبر: ' + a.title + '\n' +
-    'الجملة الافتتاحية الحالية (مرفوضة لأنها لا تجيب السؤال في أول جملتين):\n' + first + '\n' +
-    'نص المصدر (استخدم أرقامه فقط ولا تخترع رقما):\n' + String(c.fullText || '').slice(0, 3000) + '\n' +
-    'اكتب من جديد فقرة أولى من جملتين فقط، بدون مقدمة عامة:\n' +
-    'الجملة الأولى = الجهة أو المنتج + ما فعله + الرقم أو السعر أو التاريخ المذكور في المصدر.\n' +
-    'الجملة الثانية = التفصيل الذي يهم القارئ مباشرة.\n' +
-    'ممنوع: «في عالم التقنية»، «مع التطور»، «تشهد»، «أصبح»، «لا يخفى»، وأي رقم غير موجود في المصدر.\n' +
-    'الرد JSON فقط بهذا الشكل: {"opening":"..."}';
-  const tries = [];
-  if (GEMINI_KEYS.length) for (const mm of GEMINI_MODELS) tries.push(['gemini:' + mm, () => callGemini(mm, SYSTEM, user)]);
-  if (GROQ_KEYS.length) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
-  for (const [name, fn] of tries) {
-    if (RETRY.cooling.has(name)) { log('  skip', name, '(failed earlier in this run)'); continue; }
-    try {
-      const out = parseJSON(await fn());
-      const opening = out && typeof out.opening === 'string' ? out.opening.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
-      if (opening) { log('  opening repaired via ' + name); return a.body.replace(m[0], '<p>' + opening + '</p>'); }
-    } catch (e) { errors.push('opening repair ' + name + ': ' + String(e.message).slice(0, 140)); await sleep(1200); }
+// Section 11 (owner via main, 19 Dec 2026): the opening repair costs no AI call. A rejected opening is a
+// sentence-order problem, and the sentences already exist in the draft: the one carrying the fact (a number
+// or a company name) moves to the front, with the sentence after it. Nothing is generated and nothing invented.
+function openingRepairNoAi(a) {
+  const body = String(a.body || '');
+  const paras = [...body.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)];
+  if (!paras.length) return null;
+  const stripTags = (t) => String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const sentences = (t) => stripTags(t).split(/(?<=[.!؟])\s+/).filter(Boolean);
+  const fits = (s) => s.split(' ').filter(Boolean).length <= 35;
+  const first = sentences(paras[0][1]);
+  const f1 = first.findIndex((s) => OPENING_FACT.test(s) && fits(s));
+  if (f1 >= 0) {
+    const head = f1 === 0 ? first.slice(0, 2)
+      : [first[f1], (first[f1 + 1] && fits(first[f1 + 1]) ? first[f1 + 1] : first[0])].filter(Boolean);
+    const rest = first.filter((s) => !head.includes(s));
+    return body.replace(paras[0][0], '<p>' + head.join(' ') + '</p>' + (rest.length ? '<p>' + rest.join(' ') + '</p>' : ''));
+  }
+  for (let i = 1; i < paras.length; i++) {
+    const ss = sentences(paras[i][1]);
+    const k = ss.findIndex((s) => OPENING_FACT.test(s) && fits(s));
+    if (k < 0) continue;
+    const moved = [ss[k]];
+    if (ss[k + 1] && fits(ss[k + 1])) moved.push(ss[k + 1]);
+    const remain = ss.filter((s) => !moved.includes(s));
+    let out = body.replace(paras[i][0], remain.length ? '<p>' + remain.join(' ') + '</p>' : '');
+    out = out.replace(paras[0][0], '<p>' + moved.join(' ') + '</p>' + paras[0][0]);
+    return out;
   }
   return null;
 }
@@ -1355,7 +1356,7 @@ function entityHistoryProblem(c) {
     // Audit 18 Dec, item 3: the filler sections (spec lists, storage/RAM paragraphs, "hardware and software
     // integration") go before anything is measured, so the word floor is filled with real content.
     { const cl = stripFiller(a.body); if (cl.removedSections || cl.removedSentences) { log('  filler stripped:', cl.removedSections, 'section(s),', cl.removedSentences, 'sentence(s)'); a.body = cleanBody(cleanBody(sanitize(cl.html))); } }
-    { let op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); const fixed = await openingRepair(c, a, res.errors); if (fixed) { a.body = cleanBody(cleanBody(sanitize(fixed))); op = openingProblem(a.body); } if (op) { reject(c, 'opening gate: ' + op); continue; } log('  opening gate pass after repair'); } else log('  opening gate pass'); }
+    { let op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); const fixed = openingRepairNoAi(a); if (fixed) { a.body = cleanBody(cleanBody(sanitize(fixed))); op = openingProblem(a.body); } if (op) { reject(c, 'opening gate: ' + op); continue; } log('  opening gate pass after repair'); } else log('  opening gate pass'); }
     let q = check(a, cats);
     let rounds = 0;
     log('  quality', q.score, q.reasons.join(','), 'words', q.words);

@@ -86,7 +86,7 @@
     "path": "samsung/galaxy-s26-ultra"
    }
   },
-  "bs_key": null
+  "bs_key": "samsung|s26 ultra 5g|512"
  },
  {
   "slug": "iphone-17",
@@ -179,7 +179,7 @@
   "name_ar": "سامسونج جالاكسي A17",
   "name_en": "Samsung Galaxy A17",
   "launch": "",
-  "bs_key": "samsung|a17 4g|256",
+  "bs_key": "samsung|a17 4g|128",
   "keywords": [
    "galaxy a17",
    "جالكسي A17",
@@ -210,7 +210,7 @@
   "name_ar": "أوبو A6x",
   "name_en": "OPPO A6x",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "oppo|a6x 4g|64",
   "keywords": [
    "oppo a6x",
    "أوبو A6x",
@@ -271,7 +271,7 @@
   "name_ar": "شاومي ريدمي A7 برو",
   "name_en": "Redmi A7 Pro",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "xiaomi|mi a7 pro 4g|128",
   "keywords": [
    "redmi a7 pro",
    "ريدمي A7 برو",
@@ -301,7 +301,7 @@
   "name_ar": "سامسونج جالاكسي A37 5G",
   "name_en": "Samsung Galaxy A37 5G",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "samsung|a37 5g|256",
   "keywords": [
    "galaxy a37",
    "جالكسي A37",
@@ -361,7 +361,7 @@
   "name_ar": "سامسونج جالاكسي A57 5G",
   "name_en": "Samsung Galaxy A57 5G",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "samsung|a57 5g|256",
   "keywords": [
    "galaxy a57",
    "جالكسي A57",
@@ -391,7 +391,7 @@
   "name_ar": "هونر 600 5G",
   "name_en": "HONOR 600 5G",
   "launch": "أبريل 2026",
-  "bs_key": "honor|600 5g|256",
+  "bs_key": null,
   "keywords": [
    "honor 600",
    "هونر 600"
@@ -420,7 +420,7 @@
   "name_ar": "آيفون 18 برو",
   "name_en": "iPhone 18 Pro",
   "launch": "2026",
-  "bs_key": "apple|iphone 18 pro 5g|512",
+  "bs_key": null,
   "keywords": [
    "iphone 18 pro",
    "آيفون 18 برو",
@@ -450,7 +450,7 @@
   "name_ar": "آيفون 18 برو ماكس",
   "name_en": "iPhone 18 Pro Max",
   "launch": "2026",
-  "bs_key": "apple|iphone 18 pro max 5g|256",
+  "bs_key": null,
   "keywords": [
    "iphone 18 pro max",
    "آيفون 18 برو ماكس",
@@ -480,7 +480,7 @@
   "name_ar": "آيفون 17 برو",
   "name_en": "iPhone 17 Pro",
   "launch": "2025",
-  "bs_key": null,
+  "bs_key": "apple|iphone 17 pro 5g|256",
   "keywords": [
    "iphone 17 pro",
    "آيفون 17 برو",
@@ -690,7 +690,7 @@
   "name_ar": "أوبو A6 4G",
   "name_en": "OPPO A6 4G",
   "launch": "",
-  "bs_key": "oppo|a6 4g|128",
+  "bs_key": null,
   "keywords": [
    "oppo a6 4g",
    "أوبو a6 4g",
@@ -782,7 +782,7 @@
   "name_ar": "إنفينكس سمارت 20",
   "name_en": "Infinix Smart 20",
   "launch": "",
-  "bs_key": "infinix|20 4g|128",
+  "bs_key": "infinix|20 4g|64",
   "keywords": [
    "infinix smart 20",
    "إنفينكس سمارت 20",
@@ -813,7 +813,7 @@
   "name_ar": "سامسونج جالاكسي A07s",
   "name_en": "Samsung Galaxy A07s",
   "launch": "2026",
-  "bs_key": null,
+  "bs_key": "samsung|a07s 4g|64",
   "keywords": [
    "galaxy a07s",
    "جالاكسي a07s",
@@ -844,7 +844,7 @@
   "name_ar": "فيفو Y31D",
   "name_en": "vivo Y31D",
   "launch": "",
-  "bs_key": "vivo|y31d 4g|128",
+  "bs_key": null,
   "keywords": [
    "vivo y31d",
    "فيفو y31d",
@@ -938,7 +938,7 @@
   "name_ar": "سامسونج جالاكسي A26 5G",
   "name_en": "Samsung Galaxy A26 5G",
   "launch": "مارس 2025",
-  "bs_key": null,
+  "bs_key": "samsung|a26 5g|256",
   "keywords": [
    "galaxy a26",
    "a26 5g",
@@ -969,7 +969,7 @@
   "name_ar": "تكنو سبارك جو 3",
   "name_en": "TECNO Spark Go 3",
   "launch": "2026",
-  "bs_key": null,
+  "bs_key": "tecno|go 2 4g|128",
   "keywords": [
    "tecno spark go 3",
    "تكنو سبارك جو 3",
@@ -1029,7 +1029,7 @@
   "name_ar": "آيفون 15",
   "name_en": "iPhone 15",
   "launch": "سبتمبر 2023",
-  "bs_key": "apple|iphone 15|128",
+  "bs_key": null,
   "keywords": [
    "iphone 15",
    "آيفون 15",
@@ -1081,7 +1081,7 @@
    "water": "IP64",
    "os": "غير محدد الإصدار على الصفحة الرسمية"
   },
-  "bs_key": null
+  "bs_key": "honor|x7e 4g|256"
  },
  {
   "slug": "vivo-y11d",
@@ -1210,7 +1210,7 @@
   "name_ar": "آيفون 16",
   "name_en": "iPhone 16",
   "launch": "2024",
-  "bs_key": null,
+  "bs_key": "apple|iphone 16|128",
   "keywords": [
    "iphone 16",
    "آيفون 16",

@@ -212,12 +212,9 @@ jobs:
               continue
             fi
             git commit -m "auto: publish article [bot]" || true
-            # Owner via main, 19 Dec 2026: a social run can push between our merge and our push.
-            # Rebase onto whatever landed in that window (autostash keeps the generated tree), then push.
-            if git pull --rebase --autostash -q origin main 2>/dev/null; then :; else
-              echo "rebase before push failed on attempt $i"
-              git rebase --abort 2>/dev/null || true
-            fi
+            # 19 Dec 2026: a rebase here conflicted on generated pages (a phone-prices run had just
+            # pushed) and the run then died with the article unpushed. The merge path below already
+            # resolves those files, so the retry is a merge again - never a rebase.
             if git push origin HEAD:main; then
               git fetch -q origin main
               if git merge-base --is-ancestor HEAD origin/main; then

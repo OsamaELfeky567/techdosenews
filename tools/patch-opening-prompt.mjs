@@ -243,11 +243,15 @@ const PACE_NEW = `  // three silent hours lift the pacing gate (the hard budget 
   const silentTooLong = silentHours >= 3 && budget.calls < AI_DAILY_BUDGET;
   if (silentTooLong && budget.calls >= allowance) log('  pacing: ' + Math.round(silentHours) + 'h since the last publish - this run proceeds even though the allowance is ' + allowance);
   if (!DRY_RUN && E.MOCK_AI !== '1' && budget.calls >= allowance && !silentTooLong) {`;
-if (s.includes('silentTooLong')) { /* already there */ }
-else if (s.includes(PACE_OLD)) {
-  s = s.replace(PACE_OLD, PACE_NEW);
-  applied.push('three silent hours lift the pacing gate');
-} else missing.push('three silent hours lift the pacing gate');
+// 14) one rule, one place (owner via main, 19 Dec 2026): ops made scripts/ai-budget.mjs the single quota
+// decision - it continues with one candidate when the day is tight instead of deferring the run. An exception
+// here would be a second rule in a second file, so it is removed: the pacing gate below is the original line.
+const PACE_ADDED_RE = /  \/\/ three silent hours lift the pacing gate \(the hard budget still binds\)\n[\s\S]*?if \(!DRY_RUN && E\.MOCK_AI !== '1' && budget\.calls >= allowance && !silentTooLong\) \{/;
+if (s.includes('silentTooLong')) {
+  s = s.replace(PACE_ADDED_RE, PACE_OLD);
+  if (!s.includes('silentTooLong')) applied.push('removed the duplicate pacing exception');
+  else missing.push('remove the duplicate pacing exception');
+}
 
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }

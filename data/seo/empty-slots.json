@@ -1,5 +1,63 @@
 [
   {
+    "at": "2026-12-19T11:57:17.744Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 16,
+    "tried": 8,
+    "rejected": [
+      {
+        "title": "GTA 6 تحصد ثماني كؤوس بلاتينية في جوائز مدونة PlayStation 2026",
+        "source": "عرب هاردوير",
+        "reason": "thin after unverified numbers dropped (556w)"
+      },
+      {
+        "title": "How to Play the Grand Theft Auto Games in Order",
+        "source": "IGN",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      },
+      {
+        "title": "GTA 5 Saw Sales Surge During GTA 6 Launch Month",
+        "source": "GameSpot",
+        "reason": "thin before expansion (138w)"
+      },
+      {
+        "title": "GTA 6 Players Are Getting Very Serious About Their Mafia Role-Playing",
+        "source": "GameSpot",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Nexus Mods Has A Message For GTA 6&#8217;s Eager Modding Community: Chill",
+        "source": "GameSpot",
+        "reason": "opening gate: the first two sentences run 64 words before the answer"
+      },
+      {
+        "title": "Epic Games exec doubles down on an AI-generated GTA 6-tier game taking only a few months t",
+        "source": "PC Gamer",
+        "reason": "opening gate: the first two sentences run 53 words before the answer"
+      },
+      {
+        "title": "GTA 6: All 1010 Mural locations, secret mission walkthrough",
+        "source": "VGC",
+        "reason": "opening gate: the first two sentences run 68 words before the answer"
+      },
+      {
+        "title": "GTA 6: Gallivanter Baller ST-D vehicle location",
+        "source": "VGC",
+        "reason": "opening gate: the first two sentences run 61 words before the answer"
+      }
+    ],
+    "errors": [
+      "feed techxar: fetch failed",
+      "thin after dropping unverified numbers (556w)",
+      "thin before expansion 138w < 143",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "no editorial layer for GameSpot - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-19T11:47:47.302Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

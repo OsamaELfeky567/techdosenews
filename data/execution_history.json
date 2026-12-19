@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-19T11:57:17.744Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed techxar: fetch failed",
+      "thin after dropping unverified numbers (556w)",
+      "thin before expansion 138w < 143",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "layer rejected: missing"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T11:47:47.302Z",
     "status": "no_article_passed",
     "title": "",
@@ -694,15 +707,6 @@
       "thin after dropping unverified numbers (361w)",
       "proofread gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 4278",
       "thin after dropping unverified numbers (246w)"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-17T08:43:05.177Z",
-    "status": "qdesk_debug",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429"
     ],
     "provider": ""
   }

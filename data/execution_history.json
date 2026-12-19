@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-19T20:57:13.743Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T20:16:29.617Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -670,18 +677,6 @@
       "no editorial layer for رصد أسعار td-arabi - not publishing without one",
       "thin before expansion 306w < 325",
       "thin before expansion 222w < 325"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-18T04:43:22.359Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: HTTP 403",
-      "layer rejected: too short (28w)",
-      "no editorial layer for رصد أسعار td-arabi - not publishing without one"
     ],
     "provider": ""
   }

@@ -76,7 +76,16 @@
     ],
     "path": "/news/xiaomi-begins-hyperos-4-1-beta-tests-jpgrjk/",
     "hero_card": true,
-    "layout_variant": 1
+    "layout_variant": 1,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797710045066-jpgrjk.mp3",
+      "dur": 436.7,
+      "size": 2620604,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-19T20:58:49.963Z"
+    }
   },
   {
     "id": "art-1797696132709-nettik",

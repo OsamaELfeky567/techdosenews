@@ -33,10 +33,15 @@ function __tdBoot() {
     origPushState.apply(this, arguments);
     setTimeout(handleNav, 100);
   };
+  // 19 Dec 2026 (owner via main): Clarity is session recording, not a conversion or a performance
+  // measurement, so it waits for the page to go idle instead of competing with the article for the
+  // main thread. The queue stub is installed immediately so any early event is kept.
   (function(c,l,a,r,i,t,y){
     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    var load=function(){ if (c[a].loaded) return; c[a].loaded=1;
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y); };
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 }); else setTimeout(load, 3000);
   })(window, document, "clarity", "script", "x9m25ltvs0");
 })();
 window.sc_project=13370055;window.sc_invisible=1;window.sc_security="c8318a65";window.sc_remove_link=1;

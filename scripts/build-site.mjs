@@ -415,7 +415,7 @@ const PAGE_CSS = `<style>
 .td-article .sb-article-body p{margin:0 0 1.1em}
 .td-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted);margin-bottom:16px}
 .td-meta b{color:var(--text);font-weight:600}
-.td-fig{margin:0 0 22px}.td-fig img{border-radius:10px;display:block}
+.td-fig{margin:0 0 22px}.td-fig-box{position:relative;width:100%;padding-top:56.25%;background:#0b1530;border-radius:10px;overflow:hidden}.td-fig-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
 .td-fig figcaption{font-size:.78rem;color:var(--muted);margin-top:6px}
 .td-side{position:sticky;top:76px;display:flex;flex-direction:column;gap:18px}
 .td-card{background:var(--surface);border:1px solid var(--border-light,#e5e7eb);border-radius:12px;padding:16px}
@@ -753,7 +753,7 @@ ${kicker}
 <h1>${esc(title)}</h1>
 ${a.is_rumor ? '<p class="td-rumor" style="display:inline-block;background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:8px;font-weight:700;font-size:.85rem;margin:0 0 10px">معلومات غير مؤكدة (تسريبات)</p>' : ''}
 <div class="td-meta"><a href="${AUTHOR_PATH}" rel="author" style="color:inherit;font-weight:700;text-decoration:none">${esc(site.author_name)}</a><time datetime="${published}">${fmtDate(a.date)}</time><span>${esc(catLabel(a.category))}</span><span>${esc(readLabel(a.readTime))}</span></div>
-<figure class="td-fig">${imgTag}${credit}</figure>
+<figure class="td-fig"><div class="td-fig-box">${imgTag}</div>${credit}</figure>
 ${audioPlayer(a)}
 ${variant === 0 ? analysisBox : ''}
 ${summaryBox}

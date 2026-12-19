@@ -57,6 +57,23 @@ else if (s.includes('function check(a, cats) {')) {
   applied.push('AdSense opening gate');
 } else missing.push('AdSense opening gate');
 
+// 5) every answer's shape, not only the odd ones (content-machine task agent, 19 Dec 2026)
+// The gate's pass rate and the "cut at the ceiling?" question are measured from this log. finishReason was
+// only written for non-STOP answers, so a normal draft left no line at all and a cut one was invisible
+// unless the run happened to end there.
+const FIN_OLD = "    if (fin && fin !== 'STOP') log('  gemini ' + model + ' finishReason=' + fin + ' chars=' + t.length);";
+const FIN_NEW = "    log('  gemini ' + model + ' finishReason=' + (fin || 'NONE') + ' chars=' + t.length);";
+if (s.includes(FIN_NEW)) { /* already there */ }
+else if (s.includes(FIN_OLD)) { s = s.replace(FIN_OLD, FIN_NEW); applied.push('finishReason logged on every answer'); }
+else missing.push('finishReason on every answer');
+
+// 6) say when a draft got past the opening gate, so the day has a denominator and not only refusals
+const GATE_OLD = "    { const op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); reject(c, 'opening gate: ' + op); continue; } }";
+const GATE_NEW = "    { const op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); reject(c, 'opening gate: ' + op); continue; } log('  opening gate pass'); }";
+if (s.includes(GATE_NEW)) { /* already there */ }
+else if (s.includes(GATE_OLD)) { s = s.replace(GATE_OLD, GATE_NEW); applied.push('opening gate pass line'); }
+else missing.push('opening gate pass line');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

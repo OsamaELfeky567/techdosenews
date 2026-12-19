@@ -1994,23 +1994,36 @@ async function handleFbStats(env, url, req) {
   if (!(ins.data || []).length) ins = await (await fetch(`${igG}${P}/insights?metric=page_impressions,page_engaged_users,page_fan_adds&period=day&since=${since}&until=${until}&access_token=${T}`)).json().catch(() => ({}));
   // 20 Dec 2026 (owner via main): the page shows a login wall to anyone reading it, so the Facebook agent
   // could not confirm a single caption. The post's own text comes back here instead of a browser.
-  const feed = await (await fetch(`${igG}${P}/posts?fields=id,created_time,message,permalink_url,shares,comments.summary(true),reactions.summary(true),insights.metric(post_impressions_unique)&limit=25&since=${since}&access_token=${T}`)).json().catch(() => ({}));
-  const posts = (feed.data || []).map((p) => {
-    const ins2 = (p.insights && p.insights.data) || [];
-    const pick = (n) => { const d = ins2.find((x) => x.name === n); return d ? (+d.values?.[0]?.value || 0) : null; };
-    const rx = ins2.find((x) => x.name === "post_reactions_by_type_total");
-    const reactions = rx && rx.values && rx.values[0] && rx.values[0].value ? Object.values(rx.values[0].value).reduce((a, b) => a + (+b || 0), 0) : null;
-    return {
-      post_id: p.id,
-      created_time: p.created_time,
-      message: p.message || null,
-      permalink_url: p.permalink_url || null,
-      reach: pick("post_impressions_unique"),
-      reactions: reactions !== null ? reactions : (p.reactions && p.reactions.summary ? p.reactions.summary.total_count : null),
-      comments: p.comments && p.comments.summary ? p.comments.summary.total_count : null,
-      shares: p.shares ? p.shares.count : null,
-    };
-  });
+  const feed = await (await fetch(`${igG}${P}/posts?fields=id,created_time,message,permalink_url,shares,comments.summary(true),reactions.summary(true)&limit=25&since=${since}&access_token=${T}`)).json().catch(() => ({}));
+  const posts = (feed.data || []).map((p) => ({
+    post_id: p.id,
+    created_time: p.created_time,
+    message: p.message || null,
+    permalink_url: p.permalink_url || null,
+    reach: null,
+    reactions: p.reactions && p.reactions.summary ? p.reactions.summary.total_count : null,
+    comments: p.comments && p.comments.summary ? p.comments.summary.total_count : null,
+    shares: p.shares ? p.shares.count : null,
+  }));
+  // Reach per post: this app refuses post_impressions_unique ("#100 The value must be a valid insights
+  // metric"), so probe a few names on the newest post and use whichever answers. A metric that answers
+  // nothing leaves reach null - never 0, because a wrong zero is a number someone would act on.
+  const REACH_METRICS = ["post_impressions_unique", "post_reach", "post_impressions", "post_engaged_users"];
+  let reachMetric = null, reachErr = null;
+  if (posts.length) {
+    for (const m of REACH_METRICS) {
+      const r = await (await fetch(`${igG}${posts[0].post_id}/insights?metric=${m}&access_token=${T}`)).json().catch(() => null);
+      if (r && Array.isArray(r.data) && r.data.length && r.data[0].values && r.data[0].values[0]) { reachMetric = m; break; }
+      reachErr = (r && r.error && r.error.message) || "no data";
+    }
+  }
+  if (reachMetric) {
+    await Promise.all(posts.map(async (p) => {
+      const r = await (await fetch(`${igG}${p.post_id}/insights?metric=${reachMetric}&access_token=${T}`)).json().catch(() => null);
+      const v = r && r.data && r.data[0] && r.data[0].values && r.data[0].values[0] && r.data[0].values[0].value;
+      if (v !== undefined && v !== null) p.reach = +v;
+    }));
+  }
   const out = {
     ok: true,
     days,
@@ -2018,12 +2031,20 @@ async function handleFbStats(env, url, req) {
     followers_delta: sum(ins, "page_follows"),
     reach: sum(ins, "page_impressions_unique"),
     engagements: sum(ins, "page_post_engagements"),
+    reach_metric: reachMetric,
     posts,
     since: new Date(since * 1000).toISOString(),
     until: new Date(until * 1000).toISOString(),
   };
   if (page.error) out.error = String(page.error.message || "").slice(0, 160);
   if (ins.error) out.insights_error = String(ins.error.message || "").slice(0, 160);
+  if (posts.length && !reachMetric) {
+    // say it in words: the number is missing, not zero
+    out.post_reach_available = false;
+    out.post_reach_note = "per-post reach is not available on this API version for this page: " + String(reachErr || "").slice(0, 140);
+  } else if (reachMetric) {
+    out.post_reach_available = true;
+  }
   return jsonCors(req, out);
 }
 

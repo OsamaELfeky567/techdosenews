@@ -385,6 +385,35 @@ else if (s.includes(STRUCT2_OLD)) {
   applied.push('tighter section target + empty list items removed');
 } else missing.push('tighter section target');
 
+
+// 22) unverified years were eating the article, and the recovery pass added more of them (owner via main, 19 Dec 2026)
+// Run 50506919138: draft 747 words, number check dropped 12 sentences (2027, 2029, 2026, 2014, 2023, 2024) -> 538,
+// the recovery expansion pushed it back to 698 and the second check dropped 5 more -> 604w, under the 650 floor.
+// Years are the number the model invents most, so they are named in both prompts, and the recovery expansion is
+// asked for prose with no numbers at all so it cannot be dropped a second time.
+const YEAR_OLD = "- لا تضف أي رقم أو اسم أو تاريخ أو سعر غير موجود حرفيا في نص المصدر. إذا لم يذكر المصدر شيئا لا تخمنه، ولا تقربه ولا تجمعه ولا تحسبه من أرقام أخرى.";
+const YEAR_NEW = YEAR_OLD + "\n- السنة نفسها رقم: أي سنة (2023، 2026، 2027…) لازم تكون مكتوبة حرفيا في المصدر. لو المصدر مش ذاكر السنة اكتب «العام المقبل» أو «السنة الجارية» بدل الرقم، لأن أي جملة فيها سنة غير موجودة في المصدر بتتشال من المقال.";
+const ADD_OLD = "- معلومات جديدة من نص المصدر فقط، وبدون أي رقم أو اسم أو تاريخ أو سعر أو مواصفة غير موجودة حرفيا فيه.";
+const ADD_NEW = ADD_OLD + "\n- السنة رقم هنا كمان: ممنوع أي سنة مش مكتوبة حرفيا في المصدر، اكتب «العام المقبل» أو «السنة الجارية» بدلها.${opts && opts.noNumbers ? '\\n- الإضافة دي بدون أي رقم خالص: لا سنة ولا نسبة ولا سعر ولا رقم قياسي. كلام نوعي مبني على وقائع المصدر بس.' : ''}";
+const APPEND_SIG_OLD = "async function appendParagraphs(c, body, need, words, errors) {";
+const APPEND_SIG_NEW = "async function appendParagraphs(c, body, need, words, errors, opts) {";
+const EXPAND_SIG_OLD = "async function expandInPlace(c, a, errors, tag) {";
+const EXPAND_SIG_NEW = "async function expandInPlace(c, a, errors, tag, opts) {";
+const ASK_OLD = "ask: ({ need, words, body }) => appendParagraphs(c, body, need, words, errors),";
+const ASK_NEW = "ask: ({ need, words, body }) => appendParagraphs(c, body, need, words, errors, opts),";
+const POST_OLD = "rounds += await expandInPlace(c, a, res.errors, 'post-number');";
+const POST_NEW = "rounds += await expandInPlace(c, a, res.errors, 'post-number', { noNumbers: true });";
+if (s.includes("YEAR_NEW") || s.includes("الإضافة دي بدون أي رقم خالص")) { /* already there */ }
+else if (s.includes(YEAR_OLD) && s.includes(ADD_OLD) && s.includes(APPEND_SIG_OLD) && s.includes(EXPAND_SIG_OLD) && s.includes(ASK_OLD) && s.includes(POST_OLD)) {
+  s = s.replace(YEAR_OLD, YEAR_NEW);
+  s = s.replace(ADD_OLD, ADD_NEW);
+  s = s.replace(APPEND_SIG_OLD, APPEND_SIG_NEW);
+  s = s.replace(EXPAND_SIG_OLD, EXPAND_SIG_NEW);
+  s = s.replace(ASK_OLD, ASK_NEW);
+  s = s.replace(POST_OLD, POST_NEW);
+  applied.push('year rule in both prompts + number-free recovery expansion');
+} else missing.push('year rule');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

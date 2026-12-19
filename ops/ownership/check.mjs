@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const STRICT = process.argv.includes('--strict');
+const ALL = process.argv.includes('--all');
 const FILE = 'ops/ownership.yml';
 
 function die(msg) {
@@ -90,10 +91,10 @@ console.log('\n| المالك | ملفات |\n|---|---|');
 for (const [o, n] of Object.entries(byOwner).sort((a, b) => b[1] - a[1])) console.log(`| ${o} | ${n} |`);
 
 if (unowned.length) {
-  const shown = unowned.slice(0, 60);
+  const shown = ALL ? unowned : unowned.slice(0, 60);
   console.log(`\n## بلا مالك (أول ${shown.length} من ${unowned.length})\n`);
   for (const f of shown) console.log(`- \`${f}\``);
-  if (unowned.length > shown.length) console.log(`\n… و${unowned.length - shown.length} ملفًا آخر.`);
+  if (unowned.length > shown.length) console.log(`\n… و${unowned.length - shown.length} ملفًا آخر (شغّل --all لعرضهم كلهم).`);
   console.log('\n**الحل:** أضف القاعدة في `ops/ownership.yml` (pattern + owner) أو استثنِها في `generated` لو مخرجات مولّدة.');
 }
 

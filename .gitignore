@@ -24,3 +24,6 @@ dist/
 build/
 report/out/
 report/charts/
+
+# run artifacts (never committed: a stale result.json makes a skipped run look fatal)
+.run/

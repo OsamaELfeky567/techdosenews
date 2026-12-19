@@ -252,7 +252,9 @@ function saFromGulf(m) {
   const sum = ps.reduce((a, b) => a + b, 0);
   return { currency: 'SAR', min: ps[0], max: ps[ps.length - 1], avg: Math.round(sum / ps.length), n: ps.length, date: GULF.as_of, source: 'gulf-daily' };
 }
-const bsBadge = m => { const b = bsFor(m); return b ? `<p style="margin:0 0 16px;padding:12px 14px;border-radius:12px;background:#fff7ed;border-right:4px solid #f97316;font-size:.95rem">🔥 <b>الأكثر مبيعًا في مصر دلوقتي — رقم ${AR(b.rank)}</b> في ترتيب المتاجر، ومتوسط سعره ${AR(fmt(b.avg))} جنيه. <a href="/prices/">شوف جدول الأسعار كامل</a></p>` : ''; };
+// owner via main, 19 Dec 2026: two numbers for the same phone on one page is worse than none. The badge carries
+// the rank only; every price on the page comes from egPrice, so there is one price and one calculation.
+const bsBadge = m => { const b = bsFor(m); return b ? `<p style="margin:0 0 16px;padding:12px 14px;border-radius:12px;background:#fff7ed;border-right:4px solid #f97316;font-size:.95rem">🔥 <b>الأكثر مبيعًا في مصر دلوقتي — رقم ${AR(b.rank)}</b> في ترتيب المتاجر. <a href="/prices/">شوف جدول الأسعار كامل</a></p>` : ''; };
 const priceTable = (pr) => `<div class="pw"><table class="pt"><thead><tr><th>البلد</th><th>السعر</th></tr></thead><tbody>${['SA', 'EG', 'AE'].map(cc => `<tr><td>${CT[cc][0]}</td><td>${priceCell(pr?.[cc], cc)}</td></tr>`).join('')}</tbody></table></div>`;
 
 function phonePage(m, prices, related) {

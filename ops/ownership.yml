@@ -1,0 +1,221 @@
+# خريطة ملكية الملفات — مصدر واحد للحقيقة.
+# الملف المتتبَّع في git ولا يطابق أي قاعدة هنا = «بلا مالك» ويظهر في تقرير الفحص.
+# الأطول نمطًا يفوز عند التعارض. القواعد مستخرجة من §٣ في المواصفة (18 ديسمبر 2026).
+# ملاحظة: حتى ٢٦ ديسمبر ٢٠٢٦ الفحص تحذيري فقط (قرار D-12)؛ بعده يصبح مانعًا بتغيير علم واحد.
+
+version: 1
+updated: "2026-12-19"
+
+rules:
+  # ── prod: وكيل المحتوى ──
+  - pattern: "scripts/generate.mjs"
+    owner: prod
+  - pattern: "scripts/lib/expand.mjs"
+    owner: prod
+  - pattern: "scripts/lib/ai-retry.mjs"
+    owner: prod
+  - pattern: "data/rss_sources.json"
+    owner: prod
+  - pattern: "data/slots.json"
+    owner: prod
+  - pattern: "data/articles/**"
+    owner: prod
+  - pattern: "data/published_topics.json"
+    owner: prod
+  - pattern: "data/published_links.json"
+    owner: prod
+  - pattern: "data/editorial-layers.json"
+    owner: prod
+  - pattern: "data/content_hashes.json"
+    owner: prod
+  - pattern: ".github/workflows/generate.yml"
+    owner: prod
+  - pattern: ".github/workflows/trend-desk.yml"
+    owner: prod
+  - pattern: ".github/workflows/phone-prices.yml"
+    owner: prod
+  - pattern: ".github/workflows/tts-article.yml"
+    owner: prod
+
+  # ── edit: وكيل التحرير والبوابة ──
+  - pattern: "SITE_RULES.md"
+    owner: edit
+  - pattern: "topics.md"
+    owner: edit
+  - pattern: "scripts/article-guards.mjs"
+    owner: edit
+  - pattern: "scripts/lib/content-quality.mjs"
+    owner: edit
+  - pattern: "scripts/lib/editorial-layer.mjs"
+    owner: edit
+  - pattern: "scripts/lib/gates/**"
+    owner: edit
+  - pattern: "scripts/title-lint.mjs"
+    owner: edit
+  - pattern: "config/quality.json"
+    owner: edit
+
+  # ── site: وكيل الموقع والوركر ──
+  - pattern: "scripts/build-site.mjs"
+    owner: site
+  - pattern: "index.html"
+    owner: site
+  - pattern: "article.html"
+    owner: site
+  - pattern: "style.css"
+    owner: site
+  - pattern: "script.js"
+    owner: site
+  - pattern: "admin/**"
+    owner: site
+  - pattern: "server/**"
+    owner: site
+  - pattern: "worker/**"
+    owner: site
+  - pattern: "workers/**"
+    owner: site
+  - pattern: ".github/workflows/rebuild.yml"
+    owner: site
+  - pattern: ".github/workflows/validate.yml"
+    owner: site
+  - pattern: ".github/workflows/deploy-workers.yml"
+    owner: site
+  - pattern: ".github/workflows/ai-models.yml"
+    owner: site
+  - pattern: ".github/workflows/ai-companies.yml"
+    owner: site
+  - pattern: ".github/workflows/crypto-prices.yml"
+    owner: site
+  - pattern: ".github/workflows/figures-pick.yml"
+    owner: site
+  - pattern: ".github/workflows/backfill-social.yml"
+    owner: site
+  - pattern: ".github/workflows/adsense-backfill.yml"
+    owner: site
+  - pattern: ".github/workflows/brief-test.yml"
+    owner: site
+  - pattern: ".github/workflows/tts-gemini.yml"
+    owner: site
+  - pattern: ".github/workflows/probes.yml"
+    owner: site
+  - pattern: "*.html"
+    owner: site
+  - pattern: "data/phones/**"
+    owner: site
+  - pattern: "data/crypto/**"
+    owner: site
+  - pattern: "data/figures/**"
+    owner: site
+  - pattern: "data/site.json"
+    owner: site
+  - pattern: "data/sections.json"
+    owner: site
+  - pattern: "data/categories.json"
+    owner: site
+
+  # ── social ──
+  - pattern: "scripts/notify.mjs"
+    owner: social
+  - pattern: ".github/workflows/publish-keeper.yml"
+    owner: social
+  - pattern: ".github/workflows/auto-publish.yml"
+    owner: social
+  - pattern: ".github/workflows/tg-digest.yml"
+    owner: social
+  - pattern: ".github/workflows/push-manual.yml"
+    owner: social
+  - pattern: "data/reports/social/**"
+    owner: social
+
+  # ── yt ──
+  - pattern: "scripts/yt-upload.mjs"
+    owner: yt
+  - pattern: "data/youtube-posted.json"
+    owner: yt
+  - pattern: ".github/workflows/news-video.yml"
+    owner: yt
+  - pattern: ".github/workflows/carousel-to-youtube.yml"
+    owner: yt
+  - pattern: "data/yt-playlist.json"
+    owner: yt
+
+  # ── fb ──
+  - pattern: "worker/fbstory.js"
+    owner: fb
+  - pattern: "data/social/fb*.json"
+    owner: fb
+  - pattern: ".github/workflows/fb-story.yml"
+    owner: fb
+  - pattern: ".github/workflows/fb-tools-post.yml"
+    owner: fb
+
+  # ── ig ──
+  - pattern: "scripts/ig-carousel.mjs"
+    owner: ig
+  - pattern: "scripts/ig-story.mjs"
+    owner: ig
+  - pattern: "data/social/ig*.json"
+    owner: ig
+  - pattern: ".github/workflows/carousel.yml"
+    owner: ig
+
+  # ── x ──
+  - pattern: "scripts/x-post.mjs"
+    owner: x
+  - pattern: "data/social/x-last.json"
+    owner: x
+  - pattern: ".github/workflows/x-post.yml"
+    owner: x
+
+  # ── sre: الفحص والمراقبة ──
+  - pattern: "ops/**"
+    owner: sre
+  - pattern: ".github/workflows/agents-check.yml"
+    owner: sre
+  - pattern: ".github/workflows/ownership-check.yml"
+    owner: sre
+  - pattern: "docs/**"
+    owner: sre
+
+  # ── المالك ──
+  - pattern: "PROJECT_GOVERNANCE.md"
+    owner: owner
+  - pattern: "README.md"
+    owner: owner
+  - pattern: "CNAME"
+    owner: owner
+  - pattern: "ads.txt"
+    owner: owner
+
+# مخرجات مولّدة: يكتبها سكربت أو workflow، ولا تُحرَّر يدويًا، فتُستثنى من سؤال «مين المالك».
+generated:
+  - "news/**"
+  - "articles/**"
+  - "images/**"
+  - "img/**"
+  - "icons/**"
+  - "fonts/**"
+  - "css/**"
+  - "js/**"
+  - "ai/**"
+  - "phones/**"
+  - "free-tools/**"
+  - "compare/**"
+  - "videos/**"
+  - "stories/**"
+  - "story/**"
+  - "category/**"
+  - "guides/**"
+  - "report/**"
+  - "archive/**"
+  - "carousel/**"
+  - "prices/**"
+  - "promo/**"
+  - "toolbots/**"
+  - "ads/**"
+  - "sitemap*.xml"
+  - "data/ai/**"
+  - "data/health/**"
+  - "data/backups/**"
+  - "data/seo/**"
+  - "worker/__pycache__/**"

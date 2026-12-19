@@ -102,7 +102,8 @@ const priceArticleFor = (() => {
   return (slug) => map.get(slug) || null;
 })();
 const SPEC_ROWS = [['screen', 'الشاشة'], ['chip', 'المعالج'], ['ram', 'الرام'], ['storage', 'السعات'], ['camera', 'الكاميرا الخلفية'], ['front', 'الكاميرا الأمامية'], ['battery', 'البطارية'], ['charging', 'الشحن'], ['weight', 'الوزن'], ['thickness', 'السماكة'], ['water', 'مقاومة الماء'], ['os', 'النظام']];
-const priceCell = (p, cc) => !p ? '<span style="color:#64748b">لا توجد بيانات موثوقة حاليًا</span>' : (p.min === p.max ? `${AR(fmt(p.min))} ${CT[cc][1]}` : `يتراوح من ${AR(fmt(p.min))} إلى ${AR(fmt(p.max))} ${CT[cc][1]}${p.avg ? ` (المتوسط ${AR(fmt(p.avg))})` : ''}`);
+const variantOf = p => (p && p.storage) ? ` — نسخة ${AR(p.storage)} جيجا${p.ram ? ` / ${AR(p.ram)} رام` : ''}` : '';
+const priceCell = (p, cc) => !p ? '<span style="color:#64748b">لا توجد بيانات موثوقة حاليًا</span>' : ((p.min === p.max ? `${AR(fmt(p.min))} ${CT[cc][1]}` : `يتراوح من ${AR(fmt(p.min))} إلى ${AR(fmt(p.max))} ${CT[cc][1]}${p.avg ? ` (المتوسط ${AR(fmt(p.avg))})` : ''}`) + `<span style="font-size:.85rem;color:#475569">${variantOf(p)}</span>`);
 const ARD = d => { const [y, m, dd] = d.split('-').map(Number); return AR(dd) + ' ' + ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][m - 1] + ' ' + AR(y); };
 const NOTE = d => `<p class="pn">الأسعار من متاجر رئيسية في كل بلد (في مصر: أعلى وأقل سعر بين المتاجر المصرية ومتوسطهما)، بتاريخ ${ARD(d)}، وهي تتغير حسب السعة واللون والعروض. تحقق من سعر الشراء النهائي قبل الدفع. المواصفات من الصفحة الرسمية للشركة المصنعة وقد تختلف بين الأسواق.</p>`;
 // ---------- best sellers: which models are selling, and which comparison covers them ----------
@@ -140,7 +141,9 @@ function egPrice(m, prices) {
   const own = (((prices || {}).models || {})[m.slug] || {}).EG;
   if (own) return own;
   const b = bsFor(m);
-  return b ? { currency: 'EGP', min: b.low, max: b.high, avg: b.avg, n: b.stores, date: BS.as_of, source: 'stores' } : null;
+  // 19 Dec 2026 (owner via main): the same model is sold as 128 and 256 GB at prices that differ by a quarter,
+  // so a bare number reads as a wrong price. The row's storage travels with the price and is printed next to it.
+  return b ? { currency: 'EGP', min: b.low, max: b.high, avg: b.avg, n: b.stores, date: BS.as_of, source: 'stores', storage: b.storage || null, ram: b.ram || null } : null;
 }
 // Saudi price for a phone page: read the daily Gulf scrape (data/phones/gulf-prices.json) and match the model
 // by its English name tokens, so the Saudi row is real market data instead of an empty cell. The store name

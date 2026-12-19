@@ -1,7 +1,7 @@
 name: Daily Reels and Stories
 
 # Started by the td-bot Cloudflare worker cron on the weekly plan (Cairo time): evening Reel 21:30 (weekly recap on Friday), midday Reel 12:30
-# (Sun/Wed/Thu/Sat), stories 09:00, 16:00 and 21:40 (teaser) every day. Renders the media, uploads it to the worker (which posts it to Instagram, Facebook and,
+# (Sun/Wed/Thu/Sat), stories 09:00, 13:30, 17:00 and 21:40 (teaser) every day - four stories, evenly spaced (19 Dec 2026). Renders the media, uploads it to the worker (which posts it to Instagram, Facebook and,
 # for the evening Reel, Telegram). The licensed News Intro track is fetched from the worker with a one-day token, only for Reels.
 on:
   workflow_dispatch:
@@ -13,7 +13,7 @@ on:
         description: Cairo date
         required: true
       kind:
-        description: evening, midday, am, pm or tease
+        description: evening, midday, am, noon, pm or tease
         required: true
         default: evening
 

@@ -111,7 +111,8 @@ if (live && E.ONESIGNAL_APP_ID && E.ONESIGNAL_API_KEY) {
   } catch (e) { console.log('onesignal error', e.message); }
 } else if (live) console.log('web push skipped (ONESIGNAL secrets not set)');
 
-// Trend desk: one Instagram + Facebook story per trend article (worker caps it at 3 a day, no music)
+// Trend desk: one Instagram + Facebook story per trend article. The worker only accepts it in the 13:30-14:00
+// Cairo window (it is the 13:30 story) and skips it when another story went out in the last 45 minutes.
 if (live && p.trend_desk) {
   let st = null;
   try { st = JSON.parse(fs.readFileSync('.run/story.json', 'utf8')); } catch {}

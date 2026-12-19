@@ -574,6 +574,17 @@ const cairoNow = () => {
 };
 const IG_SLOT_MIN = 20 * 60 + 30; // 20:30 Cairo
 const igG = "https://graph.facebook.com/v21.0/";
+// Two paths can put a story on the account: the scheduled story kinds (news-video.yml -> /videopost) and
+// the trend-desk card (notify.mjs -> /igstory). The owner wants four stories a day at set times, never two
+// back to back, so a story published in the last 45 minutes blocks the other path for that slot.
+const STORY_GAP_MIN = 45;
+async function igStoryRecent(env) {
+  try {
+    const j = JSON.parse((await env.SUBS.get("igstory:last")) || "null");
+    const t = j && j.at ? Date.parse(j.at) : NaN;
+    return !isNaN(t) && Date.now() - t < STORY_GAP_MIN * 60000;
+  } catch (e) { return false; }
+}
 async function igStatus(env, id) {
   let st = "";
   for (let i = 0; i < 10; i++) {
@@ -723,6 +734,68 @@ async function handleIgStories(env) {
     return json({ ok: r.ok, status: r.status, stories: j.data || [], error: j.error?.message });
   } catch (e) { return json({ ok: false, error: String(e && e.message || e) }, 500); }
 }
+// Read-only Instagram insights: reach and views for the newest posts. Nothing is created, posted or changed.
+// The Instagram agent has no other way to read reach/views, and this endpoint must never touch publishing.
+// Metric names differ by API version and by media product type, so a few metric sets are tried per item and
+// the set that answered is reported next to the numbers.
+async function handleIgInsights(env, url, req) {
+  if (!env.IG_PAGE_TOKEN || !env.IG_USER_ID) return json({ ok: false, error: "ig not configured" }, 503);
+  const limit = Math.max(1, Math.min(10, +(url.searchParams.get("limit") || 8)));
+  const T = env.IG_PAGE_TOKEN, U = env.IG_USER_ID;
+  const acct = await (await fetch(`${igG}${U}?fields=username,followers_count,media_count&access_token=${T}`)).json().catch(() => ({}));
+  if (acct.error) return json({ ok: false, error: "account read failed", detail: String(acct.error.message || "").slice(0, 200), code: acct.error.code ?? null }, 502);
+  const media = await (await fetch(`${igG}${U}/media?fields=id,timestamp,caption,media_type,media_product_type,permalink&limit=${limit}&access_token=${T}`)).json().catch(() => ({}));
+  if (!Array.isArray(media.data)) return json({ ok: false, error: "media read failed", detail: String(media.error?.message || "").slice(0, 200), code: media.error?.code ?? null }, 502);
+  const METRIC_SETS = [
+    "reach,views,total_interactions,likes,comments,saves,shares",
+    "reach,plays,total_interactions,likes,comments,saves,shares",
+    "reach,impressions,total_interactions",
+    "reach",
+  ];
+  const one = async (m) => {
+    const out = { id: m.id, timestamp: m.timestamp, media_type: m.media_type, media_product_type: m.media_product_type || null, permalink: m.permalink || null, caption: String(m.caption || "").slice(0, 90), reach: null, views: null, interactions: null, metrics: {}, metric_set: null, error: null };
+    let lastErr = null;
+    for (const set of METRIC_SETS) {
+      const r = await fetch(`${igG}${m.id}/insights?metric=${set}&access_token=${T}`).then((x) => x.json()).catch(() => null);
+      if (r && Array.isArray(r.data)) {
+        out.metric_set = set;
+        for (const d of r.data) {
+          const raw = (d.values && d.values[0] && d.values[0].value !== undefined) ? d.values[0].value
+            : (d.total_value && d.total_value.value !== undefined ? d.total_value.value : null);
+          if (raw !== null && raw !== undefined) out.metrics[d.name] = (typeof raw === "object") ? raw : +raw;
+        }
+        out.reach = out.metrics.reach ?? null;
+        out.views = out.metrics.views ?? out.metrics.plays ?? out.metrics.video_views ?? out.metrics.impressions ?? null;
+        out.interactions = out.metrics.total_interactions ?? null;
+        break;
+      }
+      lastErr = (r && r.error && r.error.message) || "no data";
+    }
+    if (!out.metric_set) out.error = String(lastErr || "").slice(0, 160);
+    return out;
+  };
+  const posts = await Promise.all(media.data.map(one));
+  const sum = (k) => posts.reduce((a, p) => a + (typeof p[k] === "number" ? p[k] : 0), 0);
+  const missing = posts.filter((p) => p.reach === null && p.views === null).length;
+  const out = {
+    ok: true,
+    read_only: true,
+    username: acct.username || null,
+    followers: acct.followers_count ?? null,
+    media_count: acct.media_count ?? null,
+    count: posts.length,
+    totals: { reach: sum("reach"), views: sum("views") },
+    posts,
+    at: new Date().toISOString(),
+  };
+  if (posts.length && missing === posts.length) {
+    // every item came back empty: almost always the token lacks instagram_manage_insights
+    out.ok = false;
+    out.error = "insights unavailable on this token";
+    out.hint = "needs the instagram_manage_insights permission on a token that belongs to a user with a role on the IG account";
+  }
+  return jsonCors(req, out);
+}
 // One Instagram + Facebook story for a trend-desk article. Max 3 stories per Cairo day.
 // Every step reports its own failure: a thrown exception here used to surface as a
 // bare Cloudflare 1101 with no clue which call died (13 Dec 2026).
@@ -739,7 +812,10 @@ async function igStoryBody(env, req) {
   const { date, min } = cairoNow();
   const dry = body.dry === true;
   const force = body.force === true; // explicit repost: skip the per-article dedupe
-  if (!dry && (min < 7 * 60 || min > 23 * 60)) return json({ ok: true, skipped: "outside story hours (07:00-23:00 Cairo)" });
+  // 19 Dec 2026 (owner via main): this card is the 13:30 story. It used to post any time between 07:00 and
+  // 23:00 and put a story at 10:33 straight after the 09:00 one, no matter what the MEDIA windows said.
+  if (!dry && (min < 13 * 60 + 30 || min > 14 * 60)) return json({ ok: true, skipped: "outside the 13:30-14:00 Cairo story window" });
+  if (!dry && !force && (await igStoryRecent(env))) return json({ ok: true, skipped: "a story went out in the last " + STORY_GAP_MIN + " minutes" });
   const capKey = "igstory:" + date;
   const posted = Number((await env.SUBS.get(capKey)) || 0);
   if (posted >= 3) return json({ ok: true, skipped: "daily cap (3)" });
@@ -935,7 +1011,7 @@ async function tgDigestCron(env) {
 }
 
 // ---- Daily Reels and Stories (built by .github/workflows/news-video.yml, stored in KV, posted to IG/FB/Telegram). ----
-// kinds: evening (21:30 Reel + Telegram), midday (12:30 Reel, every day except Mon/Fri), am (09:00 story, every day), pm (16:00 story, every day), tease (21:35 story).
+// kinds: evening (21:30 Reel + Telegram), midday (12:30 Reel, every day except Mon/Fri), am (09:00 story), noon (13:30 story), pm (17:00 story), tease (21:40 story).
 // Week coverage widened 11 Dec (owner): Friday morning story, Saturday afternoon story, and a light midday Reel on Wed+Sat. A slot with no fresh story renders nothing at all, so the gap stays empty rather than carrying a weak post.
 // The licensed music track lives in KV ("music-news-intro") and is only handed to the workflow with a one-day HMAC token, so it is never a public file.
 const MEDIA = {
@@ -945,8 +1021,11 @@ const MEDIA = {
   evening: { type: "reel", from: 21 * 60 + 5, to: 23 * 60 + 15, days: [0, 1, 2, 3, 4, 6], tg: true },
   weekly: { type: "reel", from: 21 * 60 + 5, to: 23 * 60 + 15, days: [5], tg: true },
   midday: { type: "reel", from: 12 * 60 + 30, to: 15 * 60, days: [0, 2, 3, 4, 6] },
-  am: { type: "story", from: 9 * 60, to: 11 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6] },
-  pm: { type: "story", from: 16 * 60, to: 18 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6] },
+  // 19 Dec 2026 (owner via main): four stories a day at 09:00 / 13:30 / 17:00 / 21:40 Cairo, each in a
+  // short dispatch window, instead of two stories back to back in the morning and a 5.5-hour hole after them.
+  am: { type: "story", from: 9 * 60, to: 9 * 60 + 45, days: [0, 1, 2, 3, 4, 5, 6] },
+  noon: { type: "story", from: 13 * 60 + 15, to: 14 * 60, days: [0, 1, 2, 3, 4, 5, 6] },
+  pm: { type: "story", from: 17 * 60, to: 17 * 60 + 45, days: [0, 1, 2, 3, 4, 5, 6] },
   tease: { type: "story", from: 21 * 60 + 40, to: 23 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6], after: ["evening", "weekly"] },
 };
 const cairoDow = () => ({ Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 })[new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", weekday: "short" }).format(new Date())];
@@ -1033,7 +1112,12 @@ async function handleVideoPost(env, req) {
   const save = () => env.SUBS.put(key, JSON.stringify(res), { expirationTtl: 60 * 60 * 24 * 14 });
   // Instagram
   if (!res.ig && env.IG_PAGE_TOKEN) {
-    try { await igPublishMedia(env, isReel ? { media_type: "REELS", video_url: mediaUrl, ...((await env.SUBS.get(`cover:${date}:${kind}`, { type: "stream" })) ? { cover_url: `${W}/c/${date}-${kind}.jpg` } : { thumb_offset: 4000 }), caption: meta.caption, share_to_feed: true } : { media_type: "STORIES", image_url: mediaUrl }, res); } catch (e) { res.ig_error = String(e.message).slice(0, 150); }
+    // the trend-desk card may have covered this slot a few minutes ago; one story per slot, not two
+    if (!isReel && (await igStoryRecent(env))) res.ig_skipped = "a story went out in the last " + STORY_GAP_MIN + " minutes";
+    else {
+      try { await igPublishMedia(env, isReel ? { media_type: "REELS", video_url: mediaUrl, ...((await env.SUBS.get(`cover:${date}:${kind}`, { type: "stream" })) ? { cover_url: `${W}/c/${date}-${kind}.jpg` } : { thumb_offset: 4000 }), caption: meta.caption, share_to_feed: true } : { media_type: "STORIES", image_url: mediaUrl }, res); } catch (e) { res.ig_error = String(e.message).slice(0, 150); }
+      if (!isReel && res.ig) await kvPut(env, "igstory:last", JSON.stringify({ at: Date.now(), source: "slot:" + kind, id: res.ig }), { expirationTtl: 60 * 60 * 24 * 3 });
+    }
     await save();
   }
   // Facebook
@@ -1076,7 +1160,7 @@ async function handleVideoPost(env, req) {
   res.at = new Date().toISOString();
   await save();
   await env.SUBS.put("vid-last:" + kind, JSON.stringify({ date, ...res }), { expirationTtl: 60 * 60 * 24 * 14 });
-  return json({ ok: !!(res.ig || res.fb), ...res });
+  return json({ ok: !!(res.ig || res.fb || res.ig_skipped), ...res });
 }
 async function mediaCron(env) {
   if (!env.GH_DISPATCH_TOKEN || !env.BROADCAST_SECRET) return { skipped: "no token" };
@@ -2194,6 +2278,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/storydelete") return handleStoryDelete(env, req);
     if (req.method === "GET" && url.pathname === "/igcheck") return handleIgCheck(env, url);
     if (req.method === "GET" && url.pathname === "/igstories") return handleIgStories(env);
+    if (req.method === "GET" && url.pathname === "/iginsights") return handleIgInsights(env, url, req);
     if (req.method === "GET" && url.pathname === "/igstorylast") return json(JSON.parse((await env.SUBS.get("igstory-last")) || "null"));
     if (["/music", "/videoupload", "/videometa", "/videocover"].includes(url.pathname) && (req.method === "POST" || url.pathname === "/music")) return handleVideoStore(env, req, url);
     if (req.method === "GET" && (url.pathname.startsWith("/v/") || url.pathname.startsWith("/c/") || url.pathname.startsWith("/vmeta/"))) return handleMediaFile(env, url);

@@ -1,8 +1,8 @@
 // Daily compiled news video (9:16, ~45-60 s): 4 stories that are NOT in today's carousel, Arabic neural voice (edge-tts),
 // self-generated calm ambient pad (ffmpeg synth, no downloaded audio). Output: video/<cairo-date>/news.mp4 + meta.json
-// Kinds: evening (21:30 compiled video, 4 stories), midday (12:30 short reel, 1 story), am (09:00 story image, 3 headlines), pm (16:00 story image, 1 story).
+// Kinds: evening (21:30 compiled video, 4 stories), midday (12:30 short reel, 1 story), am (09:00 story image, 3 headlines), noon (13:30 story image, 1 story), pm (17:00 story image, 1 story), tease (21:40 story image).
 // If the pool is too thin the script prints ok:false and the workflow posts nothing, so an empty slot stays empty.
-// Usage: node scripts/news-video.mjs --kind evening|midday|am|pm [--out video]
+// Usage: node scripts/news-video.mjs --kind evening|midday|am|noon|pm|tease [--out video]
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -11,7 +11,7 @@ import { buildCaption } from './lib/ig-caption.mjs';
 const SITE = 'https://td-arabi.com';
 const OUT_ROOT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : 'video';
 const KIND = process.argv.includes('--kind') ? process.argv[process.argv.indexOf('--kind') + 1] : 'evening';
-const WANT = { evening: 4, midday: 1, am: 3, pm: 1, tease: 1 }[KIND], MIN = { evening: 3, midday: 1, am: 3, pm: 1, tease: 1 }[KIND];
+const WANT = { evening: 4, midday: 1, am: 3, noon: 1, pm: 1, tease: 1 }[KIND], MIN = { evening: 3, midday: 1, am: 3, noon: 1, pm: 1, tease: 1 }[KIND];
 const WORKER = 'https://td-bot.td-arabi.workers.dev';
 if (!WANT) throw new Error('bad kind');
 const cairoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d);
@@ -57,7 +57,7 @@ async function pexels(section) {
 async function pickStories() {
   // stories already used by today's carousel are excluded: the video must carry different news
   let used = new Set();
-  for (const p of [`${SITE}/carousel/${today}/meta.json`, ...['evening', 'midday', 'am', 'pm'].filter(k => k !== KIND).map(k => `${WORKER}/vmeta/${today}/${k}`)]) {
+  for (const p of [`${SITE}/carousel/${today}/meta.json`, ...['evening', 'midday', 'am', 'noon', 'pm', 'tease'].filter(k => k !== KIND).map(k => `${WORKER}/vmeta/${today}/${k}`)]) {
     try { const c = JSON.parse(await get(`${p}?c=${Date.now()}`)); (c.stories || []).forEach(s => used.add(s.url)); } catch { /* not posted yet */ }
   }
   const sm = await get(SITE + '/news-sitemap.xml');
@@ -194,7 +194,7 @@ for (const s of picked) {
   if (!s.imgData) { s.imgData = await pexels(s.section); s.imgSource = s.imgData ? 'pexels' : 'none'; }
 }
 const n = picked.length;
-if (KIND === 'pm') { await writeStory(storyHtml(picked[0], 0, 1), '', picked.map(x => ({ url: x.url, title: x.title }))); process.exit(0); }
+if (KIND === 'pm' || KIND === 'noon') { await writeStory(storyHtml(picked[0], 0, 1), '', picked.map(x => ({ url: x.url, title: x.title }))); process.exit(0); }
 const frames = [...picked.map((s, i) => storyHtml(s, i, n)), outroHtml];   // no intro bumper (owner rule, 5 Dec)
 const clips = [];
 const SEG = [...picked.map(() => 9), 4]; // seconds per card: stories, outro

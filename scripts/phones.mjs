@@ -102,7 +102,10 @@ const priceArticleFor = (() => {
   return (slug) => map.get(slug) || null;
 })();
 const SPEC_ROWS = [['screen', 'الشاشة'], ['chip', 'المعالج'], ['ram', 'الرام'], ['storage', 'السعات'], ['camera', 'الكاميرا الخلفية'], ['front', 'الكاميرا الأمامية'], ['battery', 'البطارية'], ['charging', 'الشحن'], ['weight', 'الوزن'], ['thickness', 'السماكة'], ['water', 'مقاومة الماء'], ['os', 'النظام']];
-const variantOf = p => (p && p.storage) ? ` — نسخة ${AR(p.storage)} جيجا${p.ram ? ` / ${AR(p.ram)} رام` : ''}` : '';
+// Storage only (owner via main, 19 Dec 2026): best-sellers.json takes its RAM from store listing rows, not from
+// the manufacturer, so A37 is filed as 12 GB while Samsung lists 6 or 8. RAM and every other spec come from the
+// company's own page in the specs table below; the price line only names the capacity it is quoting.
+const variantOf = p => (p && p.storage) ? ` — نسخة ${AR(p.storage)} جيجا` : '';
 const priceCell = (p, cc) => !p ? '<span style="color:#64748b">لا توجد بيانات موثوقة حاليًا</span>' : ((p.min === p.max ? `${AR(fmt(p.min))} ${CT[cc][1]}` : `يتراوح من ${AR(fmt(p.min))} إلى ${AR(fmt(p.max))} ${CT[cc][1]}${p.avg ? ` (المتوسط ${AR(fmt(p.avg))})` : ''}`) + `<span style="font-size:.85rem;color:#475569">${variantOf(p)}</span>`);
 const ARD = d => { const [y, m, dd] = d.split('-').map(Number); return AR(dd) + ' ' + ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][m - 1] + ' ' + AR(y); };
 const NOTE = d => `<p class="pn">الأسعار من متاجر رئيسية في كل بلد (في مصر: أعلى وأقل سعر بين المتاجر المصرية ومتوسطهما)، بتاريخ ${ARD(d)}، وهي تتغير حسب السعة واللون والعروض. تحقق من سعر الشراء النهائي قبل الدفع. المواصفات من الصفحة الرسمية للشركة المصنعة وقد تختلف بين الأسواق.</p>`;

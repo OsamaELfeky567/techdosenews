@@ -206,6 +206,30 @@ else if (s.includes(CALL_OLD)) {
   applied.push('opening repair without an AI call');
 } else missing.push('opening repair without an AI call');
 
+
+// 12) a run never ends empty (owner via main, 19 Dec 2026)
+// The opening gate is the one rule that can be imperfect without making the article wrong: a weak first
+// paragraph is a defect to fix, not a reason to lose the whole day. When the sentence reorder cannot fix it,
+// the draft goes on through every other gate, and if it clears them all it publishes with the weakness logged
+// for review. The word floor, the number rules, the structure, the title guard and the editorial layer do not move.
+const GATE2_OLD = "if (op) { reject(c, 'opening gate: ' + op); continue; } log('  opening gate pass after repair');";
+const GATE2_NEW = "if (op) { a.weak_opening = op; log('  opening gate: still weak after the reorder (' + op + ') - publishes only if every other gate passes'); } else log('  opening gate pass after repair');";
+const PUB_OLD = "    res.published = { trend_desk: TREND_DESK, id, title: entry.title, url: entry.techdose_link, telegram_summary: String(a.telegram_summary || entry.excerpt), image: entry.image };";
+const PUB_NEW = `    res.published = { trend_desk: TREND_DESK, id, title: entry.title, url: entry.techdose_link, telegram_summary: String(a.telegram_summary || entry.excerpt), image: entry.image };
+    // logged, never silent: a weak opening is a review item, and the record says which article and why
+    if (a.weak_opening) {
+      res.weak_opening = a.weak_opening;
+      entry.opening_weak = a.weak_opening;
+      log('  PUBLISHED WITH A WEAK OPENING: ' + a.weak_opening + ' - queued for review');
+      try { const wk = rj('data/health/weak-openings.json', []); wk.unshift({ at: now.toISOString(), id: entry.id, title: entry.title, problem: a.weak_opening, words: q.words }); wj('data/health/weak-openings.json', wk.slice(0, 200)); } catch (e) { log('  weak-opening log failed', e.message); }
+    }`;
+if (s.includes('PUBLISHED WITH A WEAK OPENING')) { /* already there */ }
+else if (s.includes(GATE2_OLD) && s.includes(PUB_OLD)) {
+  s = s.replace(GATE2_OLD, GATE2_NEW);
+  s = s.replace(PUB_OLD, PUB_NEW);
+  applied.push('weak opening publishes with a review record');
+} else missing.push('weak opening publishes with a review record');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

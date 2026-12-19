@@ -792,8 +792,8 @@ async function handleIgInsights(env, url, req) {
         }
         out.reach = out.metrics.reach ?? null;
         out.views = out.metrics.views ?? out.metrics.plays ?? out.metrics.video_views ?? out.metrics.impressions ?? null;
-        out.interactions = out.metrics.total ?? out.metrics.total_interactions
-          ?? (((out.metrics.likes || 0) + (out.metrics.comments || 0) + (out.metrics.shares || 0) + (out.metrics.saved || 0)) || null);
+        const eng = ["likes", "comments", "shares", "saved"].reduce((a, k) => a + (typeof out.metrics[k] === "number" ? out.metrics[k] : 0), 0);
+        out.interactions = out.metrics.total ?? out.metrics.total_interactions ?? (typeof out.metrics.likes === "number" ? eng : null);
         out.saves = out.metrics.saved ?? out.metrics.saves ?? null;
         break;
       }

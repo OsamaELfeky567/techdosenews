@@ -1,11 +1,48 @@
 {
  "as_of": "2026-12-19",
- "fetched_at": "2026-12-19T15:09:43.844Z",
+ "fetched_at": "2026-12-19T16:31:59.168Z",
  "source": {
   "models": "https://openrouter.ai/api/v1/models",
   "benchmarks": "Artificial Analysis (as published in the model data)"
  },
  "models": [
+  {
+   "slug": "intellect-4",
+   "id": "prime-intellect/intellect-4",
+   "name": "INTELLECT-4",
+   "provider": "prime-intellect",
+   "provider_ar": "برايم إنتلكت",
+   "provider_url": "https://primeintellect.ai",
+   "created": "2026-12-19",
+   "context": 1048576,
+   "max_out": 131072,
+   "price_in": 0.1,
+   "price_out": 0.4,
+   "price_cache": 0.01,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "max",
+    "high",
+    "low"
+   ],
+   "reasoning_mandatory": true,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/prime-intellect/intellect-4"
+  },
   {
    "slug": "muse-glimmer-1-5",
    "id": "meta/muse-glimmer-1.5",
@@ -216,6 +253,74 @@
    "or_url": "https://openrouter.ai/mistralai/mistral-5-nano"
   },
   {
+   "slug": "nex-ic",
+   "id": "nex-agi/nex-ic",
+   "name": "Nex-IC",
+   "provider": "nex-agi",
+   "provider_ar": "نيكس إيه جي آي",
+   "provider_url": "https://nexagi.com",
+   "created": "2026-12-17",
+   "context": 262144,
+   "max_out": 235929,
+   "price_in": 0.6,
+   "price_out": 2.4,
+   "price_cache": 0.012,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/nex-agi/nex-ic"
+  },
+  {
+   "slug": "juice-1",
+   "id": "juice/juice-1",
+   "name": "Juice 1",
+   "provider": "juice",
+   "provider_ar": "جوس",
+   "provider_url": "https://juice.ai",
+   "created": "2026-12-15",
+   "context": 32000,
+   "max_out": 28800,
+   "price_in": 3.2,
+   "price_out": 17.6,
+   "price_cache": null,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": false,
+   "tools": false,
+   "structured": false,
+   "web_search": false,
+   "efforts": [],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/juice/juice-1"
+  },
+  {
    "slug": "deepseek-v4-1-flash",
    "id": "deepseek/deepseek-v4.1-flash-1214",
    "name": "DeepSeek V4.1 Flash 1214",
@@ -224,13 +329,13 @@
    "provider_url": "https://www.deepseek.com",
    "created": "2026-12-14",
    "context": 1048576,
-   "max_out": 943718,
-   "price_in": 0.034,
+   "max_out": 393216,
+   "price_in": 0.15,
    "price_out": 0.6,
-   "price_cache": 0.0165,
+   "price_cache": 0.003,
    "tiered_from": null,
-   "tiered_in": null,
-   "tiered_out": null,
+   "tiered_in": 0.15,
+   "tiered_out": 0.6,
    "in_mod": [
     "text",
     "image"
@@ -759,6 +864,211 @@
    "or_url": "https://openrouter.ai/amazon/ergo-1.0"
   },
   {
+   "slug": "step-5",
+   "id": "stepfun/step-5",
+   "name": "Step 5",
+   "provider": "stepfun",
+   "provider_ar": "ستب-فن",
+   "provider_url": "https://www.stepfun.com",
+   "created": "2026-11-30",
+   "context": 1048576,
+   "max_out": 64000,
+   "price_in": 1,
+   "price_out": 2.7,
+   "price_cache": 0.1,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image",
+    "video"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "max",
+    "xhigh",
+    "high",
+    "medium",
+    "low"
+   ],
+   "reasoning_mandatory": true,
+   "knowledge_cutoff": null,
+   "aa": {
+    "intelligence": 36,
+    "engineering": 43,
+    "finance_and_accounting": 52,
+    "strategy_and_ops": 53,
+    "legal": 48,
+    "healthcare_and_medical": 45,
+    "economics": 50,
+    "cyber": 55
+   },
+   "arena": [
+    {
+     "arena": "models",
+     "category": "3d",
+     "elo": 1317,
+     "win_rate": 53.3,
+     "rank": 19
+    },
+    {
+     "arena": "models",
+     "category": "codecategories",
+     "elo": 1364,
+     "win_rate": 54.5,
+     "rank": 20
+    },
+    {
+     "arena": "models",
+     "category": "gamedev",
+     "elo": 1290,
+     "win_rate": 51.9,
+     "rank": 23
+    },
+    {
+     "arena": "models",
+     "category": "website",
+     "elo": 1353,
+     "win_rate": 57.1,
+     "rank": 22
+    }
+   ],
+   "or_url": "https://openrouter.ai/stepfun/step-5"
+  },
+  {
+   "slug": "lingsante-3-1-air-vl",
+   "id": "inclusionai/lingsante-3.1-air-vl",
+   "name": "LingSante 3.1 Air VL",
+   "provider": "inclusionai",
+   "provider_ar": "إنكلوجن إيه آي",
+   "provider_url": "https://inclusionai.com",
+   "created": "2026-11-26",
+   "context": 131072,
+   "max_out": 32768,
+   "price_in": 0.12,
+   "price_out": 0.36,
+   "price_cache": 0.024,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl"
+  },
+  {
+   "slug": "solar-mini-4-5",
+   "id": "upstage/solar-mini-4-5",
+   "name": "Solar Mini 4.5",
+   "provider": "upstage",
+   "provider_ar": "أبستيج",
+   "provider_url": "https://www.upstage.ai",
+   "created": "2026-11-24",
+   "context": 524288,
+   "max_out": 131072,
+   "price_in": 0.03,
+   "price_out": 0.12,
+   "price_cache": 0.003,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": false,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "max",
+    "xhigh",
+    "high",
+    "medium",
+    "low",
+    "minimal",
+    "none"
+   ],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {
+    "intelligence": 23,
+    "engineering": 29,
+    "finance_and_accounting": 41,
+    "strategy_and_ops": 45,
+    "legal": 34,
+    "healthcare_and_medical": 35,
+    "economics": 36
+   },
+   "arena": [
+    {
+     "arena": "models",
+     "category": "3d",
+     "elo": 1121,
+     "win_rate": 33.6,
+     "rank": 83
+    },
+    {
+     "arena": "models",
+     "category": "codecategories",
+     "elo": 1227,
+     "win_rate": 35.7,
+     "rank": 78
+    },
+    {
+     "arena": "models",
+     "category": "dataviz",
+     "elo": 1229,
+     "win_rate": 46.5,
+     "rank": 49
+    },
+    {
+     "arena": "models",
+     "category": "gamedev",
+     "elo": 1105,
+     "win_rate": 30.5,
+     "rank": 93
+    },
+    {
+     "arena": "models",
+     "category": "uicomponent",
+     "elo": 1126,
+     "win_rate": 31.1,
+     "rank": 95
+    },
+    {
+     "arena": "models",
+     "category": "website",
+     "elo": 1242,
+     "win_rate": 39.2,
+     "rank": 75
+    }
+   ],
+   "or_url": "https://openrouter.ai/upstage/solar-mini-4-5"
+  },
+  {
    "slug": "mimo-v2-6-flash-mopd",
    "id": "xiaomi/mimo-v2.6-flash-mopd",
    "name": "MiMo-V2.6-Flash-MOPD",
@@ -793,6 +1103,94 @@
    "aa": {},
    "arena": [],
    "or_url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd"
+  },
+  {
+   "slug": "inkling-2-mini",
+   "id": "thinkingmachines/inkling-2-mini",
+   "name": "Inkling 2 Mini",
+   "provider": "thinkingmachines",
+   "provider_ar": "ثينكينج ماشينز",
+   "provider_url": "https://thinkingmachines.ai",
+   "created": "2026-11-21",
+   "context": 1048576,
+   "max_out": 65536,
+   "price_in": 0.02475,
+   "price_out": 0.099,
+   "price_cache": 0.01176,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "max",
+    "high",
+    "medium",
+    "low",
+    "minimal",
+    "none"
+   ],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {
+    "intelligence": 19,
+    "engineering": 26,
+    "finance_and_accounting": 35,
+    "strategy_and_ops": 35,
+    "legal": 32,
+    "economics": 35,
+    "openness": 39
+   },
+   "arena": [],
+   "or_url": "https://openrouter.ai/thinkingmachines/inkling-2-mini"
+  },
+  {
+   "slug": "daisyrose-27b",
+   "id": "radixark/daisyrose-27b",
+   "name": "DaisyRose 27B",
+   "provider": "radixark",
+   "provider_ar": "راديكس آرك",
+   "provider_url": "https://radixark.com",
+   "created": "2026-11-21",
+   "context": 262144,
+   "max_out": 235929,
+   "price_in": 0.2,
+   "price_out": 2.5,
+   "price_cache": 0.05,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "xhigh",
+    "medium",
+    "low",
+    "none"
+   ],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/radixark/daisyrose-27b"
   },
   {
    "slug": "gemini-4-neon",
@@ -1127,6 +1525,49 @@
    "or_url": "https://openrouter.ai/qwen/qwen4-max"
   },
   {
+   "slug": "ling-3-2-flash",
+   "id": "inclusionai/ling-3.2-flash",
+   "name": "Ling 3.2 Flash",
+   "provider": "inclusionai",
+   "provider_ar": "إنكلوجن إيه آي",
+   "provider_url": "https://inclusionai.com",
+   "created": "2026-11-13",
+   "context": 262144,
+   "max_out": 235929,
+   "price_in": 0.3,
+   "price_out": 0.9,
+   "price_cache": 0.06,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {
+    "intelligence": 29,
+    "engineering": 34,
+    "finance_and_accounting": 44,
+    "strategy_and_ops": 46,
+    "legal": 38,
+    "healthcare_and_medical": 36,
+    "economics": 41,
+    "openness": 39
+   },
+   "arena": [],
+   "or_url": "https://openrouter.ai/inclusionai/ling-3.2-flash"
+  },
+  {
    "slug": "gemini-4-hydrogen",
    "id": "google/gemini-4-hydrogen",
    "name": "Gemini 4 Hydrogen",
@@ -1260,6 +1701,82 @@
     }
    ],
    "or_url": "https://openrouter.ai/google/gemini-4-hydrogen"
+  },
+  {
+   "slug": "ernie-5-5-flash",
+   "id": "baidu/ernie-5.5-flash-preview",
+   "name": "ERNIE-5.5-Flash-Preview",
+   "provider": "baidu",
+   "provider_ar": "بايدو",
+   "provider_url": "https://yiyan.baidu.com",
+   "created": "2026-11-10",
+   "context": 1024000,
+   "max_out": 921600,
+   "price_in": 0.28,
+   "price_out": 1.13,
+   "price_cache": 0.028,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "high",
+    "medium",
+    "low",
+    "none"
+   ],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {
+    "intelligence": 29,
+    "engineering": 33,
+    "finance_and_accounting": 43,
+    "strategy_and_ops": 49,
+    "legal": 39,
+    "healthcare_and_medical": 38,
+    "economics": 40,
+    "openness": 50
+   },
+   "arena": [
+    {
+     "arena": "agents",
+     "category": "pdf",
+     "elo": 1159,
+     "win_rate": 46.3,
+     "rank": 34
+    },
+    {
+     "arena": "models",
+     "category": "codecategories",
+     "elo": 1287,
+     "win_rate": 43.2,
+     "rank": 55
+    },
+    {
+     "arena": "models",
+     "category": "gamedev",
+     "elo": 1176,
+     "win_rate": 39.1,
+     "rank": 63
+    },
+    {
+     "arena": "models",
+     "category": "website",
+     "elo": 1282,
+     "win_rate": 44.3,
+     "rank": 62
+    }
+   ],
+   "or_url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview"
   },
   {
    "slug": "gemini-4-carbon",
@@ -1403,6 +1920,105 @@
    "or_url": "https://openrouter.ai/google/gemini-4-carbon"
   },
   {
+   "slug": "inkling-2-small",
+   "id": "thinkingmachines/inkling-2-small",
+   "name": "Inkling 2 Small",
+   "provider": "thinkingmachines",
+   "provider_ar": "ثينكينج ماشينز",
+   "provider_url": "https://thinkingmachines.ai",
+   "created": "2026-11-09",
+   "context": 1048576,
+   "max_out": 943718,
+   "price_in": 0.15,
+   "price_out": 0.5,
+   "price_cache": 0.03,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "max",
+    "high",
+    "medium",
+    "low",
+    "minimal"
+   ],
+   "reasoning_mandatory": true,
+   "knowledge_cutoff": null,
+   "aa": {
+    "intelligence": 28,
+    "engineering": 36,
+    "finance_and_accounting": 45,
+    "strategy_and_ops": 42,
+    "legal": 42,
+    "healthcare_and_medical": 38,
+    "economics": 45,
+    "openness": 39
+   },
+   "arena": [
+    {
+     "arena": "agents",
+     "category": "python-pptxslides",
+     "elo": 1220,
+     "win_rate": 48,
+     "rank": 8
+    },
+    {
+     "arena": "agents",
+     "category": "spreadsheet",
+     "elo": 1292,
+     "win_rate": 69.3,
+     "rank": 6
+    },
+    {
+     "arena": "agents",
+     "category": "webapps",
+     "elo": 1273,
+     "win_rate": 55.4,
+     "rank": 9
+    },
+    {
+     "arena": "models",
+     "category": "3d",
+     "elo": 1419,
+     "win_rate": 68.8,
+     "rank": 6
+    },
+    {
+     "arena": "models",
+     "category": "codecategories",
+     "elo": 1433,
+     "win_rate": 61.5,
+     "rank": 5
+    },
+    {
+     "arena": "models",
+     "category": "gamedev",
+     "elo": 1391,
+     "win_rate": 64.5,
+     "rank": 6
+    },
+    {
+     "arena": "models",
+     "category": "website",
+     "elo": 1388,
+     "win_rate": 57.4,
+     "rank": 7
+    }
+   ],
+   "or_url": "https://openrouter.ai/thinkingmachines/inkling-2-small"
+  },
+  {
    "slug": "claude-fable-5-2",
    "id": "anthropic/claude-fable-5.2",
    "name": "Claude Fable 5.2",
@@ -1544,6 +2160,107 @@
    "or_url": "https://openrouter.ai/anthropic/claude-fable-5.2"
   },
   {
+   "slug": "lfm-3-1-7b",
+   "id": "liquid/lfm-3-1.7b",
+   "name": "LFM3-1.7B",
+   "provider": "liquid",
+   "provider_ar": "ليكويد إيه آي",
+   "provider_url": "https://www.liquid.ai",
+   "created": "2026-11-06",
+   "context": 262144,
+   "max_out": 8192,
+   "price_in": 0.08,
+   "price_out": 0.2,
+   "price_cache": 0.02,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [],
+   "reasoning_mandatory": true,
+   "knowledge_cutoff": null,
+   "aa": {
+    "openness": 39
+   },
+   "arena": [],
+   "or_url": "https://openrouter.ai/liquid/lfm-3-1.7b"
+  },
+  {
+   "slug": "midm-k-3-0-pro",
+   "id": "kt/midm-k-3.0-pro",
+   "name": "Mi:dm K 3.0 Pro",
+   "provider": "kt",
+   "provider_ar": "كيه تي",
+   "provider_url": "https://www.kt.com",
+   "created": "2026-11-05",
+   "context": 261795,
+   "max_out": 235615,
+   "price_in": 0.2,
+   "price_out": 0.8,
+   "price_cache": 0.04,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": false,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/kt/midm-k-3.0-pro"
+  },
+  {
+   "slug": "ripple-65b",
+   "id": "ricursiveai/ripple-65b-preview",
+   "name": "Ripple 65B Preview",
+   "provider": "ricursiveai",
+   "provider_ar": "ريكيرسيف",
+   "provider_url": "https://ricursive.ai",
+   "created": "2026-11-04",
+   "context": 131072,
+   "max_out": 117964,
+   "price_in": 0.2,
+   "price_out": 0.6,
+   "price_cache": 0.02,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": false,
+   "structured": true,
+   "web_search": false,
+   "efforts": [],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/ricursiveai/ripple-65b-preview"
+  },
+  {
    "slug": "hy4",
    "id": "tencent/hy4",
    "name": "Hy4",
@@ -1654,6 +2371,83 @@
     }
    ],
    "or_url": "https://openrouter.ai/tencent/hy4"
+  },
+  {
+   "slug": "motif-3",
+   "id": "motif-technologies/motif-3",
+   "name": "Motif 3",
+   "provider": "motif-technologies",
+   "provider_ar": "موتيف تكنولوجيز",
+   "provider_url": "https://motiftechnologies.com",
+   "created": "2026-11-02",
+   "context": 262144,
+   "max_out": 235929,
+   "price_in": 0.3,
+   "price_out": 1.2,
+   "price_cache": 0.06,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {
+    "openness": 44
+   },
+   "arena": [],
+   "or_url": "https://openrouter.ai/motif-technologies/motif-3"
+  },
+  {
+   "slug": "particle-1",
+   "id": "particle-ai/particle-1",
+   "name": "Particle-1",
+   "provider": "particle-ai",
+   "provider_ar": "بارتكل إيه آي",
+   "provider_url": "https://particle.news",
+   "created": "2026-10-28",
+   "context": 1048576,
+   "max_out": 943718,
+   "price_in": 0.07,
+   "price_out": 0.5,
+   "price_cache": 0.03,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": false,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "max",
+    "xhigh",
+    "high",
+    "medium",
+    "low",
+    "minimal",
+    "none"
+   ],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/particle-ai/particle-1"
   },
   {
    "slug": "gpt-6-1-terra",
@@ -1867,6 +2661,195 @@
     }
    ],
    "or_url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+  },
+  {
+   "slug": "glimpse",
+   "id": "elorian/glimpse",
+   "name": "Glimpse",
+   "provider": "elorian",
+   "provider_ar": "إلوريان",
+   "provider_url": "https://elorian.com",
+   "created": "2026-10-17",
+   "context": 262144,
+   "max_out": 256000,
+   "price_in": 0.6,
+   "price_out": 3,
+   "price_cache": 0.06,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image",
+    "video"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": false,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/elorian/glimpse"
+  },
+  {
+   "slug": "beam-1-0-501b-a23b",
+   "id": "reflection/beam-1.0-501b-a23b",
+   "name": "Beam 1.0 501B A23B",
+   "provider": "reflection",
+   "provider_ar": "ريفلكشن",
+   "provider_url": "https://reflection.ai",
+   "created": "2026-10-16",
+   "context": 1048576,
+   "max_out": 131072,
+   "price_in": 0.125,
+   "price_out": 0.4,
+   "price_cache": 0.015,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "max",
+    "xhigh",
+    "high",
+    "medium",
+    "low"
+   ],
+   "reasoning_mandatory": true,
+   "knowledge_cutoff": "2026-06-30",
+   "aa": {
+    "intelligence": 15,
+    "engineering": 23,
+    "finance_and_accounting": 30,
+    "strategy_and_ops": 34,
+    "legal": 29,
+    "healthcare_and_medical": 29,
+    "economics": 29,
+    "cyber": 34,
+    "openness": 39
+   },
+   "arena": [
+    {
+     "arena": "agents",
+     "category": "mobileapps",
+     "elo": 1086,
+     "win_rate": 34.7,
+     "rank": 54
+    },
+    {
+     "arena": "agents",
+     "category": "pdf",
+     "elo": 1093,
+     "win_rate": 36.8,
+     "rank": 47
+    },
+    {
+     "arena": "agents",
+     "category": "spreadsheet",
+     "elo": 1038,
+     "win_rate": 30.8,
+     "rank": 36
+    },
+    {
+     "arena": "models",
+     "category": "3d",
+     "elo": 1098,
+     "win_rate": 32.7,
+     "rank": 91
+    },
+    {
+     "arena": "models",
+     "category": "codecategories",
+     "elo": 1268,
+     "win_rate": 42.1,
+     "rank": 68
+    },
+    {
+     "arena": "models",
+     "category": "dataviz",
+     "elo": 1243,
+     "win_rate": 51.4,
+     "rank": 40
+    },
+    {
+     "arena": "models",
+     "category": "gamedev",
+     "elo": 1149,
+     "win_rate": 37.6,
+     "rank": 74
+    },
+    {
+     "arena": "models",
+     "category": "svg",
+     "elo": 1197,
+     "win_rate": 37,
+     "rank": 55
+    },
+    {
+     "arena": "models",
+     "category": "uicomponent",
+     "elo": 1232,
+     "win_rate": 46.5,
+     "rank": 50
+    },
+    {
+     "arena": "models",
+     "category": "website",
+     "elo": 1284,
+     "win_rate": 45.5,
+     "rank": 59
+    }
+   ],
+   "or_url": "https://openrouter.ai/reflection/beam-1.0-501b-a23b"
+  },
+  {
+   "slug": "ternary-bonsai-2-9b",
+   "id": "prism-ml/ternary-bonsai-2-9b",
+   "name": "Ternary Bonsai 2 9B",
+   "provider": "prism-ml",
+   "provider_ar": "بريزم",
+   "provider_url": "https://prismml.com",
+   "created": "2026-10-16",
+   "context": 262144,
+   "max_out": 65536,
+   "price_in": 0.08,
+   "price_out": 0.13,
+   "price_cache": 0.04,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/prism-ml/ternary-bonsai-2-9b"
   },
   {
    "slug": "nemotron-3-5-super-vl",
@@ -2544,6 +3527,124 @@
    "or_url": "https://openrouter.ai/anthropic/claude-sonnet-5.5"
   },
   {
+   "slug": "perceptron-mk1-5",
+   "id": "perceptron/perceptron-mk1.5",
+   "name": "Perceptron Mk1.5",
+   "provider": "perceptron",
+   "provider_ar": "بيرسيترون",
+   "provider_url": "https://www.perceptron.inc",
+   "created": "2026-09-25",
+   "context": 36864,
+   "max_out": 8192,
+   "price_in": 0.15,
+   "price_out": 1.5,
+   "price_cache": null,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": false,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "high",
+    "medium",
+    "low",
+    "minimal",
+    "none"
+   ],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/perceptron/perceptron-mk1.5"
+  },
+  {
+   "slug": "ember-1",
+   "id": "fireworks/ember-1",
+   "name": "Ember-1",
+   "provider": "fireworks",
+   "provider_ar": "فايرووركس",
+   "provider_url": "https://fireworks.ai",
+   "created": "2026-09-24",
+   "context": 1048576,
+   "max_out": 943718,
+   "price_in": 3,
+   "price_out": 15,
+   "price_cache": 0.3,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": false,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "max",
+    "high",
+    "low",
+    "none"
+   ],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/fireworks/ember-1"
+  },
+  {
+   "slug": "aion-3-5-mini",
+   "id": "aion-labs/aion-3.5-mini",
+   "name": "Aion 3.5 Mini",
+   "provider": "aion-labs",
+   "provider_ar": "آيون لابس",
+   "provider_url": "https://aionlabs.ai",
+   "created": "2026-09-23",
+   "context": 262144,
+   "max_out": 32768,
+   "price_in": 0.7,
+   "price_out": 1.4,
+   "price_cache": 0.18,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": false,
+   "tools": true,
+   "structured": false,
+   "web_search": false,
+   "efforts": [
+    "max",
+    "high",
+    "low"
+   ],
+   "reasoning_mandatory": true,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/aion-labs/aion-3.5-mini"
+  },
+  {
    "slug": "command-a-plus",
    "id": "cohere/command-a-plus",
    "name": "Command A+",
@@ -3051,6 +4152,117 @@
     }
    ],
    "or_url": "https://openrouter.ai/x-ai/grok-4.7"
+  },
+  {
+   "slug": "schematron-v2-turbo",
+   "id": "inference-net/schematron-v2-turbo",
+   "name": "Schematron V2 Turbo",
+   "provider": "inference-net",
+   "provider_ar": "إنفيرنس نت",
+   "provider_url": "https://inference.net",
+   "created": "2026-09-12",
+   "context": 128000,
+   "max_out": 8192,
+   "price_in": 0.03,
+   "price_out": 0.15,
+   "price_cache": 0.03,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": false,
+   "structured": true,
+   "web_search": false,
+   "efforts": [],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/inference-net/schematron-v2-turbo"
+  },
+  {
+   "slug": "fugu-ultra-v2",
+   "id": "sakana/fugu-ultra-v2",
+   "name": "Fugu Ultra v2",
+   "provider": "sakana",
+   "provider_ar": "ساكانا إيه آي",
+   "provider_url": "https://sakana.ai",
+   "created": "2026-09-11",
+   "context": 1000000,
+   "max_out": 128000,
+   "price_in": 5,
+   "price_out": 30,
+   "price_cache": 0.5,
+   "tiered_from": 272000,
+   "tiered_in": 10,
+   "tiered_out": 45,
+   "in_mod": [
+    "text",
+    "image",
+    "file"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": false,
+   "tools": true,
+   "structured": true,
+   "web_search": true,
+   "efforts": [
+    "max",
+    "xhigh",
+    "high"
+   ],
+   "reasoning_mandatory": true,
+   "knowledge_cutoff": "2026-08-28",
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/sakana/fugu-ultra-v2"
+  },
+  {
+   "slug": "granite-4-2-8b",
+   "id": "ibm-granite/granite-4.2-8b",
+   "name": "Granite 4.2 8B",
+   "provider": "ibm-granite",
+   "provider_ar": "آي بي إم",
+   "provider_url": "https://www.ibm.com/granite",
+   "created": "2026-08-31",
+   "context": 131072,
+   "max_out": 117964,
+   "price_in": 0.06,
+   "price_out": 0.15,
+   "price_cache": 0.015,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": true,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "high",
+    "low",
+    "none"
+   ],
+   "reasoning_mandatory": false,
+   "knowledge_cutoff": null,
+   "aa": {
+    "openness": 72
+   },
+   "arena": [],
+   "or_url": "https://openrouter.ai/ibm-granite/granite-4.2-8b"
   },
   {
    "slug": "glm-5-3-flash",

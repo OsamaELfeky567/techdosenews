@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-19T18:57:13.997Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "gate: near-duplicate title of art-1797665071444-klannd"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T18:51:06.817Z",
     "status": "no_article_passed",
     "title": "",
@@ -677,15 +686,5 @@
       "feed coindesk: HTTP 429"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-17T20:43:28.468Z",
-    "status": "published",
-    "title": "سعر ومواصفات سامسونج جالاكسي A57 5G في مصر",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: fetch failed"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -302,7 +302,7 @@ const SYSTEM = `أنت محرر أخبار تقنية عربي محترف في �
 - في الأخبار التي فيها ثلاثة أرقام أو أكثر (جوائز، أسعار، إحصائيات): استخدم مصدرين مستقلين لو متاحين، واذكر اسم كل مصدر في الفقرة الأخيرة. لو مصدر واحد فقط متاح فاذكر أقل عدد ممكن من الأرقام، وفقط ما ورد حرفيا فيه.
 - اذكر اسم المصدر في الفقرة الأخيرة (مثال: بحسب تقرير لموقع X).
 - العنوان من 40 إلى 100 حرف، بدون علامات تعجب وبدون عبارات إثارة.
-- الجملتان الأولى إلزاميتان وبالشكل ده: الجملة الأولى = اسم الجهة أو المنتج + ما فعلته + الرقم أو السعر أو التاريخ الذي ذكره المصدر (مثال: «أعلنت سامسونج أن هاتف جالاكسي A37 سيصل مصر بسعر 15 ألف جنيه»). الجملة الثانية = التفصيل الذي يهم القارئ مباشرة. ممنوع أن تبدأ بـ«في عالم التقنية» أو «مع التطور المتسارع» أو «تشهد السوق» أو «أكدت الشركة» أو «يأتي هذا القرار» أو أي مقدمة عامة، وممنوع أن يظهر اسم الجهة أو الرقم أول مرة في الجملة الثالثة. لو المصدر لم يذكر رقما، اذكر اسم الجهة والمنتج والفعل صراحةً في الجملة الأولى.
+- الجملتان الأولى إلزاميتان وبحد أقصى 20 كلمة للجملة الأولى و40 كلمة للجملتين معاً، وممنوع أي شق تمهيدي قبل الواقعة، وبالشكل ده: الجملة الأولى = اسم الجهة أو المنتج + ما فعلته + الرقم أو السعر أو التاريخ الذي ذكره المصدر (مثال: «أعلنت سامسونج أن هاتف جالاكسي A37 سيصل مصر بسعر 15 ألف جنيه»). الجملة الثانية = التفصيل الذي يهم القارئ مباشرة. ممنوع أن تبدأ بـ«في عالم التقنية» أو «مع التطور المتسارع» أو «تشهد السوق» أو «أكدت الشركة» أو «يأتي هذا القرار» أو أي مقدمة عامة، وممنوع أن يظهر اسم الجهة أو الرقم أول مرة في الجملة الثالثة. لو المصدر لم يذكر رقما، اذكر اسم الجهة والمنتج والفعل صراحةً في الجملة الأولى.
 - بنية المقال إلزامية وعدد الأقسام جزء منها: ستة أقسام على الأقل، لكل قسم عنوان <h2> قصير وفقرتان على الأقل، وكل فقرة من 3 إلى 4 جمل، والهدف 130 كلمة للقسم (يعني 780 كلمة للمقال). ترتيب الأقسام: (1) ماذا حدث في فقرة افتتاحية واضحة، (2) لماذا يهم القارئ العربي (استنتاج مبني فقط على وقائع المصدر، بدون اختلاق تأثير على مصر أو الأسواق العربية)، (3) أبرز النقاط في قائمة <ul>، (4) التفاصيل التقنية أو الأرقام كما وردت في المصدر، (5) المقارنة بما سبقه أو بمنافسيه مما ذكره المصدر فقط، (6) ما لم يتأكد بعد والخطوة التالية. لو كان المصدر لا يحتمل أحد الأقسام فاكتبه عن تفصيل آخر من المصدر نفسه، ولا تحذف القسم ولا تقصّر المقال.
 - إن كان الخبر تسريبا أو إشاعة أو معلومات غير رسمية: ضع is_rumor=true، واستخدم صياغة مثل "بحسب تسريبات" و"غير مؤكد رسميا"، ولا تذكر أي مواصفة مسربة كحقيقة، وضع كلمة "تسريبات" أو "غير مؤكد" في العنوان.
 - لا تقدم رأيا ولا توقعات من عندك. إن لم يضف الخبر معلومة جديدة ذات قيمة للقارئ ضع is_duplicate=true.
@@ -792,41 +792,6 @@ function openingRepairNoAi(a) {
 
 // A long first sentence usually opens with a subordinate clause. The clause carries no fact, so it is
 // dropped instead of failing the article. The fact clause is never dropped.
-function trimOpeningClauses(body) {
-  const html = String(body || '');
-  const m = html.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
-  if (!m) return { body: html, changed: false, dropped: 0, words: 0 };
-  const strip = (t) => String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  const raw = strip(m[1]);
-  const sentences = raw.split(/(?<=[.!؟])\s+/).filter(Boolean);
-  if (!sentences.length) return { body: html, changed: false, dropped: 0, words: 0 };
-  let first = sentences[0];
-  let dropped = 0;
-  for (let i = 0; i < 3; i++) {
-    const parts = first.split(/\s*،\s*/);
-    if (parts.length < 2) break;
-    const head = parts[0].trim();
-    if (OPENING_FACT.test(head)) break;
-    if (head.split(' ').filter(Boolean).length < 3) break;
-    first = parts.slice(1).join('، ').trim();
-    dropped++;
-    if (first.split(' ').filter(Boolean).length <= 22) break;
-  }
-  for (let i = 0; i < 3; i++) {
-    const w = first.split(' ').filter(Boolean).length;
-    if (w <= 30) break;
-    const parts = first.split(/\s*،\s*/);
-    if (parts.length < 2) break;
-    const cut = parts.slice(0, -1).join('، ').trim();
-    if (!OPENING_FACT.test(cut)) break;
-    first = cut; dropped++;
-  }
-  const words = first.split(' ').filter(Boolean).length;
-  if (!dropped) return { body: html, changed: false, dropped: 0, words };
-  const rebuilt = [first, ...sentences.slice(1)].join(' ');
-  return { body: html.replace(m[0], '<p>' + rebuilt + '</p>'), changed: true, dropped, words };
-}
-
 function check(a, cats) {
   const reasons = []; let score = 100;
   const words = strip(a.body || '').split(/\s+/).filter(Boolean).length;
@@ -1426,7 +1391,6 @@ function entityHistoryProblem(c) {
     // Audit 18 Dec, item 3: the filler sections (spec lists, storage/RAM paragraphs, "hardware and software
     // integration") go before anything is measured, so the word floor is filled with real content.
     { const cl = stripFiller(a.body); if (cl.removedSections || cl.removedSentences) { log('  filler stripped:', cl.removedSections, 'section(s),', cl.removedSentences, 'sentence(s)'); a.body = cleanBody(cleanBody(sanitize(cl.html))); } }
-    { const tr = trimOpeningClauses(a.body); if (tr.changed) { a.body = cleanBody(cleanBody(sanitize(tr.body))); log('  opening trimmed: ' + tr.dropped + ' leading clause(s) removed, first sentence now ' + tr.words + ' words'); } }
     { let op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); const fixed = openingRepairNoAi(a); if (fixed) { a.body = cleanBody(cleanBody(sanitize(fixed))); op = openingProblem(a.body); } if (op) { a.weak_opening = op; log('  opening gate: still weak after the reorder (' + op + ') - publishes only if every other gate passes'); } else log('  opening gate pass after repair'); } else log('  opening gate pass'); }
     let q = check(a, cats);
     let rounds = 0;

@@ -70,7 +70,7 @@ else missing.push('finishReason on every answer');
 // 6) say when a draft got past the opening gate, so the day has a denominator and not only refusals
 const GATE_OLD = "    { const op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); reject(c, 'opening gate: ' + op); continue; } }";
 const GATE_NEW = "    { const op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); reject(c, 'opening gate: ' + op); continue; } log('  opening gate pass'); }";
-if (s.includes(GATE_NEW)) { /* already there */ }
+if (s.includes(GATE_NEW) || s.includes('opening gate pass after repair')) { /* already there */ }
 else if (s.includes(GATE_OLD)) { s = s.replace(GATE_OLD, GATE_NEW); applied.push('opening gate pass line'); }
 else missing.push('opening gate pass line');
 
@@ -83,6 +83,53 @@ const WORDS_NEW = "- طول المقال إلزامي: لا يقل أبداً ع
 if (s.includes(WORDS_NEW)) { /* already there */ }
 else if (s.includes(WORDS_OLD)) { s = s.replace(WORDS_OLD, WORDS_NEW); applied.push('writer aims at 800 words instead of 650'); }
 else missing.push('writer word target');
+
+
+// 9) the two-sentence repair (content-machine task agent, 19 Dec 2026)
+// The gate rejected 16 of 20 drafts in one afternoon for "the first two sentences run N words before the
+// answer" - a defect in two sentences, not in the article. Throwing the whole candidate away wastes a draft
+// that was otherwise publishable. The repair rewrites the first paragraph only, to the gate's shape, and then
+// the same gate re-reads it. Everything after the first paragraph is untouched.
+const REPAIR_FN = `// Section 9 (content-machine task agent, 19 Dec 2026): the opening gate rejected 16 of 20 drafts in one
+// afternoon for "the first two sentences run N words before the answer" - a defect in two sentences, not in
+// the article. The candidate is not thrown away: the first paragraph alone is rewritten to the gate's shape
+// and the same gate re-reads it. The rest of the body, its facts and its sources stay exactly as they were.
+async function openingRepair(c, a, errors) {
+  if (E.MOCK_AI === '1') return null;
+  const m = String(a.body || '').match(/<p[^>]*>([\\s\\S]*?)<\\/p>/i);
+  if (!m) return null;
+  const first = m[1].replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();
+  const user = 'عنوان الخبر: ' + a.title + '\\n' +
+    'الجملة الافتتاحية الحالية (مرفوضة لأنها لا تجيب السؤال في أول جملتين):\\n' + first + '\\n' +
+    'نص المصدر (استخدم أرقامه فقط ولا تخترع رقما):\\n' + String(c.fullText || '').slice(0, 3000) + '\\n' +
+    'اكتب من جديد فقرة أولى من جملتين فقط، بدون مقدمة عامة:\\n' +
+    'الجملة الأولى = الجهة أو المنتج + ما فعله + الرقم أو السعر أو التاريخ المذكور في المصدر.\\n' +
+    'الجملة الثانية = التفصيل الذي يهم القارئ مباشرة.\\n' +
+    'ممنوع: «في عالم التقنية»، «مع التطور»، «تشهد»، «أصبح»، «لا يخفى»، وأي رقم غير موجود في المصدر.\\n' +
+    'الرد JSON فقط بهذا الشكل: {"opening":"..."}';
+  const tries = [];
+  if (GEMINI_KEYS.length) for (const mm of GEMINI_MODELS) tries.push(['gemini:' + mm, () => callGemini(mm, SYSTEM, user)]);
+  if (GROQ_KEYS.length) tries.push(['groq:' + GROQ_MODEL, () => callGroq(SYSTEM, user)]);
+  for (const [name, fn] of tries) {
+    if (RETRY.cooling.has(name)) { log('  skip', name, '(failed earlier in this run)'); continue; }
+    try {
+      const out = parseJSON(await fn());
+      const opening = out && typeof out.opening === 'string' ? out.opening.replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim() : '';
+      if (opening) { log('  opening repaired via ' + name); return a.body.replace(m[0], '<p>' + opening + '</p>'); }
+    } catch (e) { errors.push('opening repair ' + name + ': ' + String(e.message).slice(0, 140)); await sleep(1200); }
+  }
+  return null;
+}
+
+`;
+const GATE_LINE = "    { const op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); reject(c, 'opening gate: ' + op); continue; } log('  opening gate pass'); }";
+const GATE_REPAIR = `    { let op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); const fixed = await openingRepair(c, a, res.errors); if (fixed) { a.body = cleanBody(cleanBody(sanitize(fixed))); op = openingProblem(a.body); } if (op) { reject(c, 'opening gate: ' + op); continue; } log('  opening gate pass after repair'); } else log('  opening gate pass'); }`;
+if (s.includes('async function openingRepair(')) { /* already there */ }
+else if (s.includes(GATE_LINE)) {
+  s = s.replace('function check(a, cats) {', REPAIR_FN + 'function check(a, cats) {');
+  s = s.replace(GATE_LINE, GATE_REPAIR);
+  applied.push('two-sentence opening repair');
+} else missing.push('two-sentence opening repair');
 
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }

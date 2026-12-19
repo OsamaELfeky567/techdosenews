@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-19",
  "generated_at": "2026-12-19T08:05:58.086Z",
- "count": 43,
+ "count": 36,
  "items": [
   {
    "key": "infinix|20 4g|64",
@@ -27,29 +27,14 @@
    "ram": null,
    "storage": 64,
    "high": 8325,
-   "low": 8325,
-   "avg": 8325,
+   "low": 8187,
+   "avg": 8256,
    "stores": 1,
-   "score": 0.98,
+   "score": 1.08,
    "cond": "new",
    "used_count": 0,
-   "used_low": null
-  },
-  {
-   "key": "oppo|4g|64",
-   "brand": "oppo",
-   "name_ar": "أوبو 4G",
-   "name_en": "OPPO 4G",
-   "ram": 4,
-   "storage": 64,
-   "high": 9890,
-   "low": 9890,
-   "avg": 9890,
-   "stores": 1,
-   "score": 0.9,
-   "cond": "new",
-   "used_count": 0,
-   "used_low": null
+   "used_low": null,
+   "offers": 2
   },
   {
    "key": "xiaomi|mi a7 pro 4g|128",
@@ -564,38 +549,6 @@
    "used_low": null
   },
   {
-   "key": "nokia|2720 flip 4g|",
-   "brand": "nokia",
-   "name_ar": "نوكيا 2720 Flip 4G",
-   "name_en": "Nokia 2720 Flip 4G",
-   "ram": 4,
-   "storage": null,
-   "high": 1549,
-   "low": 1549,
-   "avg": 1549,
-   "stores": 1,
-   "score": 0.18,
-   "cond": "new",
-   "used_count": 0,
-   "used_low": null
-  },
-  {
-   "key": "honor|choice|64",
-   "brand": "honor",
-   "name_ar": "هونر Choice",
-   "name_en": "HONOR Choice",
-   "ram": 4,
-   "storage": 64,
-   "high": 6799,
-   "low": 6799,
-   "avg": 6799,
-   "stores": 1,
-   "score": 0.16,
-   "cond": "new",
-   "used_count": 0,
-   "used_low": null
-  },
-  {
    "key": "honor|choice t10 4g|64",
    "brand": "honor",
    "name_ar": "هونر CHOICE T10 4G",
@@ -607,22 +560,6 @@
    "avg": 6999,
    "stores": 1,
    "score": 0.14,
-   "cond": "new",
-   "used_count": 0,
-   "used_low": null
-  },
-  {
-   "key": "xiaomi|mi a7 4g|64",
-   "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي A7 4G",
-   "name_en": "Xiaomi A7 4G",
-   "ram": 3,
-   "storage": 64,
-   "high": 8187,
-   "low": 8187,
-   "avg": 8187,
-   "stores": 1,
-   "score": 0.1,
    "cond": "new",
    "used_count": 0,
    "used_low": null

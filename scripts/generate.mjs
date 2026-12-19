@@ -80,12 +80,6 @@ function budgetState() {
   if (st.day !== day) return { day, calls: 0, deferred_runs: 0, runs: 0 };
   return { day, calls: +(st.calls || 0), deferred_runs: +(st.deferred_runs || 0), runs: +(st.runs || 0) };
 }
-function budgetAllowance() {
-  const t = budgetNow();
-  const h = t.getUTCHours() + t.getUTCMinutes() / 60;
-  const frac = Math.min(1, Math.max(0, (h - BUDGET_WINDOW[0]) / (BUDGET_WINDOW[1] - BUDGET_WINDOW[0])));
-  return Math.floor(AI_DAILY_BUDGET * frac);
-}
 
 // Tracked trending topics (owner request): always pass the tech filter, get a trend boost, and may publish beyond the base quota.
 const TRACKED_RX = /\bgta\s?(6|vi)\b|grand theft auto\s?(6|vi)\b|\brockstar games\b|جي ?تي ?اي? ?(6|٦)|جاتا ?(6|٦)|جراند ثيفت أوتو/i;
@@ -1027,19 +1021,6 @@ async function main() {
     log('RESULT', status, res.published?.title || '', res.errors.join(' | '));
   };
 
-  // Budget gate runs after finish() is defined (18 Dec 2026: the gate used to sit above the
-  // declaration and crashed with "Cannot access 'finish' before initialization", turning every
-  // deferral into a failed run).
-  const budget = budgetState();
-  const allowance = budgetAllowance();
-  if (!DRY_RUN && E.MOCK_AI !== '1' && budget.calls >= allowance) {
-    log('AI budget: ' + budget.calls + '/' + AI_DAILY_BUDGET + ' calls used today, ' + allowance + ' allowed by this hour - deferring this run to tomorrow');
-    budget.deferred_runs = +(budget.deferred_runs || 0) + 1;
-    budget.budget = AI_DAILY_BUDGET;
-    wj(AI_BUDGET_FILE, budget);
-    res.deferred = { reason: 'ai_budget', used: budget.calls, budget: AI_DAILY_BUDGET, allowance };
-    return finish('deferred_quota');
-  }
   const index = rj(INDEX, []);
   const today = now.toISOString().slice(0, 10);
   const todayCount = index.filter(a => (a.date || '').startsWith(today)).length;

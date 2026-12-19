@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-19T18:51:06.817Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "gate: near-duplicate title of art-1797665071444-klannd",
+      "candidate rejected: same event within 72h: ومواصفات"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T18:15:15.197Z",
     "status": "no_article_passed",
     "title": "",
@@ -675,15 +685,6 @@
     "errors": [
       "feed coindesk: HTTP 429",
       "feed techxar: fetch failed"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-17T19:57:10.329Z",
-    "status": "published",
-    "title": "سعر ومواصفات آبل آيفون 17 برو ماكس في مصر والسعودية",
-    "errors": [
-      "feed coindesk: HTTP 429"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

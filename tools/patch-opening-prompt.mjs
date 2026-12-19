@@ -257,6 +257,30 @@ if (s.includes('silentTooLong')) {
   else missing.push('remove the duplicate pacing exception');
 }
 
+
+// 16) check the editorial layer before spending a call on the source (owner via main, 19 Dec 2026)
+// A source with no site data behind it cannot carry an editorial layer, and the layer rule refuses the draft
+// after the whole generation has been paid for ("no editorial layer for The Verge" cost a full candidate).
+// groundFacts() is a local lookup with no AI call, so the check belongs at source selection: a source that
+// cannot carry a layer is not generated from at all. The pool is never emptied: if nothing qualifies, the run
+// keeps its candidates and says so in the log.
+const POOL_OLD = "  const MAX_TRY = +(E.MAX_TRY || Math.min(uniq.length, 8));";
+const POOL_NEW = `  // A source with no site data behind it cannot carry an editorial layer (owner via main, 19 Dec 2026). The
+  // check costs nothing here and saves the whole generation on a draft that would be refused at the end.
+  { const grounded = uniq.filter(c => { try { return groundFacts(c).length > 0; } catch { return false; } });
+    if (grounded.length) { log('  source gate: ' + grounded.length + ' of ' + uniq.length + ' candidates carry site data for the layer; ' + (uniq.length - grounded.length) + ' skipped before any AI call'); uniq.length = 0; uniq.push(...grounded); }
+    else log('  source gate: none of ' + uniq.length + ' candidates carries site data - the run keeps them and will refuse the layer'); }
+  const MAX_TRY = +(E.MAX_TRY || Math.min(uniq.length, 8));`;
+const PROMPT_OLD = "أعد JSON بهذه الحقول بالضبط:";
+const PROMPT_NEW = `- كل رقم في المقال لازم يكون مكتوبا حرفيا في المصدر أو في «بيانات موثقة» أعلاه. ممنوع أي تقدير أو حساب من عندك، وممنوع «حوالي» أو «أكثر من» لأي رقم غير مذكور، وممنوع رقم من معرفتك العامة.
+أعد JSON بهذه الحقول بالضبط:`;
+if (s.includes('source gate:')) { /* already there */ }
+else if (s.includes(POOL_OLD) && s.includes(PROMPT_OLD)) {
+  s = s.replace(POOL_OLD, POOL_NEW);
+  s = s.replace(PROMPT_OLD, PROMPT_NEW);
+  applied.push('source gate before generation + numbers only from the source');
+} else missing.push('source gate before generation');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

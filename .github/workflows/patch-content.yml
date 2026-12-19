@@ -1,0 +1,31 @@
+name: Patch the generator (content rules)
+
+# Manual only. Applies the content-rule edits to scripts/generate.mjs inside the runner, because the GitHub
+# web editor silently drops a paste into a file this size. Idempotent: a second run changes nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply the patch
+        run: node tools/patch-opening-prompt.mjs
+      - name: Check the result still parses
+        run: node --check scripts/generate.mjs
+      - name: Commit
+        run: |
+          git config user.name 'td-bot'
+          git config user.email 'td-bot@td-arabi.com'
+          git add scripts/generate.mjs
+          git diff --staged --quiet && echo "nothing to commit" && exit 0
+          git commit -q -m "content: opening rule in the prompt, finishReason logging, opening gate [bot]"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break || sleep 6; done

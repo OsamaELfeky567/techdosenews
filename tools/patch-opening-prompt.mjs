@@ -499,6 +499,30 @@ else if (s.includes(S25_SYS_OLD) && s.includes(S25_ASK_OLD) && s.includes(S25_FI
   applied.push('layer ask raised to 60+ words everywhere');
 } else missing.push('layer ask length');
 
+
+// 26) a title that repeats a published article is a selection problem, not a generation problem (main, 19 Dec 2026)
+// Runs from 18:26 to 21:02 lost 7 slots to "gate: near-duplicate title" after paying for a full draft. The same
+// comparison the gate makes is made here, before any AI call, so the slot goes to a candidate that can publish.
+const S26_ANCHOR = "  // 18 Dec 2026 (owner via main): spend the scarce provider quota on the candidates most likely to clear the";
+const S26_NEW = `  // 26) drop candidates that repeat a published title before any AI call (main, 19 Dec 2026)
+  {
+    const clashTitle = (c) => {
+      for (const x of index.slice(0, 120)) {
+        if (!x || !x.title) continue;
+        try {
+          if (c.qIntent ? (sameModelNumber(x.title, c.title) && jaccard(qTitleCore(x.title), qTitleCore(c.title)) > 0.4) : jaccard(x.title, c.title) > 0.4) return x.id;
+        } catch { }
+      }
+      return '';
+    };
+    const kept = []; const hits = [];
+    for (const c of uniq) { const hit = clashTitle(c); if (hit) hits.push(hit); else kept.push(c); }
+    if (hits.length) { uniq.length = 0; uniq.push(...kept); log('  title pre-filter: ' + hits.length + ' candidate(s) repeat a published title (' + [...new Set(hits)].slice(0, 3).join(', ') + ')'); }
+  }
+` + S26_ANCHOR;
+if (s.includes('title pre-filter:')) { /* already there */ }
+else if (s.includes(S26_ANCHOR)) { s = s.replace(S26_ANCHOR, S26_NEW); applied.push('candidates repeating a published title dropped before any AI call'); }
+else missing.push('title pre-filter');
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

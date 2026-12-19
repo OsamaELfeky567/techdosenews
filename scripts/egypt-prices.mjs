@@ -485,12 +485,34 @@ function tidyName(n) {
 }
 const modelKey = r => `${r.brand}|${modelSlug(r)}|${r.storage || ''}`;
 
+// 19 Dec 2026 (owner via main): a store title that lost its model number ("OPPO 4G") and a feature
+// phone ("Nokia 2720 Flip") both reached the best-seller table and then asked for a comparison page.
+// Neither is a smartphone model we want a page for, so they are dropped at the source of the table.
+function junkModelRow(r) {
+  const slug = modelSlug(r).replace(/\b(4g|5g|lte)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!/\d/.test(slug)) return true;                       // no model number left in the name ("OPPO 4G", "HONOR Choice")
+  if (!r.storage && Number(r.price || 0) < 2500) return true; // no capacity at a feature-phone price (Nokia 2720 Flip)
+  return false;
+}
 function buildBestSellers(items, rankLists) {
+  items = items.filter(r => !junkModelRow(r));
   const byModel = new Map();
   for (const r of items) {
     const mk = modelKey(r);
     if (!byModel.has(mk)) byModel.set(mk, []);
     byModel.get(mk).push(r);
+  }
+  // 19 Dec 2026 (owner via main): "Xiaomi A7" and "Xiaomi A7 4G" are one phone split into two rows.
+  // A row whose slug is another row's slug plus a bare network suffix folds into that row; two rows
+  // that differ in more than the suffix (Galaxy A17 4G vs A17 5G) are left alone.
+  for (const mk of [...byModel.keys()]) {
+    const [brand, slug, storage] = mk.split('|');
+    const base = String(slug || '').replace(/\s+(4g|5g)$/i, '').trim();
+    if (!base || base === slug) continue;
+    const target = `${brand}|${base}|${storage || ''}`;
+    if (target === mk || !byModel.has(target)) continue;
+    byModel.get(target).push(...byModel.get(mk));
+    byModel.delete(mk);
   }
   const byStoreKey = new Map(items.map(r => [r.key, r]));
   const score = new Map();

@@ -149,12 +149,16 @@ const TRY_NEW = `  const MAX_TRY = +(E.MAX_TRY || Math.min(uniq.length, 8));
   if (lateSpend) log('  quota guard: ' + spendNow + ' calls used before 20:00 - this run takes ' + TRY_LIMIT + ' candidate(s) instead of ' + MAX_TRY);`;
 const LOOP_OLD = "  for (const c of uniq.slice(0, MAX_TRY)) {";
 const LOOP_NEW = "  for (const c of uniq.slice(0, TRY_LIMIT)) {";
-if (s.includes('const TRY_LIMIT = lateSpend')) { /* already there */ }
-else if (s.includes(TRY_OLD) && s.includes(LOOP_OLD)) {
-  s = s.replace(TRY_OLD, TRY_NEW);
-  s = s.replace(LOOP_OLD, LOOP_NEW);
-  applied.push('quota guard on candidates per run');
-} else missing.push('quota guard on candidates per run');
+// 15) the candidate cap moves out too (owner via main, 19 Dec 2026): ai-budget.mjs already continues with one
+// candidate when the day is tight, so a second cap here would be a second rule for the same decision. What stays
+// in this file is the opening repair and the rule that a run never ends empty.
+const TRY_ADDED_RE = /  \/\/ Quota guard \(owner via main, 19 Dec 2026\)[\s\S]*?if \(lateSpend\) log\('  quota guard: '[\s\S]*?MAX_TRY\);\n/;
+if (s.includes('const TRY_LIMIT = lateSpend')) {
+  s = s.replace(TRY_ADDED_RE, '');
+  s = s.replace(LOOP_NEW, LOOP_OLD);
+  if (!s.includes('TRY_LIMIT')) applied.push('removed the duplicate candidate cap');
+  else missing.push('remove the duplicate candidate cap');
+}
 
 
 // 11) the opening repair becomes a code rule, not an AI call (owner via main, 19 Dec 2026)

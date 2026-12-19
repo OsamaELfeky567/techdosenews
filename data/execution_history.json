@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-19T13:15:13.832Z",
+    "status": "run_cap",
+    "title": "",
+    "errors": [
+      "thin after dropping unverified numbers (564w)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (549w)",
+      "thin after dropping unverified numbers (460w)",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T12:29:23.413Z",
     "status": "no_article_passed",
     "title": "",
@@ -695,18 +708,6 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
       "thin after dropping unverified numbers (465w)",
       "thin after dropping unverified numbers (286w)"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-17T10:15:09.490Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin after dropping unverified numbers (485w)",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (376w)"
     ],
     "provider": ""
   }

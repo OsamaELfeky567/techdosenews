@@ -1,0 +1,44 @@
+# فحص ملكية الملفات — المرحلة ٥ (إنفاذ الملكية).
+# ملف جديد. قراءة فقط: contents: read، ولا يكتب في الريبو ولا يبعت تنبيهًا.
+#
+# الوضع الحالي **تحذير فقط** (قرار المالك D-12، ١٨ ديسمبر ٢٠٢٦): الفحص لا يفشل التشغيل،
+# بل يطبع قائمة الملفات بلا مالك في ملخص التشغيل. بعد أسبوع (٢٦ ديسمبر ٢٠٢٦) يتحول إلى مانع
+# بتغيير `--warn` إلى `--strict` في سطر واحد، بعد ما تكون كل الملفات المتتبَّعة لها مالك.
+name: Ownership check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/ownership.yml'
+      - 'ops/ownership/**'
+      - '.github/workflows/ownership-check.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ownership-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - name: Checkout (full file list)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # --warn (الافتراضي): يطبع ويعرض في الملخص، ولا يفشل. لتحويله إلى مانع: --strict
+      - name: Ownership report (warn-only until 2026-12-26)
+        continue-on-error: true
+        run: node ops/ownership/check.mjs

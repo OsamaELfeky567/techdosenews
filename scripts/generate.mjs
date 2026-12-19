@@ -1356,7 +1356,7 @@ function entityHistoryProblem(c) {
     // Audit 18 Dec, item 3: the filler sections (spec lists, storage/RAM paragraphs, "hardware and software
     // integration") go before anything is measured, so the word floor is filled with real content.
     { const cl = stripFiller(a.body); if (cl.removedSections || cl.removedSentences) { log('  filler stripped:', cl.removedSections, 'section(s),', cl.removedSentences, 'sentence(s)'); a.body = cleanBody(cleanBody(sanitize(cl.html))); } }
-    { let op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); const fixed = openingRepairNoAi(a); if (fixed) { a.body = cleanBody(cleanBody(sanitize(fixed))); op = openingProblem(a.body); } if (op) { reject(c, 'opening gate: ' + op); continue; } log('  opening gate pass after repair'); } else log('  opening gate pass'); }
+    { let op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); const fixed = openingRepairNoAi(a); if (fixed) { a.body = cleanBody(cleanBody(sanitize(fixed))); op = openingProblem(a.body); } if (op) { a.weak_opening = op; log('  opening gate: still weak after the reorder (' + op + ') - publishes only if every other gate passes'); } else log('  opening gate pass after repair'); } else log('  opening gate pass'); }
     let q = check(a, cats);
     let rounds = 0;
     log('  quality', q.score, q.reasons.join(','), 'words', q.words);
@@ -1526,6 +1526,13 @@ function entityHistoryProblem(c) {
     // our own branded card is the article image when no licensed stock photo fits
     if (img.source === 'card') { entry.image = entry.techdose_link + 'og-v3.jpg'; entry.hero_card = true; }
     res.published = { trend_desk: TREND_DESK, id, title: entry.title, url: entry.techdose_link, telegram_summary: String(a.telegram_summary || entry.excerpt), image: entry.image };
+    // logged, never silent: a weak opening is a review item, and the record says which article and why
+    if (a.weak_opening) {
+      res.weak_opening = a.weak_opening;
+      entry.opening_weak = a.weak_opening;
+      log('  PUBLISHED WITH A WEAK OPENING: ' + a.weak_opening + ' - queued for review');
+      try { const wk = rj('data/health/weak-openings.json', []); wk.unshift({ at: now.toISOString(), id: entry.id, title: entry.title, problem: a.weak_opening, words: q.words }); wj('data/health/weak-openings.json', wk.slice(0, 200)); } catch (e) { log('  weak-opening log failed', e.message); }
+    }
     res.provider = a._provider || '';
     res.expansion_rounds = rounds;
     res.final_words = q.words;

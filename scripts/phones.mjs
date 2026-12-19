@@ -111,7 +111,30 @@ const bsItems = Array.isArray(BS.items) ? BS.items : [];
 const bsIndex = new Map(bsItems.map((r, i) => [r.key, { rank: i + 1, ...r }]));
 const VERDICTS = rj('data/phones/verdicts.json', {});
 const PRICES = rj('data/phones/prices.json', { as_of: today, models: {} });
-const bsFor = m => (m && m.bs_key && bsIndex.get(m.bs_key)) || null;
+// 19 Dec 2026: models.json and the daily best-seller scrape key the same phone differently
+// ("samsung|galaxy a07|128" against "samsung|galaxy a07 4g|128"), so 31 of 38 models missed the exact key and
+// their page said "no trusted price in Egypt" under a headline promising Egyptian prices. The exact key still
+// wins; when it misses, the English name decides (all its words must be in the row's name).
+const bsByTokens = m => {
+  if (!m || !m.name_en) return null;
+  const want = normName(m.name_en).split(' ').filter(w => w.length > 1);
+  if (want.length < 2) return null;
+  const exact = bsItems.find(r => normName(r.name_en) === normName(m.name_en));
+  if (exact) return exact;
+  // A row may carry extra words only when they are a connectivity marker ("4G", "5G"), never a model word:
+  // without this, "iPhone 17 Pro" took the "iPhone 17 Pro Max" price.
+  // Extra words are allowed only when they cannot change which phone it is: a connectivity marker or a
+  // brand prefix. "Pro", "Max", "Ultra" or a storage size are not in this list on purpose.
+  const VARIANT = new Set(['4g', '5g', 'lte', '4', '5', 'apple', 'samsung', 'honor', 'xiaomi', 'redmi', 'oppo', 'vivo', 'realme', 'infinix', 'tecno', 'google', 'oneplus', 'motorola', 'nokia', 'huawei', 'lenovo']);
+  const hit = bsItems.find(r => {
+    const have = normName(r.name_en).split(' ');
+    return want.every(w => have.includes(w)) && have.filter(w => !want.includes(w)).every(w => VARIANT.has(w));
+  });
+  // go back through the index so the row carries its rank: the badge reads it, and an unranked row would
+  // print "best seller number undefined"
+  return hit ? (bsIndex.get(hit.key) || hit) : null;
+};
+const bsFor = m => (m && m.bs_key && bsIndex.get(m.bs_key)) || bsByTokens(m);
 // Egypt price: our own store scrape when we have it, otherwise the best-seller row (high/low/average across stores)
 function egPrice(m, prices) {
   const own = (((prices || {}).models || {})[m.slug] || {}).EG;

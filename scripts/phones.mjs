@@ -86,6 +86,21 @@ function page({ title, desc, path, body }) {
   return h + `<main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto">${body}<div style="margin:26px 0;padding:18px;border-radius:12px;background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;text-align:center"><b style="font-size:1.1rem">📲 تابع أسعار الهواتف وأخبارها على تيليجرام</b><br><span style="font-size:.92rem;opacity:.92">أسعار محدثة وأحدث الإطلاقات في قناة واحدة.</span><br><a href="${(site.telegram_links && site.telegram_links.phones) || 'https://t.me/TDArabi_News'}" target="_blank" rel="noopener" style="display:inline-block;background:#fff;color:#1d4ed8;font-weight:800;padding:10px 26px;border-radius:8px;margin-top:8px">انضم للقناة مجانًا</a></div></div></div></main>\n` + footPart;
 }
 const CSS = `<style>.pt{width:100%;border-collapse:collapse;margin:14px 0;font-size:1rem}.pt th,.pt td{border:1px solid #cbd5e1;padding:10px;text-align:right;vertical-align:top}.pt th{background:#0b1530;color:#fff}.pt td:first-child{font-weight:700;background:rgba(14,165,233,.08);width:26%}.pn{font-size:.85rem;color:#64748b;margin:6px 0 18px}.pw{overflow-x:auto}</style>`;
+// 19 Dec 2026 (owner via main): a model page and a price article were answering the same query with the same
+// words. The page keeps the price-table framing and points at the article, so one query has one main answer
+// and the richer page is still the one people land on from here.
+const priceArticleFor = (() => {
+  let idx = [];
+  try { idx = JSON.parse(fs.readFileSync('data/articles/index.json', 'utf8')) || []; } catch { idx = []; }
+  const map = new Map();
+  for (const a of (Array.isArray(idx) ? idx : [])) {
+    const m0 = String(a.facts_source || '').match(/\/phones\/([a-z0-9-]+)\/$/i);
+    if (!m0 || !a.path) continue;
+    const prev = map.get(m0[1]);
+    if (!prev || String(a.date || '') > String(prev.date || '')) map.set(m0[1], { title: a.title, path: a.path, date: a.date });
+  }
+  return (slug) => map.get(slug) || null;
+})();
 const SPEC_ROWS = [['screen', 'الشاشة'], ['chip', 'المعالج'], ['ram', 'الرام'], ['storage', 'السعات'], ['camera', 'الكاميرا الخلفية'], ['front', 'الكاميرا الأمامية'], ['battery', 'البطارية'], ['charging', 'الشحن'], ['weight', 'الوزن'], ['thickness', 'السماكة'], ['water', 'مقاومة الماء'], ['os', 'النظام']];
 const priceCell = (p, cc) => !p ? '<span style="color:#64748b">لا توجد بيانات موثوقة حاليًا</span>' : (p.min === p.max ? `${AR(fmt(p.min))} ${CT[cc][1]}` : `يتراوح من ${AR(fmt(p.min))} إلى ${AR(fmt(p.max))} ${CT[cc][1]}${p.avg ? ` (المتوسط ${AR(fmt(p.avg))})` : ''}`);
 const ARD = d => { const [y, m, dd] = d.split('-').map(Number); return AR(dd) + ' ' + ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][m - 1] + ' ' + AR(y); };
@@ -131,7 +146,8 @@ function phonePage(m, prices, related) {
   const n = m.name_ar;
   const ranges = ['SA', 'EG', 'AE'].filter(c => all[c]).map(c => `${CT[c][0]}: ${priceCell(all[c], c).replace(/<[^>]+>/g, '')}`).join('، ');
   const body = `${CSS}<nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/phones/">هواتف ذكية</a> › ${esc(n)}</nav>
-<h1>سعر ومواصفات ${esc(n)} في السعودية ومصر والإمارات</h1>
+<h1>أسعار ${esc(n)} في مصر والسعودية — محدثة يوميًا</h1>
+${related.priceArticle ? `<p class="td-phone-more" style="margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#eff6ff;border-right:4px solid #2563eb"><a href="${esc(related.priceArticle.path)}" style="font-weight:800;text-decoration:none">التفاصيل والتحليل الكامل عن ${esc(n)}</a> — السعر والمواصفات والتعليق التحريري.</p>` : ''}
 ${bsBadge(m)}
 <p>${esc(n)} (${esc(m.name_en)}) من ${esc(m.brand)}${m.launch ? `، أُطلق في ${esc(m.launch)}` : ''}. ${ranges ? `أسعاره الحالية: ${esc(ranges)}.` : ''}</p>
 <h2>السعر في السعودية ومصر والإمارات</h2>${priceTable(all)}${NOTE(prices.as_of)}
@@ -139,7 +155,7 @@ ${bsBadge(m)}
 <p class="pn">المصدر: <a href="${esc(m.specs_source)}" rel="nofollow noopener" target="_blank">${esc(m.specs_source_name)}</a>، تمت المراجعة ${ARD(m.specs_checked)}.</p>
 ${related.cmp.length ? `<h2>مقارنات</h2><ul>${related.cmp.map(c => `<li><a href="${c.path}">${esc(c.title)}</a></li>`).join('')}</ul>` : ''}
 ${related.news.length ? `<h2>آخر الأخبار</h2><ul>${related.news.map(a => `<li><a href="${esc(a.url)}">${esc(a.title)}</a></li>`).join('')}</ul>` : ''}`;
-  return page({ title: `سعر ومواصفات ${n} في مصر والسعودية والإمارات | TD بالعربي`, desc: `سعر ${n} في مصر والسعودية والإمارات بتاريخ ${ARD(prices.as_of)} مع المواصفات الكاملة من الشركة المصنعة.`, path: `/phones/${m.slug}/`, body });
+  return page({ title: `أسعار ${n} في مصر والسعودية — محدثة يوميًا | TD بالعربي`, desc: `أسعار ${n} في مصر والسعودية بتاريخ ${ARD(prices.as_of)}، محدثة يوميًا من رصد أسعارنا، مع المواصفات الرسمية من الشركة المصنعة.`, path: `/phones/${m.slug}/`, body });
 }
 
 function verdict(a, b) {
@@ -264,7 +280,7 @@ function build() {
     const cm = cmps.filter(c => c.path.includes(m.slug)).map(c => ({ path: c.path, title: c.title }));
     const news = arts.filter(a => m.keywords.some(k => (a.title || '').toLowerCase().includes(k.toLowerCase()))).slice(0, 5).map(a => ({ title: a.title, url: a.path }));
     fs.mkdirSync(`phones/${m.slug}`, { recursive: true });
-    fs.writeFileSync(`phones/${m.slug}/index.html`, phonePage(m, prices, { cmp: cm, news }));
+    fs.writeFileSync(`phones/${m.slug}/index.html`, phonePage(m, prices, { cmp: cm, news, priceArticle: priceArticleFor(m.slug) }));
     urls.push(`/phones/${m.slug}/`);
   }
   for (const c of cmps) { fs.mkdirSync(c.path.slice(1), { recursive: true }); fs.writeFileSync(c.path.slice(1) + 'index.html', c.html); urls.push(c.path); }

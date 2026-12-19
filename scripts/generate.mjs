@@ -1238,19 +1238,25 @@ function entityHistoryProblem(c) {
         log('  multi-source:', extra.map(x => x.sourceName).join(' + '), 'total chars', c.fullText.length);
       }
     }
+    const errsBefore = res.errors.length;
     let a = await generate(c, recentTitles.slice(0, 25), cats, res.errors);
     // A 429 or a "high demand" answer is temporary: move to the next candidate instead of ending the run.
     // The run only ends as ai_failed when every provider failed for several candidates in a row.
     if (!a) {
       if (E.MOCK_AI) continue;
       providerFails = (providerFails || 0) + 1;
+      // Judge this candidate by the errors IT produced. The old check looked at the tail of every error in
+      // the run, so one rejection note ("same event within 72h") sitting next to six 429s turned a spent
+      // quota into ai_failed and a red run (19 Dec 2026).
+      const mine = res.errors.slice(errsBefore).map(String);
+      const quotaThis = mine.length > 0 && mine.every(e => /429|quota|exceed|rate limit|503|high demand/i.test(e));
+      if (quotaThis) quotaFails = (quotaFails || 0) + 1;
       res.provider_failures = providerFails;
       log('  providers failed for this candidate (' + providerFails + '/' + MAX_PROVIDER_FAILS + ')');
       if (providerFails >= MAX_PROVIDER_FAILS) {
         // A run that dies because every provider is out of quota is waiting, not broken (owner via main,
         // 18 Dec 2026): record it as deferred so the day is never reported as an outage.
-        const recent = res.errors.slice(-MAX_PROVIDER_FAILS * 4);
-        const quotaOnly = recent.length > 0 && recent.every(e => /429|quota|exceed|503|high demand/i.test(String(e)));
+        const quotaOnly = (quotaFails || 0) >= providerFails;
         log('  providers refused ' + providerFails + ' candidates in a row - ending the run (' + (quotaOnly ? 'quota, deferred' : 'ai_failed') + ')');
         return finish(quotaOnly ? 'deferred_quota' : 'ai_failed');
       }

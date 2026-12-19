@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-19T14:43:12.223Z",
+    "status": "run_cap",
+    "title": "",
+    "errors": [
+      "feed decrypt: This operation was aborted",
+      "thin after dropping unverified numbers (488w)",
+      "layer rejected: missing",
+      "no editorial layer for The Verge - not publishing without one",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T13:15:13.832Z",
     "status": "run_cap",
     "title": "",
@@ -698,17 +711,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-17T10:57:10.314Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (465w)",
-      "thin after dropping unverified numbers (286w)"
-    ],
-    "provider": ""
   }
 ]

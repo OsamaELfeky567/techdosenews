@@ -1356,7 +1356,7 @@
    }
   },
   "2026-12-19": {
-   "runs": 12,
+   "runs": 13,
    "rejected": [
     {
      "at": "2026-12-19T07:07:38.271Z",
@@ -1521,17 +1521,34 @@
     {
      "at": "2026-12-19T13:17:16.692Z",
      "reason": "no editorial layer"
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "reason": "thin after unverified numbers dropped (488w)"
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "reason": "no editorial layer"
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "reason": "structure 3 empty <li>; 1 empty <p>"
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "reason": "thin after unverified numbers dropped (477w)"
     }
    ],
    "counts": {
     "thin body Nw": 2,
     "opening gate: the first two sentences run N words before the answer": 16,
-    "thin after unverified numbers dropped": 11,
-    "no editorial layer": 4,
+    "thin after unverified numbers dropped": 13,
+    "no editorial layer": 5,
     "opening gate: the first two sentences carry no fact": 4,
     "body too short": 1,
     "thin before expansion": 2,
-    "structure N empty <p>": 1
+    "structure N empty <p>": 1,
+    "structure N empty <li>; N empty <p>": 1
    },
    "ai_failures": {
     "gemini:gemini-3.5-flash-lite :: 429": 6,
@@ -1539,7 +1556,7 @@
     "gemini:gemini-3.6-flash :: 429": 7,
     "groq:openai/gpt-oss-120b :: 429": 5,
     "groq:openai/gpt-oss-120b :: other (groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_re)": 1,
-    "gemini:gemini-3.5-flash-lite :: 503": 6,
+    "gemini:gemini-3.5-flash-lite :: 503": 7,
     "gemini:gemini-3.6-flash :: other (fetch failed)": 1,
     "gemini:gemini-3.5-flash-lite :: other (Expected double-quoted property name in JSON at position 2034)": 1,
     "gemini:gemini-3.5-flash-lite :: other (Expected double-quoted property name in JSON at position 2278)": 1
@@ -1549,7 +1566,7 @@
     "ai_failed": 2,
     "published": 3,
     "no_article_passed": 3,
-    "run_cap": 4
+    "run_cap": 5
    },
    "runs_list": [
     {
@@ -1683,16 +1700,28 @@
       "passed": 0,
       "rejected": 4
      }
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "tried": 4,
+     "rejected": 4,
+     "status": "run_cap",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 2,
+      "rejected": 4
+     }
     }
    ],
    "opening_gate": {
-    "passed": 20,
-    "rejected": 24,
+    "passed": 22,
+    "rejected": 28,
     "reasons": {
-     "the first two sentences run N words before the answer": 20,
-     "the first two sentences carry no fact (no number, company or product)": 4
+     "the first two sentences run N words before the answer": 22,
+     "the first two sentences carry no fact (no number, company or product)": 4,
+     "still weak after the reorder (the first two sentences run N words befo": 2
     },
-    "share_passed": 45.5
+    "share_passed": 44
    },
    "drafts": [
     {
@@ -2684,21 +2713,189 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 2586
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2896
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2118
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 49
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1211
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 3947
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3411
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 62
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1234
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 62
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1821
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2476
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2482
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 49
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1357
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5060
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1776
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2046
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.6-flash",
+     "finish": "STOP",
+     "chars": 1047
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 4086
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2441
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2101
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 6103
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3193
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2256
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1272
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 5082
+    },
+    {
+     "at": "2026-12-19T14:46:37.840Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2077
     }
    ],
    "quality_rejection": {
-    "tried": 62,
-    "rejected": 41,
-    "share": 66.1
+    "tried": 66,
+    "rejected": 45,
+    "share": 68.2
    },
    "last": {
-    "at": "2026-12-19T13:17:16.692Z",
+    "at": "2026-12-19T14:46:37.840Z",
     "status": "run_cap",
-    "candidates": 200,
+    "candidates": 193,
     "tried": 4,
     "rejected": 4
    }
   }
  },
- "updated": "2026-12-19T13:17:16.692Z"
+ "updated": "2026-12-19T14:46:37.840Z"
 }

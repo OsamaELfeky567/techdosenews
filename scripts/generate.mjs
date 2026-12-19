@@ -1031,12 +1031,7 @@ async function main() {
   // deferral into a failed run).
   const budget = budgetState();
   const allowance = budgetAllowance();
-  // three silent hours lift the pacing gate (the hard budget still binds)
-  const lastPubAt = (rj(INDEX, []) || []).map(a => a.date).filter(Boolean).sort().pop() || '';
-  const silentHours = lastPubAt ? (Date.now() - Date.parse(lastPubAt)) / 3600000 : 99;
-  const silentTooLong = silentHours >= 3 && budget.calls < AI_DAILY_BUDGET;
-  if (silentTooLong && budget.calls >= allowance) log('  pacing: ' + Math.round(silentHours) + 'h since the last publish - this run proceeds even though the allowance is ' + allowance);
-  if (!DRY_RUN && E.MOCK_AI !== '1' && budget.calls >= allowance && !silentTooLong) {
+  if (!DRY_RUN && E.MOCK_AI !== '1' && budget.calls >= allowance) {
     log('AI budget: ' + budget.calls + '/' + AI_DAILY_BUDGET + ' calls used today, ' + allowance + ' allowed by this hour - deferring this run to tomorrow');
     budget.deferred_runs = +(budget.deferred_runs || 0) + 1;
     budget.budget = AI_DAILY_BUDGET;

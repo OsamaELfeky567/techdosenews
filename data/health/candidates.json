@@ -1356,7 +1356,7 @@
    }
   },
   "2026-12-19": {
-   "runs": 3,
+   "runs": 4,
    "rejected": [
     {
      "at": "2026-12-19T07:07:38.271Z",
@@ -1365,24 +1365,34 @@
     {
      "at": "2026-12-19T07:24:31.868Z",
      "reason": "opening gate: the first two sentences run 57 words before the answer"
+    },
+    {
+     "at": "2026-12-19T07:36:27.436Z",
+     "reason": "thin after unverified numbers dropped (290w)"
+    },
+    {
+     "at": "2026-12-19T07:36:27.436Z",
+     "reason": "thin body 291w"
     }
    ],
    "counts": {
-    "thin body Nw": 1,
-    "opening gate: the first two sentences run N words before the answer": 1
+    "thin body Nw": 2,
+    "opening gate: the first two sentences run N words before the answer": 1,
+    "thin after unverified numbers dropped": 1
    },
    "ai_failures": {
-    "gemini:gemini-3.5-flash-lite :: 429": 5,
-    "gemini:gemini-3.1-flash-lite :: 429": 6,
-    "gemini:gemini-3.6-flash :: 429": 6,
-    "groq:openai/gpt-oss-120b :: 429": 4,
+    "gemini:gemini-3.5-flash-lite :: 429": 6,
+    "gemini:gemini-3.1-flash-lite :: 429": 7,
+    "gemini:gemini-3.6-flash :: 429": 7,
+    "groq:openai/gpt-oss-120b :: 429": 5,
     "groq:openai/gpt-oss-120b :: other (groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_re)": 1,
-    "gemini:gemini-3.5-flash-lite :: 503": 1
+    "gemini:gemini-3.5-flash-lite :: 503": 2
    },
    "question_only": [],
    "statuses": {
     "ai_failed": 2,
-    "published": 1
+    "published": 1,
+    "no_article_passed": 1
    },
    "runs_list": [
     {
@@ -1417,15 +1427,26 @@
       "passed": 1,
       "rejected": 1
      }
+    },
+    {
+     "at": "2026-12-19T07:36:27.436Z",
+     "tried": 8,
+     "rejected": 2,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 2,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 2,
+    "passed": 4,
     "rejected": 1,
     "reasons": {
      "the first two sentences run N words before the answer": 1
     },
-    "share_passed": 66.7
+    "share_passed": 80
    },
    "drafts": [
     {
@@ -1451,21 +1472,51 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 1714
+    },
+    {
+     "at": "2026-12-19T07:36:27.436Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3143
+    },
+    {
+     "at": "2026-12-19T07:36:27.436Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1828
+    },
+    {
+     "at": "2026-12-19T07:36:27.436Z",
+     "model": "gemini-3.6-flash",
+     "finish": "STOP",
+     "chars": 1107
+    },
+    {
+     "at": "2026-12-19T07:36:27.436Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 3273
+    },
+    {
+     "at": "2026-12-19T07:36:27.436Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 49
     }
    ],
    "quality_rejection": {
-    "tried": 15,
-    "rejected": 2,
-    "share": 13.3
+    "tried": 23,
+    "rejected": 4,
+    "share": 17.4
    },
    "last": {
-    "at": "2026-12-19T07:24:31.868Z",
-    "status": "published",
-    "candidates": 246,
-    "tried": 2,
-    "rejected": 1
+    "at": "2026-12-19T07:36:27.436Z",
+    "status": "no_article_passed",
+    "candidates": 241,
+    "tried": 8,
+    "rejected": 2
    }
   }
  },
- "updated": "2026-12-19T07:24:31.868Z"
+ "updated": "2026-12-19T07:36:27.436Z"
 }

@@ -325,6 +325,45 @@ else if (s.includes(STRUCT_OLD) && s.includes(LEN_OLD)) {
   applied.push('six-section structure that implies the word floor');
 } else missing.push('six-section structure');
 
+
+// 20) an allow-list of numbers before generation, and a proofread that survives a 503 (owner via main, 19 Dec 2026)
+// The number check removed 224 words from a 785-word draft because the model invented figures it could not know
+// were forbidden. The source already contains every number the article may use, so the prompt now carries them
+// as an explicit list: anything not on it is out. And a transient 503 on the proofread step used to end the run,
+// so the same call is retried twice before it is treated as a failure.
+const ALLOWED_FN = `// Every number that appears in the source, as the only numbers the article may use (owner via main, 19 Dec 2026).
+function allowedNumbers(c) {
+  const text = [c.title, c.fullText, (c.extra || []).map(x => x.text || x.title).join(' ')].filter(Boolean).join(' ');
+  const out = [];
+  for (const m of String(text).match(/[0-9]+(?:[.,][0-9]+)?/g) || []) {
+    const v = m.replace(/,/g, '');
+    if (!out.includes(v)) out.push(v);
+    if (out.length >= 40) break;
+  }
+  return out;
+}
+
+`;
+const PROMPT_ANCHOR2 = "أعد JSON بهذه الحقول بالضبط:";
+const PROMPT_WITH_ALLOWED = "${(() => { const nums = allowedNumbers(c); return nums.length ? '- الأرقام المسموحة في هذا المقال هي دي فقط: ' + nums.join('، ') + '. أي رقم غير موجود في القائمة ممنوع تماما، حتى لو كنت متأكدا منه.\\n' : ''; })()}أعد JSON بهذه الحقول بالضبط:";
+const PROOF_OLD = "    try { const out = parseJSON(await fn()); if (out && typeof out.body === 'string' && out.body.length > 100) { log('  proofread via', name); return out.body; } }\n    catch (e) { errors.push('proofread ' + name + ': ' + String(e.message).slice(0, 160)); await sleep(1500); }";
+const PROOF_NEW = `    for (let attempt = 1; attempt <= 3; attempt++) {
+      try { const out = parseJSON(await fn()); if (out && typeof out.body === 'string' && out.body.length > 100) { log('  proofread via', name); return out.body; } break; }
+      catch (e) {
+        const msg = String(e.message).slice(0, 160);
+        // a 503 is the provider being busy, not the article being wrong: wait and try the same call again
+        if (e.status === 503 && attempt < 3) { log('  proofread ' + name + ' 503 - retry ' + attempt + '/2'); await sleep(4000 * attempt); continue; }
+        errors.push('proofread ' + name + ': ' + msg); await sleep(1500); break;
+      }
+    }`;
+if (s.includes('function allowedNumbers(c)')) { /* already there */ }
+else if (s.includes(PROMPT_ANCHOR2) && s.includes(PROOF_OLD)) {
+  s = s.replace('function userPrompt(c, recentTitles, cats) {', ALLOWED_FN + 'function userPrompt(c, recentTitles, cats) {');
+  s = s.replace(PROMPT_ANCHOR2, PROMPT_WITH_ALLOWED);
+  s = s.replace(PROOF_OLD, PROOF_NEW);
+  applied.push('number allow-list in the prompt + proofread retries');
+} else missing.push('number allow-list');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

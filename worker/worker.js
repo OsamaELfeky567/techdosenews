@@ -746,19 +746,39 @@ async function handleIgInsights(env, url, req) {
   if (acct.error) return json({ ok: false, error: "account read failed", detail: String(acct.error.message || "").slice(0, 200), code: acct.error.code ?? null }, 502);
   const media = await (await fetch(`${igG}${U}/media?fields=id,timestamp,caption,media_type,media_product_type,permalink&limit=${limit}&access_token=${T}`)).json().catch(() => ({}));
   if (!Array.isArray(media.data)) return json({ ok: false, error: "media read failed", detail: String(media.error?.message || "").slice(0, 200), code: media.error?.code ?? null }, 502);
+  // `views` only exists from v22 on, and which metrics a media item answers depends on its product type,
+  // so one probe on the newest item picks the version and metric set that work, and every other item
+  // reuses that answer instead of burning a dozen calls each.
+  const INS_VERSIONS = ["v23.0", "v22.0", "v21.0"];
   const METRIC_SETS = [
     "reach,views,total_interactions,likes,comments,saves,shares",
     "reach,plays,total_interactions,likes,comments,saves,shares",
     "reach,impressions,total_interactions",
     "reach",
   ];
-  const one = async (m) => {
-    const out = { id: m.id, timestamp: m.timestamp, media_type: m.media_type, media_product_type: m.media_product_type || null, permalink: m.permalink || null, caption: String(m.caption || "").slice(0, 90), reach: null, views: null, interactions: null, metrics: {}, metric_set: null, error: null };
-    let lastErr = null;
+  const insightQuery = async (v, set, id) =>
+    fetch(`https://graph.facebook.com/${v}/${id}/insights?metric=${set}&access_token=${T}`).then((x) => x.json()).catch(() => null);
+  let chosen = null, probeErr = null;
+  if (media.data.length) {
     for (const set of METRIC_SETS) {
-      const r = await fetch(`${igG}${m.id}/insights?metric=${set}&access_token=${T}`).then((x) => x.json()).catch(() => null);
+      for (const v of INS_VERSIONS) {
+        const r = await insightQuery(v, set, media.data[0].id);
+        if (r && Array.isArray(r.data)) { chosen = { v, set }; break; }
+        probeErr = (r && r.error && r.error.message) || "no data";
+      }
+      if (chosen) break;
+    }
+  }
+  const one = async (m) => {
+    const out = { id: m.id, timestamp: m.timestamp, media_type: m.media_type, media_product_type: m.media_product_type || null, permalink: m.permalink || null, caption: String(m.caption || "").slice(0, 90), reach: null, views: null, interactions: null, metrics: {}, metric_set: null, api_version: null, error: null };
+    const sets = chosen ? [[chosen.v, chosen.set]] : [];
+    // a story or a carousel can refuse a metric that a reel answers, so the chosen set falls back to plain reach
+    for (const v of INS_VERSIONS) sets.push([v, "reach"]);
+    let lastErr = null;
+    for (const [v, set] of sets) {
+      const r = await insightQuery(v, set, m.id);
       if (r && Array.isArray(r.data)) {
-        out.metric_set = set;
+        out.metric_set = set; out.api_version = v;
         for (const d of r.data) {
           const raw = (d.values && d.values[0] && d.values[0].value !== undefined) ? d.values[0].value
             : (d.total_value && d.total_value.value !== undefined ? d.total_value.value : null);
@@ -792,6 +812,7 @@ async function handleIgInsights(env, url, req) {
     // every item came back empty: almost always the token lacks instagram_manage_insights
     out.ok = false;
     out.error = "insights unavailable on this token";
+    out.detail = String(probeErr || "").slice(0, 200);
     out.hint = "needs the instagram_manage_insights permission on a token that belongs to a user with a role on the IG account";
   }
   return jsonCors(req, out);

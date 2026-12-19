@@ -1354,7 +1354,62 @@
     "rejected": 278,
     "share": 71.5
    }
+  },
+  "2026-12-19": {
+   "runs": 1,
+   "rejected": [
+    {
+     "at": "2026-12-19T07:07:38.271Z",
+     "reason": "thin body 307w"
+    }
+   ],
+   "counts": {
+    "thin body Nw": 1
+   },
+   "ai_failures": {
+    "gemini:gemini-3.5-flash-lite :: 429": 3,
+    "gemini:gemini-3.1-flash-lite :: 429": 3,
+    "gemini:gemini-3.6-flash :: 429": 3,
+    "groq:openai/gpt-oss-120b :: 429": 1,
+    "groq:openai/gpt-oss-120b :: other (groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_re)": 1
+   },
+   "question_only": [],
+   "statuses": {
+    "ai_failed": 1
+   },
+   "runs_list": [
+    {
+     "at": "2026-12-19T07:07:38.271Z",
+     "tried": 7,
+     "rejected": 1,
+     "status": "ai_failed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
+    }
+   ],
+   "opening_gate": {
+    "passed": 1,
+    "rejected": 0,
+    "reasons": {},
+    "share_passed": 100
+   },
+   "drafts": [],
+   "quality_rejection": {
+    "tried": 7,
+    "rejected": 1,
+    "share": 14.3
+   },
+   "last": {
+    "at": "2026-12-19T07:07:38.271Z",
+    "status": "ai_failed",
+    "candidates": 245,
+    "tried": 7,
+    "rejected": 1
+   }
   }
  },
- "updated": "2026-12-18T17:42:51.500Z"
+ "updated": "2026-12-19T07:07:38.271Z"
 }

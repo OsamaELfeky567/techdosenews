@@ -1,5 +1,29 @@
 [
   {
+    "at": "2026-12-19T07:02:43.021Z",
+    "slot_utc": "00:17Z",
+    "status": "ai_failed",
+    "candidates": 245,
+    "tried": 7,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات إنفينكس سمارت 20 4G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "thin body 307w"
+      }
+    ],
+    "errors": [
+      "feed techxar: HTTP 403",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more informat",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
+      "thin body 307w < 650",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For mor"
+    ]
+  },
+  {
     "at": "2026-12-18T17:29:10.970Z",
     "slot_utc": "00:17Z",
     "status": "ai_failed",

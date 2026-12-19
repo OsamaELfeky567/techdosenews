@@ -1,5 +1,23 @@
 [
   {
+    "at": "2026-12-19T15:44:09.864Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 14,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "مايكروسوفت تقدّم موعدها للتشفير المقاوم للحوسبة الكمية إلى نهاية 2027",
+        "source": "عرب هاردوير",
+        "reason": "structure 3 empty <li>"
+      }
+    ],
+    "errors": [
+      "feed decrypt: This operation was aborted",
+      "structure: 3 empty <li>"
+    ]
+  },
+  {
     "at": "2026-12-19T15:39:12.685Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

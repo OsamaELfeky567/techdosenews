@@ -1942,21 +1942,54 @@ async function publishReel(env, id) {
 // ---- Facebook Reels + page numbers for the Facebook platform team (owner via main, 19 Dec 2026) ----
 // The page token in the old vault entry is dead (OAuth 190/460); the worker holds the working one, so
 // these two endpoints are the supported route: post a reel by date, read the page's numbers.
+//   GET  /fbreel?                      -> status: is a reel posted today, and the last record
 //   POST /fbreel?date=YYYY-MM-DD&caption=<urlencoded>[&dry=1]   body: raw mp4
+//   POST /fbreel  {"job_id":"<reel job id>"}                    -> publish a reel already stored by /reel/upload
+//   POST /fbreel  {"video_url":"https://...","caption":"..."}   -> publish from a URL instead of raw bytes
 //   GET  /fbstats?days=7
+// 20 Dec 2026: the Facebook agent read a 404 on /fbreel and reported the endpoint did not exist - GET was
+// never routed, so a plain status check looked like a missing endpoint. GET answers that, and a stored reel
+// job or a video URL can be published without shipping the bytes through the request body.
+async function handleFbReelStatus(env) {
+  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
+  const today = cairoNow().date;
+  const todayRec = await env.SUBS.get("fbreel:" + today);
+  const last = JSON.parse((await env.SUBS.get("fbreel-last")) || "null");
+  return json({ ok: true, endpoint: "POST /fbreel", today, posted_today: !!todayRec, today_record: todayRec ? JSON.parse(todayRec) : null, last });
+}
 async function handleFbReel(env, req, url) {
   if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
   const now = cairoNow();
-  const date = String(url.searchParams.get("date") || now.date);
-  const caption = String(url.searchParams.get("caption") || "").slice(0, 2000);
-  const dry = url.searchParams.get("dry") === "1";
+  const isJson = (req.headers.get("content-type") || "").toLowerCase().includes("application/json");
+  const body = isJson ? await req.json().catch(() => ({})) : {};
+  const date = String(body.date || url.searchParams.get("date") || now.date);
+  const caption = String(body.caption || url.searchParams.get("caption") || "").slice(0, 2000);
+  const dry = String(body.dry || url.searchParams.get("dry") || "") === "1";
+  const jobId = String(body.job_id || url.searchParams.get("job_id") || "");
   if (date !== now.date) return json({ ok: false, error: "date is not today (Cairo)", today: now.date }, 400);
+  // a reel already uploaded to /reel/upload: publish those exact bytes, caption from the stored job
+  if (jobId) {
+    const r = await publishReel(env, jobId);
+    if (r.ok) {
+      const rec = { date, post_id: r.video_id, video_id: r.video_id, job_id: jobId, at: new Date().toISOString() };
+      await env.SUBS.put("fbreel:" + date, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 30 });
+      await env.SUBS.put("fbreel-last", JSON.stringify(rec));
+    }
+    return json(r, r.ok ? 200 : 502);
+  }
   if (!caption) return json({ ok: false, error: "no caption" }, 422);
   const key = "fbreel:" + date;
   const prev = await env.SUBS.get(key);
   if (prev) { const p = JSON.parse(prev); return json({ ok: true, skipped: "already posted", post_id: p.post_id, video_id: p.video_id }); }
-  const buf = await req.arrayBuffer().catch(() => null);
-  if (!buf || buf.byteLength < 20000) return json({ ok: false, error: "empty or too small body", bytes: buf ? buf.byteLength : 0 }, 400);
+  let buf = null;
+  if (body.video_url) {
+    const vr = await fetch(String(body.video_url)).catch(() => null);
+    if (!vr || !vr.ok) return json({ ok: false, error: "video_url fetch failed", status: vr ? vr.status : null }, 502);
+    buf = await vr.arrayBuffer().catch(() => null);
+  } else if (!isJson) {
+    buf = await req.arrayBuffer().catch(() => null);
+  }
+  if (!buf || buf.byteLength < 20000) return json({ ok: false, error: "empty or too small body", bytes: buf ? buf.byteLength : 0, hint: "send raw mp4 bytes, or JSON {job_id} or {video_url, caption}" }, 400);
   const st = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "start", access_token: env.FB_PAGE_TOKEN });
   if (!st.video_id) return json({ ok: false, error: "start", detail: String(st.error?.message || "").slice(0, 160) }, 502);
   const up = await (await fetch(`https://rupload.facebook.com/video-upload/v21.0/${st.video_id}`, {
@@ -2427,6 +2460,7 @@ export default {
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
     if (req.method === "POST" && url.pathname === "/fbcarousel") return handleFbCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/fbreel") return handleFbReel(env, req, url);
+    if (req.method === "GET" && url.pathname === "/fbreel") return handleFbReelStatus(env);
     if (req.method === "GET" && url.pathname === "/fbstats") return handleFbStats(env, url, req);
     if (req.method === "POST" && url.pathname === "/xpost") return handleXPost(env, req);
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);

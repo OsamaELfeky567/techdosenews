@@ -481,6 +481,24 @@ else if (s.includes(S24_NONUM_OLD) && s.includes(S24_RETRY_OLD)) {
   applied.push('layer keeps its number + longer layer retry');
 } else missing.push('layer number rule');
 
+
+// 25) the layer that rides along with an expansion call came back at 35-40 words against a 45-word floor
+// (owner via main, 19 Dec 2026). Runs 50507642269 and 50507760119 both died on "no editorial layer" for this,
+// after the body had already been recovered. The ask is raised everywhere the layer is requested.
+const S25_SYS_OLD = "- أضف حقل analysis: طبقة تحريرية أصلية من 3 إلى 5 جمل (من 45 إلى 110 كلمة)";
+const S25_SYS_NEW = "- أضف حقل analysis: طبقة تحريرية أصلية من 4 إلى 6 جمل (من 60 إلى 110 كلمات، ولا تقل عن 60)";
+const S25_ASK_OLD = "- analysis: طبقة تحريرية من 3 إلى 5 جمل (45 إلى 110 كلمة)";
+const S25_ASK_NEW = "- analysis: طبقة تحريرية من 4 إلى 6 جمل (60 إلى 110 كلمات، ولا تقل عن 60)";
+const S25_FIN_OLD = "1) analysis: طبقة تحريرية من 3 إلى 5 جمل (45 إلى 110 كلمة)";
+const S25_FIN_NEW = "1) analysis: طبقة تحريرية من 4 إلى 6 جمل (60 إلى 110 كلمات، ولا تقل عن 60)";
+if (s.includes(S25_ASK_NEW)) { /* already there */ }
+else if (s.includes(S25_SYS_OLD) && s.includes(S25_ASK_OLD) && s.includes(S25_FIN_OLD)) {
+  s = s.split(S25_SYS_OLD).join(S25_SYS_NEW);
+  s = s.split(S25_ASK_OLD).join(S25_ASK_NEW);
+  s = s.split(S25_FIN_OLD).join(S25_FIN_NEW);
+  applied.push('layer ask raised to 60+ words everywhere');
+} else missing.push('layer ask length');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

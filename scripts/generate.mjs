@@ -413,6 +413,7 @@ ${recentTitles.map(t => '- ' + t).join('\n')}
 
 
 ${groundingBlock(c)}
+- كل رقم في المقال لازم يكون مكتوبا حرفيا في المصدر أو في «بيانات موثقة» أعلاه. ممنوع أي تقدير أو حساب من عندك، وممنوع «حوالي» أو «أكثر من» لأي رقم غير مذكور، وممنوع رقم من معرفتك العامة.
 أعد JSON بهذه الحقول بالضبط:
 {"is_duplicate":false,"title":"","excerpt":"جملتان","body":"<p>..</p>","category":"واحد من: ${cats.join(', ')}","tags":["3 إلى 6 كلمات"],"seo_title":"","meta_description":"140 إلى 160 حرف","seo_slug":"english-lowercase-slug","focus_keyword":"","primary_company":"","telegram_summary":"سطران بدون وسوم","image_query":"English search words for a stock photo","image_fit":"generic","analysis":"الطبقة التحريرية: معلومة مضافة بمصدرها ثم رأي الموقع","analysis_facts":[{"name":"اسم المصدر","url":"https://...","value":"الرقم حرفيا","as_of":"YYYY-MM-DD"}],"hasEgyptImpact":false,"is_rumor":false,"social_title":"","saves":""}`;
 }
@@ -1216,6 +1217,11 @@ async function main() {
   // 19 Dec 2026: a run used to walk every candidate until the 22-minute budget ran out. One run spent 31
   // drafts + 9 expansions + 10 proofreads and published nothing, and the project's free requests were gone by
   // 07:00. Eight candidates is enough for one article; the dispatcher brings another run in under an hour.
+  // A source with no site data behind it cannot carry an editorial layer (owner via main, 19 Dec 2026). The
+  // check costs nothing here and saves the whole generation on a draft that would be refused at the end.
+  { const grounded = uniq.filter(c => { try { return groundFacts(c).length > 0; } catch { return false; } });
+    if (grounded.length) { log('  source gate: ' + grounded.length + ' of ' + uniq.length + ' candidates carry site data for the layer; ' + (uniq.length - grounded.length) + ' skipped before any AI call'); uniq.length = 0; uniq.push(...grounded); }
+    else log('  source gate: none of ' + uniq.length + ' candidates carries site data - the run keeps them and will refuse the layer'); }
   const MAX_TRY = +(E.MAX_TRY || Math.min(uniq.length, 8));
   // 17 Dec 2026: three runs in a row died on the first 429 (Groq rate limit + Gemini "high demand") and
   // nothing published for six hours. A provider failure now costs one candidate, not the run.

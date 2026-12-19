@@ -191,7 +191,12 @@ jobs:
           git add data/social data/health data images/hero news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
           [ -d stories ] && git add stories || true
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "auto: publish article [bot]"
+          # 19 Dec 2026 (owner via main): four commits all named "auto: publish article" with no new article
+          # in them made every index check ambiguous. Name the article when there is one, say rebuild when not.
+          NEWID=$(node -e "try{const r=JSON.parse(require('fs').readFileSync('.run/result.json','utf8'));(r.published&&r.published.id)?process.stdout.write(String(r.published.id)):'';}catch(e){}")
+          if [ -n "$NEWID" ]; then MSG="auto: publish article $NEWID [bot]"; else MSG="auto: rebuild (no new article) [bot]"; fi
+          echo "commit message: $MSG"
+          git commit -m "$MSG"
           # Two publishing runs can push at once. On a conflict, union-merge the
           # JSON data, rebuild the derived pages, and retry the push.
           for i in 1 2 3; do

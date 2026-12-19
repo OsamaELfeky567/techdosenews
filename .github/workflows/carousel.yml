@@ -1,5 +1,7 @@
 name: Instagram daily carousel
 
+# YouTube deliberately receives only narrated evening and weekly briefs from news-video.yml.
+# This workflow keeps the carousel as images on its other platforms, not a YouTube video.
 # Started by the td-bot Cloudflare worker cron (20:30 Cairo). Renders slides, publishes them to the site,
 # then asks the worker to post the carousel to Instagram and the evening digest to Telegram.
 on:
@@ -126,28 +128,3 @@ jobs:
           fi
           echo "::error::carousel failed: $(jq -r '.error // "no detail"' /tmp/ig.out 2>/dev/null || echo 'no JSON reply')"
           exit 1
-
-      # 16 Dec 2026: the private-then-publish pair never worked on this token (videos.update answers
-      # 403 insufficient scopes) and continue-on-error hid it, so every carousel stayed Private while the
-      # job went green. Upload public at creation, right after the Instagram post, and read the status back.
-      - name: YouTube slideshow (public, right after the Instagram post)
-        if: steps.render.outputs.ok == 'true'
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: |
-          D=${{ steps.render.outputs.date }}
-          node scripts/carousel-to-youtube.mjs --dir "carousel/$D" --out /tmp/td --thumb | tee /tmp/td.json
-          F=$(jq -r '.file // empty' /tmp/td.json)
-          if [ -z "$F" ] || [ ! -f "$F" ]; then echo "::error::slideshow not built - nothing to upload"; exit 1; fi
-          node scripts/yt-upload.mjs --file "$F" --meta "${F%.mp4}.json" --key "$D-carousel" --privacy public | tee /tmp/yt.out
-          V=$(jq -r '.video_id // empty' /tmp/yt.out)
-          if [ -z "$V" ]; then echo "::error::YouTube upload returned no video_id"; exit 1; fi
-          node scripts/yt-upload.mjs --verify "$V" --key "$D-carousel" | tee /tmp/yt-ver.out
-          grep -q '"verified":true' /tmp/yt-ver.out || { echo "::error::YouTube did not confirm the slideshow is public"; exit 1; }
-          git config user.name 'github-actions[bot]'
-          git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/youtube-posted.json
-          git diff --cached --quiet || git commit -q -m "yt: $D carousel [bot]"
-          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break || sleep 6; done

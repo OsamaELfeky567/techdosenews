@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // YouTube upload for the TD-Arabi sync pipeline.
-// Same file, same caption as the Facebook/Instagram post; only title, description and tags are
-// platform-specific (they come from the carousel meta.json / reel meta.json, never new wording).
+// The workflow permits only narrated daily and weekly briefs. Every file upload passes the
+// fail-closed audio, mean-level, and audio/video-duration gate before any YouTube API write.
+// YouTube title, description and tags are generated from the verified nightly-brief metadata.
 //
 // Two-phase on purpose, so the public minute matches the Facebook + Instagram post:
-//   1) node yt-upload.mjs --file out.mp4 --meta out.json --key 2026-12-15-carousel --privacy private
+//   1) node yt-upload.mjs --file out.mp4 --meta out.json --key 2026-12-15-evening --privacy private
 //      -> uploads, sets the thumbnail, prints {"video_id": "...", "state": "private"}
 //   2) node yt-upload.mjs --publish <video_id>            (run right after the FB/IG post returns ok)
 //   2b) node yt-upload.mjs --verify <video_id>            read-only: exit non-zero unless YouTube says public
@@ -19,6 +20,7 @@
 // Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN  (OAuth for Osama's Google account)
 import fs from 'node:fs';
 import path from 'node:path';
+import { inspectVideoAudio, serializeMediaReport } from './lib/video-audio-gate.mjs';
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > -1 ? process.argv[i + 1] : d; };
 const flag = n => process.argv.includes('--' + n);
@@ -72,6 +74,20 @@ const writeLedger = l => { fs.mkdirSync(path.dirname(LEDGER), { recursive: true 
 const clip = (s, n) => { s = String(s || '').trim(); return s.length <= n ? s : s.slice(0, n - 1).trimEnd() + '…'; };
 
 async function main() {
+  if (!PUBLISH && !VERIFY) {
+    if (!FILE || !fs.existsSync(FILE)) die('need --file (mp4)');
+    if (!KEY) die('need --key (e.g. 2026-12-15-evening)');
+    const existing = readLedger();
+    if (existing[KEY]?.video_id) {
+      console.log(JSON.stringify({ skipped: 'already uploaded', key: KEY, video_id: existing[KEY].video_id }));
+      return;
+    }
+    const mediaReport = inspectVideoAudio(FILE);
+    console.error('[video-audio-gate] ' + JSON.stringify(serializeMediaReport(mediaReport)));
+    if (!mediaReport.passed) die(`media quality gate failed: ${mediaReport.failures.join(', ')}`);
+    if (!/(?:^|[-])(?:evening|weekly)$/.test(KEY)) die('YouTube uploads are limited to narrated evening and weekly briefs');
+  }
+
   const token = await accessToken();
   const auth = { authorization: 'Bearer ' + token };
   const channel = await assertChannel(auth);
@@ -117,11 +133,7 @@ async function main() {
     return;
   }
 
-  if (!FILE || !fs.existsSync(FILE)) die('need --file (mp4)');
-  if (!KEY) die('need --key (e.g. 2026-12-15-carousel)');
   const ledger = readLedger();
-  if (ledger[KEY]?.video_id) { console.log(JSON.stringify({ skipped: 'already uploaded', key: KEY, video_id: ledger[KEY].video_id })); return; }
-
   const meta = META && fs.existsSync(META) ? JSON.parse(fs.readFileSync(META, 'utf8')) : {};
   const title = clip(meta.title || path.basename(FILE, '.mp4'), 100);
   const description = clip(meta.description || '', 5000);

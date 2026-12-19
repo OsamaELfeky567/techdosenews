@@ -50,6 +50,9 @@ jobs:
             echo "ffmpeg missing - installing"
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           fi
+      - name: Test fail-closed audio gate
+        run: node --test test/video-audio-gate.test.mjs
+
       - name: Fetch licensed track (music Reel only)
         if: inputs.kind == 'midday'
         run: |
@@ -97,21 +100,27 @@ jobs:
           F=/tmp/vid/$D/$KIND/news.mp4
           if [ ! -f "$F" ]; then echo "no reel for this slot"; exit 0; fi
           python3 /tmp/ffs/scripts/loudness.py "$F" -I -14 --sample-rate 48000 -o "$F.ln.mp4" \
-            || { echo "::warning::loudness step failed, uploading the original"; rm -f "$F.ln.mp4"; exit 0; }
+            || { echo "::error::loudness normalization failed; refusing to upload this video"; rm -f "$F.ln.mp4"; exit 1; }
           mv "$F.ln.mp4" "$F"
           echo "normalised: $(ffprobe -v error -show_entries stream=sample_rate -of csv=p=0 "$F" | head -1) Hz"
 
-      - name: Platform check (report only, never blocks the slot)
+      - name: Required audio gate before publishing
+        id: audio_gate
         if: env.skip != 'thin'
-        continue-on-error: true
         run: |
           F=/tmp/vid/$D/$KIND/news.mp4
           if [ ! -f "$F" ]; then exit 0; fi
-          python3 /tmp/ffs/scripts/check.py "$F" --platform reels \
-            || echo "::warning::reels delivery check reported a failure (see the log above)"
+          node scripts/check-video-audio.mjs --file "$F"
+
+      - name: Platform check (blocks publishing on failure)
+        if: env.skip != 'thin'
+        run: |
+          F=/tmp/vid/$D/$KIND/news.mp4
+          if [ ! -f "$F" ]; then exit 0; fi
+          python3 /tmp/ffs/scripts/check.py "$F" --platform reels
 
       - name: Update the /videos library
-        if: always()
+        if: always() && steps.audio_gate.outcome == 'success'
         run: |
           if [ ! -f /tmp/vid/$D/$KIND/meta.json ]; then echo 'no meta, skipping library'; exit 0; fi
           node scripts/videos-library.mjs --meta /tmp/vid/$D/$KIND/meta.json
@@ -143,8 +152,8 @@ jobs:
       # 16 Dec 2026: the token uploads fine but videos.update answers 403 insufficient scopes, so the
       # private-then-publish pair left the video Private. Upload public here, after the FB/IG post, and
       # read the status back; no continue-on-error, so a real failure fails the run.
-      - name: YouTube upload (public, right after the Facebook/Instagram post)
-        if: env.skip != 'thin'
+      - name: YouTube upload (public, daily and weekly narrated briefs only)
+        if: env.skip != 'thin' && (inputs.kind == 'evening' || inputs.kind == 'weekly')
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -181,8 +190,8 @@ jobs:
 
       # A reel that was rendered but never reached YouTube public is a real failure. A slot with no mp4
       # (a tease that only produced a still) is not: on 16 Dec 2026 this step failed a tease run for that.
-      - name: Fail when a rendered reel never reached YouTube
-        if: env.skip != 'thin'
+      - name: Fail when a rendered daily or weekly brief never reached YouTube
+        if: env.skip != 'thin' && (inputs.kind == 'evening' || inputs.kind == 'weekly')
         run: |
           V=/tmp/vid/$D/$KIND
           if [ ! -f "$V/news.mp4" ]; then echo "no reel for $KIND - nothing expected on YouTube"; exit 0; fi

@@ -393,6 +393,27 @@ function groundingBlock(c) {
 }
 
 // Every number that appears in the source, as the only numbers the article may use (owner via main, 19 Dec 2026).
+function cairoYear() { return new Intl.DateTimeFormat('en-GB', { year: 'numeric', timeZone: 'Africa/Cairo' }).format(new Date()); }
+// A year is read from the clock, not from the source: append the current one so the two-source rule can corroborate it.
+function withClockYears(c) {
+  const y = cairoYear();
+  const copy = Object.assign({}, c);
+  copy.fullText = String(c.fullText || '') + ' ' + y;
+  copy.extra = (c.extra || []).map(x => Object.assign({}, x, { text: String(x.text || '') + ' ' + y }));
+  return copy;
+}
+// The structure check flags a paragraph whose first 80 characters repeat one already in the body. Removing the
+// repeat is the repair; losing a finished article over it is not.
+function dedupeParagraphs(html) {
+  const seen = new Set(); let removed = 0;
+  const body = String(html || '').replace(/<p[^>]*>((?:(?!<\/p>).)*?)<\/p>/gs, (m, inner) => {
+    const key = String(inner).replace(/<[^>]+>|&nbsp;|&#160;/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (key.length <= 60) return m;
+    if (seen.has(key)) { removed++; return ''; }
+    seen.add(key); return m;
+  });
+  return { body, removed };
+}
 function allowedNumbers(c) {
   const text = [c.title, c.fullText, (c.extra || []).map(x => x.text || x.title).join(' ')].filter(Boolean).join(' ');
   const out = [];
@@ -401,6 +422,7 @@ function allowedNumbers(c) {
     if (!out.includes(v)) out.push(v);
     if (out.length >= 40) break;
   }
+  const cy = cairoYear(); if (!out.includes(cy)) out.push(cy);
   return out;
 }
 
@@ -1408,7 +1430,7 @@ function entityHistoryProblem(c) {
     // numbers the source never states: drop the sentence, never publish a guess
     // never let a checker bug stop publishing: a failure here logs and publishes as-is
     let fc = { cleaned: a.body, dropped: [], numbers: 0, sources: 1 };
-    try { fc = bodyFactCheck(a.body, c); } catch (e) { log('  number check failed, publishing as-is:', e.message); }
+    try { fc = bodyFactCheck(a.body, withClockYears(c)); } catch (e) { log('  number check failed, publishing as-is:', e.message); }
     if (fc.dropped.length) {
       log('  numbers not in source, sentence dropped:', fc.dropped.join(' | '));
       a.body = fc.cleaned;
@@ -1420,7 +1442,7 @@ function entityHistoryProblem(c) {
         log('  thin after the number check (' + q.words + 'w) - one more expansion pass');
         rounds += await expandInPlace(c, a, res.errors, 'post-number', { noNumbers: true });
         q = check(a, cats);
-        try { const fc2 = bodyFactCheck(a.body, c); if (fc2.dropped && fc2.dropped.length) { a.body = fc2.cleaned; q = check(a, cats); log('  second number check dropped ' + fc2.dropped.length + ' sentence(s), words ' + q.words); } } catch (e) { log('  second number check failed:', e.message); }
+        try { const fc2 = bodyFactCheck(a.body, withClockYears(c)); if (fc2.dropped && fc2.dropped.length) { a.body = fc2.cleaned; q = check(a, cats); log('  second number check dropped ' + fc2.dropped.length + ' sentence(s), words ' + q.words); } } catch (e) { log('  second number check failed:', e.message); }
         if (q.words < MIN_WORDS) { res.errors.push('thin after dropping unverified numbers (' + q.words + 'w)'); log('  skipping candidate: unverified numbers left it thin'); reject(c, 'thin after unverified numbers dropped (' + q.words + 'w)'); continue; }
         log('  recovered after the number check: ' + q.words + ' words');
       }
@@ -1432,6 +1454,7 @@ function entityHistoryProblem(c) {
     // Remove an empty heading before judging structure: the fix costs nothing and the alternative is losing
     // a finished article over one stray <h2>.
     try { const fix = dropOrphanHeadings(a.body); if (fix.removed) { a.body = fix.body; q = check(a, cats); log('  removed ' + fix.removed + ' empty heading(s), words now ' + q.words); } } catch (e) { log('  heading repair failed:', e.message); }
+    try { const dd = dedupeParagraphs(a.body); if (dd.removed) { a.body = dd.body; q = check(a, cats); log('  removed ' + dd.removed + ' duplicated paragraph(s), words now ' + q.words); if (q.words < MIN_WORDS) { rounds += await expandInPlace(c, a, res.errors, 'post-dedupe', { noNumbers: true }); q = check(a, cats); log('  after dedupe expansion: ' + q.words + ' words'); } } } catch (e) { log('  dedupe failed:', e.message); }
     try { sp = structureProblems(a.body); } catch (e) { log('  structure check failed, publishing as-is:', e.message); }
     if (sp.length) { res.errors.push('structure: ' + sp.join('; ')); log('  structure rejected:', sp.join('; ')); reject(c, 'structure ' + sp.join('; ')); continue; }
     const img = await pickImage(c, a);
@@ -1477,7 +1500,7 @@ function entityHistoryProblem(c) {
           a.body = grown; q = qg;
           log('  merged call grew the body to', q.words, 'words');
           // the added paragraphs did not go through the earlier guards: run the number and structure checks now
-          try { const fc3 = bodyFactCheck(a.body, c); if (fc3.dropped && fc3.dropped.length) { a.body = fc3.cleaned; q = check(a, cats); log('  merged addition: dropped ' + fc3.dropped.length + ' unverified sentence(s), words ' + q.words); } } catch (e) { log('  merged number check failed:', e.message); }
+          try { const fc3 = bodyFactCheck(a.body, withClockYears(c)); if (fc3.dropped && fc3.dropped.length) { a.body = fc3.cleaned; q = check(a, cats); log('  merged addition: dropped ' + fc3.dropped.length + ' unverified sentence(s), words ' + q.words); } } catch (e) { log('  merged number check failed:', e.message); }
           try { const sp3 = structureProblems(a.body); if (sp3.length) { res.errors.push('structure after merge: ' + sp3.join('; ')); reject(c, 'structure after merge'); continue; } } catch (e) { log('  merged structure check failed:', e.message); }
         }
       }

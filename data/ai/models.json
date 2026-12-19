@@ -1,11 +1,51 @@
 {
  "as_of": "2026-12-19",
- "fetched_at": "2026-12-19T00:52:36.659Z",
+ "fetched_at": "2026-12-19T09:36:47.846Z",
  "source": {
   "models": "https://openrouter.ai/api/v1/models",
   "benchmarks": "Artificial Analysis (as published in the model data)"
  },
  "models": [
+  {
+   "slug": "muse-glimmer-1-5",
+   "id": "meta/muse-glimmer-1.5",
+   "name": "Muse Glimmer 1.5",
+   "provider": "meta",
+   "provider_ar": "ميتا",
+   "provider_url": "https://ai.meta.com",
+   "created": "2026-12-18",
+   "context": 1048576,
+   "max_out": 943718,
+   "price_in": 0.3,
+   "price_out": 1.2,
+   "price_cache": 0.04,
+   "tiered_from": null,
+   "tiered_in": null,
+   "tiered_out": null,
+   "in_mod": [
+    "text",
+    "image",
+    "video"
+   ],
+   "out_mod": [
+    "text"
+   ],
+   "open_weight": true,
+   "tools": false,
+   "structured": true,
+   "web_search": false,
+   "efforts": [
+    "xhigh",
+    "high",
+    "medium",
+    "low"
+   ],
+   "reasoning_mandatory": true,
+   "knowledge_cutoff": "2026-02-28",
+   "aa": {},
+   "arena": [],
+   "or_url": "https://openrouter.ai/meta/muse-glimmer-1.5"
+  },
   {
    "slug": "gemini-helium",
    "id": "google/gemini-helium",
@@ -176,13 +216,13 @@
    "provider_url": "https://www.deepseek.com",
    "created": "2026-12-14",
    "context": 1048576,
-   "max_out": 943718,
-   "price_in": 0.034,
+   "max_out": 393216,
+   "price_in": 0.15,
    "price_out": 0.6,
-   "price_cache": 0.0165,
+   "price_cache": 0.003,
    "tiered_from": null,
-   "tiered_in": null,
-   "tiered_out": null,
+   "tiered_in": 0.15,
+   "tiered_out": 0.6,
    "in_mod": [
     "text",
     "image"
@@ -1666,10 +1706,10 @@
    "provider_url": "https://www.moonshot.ai",
    "created": "2026-10-23",
    "context": 1048576,
-   "max_out": 943718,
-   "price_in": 1.35,
-   "price_out": 6.75,
-   "price_cache": 0.135,
+   "max_out": 693000,
+   "price_in": 0.207,
+   "price_out": 8.1,
+   "price_cache": 0.155,
    "tiered_from": null,
    "tiered_in": null,
    "tiered_out": null,

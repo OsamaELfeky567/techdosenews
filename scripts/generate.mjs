@@ -429,11 +429,8 @@ let lastAiCall = 0;
 async function paceAi() { const gap = Date.now() - lastAiCall; if (gap < AI_MIN_GAP_MS) await sleep(AI_MIN_GAP_MS - gap); lastAiCall = Date.now(); }
 const AI_CALLS = { n: 0 };
 const AI_OK = { n: 0 };
-async function callGemini(model, sys, user) {
-  AI_CALLS.n++;
-  await paceAi();
-  return RETRY.run('gemini:' + model, async (attempt) => {
-    const key = GEMINI_KEYS[Math.min(attempt, GEMINI_KEYS.length - 1)];
+// One request to one key. Kept separate from callGemini so a model can walk every key it has.
+async function geminiOnce(model, key, sys, user) {
     const r = await fetch(`${GEMINI_BASE}/models/${model}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
@@ -452,9 +449,31 @@ async function callGemini(model, sys, user) {
     if (fin === 'MAX_TOKENS') { const e = new Error('gemini ' + model + ' cut at maxOutputTokens (finishReason=MAX_TOKENS, ' + t.length + ' chars)'); e.status = 503; throw e; }
     AI_OK.n++;
     return t;
-  // 18 Dec 2026: one attempt per model, not three. Nine attempts per candidate (3 models x 3 tries) burned
-  // the whole quota inside a single candidate. A 429 now sends this model to the cooldown in ai-retry and the
-  // candidate moves to the next provider; a later candidate tries this one again.
+}
+
+// 19 Dec 2026 (owner via main): the key index came from the retry attempt, and every call runs a single
+// attempt, so it was always GEMINI_KEYS[0] - the second key was loaded and never used. Each model now tries
+// every key in turn before the model counts as failed, and after a full 429 round the first key moves to the
+// back so the next call starts with one that still answers.
+// The old rule stands: one attempt per key, not three (nine attempts per candidate burned the day's quota).
+async function callGemini(model, sys, user) {
+  AI_CALLS.n++;
+  await paceAi();
+  return RETRY.run('gemini:' + model, async () => {
+    const keys = GEMINI_KEYS.slice();
+    let lastErr = null, allQuota = true;
+    for (let i = 0; i < keys.length; i++) {
+      try { return await geminiOnce(model, keys[i], sys, user); }
+      catch (e) {
+        lastErr = e;
+        if (e.status === 429) { log('  gemini ' + model + ' key #' + (i + 1) + '/' + keys.length + ' 429'); continue; }
+        allQuota = false;
+        if (e.status === 400 || e.status === 401 || e.status === 403) { log('  gemini ' + model + ' key #' + (i + 1) + '/' + keys.length + ' HTTP ' + e.status + ' - bad key, trying the next'); continue; }
+        throw e;
+      }
+    }
+    if (allQuota && GEMINI_KEYS.length > 1) GEMINI_KEYS.push(GEMINI_KEYS.shift());
+    throw lastErr || new Error('gemini ' + model + ' no key answered');
   }, { attempts: 1 });
 }
 // A new key is tried once, alone, before it joins the rotation (owner via main, 18 Dec 2026). A key that
@@ -1180,6 +1199,10 @@ async function main() {
   log('providers: gemini keys=' + GEMINI_KEYS.length + ' models=' + GEMINI_MODELS.join(',') +
       ' | groq keys=' + GROQ_KEYS.length + ' model=' + GROQ_MODEL +
       ' | expand max candidates=' + EXPAND_MAX_CANDIDATES);
+  // 19 Dec 2026: candidates were capped, calls were not - eight candidates with growth and retries still came to
+  // dozens of requests, and one 291-word draft cost a call for nothing. A run may spend at most this many AI
+  // calls; the dispatcher brings another run in under an hour, so nothing is lost.
+  const AI_RUN_MAX = +(E.AI_RUN_MAX || 30);
   const MAX_PROVIDER_FAILS = +(E.MAX_PROVIDER_FAILS || 6);  // 18 Dec 2026: 4 -> 6. Six candidates in a row with no provider answering is a real outage, not a burst; below that the run keeps looking instead of dying on one 429 wave.
   const PROVIDER_BACKOFF_MS = +(E.PROVIDER_BACKOFF_SEC || 40) * 1000;  // 18 Dec 2026: 25s -> 40s, long enough for a model in its 75s cooldown to come back. The 22-minute RUN_BUDGET_MS still caps the whole run.
   let providerFails = 0;
@@ -1225,6 +1248,7 @@ function entityHistoryProblem(c) {
   res.candidates = uniq.length;
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
   for (const c of uniq.slice(0, MAX_TRY)) {
+    if (AI_CALLS.n >= AI_RUN_MAX) { log('  this run has spent ' + AI_CALLS.n + ' AI calls (cap ' + AI_RUN_MAX + ') - stopping'); res.run_cap = AI_CALLS.n; return finish('run_cap'); }
     if (AI_OK.n + budget.calls >= AI_DAILY_BUDGET) {
       log('daily AI budget reached (' + (AI_OK.n + budget.calls) + '/' + AI_DAILY_BUDGET + ') - stopping instead of spending tomorrow\'s quota');
       res.deferred = { reason: 'ai_budget', used: AI_OK.n + budget.calls, budget: AI_DAILY_BUDGET };
@@ -1270,7 +1294,9 @@ function entityHistoryProblem(c) {
       // gone (they reset at 00:00 Pacific = 10:00 Cairo). Until now the run kept trying for twenty minutes:
       // the 07:22 run made ~90 attempts, none could succeed, and every run after it was just as stuck.
       quotaStreak = quotaThis ? quotaStreak + 1 : 0;
-      if (quotaStreak >= 2) { log('  two candidates in a row with no provider answering - the quota is spent, ending the run'); return finish('deferred_quota'); }
+      const everyAttempt429 = quotaThis && mine.length > 0 && mine.every(e => /429/.test(e));
+      if (everyAttempt429) log('  every key and model answered 429 - the day\'s requests are spent, ending the run now');
+      if (quotaStreak >= 2 || everyAttempt429) { log('  two candidates in a row with no provider answering - the quota is spent, ending the run'); return finish('deferred_quota'); }
       res.provider_failures = providerFails;
       log('  providers failed for this candidate (' + providerFails + '/' + MAX_PROVIDER_FAILS + ')');
       if (providerFails >= MAX_PROVIDER_FAILS) {

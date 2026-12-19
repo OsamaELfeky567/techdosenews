@@ -364,6 +364,27 @@ else if (s.includes(PROMPT_ANCHOR2) && s.includes(PROOF_OLD)) {
   applied.push('number allow-list in the prompt + proofread retries');
 } else missing.push('number allow-list');
 
+
+// 21) the draft overshot the ceiling, and empty list items killed it (owner via main, 19 Dec 2026)
+// With six sections the first draft came back at 1,045 words (ceiling 950) and was rejected as "body too long",
+// and three empty <li> elements failed the structure check. The section target is tightened so 750-900 is the
+// natural result, and empty list items are removed in code instead of failing an otherwise good article.
+const STRUCT2_OLD = "- بنية المقال إلزامية وعدد الأقسام جزء منها: ستة أقسام على الأقل، لكل قسم عنوان <h2> قصير وفقرتان على الأقل، وكل فقرة من 3 إلى 5 جمل (120 إلى 160 كلمة للقسم).";
+const STRUCT2_NEW = "- بنية المقال إلزامية وعدد الأقسام جزء منها: ستة أقسام على الأقل، لكل قسم عنوان <h2> قصير وفقرتان على الأقل، وكل فقرة من 3 إلى 4 جمل، والهدف 130 كلمة للقسم (يعني 780 كلمة للمقال).";
+const LEN2_OLD = "ومجموع المقال 720 إلى 960 كلمة";
+const LEN2_NEW = "ومجموع المقال 750 إلى 900 كلمة";
+const CLEAN_OLD = "    a.body = cleanBody(cleanBody(sanitize(String(a.body || ''))));";
+const CLEAN_NEW = `    a.body = cleanBody(cleanBody(sanitize(String(a.body || ''))));
+    // an empty list item is a formatting slip, not a reason to lose the article (owner via main, 19 Dec 2026)
+    { const before = a.body; a.body = a.body.replace(/<li>\\s*<\\/li>/gi, '').replace(/<ul>\\s*<\\/ul>/gi, ''); if (a.body !== before) log('  removed empty list items'); }`;
+if (s.includes('removed empty list items')) { /* already there */ }
+else if (s.includes(STRUCT2_OLD)) {
+  s = s.replace(STRUCT2_OLD, STRUCT2_NEW);
+  s = s.replace(LEN2_OLD, LEN2_NEW);
+  s = s.replace(CLEAN_OLD, CLEAN_NEW);
+  applied.push('tighter section target + empty list items removed');
+} else missing.push('tighter section target');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

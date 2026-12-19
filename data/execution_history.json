@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-19T15:52:00.250Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed decrypt: This operation was aborted",
+      "structure: 1 duplicated paragraph(s)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T15:47:48.884Z",
     "status": "no_article_passed",
     "title": "",
@@ -688,18 +698,6 @@
       "thin before expansion 225w < 325",
       "thin before expansion 201w < 325",
       "thin before expansion 240w < 325"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-17T15:15:10.826Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed aitnews: This operation was aborted",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gate: near-duplicate title of art-1797506937777-tq49t7"
     ],
     "provider": ""
   }

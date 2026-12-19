@@ -523,6 +523,78 @@ const S26_NEW = `  // 26) drop candidates that repeat a published title before a
 if (s.includes('title pre-filter:')) { /* already there */ }
 else if (s.includes(S26_ANCHOR)) { s = s.replace(S26_ANCHOR, S26_NEW); applied.push('candidates repeating a published title dropped before any AI call'); }
 else missing.push('title pre-filter');
+// 27) the opening trim and the Arabic social line (main, 20 Dec 2026)
+// (a) The dominant rejection is still "the first two sentences run N words before the answer": the repair
+// reorders sentences but never trims the leading clause inside the first one. Trimming is code, not a call.
+// (b) Seven articles shipped a social_title with no Arabic letter and one reached Facebook. The prompt rule is
+// fixed, and a guard replaces any platform-facing line that has no Arabic with the Arabic title.
+const S27_OPEN_ANCHOR = "    { let op = openingProblem(a.body);";
+const S27_OPEN_NEW = `    { const tr = trimOpeningClauses(a.body); if (tr.changed) { a.body = cleanBody(cleanBody(sanitize(tr.body))); log('  opening trimmed: ' + tr.dropped + ' leading clause(s) removed, first sentence now ' + tr.words + ' words'); } }
+` + S27_OPEN_ANCHOR;
+const S27_FN_ANCHOR = "function check(a, cats) {";
+const S27_FN_NEW = `// A long first sentence usually opens with a subordinate clause. The clause carries no fact, so it is
+// dropped instead of failing the article. The fact clause is never dropped.
+function trimOpeningClauses(body) {
+  const html = String(body || '');
+  const m = html.match(/<p[^>]*>([\\s\\S]*?)<\\/p>/i);
+  if (!m) return { body: html, changed: false, dropped: 0, words: 0 };
+  const strip = (t) => String(t || '').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();
+  const raw = strip(m[1]);
+  const sentences = raw.split(/(?<=[.!؟])\\s+/).filter(Boolean);
+  if (!sentences.length) return { body: html, changed: false, dropped: 0, words: 0 };
+  let first = sentences[0];
+  let dropped = 0;
+  for (let i = 0; i < 3; i++) {
+    const parts = first.split(/\\s*،\\s*/);
+    if (parts.length < 2) break;
+    const head = parts[0].trim();
+    if (OPENING_FACT.test(head)) break;
+    if (head.split(' ').filter(Boolean).length < 3) break;
+    first = parts.slice(1).join('، ').trim();
+    dropped++;
+    if (first.split(' ').filter(Boolean).length <= 22) break;
+  }
+  for (let i = 0; i < 3; i++) {
+    const w = first.split(' ').filter(Boolean).length;
+    if (w <= 30) break;
+    const parts = first.split(/\\s*،\\s*/);
+    if (parts.length < 2) break;
+    const cut = parts.slice(0, -1).join('، ').trim();
+    if (!OPENING_FACT.test(cut)) break;
+    first = cut; dropped++;
+  }
+  const words = first.split(' ').filter(Boolean).length;
+  if (!dropped) return { body: html, changed: false, dropped: 0, words };
+  const rebuilt = [first, ...sentences.slice(1)].join(' ');
+  return { body: html.replace(m[0], '<p>' + rebuilt + '</p>'), changed: true, dropped, words };
+}
+
+function check(a, cats) {`;
+const S27_GUARD_ANCHOR = "    const entry = {";
+const S27_GUARD_NEW = `    // any line that goes to a platform must be Arabic (main, 20 Dec 2026)
+    {
+      const hasAr = (s) => /[\\u0600-\\u06FF]/.test(String(s || ''));
+      const arTitle = () => { const t = String(a.title || '').trim(); return t.length <= 100 ? t : t.slice(0, 97).replace(/\\s+\\S*$/, '') + '…'; };
+      const bodyText = String(a.body || '').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();
+      const arLine = (min) => { let out = arTitle(); for (const s of bodyText.split(/(?<=[.!؟])\\s+/)) { if (out.length >= min) break; out += ' ' + s; } return out.trim(); };
+      const fixed = [];
+      for (const k of ['social_title', 'telegram_summary']) if (a[k] && !hasAr(a[k])) { a[k] = arTitle(); fixed.push(k); }
+      if (a.meta_description && !hasAr(a.meta_description)) { a.meta_description = arLine(140).slice(0, 160); fixed.push('meta_description'); }
+      if (a.excerpt && !hasAr(a.excerpt)) { a.excerpt = arLine(60); fixed.push('excerpt'); }
+      if (fixed.length) log('  social-line guard: replaced non-Arabic ' + fixed.join(', ') + ' with the Arabic title');
+    }
+` + S27_GUARD_ANCHOR;
+const S27_PROMPT_OLD = "- social_title: أول سطر لبوست السوشيال. لو الخبر عن شركة أو منتج أو لعبة معروفة، ابدأ بالاسم المعروف نفسه (بالإنجليزي زي ما هو: OpenAI، Samsung، GTA 6) وبعده الخبر.";
+const S27_PROMPT_NEW = "- social_title: أول سطر لبوست السوشيال. لو الخبر عن شركة أو منتج أو لعبة معروفة، ابدأ بالاسم المعروف نفسه (بالإنجليزي زي ما هو: OpenAI، Samsung، GTA 6) وبعده الخبر. باقي السطر لازم يكون عربي: ممنوع سطر إنجليزي كامل، وممنوع ترجمة عنوان المصدر حرفيا.";
+if (s.includes('social-line guard:')) { /* already there */ }
+else if (s.includes(S27_OPEN_ANCHOR) && s.includes(S27_FN_ANCHOR) && s.includes(S27_GUARD_ANCHOR) && s.includes(S27_PROMPT_OLD)) {
+  s = s.replace(S27_OPEN_ANCHOR, S27_OPEN_NEW);
+  s = s.replace(S27_FN_ANCHOR, S27_FN_NEW);
+  s = s.replace(S27_GUARD_ANCHOR, S27_GUARD_NEW);
+  s = s.replace(S27_PROMPT_OLD, S27_PROMPT_NEW);
+  applied.push('opening clause trim + Arabic social-line guard');
+} else missing.push('opening trim + social guard');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

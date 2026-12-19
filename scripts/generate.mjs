@@ -1216,6 +1216,15 @@ async function main() {
   // drafts + 9 expansions + 10 proofreads and published nothing, and the project's free requests were gone by
   // 07:00. Eight candidates is enough for one article; the dispatcher brings another run in under an hour.
   const MAX_TRY = +(E.MAX_TRY || Math.min(uniq.length, 8));
+  // Quota guard (owner via main, 19 Dec 2026): publishing every day matters more than the number of articles.
+  // At 450 calls before 20:00 Cairo this run takes fewer candidates - the floors and the retries never move.
+  const spendNow = (() => { try { return +((rj(AI_BUDGET_FILE, {}) || {}).calls) || 0; } catch { return 0; } })();
+  const cairoHour = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date());
+  const CAND_CAP_SPEND = +(E.CAND_CAP_SPEND || 450);
+  const CAND_CAP_LATE = +(E.CAND_CAP_LATE || 3);
+  const lateSpend = spendNow >= CAND_CAP_SPEND && cairoHour < 20;
+  const TRY_LIMIT = lateSpend ? Math.min(MAX_TRY, CAND_CAP_LATE) : MAX_TRY;
+  if (lateSpend) log('  quota guard: ' + spendNow + ' calls used before 20:00 - this run takes ' + TRY_LIMIT + ' candidate(s) instead of ' + MAX_TRY);
   // 17 Dec 2026: three runs in a row died on the first 429 (Groq rate limit + Gemini "high demand") and
   // nothing published for six hours. A provider failure now costs one candidate, not the run.
   // 17 Dec 2026 (owner via main): the free quota was being spent growing drafts that then failed the
@@ -1278,7 +1287,7 @@ function entityHistoryProblem(c) {
   const reject = (c, reason) => { (res.rejected = res.rejected || []).push({ title: String(c.title || '').slice(0, 90), source: c.sourceName || '', reason }); log('  rejected:', reason); };
   res.candidates = uniq.length;
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
-  for (const c of uniq.slice(0, MAX_TRY)) {
+  for (const c of uniq.slice(0, TRY_LIMIT)) {
     if (AI_CALLS.n >= AI_RUN_MAX) { log('  this run has spent ' + AI_CALLS.n + ' AI calls (cap ' + AI_RUN_MAX + ') - stopping'); res.run_cap = AI_CALLS.n; return finish('run_cap'); }
     if (AI_OK.n + budget.calls >= AI_DAILY_BUDGET) {
       log('daily AI budget reached (' + (AI_OK.n + budget.calls) + '/' + AI_DAILY_BUDGET + ') - stopping instead of spending tomorrow\'s quota');

@@ -674,6 +674,26 @@ function dialectHit(html) {
   const m = String(html || '').replace(/<[^>]+>/g, ' ').match(DIALECT);
   return m ? m[1] : null;
 }
+// ---- AdSense opening gate (owner via main, 19 Dec 2026) ----
+// The site was rejected for "low-value content". The prompt already asks for an opening that answers the
+// search question, but prompts are not enforcement. This reads the first two sentences and refuses a draft
+// that opens with an introduction, takes more than two sentences to get there, or names no fact at all.
+// Measured on the last 40 published articles before switching it on: 12 would pass, 28 would not - which is
+// exactly the weakness AdSense found.
+const GENERIC_OPENERS = /^(في عالم|مع التطور|تشهد|يشهد|لا يخفى|في ظل|أصبح|لعبت التكنولوجيا|التكنولوجيا اليوم)/;
+const OPENING_FACT = /[0-9٠-٩]|آيفون|أندرويد|جوجل|آبل|سامسونج|ميتا|مايكروسوفت|أمازون|إنفيديا|تويوتا|هواوي|شاومي|أوبو|ريلمي|هونر|ريفيان|رفيان|ويندوز|كروم|تيك توك|يوتيوب|واتساب|إنستجرام|فيسبوك|تليجرام|تسلا|لينوفو|ديل|إنتل|كوالكوم|ميدياتك|أوبن إيه آي|أنثروبيك|ديب سيك|ستيم|بلايستيشن|إكس بوكس|نيتفليكس|أمازون|إيباي|علي إكسبريس/;
+function openingProblem(body) {
+  const first = (String(body || '').match(/<p[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || '';
+  const text = first.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!text) return 'no opening paragraph';
+  const two = text.split(/(?<=[.!؟])\s+/).filter(Boolean).slice(0, 2).join(' ');
+  const words = two.split(' ').filter(Boolean).length;
+  if (words > 50) return 'the first two sentences run ' + words + ' words before the answer';
+  if (GENERIC_OPENERS.test(text)) return 'opening paragraph is a general introduction';
+  if (!OPENING_FACT.test(two)) return 'the first two sentences carry no fact (no number, company or product)';
+  return null;
+}
+
 function check(a, cats) {
   const reasons = []; let score = 100;
   const words = strip(a.body || '').split(/\s+/).filter(Boolean).length;
@@ -1243,6 +1263,7 @@ function entityHistoryProblem(c) {
     // Audit 18 Dec, item 3: the filler sections (spec lists, storage/RAM paragraphs, "hardware and software
     // integration") go before anything is measured, so the word floor is filled with real content.
     { const cl = stripFiller(a.body); if (cl.removedSections || cl.removedSentences) { log('  filler stripped:', cl.removedSections, 'section(s),', cl.removedSentences, 'sentence(s)'); a.body = cleanBody(cleanBody(sanitize(cl.html))); } }
+    { const op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); reject(c, 'opening gate: ' + op); continue; } }
     let q = check(a, cats);
     let rounds = 0;
     log('  quality', q.score, q.reasons.join(','), 'words', q.words);

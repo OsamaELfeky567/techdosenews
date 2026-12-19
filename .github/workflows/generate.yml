@@ -18,6 +18,9 @@ on:
       max_per_day:
         description: 'Manual override: articles-per-day ceiling for this run only (empty = no ceiling)'
         default: ''
+      poison_key1:
+        description: 'Test only: replaces GEMINI_API_KEY with this value, to prove the second key takes over on 401/429'
+        default: ''
   push:                          # test run on the work branch: always a dry run
     branches: [v3-static-pages, v3-trend]
     paths:
@@ -90,7 +93,7 @@ jobs:
           MIN_GAP_MIN: '20'
           TG_PER_ARTICLE: '1'
           MIN_WORDS: '650'
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ github.event.inputs.poison_key1 || secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}   # optional second key: used as soon as the first answers 503/429
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}

@@ -464,6 +464,23 @@ else if (s.includes(S23_ALLOW_OLD) && s.includes(S23_HELPER_OLD) && s.includes(S
   applied.push('current year allowed + duplicated paragraph removed in code');
 } else missing.push('current year + dedupe');
 
+
+// 24) the no-number rule for the recovery expansion also silenced the layer, and the layer retry came back short
+// (owner via main, 19 Dec 2026). Run 50507760119: the body recovered 539 -> 813, then the layer from both expansion
+// calls was rejected as "the text does not carry any declared fact" (the fact's number was suppressed by the
+// no-number rule), and the plain retry wrote 37 words against a 45-word floor. The rule now applies to the
+// addition only, and the retry asks for 60+ words and names the number it must carry.
+const S24_NONUM_OLD = "كلام نوعي مبني على وقائع المصدر بس.'";
+const S24_NONUM_NEW = "كلام نوعي مبني على وقائع المصدر بس. (القاعدة دي على الإضافة بس: في analysis انقل رقم المعلومة الموثقة حرفيا زي ما هو مطلوب.)'";
+const S24_RETRY_OLD = "اكتب طبقة تحريرية من 3 إلى 5 جمل (45 إلى 110 كلمة): معلومة واحدة ملموسة من البيانات الموثقة أعلاه (رقمها حرفيا) + رأي واضح للموقع. ابدأ بالمعلومة، بدون مقدمة عامة.";
+const S24_RETRY_NEW = "اكتب طبقة تحريرية من 4 إلى 6 جمل، من 60 إلى 110 كلمات ولا تقل عن 60: معلومة واحدة ملموسة من البيانات الموثقة أعلاه بنفس رقمها حرفيا (الرقم لازم يظهر في النص زي ما هو مكتوب فوق) + رأي واضح للموقع. ابدأ بالمعلومة، بدون مقدمة عامة، وبدون أي رقم مش موجود في البيانات الموثقة.";
+if (s.includes('S24 done') || s.includes(S24_RETRY_NEW)) { /* already there */ }
+else if (s.includes(S24_NONUM_OLD) && s.includes(S24_RETRY_OLD)) {
+  s = s.replace(S24_NONUM_OLD, S24_NONUM_NEW);
+  s = s.replace(S24_RETRY_OLD, S24_RETRY_NEW);
+  applied.push('layer keeps its number + longer layer retry');
+} else missing.push('layer number rule');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

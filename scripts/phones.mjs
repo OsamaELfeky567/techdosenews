@@ -324,12 +324,14 @@ function answerSentence(a, b, ea, eb) {
   const winM = win === a ? k.ma : k.mb;
   const loseM = win === a ? k.mb : k.ma;
   const lose = win === a ? b : a;
+  // owner via main, 19 Dec 2026: the claim is scoped to the two phones on the page. "أفضل موبايل في حدود ٢٠ ألف"
+  // from a page holding two models is a claim about the whole market, and it is not one this page can support.
   const parts = [];
-  parts.push(`أفضل موبايل في حدود ${band} جنيه في مصر هو ${win.name_ar} بسعر ${AR(fmt(winP))} جنيه`);
-  if (win !== k.cheap) parts.push(`لأن بطاريته ${AR(fmt(winM))} مللي أمبير مقابل ${AR(fmt(loseM))} في ${lose.name_ar}، وده يستاهل فرق ${AR(fmt(k.gap))} جنيه`);
-  else if (winM && loseM && winM >= loseM) parts.push(`لأنه أرخص من ${other.name_ar} بـ${AR(fmt(k.gap))} جنيه (${AR(k.pct)}%) وبطاريته أكبر: ${AR(fmt(winM))} مللي أمبير مقابل ${AR(fmt(loseM))}`);
-  else parts.push(`لأنه أرخص من ${other.name_ar} بـ${AR(fmt(k.gap))} جنيه (${AR(k.pct)}%)، وبطاريته ${AR(fmt(winM || 0))} مللي أمبير مقابل ${AR(fmt(loseM || 0))}`);
-  return { text: parts.join('، ') + '.', win, lose, k };
+  parts.push(`بين الاثنين، ${win.name_ar} أفضل قيمة في حدود ${band} جنيه في مصر`);
+  if (win !== k.cheap) parts.push(`بطاريته أكبر (${AR(fmt(winM))} مقابل ${AR(fmt(loseM))} مللي أمبير) مقابل ${AR(fmt(k.gap))} جنيه زيادة في السعر`);
+  else if (winM && loseM && winM >= loseM) parts.push(`أرخص من ${lose.name_ar} بـ${AR(fmt(k.gap))} جنيه (${AR(k.pct)}%) وبطارية أكبر: ${AR(fmt(winM))} مقابل ${AR(fmt(loseM))} مللي أمبير`);
+  else parts.push(`أرخص من ${lose.name_ar} بـ${AR(fmt(k.gap))} جنيه (${AR(k.pct)}%)، وبطارية ${AR(fmt(winM || 0))} مقابل ${AR(fmt(loseM || 0))} مللي أمبير`);
+  return { text: parts.join(': ') + '.', win, lose, k };
 }
 const faqPriceAnswer = (m, p) => (p
   ? `${m.name_ar} سعره في مصر ${egText(p)}${p.storage ? ` — نسخة ${AR(p.storage)} جيجا` : ''}${p.offers && p.offers > 1 ? ` — بين ${AR(p.offers)} عروض` : ''}، بتاريخ ${p.date ? ARD(p.date) : 'آخر تحديث'}.`

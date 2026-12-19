@@ -21,6 +21,9 @@ on:
       poison_key1:
         description: 'Test only: replaces GEMINI_API_KEY with this value, to prove the second key takes over on 401/429'
         default: ''
+      max_try:
+        description: 'Candidates for this run only (the worker sends 1 on a forced retry of an empty slot)'
+        default: ''
   push:                          # test run on the work branch: always a dry run
     branches: [v3-static-pages, v3-trend]
     paths:
@@ -91,7 +94,7 @@ jobs:
           MAX_PER_DAY: ${{ github.event.inputs.max_per_day }}   # empty = no ceiling (owner via main, 18 Dec 2026)
           # 19 Dec 2026 (owner via main): a tight pool publishes with one candidate instead of deferring the
           # whole run. Empty on a normal run, so generate.mjs keeps its own default.
-          MAX_TRY: ${{ steps.budget.outputs.candidates }}
+          MAX_TRY: ${{ github.event.inputs.max_try || steps.budget.outputs.candidates }}
           BASE_PER_DAY: ${{ github.event.inputs.max_per_day }}
           MIN_GAP_MIN: '20'
           TG_PER_ARTICLE: '1'

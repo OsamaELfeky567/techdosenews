@@ -1385,19 +1385,43 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
   // Owner via main, 19 Dec 2026: publishing must never stop for more than an hour. A run that ended without
   // an article (no candidate passed the gates) is retried on the next tick instead of waiting out the cadence.
   // The published index is the judge, not the run's own status: only a new article clears the retry.
+  // Hard limits on that retry (owner via main, same day): at most once an hour, one candidate, and only while
+  // at least 60 calls of the day's pool are left - an empty run costs ~29, so retrying every tick would burn
+  // the rest of the day and leave nothing for tomorrow's morning.
+  let force = false;
   if (wf === "generate.yml" && run && run.status === "completed") {
     try {
       const ar = await fetch(RAWREPO + "data/articles/index.json?t=" + Date.now(), { headers: { "user-agent": "td-bot" } });
       if (ar.ok) {
         const idx = await ar.json();
         const newest = (Array.isArray(idx) ? idx : []).reduce((m, a) => { const t = Date.parse(a.date || ""); return t > m ? t : m; }, 0);
-        if (newest && (Date.now() - newest) / 60000 > 55) { min = 0; }
+        force = !!(newest && (Date.now() - newest) / 60000 > 55);
       }
     } catch (e) {}
   }
+  if (force) {
+    const lastForce = JSON.parse((await env.SUBS.get("gen:force:at")) || "null");
+    if (lastForce && Date.now() - lastForce < 60 * 60000) force = false;
+  }
+  if (force) {
+    try {
+      const b = await (await fetch(RAWREPO + "data/ai-budget.json?t=" + Date.now(), { headers: { "user-agent": "td-bot" } })).json();
+      const todayCairo = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
+      const used = b && b.day === todayCairo ? +(b.calls || 0) : 0;
+      const left = (+((b && b.budget) || 600)) - used;
+      if (!(left >= 60)) force = false;
+    } catch (e) { force = false; }
+  }
+  if (force) {
+    min = 0;
+    await env.SUBS.put("gen:force:at", String(Date.now()), { expirationTtl: 7200 });
+  }
   if (run && (Date.now() - new Date(run.created_at).getTime() < min * 60000 || run.status !== "completed")) return { skipped: "recent run", min };
-  const d = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/dispatches`, { method: "POST", headers: H, body: JSON.stringify({ ref: "main" }) });
-  return { dispatched: d.status };
+  const d = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/dispatches`, {
+    method: "POST", headers: H,
+    body: JSON.stringify(force ? { ref: "main", inputs: { max_try: "1" } } : { ref: "main" }),
+  });
+  return { dispatched: d.status, forced: force || undefined };
 }
 
 // ---------- pipeline guard: a workflow that keeps failing must be visible in the same hour ----------

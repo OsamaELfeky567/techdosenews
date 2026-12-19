@@ -1365,6 +1365,8 @@ async function dailyTools(env, force) {
 
 
 // ---------- self-dispatch: starts the article workflow when GitHub's own cron has not (needs GH_DISPATCH_TOKEN secret) ----------
+// minMin must stay below the cron's own tick (14 minutes apart here): a gate equal to the wanted interval
+// makes every other tick skip and doubles the real interval.
 async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
   if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
   const repo = "OsamaELfeky567/techdosenews", H = { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" };
@@ -2435,8 +2437,8 @@ export default {
     }
     if (cron === "32 5,11,17 * * *") {
       // the slot dispatcher is retired (12 Dec, trend-driven publishing); this cron now just nudges the
-      // same 40-minute trend cadence so an idle hour still gets a run.
-      ctx.waitUntil(autoDispatch(env, "generate.yml", 40).then((r) => console.log('trend dispatch (cron):', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
+      // same trend cadence so an idle hour still gets a run.
+      ctx.waitUntil(autoDispatch(env, "generate.yml", 30).then((r) => console.log('trend dispatch (cron):', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
       return;
     }
     ctx.waitUntil(pipelineGuard(env).then((r) => { if (r && r.ok === false) console.log("pipeline guard:", JSON.stringify(r)); }).catch((e) => console.log("pipeline guard failed:", e.message)));
@@ -2458,9 +2460,12 @@ export default {
     // so the previous slot's run always looks "recent" and the old 200-minute gate swallowed the 13:17 UTC slot
     // on 11 Dec (the 11:32 run was 116 minutes old). slotDispatch checks the published index and any queued run.
     // Owner decision 12 Dec 2026: publishing is trend-driven, not clock-driven. No slot gate: dispatch
-    // generate.yml whenever the last run is older than 40 minutes, all day (06:00-01:00 Cairo). The workflow
+    // generate.yml whenever the last run is older than 30 minutes, all day (06:00-01:00 Cairo). The workflow
     // itself decides whether a candidate is worth publishing, and keeps a 20-minute minimum gap.
-    if (cairoH >= 6) ctx.waitUntil(autoDispatch(env, "generate.yml", 40).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
+    // 19 Dec 2026 (owner via main): the gate used to equal the intended 40-minute cadence while this cron
+    // ticks every 14 minutes, so a tick that found a 18-39 minute old run skipped it and the next one found
+    // 58-79 - a real interval of ~80 minutes, not 40. The gate now sits below the cadence on purpose.
+    if (cairoH >= 6) ctx.waitUntil(autoDispatch(env, "generate.yml", 30).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     if (cairoH >= 7 && cairoH < 24) ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 200).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     // GitHub's own scheduler cannot be relied on (Actions disruption 7 Dec 2026 left every cron dead in this
     // repo), so the workflows that only had a cron get a keeper here. Each call is gated by the age of that

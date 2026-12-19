@@ -441,7 +441,7 @@ async function callGemini(model, sys, user) {
     // looks exactly like a lazy one until you read finishReason, so it is logged and treated as retryable
     // instead of being handed on as a short draft.
     const fin = cand.finishReason || '';
-    if (fin && fin !== 'STOP') log('  gemini ' + model + ' finishReason=' + fin + ' chars=' + t.length);
+    log('  gemini ' + model + ' finishReason=' + (fin || 'NONE') + ' chars=' + t.length);
     if (!t) throw new Error('gemini ' + model + ' empty (finishReason=' + (fin || '?') + ')');
     if (fin === 'MAX_TOKENS') { const e = new Error('gemini ' + model + ' cut at maxOutputTokens (finishReason=MAX_TOKENS, ' + t.length + ' chars)'); e.status = 503; throw e; }
     AI_OK.n++;
@@ -1263,7 +1263,7 @@ function entityHistoryProblem(c) {
     // Audit 18 Dec, item 3: the filler sections (spec lists, storage/RAM paragraphs, "hardware and software
     // integration") go before anything is measured, so the word floor is filled with real content.
     { const cl = stripFiller(a.body); if (cl.removedSections || cl.removedSentences) { log('  filler stripped:', cl.removedSections, 'section(s),', cl.removedSentences, 'sentence(s)'); a.body = cleanBody(cleanBody(sanitize(cl.html))); } }
-    { const op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); reject(c, 'opening gate: ' + op); continue; } }
+    { const op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); reject(c, 'opening gate: ' + op); continue; } log('  opening gate pass'); }
     let q = check(a, cats);
     let rounds = 0;
     log('  quality', q.score, q.reasons.join(','), 'words', q.words);

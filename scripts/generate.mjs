@@ -1268,11 +1268,6 @@ function entityHistoryProblem(c) {
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
   for (const c of uniq.slice(0, MAX_TRY)) {
     if (AI_CALLS.n >= AI_RUN_MAX) { log('  this run has spent ' + AI_CALLS.n + ' AI calls (cap ' + AI_RUN_MAX + ') - stopping'); res.run_cap = AI_CALLS.n; return finish('run_cap'); }
-    if (AI_OK.n + budget.calls >= AI_DAILY_BUDGET) {
-      log('daily AI budget reached (' + (AI_OK.n + budget.calls) + '/' + AI_DAILY_BUDGET + ') - stopping instead of spending tomorrow\'s quota');
-      res.deferred = { reason: 'ai_budget', used: AI_OK.n + budget.calls, budget: AI_DAILY_BUDGET };
-      return finish('deferred_quota');
-    }
     if (Date.now() - runStart > RUN_BUDGET_MS) { log('time budget spent - stop trying new candidates'); res.errors.push('time budget spent after ' + (res.tried || []).length + ' candidates'); break; }
     log('try:', (c.bsRank ? 'best-seller #' + c.bsRank + ' | ' : '') + c.sourceName, '|', c.title);
     c._used = true;

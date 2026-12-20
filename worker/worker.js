@@ -469,6 +469,39 @@ async function handleFbPost(env, req) {
   return json({ ok: true, post_id: j.id, type: variant === "link_in_body" ? "link-body" : "link-comment", variant, comment_id: (c && c.id) || null, comment_error: (c && c.error && c.error.message) || null });
 }
 
+// ---- Our own visitor counter (owner via main, 21 Dec 2026) -------------------------------------------
+// StatCounter's 30-day trial ends on 24 Dec and its Basic plan keeps only 14 days of history, and the
+// Cloudflare Web Analytics API needs an account token we do not have. This counter is the parallel number:
+// one POST per page view from the site, bot user-agents dropped, one KV key per Cairo day. It never stores
+// an IP or a user id - only a daily page-view total and the path counts, which is all a daily visitor number
+// needs.
+const BOT_UA = /bot|crawler|spider|crawling|slurp|headless|phantom|puppeteer|playwright|lighthouse|pingdom|uptime|monitor|curl|wget|python-requests|axios|node-fetch|go-http-client|java\/|okhttp|facebookexternalhit|whatsapp|telegrambot|preview|ahrefs|semrush|mj12|dotbot|petalbot|bytespider|yandex|bingpreview|applebot|google-inspectiontool|chrome-lighthouse/i;
+async function handleHit(env, req, url) {
+  const ua = String(req.headers.get("user-agent") || "");
+  if (!ua || BOT_UA.test(ua)) return json({ ok: true, skipped: "bot" });
+  const path = String(url.searchParams.get("p") || "/").slice(0, 120);
+  const day = cairoNow().date;
+  const k = "hits:" + day;
+  const cur = JSON.parse((await env.SUBS.get(k)) || '{"pv":0,"paths":{}}');
+  cur.pv = (cur.pv || 0) + 1;
+  cur.paths = cur.paths || {};
+  cur.paths[path] = (cur.paths[path] || 0) + 1;
+  await env.SUBS.put(k, JSON.stringify(cur), { expirationTtl: 60 * 60 * 24 * 400 });
+  return json({ ok: true });
+}
+async function hitsReport(env, url) {
+  const days = Math.max(1, Math.min(30, +(url.searchParams.get("days") || 7)));
+  const out = [];
+  const now = new Date();
+  for (let i = 0; i < days; i++) {
+    const d = new Date(now.getTime() - i * 86400e3);
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(d);
+    const rec = JSON.parse((await env.SUBS.get("hits:" + day)) || "null");
+    out.push({ date: day, pv: rec ? rec.pv : 0, top: rec ? Object.entries(rec.paths || {}).sort((a, b) => b[1] - a[1]).slice(0, 5) : [] });
+  }
+  return json({ ok: true, source: "own counter (bot-filtered, no cookies)", days: out });
+}
+
 // ---- Web push, self-hosted (owner 12 Dec 2026) -------------------------------------------------------
 // No third party and nothing for the owner to sign up for. The page registers /push-sw.js on load and asks
 // for permission immediately; the browser hands back a subscription that is stored in KV. When an article
@@ -2951,6 +2984,8 @@ export default {
     if (req.method === "POST" && url.pathname === "/xpost/delete") return handleXDelete(env, req);
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/igstory") return handleIgStory(env, req);
+    if (url.pathname === "/hit" && (req.method === "POST" || req.method === "GET")) return handleHit(env, req, url);
+    if (req.method === "GET" && url.pathname === "/hits") return hitsReport(env, url);
     if (req.method === "POST" && url.pathname === "/fbstory") return handleFbStory(env, req);
     if (req.method === "GET" && url.pathname === "/fbstorylast") return json(JSON.parse((await env.SUBS.get("fbstory-last")) || "null"));
     if (req.method === "POST" && url.pathname === "/storydelete") return handleStoryDelete(env, req);

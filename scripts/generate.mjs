@@ -1389,7 +1389,8 @@ function entityHistoryProblem(c) {
   const reject = (c, reason) => { (res.rejected = res.rejected || []).push({ title: String(c.title || '').slice(0, 90), source: c.sourceName || '', reason }); log('  rejected:', reason); };
   res.candidates = uniq.length;
   log('candidate source lengths:', uniq.slice(0, 6).map(x => (x.text || '').length).join(','));
-  for (const c of uniq.slice(0, MAX_TRY)) {
+  for (const c of uniq) {
+    if ((res.tried || []).length >= MAX_TRY) { log('  tried ' + res.tried.length + ' candidate(s) (cap ' + MAX_TRY + ') - stopping'); break; }
     if (AI_CALLS.n >= AI_RUN_MAX) { log('  this run has spent ' + AI_CALLS.n + ' AI calls (cap ' + AI_RUN_MAX + ') - stopping'); res.run_cap = AI_CALLS.n; return finish('run_cap'); }
     if (Date.now() - runStart > RUN_BUDGET_MS) { log('time budget spent - stop trying new candidates'); res.errors.push('time budget spent after ' + (res.tried || []).length + ' candidates'); break; }
     log('try:', (c.bsRank ? 'best-seller #' + c.bsRank + ' | ' : '') + c.sourceName, '|', c.title);

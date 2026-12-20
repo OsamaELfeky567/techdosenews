@@ -1233,5 +1233,123 @@
    "water": "IP68",
    "os": "iOS 26"
   }
+ },
+ {
+  "slug": "galaxy-a08",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي A08",
+  "name_en": "Samsung Galaxy A08 4G",
+  "launch": "",
+  "keywords": [
+   "galaxy a08",
+   "samsung galaxy a08",
+   "samsung a08",
+   "جالاكسي a08",
+   "سامسونج جالاكسي a08",
+   "a08 4g"
+  ],
+  "specs_source": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a08-silver-64gb-sm-a085fzsdins/",
+  "specs_source_name": "Samsung (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-20",
+  "specs": {
+   "screen": "6.7 بوصة PLS LCD بدقة 720×1600 (HD+)",
+   "chip": "MediaTek Helio G99+ (ثماني النواة حتى 2.2 جيجاهرتز)",
+   "ram": "4 جيجابايت",
+   "storage": "64 جيجابايت (مع منفذ microSD حتى 2 تيرابايت)",
+   "camera": "خلفية مزدوجة 50MP + 2MP",
+   "front": "8MP",
+   "battery": "6000 مللي أمبير",
+   "charging": "25 وات (الشاحن مش في العلبة)",
+   "os": "أندرويد مع واجهة One UI 9",
+   "weight": "197 جرام",
+   "thickness": "8.0 مم",
+   "water": "مقاومة IP64 للغبار والرش"
+  },
+  "bs_key": "samsung|a08 4g|64"
+ },
+ {
+  "slug": "infinix-smart-10",
+  "brand": "Infinix",
+  "name_ar": "إنفينكس سمارت 10",
+  "name_en": "Infinix Smart 10",
+  "launch": "",
+  "keywords": [
+   "infinix smart 10",
+   "smart 10",
+   "إنفينكس سمارت 10",
+   "انفينكس سمارت 10"
+  ],
+  "specs_source": "https://www.infinixmobility.com/specs/smart-10",
+  "specs_source_name": "Infinix (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-20",
+  "specs": {
+   "screen": "6.67 بوصة بمعدل تحديث 120Hz وإضاءة تصل إلى 700 نيت",
+   "chip": "Unisoc T7250 (ثماني النواة: 2×1.8 جيجاهرتز + 6×1.6 جيجاهرتز)",
+   "ram": "3 أو 4 جيجابايت + ذاكرة موسعة حتى 8 جيجابايت",
+   "storage": "64 جيجابايت",
+   "camera": "خلفية 8MP",
+   "front": "8MP",
+   "battery": "5000 مللي أمبير",
+   "weight": "187 جرام",
+   "thickness": "8.25 مم",
+   "water": "مقاومة IP64 للغبار والرش"
+  }
+ },
+ {
+  "slug": "realme-c100i",
+  "brand": "realme",
+  "name_ar": "ريلمي C100i",
+  "name_en": "realme C100i",
+  "launch": "",
+  "keywords": [
+   "realme c100i",
+   "c100i",
+   "ريلمي c100i",
+   "ريلمى c100i"
+  ],
+  "specs_source": "https://www.realme.com/global/realme-c100i/specs",
+  "specs_source_name": "realme (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-20",
+  "specs": {
+   "screen": "6.8 بوصة HD+ بدقة 720×1570 ومعدل تحديث حتى 120Hz",
+   "chip": "Unisoc T7250 (ثماني النواة، Mali-G57)",
+   "ram": "4 أو 6 جيجابايت",
+   "storage": "64 / 128 / 256 جيجابايت (مع منفذ كارت)",
+   "camera": "خلفية 8MP",
+   "front": "5MP",
+   "battery": "7000 مللي أمبير (نسخة BLPD25) أو 6600 مللي أمبير (نسخة BLPD87)",
+   "os": "realme UI على أندرويد 16",
+   "weight": "208 جرام",
+   "thickness": "8.38 مم"
+  },
+  "bs_key": "realme|c100i 4g|64"
+ },
+ {
+  "slug": "tecno-spark-40-pro",
+  "brand": "TECNO",
+  "name_ar": "تكنو سبارك 40 برو",
+  "name_en": "TECNO Spark 40 Pro",
+  "launch": "",
+  "keywords": [
+   "tecno spark 40 pro",
+   "spark 40 pro",
+   "تكنو سبارك 40 برو",
+   "سبراك 40 برو"
+  ],
+  "specs_source": "https://www.tecno-mobile.com/ke/phones/tech-specs/techspecs/spark-40-pro/",
+  "specs_source_name": "TECNO (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-20",
+  "specs": {
+   "screen": "6.78 بوصة AMOLED منحنية بمعدل 144Hz ودقة 1224×2720",
+   "chip": "MediaTek Helio 100 Ultimate",
+   "ram": "16 جيجابايت (8 جيجابايت + 8 موسعة)",
+   "storage": "128 أو 256 جيجابايت",
+   "camera": "خلفية 50MP مع فلاش مزدوج",
+   "front": "13MP",
+   "battery": "5200 مللي أمبير",
+   "charging": "شحن سريع 45 وات",
+   "os": "أندرويد 15",
+   "thickness": "6.69 مم"
+  }
  }
 ]

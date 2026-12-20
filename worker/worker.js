@@ -179,6 +179,56 @@ async function pageHtml(env, link, ua) {
   } catch (e) { return { ok: false, error: e.message, via: "repo" }; }
 }
 
+// A link is only posted once the PUBLIC page answers (owner via main, 20 Dec 2026). The repo copy
+// exists the instant the commit lands, but GitHub Pages serves it 30-90 seconds later, so a poster
+// that trusted the repo copy put a link in front of people while it still answered 404 - which reads
+// as a dead article. 404/410 defers the post; anything else (200, or the 403 challenge, which still
+// proves a page is there) lets it go.
+async function publicLive(env, link, ua) {
+  const clean = String(link || "").split("?")[0].split("#")[0];
+  let last = 0;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(clean, { method: "HEAD", headers: { "user-agent": ua || "td-arabi-bot" }, redirect: "follow" });
+      last = r.status;
+      if (r.status !== 404 && r.status !== 410) return { live: true, status: r.status };
+    } catch (e) { last = 0; }
+    if (i < 2) await new Promise((res) => setTimeout(res, 20000));
+  }
+  return { live: false, status: last };
+}
+// A recorded post is dead only when the public page answers 404 AND the repo copy is gone too: one
+// without the other is a deploy lag, and deleting a post over that is worse than leaving it (owner via
+// main, 20 Dec 2026).
+async function repoHasPage(env, link) {
+  try {
+    const r = await fetch(RAW_PAGES + rawPathOf(env, link), { method: "HEAD", headers: { "user-agent": "td-bot" } });
+    return r.ok;
+  } catch (e) { return true; } // cannot tell -> treat as alive, never delete on a guess
+}
+async function linkIsDead(env, link) {
+  const clean = String(link || "").split("?")[0].split("#")[0];
+  let st = 0;
+  try { const h = await fetch(clean, { method: "HEAD", headers: { "user-agent": "td-bot" }, redirect: "follow" }); st = h.status; } catch (e) { return false; }
+  if (st !== 404 && st !== 410) return false;
+  if (await repoHasPage(env, clean)) return false;
+  return true;
+}
+const pathOfLink = (env, link) => String(link || "").replace(env.SITE, "").split("?")[0].split("#")[0];
+async function liveArticlePaths(env) {
+  const read = async (u) => {
+    const r = await fetch(u, { headers: { "user-agent": "td-bot" } });
+    if (!r.ok) return null;
+    const a = await r.json().catch(() => null);
+    if (!Array.isArray(a)) return null;
+    return new Set(a.map((x) => String((x && x.path) || "")).filter(Boolean).map((p) => p.endsWith("/") ? p : p + "/"));
+  };
+  let set = null;
+  try { set = await read(`${env.SITE}/data/articles/index.json?c=${Date.now()}`); } catch (e) { set = null; }
+  if (!set) { try { set = await read(RAW_PAGES + "data/articles/index.json"); } catch (e) { set = null; } }
+  return set;
+}
+
 const xLit = s => String(s).replace(/[^A-Za-z0-9_-]/g, "");
 async function bufferGql(env, query) {
   const r = await fetch("https://api.buffer.com", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + env.BUFFER_API_KEY }, body: JSON.stringify({ query }) });
@@ -193,6 +243,8 @@ async function handleXPost(env, req) {
   if (!link.startsWith(env.SITE + "/news/") || link.length > 300) return json({ ok: false, error: "bad url" }, 400);
   const marker = "xpost:" + link;
   if (await env.SUBS.get(marker)) return json({ ok: true, skipped: "already posted" });
+  const pub = await publicLive(env, link, "td-arabi-x-poster");
+  if (!pub.live) return json({ ok: false, error: "page not live yet", status: pub.status || null, retry: true }, 409);
   const page = await pageHtml(env, link, "td-arabi-x-poster");
   if (!page.ok) return json({ ok: false, error: "page not live", status: page.status || null, via: page.via }, 404);
   const html = page.html;
@@ -323,6 +375,8 @@ async function handleFbPost(env, req) {
     try { await logT(miss); } catch (e) {}
     return json({ ok: true, skipped: "paced", ...miss });
   }
+  const pub = await publicLive(env, link, "td-arabi-fb-poster");
+  if (!pub.live) return json({ ok: false, error: "page not live yet", status: pub.status || null, retry: true }, 409);
   const page = await pageHtml(env, link, "td-arabi-fb-poster");
   if (!page.ok) return json({ ok: false, error: "page not live", status: page.status || null, via: page.via }, 404);
   const html = page.html;
@@ -1342,6 +1396,8 @@ async function handleTgPost(env, req) {
     }
   } catch (e) {}
   try { const pr = await pushSend(env); console.log('push:', JSON.stringify(pr)); } catch (e) { console.log('push failed:', e.message); }
+  const pub = await publicLive(env, link, "td-arabi-tg-poster");
+  if (!pub.live) return json({ ok: false, error: "page not live yet", status: pub.status || null, retry: true }, 409);
   const page = await pageHtml(env, link, "td-arabi-tg-poster");
   if (!page.ok) return json({ ok: false, error: "page not live", status: page.status || null, via: page.via }, 404);
   const html = page.html;
@@ -2087,31 +2143,96 @@ async function handleFbDelete(env, url, req) {
   } catch (e) {}
   return json({ ok: true, deleted: postId, url: articleUrl || null });
 }
-// Runs on the cron: any post from the last two days whose article answers 404 is removed, so a deleted
-// article never leaves a live post behind (owner rule: within the same hour).
-async function fbDeadLinkSweep(env) {
-  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return { skipped: "fb not configured" };
-  const log = JSON.parse((await env.SUBS.get("fbtest-log")) || "[]");
-  const cut = Date.now() - 48 * 3600e3;
-  const gone = [];
-  for (const row of log) {
-    if (row.type === "deleted" || !row.url || !row.post_id) continue;
-    if (Date.parse(row.at || "") < cut) continue;
-    const clean = String(row.url).split("?")[0];
-    const h = await fetch(clean, { method: "HEAD", headers: { "user-agent": "td-bot" } }).catch(() => null);
-    if (!h || h.status !== 404) continue;
-    const r = await fbDeletePost(env, row.post_id);
-    if (r.ok) gone.push(row.post_id);
+// One sweep for every platform (owner via main, 20 Dec 2026): the same article goes to Facebook,
+// Telegram and X, so one deleted article kills three links, and a per-platform sweep let the other two
+// live on. The candidate list is every recorded post (FB log rows, tgpost: and xpost: markers); a
+// candidate whose path has left data/articles/index.json is confirmed dead (public 404 + repo copy gone)
+// and then removed everywhere it was posted.
+async function tgDeleteMessage(env, id) {
+  const mid = +id;
+  if (!mid) return { ok: false, error: "no message id" };
+  try {
+    const r = await tg(env, "deleteMessage", { chat_id: env.CHANNEL, message_id: mid });
+    return { ok: !!r?.ok, error: r?.ok ? null : String(r?.description || "telegram error").slice(0, 120) };
+  } catch (e) { return { ok: false, error: String(e.message || e).slice(0, 120) }; }
+}
+// Buffer owns the X post, so only Buffer can take it down. A schema change answers with a GraphQL
+// error, which is reported as-is and never as a success.
+async function xDeletePost(env, postId) {
+  if (!env.BUFFER_API_KEY) return { ok: false, error: "x not configured" };
+  if (!postId) return { ok: false, error: "no post id" };
+  try {
+    const d = await bufferGql(env, `mutation { deletePost(input: { id: "${xLit(postId)}" }) { ... on PostActionSuccess { post { id } } ... on MutationError { message } } }`);
+    const r = d && d.deletePost;
+    if (r && r.message) return { ok: false, error: String(r.message).slice(0, 140) };
+    if (!r) return { ok: false, error: "buffer returned no result" };
+    return { ok: true };
+  } catch (e) { return { ok: false, error: String(e.message || e).slice(0, 140) }; }
+}
+// Manual counterpart of the sweep, for one link: POST /xpost/delete {url|post_id}. Buffer's answer is
+// reported as it came back - a refused delete is never reported as done.
+async function handleXDelete(env, req) {
+  const body = await req.json().catch(() => ({}));
+  const link = String(body.url || "");
+  let id = String(body.post_id || "");
+  let key = "";
+  if (!id && link) { key = "xpost:" + link; id = String((await env.SUBS.get(key)) || ""); }
+  if (!id) return json({ ok: false, error: "no post recorded for that url" }, 404);
+  const r = await xDeletePost(env, id);
+  if (!r.ok) return json({ ok: false, error: "buffer delete failed", detail: r.error || null, post_id: id }, 502);
+  if (key) { try { await env.SUBS.delete(key); } catch (e) {} }
+  return json({ ok: true, deleted: id, url: link || null });
+}
+async function socialDeadLinkSweep(env) {
+  const out = { checked: 0, dead: [], fb: [], tg: [], x: [], x_failed: [], index: "ok" };
+  const live = await liveArticlePaths(env);
+  if (!live) { out.index = "unreadable"; return out; }
+  const cands = new Set();
+  const add = (u) => { const c = String(u || "").split("?")[0].split("#")[0]; if (c.startsWith(env.SITE + "/news/")) cands.add(c); };
+  try { for (const row of JSON.parse((await env.SUBS.get("fbtest-log")) || "[]")) { if (row.type !== "deleted" && row.url) add(row.url); } } catch (e) {}
+  for (const prefix of ["tgpost:", "xpost:"]) {
+    try { const l = await env.SUBS.list({ prefix }); for (const k of l.keys) add(k.name.slice(prefix.length)); } catch (e) {}
   }
-  if (gone.length) {
-    try {
-      const k = "fbtest-log";
-      const a = JSON.parse((await env.SUBS.get(k)) || "[]");
-      for (const id of gone) a.push({ type: "deleted", post_id: id, url: "", day: new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10), at: new Date().toISOString(), by: "dead-link sweep" });
-      await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
-    } catch (e) {}
+  // Only a link whose article has left the index is worth a network check.
+  const suspects = [...cands].filter((u) => {
+    const p = pathOfLink(env, u);
+    return !live.has(p.endsWith("/") ? p : p + "/");
+  });
+  for (const link of suspects.slice(0, 12)) {
+    out.checked++;
+    if (!(await linkIsDead(env, link))) continue;
+    out.dead.push(link);
+    // Facebook: every recorded post id for this link
+    const ids = new Set();
+    try { const k = await env.SUBS.get("fbpost:" + link); if (k) ids.add(String(k)); } catch (e) {}
+    try { for (const row of JSON.parse((await env.SUBS.get("fbtest-log")) || "[]")) { if (row.post_id && String(row.url || "").split("?")[0] === link) ids.add(String(row.post_id)); } } catch (e) {}
+    for (const id of ids) {
+      const r = await fbDeletePost(env, id);
+      if (!r.ok) continue;
+      out.fb.push(id);
+      try {
+        const log = JSON.parse((await env.SUBS.get("fbtest-log")) || "[]");
+        log.push({ type: "deleted", post_id: id, url: link, day: new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10), at: new Date().toISOString(), by: "social dead-link sweep" });
+        await env.SUBS.put("fbtest-log", JSON.stringify(log.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
+      } catch (e) {}
+    }
+    try { await env.SUBS.delete("fbpost:" + link); } catch (e) {}
+    // Telegram
+    const tgId = await env.SUBS.get("tgpost:" + link).catch(() => null);
+    if (tgId) {
+      const r = await tgDeleteMessage(env, tgId);
+      if (r.ok) { out.tg.push(String(tgId)); try { await env.SUBS.delete("tgpost:" + link); } catch (e) {} }
+    }
+    // X through Buffer
+    const xId = await env.SUBS.get("xpost:" + link).catch(() => null);
+    if (xId && xId !== "1") {
+      const r = await xDeletePost(env, xId);
+      if (r.ok) { out.x.push(String(xId)); try { await env.SUBS.delete("xpost:" + link); } catch (e) {} }
+      else out.x_failed.push({ post_id: String(xId), error: r.error || null });
+    }
   }
-  return { deleted: gone.length, ids: gone };
+  try { await env.SUBS.put("social-sweep", JSON.stringify({ ...out, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 30 }); } catch (e) {}
+  return out;
 }
 async function handleFbStats(env, url, req) {
   if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
@@ -2563,11 +2684,14 @@ export default {
     if (req.method === "GET" && url.pathname === "/fbtest") return json((JSON.parse((await env.SUBS.get("fbtest-log")) || "[]")).map((r) => ({ ...r, caption: r.caption || "" })));
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
     if ((req.method === "POST" || req.method === "DELETE") && url.pathname === "/fbpost/delete") return handleFbDelete(env, url, req);
+    if (req.method === "GET" && url.pathname === "/social/sweep") return json(await socialDeadLinkSweep(env));
+    if (req.method === "GET" && url.pathname === "/social/sweeplast") return json(JSON.parse((await env.SUBS.get("social-sweep")) || "null"));
     if (req.method === "POST" && url.pathname === "/fbcarousel") return handleFbCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/fbreel") return handleFbReel(env, req, url);
     if (req.method === "GET" && url.pathname === "/fbreel") return handleFbReelStatus(env);
     if (req.method === "GET" && url.pathname === "/fbstats") return handleFbStats(env, url, req);
     if (req.method === "POST" && url.pathname === "/xpost") return handleXPost(env, req);
+    if (req.method === "POST" && url.pathname === "/xpost/delete") return handleXDelete(env, req);
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/igstory") return handleIgStory(env, req);
     if (req.method === "POST" && url.pathname === "/fbstory") return handleFbStory(env, req);
@@ -2696,7 +2820,7 @@ export default {
       return;
     }
     ctx.waitUntil(pipelineGuard(env).then((r) => { if (r && r.ok === false) console.log("pipeline guard:", JSON.stringify(r)); }).catch((e) => console.log("pipeline guard failed:", e.message)));
-    ctx.waitUntil(fbDeadLinkSweep(env).then((r) => { if (r && r.deleted) console.log("dead-link sweep:", JSON.stringify(r)); }).catch((e) => console.log("dead-link sweep failed:", e.message)));
+    ctx.waitUntil(socialDeadLinkSweep(env).then((r) => { if (r && (r.dead || []).length) console.log("dead-link sweep:", JSON.stringify(r)); }).catch((e) => console.log("dead-link sweep failed:", e.message)));
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));

@@ -70,29 +70,6 @@ jobs:
           git commit -m "auto: trend desk article [bot]"
           # Two publishing runs can push at once. On a conflict, union-merge the
           # JSON data, rebuild the derived pages, and retry the push.
-          for i in 1 2 3; do
-            # A rebuild earlier in the job can leave generated pages dirty; a dirty tree aborts
-            # the merge and the push retry then fails. Commit the generated paths first.
-            git add data news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml 2>/dev/null || true
-            [ -d stories ] && git add stories || true
-            git commit -m "auto: trend desk article [bot]" || true
-            git fetch -q origin main
-            git merge --no-commit --no-ff origin/main || true
-            if git diff --name-only --diff-filter=U | grep -q .; then
-              echo "conflicts on attempt $i - resolving"
-              node tools/resolve_conflicts.mjs
-              node scripts/build-site.mjs --all
-              node tools/generate-rss.mjs
-            fi
-            git add data news category phones compare guides author index.html sitemap.xml sitemap-pages.xml sitemap-articles.xml news-sitemap.xml rss.xml
-          [ -d stories ] && git add stories || true
-            if git diff --cached --name-only -z | xargs -0 grep -l '^<<<<<<<' 2>/dev/null; then
-              echo "conflict markers left - aborting merge"
-              git merge --abort || true
-              sleep 10
-              continue
-            fi
-            git commit -m "auto: trend desk article [bot]" || true
           # 21 Dec 2026 (owner via main): pushing belongs to commit-batch.yml now. The local
           # commit above only keeps this run's tree tidy; the steps below upload the patch.
           echo "changes committed locally; commit-batch.yml will push them"

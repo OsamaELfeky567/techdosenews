@@ -33,9 +33,6 @@ jobs:
           git add -A
           if git diff --staged --quiet; then echo "no changes"; exit 0; fi
           git commit -m "auto: ai companies ranking [bot]"
-          for i in 1 2 3; do
-            git fetch -q origin main
-            if ! git rebase -X theirs origin/main; then git rebase --abort || true; sleep 10; continue; fi
           # 21 Dec 2026 (owner via main): pushing belongs to commit-batch.yml now. The local
           # commit above only keeps this run's tree tidy; the steps below upload the patch.
           echo "changes committed locally; commit-batch.yml will push them"

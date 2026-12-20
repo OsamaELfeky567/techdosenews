@@ -4396,7 +4396,52 @@
     "tried": 0,
     "rejected": 2
    }
+  },
+  "2026-12-21": {
+   "runs": 1,
+   "rejected": [
+    {
+     "at": "2026-12-20T22:01:52.279Z",
+     "reason": "same source story as art-1797669043571-w6pubn"
+    }
+   ],
+   "counts": {
+    "same source story as art-N-wNpubn": 1
+   },
+   "ai_failures": {},
+   "question_only": [],
+   "statuses": {
+    "no_article_passed": 1
+   },
+   "runs_list": [
+    {
+     "at": "2026-12-20T22:01:52.279Z",
+     "tried": 0,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null
+    }
+   ],
+   "opening_gate": {
+    "passed": 0,
+    "rejected": 0,
+    "reasons": {},
+    "share_passed": null
+   },
+   "drafts": [],
+   "quality_rejection": {
+    "tried": 0,
+    "rejected": 1,
+    "share": null
+   },
+   "last": {
+    "at": "2026-12-20T22:01:52.279Z",
+    "status": "no_article_passed",
+    "candidates": 5,
+    "tried": 0,
+    "rejected": 1
+   }
   }
  },
- "updated": "2026-12-20T21:48:12.307Z"
+ "updated": "2026-12-20T22:01:52.279Z"
 }

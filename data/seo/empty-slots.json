@@ -1,5 +1,28 @@
 [
   {
+    "at": "2026-12-20T18:51:55.251Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 2,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "GTA 6 Has \"Given a Spark to the Whole Industry,\" Says BioShock and Judas Creator Ken Levin",
+        "source": "IGN",
+        "reason": "structure 2 empty <li>; 1 empty <h2>"
+      },
+      {
+        "title": "Of course AI can’t make GTA VI",
+        "source": "The Verge",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      }
+    ],
+    "errors": [
+      "structure: 2 empty <li>; 1 empty <h2>",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ]
+  },
+  {
     "at": "2026-12-20T07:57:12.619Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

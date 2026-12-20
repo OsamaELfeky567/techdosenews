@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-20T18:51:55.251Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "IGN",
+      "The Verge"
+    ],
+    "reasons": [
+      "structure: 2 empty <li>; 1 empty <h2>",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ]
+  },
+  {
     "at": "2026-12-20T07:57:12.619Z",
     "status": "no_article_passed",
     "words_tried": [],

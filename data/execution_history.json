@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-20T18:51:55.251Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "structure: 2 empty <li>; 1 empty <h2>",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T18:43:13.227Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -535,19 +545,6 @@
       "thin after dropping unverified numbers (647w)",
       "body rejected: too short (642w)",
       "thin before expansion 139w < 143"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-19T10:43:11.036Z",
-    "status": "run_cap",
-    "title": "",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.6-flash: fetch failed",
-      "thin after dropping unverified numbers (615w)",
-      "thin after dropping unverified numbers (590w)",
-      "layer rejected: missing"
     ],
     "provider": ""
   }

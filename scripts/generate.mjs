@@ -1122,7 +1122,11 @@ async function main() {
   const feeds = await Promise.all([{ id: 'gtrends', name: 'Google Trends', trust_score: 70, _trends: true }, ...sources].map(async s => {
     if (s._trends) return { s, items: await trendFeed(now) };
     try { return { s, items: parseFeed(await get(s.url, 15000)) }; }
-    catch (e) { res.errors.push('feed ' + s.id + ': ' + e.message); return { s, items: [] }; }
+    catch (e1) {
+      // one retry: a transient TLS/DNS failure on the runner must not drop a whole source for the run (21 Dec 2026)
+      try { await sleep(1500 + Math.floor(Math.random() * 2000)); const items2 = parseFeed(await get(s.url, 15000)); log('feed retry ok:', s.id); return { s, items: items2 }; }
+      catch (e2) { res.errors.push('feed ' + s.id + ': ' + e2.message); return { s, items: [] }; }
+    }
   }));
   log('feeds ok:', feeds.filter(f => f.items.length).length + '/' + feeds.length);
 
@@ -1293,9 +1297,18 @@ async function main() {
   // 07:00. Eight candidates is enough for one article; the dispatcher brings another run in under an hour.
   // A source with no site data behind it cannot carry an editorial layer (owner via main, 19 Dec 2026). The
   // check costs nothing here and saves the whole generation on a draft that would be refused at the end.
-  { const grounded = uniq.filter(c => { try { return groundFacts(c).length > 0; } catch { return false; } });
-    if (grounded.length) { log('  source gate: ' + grounded.length + ' of ' + uniq.length + ' candidates carry site data for the layer; ' + (uniq.length - grounded.length) + ' skipped before any AI call'); uniq.length = 0; uniq.push(...grounded); }
-    else log('  source gate: none of ' + uniq.length + ' candidates carries site data - the run keeps them and will refuse the layer'); }
+  // 21 Dec 2026 (main): zero-article runs are not acceptable while the fresh pool still has candidates. The
+  // source gate stays first (a story with no site data behind it usually cannot carry a layer), but it orders
+  // the run instead of emptying it, and the ungrounded tail is capped so it cannot spend the quota.
+  const MAX_UNGROUNDED_TRY = +(E.MAX_UNGROUNDED_TRY || 3);
+  {
+    for (const c of uniq) { try { c._ground = groundFacts(c); } catch { c._ground = []; } c._grounded = (c._ground || []).length > 0; }
+    const g = uniq.filter(c => c._grounded), rest = uniq.filter(c => !c._grounded);
+    log('  source gate: ' + g.length + ' of ' + uniq.length + ' candidates carry site data for the layer; ' + rest.length + ' follow without data, at most ' + MAX_UNGROUNDED_TRY + ' of them per run');
+    // the mix steer belongs here, after every other ordering: non-phone first inside each group while the day is short
+    const mixFront = (arr) => { const np = arr.filter(c => !c.phoneish), ph = arr.filter(c => c.phoneish); const k = Math.min(np.length, Math.max(0, MIX_NON_PHONE_MIN - nonPhoneToday)); return [...np.slice(0, k), ...ph, ...np.slice(k)]; };
+    uniq.length = 0; uniq.push(...mixFront(g), ...mixFront(rest).slice(0, MAX_UNGROUNDED_TRY));
+  }
   const MAX_TRY = +(E.MAX_TRY || Math.min(uniq.length, 8));
   // 17 Dec 2026: three runs in a row died on the first 429 (Groq rate limit + Gemini "high demand") and
   // nothing published for six hours. A provider failure now costs one candidate, not the run.

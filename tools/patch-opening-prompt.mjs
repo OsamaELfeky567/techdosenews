@@ -880,6 +880,121 @@ if (s.includes("grounding crypto:")) { /* already there */ }
 else if (s.includes(S40_ANCHOR)) { s = s.replace(S40_ANCHOR, S40_NEW); applied.push('crypto prices and market readings ground a story'); }
 else missing.push('crypto grounding');
 
+// 41) the evergreen queue (main, 21 Dec 2026): pages built from our own verified readings, for the runs where the
+// fresh news stream cannot carry a layer. Two templates - the cheapest handset of each brand from the Egyptian price
+// table, and a comparison of the official AI model prices. Every number comes from our files with its reading date,
+// each page is generated once (its title is checked against published and archived articles), and the queue only
+// opens when today's fresh news is short of grounded candidates or the day still needs non-phone/question content.
+const S41_FN = `function evergreenCandidates(now, index) {
+  const out = [];
+  const published = index.map(a => String(a.title || ''));
+  try { const arch = rj('data/articles/archive.json', []); if (Array.isArray(arch)) for (const a of arch) published.push(String((a && a.title) || a || '')); } catch (e) { }
+  const brandAr = { Apple: 'آبل', Samsung: 'سامسونج', Xiaomi: 'شاومي', OPPO: 'أوبو', vivo: 'فيفو', realme: 'ريلمي', HONOR: 'هونر', Infinix: 'إنفينكس', TECNO: 'تكنو', OnePlus: 'ون بلس' };
+  try {
+    const models = rj('data/phones/models.json', []);
+    const pr = rj('data/phones/prices.json', {});
+    const asOf = String(pr.as_of || '').slice(0, 10);
+    const rows = pr.models || {};
+    const byBrand = {};
+    for (const m of models) {
+      const r = rows[m.slug], eg = r && r.EG;
+      if (!eg || !eg.min) continue;
+      (byBrand[m.brand] = byBrand[m.brand] || []).push({ m, eg });
+    }
+    for (const brand of Object.keys(byBrand)) {
+      const list = byBrand[brand];
+      if (list.length < 2) continue;
+      const ar = brandAr[brand] || brand;
+      if (published.some(t => t.indexOf('أرخص موبايل ' + ar) >= 0)) continue;
+      const title = 'أرخص موبايل ' + ar + ' في مصر — الأسعار المرصودة';
+      const sorted = list.slice().sort((a, b) => (a.eg.min - b.eg.min));
+      const lines = ['تاريخ الرصد: ' + asOf + '. كل سعر مسجّل من متجر مصري يوم الرصد، والمتوسط بين أقل وأعلى سعر مسجّل.', 'الموديلات مرتبة من الأرخص إلى الأغلى:'];
+      for (const x of sorted) {
+        const hi = x.eg.max || x.eg.min;
+        const avg = x.eg.avg || Math.round((x.eg.min + hi) / 2);
+        const sp = x.m.specs || {};
+        lines.push('- ' + x.m.name_ar + ' (' + x.m.name_en + '): من ' + x.eg.min + ' إلى ' + hi + ' جنيه، المتوسط ' + avg + ' جنيه' + (sp.chip ? ' — المعالج ' + sp.chip : '') + (sp.screen ? '، الشاشة ' + sp.screen : ''));
+      }
+      const body = lines.join('\\n');
+      out.push({ title, link: 'https://td-arabi.com/prices/egypt/', noFetch: true, text: body, fullText: body, sourceName: 'رصد أسعار td-arabi', date: now, geo: 'EG', trend: 0, score: 62, qIntent: 'price', singleSourceOk: true, qAsk: 'أرخص موبايل ' + ar + ' في مصر بكام؟', phoneish: true, evergreen: 'brand-cheapest' });
+    }
+  } catch (e) { log('evergreen brands failed:', e.message); }
+  try {
+    const ai = rj('data/ai/models.json', {});
+    const list = (ai.models || []).filter(m => m.price_in != null && m.price_out != null);
+    if (list.length >= 5 && !published.some(t => t.indexOf('مقارنة أسعار نماذج') >= 0)) {
+      const sorted = list.slice().sort((a, b) => (a.price_in - b.price_in)).slice(0, 12);
+      const lines = ['تاريخ القراءة: ' + (ai.as_of || '') + '. الأسعار رسمية لكل مليون توكن.', 'النماذج مرتبة من الأرخص في سعر الدخل:'];
+      for (const m of sorted) lines.push('- ' + m.name + ': دخل ' + m.price_in + ' دولار وخروج ' + m.price_out + ' دولار لكل مليون توكن' + (m.context ? '، سياق ' + m.context + ' توكن' : ''));
+      const body = lines.join('\\n');
+      const title = 'مقارنة أسعار نماذج الذكاء الاصطناعي: إيه أرخص نموذج لشغلك اليومي؟';
+      out.push({ title, link: 'https://td-arabi.com/ai/', noFetch: true, text: body, fullText: body, sourceName: 'أسعار النماذج الرسمية', date: now, trend: 0, score: 62, qIntent: 'compare', singleSourceOk: true, qAsk: 'إيه أرخص نموذج لشغلي اليومي؟ ' + sorted.slice(0, 3).map(m => m.name).join(' أو '), evergreen: 'ai-prices' });
+    }
+  } catch (e) { log('evergreen ai failed:', e.message); }
+  return out;
+}
+
+`;
+const S41_ANCHOR = "const TECH_KW = [";
+const S41_INJECT_OLD = "  if (E.QDESK_DEBUG === '1') {";
+const S41_INJECT_NEW = `  // evergreen queue (main, 21 Dec 2026): opens when the fresh stream cannot carry the day. It is tried after the
+  // news candidates, so a day with enough grounded stories never sees it.
+  if (String(E.EVERGREEN || '1') !== '0' && !TREND_DESK) {
+    const EVERGREEN_MIN = +(E.EVERGREEN_MIN || 8);
+    let newsGrounded = 0;
+    try {
+      for (const c of cands.slice().sort((a, b) => b.score - a.score).slice(0, 40)) { try { if (groundFacts(c).length) newsGrounded++; } catch { } }
+    } catch (e) { log('evergreen gate failed:', e.message); }
+    if (needMix || needQuestion || newsGrounded < EVERGREEN_MIN) {
+      const ev = evergreenCandidates(now, index);
+      if (ev.length) { cands.push(...ev); log('evergreen queue: ' + ev.length + ' candidate(s), fresh grounded news ' + newsGrounded + '/' + EVERGREEN_MIN + ' | ' + ev.map(c => c.title.slice(0, 45)).join(' || ')); }
+      else log('evergreen queue: nothing new to build');
+    } else log('evergreen queue: closed (fresh grounded news ' + newsGrounded + ' >= ' + EVERGREEN_MIN + ', mix and questions on target)');
+  }
+${S41_INJECT_OLD}`;
+if (s.includes('function evergreenCandidates')) { /* already there */ }
+else if (s.includes(S41_ANCHOR) && s.includes(S41_INJECT_OLD)) {
+  s = s.replace(S41_ANCHOR, S41_FN + S41_ANCHOR);
+  s = s.replace(S41_INJECT_OLD, S41_INJECT_NEW);
+  applied.push('evergreen queue: brand cheapest page per brand + AI model price comparison');
+} else missing.push('evergreen queue');
+
+
+// 42) one evergreen page per brand (21 Dec 2026): every brand page shares the same title template, so the generic
+// title-similarity tests read brand 2 as a duplicate of brand 1 and would have blocked the whole series.
+const S42_HELPER = `// evergreen pages share one template; the brand is what makes them different pages (21 Dec 2026)
+const evBrandKey = (t) => { const m = String(t || '').match(/أرخص موبايل (\\S+) في مصر/); if (m) return 'ev-brand:' + m[1]; return /مقارنة أسعار نماذج/.test(String(t || '')) ? 'ev-ai' : ''; };
+const evApart = (a, b) => { const x = evBrandKey(a), y = evBrandKey(b); return !!x && !!y && x !== y; };
+`;
+const S42_A = "function jaccard(a, b) { const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / (A.size + B.size - n); }";
+const S42_B_OLD = "if (c.qIntent ? (sameModelNumber(x.title, a.title) && jaccard(qTitleCore(x.title), qTitleCore(a.title)) > 0.4) : jaccard(x.title, a.title) > 0.4) { problems.push('near-duplicate title of ' + x.id); break; }";
+const S42_B_NEW = "if (!evApart(x.title, a.title) && (c.qIntent ? (sameModelNumber(x.title, a.title) && jaccard(qTitleCore(x.title), qTitleCore(a.title)) > 0.4) : jaccard(x.title, a.title) > 0.4)) { problems.push('near-duplicate title of ' + x.id); break; }";
+const S42_C_OLD = "  for (const c of cands) if (!uniq.some(u => jaccard(u.title, c.title) > 0.55)) uniq.push(c);";
+const S42_C_NEW = "  for (const c of cands) if (!uniq.some(u => jaccard(u.title, c.title) > 0.55 && !evApart(u.title, c.title))) uniq.push(c);";
+const S42_D_OLD = "if (c.qIntent ? (sameModelNumber(x.title, c.title) && jaccard(qTitleCore(x.title), qTitleCore(c.title)) > 0.4) : jaccard(x.title, c.title) > 0.4) return x.id;";
+const S42_D_NEW = "if (!evApart(x.title, c.title) && (c.qIntent ? (sameModelNumber(x.title, c.title) && jaccard(qTitleCore(x.title), qTitleCore(c.title)) > 0.4) : jaccard(x.title, c.title) > 0.4)) return x.id;";
+const S42_E_OLD = "if (ofEntity.some(a => sameTopic(a.title, title))) return";
+const S42_E_NEW = "if (ofEntity.some(a => sameTopic(a.title, title) && !evApart(a.title, title))) return";
+if (s.includes('const evApart')) { /* already there */ }
+else if (s.includes(S42_A) && s.includes(S42_B_OLD) && s.includes(S42_C_OLD) && s.includes(S42_D_OLD) && s.includes(S42_E_OLD)) {
+  s = s.replace(S42_A, S42_A + '\n' + S42_HELPER);
+  s = s.replace(S42_B_OLD, S42_B_NEW);
+  s = s.replace(S42_C_OLD, S42_C_NEW);
+  s = s.replace(S42_D_OLD, S42_D_NEW);
+  s = s.replace(S42_E_OLD, S42_E_NEW);
+  applied.push('evergreen titles: one page per brand survives the near-duplicate tests');
+} else missing.push('evergreen brand dedup');
+
+
+// 43) grounding reads the question too (21 Dec 2026): an AI price comparison asks about models in its qAsk, not in its
+// title, so matching only the title left the page with no fact and no layer.
+const S43_OLD = "const hit = hasTerm(String(c.title || ''), m.name);";
+const S43_NEW = "const hit = hasTerm(String(c.title || '') + ' ' + String(c.qAsk || ''), m.name);";
+if (s.includes(S43_NEW)) { /* already there */ }
+else if (s.includes(S43_OLD)) { s = s.replace(S43_OLD, S43_NEW); applied.push('groundFacts: AI models matched from the question as well as the title'); }
+else missing.push('groundFacts ai qAsk');
+
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

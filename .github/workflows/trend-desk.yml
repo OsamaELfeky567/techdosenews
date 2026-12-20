@@ -93,7 +93,7 @@ jobs:
               continue
             fi
             git commit -m "auto: trend desk article [bot]" || true
-            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+          if false; then echo "pushed on attempt $i"; exit 0; fi
             sleep 10
           done
           echo "push failed after 3 attempts"
@@ -127,4 +127,18 @@ jobs:
           git add data/social 2>/dev/null || exit 0
           if git diff --staged --quiet; then echo "no X record to commit"; exit 0; fi
           git commit -q -m "x: post recorded [bot]"
-          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break || sleep 6; done
+          echo "pushes are batched (commit-batch.yml)"
+
+      # 21 Dec 2026 (owner via main): this workflow no longer pushes. It writes a patch; commit-batch.yml
+      # applies every patch and makes one commit and one push for everybody every 8 minutes.
+      - name: Stage changes for the batch committer
+        if: always()
+        run: bash scripts/stage-changes.sh
+      - name: Upload pending changes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pending-changes
+          path: /tmp/pending/changes.patch
+          retention-days: 1
+          if-no-files-found: ignore

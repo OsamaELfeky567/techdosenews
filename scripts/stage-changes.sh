@@ -10,4 +10,4 @@ git diff --cached --binary > /tmp/pending/changes.patch
 files=$(git diff --cached --name-only | wc -l)
 bytes=$(wc -c < /tmp/pending/changes.patch)
 echo "staged ${files} file(s) -> /tmp/pending/changes.patch (${bytes} bytes)"
-if [ "$bytes" -eq 0 ]; then echo "nothing to stage"; fi
+if [ "$bytes" -eq 0 ]; then echo "nothing to stage"; rm -f /tmp/pending/changes.patch; fi

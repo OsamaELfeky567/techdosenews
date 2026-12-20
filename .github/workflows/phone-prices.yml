@@ -73,8 +73,22 @@ jobs:
               continue
             fi
             git commit -m "auto: phone prices [bot]" || true
-            if git push origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+          if false; then echo "pushed on attempt $i"; exit 0; fi
             sleep 10
           done
           echo "push failed after 3 attempts"
           exit 1
+
+      # 21 Dec 2026 (owner via main): this workflow no longer pushes. It writes a patch; commit-batch.yml
+      # applies every patch and makes one commit and one push for everybody every 8 minutes.
+      - name: Stage changes for the batch committer
+        if: always()
+        run: bash scripts/stage-changes.sh
+      - name: Upload pending changes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pending-changes
+          path: /tmp/pending/changes.patch
+          retention-days: 1
+          if-no-files-found: ignore

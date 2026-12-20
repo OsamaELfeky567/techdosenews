@@ -1146,6 +1146,7 @@ function writeModelPrices(items) {
   const vendor = s => { const w = NORM(s).split(' ')[0] || ''; return ALIAS[w] || w; };
   const toks = s => NORM(s).split(' ').filter(w => w.length > 1 && !BRAND_WORDS.has(w) && !['4g', '5g', 'lte'].includes(w));
   const LINE_WORDS = new Set(['pro', 'max', 'plus', 'ultra', 'fe', 'lite', 'mini', 'note', 'edge', 'fold', 'flip', 'se', 'prime', 'neo', 'برو', 'ماكس', 'بلس', 'الترا', 'نوت']);
+  const LINE_MARK = new Set(['redmi', 'poco', 'iqoo', 't', 'c', 'y', 'a', 's', 'm']);
   const out = rj(PRICES, { as_of: today, models: {} });
   out.models = out.models || {};
   let rows = 0;
@@ -1185,12 +1186,27 @@ function writeModelPrices(items) {
       // A line word on the row that the model does not carry means a different phone: "Xiaomi 17 Pro"
       // is not "Xiaomi 17", and giving it to the plain model produced a 190% spread (20 Dec 2026).
       if (have.some(w => LINE_WORDS.has(w) && !want.includes(w))) return false;
+      // The product URL is the canonical name, and the store title sometimes is not: eight rows titled
+      // "Xiaomi 17" were the Redmi 17 (12k-15k), which would have put a budget phone's price on the
+      // flagship (owner via main, 20 Dec 2026). A line marker in the URL that the model does not carry
+      // means a different phone, and the URL must name the model's own tokens.
+      const slugRaw = NORM(String(r.url || '').replace(/^https?:\/\/[^/]+\//, '').replace(/[-_/]+/g, ' ')).split(' ').filter(w => w.length > 1);
+      const slugToks = toks(slugRaw.join(' '));
+      if (slugRaw.length) {
+        const modelLine = /redmi/i.test(m.name_en) ? 'redmi' : /poco/i.test(m.name_en) ? 'poco' : null;
+        if (modelLine) { if (!slugRaw.includes(modelLine)) return false; }
+        else if (slugRaw.includes('redmi') || slugRaw.includes('poco')) return false;
+        if (slugToks.length && !want.every(w => slugToks.includes(w))) return false;
+      }
       const owners = ownedBy.get(r.key || r.url || String(r.price)) || [];
       if (owners.length > 1 && !owners.every(o => o === m.slug)) return false;
       if (caps.length && r.storage && !caps.includes(+r.storage)) return false;
       return true;
     });
-    if (!hit.length) continue;
+    // A row this script wrote must also be removable by it: a stale Egypt row outlived its offer and
+    // kept a wrong price on the model (found on Xiaomi 17, 20 Dec 2026).
+    const drop = () => { const cur = out.models[m.slug]; if (cur && cur.EG && cur.EG.source === 'egypt-catalog') delete cur.EG; };
+    if (!hit.length) { drop(); continue; }
     // One row per model, and the number that answers "how much does it cost" is the base capacity's:
     // mixing 256GB with 1TB made a 48% spread look like a market range (owner via main, 20 Dec 2026).
     const caps2 = [...new Set(hit.map(r => +r.storage || 0).filter(Boolean))].sort((a, b) => a - b);
@@ -1201,7 +1217,7 @@ function writeModelPrices(items) {
     // versions matched on the same name (Smart 10 vs Smart 10 HD, 64GB vs 256GB). An average of those
     // is a number nobody should act on, so the model keeps no price row and the reason is recorded
     // (owner via main, 20 Dec 2026).
-    if (lo > 0 && hi / lo > 1.4) { spread.push({ slug: m.slug, min: lo, max: hi, n: vals.length, pct: Math.round((hi / lo - 1) * 100) }); continue; }
+    if (lo > 0 && hi / lo > 1.4) { spread.push({ slug: m.slug, min: lo, max: hi, n: vals.length, pct: Math.round((hi / lo - 1) * 100) }); drop(); continue; }
     out.models[m.slug] = out.models[m.slug] || {};
     out.models[m.slug].EG = { currency: 'EGP', min: lo, max: hi, n: vals.length, source: 'egypt-catalog', date: today };
     rows++;

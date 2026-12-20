@@ -154,6 +154,10 @@ const Q_INTENTS = [
 ];
 function qIntentOf(t) { const s = String(t || ''); for (const [k, rx] of Q_INTENTS) if (rx.test(s)) return k; return ''; }
 const QUESTION_SHARE_MIN = +(E.QUESTION_SHARE_MIN || 0.5);
+// Owner via main, 20 Dec 2026: the day's six were all phones. At least two of a day's articles should be non-phone
+// (companies, AI, crypto, world news). A steer, not a gate: a day with no worthy non-phone story stays short.
+const MIX_NON_PHONE_MIN = +(E.MIX_NON_PHONE_MIN || 2);
+const PHONE_RX = /(^|[^a-z])(iphone|galaxy|redmi|poco|reno|pixel|infinix|tecno|realme|oneplus|huawei|nokia|motorola)([^a-z]|$)|آيفون|جالكسي|جالاكسي|شاومي|ريدمي|أوبو|اوبو|فيفو|إنفينكس|انفينكس|تكنو|ريلمي|هونر|هاتف|موبايل|سعر ومواصفات/i;
 // Owner via main, 17 Dec 2026 (quota emergency): while the provider quota is short, spend it on
 // question-shaped candidates only - one complete article beats three thin ones. QUESTION_ONLY=1 turns the
 // day into question candidates only; it is a temporary switch, not a change to volume or the floor.
@@ -1073,6 +1077,12 @@ async function main() {
   const todayArts = index.filter(a => (a.date || '').startsWith(today));
   const qToday = todayArts.filter(a => qIntentOf(a.title)).length;
   const qShare = todayArts.length ? qToday / todayArts.length : 0;
+  // mix of today's published articles: a phone article is one filed under 'phones', or an older entry whose title
+  // names a handset; everything else counts as non-phone
+  const isPhoneArt = (a) => a.category === 'phones' || (!a.category && PHONE_RX.test(a.title || ''));
+  const phoneToday = todayArts.filter(isPhoneArt).length;
+  const nonPhoneToday = todayArts.length - phoneToday;
+  const needMix = nonPhoneToday < MIX_NON_PHONE_MIN && todayArts.length < MAX_PER_DAY;
   const needQuestion = qShare < QUESTION_SHARE_MIN;
   if (TREND_DESK) {
     const cairoH = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(now);
@@ -1128,7 +1138,7 @@ async function main() {
     const bsh = bestSellerHit(hay);
     // A story that is trending in the Gulf scores higher than the same story trending elsewhere (owner: Gulf first).
     const GEO_BOOST = { SA: 20, AE: 16, KW: 14, QA: 14, BH: 14, OM: 12, EG: 8 }[it.geo] || 0;
-    cands.push({ ...it, tracked, gaming: !!s.gaming_only, sourceId: s.id, sourceName: s.name, trust: s.trust_score || 50, ageH, geo: it.geo || '', bsRank: bsh ? bsh.rank : 0, bsName: bsh ? bsh.name : '', score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) + GEO_BOOST + (bsh ? bsh.boost : 0) });
+    cands.push({ ...it, tracked, gaming: !!s.gaming_only, sourceId: s.id, sourceName: s.name, trust: s.trust_score || 50, ageH, geo: it.geo || '', bsRank: bsh ? bsh.rank : 0, bsName: bsh ? bsh.name : '', phoneish: (s.category === 'mobile') || PHONE_RX.test(it.title), score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) + GEO_BOOST + (bsh ? bsh.boost : 0) });
     const kwHit = KW.find(k => k.length > 3 && hay.includes(k));
     if (kwHit) { const last = cands[cands.length - 1]; last.kw = kwHit; last.score += KW_BOOST; }
   }
@@ -1140,7 +1150,7 @@ async function main() {
   // price and spec readings) join the pool and are tried before the news stream.
   if (needQuestion || QUESTION_ONLY) {
     const qc = questionCandidates(now, index);
-    if (qc.length) { cands.push(...qc); log('question desk:', qc.length, 'candidates |', qc.map(c => c.title.slice(0, 45)).join(' || ')); }
+    if (qc.length) { qc.forEach(c => { c.phoneish = true; }); cands.push(...qc); log('question desk:', qc.length, 'candidates |', qc.map(c => c.title.slice(0, 45)).join(' || ')); }
     else log('question desk: no candidate (share ' + qShare.toFixed(2) + ')');
   }
   if (E.QDESK_DEBUG === '1') { log('QDESK_DEBUG:', JSON.stringify((cands.filter(c => c.qIntent) || []).map(c => ({ title: c.title, digest: c.text })), null, 1).slice(0, 5000)); return finish('qdesk_debug'); }
@@ -1174,6 +1184,18 @@ async function main() {
     uniq.length = 0; uniq.push(...head, ...tail);
     log('quota order: longest sources first ->', head.slice(0, 5).map(c => (c.text || '').length + 'ch ' + c.title.slice(0, 35)).join(' | '));
   }
+  // mix steer (main, 20 Dec 2026): while the day is short of two non-phone articles, the best non-phone candidates
+  // go first. Capped so one run never spends all its attempts there: the phone stream keeps its turn in the same run.
+  if (needMix) {
+    const nonPhone = uniq.filter(c => !c.phoneish);
+    const front = Math.min(3, (MIX_NON_PHONE_MIN - nonPhoneToday) * 2);
+    if (nonPhone.length) {
+      const pick = nonPhone.slice(0, front);
+      const rest = uniq.filter(c => !pick.includes(c));
+      uniq.length = 0; uniq.push(...pick, ...rest);
+      log('mix: ' + phoneToday + ' phone / ' + nonPhoneToday + ' non-phone today (target ' + MIX_NON_PHONE_MIN + ') -> ' + pick.length + ' non-phone first: ' + pick.map(c => c.title.slice(0, 40)).join(' | '));
+    } else log('mix: ' + phoneToday + ' phone / ' + nonPhoneToday + ' non-phone today (target ' + MIX_NON_PHONE_MIN + ') -> no non-phone candidate in this run');
+  } else log('mix today:', phoneToday, 'phone /', nonPhoneToday, 'non-phone of', todayArts.length, '(target', MIX_NON_PHONE_MIN + ')');
   const bsHits = uniq.filter(c => c.bsRank).slice(0, 5);
   if (bsHits.length) log('best-seller stories:', bsHits.map(c => '#' + c.bsRank + ' ' + c.title.slice(0, 55)).join(' || '));
   log('candidates:', uniq.length);

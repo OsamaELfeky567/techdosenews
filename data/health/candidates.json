@@ -3588,24 +3588,35 @@
    }
   },
   "2026-12-20": {
-   "runs": 1,
+   "runs": 2,
    "rejected": [
     {
      "at": "2026-12-20T04:01:38.420Z",
      "reason": "same event within 72h: ومواصفات"
+    },
+    {
+     "at": "2026-12-20T04:43:30.423Z",
+     "reason": "same event within 72h: ومواصفات"
     }
    ],
    "counts": {
-    "same event within Nh: ومواصفات": 1
+    "same event within Nh: ومواصفات": 2
    },
    "ai_failures": {},
    "question_only": [],
    "statuses": {
-    "no_article_passed": 1
+    "no_article_passed": 2
    },
    "runs_list": [
     {
      "at": "2026-12-20T04:01:38.420Z",
+     "tried": 0,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null
+    },
+    {
+     "at": "2026-12-20T04:43:30.423Z",
      "tried": 0,
      "rejected": 1,
      "status": "no_article_passed",
@@ -3621,11 +3632,11 @@
    "drafts": [],
    "quality_rejection": {
     "tried": 0,
-    "rejected": 1,
+    "rejected": 2,
     "share": null
    },
    "last": {
-    "at": "2026-12-20T04:01:38.420Z",
+    "at": "2026-12-20T04:43:30.423Z",
     "status": "no_article_passed",
     "candidates": 11,
     "tried": 0,
@@ -3633,5 +3644,5 @@
    }
   }
  },
- "updated": "2026-12-20T04:01:38.420Z"
+ "updated": "2026-12-20T04:43:30.423Z"
 }

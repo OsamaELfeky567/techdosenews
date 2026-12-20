@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-20T04:43:25.942Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [],
+    "reasons": [
+      "feed nvidia: HTTP 403",
+      "feed techxar: fetch failed",
+      "candidate rejected: same event within 72h: ومواصفات"
+    ]
+  },
+  {
     "at": "2026-12-20T04:01:14.323Z",
     "status": "no_article_passed",
     "words_tried": [],

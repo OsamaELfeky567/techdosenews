@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-20T04:43:25.942Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed nvidia: HTTP 403",
+      "feed techxar: fetch failed",
+      "candidate rejected: same event within 72h: ومواصفات"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T04:01:14.323Z",
     "status": "no_article_passed",
     "title": "",
@@ -655,19 +666,6 @@
       "feed coindesk: HTTP 429",
       "layer rejected: too short (38w)",
       "no editorial layer for رصد أسعار td-arabi - not publishing without one"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-18T05:47:58.626Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: fetch failed",
-      "thin before expansion 144w < 325",
-      "thin after dropping unverified numbers (515w)",
-      "thin before expansion 297w < 325"
     ],
     "provider": ""
   }

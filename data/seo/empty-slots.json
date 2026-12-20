@@ -1,5 +1,24 @@
 [
   {
+    "at": "2026-12-20T04:43:25.942Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 11,
+    "tried": 0,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات شاومي ريدمي A7 برو 4G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "same event within 72h: ومواصفات"
+      }
+    ],
+    "errors": [
+      "feed nvidia: HTTP 403",
+      "feed techxar: fetch failed",
+      "candidate rejected: same event within 72h: ومواصفات"
+    ]
+  },
+  {
     "at": "2026-12-20T04:01:14.323Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

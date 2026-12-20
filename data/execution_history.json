@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-20T23:51:57.403Z",
+    "status": "published",
+    "title": "أرخص موبايل آبل في مصر — الأسعار المرصودة",
+    "errors": [
+      "layer rejected: too short (34w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-20T22:26:03.414Z",
     "status": "published",
     "title": "أرخص موبايل سامسونج في مصر بكام؟",
@@ -516,17 +525,6 @@
       "feed decrypt: This operation was aborted",
       "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
       "thin after dropping unverified numbers (585w)"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-19T15:37:15.206Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed decrypt: This operation was aborted",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (639w)"
     ],
     "provider": ""
   }

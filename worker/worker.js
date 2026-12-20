@@ -2169,7 +2169,9 @@ async function xDeletePost(env, postId) {
     try {
       const d = await bufferGql(env, `mutation { deletePost(input: { id: "${xLit(postId)}" }) { ${field} } }`);
       if (!d || !d.deletePost) { lastErr = "buffer returned no result"; continue; }
-      return { ok: true, via: field };
+      // Buffer answers the same for an id that does not exist, so this is "accepted", not "confirmed
+      // gone" (probed with a fake id, 20 Dec 2026). It is recorded that way and never reported as done.
+      return { ok: true, via: field, unverified: true };
     } catch (e) { lastErr = String(e.message || e).slice(0, 140); }
   }
   return { ok: false, error: lastErr };
@@ -2186,7 +2188,7 @@ async function handleXDelete(env, req) {
   const r = await xDeletePost(env, id);
   if (!r.ok) return json({ ok: false, error: "buffer delete failed", detail: r.error || null, post_id: id }, 502);
   if (key) { try { await env.SUBS.delete(key); } catch (e) {} }
-  return json({ ok: true, deleted: id, url: link || null });
+  return json({ ok: true, deleted: id, url: link || null, confirmed: !r.unverified, note: r.unverified ? "buffer accepts an unknown id too, so the delete is accepted but not confirmed" : null });
 }
 async function socialDeadLinkSweep(env) {
   const out = { checked: 0, dead: [], fb: [], tg: [], x: [], x_failed: [], index: "ok" };
@@ -2232,7 +2234,7 @@ async function socialDeadLinkSweep(env) {
     const xId = await env.SUBS.get("xpost:" + link).catch(() => null);
     if (xId && xId !== "1") {
       const r = await xDeletePost(env, xId);
-      if (r.ok) { out.x.push(String(xId)); try { await env.SUBS.delete("xpost:" + link); } catch (e) {} }
+      if (r.ok) { out.x.push(String(xId) + (r.unverified ? " (accepted, unconfirmed)" : "")); try { await env.SUBS.delete("xpost:" + link); } catch (e) {} }
       else out.x_failed.push({ post_id: String(xId), error: r.error || null });
     }
   }

@@ -100,14 +100,14 @@
   "galaxy-a17": {
    "EG": {
     "currency": "EGP",
-    "min": 14500,
+    "min": 15340,
     "max": 15647,
-    "n": 3,
+    "n": 2,
     "source": "egypt-catalog",
     "date": "2026-12-20",
-    "ram_variants": [
-     4,
-     6
+    "net_variants": [
+     "4g",
+     "5g"
     ]
    }
   },
@@ -361,15 +361,11 @@
   "galaxy-a17-5g": {
    "EG": {
     "currency": "EGP",
-    "min": 14500,
+    "min": 15340,
     "max": 15647,
-    "n": 3,
+    "n": 2,
     "source": "egypt-catalog",
-    "date": "2026-12-20",
-    "ram_variants": [
-     4,
-     6
-    ]
+    "date": "2026-12-20"
    }
   },
   "iphone-16": {
@@ -430,10 +426,14 @@
    "EG": {
     "currency": "EGP",
     "min": 18244,
-    "max": 19490,
-    "n": 2,
+    "max": 18244,
+    "n": 1,
     "source": "egypt-catalog",
-    "date": "2026-12-20"
+    "date": "2026-12-20",
+    "net_variants": [
+     "4g",
+     "5g"
+    ]
    }
   },
   "xiaomi-17": {},
@@ -485,11 +485,12 @@
    "EG": {
     "currency": "EGP",
     "min": 17664,
-    "max": 18188,
-    "n": 2,
+    "max": 17664,
+    "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-20"
    }
-  }
+  },
+  "infinix-smart-10": {}
  }
 }

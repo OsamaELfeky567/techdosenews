@@ -1203,6 +1203,14 @@ function writeModelPrices(items) {
         const urlCaps = (String(r.url || '').match(/(\d{2,4})\s*gb/gi) || []).map(x => parseInt(x, 10)).filter(n => n >= 16);
         if (r.storage && urlCaps.length && !urlCaps.includes(+r.storage)) return false;
       }
+      // 4G and 5G are two phones with one name: Redmi Note 17 came out 17,664 (4G) to 18,188 (5G) as
+      // if it were one range (20 Dec 2026). The model's own network marker - from its name, or from the
+      // chip in its official specs - decides which rows belong to it; a model with no marker takes only
+      // rows that carry none, and gets no price row rather than a mixed one.
+      const netOf = t => { const mm = String(t || '').toLowerCase().match(/\b(4g|5g)\b/); return mm ? mm[1] : ''; };
+      const mnet = netOf(m.name_en) || netOf((m.specs || {}).chip);
+      const rnet = netOf(r.name_en || r.name_ar);
+      if (mnet && rnet && rnet !== mnet) return false;
       const owners = ownedBy.get(r.key || r.url || String(r.price)) || [];
       if (owners.length > 1 && !owners.every(o => o === m.slug)) return false;
       if (caps.length && r.storage && !caps.includes(+r.storage)) return false;
@@ -1215,7 +1223,18 @@ function writeModelPrices(items) {
     // One row per model, and the number that answers "how much does it cost" is the base capacity's:
     // mixing 256GB with 1TB made a 48% spread look like a market range (owner via main, 20 Dec 2026).
     const caps2 = [...new Set(hit.map(r => +r.storage || 0).filter(Boolean))].sort((a, b) => a - b);
-    const base = caps2.length > 1 ? hit.filter(r => (+r.storage || 0) === caps2[0]) : hit;
+    let base = caps2.length > 1 ? hit.filter(r => (+r.storage || 0) === caps2[0]) : hit;
+    // A model whose name carries no network marker can still be sold as 4G and 5G: keep the group the
+    // store lists most often, and say so, instead of turning two phones into one range (20 Dec 2026).
+    const netOf2 = t => { const mm = String(t || '').toLowerCase().match(/\b(4g|5g)\b/); return mm ? mm[1] : ''; };
+    const nets = [...new Set(base.map(r => netOf2(r.name_en || r.name_ar)).filter(Boolean))];
+    let netVariants = null;
+    if (nets.length > 1) {
+      const cnt = {}; for (const r of base) { const n = netOf2(r.name_en || r.name_ar); if (n) cnt[n] = (cnt[n] || 0) + 1; }
+      const pick = Object.entries(cnt).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+      base = base.filter(r => { const n = netOf2(r.name_en || r.name_ar); return !n || n === pick; });
+      netVariants = nets.sort();
+    }
     const vals = (base.length ? base : hit).map(r => r.price);
     const lo = Math.min(...vals), hi = Math.max(...vals);
     // A spread wider than 40% on one model is not market movement on a phone: it is two different
@@ -1227,7 +1246,7 @@ function writeModelPrices(items) {
     // A range that spans two memory configurations is said so, not left to look like one version
     // (owner via main, 20 Dec 2026): vivo Y11D 128GB is sold at 4GB and 6GB RAM at 10,399 and 13,999.
     const rams = [...new Set((base.length ? base : hit).map(r => r.ram).filter(Boolean))].sort((a, b) => a - b);
-    out.models[m.slug].EG = { currency: 'EGP', min: lo, max: hi, n: vals.length, source: 'egypt-catalog', date: today, ...(rams.length > 1 ? { ram_variants: rams } : {}) };
+    out.models[m.slug].EG = { currency: 'EGP', min: lo, max: hi, n: vals.length, source: 'egypt-catalog', date: today, ...(rams.length > 1 ? { ram_variants: rams } : {}), ...(netVariants ? { net_variants: netVariants } : {}) };
     rows++;
   }
   fs.writeFileSync(PRICES, JSON.stringify(out, null, 1) + '\n');

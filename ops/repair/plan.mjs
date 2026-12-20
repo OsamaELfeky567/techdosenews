@@ -129,8 +129,13 @@ if (signals.freshness && signals.freshness.ok === false) {
   if (!(signals.beat && signals.beat.ok)) blocked.push('النبضة ميتة أو غير معروفة (R2) — الإطلاق سيكون بلا جدولة تضمنه');
   if (signals.workflows && (signals.workflows.busy || []).includes('generate.yml')) blocked.push('توليد جارٍ بالفعل — إطلاق ثانٍ قد ينشر مرتين');
   if (signals.history && signals.history.status === 'skipped_daily_cap') {
-    const hAge = signals.history.at ? Math.round((Date.now() - new Date(signals.history.at)) / 60000) : null;
-    if (hAge === null || hAge < 480) blocked.push(`آخر تشغيل رجع skipped_daily_cap (سقف اليوم ${hAge ?? '؟'} دقيقة) — الإطلاق مش هينشر، التوقف مقصود`);
+    // الحارس ليوم التشغيل الحالي بتوقيت القاهرة فقط. رن من يوم سابق ما يمنعش إطلاق
+    // بعد تجديد الحصة — السقف يُصفَّر مع اليوم لا مع مرور الوقت.
+    const cairoDay = (iso) => new Date(new Date(iso).getTime() + 2 * 3600 * 1000).toISOString().slice(0, 10);
+    const sameDay = signals.history.at && cairoDay(signals.history.at) === cairoDay(new Date().toISOString());
+    if (sameDay) {
+      blocked.push(`آخر تشغيل اليوم (بتوقيت القاهرة) رجع skipped_daily_cap — الإطلاق مش هينشر، التوقف مقصود`);
+    }
   }
   plan.push({
     id: 'R1',

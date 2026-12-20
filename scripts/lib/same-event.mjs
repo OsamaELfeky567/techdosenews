@@ -47,6 +47,17 @@ export function genericTitleWords(index) {
   GENERIC_TITLE_WORDS = new Set(n >= 30 ? [...df].filter(([, c]) => c / n >= 0.05).map(([w]) => w) : []);
   return GENERIC_TITLE_WORDS;
 }
+// Same product is not the same event (owner via main, 20 Dec 2026): "Galaxy S27 Ultra screen leak" and
+// "Galaxy S26 Ultra price and Fold 8 app" shared Galaxy, Ultra and Samsung, and were reported as one
+// event. A brand and a model line are what every headline in this site carries; the event is what is
+// left when they are taken out. The test is the owner's: if the two headlines can be written as two
+// different one-line summaries, they are two events.
+export const PRODUCT_WORDS = new Set(('samsung galaxy apple iphone xiaomi redmi poco oppo vivo honor infinix tecno realme itel nokia huawei motorola oneplus google pixel ' +
+  'ultra pro max plus lite fe fold flip note edge lte 4g 5g ' +
+  'سامسونج جالكسي جلاكسى جالاكسي ايفون آيفون شاومي ريدمي ريدمى اوبو أوبو فيفو هونر انفينكس إنفينكس تكنو ريلمي ريلمى نوكيا هواوي موتورولا ون بلس بيكسل ' +
+  'الترا ألترا برو ماكس بلس لايت فولد فليب نوت ايدج إيدج').split(/\s+/).filter(Boolean));
+const isProductWord = w => PRODUCT_WORDS.has(w) || /^[a-z]?\d{1,4}[a-z]?$/.test(w);
+
 export function sameEvent(a, x, index) {
   const A = topicSig(a.title), B = topicSig(x.title);
   if (A.size < 3 || B.size < 3) return false;
@@ -62,5 +73,7 @@ export function sameEvent(a, x, index) {
   if (es < 2) return false;
   const g = genericTitleWords(index);
   const shared = [...A].filter(w => B.has(w) && !g.has(w));
-  return shared.length >= 2;
+  if (shared.length < 2) return false;
+  // at least two of the shared words must be about the event, not about the product line
+  return shared.filter(w => !isProductWord(w)).length >= 2;
 }

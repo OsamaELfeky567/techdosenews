@@ -1224,7 +1224,10 @@ function writeModelPrices(items) {
     // (owner via main, 20 Dec 2026).
     if (lo > 0 && hi / lo > 1.4) { spread.push({ slug: m.slug, min: lo, max: hi, n: vals.length, pct: Math.round((hi / lo - 1) * 100) }); drop(); continue; }
     out.models[m.slug] = out.models[m.slug] || {};
-    out.models[m.slug].EG = { currency: 'EGP', min: lo, max: hi, n: vals.length, source: 'egypt-catalog', date: today };
+    // A range that spans two memory configurations is said so, not left to look like one version
+    // (owner via main, 20 Dec 2026): vivo Y11D 128GB is sold at 4GB and 6GB RAM at 10,399 and 13,999.
+    const rams = [...new Set((base.length ? base : hit).map(r => r.ram).filter(Boolean))].sort((a, b) => a - b);
+    out.models[m.slug].EG = { currency: 'EGP', min: lo, max: hi, n: vals.length, source: 'egypt-catalog', date: today, ...(rams.length > 1 ? { ram_variants: rams } : {}) };
     rows++;
   }
   fs.writeFileSync(PRICES, JSON.stringify(out, null, 1) + '\n');

@@ -1,5 +1,20 @@
 [
   {
+    "at": "2026-12-20T07:29:13.992Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "GSMArena",
+      "9to5Google"
+    ],
+    "reasons": [
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "structure: 2 empty <li>",
+      "structure: 2 empty <li>; 3 empty <p>"
+    ]
+  },
+  {
     "at": "2026-12-20T06:42:33.881Z",
     "status": "no_article_passed",
     "words_tried": [],

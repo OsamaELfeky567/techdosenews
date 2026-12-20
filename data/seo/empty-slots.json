@@ -1,5 +1,40 @@
 [
   {
+    "at": "2026-12-20T07:29:13.992Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 4,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "Google introduces Gemini Helium, a faster and cheaper model for heavy workloads",
+        "source": "GSMArena",
+        "reason": "same source story as art-1797669043571-w6pubn"
+      },
+      {
+        "title": "Google introduces Gemini Helium, the faster and more efficient model replacing Hydrogen",
+        "source": "Android Authority",
+        "reason": "same source story as art-1797669043571-w6pubn"
+      },
+      {
+        "title": "Deal: you can get the Galaxy S26 with a £310 discount and £150 cashback",
+        "source": "GSMArena",
+        "reason": "structure 2 empty <li>"
+      },
+      {
+        "title": "Nomad is back on Android, and its Galaxy S26 Ultra leather cases were worth the wait",
+        "source": "9to5Google",
+        "reason": "structure 2 empty <li>; 3 empty <p>"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "structure: 2 empty <li>",
+      "structure: 2 empty <li>; 3 empty <p>"
+    ]
+  },
+  {
     "at": "2026-12-20T06:42:33.881Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

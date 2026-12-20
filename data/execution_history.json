@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-20T07:29:13.992Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "structure: 2 empty <li>",
+      "structure: 2 empty <li>; 3 empty <p>"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T06:47:55.519Z",
     "status": "published",
     "title": "تفاصيل تصاميم هواتف آبل المقبلة عبر نماذج تجريبية جديدة",
@@ -643,18 +655,5 @@
       "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-18T09:15:12.008Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "layer rejected: missing",
-      "no editorial layer for التقنية بلا حدود - not publishing without one",
-      "structure: 1 empty <li>",
-      "candidate rejected: no named entity"
-    ],
-    "provider": ""
   }
 ]

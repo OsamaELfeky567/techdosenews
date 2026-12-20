@@ -83,7 +83,16 @@
     ],
     "path": "/news/apple-iphone-air-2-and-18-dummy-units-fiyc9e/",
     "hero_card": true,
-    "layout_variant": 1
+    "layout_variant": 1,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797749306065-fiyc9e.mp3",
+      "dur": 335.6,
+      "size": 2014220,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-20T07:31:56.985Z"
+    }
   },
   {
     "id": "art-1797745779354-ep6hvu",

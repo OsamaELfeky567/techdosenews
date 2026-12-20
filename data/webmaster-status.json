@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:53:55+02:00",
+ "updated": "2026-12-20T09:06:00+02:00",
  "bing": {
   "status": "needs Microsoft login, no data",
   "note": "Bing Webmaster cannot be read without a Microsoft account. Osama has it as a manual item (main, 12 Dec 2026). No nightly re-check until a login exists; earlier readings are in git history."
@@ -15,21 +15,32 @@
   "pages_in_search_changes": {
    "added": 13,
    "removed": 0,
-   "as_of": "2026-12-18"
+   "as_of": "2026-12-14",
+   "header_says": "Search updates to December 18",
+   "note": "العنوان بيقول 18 ديسمبر لكن النافذة المكتوبة نفسها 2–14 ديسمبر، والأرقام زي ما هي من 16 ديسمبر — الصفحة متجمدة."
   },
   "reindex_sent_today": 0,
-  "unread_notifications": 55,
-  "note": "Summary لسه موقوف من عند ياندكس (رسالتهم: البيانات مش بتتحدث مؤقتا). SQI مفيش بيانات كافية. الصفحات في البحث: 13 مضافة و0 محذوفة، وآخر تحديث 18 ديسمبر 03:00 (أول تغيير إيجابي بعد تجمد من 14 ديسمبر). زحف 18 ديسمبر رجّع 200 لصفحات جديدة. 0 مشاكل، توصية واحدة (2 وصف مكرر). 55 إشعار غير مقروء.",
-  "read_at": "2026-12-18 21:53 Cairo",
+  "unread_notifications": 54,
+  "note": "Summary لسه موقوف من عند ياندكس. مفيش كليكات ولا SQI (بيقول مفيش بيانات كافية). الصفحات في البحث 13 مضافة / 0 محذوفة — نفس رقم 16 و18 ديسمبر، فمفيش تحديث جديد. 0 مشاكل، توصية واحدة (2 وصف مكرر). الإشعارات 54 بدل 55. آخر زحف 20 ديسمبر بدل 18.",
+  "read_at": "2026-12-20 09:06 Cairo",
   "crawl": {
-   "last_crawl_date": "2026-12-18",
-   "last_change": "/news/android-18-beta-1-ai-features-and-security-h4imu8/ N/A -> 200"
+   "last_crawl_date": "2026-12-20",
+   "last_change": "/news/amd-radeon-rx-9050-r3gugr/ N/A -> N/A",
+   "recent": [
+    "/news/amd-radeon-rx-9050-r3gugr/ N/A -> N/A (20 Dec)",
+    "/news/xiaomi-begins-hyperos-4-1-beta-tests-jpgrjk/ N/A -> 404 (19 Dec)",
+    "/news/microsoft-post-quantum-cryptography-2027-nettik/ N/A -> 200 (19 Dec)",
+    "/news/samsung-galaxy-a07-4g-price-egypt-klannd/ N/A -> 200 (19 Dec)"
+   ],
+   "note": "الـ404 على مقال شاومي كان لحظة الزحف؛ الرابط بيرد 200 دلوقتي."
   },
   "crawl_window": {
    "from": "2026-11-23",
-   "to": "2026-12-18",
-   "http_2xx": 104,
-   "http_4xx": 0
-  }
+   "to": "2026-12-20",
+   "http_2xx": null,
+   "http_4xx": 0,
+   "note": "الصفحة بتعرض «1 HTTP 2XX» و«0 4XX» — الرقم ده مش زي 104 اللي اتسجل 18 ديسمبر، ومش واضح هل هو إجمالي ولا آخر يوم، والصفحة متجمدة؛ مسجل زي ما هو مش كإجمالي."
+  },
+  "notifications_note": "كل الـ54 روتينية: «Search base updated … No changes on the site»، آخرها 7 أكتوبر، وياندكس بيقول الإشعارات نفسها مش بتتبعت حالياً."
  }
 }

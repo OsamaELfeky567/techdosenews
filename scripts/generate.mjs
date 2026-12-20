@@ -276,7 +276,7 @@ function evergreenCandidates(now, index) {
         lines.push('- ' + x.m.name_ar + ' (' + x.m.name_en + '): من ' + x.eg.min + ' إلى ' + hi + ' جنيه، المتوسط ' + avg + ' جنيه' + (sp.chip ? ' — المعالج ' + sp.chip : '') + (sp.screen ? '، الشاشة ' + sp.screen : ''));
       }
       const body = lines.join('\n');
-      out.push({ title, link: 'https://td-arabi.com/prices/egypt/', noFetch: true, text: body, fullText: body, sourceName: 'رصد أسعار td-arabi', date: now, geo: 'EG', trend: 0, score: 62, qIntent: 'price', singleSourceOk: true, qAsk: 'أرخص موبايل ' + ar + ' في مصر بكام؟', phoneish: true, evergreen: 'brand-cheapest' });
+      out.push({ title, link: 'https://td-arabi.com/prices/egypt/', noFetch: true, text: body, fullText: body, sourceName: 'رصد أسعار td-arabi', date: now, geo: 'EG', trend: 0, score: 62, qIntent: 'price', singleSourceOk: true, qAsk: title, phoneish: true, facts: sorted.slice(0, 4).map(x => ({ name: 'رصد أسعار td-arabi (مصر)', url: 'https://td-arabi.com/prices/egypt/', as_of: asOf, value: 'من ' + x.eg.min + ' إلى ' + (x.eg.max || x.eg.min) + ' جنيه', label: 'سعر ' + x.m.name_ar + ' في مصر يوم الرصد' })), evergreen: 'brand-cheapest' });
     }
   } catch (e) { log('evergreen brands failed:', e.message); }
   try {
@@ -288,7 +288,7 @@ function evergreenCandidates(now, index) {
       for (const m of sorted) lines.push('- ' + m.name + ': دخل ' + m.price_in + ' دولار وخروج ' + m.price_out + ' دولار لكل مليون توكن' + (m.context ? '، سياق ' + m.context + ' توكن' : ''));
       const body = lines.join('\n');
       const title = 'مقارنة أسعار نماذج الذكاء الاصطناعي: إيه أرخص نموذج لشغلك اليومي؟';
-      out.push({ title, link: 'https://td-arabi.com/ai/', noFetch: true, text: body, fullText: body, sourceName: 'أسعار النماذج الرسمية', date: now, trend: 0, score: 62, qIntent: 'compare', singleSourceOk: true, qAsk: 'إيه أرخص نموذج لشغلي اليومي؟ ' + sorted.slice(0, 3).map(m => m.name).join(' أو '), evergreen: 'ai-prices' });
+      out.push({ title, link: 'https://td-arabi.com/ai/', noFetch: true, text: body, fullText: body, sourceName: 'أسعار النماذج الرسمية', date: now, trend: 0, score: 62, qIntent: 'compare', singleSourceOk: true, qAsk: title, facts: sorted.slice(0, 4).map(m => ({ name: 'أسعار النماذج الرسمية', url: 'https://td-arabi.com/ai/', as_of: ai.as_of || '', value: m.price_in + ' دولار دخل و' + m.price_out + ' خروج لكل مليون توكن', label: 'سعر ' + m.name })), evergreen: 'ai-prices' });
     }
   } catch (e) { log('evergreen ai failed:', e.message); }
   return out;

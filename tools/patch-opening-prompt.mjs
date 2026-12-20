@@ -660,6 +660,17 @@ else if (s.includes(S29_CALL) && s.includes(S29_PROMPT_OLD)) {
   applied.push('clause trim withdrawn, first-sentence length bound added to the prompt');
 } else missing.push('trim withdrawal');
 
+
+// 30) the same-event guard read the price-page template as an entity name (main, 20 Dec 2026).
+// All three rejections on 20 Dec were "same event within 72h: ومواصفات": entityKey() took the first long word of a
+// question-desk title, so every price/spec candidate shared one key and was treated as a repeat of the last one.
+// Template words are now skipped so the model name decides, as in the title check.
+const S30_OLD = "  const stop = new Set(['هذه', 'هذا', 'بعد', 'قبل', 'حول', 'خلال', 'ضد', 'بين', 'على', 'إلى', 'من', 'في', 'عن', 'كيف', 'لماذا', 'أفضل', 'جديد', 'جديدة']);";
+const S30_NEW = "  const stop = new Set(['هذه', 'هذا', 'بعد', 'قبل', 'حول', 'خلال', 'ضد', 'بين', 'على', 'إلى', 'من', 'في', 'عن', 'كيف', 'لماذا', 'أفضل', 'افضل', 'جديد', 'جديدة', 'ومواصفات', 'مواصفات', 'سعر', 'أسعار', 'اسعار', 'ومقارنة', 'مقارنة', 'أماكن', 'اماكن', 'يستحق', 'الشراء', 'شراء', 'موعد', 'الإطلاق', 'الاطلاق', 'دليل', 'مراجعة', 'ومراجعة', 'أخبار', 'اخبار']);";
+if (s.includes("'ومواصفات'")) { /* already there */ }
+else if (s.includes(S30_OLD)) { s = s.replace(S30_OLD, S30_NEW); applied.push('price-page template words no longer count as an entity name'); }
+else missing.push('entity key template words');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

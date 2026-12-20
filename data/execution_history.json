@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-20T07:57:12.619Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: same source story as art-1797669043571-w6pubn"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T07:29:13.992Z",
     "status": "no_article_passed",
     "title": "",
@@ -642,18 +651,5 @@
       "no editorial layer for التقنية بلا حدود - not publishing without one"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-18T09:57:12.818Z",
-    "status": "published",
-    "title": "كيفية استخدام ميزة ميوز الجديدة من ميتا لإنشاء الصور والفيديو",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "layer rejected: missing",
-      "no editorial layer for التقنية بلا حدود - not publishing without one",
-      "thin before expansion 216w < 227",
-      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

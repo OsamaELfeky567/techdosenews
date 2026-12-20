@@ -3588,7 +3588,7 @@
    }
   },
   "2026-12-20": {
-   "runs": 9,
+   "runs": 10,
    "rejected": [
     {
      "at": "2026-12-20T04:01:38.420Z",
@@ -3677,11 +3677,15 @@
     {
      "at": "2026-12-20T07:30:14.818Z",
      "reason": "structure 2 empty <li>; 3 empty <p>"
+    },
+    {
+     "at": "2026-12-20T07:57:18.253Z",
+     "reason": "same source story as art-1797669043571-w6pubn"
     }
    ],
    "counts": {
     "same event within Nh: ومواصفات": 3,
-    "same source story as art-N-wNpubn": 10,
+    "same source story as art-N-wNpubn": 11,
     "thin after unverified numbers dropped": 1,
     "same source story as art-N-epNhvu": 4,
     "entity daily cap: samsung already has N today": 1,
@@ -3694,7 +3698,7 @@
    },
    "question_only": [],
    "statuses": {
-    "no_article_passed": 5,
+    "no_article_passed": 6,
     "published": 4
    },
    "runs_list": [
@@ -3786,6 +3790,17 @@
      "question_only": null,
      "opening_gate": {
       "passed": 2,
+      "rejected": 0
+     }
+    },
+    {
+     "at": "2026-12-20T07:57:18.253Z",
+     "tried": 0,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 0,
       "rejected": 0
      }
     }
@@ -3995,17 +4010,17 @@
    ],
    "quality_rejection": {
     "tried": 8,
-    "rejected": 22,
-    "share": 275
+    "rejected": 23,
+    "share": 287.5
    },
    "last": {
-    "at": "2026-12-20T07:30:14.818Z",
+    "at": "2026-12-20T07:57:18.253Z",
     "status": "no_article_passed",
     "candidates": 4,
-    "tried": 2,
-    "rejected": 4
+    "tried": 0,
+    "rejected": 1
    }
   }
  },
- "updated": "2026-12-20T07:30:14.818Z"
+ "updated": "2026-12-20T07:57:18.253Z"
 }

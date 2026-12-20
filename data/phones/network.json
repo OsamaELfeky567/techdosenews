@@ -1,0 +1,258 @@
+{
+ "as_of": "2026-12-20",
+ "note": "الشبكة الخلوية لكل موديل منسوخة من صفحة الشركة المصنعة نفسها. الموديل اللي صفحته الرسمية مش بتقول الشبكة صراحةً مش موجود هنا، وما بيتحسبش تخمينًا.",
+ "models": {
+  "iphone-13": {
+   "net": "5G",
+   "source": "https://support.apple.com/en-us/111872",
+   "evidence": "Cellular and Wireless: 5G NR (Bands n1...n79), 5G NR mmWave; All models 5G (sub-6 GHz and mmWave)",
+   "checked": "2026-12-20"
+  },
+  "iphone-15": {
+   "net": "5G",
+   "source": "https://support.apple.com/en-us/111831",
+   "evidence": "Cellular and Wireless: 5G NR (Bands n1...n79), 5G NR mmWave; All models 5G (sub-6 GHz and mmWave)",
+   "checked": "2026-12-20"
+  },
+  "iphone-16": {
+   "net": "5G",
+   "source": "https://support.apple.com/en-us/121029",
+   "evidence": "Cellular and Wireless: FDD-5G NR, TDD-5G NR, 5G NR mmWave",
+   "checked": "2026-12-20"
+  },
+  "iphone-16-plus": {
+   "net": "5G",
+   "source": "https://support.apple.com/en-us/121030",
+   "evidence": "Cellular and Wireless: FDD-5G NR, TDD-5G NR, 5G NR mmWave",
+   "checked": "2026-12-20"
+  },
+  "iphone-17": {
+   "net": "5G",
+   "source": "https://support.apple.com/en-us/125089",
+   "evidence": "Cellular and Wireless: FDD-5G NR, TDD-5G NR, 5G NR mmWave",
+   "checked": "2026-12-20"
+  },
+  "iphone-17-pro": {
+   "net": "5G",
+   "source": "https://support.apple.com/en-us/125090",
+   "evidence": "Cellular and Wireless: FDD-5G NR, TDD-5G NR, 5G NR mmWave",
+   "checked": "2026-12-20"
+  },
+  "iphone-17-pro-max": {
+   "net": "5G",
+   "source": "https://support.apple.com/en-us/125091",
+   "evidence": "Cellular and Wireless: FDD-5G NR, TDD-5G NR, 5G NR mmWave",
+   "checked": "2026-12-20"
+  },
+  "iphone-18-pro": {
+   "net": "5G",
+   "source": "https://support.apple.com/en-us/148590",
+   "evidence": "Cellular and Wireless: FDD-5G NR, TDD-5G NR, 5G NR mmWave",
+   "checked": "2026-12-20"
+  },
+  "iphone-18-pro-max": {
+   "net": "5G",
+   "source": "https://support.apple.com/en-us/148591",
+   "evidence": "Cellular and Wireless: FDD-5G NR, TDD-5G NR, 5G NR mmWave",
+   "checked": "2026-12-20"
+  },
+  "iphone-air": {
+   "net": "5G",
+   "source": "https://www.apple.com/iphone-air/specs/",
+   "evidence": "Cellular and Wireless: FDD-5G NR, TDD-5G NR; 5G (sub-6 GHz) with 4x4 MIMO",
+   "checked": "2026-12-20"
+  },
+  "oppo-a6-4g": {
+   "net": "4G",
+   "source": "https://www.oppo.com/en/smartphones/series-a/a6/specs/",
+   "evidence": "Cellular Network > Frequency Band: GSM / WCDMA / LTE FDD / LTE TDD only, no 5G NR entry",
+   "checked": "2026-12-20"
+  },
+  "oppo-a6x": {
+   "net": "4G",
+   "source": "https://www.oppo.com/en/smartphones/series-a/a6x/specs/",
+   "evidence": "Cellular Network > Frequency Band: GSM / WCDMA / LTE FDD / LTE TDD only, no 5G NR entry",
+   "checked": "2026-12-20"
+  },
+  "oppo-reno-15-5g": {
+   "net": "5G",
+   "source": "https://www.oppo.com/en/smartphones/series-reno/reno15/specs/",
+   "evidence": "Cellular Network > Frequency Band: 5G NR: n1/n2/n3/n5/n7/n8/n20/n26/n28/n38/n40/n41/n48/n66/n71/n77/n78/n80/n83",
+   "checked": "2026-12-20"
+  },
+  "oppo-reno-15f-5g": {
+   "net": "5G",
+   "source": "https://www.oppo.com/en/smartphones/series-reno/reno15-f/specs/",
+   "evidence": "Cellular Network > Frequency Band: 5G NR: n1/n2/n3/n5/n7/n8/n20/n26/n28/n38/n40/n41/n48/n66/n71/n77/n78",
+   "checked": "2026-12-20"
+  },
+  "oneplus-16": {
+   "net": "5G",
+   "source": "https://www.oneplus.com/cn/16/specs",
+   "evidence": "LTE 天线和射频技术: 5G 4x4 MIMO Band 1/3/38/39/40/41/48/66/77/78/79; 5G NR: n1/n2/n3/n5/n7/n8/n18/n25/n26/n28A/n28B/n34/n38/n39/n40/n41/n48/n66/n75/n77/n78/n79/n80/n81/n83; 主副卡均支持 5G",
+   "checked": "2026-12-20"
+  },
+  "galaxy-a07": {
+   "net": "4G",
+   "source": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a07-green-128gb-sm-a075fzgkmea/",
+   "evidence": "Infra: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "galaxy-a07s": {
+   "net": "4G",
+   "source": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a07s-black-64gb-sm-a077fzkdmea/",
+   "evidence": "Infra: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "galaxy-a08": {
+   "net": "4G",
+   "source": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a08-silver-64gb-sm-a085fzsdins/",
+   "evidence": "Page title: Galaxy A08 LTE; Infra: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "galaxy-a17": {
+   "net": "4G",
+   "source": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzknmea/",
+   "evidence": "Infra: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD (no 5G band); the 5G version is a separate model (Galaxy A17 5G)",
+   "checked": "2026-12-20"
+  },
+  "galaxy-a17-5g": {
+   "net": "5G",
+   "source": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/",
+   "evidence": "Infra: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD",
+   "checked": "2026-12-20"
+  },
+  "galaxy-a18": {
+   "net": "4G",
+   "source": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a18-black-128gb-sm-a185fzkdeub/",
+   "evidence": "Page title: Galaxy A18 4G; Infra: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "galaxy-a26-5g": {
+   "net": "5G",
+   "source": "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a26-5g-white-256gb-sm-a266bzwjmea/",
+   "evidence": "Infra: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD",
+   "checked": "2026-12-20"
+  },
+  "galaxy-a27-5g": {
+   "net": "5G",
+   "source": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea/",
+   "evidence": "دعم الشبكة: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD",
+   "checked": "2026-12-20"
+  },
+  "galaxy-a37-5g": {
+   "net": "5G",
+   "source": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376bzavmea/",
+   "evidence": "دعم الشبكة: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD",
+   "checked": "2026-12-20"
+  },
+  "galaxy-a57-5g": {
+   "net": "5G",
+   "source": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbpmea/",
+   "evidence": "دعم الشبكة: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD",
+   "checked": "2026-12-20"
+  },
+  "galaxy-z-flip-8": {
+   "net": "5G",
+   "source": "https://news.samsung.com/global/samsung-galaxy-z-fold8-ultra-fold8-and-flip8foldables-perfected-for-every-way-of-living",
+   "evidence": "Network & Connectivity: 5G, LTE, Wi-Fi 7",
+   "checked": "2026-12-20"
+  },
+  "galaxy-z-fold-7": {
+   "net": "5G",
+   "source": "https://news.samsung.com/global/samsung-galaxy-z-fold7-raising-the-bar-for-smartphones",
+   "evidence": "Network & Connectivity: 5G, LTE, Wi-Fi 7",
+   "checked": "2026-12-20"
+  },
+  "galaxy-z-fold-8": {
+   "net": "5G",
+   "source": "https://news.samsung.com/global/samsung-galaxy-z-fold8-ultra-fold8-and-flip8foldables-perfected-for-every-way-of-living",
+   "evidence": "Network & Connectivity: 5G, LTE, Wi-Fi 7",
+   "checked": "2026-12-20"
+  },
+  "galaxy-z-fold-8-ultra": {
+   "net": "5G",
+   "source": "https://news.samsung.com/global/samsung-galaxy-z-fold8-ultra-fold8-and-flip8foldables-perfected-for-every-way-of-living",
+   "evidence": "Network & Connectivity: 5G, LTE, Wi-Fi 7",
+   "checked": "2026-12-20"
+  },
+  "tecno-spark-40-pro": {
+   "net": "4G",
+   "source": "https://www.tecno-mobile.com/ke/phones/tech-specs/techspecs/spark-40-pro/",
+   "evidence": "Network: 2G 3G 4G",
+   "checked": "2026-12-20"
+  },
+  "tecno-spark-go-3": {
+   "net": "4G",
+   "source": "https://www.tecno.com/bd/phones/tech-specs/techspecs/spark-go-3/",
+   "evidence": "Network: 2G 3G 4G",
+   "checked": "2026-12-20"
+  },
+  "redmi-15c": {
+   "net": "4G",
+   "source": "https://www.mi.com/global/product/redmi-15c/specs/",
+   "evidence": "Network & Connectivity: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "redmi-a7-pro": {
+   "net": "4G",
+   "source": "https://www.mi.com/global/product/redmi-a7-pro/specs/",
+   "evidence": "Network and Connectivity: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "redmi-note-15": {
+   "net": "4G",
+   "source": "https://www.mi.com/global/product/redmi-note-15/specs/",
+   "evidence": "Network & Connectivity: Supports 4G / 3G / 2G",
+   "checked": "2026-12-20"
+  },
+  "redmi-note-17": {
+   "net": "4G",
+   "source": "https://www.mi.com/global/product/redmi-note-17/specs/",
+   "evidence": "Network and Connectivity: Supports 4G / 3G / 2G",
+   "checked": "2026-12-20"
+  },
+  "realme-c100i": {
+   "net": "4G",
+   "source": "https://www.realme.com/global/realme-c100i/specs",
+   "evidence": "Cellular Network: 4G LTE / GSM / WCDMA, 5G NR not supported",
+   "checked": "2026-12-20"
+  },
+  "realme-c75x": {
+   "net": "4G",
+   "source": "https://www.realme.com/global/realme-c75x/specs",
+   "evidence": "Cellular and Wireless: Dual 4G standby, GSM/WCDMA/FDD-LTE/TD-LTE",
+   "checked": "2026-12-20"
+  },
+  "realme-note-70": {
+   "net": "4G",
+   "source": "https://www.realme.com/global/realme-note-70/specs",
+   "evidence": "Cellular & Wireless: 4G LTE, GSM, WCDMA",
+   "checked": "2026-12-20"
+  },
+  "vivo-y05-4g": {
+   "net": "4G",
+   "source": "https://www.vivo.com/in/products/param/y05",
+   "evidence": "Network: 2G GSM, 3G WCDMA, 4G FDD-LTE, 4G TD-LTE (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "vivo-y05e": {
+   "net": "4G",
+   "source": "https://www.vivo.com/en/products/param/y05e",
+   "evidence": "Network: 2G GSM, 3G WCDMA, 4G FDD-LTE, 4G TD-LTE (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "vivo-y11d": {
+   "net": "4G",
+   "source": "https://www.vivo.com/my/products/param/y11d",
+   "evidence": "Network: 2G GSM, 3G WCDMA, 4G TD-LTE, 4G FDD-LTE (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "vivo-y31d": {
+   "net": "4G",
+   "source": "https://www.vivo.com/ph/products/param/y31d",
+   "evidence": "Network: 2G GSM, 3G WCDMA, 4G FDD-LTE, 4G TD-LTE (no 5G band); processor listed as Snapdragon 6s Gen 2 4G Mobile Platform",
+   "checked": "2026-12-20"
+  }
+ }
+}

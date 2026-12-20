@@ -39,7 +39,7 @@ const BASE = 'https://td-arabi.com';
 const GEMINI_MODELS = (E.GEMINI_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.6-flash').split(',').map(s => s.trim()).filter(Boolean);
 const GROQ_MODEL = E.GROQ_MODEL || 'openai/gpt-oss-120b';
 // Second key, when the repo has one, is used as soon as the first answers 429/503. Empty env vars are ignored.
-const GEMINI_KEYS = [...new Set([E.GEMINI_API_KEY, E.GEMINI_API_KEY_2, E.GEMINI_API_KEY_3, E.GEMINI_API_KEY_4].filter(Boolean))];
+const GEMINI_KEYS = [...new Set([E.GEMINI_API_KEY, E.GEMINI_API_KEY_2, E.GEMINI_API_KEY_3, E.GEMINI_API_KEY_4, E.GEMINI_API_KEY_5, E.GEMINI_API_KEY_6].filter(Boolean))];
 const GROQ_KEYS = [...new Set([E.GROQ_API_KEY, E.GROQ_API_KEY_2].filter(Boolean))];
 const GEMINI_BASE = E.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta';
 const GROQ_BASE = E.GROQ_BASE_URL || 'https://api.groq.com/openai/v1';

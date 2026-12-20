@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-20T08:29:11.264Z",
+    "status": "published",
+    "title": "سعر ومواصفات شاومي ريدمي نوت 15 4G في مصر",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-20T07:57:12.619Z",
     "status": "no_article_passed",
     "title": "",
@@ -636,19 +643,6 @@
       "thin after dropping unverified numbers (564w)",
       "structure: 2 empty <li>",
       "layer rejected: missing"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-18T10:33:53.397Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (570w)",
-      "layer rejected: missing",
-      "no editorial layer for التقنية بلا حدود - not publishing without one"
     ],
     "provider": ""
   }

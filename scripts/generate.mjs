@@ -1303,7 +1303,7 @@ function entityKey(c) {
   const tag = String((c.tags || [])[0] || '').trim();
   if (tag) return tag.toLowerCase();
   // no Latin name and no tag yet (tags are written by the model later): use the first significant word
-  const stop = new Set(['هذه', 'هذا', 'بعد', 'قبل', 'حول', 'خلال', 'ضد', 'بين', 'على', 'إلى', 'من', 'في', 'عن', 'كيف', 'لماذا', 'أفضل', 'جديد', 'جديدة']);
+  const stop = new Set(['هذه', 'هذا', 'بعد', 'قبل', 'حول', 'خلال', 'ضد', 'بين', 'على', 'إلى', 'من', 'في', 'عن', 'كيف', 'لماذا', 'أفضل', 'افضل', 'جديد', 'جديدة', 'ومواصفات', 'مواصفات', 'سعر', 'أسعار', 'اسعار', 'ومقارنة', 'مقارنة', 'أماكن', 'اماكن', 'يستحق', 'الشراء', 'شراء', 'موعد', 'الإطلاق', 'الاطلاق', 'دليل', 'مراجعة', 'ومراجعة', 'أخبار', 'اخبار']);
   const w = String(c.title || '').split(/\s+/).find((x) => x.length > 4 && !stop.has(x));
   return w ? w.toLowerCase() : '';
 }

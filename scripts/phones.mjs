@@ -298,11 +298,11 @@ const ANSWER_PAGES = new Set([
   'redmi-15c-vs-oppo-a6x',
   'honor-x7e-vs-galaxy-a17',
 ]);
-const egAvg = p => (p ? (p.avg || p.min) : null);
+const egAvg = p => (p ? (p.avg || (p.min && p.max ? Math.round((p.min + p.max) / 2) : p.min)) : null);
 const mAh = s => { const x = String(s || '').match(/(\d{4})/); return x ? +x[1] : null; };
 const bandOf = n => Math.round(n / 5000) * 5000;
 const bandWords = b => `${AR(b / 1000)} ألف`;
-const egText = p => (p.min === p.max ? `${AR(fmt(p.min))} جنيه` : `من ${AR(fmt(p.min))} إلى ${AR(fmt(p.max))} جنيه (المتوسط ${AR(fmt(p.avg || p.min))})`);
+const egText = p => (p.min === p.max ? `${AR(fmt(p.min))} جنيه` : `من ${AR(fmt(p.min))} إلى ${AR(fmt(p.max))} جنيه (المتوسط ${AR(fmt(egAvg(p)))})`);
 function answerPick(a, b, ea, eb) {
   const pa = egAvg(ea), pb = egAvg(eb);
   if (!pa || !pb) return null;
@@ -355,6 +355,28 @@ function comparePage(a, b, prices) {
   const path = `/compare/${a.slug}-vs-${b.slug}/`;
   const key = `${a.slug}-vs-${b.slug}`;
   const ans = ANSWER_PAGES.has(key) ? answerSentence(a, b, ea, eb) : null;
+  // FAQ on every comparison that has both Egyptian prices (main, 20 Dec 2026): the two questions people actually
+  // ask, answered only from this page's own rows, visible in the page and mirrored in FAQPage schema. A model with
+  // no Egyptian price row gets no price question, and a model whose name states neither 4G nor 5G gets no network
+  // question - no question is invented to fill a schema.
+  const netOf = (m) => {
+    const t = [m.name_en, m.name_ar, (m.keywords || []).join(' ')].filter(Boolean).join(' ');
+    if (/\b5G\b/i.test(t)) return '5G';
+    if (/\b4G\b/i.test(t)) return '4G';
+    return '';
+  };
+  const priceFaq = [];
+  if (ea && eb) {
+    const va = egAvg(ea), vb = egAvg(eb);
+    const asOfTxt = ea.date ? ARD(ea.date) : (prices.as_of ? ARD(prices.as_of) : 'آخر تحديث');
+    if (va && vb) {
+      priceFaq.push([`إيه فرق السعر بين ${a.name_ar} و${b.name_ar} في مصر؟`,
+        `${a.name_ar} ${egText(ea)}، و${b.name_ar} ${egText(eb)}. الفرق بينهم ${AR(fmt(Math.abs(va - vb)))} جنيه، والأرخص فيهم ${(va <= vb ? a : b).name_ar}، والأسعار من المتاجر المصرية بتاريخ ${asOfTxt}.`]);
+    }
+    const na = netOf(a), nb = netOf(b);
+    if (na) priceFaq.push([`${a.name_ar} 4G ولا 5G؟`, `${a.name_ar} ${na === '5G' ? 'بيدعم شبكات الجيل الخامس 5G' : 'بيدعم شبكات الجيل الرابع 4G'}، زي ما هو مكتوب في اسم الموديل ومواصفاته.`]);
+    if (nb) priceFaq.push([`${b.name_ar} 4G ولا 5G؟`, `${b.name_ar} ${nb === '5G' ? 'بيدعم شبكات الجيل الخامس 5G' : 'بيدعم شبكات الجيل الرابع 4G'}، زي ما هو مكتوب في اسم الموديل ومواصفاته.`]);
+  }
   // the row that decides the choice goes first: price gap and battery gap, the two things people actually pick on
   const decideRow = ans ? (() => {
     const k = ans.k;
@@ -386,10 +408,10 @@ ${v.length ? `<h2>أبرز الفروق</h2><ul>${v.map(x => `<li>${esc(x)}</li>
     [`كام سعر ${a.name_ar} في مصر؟`, faqPriceAnswer(a, ea)],
     [`كام سعر ${b.name_ar} في مصر؟`, faqPriceAnswer(b, eb)],
     [`${a.name_ar} ولا ${b.name_ar}: أيهما أفضل؟`, `${ans.text} ${ans.k.cheapM && ans.k.dearM ? `البطارية: ${AR(fmt(ans.k.ma || 0))} مقابل ${AR(fmt(ans.k.mb || 0))} مللي أمبير.` : ''}`.trim()],
-  ] : [];
+  ].concat(priceFaq) : priceFaq;
   const faqHtml = faq.length ? `<h2>أسئلة شائعة</h2>${faq.map(([q, t]) => `<h3 style="font-size:1.02rem;margin:16px 0 6px">${esc(q)}</h3><p>${esc(t)}</p>`).join('')}` : '';
-  const head = ans ? schemaTag(productSchema(a, ea)) + schemaTag(productSchema(b, eb)) + schemaTag(faqSchema(faq)) : '';
-  return { path, title: `مقارنة ${a.name_ar} مع ${b.name_ar}: المواصفات والسعر`, html: page({ title: `مقارنة ${a.name_ar} مع ${b.name_ar}: المواصفات والسعر | TD بالعربي`, desc: ans ? ans.text.slice(0, 300) : `مقارنة ${a.name_en} و${b.name_en}: الشاشة والمعالج والكاميرا والبطارية والسعر في مصر والسعودية والإمارات.`, path, body: body + faqHtml, head, dropShellSchema: !!ans }) };
+  const head = (ea ? schemaTag(productSchema(a, ea)) : '') + (eb ? schemaTag(productSchema(b, eb)) : '') + (faq.length ? schemaTag(faqSchema(faq)) : '');
+  return { path, title: `مقارنة ${a.name_ar} مع ${b.name_ar}: المواصفات والسعر`, html: page({ title: `مقارنة ${a.name_ar} مع ${b.name_ar}: المواصفات والسعر | TD بالعربي`, desc: ans ? ans.text.slice(0, 300) : `مقارنة ${a.name_en} و${b.name_en}: الشاشة والمعالج والكاميرا والبطارية والسعر في مصر والسعودية والإمارات.`, path, body: body + faqHtml, head, dropShellSchema: !!ans || faq.length > 0 }) };
 }
 
 const priceSummary = (pr) => ['EG', 'SA', 'AE'].filter(c => pr && pr[c])
@@ -476,6 +498,87 @@ ${tool}
   return page({ title: 'مقارنات الهواتف: المواصفات والسعر | TD بالعربي', desc: 'مقارنات بين الهواتف الأكثر مبيعًا في مصر وأقرب منافس لكل واحد: الشاشة والمعالج والكاميرا والبطارية والسعر.', path: '/compare/', body });
 }
 
+// Two answer pages the site was missing (main, 20 Dec 2026). People ask these on search engines and we had no page
+// for them. Every number here comes from a verified row in data/phones/prices.json or a spec string copied from the
+// maker's page - nothing is estimated and nothing recommends a purchase. A model with no Egyptian price row does not
+// appear at all.
+function answerPages(prices) {
+  const netOf = (m) => {
+    const t = [m.name_en, m.name_ar, (m.keywords || []).join(' '), (m.specs || {}).chip].filter(Boolean).join(' ');
+    if (/\b5G\b/i.test(t)) return '5G';
+    if (/\b4G\b/i.test(t)) return '4G';
+    return '';
+  };
+  const priced = models.map(m => ({ m, eg: egPrice(m, prices) })).filter(x => x.eg && egAvg(x.eg));
+  const asOf = prices.as_of ? ARD(prices.as_of) : 'آخر تحديث';
+  const money = n => AR(fmt(n)) + ' جنيه';
+  const spec = (m, k) => esc(String((m.specs || {})[k] || '—'));
+  const rowHtml = (x) => `<tr><td><a href="/phones/${x.m.slug}/">${esc(x.m.name_ar)}</a></td><td>${esc(egText(x.eg))}</td><td>${spec(x.m, 'screen')}</td><td>${spec(x.m, 'chip')}</td><td>${spec(x.m, 'camera')}</td></tr>`;
+  const table = (list) => `<div class="pw"><table class="pt"><thead><tr><th>الموبايل</th><th>السعر في مصر</th><th>الشاشة</th><th>المعالج</th><th>الكاميرا</th></tr></thead><tbody>${list.map(rowHtml).join('')}</tbody></table></div>`;
+  const out = [];
+
+  // 1) cheapest 5G phone in Egypt
+  {
+    const list = priced.filter(x => netOf(x.m) === '5G').sort((a, b) => egAvg(a.eg) - egAvg(b.eg)).slice(0, 10);
+    const top = list[0];
+    const path = '/prices/cheapest-5g-egypt/';
+    const title = 'أرخص موبايل 5G في مصر';
+    if (!top) {
+      out.push({ path, html: page({ title: title + ' | TD بالعربي', desc: 'قائمة موبايلات 5G بأسعار مرصودة من المتاجر المصرية.', path, body: `${CSS}<h1>${title}</h1><p>مفيش موديل 5G بسعر مرصود في جدول الأسعار دلوقتي. <a href="/prices/">شوف كل الأسعار المرصودة</a>.</p>` }) });
+    } else {
+      const answer = `أرخص موبايل 5G في مصر دلوقتي هو ${top.m.name_ar}، وسعره المرصود ${egText(top.eg)}، بتاريخ ${top.eg.date ? ARD(top.eg.date) : asOf}.`;
+      const second = list[1];
+      const body = `${CSS}<nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/prices/">أسعار الموبايلات</a> › أرخص موبايل 5G</nav>
+<h1>${title}</h1>
+<p style="margin:0 0 16px;padding:14px 16px;border-radius:12px;background:#f1f5f9;border-right:4px solid #c62828;font-size:1.06rem"><b>الإجابة باختصار:</b> ${esc(answer)}</p>
+<p>القايمة دي مبنية على صفوف الأسعار المرصودة من المتاجر المصرية في <a href="/prices/">جدول أسعار td-arabi</a>، مش على أسعار مكتوبة في خبر. الموديلات مرتبة من الأرخص للأغلى، وكل سعر هنا هو أقل وأعلى سعر اتسجل للموديل في نفس يوم التحديث (${esc(asOf)}). الأسعار بتتغير، راجع السعر النهائي عند المتجر قبل الشراء.</p>
+<h2>موبايلات 5G مرتبة بالسعر في مصر</h2>
+${table(list)}
+${second ? `<p>الفرق بين أرخص موديل وتاليه (${esc(second.m.name_ar)}) هو ${money(egAvg(second.eg) - egAvg(top.eg))}، ومتوسط سعر ${esc(second.m.name_ar)} ${esc(egText(second.eg))}.</p>` : ''}
+<p class="pn">المصادر: صفوف أسعار td-arabi من المتاجر المصرية (${esc(asOf)})، والمواصفات من الصفحات الرسمية للشركات المصنعة. مفيش ترشيح شراء هنا — الاختيار بيتوقف على أولويتك إنت.</p>
+<p>اقرا كمان: <a href="/compare/">مقارنات الهواتف</a> · <a href="/prices/egypt/">أسعار الموبايلات في مصر</a> · <a href="/phones/">دليل الهواتف</a></p>`;
+      const faq = [
+        ['إيه أرخص موبايل 5G في مصر؟', answer],
+        ['كام سعر ' + top.m.name_ar + ' في مصر؟', faqPriceAnswer(top.m, top.eg)],
+      ];
+      const faqHtml = `<h2>أسئلة شائعة</h2>${faq.map(([q, t]) => `<h3 style="font-size:1.02rem;margin:16px 0 6px">${esc(q)}</h3><p>${esc(t)}</p>`).join('')}`;
+      const head = schemaTag(faqSchema(faq)) + schemaTag({ '@context': 'https://schema.org', '@type': 'ItemList', name: title, itemListElement: list.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.m.name_ar, url: `${BASE}/phones/${x.m.slug}/` })) });
+      out.push({ path, html: page({ title: title + ': أسعار مرصودة من المتاجر المصرية | TD بالعربي', desc: answer.slice(0, 200), path, body: body + faqHtml, head }) });
+    }
+  }
+
+  // 2) a phone with a good camera under 15,000 EGP
+  {
+    const LIMIT = 15000;
+    const allUnder = priced.filter(x => egAvg(x.eg) <= LIMIT && (x.m.specs || {}).camera).sort((a, b) => egAvg(a.eg) - egAvg(b.eg));
+    const list = allUnder.slice(0, 12);
+    const top = list[0];
+    const path = '/prices/camera-under-15000-egypt/';
+    const title = 'موبايل بكاميرا كويسة تحت 15 ألف جنيه';
+    if (!top) {
+      out.push({ path, html: page({ title: title + ' | TD بالعربي', desc: 'موبايلات بأسعار مرصودة تحت 15 ألف جنيه في مصر.', path, body: `${CSS}<h1>${title}</h1><p>مفيش موديل بسعر مرصود تحت 15 ألف جنيه في جدول الأسعار دلوقتي. <a href="/prices/">شوف كل الأسعار المرصودة</a>.</p>` }) });
+    } else {
+      const answer = `تحت 15 ألف جنيه فيه ${AR(allUnder.length)} موبايل بكاميرا مواصفاتها متسجلة من الصفحة الرسمية، وأرخصهم ${top.m.name_ar} بسعر ${egText(top.eg)} بكاميرا ${String((top.m.specs || {}).camera || '').slice(0, 120)}.`;
+      const body = `${CSS}<nav aria-label="مسار التصفح" style="font-size:.9rem;margin-bottom:10px"><a href="/">الرئيسية</a> › <a href="/prices/">أسعار الموبايلات</a> › كاميرا تحت 15 ألف</nav>
+<h1>${title}</h1>
+<p style="margin:0 0 16px;padding:14px 16px;border-radius:12px;background:#f1f5f9;border-right:4px solid #c62828;font-size:1.06rem"><b>الإجابة باختصار:</b> ${esc(answer)}</p>
+<p>القايمة دي فيها كل موبايل متوسط سعره المرصود في مصر 15 ألف جنيه أو أقل، وله مواصفات كاميرا مكتوبة في صفحته الرسمية. مفيش ترشيح لموديل معين ومفيش رقم مش مرصود: السعر من <a href="/prices/">جدول أسعار td-arabi</a> بتاريخ ${esc(asOf)}، والكاميرا منسوخة من الصفحة الرسمية للشركة المصنعة. «كاميرا كويسة» بتتوقف على استخدامك — الأرقام والمواصفات هنا عشان تقارن بنفسك.</p>
+<h2>موبايلات تحت 15 ألف جنيه في مصر</h2>
+${table(list)}
+<p class="pn">المصادر: صفوف أسعار td-arabi من المتاجر المصرية (${esc(asOf)})، والمواصفات من الصفحات الرسمية. متوسط السعر = متوسط أعلى وأقل سعر للموديل بين المتاجر يوم التحديث.</p>
+<p>اقرا كمان: <a href="/compare/">مقارنات الهواتف</a> · <a href="/prices/cheapest-5g-egypt/">أرخص موبايل 5G في مصر</a> · <a href="/phones/">دليل الهواتف</a></p>`;
+      const faq = [
+        ['إيه أرخص موبايل بكاميرا كويسة تحت 15 ألف جنيه في مصر؟', answer],
+        ['كام موبايل تحت 15 ألف جنيه عندنا بمواصفات كاميرا مسجلة؟', `${AR(allUnder.length)} موديل، من ${esc(top.m.name_ar)} بسعر ${egText(top.eg)} لحد ${esc(list[list.length - 1].m.name_ar)} بسعر ${egText(list[list.length - 1].eg)}، والأسعار مرصودة بتاريخ ${esc(asOf)}.`],
+      ];
+      const faqHtml = `<h2>أسئلة شائعة</h2>${faq.map(([q, t]) => `<h3 style="font-size:1.02rem;margin:16px 0 6px">${esc(q)}</h3><p>${esc(t)}</p>`).join('')}`;
+      const head = schemaTag(faqSchema(faq));
+      out.push({ path, html: page({ title: title + ' في مصر: أسعار ومواصفات | TD بالعربي', desc: answer.slice(0, 200), path, body: body + faqHtml, head }) });
+    }
+  }
+  return out;
+}
+
 function build() {
   const prices = PRICES;
   const bySlug = Object.fromEntries(models.map(m => [m.slug, m]));
@@ -503,6 +606,7 @@ function build() {
     urls.push(`/phones/${m.slug}/`);
   }
   for (const c of cmps) { fs.mkdirSync(c.path.slice(1), { recursive: true }); fs.writeFileSync(c.path.slice(1) + 'index.html', c.html); urls.push(c.path); }
+  for (const ap of answerPages(prices)) { const rel = ap.path.replace(/^\//, ''); fs.mkdirSync(rel, { recursive: true }); fs.writeFileSync(rel + 'index.html', ap.html); urls.push(ap.path); }
   fs.mkdirSync('phones', { recursive: true });
   fs.writeFileSync('phones/index.html', hubPhonesPage(prices, cmps)); urls.unshift('/phones/');
   fs.mkdirSync('compare', { recursive: true });

@@ -1469,5 +1469,93 @@
    "water": "مقاومة IP64"
   },
   "bs_key": "vivo|y05e 4g|64"
+ },
+ {
+  "slug": "realme-c75x",
+  "brand": "realme",
+  "name_ar": "ريلمي C75x",
+  "name_en": "realme C75x",
+  "launch": "",
+  "keywords": [
+   "realme c75x",
+   "c75x",
+   "ريلمي c75x",
+   "ريلمى c75x"
+  ],
+  "specs_source": "https://www.realme.com/global/realme-c75x/specs",
+  "specs_source_name": "realme (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-20",
+  "specs": {
+   "screen": "6.67 بوصة بمعدل تحديث 120Hz",
+   "chip": "MediaTek Helio G81 Ultra",
+   "ram": "حتى 24 جيجابايت (ذاكرة ديناميكية)",
+   "storage": "حتى 256 جيجابايت (مع كارت microSD)",
+   "camera": "خلفية 50MP بفتحة f/1.8",
+   "battery": "5600 مللي أمبير",
+   "charging": "شحن سريع 45 وات",
+   "os": "realme UI 6.0 على أندرويد 15",
+   "weight": "196 جرام",
+   "thickness": "7.99 مم"
+  },
+  "bs_key": "realme|c75x 4g|128"
+ },
+ {
+  "slug": "infinix-hot-60i",
+  "brand": "Infinix",
+  "name_ar": "إنفينكس هوت 60i",
+  "name_en": "Infinix Hot 60i",
+  "launch": "",
+  "keywords": [
+   "infinix hot 60i",
+   "hot 60i",
+   "إنفينكس هوت 60i",
+   "انفينكس هوت 60i"
+  ],
+  "specs_source": "https://www.infinixmobility.com/specs/hot-60i",
+  "specs_source_name": "Infinix (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-20",
+  "specs": {
+   "screen": "6.7 بوصة بمعدل 120Hz وإضاءة 700 نيت",
+   "chip": "MediaTek Helio G81 Ultimate (2×2.0 + 6×1.8 جيجاهرتز)",
+   "ram": "4 جيجابايت + 4 موسعة",
+   "storage": "128 جيجابايت",
+   "camera": "خلفية 50MP",
+   "front": "8MP",
+   "battery": "5160 مللي أمبير",
+   "charging": "شحن سريع 45 وات",
+   "weight": "188 جرام",
+   "thickness": "7.7 مم"
+  },
+  "bs_key": "infinix|60i 4g|256"
+ },
+ {
+  "slug": "redmi-note-17",
+  "brand": "Xiaomi",
+  "name_ar": "شاومي ريدمي نوت 17",
+  "name_en": "Redmi Note 17",
+  "launch": "",
+  "keywords": [
+   "redmi note 17",
+   "xiaomi note 17",
+   "نوت 17",
+   "ريدمي نوت 17",
+   "شاومي نوت 17"
+  ],
+  "specs_source": "https://www.mi.com/global/product/redmi-note-17/specs/",
+  "specs_source_name": "Xiaomi (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-20",
+  "specs": {
+   "screen": "6.99 بوصة AMOLED بدقة 2396×1080 ومعدل تحديث حتى 120Hz",
+   "chip": "Snapdragon 6s 4G Gen 2 (6 نانومتر)",
+   "ram": "4 أو 6 أو 8 جيجابايت",
+   "storage": "128 أو 256 جيجابايت (مع كارت حتى 2 تيرابايت)",
+   "camera": "خلفية 50MP",
+   "front": "16MP",
+   "battery": "7700 مللي أمبير",
+   "charging": "شحن سريع 45 وات (شاحن في العلبة)",
+   "weight": "224 جرام",
+   "thickness": "8.45 مم"
+  },
+  "bs_key": "xiaomi|note 17 4g|256"
  }
 ]

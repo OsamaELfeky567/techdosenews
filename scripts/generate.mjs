@@ -392,6 +392,8 @@ function fmtUsd(n) {
   return String(v);
 }
 function groundFacts(c) {
+  // a candidate that carries its own verified facts uses only those (evergreen pages, 21 Dec 2026)
+  if (Array.isArray(c.facts) && c.facts.length) return c.facts.slice(0, 8);
   const out = [];
   const text = [c.title, c.qAsk, c.fullText, (c.extra || []).map(x => x.title).join(' ')].filter(Boolean).join(' ');
   try {
@@ -1488,7 +1490,9 @@ function entityHistoryProblem(c) {
     if (true) {
       const extra = [];
       for (const x of uniq) {
+        if (c.evergreen) break;
         if (x === c || x._used || (x.text || '').length < 1200) continue;
+        if (evApart(c.title, x.title)) continue;
         if (!sameStory(c.title, x.title)) continue;
         extra.push(x); x._used = true;
         if (extra.length >= 2) break;

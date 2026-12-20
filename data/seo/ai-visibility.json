@@ -1,5 +1,5 @@
 {
- "note": "Baseline of whether AI answer engines cite td-arabi.com. One question is a baseline, not a verdict on the whole site (owner via main, 20 Dec 2026). Only recorded citations count; nothing here is inferred.",
+ "note": "Baseline of whether AI answer engines cite td-arabi.com. One question is a baseline, not a verdict on the whole site (owner via main, 20 Dec 2026). Only recorded citations count; nothing here is inferred. Twenty of December: five price/comparison questions asked on Perplexity, one fresh session each, all recorded here; td-arabi cited in none. Gemini and Claude still not measured; ChatGPT stays behind a login wall.",
  "baseline": [
   {
    "at": "2026-12-20T08:37Z",
@@ -7,7 +7,17 @@
    "question": "أفضل موبايل في حدود 20 ألف جنيه في مصر",
    "cited_td_arabi": false,
    "sources_count": 10,
-   "sources": ["mobiarabia.com", "mobi3araby.com", "mobizil.com", "as3ar-mobile.blogspot.com", "amazon.eg", "2b.com.eg", "amanstores.com", "tahertech.com", "fonescore.com"],
+   "sources": [
+    "mobiarabia.com",
+    "mobi3araby.com",
+    "mobizil.com",
+    "as3ar-mobile.blogspot.com",
+    "amazon.eg",
+    "2b.com.eg",
+    "amanstores.com",
+    "tahertech.com",
+    "fonescore.com"
+   ],
    "observed": "الإجابة رشّحت Honor X9d بسعر 18,999 جنيه من Amazon.eg، واستندت على مواقع مقارنة أسعار ومدونات."
   },
   {
@@ -17,11 +27,98 @@
    "cited_td_arabi": null,
    "sources_count": null,
    "observed": "الصفحة مسجّلة خروج (Log in / Sign up) ولم تُجب من غير حساب. لم تُقس."
+  },
+  {
+   "at": "2026-12-20T16:52Z",
+   "engine": "perplexity.ai",
+   "question": "أفضل موبايل في حدود ١٠ آلاف جنيه في مصر",
+   "cited_td_arabi": false,
+   "sources_count": 5,
+   "sources": [
+    "tech-echo.com",
+    "al-ain.com",
+    "ngmisr.com",
+    "elwatannews.com",
+    "daleelmob.com"
+   ],
+   "observed": "رشّح Redmi Note 14 كأفضل خيار متوازن في الحد ده.",
+   "session": "fresh session per question"
+  },
+  {
+   "at": "2026-12-20T16:52Z",
+   "engine": "perplexity.ai",
+   "question": "إيه أرخص موبايل 5G في مصر؟",
+   "cited_td_arabi": false,
+   "sources_count": 4,
+   "sources": [
+    "mobile.news",
+    "nadertricks.com",
+    "ekhtarlyapp.com",
+    "as3ar-mobile.blogspot.com"
+   ],
+   "observed": "إجابة بترشيح موديلات 5G رخيصة، مصادرها مدونات وأخبار مصرية.",
+   "session": "fresh session per question"
+  },
+  {
+   "at": "2026-12-20T16:52Z",
+   "engine": "perplexity.ai",
+   "question": "مقارنة بين ريدمي نوت 15 4G وسامسونج A17 5G في مصر",
+   "cited_td_arabi": false,
+   "sources_count": 7,
+   "sources": [
+    "aramobi.com",
+    "nanoreview.net",
+    "91mobiles.com",
+    "gadgetbytenepal.com",
+    "gsmchoice.com",
+    "kimovil.com",
+    "priceinkenya.com"
+   ],
+   "observed": "مقارنة مواصفات من مواقع مقارنة أجنبية، ومفيش مصدر مصري للأسعار.",
+   "session": "fresh session per question"
+  },
+  {
+   "at": "2026-12-20T16:52Z",
+   "engine": "perplexity.ai",
+   "question": "سعر ومواصفات فيفو Y05e في مصر",
+   "cited_td_arabi": false,
+   "sources_count": 6,
+   "sources": [
+    "fixzonex.com",
+    "mob4me.com",
+    "mobilemasr.com",
+    "jumia.com.eg",
+    "noon.com",
+    "vivo.com"
+   ],
+   "observed": "سعر من جوميا ونون والصفحة الرسمية، رغم إن الموضوع عندنا على الموقع.",
+   "session": "fresh session per question"
+  },
+  {
+   "at": "2026-12-20T16:52Z",
+   "engine": "perplexity.ai",
+   "question": "موبايل بكاميرا كويسة تحت ١٥ ألف جنيه في مصر",
+   "cited_td_arabi": false,
+   "sources_count": 4,
+   "sources": [
+    "mobi3araby.com",
+    "mobiarabia.com",
+    "dragon4tech.com",
+    "youtube.com"
+   ],
+   "observed": "ترشيحات كاميرا من مواقع هواتف مصرية وفيديو يوتيوب.",
+   "session": "fresh session per question"
   }
  ],
- "not_measured": ["gemini.google.com", "claude.ai"],
+ "not_measured": [
+  "gemini.google.com",
+  "claude.ai"
+ ],
  "crawler_hits": "غير متاح: توكن كلاودفلير لا يقرأ تحليلات الزون (يرجع صفر زونات)، فلا بيانات user-agent. لا تُخمّن أرقام.",
- "referrals_7d": {"chatgpt.com": 6, "perplexity.ai": 1},
+ "referrals_7d": {
+  "chatgpt.com": 6,
+  "perplexity.ai": 1
+ },
  "referrals_today": {},
- "checked_at": "2026-12-20T08:39Z"
+ "checked_at": "2026-12-20T16:58Z"
 }

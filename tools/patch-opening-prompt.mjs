@@ -804,6 +804,42 @@ if (s.includes('E.GEMINI_API_KEY_5')) { /* already there */ }
 else if (s.includes(S37_OLD)) { s = s.replace(S37_OLD, S37_NEW); applied.push('fifth and sixth Gemini key reachable when the workflow maps them'); }
 else missing.push('gemini key list 5/6');
 
+// 38) a run must not end with zero articles when the fresh pool still has candidates, and the mix order must
+// survive every later sort (main, 21 Dec 2026). Two runs tonight ended no_article_passed after two candidates:
+// 84 candidates came in, the source gate collapsed the list to the two that carry site data, and both were
+// duplicates of an article already published. The gate is now an order, not a filter, with a cap on how many
+// ungrounded candidates a run may try; and the non-phone steer is applied in that same final order, after the
+// try-order sort that used to undo it. A feed that fails once is retried once before its source is lost.
+const S38_FEED_OLD = "    try { return { s, items: parseFeed(await get(s.url, 15000)) }; }\n    catch (e) { res.errors.push('feed ' + s.id + ': ' + e.message); return { s, items: [] }; }";
+const S38_FEED_NEW = `    try { return { s, items: parseFeed(await get(s.url, 15000)) }; }
+    catch (e1) {
+      // one retry: a transient TLS/DNS failure on the runner must not drop a whole source for the run (21 Dec 2026)
+      try { await sleep(1500 + Math.floor(Math.random() * 2000)); const items2 = parseFeed(await get(s.url, 15000)); log('feed retry ok:', s.id); return { s, items: items2 }; }
+      catch (e2) { res.errors.push('feed ' + s.id + ': ' + e2.message); return { s, items: [] }; }
+    }`;
+const S38_LOG_OLD = "' -> ' + pick.length + ' non-phone first: '";
+const S38_LOG_NEW = "' -> ' + pick.length + ' non-phone (hint; final order below): '";
+const S38_GATE_OLD = "  { const grounded = uniq.filter(c => { try { return groundFacts(c).length > 0; } catch { return false; } });\n    if (grounded.length) { log('  source gate: ' + grounded.length + ' of ' + uniq.length + ' candidates carry site data for the layer; ' + (uniq.length - grounded.length) + ' skipped before any AI call'); uniq.length = 0; uniq.push(...grounded); }\n    else log('  source gate: none of ' + uniq.length + ' candidates carries site data - the run keeps them and will refuse the layer'); }";
+const S38_GATE_NEW = `  // 21 Dec 2026 (main): zero-article runs are not acceptable while the fresh pool still has candidates. The
+  // source gate stays first (a story with no site data behind it usually cannot carry a layer), but it orders
+  // the run instead of emptying it, and the ungrounded tail is capped so it cannot spend the quota.
+  const MAX_UNGROUNDED_TRY = +(E.MAX_UNGROUNDED_TRY || 3);
+  {
+    for (const c of uniq) { try { c._ground = groundFacts(c); } catch { c._ground = []; } c._grounded = (c._ground || []).length > 0; }
+    const g = uniq.filter(c => c._grounded), rest = uniq.filter(c => !c._grounded);
+    log('  source gate: ' + g.length + ' of ' + uniq.length + ' candidates carry site data for the layer; ' + rest.length + ' follow without data, at most ' + MAX_UNGROUNDED_TRY + ' of them per run');
+    // the mix steer belongs here, after every other ordering: non-phone first inside each group while the day is short
+    const mixFront = (arr) => { const np = arr.filter(c => !c.phoneish), ph = arr.filter(c => c.phoneish); const k = Math.min(np.length, Math.max(0, MIX_NON_PHONE_MIN - nonPhoneToday)); return [...np.slice(0, k), ...ph, ...np.slice(k)]; };
+    uniq.length = 0; uniq.push(...mixFront(g), ...mixFront(rest).slice(0, MAX_UNGROUNDED_TRY));
+  }`;
+if (s.includes('MAX_UNGROUNDED_TRY')) { /* already there */ }
+else if (s.includes(S38_FEED_OLD) && s.includes(S38_GATE_OLD)) {
+  s = s.replace(S38_FEED_OLD, S38_FEED_NEW);
+  s = s.replace(S38_LOG_OLD, S38_LOG_NEW);
+  s = s.replace(S38_GATE_OLD, S38_GATE_NEW);
+  applied.push('feeds retry once, source gate orders instead of filtering, mix order applied last');
+} else missing.push('zero-article run guard');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

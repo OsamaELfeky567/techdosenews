@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-20T15:01:14.580Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T14:29:11.105Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -575,19 +582,6 @@
     "status": "deferred_quota",
     "title": "",
     "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-18T17:29:10.970Z",
-    "status": "ai_failed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
-      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
-      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n",
-      "expand groq:openai/gpt-oss-120b: groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n"
-    ],
     "provider": ""
   }
 ]

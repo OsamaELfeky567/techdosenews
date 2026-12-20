@@ -3588,7 +3588,7 @@
    }
   },
   "2026-12-20": {
-   "runs": 22,
+   "runs": 23,
    "rejected": [
     {
      "at": "2026-12-20T04:01:38.420Z",
@@ -3708,7 +3708,7 @@
    "statuses": {
     "no_article_passed": 6,
     "published": 7,
-    "skipped_daily_cap": 9
+    "skipped_daily_cap": 10
    },
    "runs_list": [
     {
@@ -3936,6 +3936,17 @@
     },
     {
      "at": "2026-12-20T14:29:11.153Z",
+     "tried": 0,
+     "rejected": 0,
+     "status": "skipped_daily_cap",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 0,
+      "rejected": 0
+     }
+    },
+    {
+     "at": "2026-12-20T15:01:14.647Z",
      "tried": 0,
      "rejected": 0,
      "status": "skipped_daily_cap",
@@ -4227,7 +4238,7 @@
     "share": 227.3
    },
    "last": {
-    "at": "2026-12-20T14:29:11.153Z",
+    "at": "2026-12-20T15:01:14.647Z",
     "status": "skipped_daily_cap",
     "candidates": 0,
     "tried": 0,
@@ -4235,5 +4246,5 @@
    }
   }
  },
- "updated": "2026-12-20T14:29:11.153Z"
+ "updated": "2026-12-20T15:01:14.647Z"
 }

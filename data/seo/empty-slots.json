@@ -1,5 +1,48 @@
 [
   {
+    "at": "2026-12-20T06:42:33.881Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 5,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "Google introduces Gemini Helium, a faster and cheaper model for heavy workloads",
+        "source": "GSMArena",
+        "reason": "same source story as art-1797669043571-w6pubn"
+      },
+      {
+        "title": "Google introduces Gemini Helium, the faster and more efficient model replacing Hydrogen",
+        "source": "Android Authority",
+        "reason": "same source story as art-1797669043571-w6pubn"
+      },
+      {
+        "title": "iPhone Air 2, 18 and 18e dummy units detail their design changes",
+        "source": "GSMArena",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Deal: you can get the Galaxy S26 with a £310 discount and £150 cashback",
+        "source": "GSMArena",
+        "reason": "same source story as art-1797745779354-ep6hvu"
+      },
+      {
+        "title": "Nomad is back on Android, and its Galaxy S26 Ultra leather cases were worth the wait",
+        "source": "9to5Google",
+        "reason": "same source story as art-1797745779354-ep6hvu"
+      }
+    ],
+    "errors": [
+      "feed techxar: fetch failed",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "layer rejected: number not backed by a source: 9",
+      "no editorial layer for GSMArena - not publishing without one",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu"
+    ]
+  },
+  {
     "at": "2026-12-20T06:29:16.257Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

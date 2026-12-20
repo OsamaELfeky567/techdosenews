@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-20T06:42:33.881Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "GSMArena"
+    ],
+    "reasons": [
+      "feed techxar: fetch failed",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "layer rejected: number not backed by a source: 9",
+      "no editorial layer for GSMArena - not publishing without one",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu"
+    ]
+  },
+  {
     "at": "2026-12-20T06:29:16.257Z",
     "status": "no_article_passed",
     "words_tried": [],

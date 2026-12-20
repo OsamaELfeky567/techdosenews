@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-20T06:42:33.881Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed techxar: fetch failed",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "layer rejected: number not backed by a source: 9",
+      "no editorial layer for GSMArena - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T06:29:16.257Z",
     "status": "no_article_passed",
     "title": "",
@@ -644,19 +657,6 @@
       "candidate rejected: no named entity",
       "layer rejected: missing",
       "no editorial layer for GameSpot - not publishing without one"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-18T07:40:51.814Z",
-    "status": "ai_failed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
-      "structure: 1 empty <li>",
-      "candidate rejected: no named entity"
     ],
     "provider": ""
   }

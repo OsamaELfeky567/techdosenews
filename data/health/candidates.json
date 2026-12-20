@@ -3588,7 +3588,7 @@
    }
   },
   "2026-12-20": {
-   "runs": 6,
+   "runs": 7,
    "rejected": [
     {
      "at": "2026-12-20T04:01:38.420Z",
@@ -3633,21 +3633,42 @@
     {
      "at": "2026-12-20T06:29:43.531Z",
      "reason": "same source story as art-1797745779354-ep6hvu"
+    },
+    {
+     "at": "2026-12-20T06:43:10.643Z",
+     "reason": "same source story as art-1797669043571-w6pubn"
+    },
+    {
+     "at": "2026-12-20T06:43:10.643Z",
+     "reason": "same source story as art-1797669043571-w6pubn"
+    },
+    {
+     "at": "2026-12-20T06:43:10.643Z",
+     "reason": "no editorial layer"
+    },
+    {
+     "at": "2026-12-20T06:43:10.643Z",
+     "reason": "same source story as art-1797745779354-ep6hvu"
+    },
+    {
+     "at": "2026-12-20T06:43:10.643Z",
+     "reason": "same source story as art-1797745779354-ep6hvu"
     }
    ],
    "counts": {
     "same event within Nh: ومواصفات": 3,
-    "same source story as art-N-wNpubn": 4,
+    "same source story as art-N-wNpubn": 6,
     "thin after unverified numbers dropped": 1,
-    "same source story as art-N-epNhvu": 2,
-    "entity daily cap: samsung already has N today": 1
+    "same source story as art-N-epNhvu": 4,
+    "entity daily cap: samsung already has N today": 1,
+    "no editorial layer": 1
    },
    "ai_failures": {
     "gemini:gemini-3.5-flash-lite :: 503": 1
    },
    "question_only": [],
    "statuses": {
-    "no_article_passed": 3,
+    "no_article_passed": 4,
     "published": 3
    },
    "runs_list": [
@@ -3708,16 +3729,27 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-20T06:43:10.643Z",
+     "tried": 1,
+     "rejected": 5,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 3,
+    "passed": 4,
     "rejected": 2,
     "reasons": {
      "the first two sentences run N words before the answer": 1,
      "still weak after the reorder (the first two sentences run N words befo": 1
     },
-    "share_passed": 60
+    "share_passed": 66.7
    },
    "drafts": [
     {
@@ -3821,21 +3853,51 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 1595
+    },
+    {
+     "at": "2026-12-20T06:43:10.643Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5209
+    },
+    {
+     "at": "2026-12-20T06:43:10.643Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2017
+    },
+    {
+     "at": "2026-12-20T06:43:10.643Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4956
+    },
+    {
+     "at": "2026-12-20T06:43:10.643Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1558
+    },
+    {
+     "at": "2026-12-20T06:43:10.643Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5258
     }
    ],
    "quality_rejection": {
-    "tried": 4,
-    "rejected": 11,
-    "share": 275
+    "tried": 5,
+    "rejected": 16,
+    "share": 320
    },
    "last": {
-    "at": "2026-12-20T06:29:43.531Z",
+    "at": "2026-12-20T06:43:10.643Z",
     "status": "no_article_passed",
-    "candidates": 6,
+    "candidates": 5,
     "tried": 1,
-    "rejected": 6
+    "rejected": 5
    }
   }
  },
- "updated": "2026-12-20T06:29:43.531Z"
+ "updated": "2026-12-20T06:43:10.643Z"
 }

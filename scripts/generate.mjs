@@ -470,7 +470,18 @@ async function geminiOnce(model, key, sys, user) {
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: user }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.4, maxOutputTokens: +(E.GEMINI_MAX_OUTPUT || 16384) } }),
     });
-    if (!r.ok) { const e = new Error('gemini ' + model + ' HTTP ' + r.status + ' ' + (await r.text()).slice(0, 160)); e.status = r.status; throw e; }
+    if (!r.ok) {
+      const body = await r.text();
+      // the quota fields are the only way to size the key pool: log them short enough to survive the run log
+      if (r.status === 429) {
+        try {
+          const jj = JSON.parse(body);
+          const vs = ((jj.error && jj.error.details) || []).flatMap(x => x.violations || []);
+          log('  429 detail:', vs.length ? vs.map(v => (v.quotaId || v.quotaMetric || '?') + '=' + (v.quotaValue || '?')).join(' | ') : String((jj.error && jj.error.message) || '').slice(0, 140));
+        } catch { log('  429 detail: unparsed body', body.slice(0, 120)); }
+      }
+      const e = new Error('gemini ' + model + ' HTTP ' + r.status + ' ' + body.slice(0, 160)); e.status = r.status; throw e;
+    }
     const j = await r.json();
     const cand = j.candidates?.[0] || {};
     const t = cand.content?.parts?.map(p => p.text || '').join('') || '';

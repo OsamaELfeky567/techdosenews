@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-20T05:47:49.306Z",
+    "status": "published",
+    "title": "تفاصيل سعر سامسونج جالاكسي S26 ألترا الجديد وتطبيق جالكسي زي فولد 8",
+    "errors": [
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-20T05:26:31.578Z",
     "status": "published",
     "title": "جوجل تطلق نموذج Gemini Helium للسرعة والكفاءة",
@@ -646,19 +657,6 @@
       "thin after dropping unverified numbers (567w)",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
       "thin after dropping unverified numbers (480w)"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-18T06:54:22.512Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin before expansion 170w < 325",
-      "thin before expansion 251w < 325",
-      "candidate rejected: no named entity",
-      "thin before expansion 264w < 325"
     ],
     "provider": ""
   }

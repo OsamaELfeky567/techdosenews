@@ -101,3 +101,6 @@ export default {
     return new Response('td-publish-keeper', { status: 200 });
   },
 };
+
+// This bundle shares worker/publish-pace.js with td-bot: a change to the plan or the cap must redeploy this
+// worker too, or the safety net keeps the old schedule (20 Dec 2026).

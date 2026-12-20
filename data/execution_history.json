@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-20T22:26:03.414Z",
+    "status": "published",
+    "title": "أرخص موبايل سامسونج في مصر بكام؟",
+    "errors": [
+      "feed techxar: fetch failed"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-20T22:10:28.293Z",
     "status": "published",
     "title": "تحليل أداء عملة بيتكوين خلال عام 2026 وتأثير المتغيرات السياسية والتقنية",
@@ -518,17 +527,6 @@
       "feed decrypt: This operation was aborted",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
       "thin after dropping unverified numbers (639w)"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-19T15:34:50.923Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed decrypt: This operation was aborted",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "thin after dropping unverified numbers (647w)"
     ],
     "provider": ""
   }

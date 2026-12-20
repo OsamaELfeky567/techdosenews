@@ -244,7 +244,7 @@ async function handleXPost(env, req) {
   const marker = "xpost:" + link;
   if (await env.SUBS.get(marker)) return json({ ok: true, skipped: "already posted" });
   const pub = await publicLive(env, link, "td-arabi-x-poster");
-  if (!pub.live) return json({ ok: false, error: "page not live yet", status: pub.status || null, retry: true }, 409);
+  if (!pub.live) { const q = await queueDeferred(env, "x", link); return json({ ok: false, error: "page not live yet", status: pub.status || null, retry: true, queued: q }, 409); }
   const page = await pageHtml(env, link, "td-arabi-x-poster");
   if (!page.ok) return json({ ok: false, error: "page not live", status: page.status || null, via: page.via }, 404);
   const html = page.html;
@@ -376,7 +376,7 @@ async function handleFbPost(env, req) {
     return json({ ok: true, skipped: "paced", ...miss });
   }
   const pub = await publicLive(env, link, "td-arabi-fb-poster");
-  if (!pub.live) return json({ ok: false, error: "page not live yet", status: pub.status || null, retry: true }, 409);
+  if (!pub.live) { const q = await queueDeferred(env, "fb", link); return json({ ok: false, error: "page not live yet", status: pub.status || null, retry: true, queued: q }, 409); }
   const page = await pageHtml(env, link, "td-arabi-fb-poster");
   if (!page.ok) return json({ ok: false, error: "page not live", status: page.status || null, via: page.via }, 404);
   const html = page.html;
@@ -1397,7 +1397,7 @@ async function handleTgPost(env, req) {
   } catch (e) {}
   try { const pr = await pushSend(env); console.log('push:', JSON.stringify(pr)); } catch (e) { console.log('push failed:', e.message); }
   const pub = await publicLive(env, link, "td-arabi-tg-poster");
-  if (!pub.live) return json({ ok: false, error: "page not live yet", status: pub.status || null, retry: true }, 409);
+  if (!pub.live) { const q = await queueDeferred(env, "tg", link); return json({ ok: false, error: "page not live yet", status: pub.status || null, retry: true, queued: q }, 409); }
   const page = await pageHtml(env, link, "td-arabi-tg-poster");
   if (!page.ok) return json({ ok: false, error: "page not live", status: page.status || null, via: page.via }, 404);
   const html = page.html;
@@ -2190,6 +2190,55 @@ async function handleXDelete(env, req) {
   if (key) { try { await env.SUBS.delete(key); } catch (e) {} }
   return json({ ok: true, deleted: id, url: link || null, confirmed: !r.unverified, note: r.unverified ? "buffer accepts an unknown id too, so the delete is accepted but not confirmed" : null });
 }
+// A post that was held back because its page was not live yet goes into a queue, not into the bin
+// (owner via main, 20 Dec 2026): without it a deferred X post was lost for good and nothing noticed.
+// The cron retries every tick for up to 6 hours, then records a final failure that shows in the report.
+// Each platform's own "already posted" marker still guards against a double post.
+const SOCIALQ_TTL_MS = 6 * 3600e3;
+async function queueDeferred(env, platform, link) {
+  try {
+    const k = "socialq:" + platform + ":" + link;
+    if (await env.SUBS.get(k)) return k;
+    await env.SUBS.put(k, JSON.stringify({ platform, url: link, at: Date.now(), tries: 0 }), { expirationTtl: 60 * 60 * 24 * 2 });
+    return k;
+  } catch (e) { return null; }
+}
+async function retryDeferredSocial(env) {
+  const out = { tried: 0, sent: [], dropped: [], waiting: 0 };
+  let keys = [];
+  try { keys = (await env.SUBS.list({ prefix: "socialq:" })).keys.map((k) => k.name); } catch (e) { return out; }
+  const now = Date.now();
+  for (const k of keys.slice(0, 10)) {
+    let rec = null;
+    try { rec = JSON.parse((await env.SUBS.get(k)) || "null"); } catch (e) { rec = null; }
+    if (!rec || !rec.url || !rec.platform) { try { await env.SUBS.delete(k); } catch (e) {} continue; }
+    if (now - (+rec.at || now) > SOCIALQ_TTL_MS) {
+      try {
+        const f = JSON.parse((await env.SUBS.get("socialq-failed")) || "[]");
+        f.push({ platform: rec.platform, url: rec.url, tries: +rec.tries || 0, last_error: rec.last_error || null, queued_at: new Date(+rec.at || now).toISOString(), gave_up_at: new Date().toISOString() });
+        await env.SUBS.put("socialq-failed", JSON.stringify(f.slice(-50)), { expirationTtl: 60 * 60 * 24 * 30 });
+        await env.SUBS.delete(k);
+      } catch (e) {}
+      out.dropped.push({ platform: rec.platform, url: rec.url });
+      continue;
+    }
+    const pub = await publicLive(env, rec.url, "td-arabi-retry");
+    if (!pub.live) { rec.tries = (+rec.tries || 0) + 1; out.waiting++; try { await env.SUBS.put(k, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 2 }); } catch (e) {} continue; }
+    out.tried++;
+    const req = new Request("https://td-arabi.com/retry", { method: "POST", body: JSON.stringify({ url: rec.url }) });
+    let r = null;
+    try {
+      if (rec.platform === "x") r = await (await handleXPost(env, req)).json().catch(() => null);
+      else if (rec.platform === "tg") r = await (await handleTgPost(env, req)).json().catch(() => null);
+      else if (rec.platform === "fb") r = await (await handleFbPost(env, req)).json().catch(() => null);
+    } catch (e) { r = { ok: false, error: String(e.message || e) }; }
+    const done = r && (r.ok === true) && !(r.skipped === "paced");
+    if (done) { out.sent.push({ platform: rec.platform, url: rec.url, id: r.post_id || r.message_id || null, skipped: r.skipped || null }); try { await env.SUBS.delete(k); } catch (e) {} }
+    else { rec.tries = (+rec.tries || 0) + 1; rec.last_error = (r && (r.error || r.skipped)) || "no result"; try { await env.SUBS.put(k, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 2 }); } catch (e) {} }
+  }
+  if (out.sent.length || out.dropped.length) { try { await env.SUBS.put("socialq-last", JSON.stringify({ ...out, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 30 }); } catch (e) {} }
+  return out;
+}
 async function socialDeadLinkSweep(env) {
   const out = { checked: 0, dead: [], fb: [], tg: [], x: [], x_failed: [], index: "ok" };
   const live = await liveArticlePaths(env);
@@ -2693,6 +2742,9 @@ export default {
     if ((req.method === "POST" || req.method === "DELETE") && url.pathname === "/fbpost/delete") return handleFbDelete(env, url, req);
     if (req.method === "GET" && url.pathname === "/social/sweep") return json(await socialDeadLinkSweep(env));
     if (req.method === "GET" && url.pathname === "/social/sweeplast") return json(JSON.parse((await env.SUBS.get("social-sweep")) || "null"));
+    if (req.method === "GET" && url.pathname === "/social/queue") { const ks = (await env.SUBS.list({ prefix: "socialq:" })).keys; const rows = []; for (const k of ks) { try { rows.push({ key: k.name, ...JSON.parse((await env.SUBS.get(k.name)) || "{}") }); } catch (e) {} } return json({ count: rows.length, rows }); }
+    if (req.method === "GET" && url.pathname === "/social/queuefailed") return json(JSON.parse((await env.SUBS.get("socialq-failed")) || "[]"));
+    if (req.method === "GET" && url.pathname === "/social/retry") return json(await retryDeferredSocial(env));
     if (req.method === "POST" && url.pathname === "/fbcarousel") return handleFbCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/fbreel") return handleFbReel(env, req, url);
     if (req.method === "GET" && url.pathname === "/fbreel") return handleFbReelStatus(env);
@@ -2827,6 +2879,7 @@ export default {
       return;
     }
     ctx.waitUntil(pipelineGuard(env).then((r) => { if (r && r.ok === false) console.log("pipeline guard:", JSON.stringify(r)); }).catch((e) => console.log("pipeline guard failed:", e.message)));
+    ctx.waitUntil(retryDeferredSocial(env).then((r) => { if (r && (r.sent.length || r.dropped.length)) console.log("social retry:", JSON.stringify(r)); }).catch((e) => console.log("social retry failed:", e.message)));
     ctx.waitUntil(socialDeadLinkSweep(env).then((r) => { if (r && (r.dead || []).length) console.log("dead-link sweep:", JSON.stringify(r)); }).catch((e) => console.log("dead-link sweep failed:", e.message)));
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));

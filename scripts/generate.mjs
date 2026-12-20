@@ -245,6 +245,55 @@ function questionCandidates(now, index) {
   } catch (e) { log('question desk failed:', e.message); return []; }
 }
 
+function evergreenCandidates(now, index) {
+  const out = [];
+  const published = index.map(a => String(a.title || ''));
+  try { const arch = rj('data/articles/archive.json', []); if (Array.isArray(arch)) for (const a of arch) published.push(String((a && a.title) || a || '')); } catch (e) { }
+  const brandAr = { Apple: 'آبل', Samsung: 'سامسونج', Xiaomi: 'شاومي', OPPO: 'أوبو', vivo: 'فيفو', realme: 'ريلمي', HONOR: 'هونر', Infinix: 'إنفينكس', TECNO: 'تكنو', OnePlus: 'ون بلس' };
+  try {
+    const models = rj('data/phones/models.json', []);
+    const pr = rj('data/phones/prices.json', {});
+    const asOf = String(pr.as_of || '').slice(0, 10);
+    const rows = pr.models || {};
+    const byBrand = {};
+    for (const m of models) {
+      const r = rows[m.slug], eg = r && r.EG;
+      if (!eg || !eg.min) continue;
+      (byBrand[m.brand] = byBrand[m.brand] || []).push({ m, eg });
+    }
+    for (const brand of Object.keys(byBrand)) {
+      const list = byBrand[brand];
+      if (list.length < 2) continue;
+      const ar = brandAr[brand] || brand;
+      if (published.some(t => t.indexOf('أرخص موبايل ' + ar) >= 0)) continue;
+      const title = 'أرخص موبايل ' + ar + ' في مصر — الأسعار المرصودة';
+      const sorted = list.slice().sort((a, b) => (a.eg.min - b.eg.min));
+      const lines = ['تاريخ الرصد: ' + asOf + '. كل سعر مسجّل من متجر مصري يوم الرصد، والمتوسط بين أقل وأعلى سعر مسجّل.', 'الموديلات مرتبة من الأرخص إلى الأغلى:'];
+      for (const x of sorted) {
+        const hi = x.eg.max || x.eg.min;
+        const avg = x.eg.avg || Math.round((x.eg.min + hi) / 2);
+        const sp = x.m.specs || {};
+        lines.push('- ' + x.m.name_ar + ' (' + x.m.name_en + '): من ' + x.eg.min + ' إلى ' + hi + ' جنيه، المتوسط ' + avg + ' جنيه' + (sp.chip ? ' — المعالج ' + sp.chip : '') + (sp.screen ? '، الشاشة ' + sp.screen : ''));
+      }
+      const body = lines.join('\n');
+      out.push({ title, link: 'https://td-arabi.com/prices/egypt/', noFetch: true, text: body, fullText: body, sourceName: 'رصد أسعار td-arabi', date: now, geo: 'EG', trend: 0, score: 62, qIntent: 'price', singleSourceOk: true, qAsk: 'أرخص موبايل ' + ar + ' في مصر بكام؟', phoneish: true, evergreen: 'brand-cheapest' });
+    }
+  } catch (e) { log('evergreen brands failed:', e.message); }
+  try {
+    const ai = rj('data/ai/models.json', {});
+    const list = (ai.models || []).filter(m => m.price_in != null && m.price_out != null);
+    if (list.length >= 5 && !published.some(t => t.indexOf('مقارنة أسعار نماذج') >= 0)) {
+      const sorted = list.slice().sort((a, b) => (a.price_in - b.price_in)).slice(0, 12);
+      const lines = ['تاريخ القراءة: ' + (ai.as_of || '') + '. الأسعار رسمية لكل مليون توكن.', 'النماذج مرتبة من الأرخص في سعر الدخل:'];
+      for (const m of sorted) lines.push('- ' + m.name + ': دخل ' + m.price_in + ' دولار وخروج ' + m.price_out + ' دولار لكل مليون توكن' + (m.context ? '، سياق ' + m.context + ' توكن' : ''));
+      const body = lines.join('\n');
+      const title = 'مقارنة أسعار نماذج الذكاء الاصطناعي: إيه أرخص نموذج لشغلك اليومي؟';
+      out.push({ title, link: 'https://td-arabi.com/ai/', noFetch: true, text: body, fullText: body, sourceName: 'أسعار النماذج الرسمية', date: now, trend: 0, score: 62, qIntent: 'compare', singleSourceOk: true, qAsk: 'إيه أرخص نموذج لشغلي اليومي؟ ' + sorted.slice(0, 3).map(m => m.name).join(' أو '), evergreen: 'ai-prices' });
+    }
+  } catch (e) { log('evergreen ai failed:', e.message); }
+  return out;
+}
+
 const TECH_KW = ['ai', 'artificial intelligence', 'machine learning', 'llm', 'gpt', 'openai', 'anthropic', 'claude', 'gemini', 'chatbot', 'software', 'startup', 'cyber', 'security', 'byd', 'rivian', 'xpeng', 'polestar', 'lucid motors', 'electric car', 'electric truck', 'ev charging', 'oneplus', 'xiaomi', 'huawei', 'oppo', 'vivo', 'realme', 'snapdragon', 'hack', 'breach', 'chip', 'processor', 'nvidia', 'amd', 'intel', 'qualcomm', 'smartphone', 'iphone', 'android', 'samsung', 'pixel', 'windows', 'linux', 'cloud', 'robot', 'tesla', 'electric vehicle', 'ev', 'gpu', 'laptop', 'crypto', 'cryptocurrency', 'bitcoin', 'ethereum', 'blockchain', 'stablecoin', 'defi', 'altcoin', 'binance', 'coinbase', 'solana', 'web3', 'app', 'google', 'apple', 'microsoft', 'meta', 'amazon', 'chatgpt',
   'ذكاء اصطناعي', 'الذكاء الاصطناعي', 'تقنية', 'تكنولوجيا', 'هاتف', 'آيفون', 'أندرويد', 'سامسونج', 'جوجل', 'أبل', 'مايكروسوفت', 'ميتا', 'أمازون', 'إنفيديا', 'معالج', 'شريحة', 'برمجيات', 'تطبيق', 'سيبراني', 'اختراق', 'روبوت', 'سيارات كهربائية', 'ويندوز', 'لابتوب', 'بطارية', 'عملات رقمية', 'بيتكوين', 'إيثريوم', 'كريبتو', 'بلوكتشين'];
 const REJ_KW = ['election', 'president trump', 'senate', 'congress', 'nfl', 'nba', 'soccer', 'football match', 'celebrity', 'horoscope', 'recipe', 'best deals', 'deal alert', 'coupon', 'discount code', 'black friday', 'top 10', 'giveaway', 'review roundup',
@@ -295,6 +344,10 @@ const toks = s => new Set((s || '').toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' 
 // AND their title sets overlap by 0.3 or more.
 import { TOPIC_STOP, stemAr, topicSig, sameTopic, genericTitleWords, entsOf, sameEvent } from './lib/same-event.mjs';
 function jaccard(a, b) { const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / (A.size + B.size - n); }
+// evergreen pages share one template; the brand is what makes them different pages (21 Dec 2026)
+const evBrandKey = (t) => { const m = String(t || '').match(/أرخص موبايل (\S+) في مصر/); if (m) return 'ev-brand:' + m[1]; return /مقارنة أسعار نماذج/.test(String(t || '')) ? 'ev-ai' : ''; };
+const evApart = (a, b) => { const x = evBrandKey(a), y = evBrandKey(b); return !!x && !!y && x !== y; };
+
 
 // ---------- AI ----------
 const SYSTEM = `أنت محرر أخبار تقنية عربي محترف في موقع "TD بالعربي". اكتب خبرا أصليا بالعربية الفصحى المبسطة اعتمادا فقط على نص المصدر المعطى.
@@ -369,7 +422,7 @@ function groundFacts(c) {
   try {
     const ai = rj('data/ai/models.json', {});
     for (const m of (ai.models || [])) {
-      const hit = hasTerm(String(c.title || ''), m.name);
+      const hit = hasTerm(String(c.title || '') + ' ' + String(c.qAsk || ''), m.name);
       if (!hit) continue;
       if (m.price_in != null) out.push({ name: 'OpenRouter (أسعار النماذج)', url: m.or_url || 'https://openrouter.ai/models', as_of: ai.as_of, value: `${m.price_in} دولار لكل مليون توكن دخل و${m.price_out} خروج`, label: `سعر استخدام ${m.name} عبر واجهات البرمجة` });
       if (m.context) out.push({ name: 'OpenRouter (أسعار النماذج)', url: m.or_url || 'https://openrouter.ai/models', as_of: ai.as_of, value: `${m.context} توكن`, label: `طول سياق ${m.name}` });
@@ -862,7 +915,7 @@ function gate(a, c, index) {
     // Question-desk titles share one template («سعر ومواصفات X في مصر»), so the raw comparison called two
     // different phones duplicates and blocked every second question article (17 Dec 2026). The template words
     // are removed before the comparison, so the model name is what decides.
-    if (c.qIntent ? (sameModelNumber(x.title, a.title) && jaccard(qTitleCore(x.title), qTitleCore(a.title)) > 0.4) : jaccard(x.title, a.title) > 0.4) { problems.push('near-duplicate title of ' + x.id); break; }
+    if (!evApart(x.title, a.title) && (c.qIntent ? (sameModelNumber(x.title, a.title) && jaccard(qTitleCore(x.title), qTitleCore(a.title)) > 0.4) : jaccard(x.title, a.title) > 0.4)) { problems.push('near-duplicate title of ' + x.id); break; }
     if (sameEvent(a, x, index)) { problems.push('same event as ' + x.id + ' (' + String(x.title || '').slice(0, 40) + ')'); break; }
     const xt = bodyToks(x.body); let n = 0; for (const w of bt) if (xt.has(w)) n++;
     if (bt.size && xt.size && n / (bt.size + xt.size - n) >= 0.3) { problems.push('near-duplicate body of ' + x.id); break; }
@@ -1185,20 +1238,34 @@ async function main() {
     if (qc.length) { qc.forEach(c => { c.phoneish = true; }); cands.push(...qc); log('question desk:', qc.length, 'candidates |', qc.map(c => c.title.slice(0, 45)).join(' || ')); }
     else log('question desk: no candidate (share ' + qShare.toFixed(2) + ')');
   }
+  // evergreen queue (main, 21 Dec 2026): opens when the fresh stream cannot carry the day. It is tried after the
+  // news candidates, so a day with enough grounded stories never sees it.
+  if (String(E.EVERGREEN || '1') !== '0' && !TREND_DESK) {
+    const EVERGREEN_MIN = +(E.EVERGREEN_MIN || 8);
+    let newsGrounded = 0;
+    try {
+      for (const c of cands.slice().sort((a, b) => b.score - a.score).slice(0, 40)) { try { if (groundFacts(c).length) newsGrounded++; } catch { } }
+    } catch (e) { log('evergreen gate failed:', e.message); }
+    if (needMix || needQuestion || newsGrounded < EVERGREEN_MIN) {
+      const ev = evergreenCandidates(now, index);
+      if (ev.length) { cands.push(...ev); log('evergreen queue: ' + ev.length + ' candidate(s), fresh grounded news ' + newsGrounded + '/' + EVERGREEN_MIN + ' | ' + ev.map(c => c.title.slice(0, 45)).join(' || ')); }
+      else log('evergreen queue: nothing new to build');
+    } else log('evergreen queue: closed (fresh grounded news ' + newsGrounded + ' >= ' + EVERGREEN_MIN + ', mix and questions on target)');
+  }
   if (E.QDESK_DEBUG === '1') { log('QDESK_DEBUG:', JSON.stringify((cands.filter(c => c.qIntent) || []).map(c => ({ title: c.title, digest: c.text })), null, 1).slice(0, 5000)); return finish('qdesk_debug'); }
   log('question mix today:', qToday + '/' + todayArts.length, '(share ' + qShare.toFixed(2) + ')', needQuestion ? '-> question candidates boosted' : '-> on target');
   log('top trends:', cands.slice().sort((a, b) => b.trend - a.trend).slice(0, 5).map(c => c.trend + ' [' + c.trendSources + ' src, HN ' + c.hnPoints + '] ' + c.title.slice(0, 60)).join(' || '));
   // remove near-duplicates among candidates, best first
   cands.sort((a, b) => b.score - a.score);
   const uniq = [];
-  for (const c of cands) if (!uniq.some(u => jaccard(u.title, c.title) > 0.55)) uniq.push(c);
+  for (const c of cands) if (!uniq.some(u => jaccard(u.title, c.title) > 0.55 && !evApart(u.title, c.title))) uniq.push(c);
   // 26) drop candidates that repeat a published title before any AI call (main, 19 Dec 2026)
   {
     const clashTitle = (c) => {
       for (const x of index.slice(0, 120)) {
         if (!x || !x.title) continue;
         try {
-          if (c.qIntent ? (sameModelNumber(x.title, c.title) && jaccard(qTitleCore(x.title), qTitleCore(c.title)) > 0.4) : jaccard(x.title, c.title) > 0.4) return x.id;
+          if (!evApart(x.title, c.title) && (c.qIntent ? (sameModelNumber(x.title, c.title) && jaccard(qTitleCore(x.title), qTitleCore(c.title)) > 0.4) : jaccard(x.title, c.title) > 0.4)) return x.id;
         } catch { }
       }
       return '';
@@ -1398,7 +1465,7 @@ function entityHistoryProblem(c) {
   const day = ofEntity.filter(a => now - new Date(a.date).getTime() < h24);
   if (day.length >= 3) return `entity daily cap: ${key} already has ${day.length} today`;
   if (/gta|جي تي ايه/.test(key) && day.length >= 2) return `topic cap: GTA already has ${day.length} today`;
-  if (ofEntity.some(a => sameTopic(a.title, title))) return `same event within 72h: ${key}`;
+  if (ofEntity.some(a => sameTopic(a.title, title) && !evApart(a.title, title))) return `same event within 72h: ${key}`;
   return '';
 }
 

@@ -4,32 +4,39 @@ import { pace, cairoMinute, countToday, PLAN, CAP } from "../worker/publish-pace
 
 const at = (h, m) => h * 60 + m;
 
-test("20 Dec replay: six articles done by 11:57 means nothing more is dispatched until 14:00", () => {
-  const r = pace({ count: 6, minute: at(11, 57) });
+test("20 Dec replay: a full day means nothing more is dispatched", () => {
+  const r = pace({ count: 12, minute: at(11, 57) });
   assert.equal(r.allow, false);
   assert.match(r.reason, /daily cap/);
 });
 
-test("the plan spreads six articles across 07:00-21:00, not into the morning", () => {
-  assert.deepEqual(PLAN, [at(7, 0), at(9, 20), at(11, 40), at(14, 0), at(16, 20), at(19, 0)]);
+test("the plan spreads twelve articles across 07:00-23:00, not into the morning", () => {
+  assert.deepEqual(PLAN, [at(7, 0), at(8, 30), at(10, 0), at(11, 30), at(13, 0), at(14, 30), at(16, 0), at(17, 30), at(19, 0), at(20, 30), at(22, 0), at(23, 0)]);
+  assert.ok(PLAN.every((m, i) => i === 0 || m - PLAN[i - 1] <= 90), 'no gap longer than 90 minutes');
   assert.equal(pace({ count: 0, minute: at(6, 59) }).allow, false);
   assert.equal(pace({ count: 0, minute: at(7, 0) }).allow, true);
-  assert.equal(pace({ count: 1, minute: at(8, 30) }).allow, false);
-  assert.equal(pace({ count: 1, minute: at(9, 20) }).allow, true);
-  assert.equal(pace({ count: 5, minute: at(18, 59) }).allow, false);
-  assert.equal(pace({ count: 5, minute: at(19, 0) }).allow, true);
+  assert.equal(pace({ count: 1, minute: at(8, 29) }).allow, false);
+  assert.equal(pace({ count: 1, minute: at(8, 30) }).allow, true);
+  assert.equal(pace({ count: 9, minute: at(20, 29) }).allow, false);
+  assert.equal(pace({ count: 9, minute: at(20, 30) }).allow, true);
+  assert.equal(pace({ count: 10, minute: at(21, 59) }).allow, false);
+  assert.equal(pace({ count: 10, minute: at(22, 0) }).allow, true);
 });
 
 test("a slot whose run published nothing keeps retrying instead of skipping to the next slot", () => {
-  // count stays 2 after 11:40, so every tick from 11:40 on is allowed until a third article lands
-  assert.equal(pace({ count: 2, minute: at(11, 40) }).allow, true);
+  // count stays 2 after 10:00, so every tick from 10:00 on is allowed until a third article lands
+  assert.equal(pace({ count: 2, minute: at(10, 0) }).allow, true);
   assert.equal(pace({ count: 2, minute: at(12, 30) }).allow, true);
-  assert.equal(pace({ count: 3, minute: at(12, 30) }).allow, false, "once it lands, the next slot gates again");
+  assert.equal(pace({ count: 3, minute: at(10, 30) }).allow, false, "once it lands, the next slot gates again");
+  assert.equal(pace({ count: 3, minute: at(11, 30) }).allow, true);
 });
 
-test("the cap is unchanged at six", () => {
-  assert.equal(CAP, 6);
-  assert.equal(pace({ count: 6, minute: at(19, 30) }).allow, false);
+test("the cap is twelve and the last slot of the day is 23:00", () => {
+  assert.equal(CAP, 12);
+  assert.equal(pace({ count: 12, minute: at(19, 30) }).allow, false);
+  assert.equal(pace({ count: 10, minute: at(22, 30) }).allow, true);
+  assert.equal(pace({ count: 11, minute: at(22, 30) }).allow, false, "the last slot is 23:00");
+  assert.equal(pace({ count: 11, minute: at(23, 0) }).allow, true);
 });
 
 test("cairoMinute and countToday read Cairo, not UTC", () => {

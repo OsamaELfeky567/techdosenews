@@ -8,9 +8,16 @@
 // The plan spreads the same six articles across 07:00-21:00. A slot whose run publishes nothing does
 // not advance the count, so the next tick retries it until something lands or the day ends.
 
-export const PLAN = [7 * 60, 9 * 60 + 20, 11 * 60 + 40, 14 * 60, 16 * 60 + 20, 19 * 60];
+// 20 Dec 2026, second pass (owner via main): six articles ended at 11:57 and the site was empty for eleven
+// hours. The ceiling is not the owner's number ("unlimited articles ... not the bar", 12 Dec), so the plan is
+// now twelve slots across 07:00-23:00, no gap longer than 90 minutes. The cap is what the quota allows; the
+// spread is the priority, not the count.
+export const PLAN = [
+  7 * 60, 8 * 60 + 30, 10 * 60, 11 * 60 + 30, 13 * 60, 14 * 60 + 30,
+  16 * 60, 17 * 60 + 30, 19 * 60, 20 * 60 + 30, 22 * 60, 23 * 60,
+];
 
-export const CAP = 6;
+export const CAP = 12;
 
 // count: articles already published today (Cairo). minute: Cairo minutes from midnight.
 // indexOk: false when the article index could not be read. That must never read as "zero articles today":

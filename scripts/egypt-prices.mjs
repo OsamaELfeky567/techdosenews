@@ -1126,9 +1126,57 @@ function addToPagesJson() {
   if (!arr.includes('/prices/')) { arr.unshift('/prices/'); fs.writeFileSync(f, JSON.stringify(arr, null, 1) + '\n'); }
 }
 
+// The article pipeline grounds every phone claim on data/phones/prices.json, and that file only ever
+// got a row from a hand-written per-model retailer spec: 4 of our 39 models had one, so the other 35
+// had no price row and every candidate about them was filtered out for "no price row for this model"
+// (owner via main, 20 Dec 2026). The daily Egypt scrape already holds a real recorded offer for each
+// of them, so the Egypt rows are merged in here - read, update, write; Egypt only; the Saudi and UAE
+// rows that scripts/phones.mjs --prices writes are never touched, and the workflow runs this after it.
+const PRICES = 'data/phones/prices.json';
+const MODELS = 'data/phones/models.json';
+function writeModelPrices(items) {
+  const models = rj(MODELS, []);
+  if (!models.length || !items.length) return { rows: 0 };
+  const NORM = s => String(s || '').toLowerCase().replace(/[^\w\u0600-\u06FF ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  // The store writes the vendor name ("Xiaomi A7 Pro") where the model is filed under its own line
+  // ("Redmi A7 Pro"), so the vendor words are dropped on both sides and the line is checked through an
+  // alias instead. Without this, 30 of our own models matched and 9 did not (20 Dec 2026).
+  const BRAND_WORDS = new Set(['apple', 'samsung', 'xiaomi', 'redmi', 'poco', 'oppo', 'vivo', 'honor', 'infinix', 'tecno', 'realme', 'itel', 'nokia', 'huawei', 'motorola', 'oneplus', 'google', 'hmd', 'nothing']);
+  const ALIAS = { redmi: 'xiaomi', poco: 'xiaomi' };
+  const vendor = s => { const w = NORM(s).split(' ')[0] || ''; return ALIAS[w] || w; };
+  const toks = s => NORM(s).split(' ').filter(w => w.length > 1 && !BRAND_WORDS.has(w) && !['4g', '5g', 'lte'].includes(w));
+  const out = rj(PRICES, { as_of: today, models: {} });
+  out.models = out.models || {};
+  let rows = 0;
+  for (const m of models) {
+    const want = toks(m.name_en);
+    if (!want.length || !want.some(w => /\d/.test(w))) continue;
+    const caps = (String((m.specs && m.specs.storage) || '').match(/\d+/g) || []).map(Number);
+    const mv = vendor(m.brand || m.name_en);
+    const hit = items.filter(r => {
+      if (r.cond === 'used' || !(r.price > 0)) return false;
+      const rv = vendor(r.name_en || r.name_ar || '');
+      if (mv && rv && mv !== rv) return false;
+      const have = toks(r.name_en || r.name_ar);
+      if (!want.every(w => have.includes(w))) return false;
+      if (caps.length && r.storage && !caps.includes(+r.storage)) return false;
+      return true;
+    });
+    if (!hit.length) continue;
+    const vals = hit.map(r => r.price);
+    out.models[m.slug] = out.models[m.slug] || {};
+    out.models[m.slug].EG = { currency: 'EGP', min: Math.min(...vals), max: Math.max(...vals), n: vals.length, source: 'egypt-catalog', date: today };
+    rows++;
+  }
+  fs.writeFileSync(PRICES, JSON.stringify(out, null, 1) + '\n');
+  return { rows };
+}
+
 function build() {
   const data = rj(DATA, { as_of: today, items: [], sources: [] });
   if (!data.items || !data.items.length) { console.log('[prices] no data - page not built'); return; }
+  const mp = writeModelPrices(data.items);
+  console.log(`[prices] model price rows: ${mp.rows} Egypt row(s) written to prices.json`);
   const list = rj('data/articles/list.json', []);
   const articles = Array.isArray(list) ? list : (list.articles || []);
   const r = buildPage(data, articles);

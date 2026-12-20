@@ -4,10 +4,18 @@ import { pace, cairoMinute, countToday, PLAN, CAP } from "../worker/publish-pace
 
 const at = (h, m) => h * 60 + m;
 
-test("20 Dec replay: a full day means nothing more is dispatched", () => {
-  const r = pace({ count: 12, minute: at(11, 57) });
+test("20 Dec replay: at 11:57 with six published, the next planned slot still gates", () => {
+  const r = pace({ count: 6, minute: at(11, 57) });
   assert.equal(r.allow, false);
-  assert.match(r.reason, /daily cap/);
+  assert.match(r.reason, /next slot/);
+});
+
+test("no ceiling: past the planned slots it keeps publishing every 45 minutes until 23:00", () => {
+  assert.equal(pace({ count: 12, minute: at(20, 0), newestMinute: at(19, 50) }).allow, false);
+  assert.equal(pace({ count: 12, minute: at(20, 40), newestMinute: at(19, 50) }).allow, true);
+  assert.equal(pace({ count: 30, minute: at(22, 59), newestMinute: at(22, 10) }).allow, true);
+  assert.equal(pace({ count: 30, minute: at(23, 30), newestMinute: at(22, 10) }).allow, false, "the day closes at 23:00");
+  assert.equal(pace({ count: 0, minute: at(6, 30) }).allow, false, "and opens at 07:00");
 });
 
 test("the plan spreads twelve articles across 07:00-23:00, not into the morning", () => {
@@ -31,12 +39,9 @@ test("a slot whose run published nothing keeps retrying instead of skipping to t
   assert.equal(pace({ count: 3, minute: at(11, 30) }).allow, true);
 });
 
-test("the cap is twelve and the last slot of the day is 23:00", () => {
-  assert.equal(CAP, 12);
-  assert.equal(pace({ count: 12, minute: at(19, 30) }).allow, false);
-  assert.equal(pace({ count: 10, minute: at(22, 30) }).allow, true);
-  assert.equal(pace({ count: 11, minute: at(22, 30) }).allow, false, "the last slot is 23:00");
-  assert.equal(pace({ count: 11, minute: at(23, 0) }).allow, true);
+test("there is no cap any more", () => {
+  assert.equal(CAP, Infinity);
+  assert.equal(pace({ count: 40, minute: at(19, 30), newestMinute: at(18, 0) }).allow, true);
 });
 
 test("cairoMinute and countToday read Cairo, not UTC", () => {

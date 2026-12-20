@@ -17,21 +17,33 @@ export const PLAN = [
   16 * 60, 17 * 60 + 30, 19 * 60, 20 * 60 + 30, 22 * 60, 23 * 60,
 ];
 
-export const CAP = 12;
+// No ceiling (owner via main, 20 Dec 2026, his own words: "unlimited articles ... not the bar"): any story
+// that clears the quality gates publishes. The plan is only a schedule - it decides WHEN, never whether.
+export const CAP = Infinity;
+export const MIN_GAP = 45; // minutes between publishes once the planned slots are used up
 
 // count: articles already published today (Cairo). minute: Cairo minutes from midnight.
 // indexOk: false when the article index could not be read. That must never read as "zero articles today":
 // on 20 Dec the index fetch failed inside the worker, the count came back 0, and run 752 was dispatched
 // after the cap was already reached. Unknown is a reason to wait for the next tick, not to publish.
-export function pace({ count, minute, indexOk = true, plan = PLAN, cap = CAP }) {
+export function pace({ count, minute, indexOk = true, newestMinute = null, plan = PLAN, minGap = MIN_GAP }) {
   if (indexOk === false) return { allow: false, reason: "article index unreadable - waiting for the next tick", slot: null };
-  if (count >= cap) return { allow: false, reason: "daily cap reached (" + count + "/" + cap + ")", slot: null };
-  const slot = plan[Math.min(count, plan.length - 1)];
-  if (minute < slot) {
-    const hh = String(Math.floor(slot / 60)).padStart(2, "0"), mm = String(slot % 60).padStart(2, "0");
-    return { allow: false, reason: "next slot " + hh + ":" + mm + " (" + (slot - minute) + " min away)", slot, wait_min: slot - minute };
+  const open = plan[0], close = plan[plan.length - 1];
+  if (minute < open) return { allow: false, reason: "before 07:00 Cairo", slot: open };
+  if (minute > close) return { allow: false, reason: "after 23:00 Cairo", slot: null };
+  if (count < plan.length) {
+    const slot = plan[count];
+    if (minute < slot) {
+      const hh = String(Math.floor(slot / 60)).padStart(2, "0"), mm = String(slot % 60).padStart(2, "0");
+      return { allow: false, reason: "next slot " + hh + ":" + mm + " (" + (slot - minute) + " min away)", slot, wait_min: slot - minute };
+    }
+    return { allow: true, slot, count, beyondPlan: false };
   }
-  return { allow: true, slot, count, remaining: cap - count };
+  // Past the planned slots there is no ceiling: keep publishing, one at least every minGap minutes.
+  if (newestMinute != null && minute - newestMinute < minGap) {
+    return { allow: false, reason: "last article " + (minute - newestMinute) + " min ago (min " + minGap + ")", slot: null, wait_min: minGap - (minute - newestMinute) };
+  }
+  return { allow: true, slot: null, count, beyondPlan: true };
 }
 
 // Cairo minutes from midnight for an ISO timestamp.

@@ -1593,13 +1593,26 @@ async function dailyTools(env, force) {
 // Paced dispatch for generate.yml (20 Dec 2026, owner via main): the same six-article cap, spread across
 // 07:00-21:00 instead of landing before noon. A slot that publishes nothing does not advance the count,
 // so the next tick retries it. Generation and the workflow are untouched.
+async function readArticleIndex() {
+  // Two tries with a fresh cache-buster. Returning null (not []) is what keeps a failed read from being
+  // mistaken for an empty day: run 752 was dispatched at 20:34Z after the cap was reached for exactly that.
+  for (let i = 0; i < 2; i++) {
+    try {
+      const r = await fetch(RAWREPO + "data/articles/index.json?t=" + Date.now() + "-" + i, { headers: { "user-agent": "td-bot" }, cf: { cacheTtl: 0 } });
+      if (!r.ok) continue;
+      const j = await r.json().catch(() => null);
+      if (Array.isArray(j) && j.length) return j;
+    } catch (e) { /* try again */ }
+  }
+  return null;
+}
+
 async function pacedDispatch(env) {
   try {
     const { date, min } = cairoNow();
-    const r = await fetch(RAWREPO + "data/articles/index.json?t=" + Date.now(), { headers: { "user-agent": "td-bot" } });
-    const idx = r.ok ? await r.json().catch(() => []) : [];
+    const idx = await readArticleIndex();
     const count = countToday(idx, date);
-    const p = pace({ count, minute: min });
+    const p = pace({ count, minute: min, indexOk: idx !== null });
     if (!p.allow) return { skipped: p.reason, count, minute: min };
     return Object.assign({ pace: { slot: p.slot, count, remaining: p.remaining } }, await autoDispatch(env, "generate.yml", 30));
   } catch (e) { return { error: String((e && e.message) || e).slice(0, 120) }; }

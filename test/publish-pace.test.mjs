@@ -44,3 +44,9 @@ test("cairoMinute and countToday read Cairo, not UTC", () => {
   assert.equal(countToday(idx, "2026-12-19"), 1);
   assert.equal(countToday(null, "2026-12-20"), 0);
 });
+
+test("an unreadable index never reads as an empty day", () => {
+  const p = pace({ count: 0, minute: 20 * 60, indexOk: false });
+  assert.equal(p.allow, false);
+  assert.match(p.reason, /unreadable/);
+});

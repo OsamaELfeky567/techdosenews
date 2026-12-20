@@ -13,7 +13,11 @@ export const PLAN = [7 * 60, 9 * 60 + 20, 11 * 60 + 40, 14 * 60, 16 * 60 + 20, 1
 export const CAP = 6;
 
 // count: articles already published today (Cairo). minute: Cairo minutes from midnight.
-export function pace({ count, minute, plan = PLAN, cap = CAP }) {
+// indexOk: false when the article index could not be read. That must never read as "zero articles today":
+// on 20 Dec the index fetch failed inside the worker, the count came back 0, and run 752 was dispatched
+// after the cap was already reached. Unknown is a reason to wait for the next tick, not to publish.
+export function pace({ count, minute, indexOk = true, plan = PLAN, cap = CAP }) {
+  if (indexOk === false) return { allow: false, reason: "article index unreadable - waiting for the next tick", slot: null };
   if (count >= cap) return { allow: false, reason: "daily cap reached (" + count + "/" + cap + ")", slot: null };
   const slot = plan[Math.min(count, plan.length - 1)];
   if (minute < slot) {

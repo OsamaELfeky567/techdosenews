@@ -11,11 +11,17 @@
 set -uo pipefail
 # The base is the fetched main tip itself (FETCH_HEAD), not the remote-tracking ref: a shallow Actions
 # checkout does not always carry refs/remotes/origin/main, and a stale base puts the empty-patch bug back.
+# The base is the merge-base of this run's checkout and the fetched main tip. That is the only base that is
+# right in both directions: a producer that made a local commit is ahead of main, so its commit lands in the
+# patch; a run whose checkout is older than main (main moved while it was working) must NOT produce a patch
+# that reverts what landed after it. A plain HEAD base drops the local commit; a plain main base reverts.
 BASE=""
-if git fetch -q origin main 2>/dev/null; then BASE=$(git rev-parse --verify -q FETCH_HEAD); fi
-if [ -z "$BASE" ]; then BASE=$(git rev-parse --verify -q origin/main); fi
+TIP=""
+if git fetch -q origin main 2>/dev/null; then TIP=$(git rev-parse --verify -q FETCH_HEAD); fi
+[ -z "$TIP" ] && TIP=$(git rev-parse --verify -q origin/main)
+if [ -n "$TIP" ]; then BASE=$(git merge-base HEAD "$TIP" 2>/dev/null); fi
 if [ -z "$BASE" ]; then
-  echo "cannot resolve origin/main - falling back to HEAD as the patch base"
+  echo "cannot resolve a base against main - falling back to HEAD"
   BASE=HEAD
 fi
 git add -A

@@ -1,5 +1,35 @@
 [
   {
+    "at": "2026-12-20T22:04:22.803Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 5,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "جوجل تتيح Gemini Helium مجانًا في التطبيق لكن بشرط!",
+        "source": "عرب هاردوير",
+        "reason": "same source story as art-1797669043571-w6pubn"
+      },
+      {
+        "title": "Google introduces Gemini Helium, a faster and cheaper model for heavy workloads",
+        "source": "GSMArena",
+        "reason": "same source story as art-1797669043571-w6pubn"
+      },
+      {
+        "title": "5 underrated Xbox Series X features you'll want to use",
+        "source": "Engadget",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "layer rejected: missing",
+      "no editorial layer for Engadget - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-20T22:01:39.797Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

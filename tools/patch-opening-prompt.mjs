@@ -851,6 +851,35 @@ if (s.includes("(cap ' + MAX_TRY + ') - stopping")) { /* already there */ }
 else if (s.includes(S39_OLD)) { s = s.replace(S39_OLD, S39_NEW); applied.push('cheap rejections no longer spend the run\'s candidate cap'); }
 else missing.push('candidate cap by position');
 
+// 40) grounding reaches crypto prices and the site's own market readings (main, 21 Dec 2026)
+// Two of 81 candidates carried site data, because groundFacts only knew phone prices, OpenRouter model prices and
+// Yahoo company data. A crypto story could not get a layer at all. Coin prices, the 24h move, market cap and the
+// all-time high now come from data/crypto/markets.json, the same file the /crypto/ page is built from, and the
+// global market line is offered for crypto stories that name no single coin. Every value is read at run time; a
+// missing field adds nothing.
+const S40_ANCHOR = "  return out.slice(0, 8);";
+const S40_NEW = `  try {
+    const mk = rj('data/crypto/markets.json', {});
+    const coins = Array.isArray(mk.coins) ? mk.coins : [];
+    const as = mk.as_of || '';
+    const url = BASE + '/crypto/';
+    const name = 'رصد أسعار td-arabi (العملات)';
+    const hit = coins.find(x => (x.name && hasTerm(text, x.name)) || (x.name_en && hasTerm(text, x.name_en)) || (x.symbol && hasTerm(text, x.symbol)));
+    if (hit) {
+      if (hit.price) out.push({ name, url, as_of: as, value: fmtUsd(hit.price), label: 'سعر ' + hit.name + ' اليوم' });
+      if (hit.ch24 != null) out.push({ name, url, as_of: as, value: Number(hit.ch24).toFixed(2) + '%', label: 'تغير سعر ' + hit.name + ' في 24 ساعة' });
+      if (hit.mcap) out.push({ name, url, as_of: as, value: fmtUsd(hit.mcap), label: 'القيمة السوقية لـ' + hit.name });
+      if (hit.ath) out.push({ name, url, as_of: as, value: fmtUsd(hit.ath), label: 'أعلى سعر تاريخي لـ' + hit.name });
+    } else if (mk.global && /crypto|bitcoin|ethereum|blockchain|عملات رقمية|كريبتو|بيتكوين|إيثريوم/i.test(text)) {
+      if (mk.global.mcap) out.push({ name, url, as_of: as, value: fmtUsd(mk.global.mcap), label: 'القيمة السوقية لكل العملات الرقمية' });
+      if (mk.global.btc_dom) out.push({ name, url, as_of: as, value: Number(mk.global.btc_dom).toFixed(2) + '%', label: 'حصة بيتكوين من السوق' });
+    }
+  } catch (e) { log('grounding crypto:', e.message); }
+` + S40_ANCHOR;
+if (s.includes("grounding crypto:")) { /* already there */ }
+else if (s.includes(S40_ANCHOR)) { s = s.replace(S40_ANCHOR, S40_NEW); applied.push('crypto prices and market readings ground a story'); }
+else missing.push('crypto grounding');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

@@ -665,36 +665,6 @@ async function handlePushNotify(env, req) {
 // owns the slot: a dedicated cron fires at 17:30 Cairo in both DST seasons and this window retries every
 // tick until 18:30 if meta.json is not live yet. The fbcar:<date> key is the single source of truth, so a
 // second attempt can never double-post.
-// Pre-slot readiness for the 17:30 carousel (20 Dec 2026): the files must answer 200 before 17:00, not
-// at the slot itself. Publishing time and content are untouched; when something is missing a site
-// rebuild is asked for, at most once every 20 minutes.
-async function carouselReadiness(env) {
-  const { date, min } = cairoNow(), now = Date.now();
-  const st = JSON.parse((await env.SUBS.get("fbcar-ready:" + date)) || "{}");
-  if (!shouldCheck({ minute: min, lastCheckAt: st.checkedAt, now }).check) return { skipped: "throttled", date, minute: min };
-  const base = `${env.SITE}/carousel/fb-${date}/`;
-  let metaStatus = 0, images = [];
-  try {
-    const mr = await fetch(base + "meta.json?c=" + now);
-    metaStatus = mr.status;
-    if (mr.ok) {
-      const meta = await mr.json().catch(() => ({}));
-      const list = (meta.images || []).slice(0, 10).map((f) => base + String(f));
-      images = await Promise.all(list.map(async (u) => {
-        const h = await fetch(u, { method: "HEAD" }).catch(() => ({ status: 0 }));
-        return { url: u, status: h.status };
-      }));
-    }
-  } catch (e) { return { date, error: String(e.message || e).slice(0, 120) }; }
-  const verdict = readinessOf({ metaStatus, images });
-  const rd = shouldRebuild({ verdict, lastDispatchAt: st.rebuildAt, now });
-  let rebuild = null;
-  if (rd.rebuild) rebuild = await autoDispatch(env, "rebuild.yml", 20).catch((e) => ({ error: String(e.message || e).slice(0, 120) }));
-  const out = Object.assign({ date, minute: min }, verdict, { rebuild });
-  await env.SUBS.put("fbcar-ready:" + date, JSON.stringify({ checkedAt: now, ready: !!verdict.ready, reason: verdict.reason || null, rebuildAt: rd.rebuild ? now : (st.rebuildAt || null) }), { expirationTtl: 60 * 60 * 24 * 3 });
-  return out;
-}
-
 async function fbCarouselCron(env, strict) {
   const { date, min } = cairoNow();
   if (min < 17 * 60 + 30 || min > 18 * 60 + 30) return { skipped: "outside 17:30-18:30 Cairo window", cairo_min: min };
@@ -2995,7 +2965,6 @@ export default {
     ctx.waitUntil(reelDue(env).then((r) => { if (r.length) console.log('reel due:', JSON.stringify(r)); }).catch((e) => console.log('reel due failed:', e.message)));
     // The daily Telegram digest is retired (owner 12 Dec 2026): every article now posts to the channel,
     // so a digest on top of it is duplication. The /tgdigest endpoint stays for manual use.
-    ctx.waitUntil(carouselReadiness(env).then((r) => { if (!r.skipped) console.log('carousel readiness:', JSON.stringify(r)); }).catch((e) => console.log('carousel readiness failed:', e.message)));
     ctx.waitUntil(fbCarouselCron(env, false).then((r) => { if (!r.skipped) console.log('fb carousel retry:', JSON.stringify(r)); }).catch((e) => console.log('fb carousel retry failed:', e.message)));
     // self-dispatch only covers a MISSED scheduled run: the article workflow runs three times a day
     // (07:17 / 13:17 / 19:17 Cairo), so the net only acts inside a slot hour and nothing is dispatched overnight.

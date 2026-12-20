@@ -9,9 +9,12 @@
 # was empty, no artifact was uploaded, and their work never reached main - an article logged "published"
 # while its page stayed 404. Diffing against origin/main captures local commits AND the working tree.
 set -uo pipefail
-git fetch -q origin main 2>/dev/null || true
-BASE=origin/main
-if ! git rev-parse --verify -q "$BASE" >/dev/null; then
+# The base is the fetched main tip itself (FETCH_HEAD), not the remote-tracking ref: a shallow Actions
+# checkout does not always carry refs/remotes/origin/main, and a stale base puts the empty-patch bug back.
+BASE=""
+if git fetch -q origin main 2>/dev/null; then BASE=$(git rev-parse --verify -q FETCH_HEAD); fi
+if [ -z "$BASE" ]; then BASE=$(git rev-parse --verify -q origin/main); fi
+if [ -z "$BASE" ]; then
   echo "cannot resolve origin/main - falling back to HEAD as the patch base"
   BASE=HEAD
 fi

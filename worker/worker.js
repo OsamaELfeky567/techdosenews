@@ -1220,18 +1220,23 @@ async function tgDigestCron(env) {
 // Week coverage widened 11 Dec (owner): Friday morning story, Saturday afternoon story, and a light midday Reel on Wed+Sat. A slot with no fresh story renders nothing at all, so the gap stays empty rather than carrying a weak post.
 // The licensed music track lives in KV ("music-news-intro") and is only handed to the workflow with a one-day HMAC token, so it is never a public file.
 const MEDIA = {
-  // 18 Dec 2026 (main): the evening roundup is dispatched at 21:05, not 21:30, and the YouTube upload is
-  // scheduled with publishAt = 21:30 Cairo, so a slow runner makes the video late on our side but YouTube
-  // still releases it at the slot. Before this the slot landed 21:49-22:53.
+  // 20 Dec 2026 23:54 (owner via main, from the Instagram agent): ten posts a day - three reels (10:00,
+  // 13:00 and the 21:05 evening brief), the 20:30 carousel, and six stories. Only reels, the carousel and
+  // stories: no plain feed photos (their reach measured 0-2 against 109 for reels).
+  // The 45-minute rule between any two posts moved three story times off the requested grid: 13:30 sat 30
+  // minutes after the 13:00 reel, 19:30 collided with the 20:30 carousel, and 21:45 sat 28 minutes before
+  // the evening reel. They are 13:50, 17:45 and 19:15 so every gap is at least 45 minutes.
+  reel10: { type: "reel", from: 10 * 60, to: 10 * 60 + 40, days: [0, 1, 2, 3, 4, 5, 6] },
+  reel13: { type: "reel", from: 13 * 60, to: 13 * 60 + 40, days: [0, 1, 2, 3, 4, 5, 6] },
   evening: { type: "reel", from: 21 * 60 + 5, to: 23 * 60 + 15, days: [0, 1, 2, 3, 4, 6], tg: true },
   weekly: { type: "reel", from: 21 * 60 + 5, to: 23 * 60 + 15, days: [5], tg: true },
-  midday: { type: "reel", from: 12 * 60 + 30, to: 15 * 60, days: [0, 2, 3, 4, 6] },
-  // 19 Dec 2026 (owner via main): four stories a day at 09:00 / 13:30 / 17:00 / 21:40 Cairo, each in a
-  // short dispatch window, instead of two stories back to back in the morning and a 5.5-hour hole after them.
-  am: { type: "story", from: 9 * 60, to: 9 * 60 + 45, days: [0, 1, 2, 3, 4, 5, 6] },
-  noon: { type: "story", from: 13 * 60 + 15, to: 14 * 60, days: [0, 1, 2, 3, 4, 5, 6] },
-  pm: { type: "story", from: 17 * 60, to: 17 * 60 + 45, days: [0, 1, 2, 3, 4, 5, 6] },
-  tease: { type: "story", from: 21 * 60 + 40, to: 23 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6], after: ["evening", "weekly"] },
+  midday: { type: "reel", from: 12 * 60 + 30, to: 15 * 60, days: [] },
+  am: { type: "story", from: 9 * 60, to: 9 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6] },
+  s11: { type: "story", from: 11 * 60, to: 11 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6] },
+  noon: { type: "story", from: 13 * 60 + 50, to: 14 * 60 + 20, days: [0, 1, 2, 3, 4, 5, 6] },
+  s16: { type: "story", from: 16 * 60, to: 16 * 60 + 30, days: [0, 1, 2, 3, 4, 5, 6] },
+  s19: { type: "story", from: 17 * 60 + 45, to: 18 * 60 + 15, days: [0, 1, 2, 3, 4, 5, 6] },
+  tease: { type: "story", from: 19 * 60 + 15, to: 19 * 60 + 45, days: [0, 1, 2, 3, 4, 5, 6] },
 };
 const cairoDow = () => ({ Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 })[new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", weekday: "short" }).format(new Date())];
 async function vidToken(env, date, kind) {

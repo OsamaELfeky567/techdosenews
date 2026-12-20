@@ -70,10 +70,10 @@ jobs:
           CHROME: google-chrome
           BRIEF_SPEED: '1.2'
         run: |
-          if [ "$KIND" = midday ]; then export MUSIC_FILE=/tmp/news-intro.mp3; fi
+          if [ "$KIND" = midday ] || [ "$KIND" = reel10 ] || [ "$KIND" = reel13 ]; then export MUSIC_FILE=/tmp/news-intro.mp3; fi
           # The narrated brief is the evening and weekly slot. There is no music-only fallback:
           # if the brief cannot be built properly, nothing is posted for that slot (his call, 2 Dec).
-          if [ "$KIND" = evening ] || [ "$KIND" = weekly ]; then
+          if [ "$KIND" = evening ] || [ "$KIND" = weekly ] || [ "$KIND" = reel10 ] || [ "$KIND" = reel13 ]; then
             node scripts/nightly-brief.mjs --kind "$KIND" --out /tmp/vid | tee /tmp/vid.json
           else
             node scripts/news-video.mjs --kind "$KIND" --out /tmp/vid | tee /tmp/vid.json
@@ -173,7 +173,7 @@ jobs:
           # The evening roundup is scheduled, not published on the spot: the runner can be late (22:53 on
           # 15 Dec, 21:49 on 16 Dec) and the slot is 21:30 Cairo. YouTube holds it and releases it at 21:30
           # to the second. Every other slot keeps going out immediately.
-          if [ "$KIND" = "evening" ] || [ "$KIND" = "weekly" ]; then
+          if [ "$KIND" = "evening" ] || [ "$KIND" = "weekly" ] || [ "$KIND" = "reel10" ] || [ "$KIND" = "reel13" ]; then
             AT=$(TZ=Africa/Cairo date -d "$D 21:30" +%Y-%m-%dT%H:%M:%S+02:00)
             if [ -z "$AT" ]; then echo "::error::could not compute the 21:30 publish time for $D"; exit 1; fi
             echo "scheduling the reel for $AT (21:30 Cairo)"

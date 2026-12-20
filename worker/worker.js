@@ -152,7 +152,9 @@ function xText(title, desc, link, opinion) {
   // price article, and the link card already shows the description. Title + link only.
   let t = String(title || "").replace(/\s+/g, " ").trim();
   if (t.length > room) t = t.slice(0, Math.max(0, room - 1)).trim() + "…";
-  return t + "\n\n" + link;
+  // 21 Dec 2026 (Facebook agent via main): the same order on X - action first, then the news, then the link.
+  const act = captionAction(String(title || ""));
+  return act + "\n\n" + t + "\n\n" + link;
 }
 
 // ---- reading our own pages ----
@@ -337,6 +339,36 @@ async function handleFbText(env, { text, imageUrl, force }) {
   } catch (e) {}
   return json({ ok: true, post_id: postId, type });
 }
+
+// ---- caption voice (Facebook agent via main, 21 Dec 2026) -------------------------------------------
+// Twelve link posts in 24 hours, all built as "title + site + saving line", got zero reactions from people:
+// one repeated shape reads as a template. New order on every channel: an action first, the news itself,
+// then ONE reason to open it. The action rotates by a hash of the slug so consecutive posts do not match,
+// and the reason comes from the article's own data rather than a fixed sentence.
+const CAPTION_ACTIONS = [
+  "اعرف السعر والمواصفات قبل ما تقرر",
+  "شوف التفاصيل والأرقام الرسمية",
+  "قارن قبل ما تشتري",
+  "اتأكد من السعر الحالي",
+  "افهم الفرق في دقيقة",
+  "اعرف الخبر وتأثيره عليك",
+];
+function captionAction(slug) {
+  const k = String(slug || "");
+  let h = 0;
+  for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
+  return CAPTION_ACTIONS[h % CAPTION_ACTIONS.length];
+}
+function captionReason({ saves, category, egypt } = {}) {
+  const s = String(saves || "").trim();
+  if (s) return s;                                  // the article's own saving line when it has one
+  if (category === "phones") return egypt ? "أقل سعر مرصود في مصر والمواصفات الرسمية" : "المواصفات الرسمية والسعر المتوقع";
+  return "التفاصيل الكاملة في صفحة واحدة";
+}
+function captionLines({ action, title, reason }) {
+  return [action, title, reason].filter((x) => x && String(x).trim()).join("\n\n");
+}
+
 async function handleFbPost(env, req) {
   if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
   const body = await req.json().catch(() => ({}));
@@ -400,7 +432,7 @@ async function handleFbPost(env, req) {
   if (wantPhoto) {
     // Owner via main, 18 Dec 2026: no og:description in the caption - it is the same template on every
     // price article, so every such post read alike. Title + site line + the saving line only.
-    const message = [sTitle, "td-arabi.com", saves, "الرابط في أول تعليق 👇"].filter(Boolean).join("\n\n");
+    const message = captionLines({ action: captionAction((link.split("/news/")[1] || "").replace(/\/$/, "")), title: sTitle, reason: captionReason({ saves, category: metaOf(html, "td:category"), egypt: /مصر/.test(String(desc || "")) }) });
     const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: img, message, access_token: env.FB_PAGE_TOKEN });
     if (f.id) {
       const postId = f.post_id || f.id;
@@ -412,7 +444,7 @@ async function handleFbPost(env, req) {
     // photo failed (image not fetchable): fall through to a normal link post, the slot is not counted as photo
   }
   // keep the message short and link-free (Facebook limits reach of posts with extra external links)
-  const message = [sTitle, "td-arabi.com", saves].filter(Boolean).join("\n\n");
+  const message = captionLines({ action: captionAction((link.split("/news/")[1] || "").replace(/\/$/, "")), title: sTitle, reason: captionReason({ saves, category: metaOf(html, "td:category"), egypt: /مصر/.test(String(desc || "")) }) });
   // Owner decision 12 Dec 2026: the link goes in the FIRST COMMENT of every post, never in the body.
   // A link-free post keeps its reach and the comment still carries the tracked URL.
   const r = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, {
@@ -1475,7 +1507,9 @@ async function handleTgPost(env, req) {
   const title = metaOf(html, "og:title"), desc = metaOf(html, "og:description"), img = metaOf(html, "og:image");
   // Same rule on Telegram (owner via main, 18 Dec 2026): the og:description is a template shared by
   // every price article, so the channel post carries the headline, the link and the site line only.
-  const text = `<b>${esc(title)}</b>\n\n🔗 ${link}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: ${env.SITE}`;
+  const tgAction = captionAction((link.split("/news/")[1] || "").replace(/\/$/, ""));
+  const tgReason = captionReason({ saves: metaOf(html, "td:saves"), category: metaOf(html, "td:category"), egypt: /مصر/.test(String(desc || "")) });
+  const text = `<b>${esc(tgAction)}</b>\n\n<b>${esc(title)}</b>\n\n${esc(tgReason)}\n\n🔗 ${link}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: ${env.SITE}`;
   let r = img && !/og-image\.png$/.test(img) ? await tg(env, "sendPhoto", { chat_id: env.CHANNEL, photo: img, caption: text, parse_mode: "HTML", disable_notification: true }) : null;
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_notification: true });
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_notification: true });
@@ -2432,8 +2466,22 @@ async function handleFbStats(env, url, req) {
   if (!(ins.data || []).length) ins = await (await fetch(`${igG}${P}/insights?metric=page_impressions,page_engaged_users,page_fan_adds&period=day&since=${since}&until=${until}&access_token=${T}`)).json().catch(() => ({}));
   // 20 Dec 2026 (owner via main): the page shows a login wall to anyone reading it, so the Facebook agent
   // could not confirm a single caption. The post's own text comes back here instead of a browser.
-  const feed = await (await fetch(`${igG}${P}/posts?fields=id,created_time,message,permalink_url,shares,comments.summary(true),reactions.summary(true)&limit=25&since=${since}&access_token=${T}`)).json().catch(() => ({}));
-  const posts = (feed.data || []).map((p) => ({
+  // 21 Dec 2026 (Facebook agent via main): ?days=7 returned 24 posts and stopped at 18 Dec 21:18, because
+  // the feed was read as a single page of 25. Follow paging.next until the window is covered, with a hard
+  // cap so a long window can never loop. The next link carries the token, so it is never echoed back.
+  const feedData = [];
+  {
+    let next = `${igG}${P}/posts?fields=id,created_time,message,permalink_url,shares,comments.summary(true),reactions.summary(true)&limit=100&since=${since}&access_token=${T}`;
+    const seen = new Set();
+    for (let page = 0; page < 12 && next; page++) {
+      const r = await (await fetch(next)).json().catch(() => ({}));
+      if (r && r.error) { feedData.push({ __error: String(r.error.message || "feed error").slice(0, 140) }); break; }
+      for (const d of (r && r.data) || []) { if (d && d.id && !seen.has(d.id)) { seen.add(d.id); feedData.push(d); } }
+      next = (r && r.paging && r.paging.next) ? r.paging.next : null;
+    }
+  }
+  const feedErrors = feedData.filter((d) => d.__error).map((d) => d.__error);
+  const posts = feedData.filter((d) => !d.__error).map((p) => ({
     post_id: p.id,
     created_time: p.created_time,
     message: p.message || null,
@@ -2456,6 +2504,9 @@ async function handleFbStats(env, url, req) {
       text: String(c.message || "").slice(0, 100),
       at: c.created_time || null,
     }));
+    // 21 Dec 2026 (Facebook agent via main): how many comments came from someone other than the page.
+    // comments stays the raw Graph total; this is the number that says whether a reader actually replied.
+    p.comments_from_others = p.comments_detail.filter((c) => !c.is_page).length;
   }));
   // Reach per post: this app refuses post_impressions_unique ("#100 The value must be a valid insights
   // metric"), so probe a few names on the newest post and use whichever answers. A metric that answers

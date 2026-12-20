@@ -1127,6 +1127,43 @@ if (!SITEMAPS_ONLY) {
   }
   const thinLive = floorThin.filter(x => x.live).length;
   if (thinLive) console.log('FLOOR: ' + thinLive + ' existing page(s) still under ' + FLOOR_WORDS + ' words (predate the rule, listed for the owner, not touched)');
+  // Removed articles keep a page (main, 20 Dec 2026). A hand-added page cannot survive this build - the prune
+  // below deletes anything not in index.json - so the build itself writes the holding page from
+  // data/health/removed-articles.json: a redirect to the replacement story when the row has one, otherwise a
+  // withdrawn-story page that links to the news hub. The .redirect marker is what the prune already honours.
+  {
+    let removed = [];
+    try { removed = JSON.parse(fs.readFileSync('data/health/removed-articles.json', 'utf8')); } catch { removed = []; }
+    let made = 0;
+    for (const r of (Array.isArray(removed) ? removed : [])) {
+      const p = String(r.path || (r.link ? String(r.link).replace(BASE, '') : '')).trim();
+      if (!p.startsWith('/') || p.split('/').filter(Boolean).length < 3) continue;
+      const rel = p.replace(/^\//, '').replace(/\/?$/, '/') + 'index.html';
+      const alt = r.alternate ? String(r.alternate) : '';
+      const t = esc(r.title || 'خبر تم سحبه');
+      const inner = alt
+        ? `<p>هذا الخبر نُشر في نسخته الأصلية على td-arabi.</p><p><a href="${esc(alt)}">الانتقال إلى المقال</a></p>`
+        : `<p>هذا الخبر تم سحبه من الموقع.</p><p>تجد أخبار التقنية اليومية في <a href="/news/">قسم الأخبار</a>.</p>`;
+      const head = alt
+        ? `<link rel="canonical" href="${esc(alt)}">\n<meta name="robots" content="noindex, follow">\n<meta http-equiv="refresh" content="0; url=${esc(alt)}">\n<script>location.replace(${JSON.stringify(alt)});</script>`
+        : `<meta name="robots" content="noindex, follow">`;
+      write(rel, `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${t} | ${esc(site.site_name)}</title>
+${head}
+<style>body{font-family:system-ui,Arial,sans-serif;background:#0f1115;color:#e8eaed;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}a{color:#7cc4ff}</style>
+</head>
+<body><div style="text-align:center;padding:24px;max-width:560px"><h1 style="font-size:20px">${t}</h1>${inner}</div></body>
+</html>
+`);
+      try { const dir = path.join(OUT, p.replace(/^\//, '').replace(/\/?$/, '/')); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, '.redirect'), alt || 'removed'); } catch (e) { console.log('removed-article marker failed: ' + String(e.message).slice(0, 120)); }
+      made++;
+    }
+    if (made) console.log('removed articles: ' + made + ' holding page(s) written from data/health/removed-articles.json');
+  }
   // prune pages of articles that were deleted or unpublished (only in the real tree)
   if (OUT === '.' && fs.existsSync('news')) {
     const keep = new Set(articles.map(a => a.path.split('/')[2]));

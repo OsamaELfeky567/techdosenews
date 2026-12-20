@@ -1197,6 +1197,11 @@ function writeModelPrices(items) {
         if (modelLine) { if (!slugRaw.includes(modelLine)) return false; }
         else if (slugRaw.includes('redmi') || slugRaw.includes('poco')) return false;
         if (slugToks.length && !want.every(w => slugToks.includes(w))) return false;
+        // A capacity conflict between the offer row and its own product URL is a different variant or a
+        // different phone; the page itself has to settle it, so the row is left out until it does
+        // (owner via main, 20 Dec 2026).
+        const urlCaps = (String(r.url || '').match(/(\d{2,4})\s*gb/gi) || []).map(x => parseInt(x, 10)).filter(n => n >= 16);
+        if (r.storage && urlCaps.length && !urlCaps.includes(+r.storage)) return false;
       }
       const owners = ownedBy.get(r.key || r.url || String(r.price)) || [];
       if (owners.length > 1 && !owners.every(o => o === m.slug)) return false;

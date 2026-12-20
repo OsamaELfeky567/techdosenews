@@ -91,11 +91,11 @@ jobs:
       - name: Generate article
         if: env.DRY_RUN == 'true' || steps.budget.outputs.defer != 'true'
         env:
-          MAX_PER_DAY: ${{ github.event.inputs.max_per_day || '12' }}   # 20 Dec 2026 (owner via main): 12 a day, spread 07:00-23:00; an explicit input still wins
+          MAX_PER_DAY: ${{ github.event.inputs.max_per_day || '9999' }}   # 20 Dec 2026 (owner via main): no ceiling - any story that clears the gates publishes; the schedule only spreads the day
           # 19 Dec 2026 (owner via main): a tight pool publishes with one candidate instead of deferring the
           # whole run. Empty on a normal run, so generate.mjs keeps its own default.
           MAX_TRY: ${{ github.event.inputs.max_try || steps.budget.outputs.candidates }}
-          BASE_PER_DAY: ${{ github.event.inputs.max_per_day || '12' }}
+          BASE_PER_DAY: ${{ github.event.inputs.max_per_day || '9999' }}
           MIN_GAP_MIN: '20'
           TG_PER_ARTICLE: '1'
           MIN_WORDS: '650'

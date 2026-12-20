@@ -1,13 +1,13 @@
 {
  "as_of": "2026-12-20",
- "generated_at": "2026-12-20T17:08:46.572Z",
+ "generated_at": "2026-12-20T19:19:52.755Z",
  "source": "extra.com (Saudi Arabia)",
  "currency": "SAR",
  "tried": 40,
- "failed": 23,
- "added": 17,
- "count": 1417,
- "cursor": 1600,
+ "failed": 4,
+ "added": 36,
+ "count": 1421,
+ "cursor": 1640,
  "urls_total": 1785,
  "items": [
   {
@@ -10422,7 +10422,7 @@
    "model": "14",
    "ram": null,
    "storage": 512,
-   "price": 3499,
+   "price": 1899,
    "currency": "SAR",
    "in_stock": true
   },
@@ -10662,7 +10662,7 @@
    "model": "15T",
    "ram": null,
    "storage": 256,
-   "price": 1799,
+   "price": 1779,
    "currency": "SAR",
    "in_stock": true
   },
@@ -10674,7 +10674,7 @@
    "model": "15T",
    "ram": null,
    "storage": 256,
-   "price": 849,
+   "price": 1839,
    "currency": "SAR",
    "in_stock": true
   },
@@ -17011,6 +17011,54 @@
    "ram": null,
    "storage": 64,
    "price": 620,
+   "currency": "SAR",
+   "in_stock": true
+  },
+  {
+   "url": "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/x9d-5g-dual-sim-12gb-ram-256gb-forest-green-international-version/p/MP00074963",
+   "sku": "MP00074963",
+   "name": "X9d 5g dual sim 12gb ram 256gb forest green - international version",
+   "brand": "HONOR",
+   "model": "X9d 5g dual sim ram forest green - international version",
+   "ram": 12,
+   "storage": 256,
+   "price": 1449,
+   "currency": "SAR",
+   "in_stock": true
+  },
+  {
+   "url": "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/x9d-5g-dual-sim-12gb-ram-256gb-midnight-black-international-version/p/MP00071953",
+   "sku": "MP00071953",
+   "name": "X9d 5g dual sim 12gb ram 256gb midnight black - international version",
+   "brand": "HONOR",
+   "model": "X9d 5g dual sim ram midnight black - international version",
+   "ram": 12,
+   "storage": 256,
+   "price": 1449,
+   "currency": "SAR",
+   "in_stock": true
+  },
+  {
+   "url": "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/x9d-5g-dual-sim-12gb-ram-256gb-reddish-brown-international-version/p/MP00071952",
+   "sku": "MP00071952",
+   "name": "X9d 5g dual sim 12gb ram 256gb reddish brown - international version",
+   "brand": "HONOR",
+   "model": "X9d 5g dual sim ram reddish brown - international version",
+   "ram": 12,
+   "storage": 256,
+   "price": 1449,
+   "currency": "SAR",
+   "in_stock": true
+  },
+  {
+   "url": "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/x9d-5g-dual-sim-12gb-ram-256gb-sunrise-gold-international-version/p/MP00074826",
+   "sku": "MP00074826",
+   "name": "X9d 5g dual sim 12gb ram 256gb sunrise gold - international version",
+   "brand": "HONOR",
+   "model": "X9d 5g dual sim ram sunrise gold - international version",
+   "ram": 12,
+   "storage": 256,
+   "price": 1399,
    "currency": "SAR",
    "in_stock": true
   }

@@ -688,6 +688,23 @@ else if (s.includes(S31_GATE_OLD) && s.includes(S31_SE_ANCHOR)) {
   applied.push('weak opening rejected + same source story caught across outlets');
 } else missing.push('weak opening reject + source story check');
 
+
+// 32) social_title must be a sentence with a verb, not a headline fragment (main, 20 Dec 2026)
+// Facebook captions read "Samsung انخفاض سعر هاتف جالاكسي S26 ألترا" - a noun phrase with no verb, because the
+// field was built from the article title. The prompt now asks for a full Arabic sentence, and the guard falls
+// back to the article title when no Arabic verb is present.
+const S32_VERB = /(?<![\u0621-\u064A])(أعلنت|أعلن|يعلن|تعلن|كشفت|كشف|يكشف|تكشف|أطلقت|أطلق|يطلق|تطلق|خفّضت|خفضت|خفض|يخفض|تخفض|رفعت|رفع|يرفع|ترفع|نزّلت|أنزلت|أتاحت|أتاح|يتيح|تتيح|أضافت|أضاف|يضيف|تضيف|بدأت|بدأ|يبدأ|تبدأ|أكدت|أكد|يؤكد|تؤكد|قالت|قال|يقول|تقول|طرحت|طرح|يطرح|تطرح|أصدرت|أصدر|يصدر|تصدر|وقعت|وقع|يوقع|قررت|قرر|يقرر|تقرر|اتفقت|اتفق|يتفق|تتفق|توصلت|توصل|يتوصل|تتوصل|أقرت|أقر|يقر|تقر|سجلت|سجل|يسجل|تسجل|حققت|حقق|يحقق|تحقق|أوقفت|أوقف|يوقف|علقت|علق|يعلق|تعتزم|تنوي|تخطط|أوضحت|أوضح|يوضح|توضح|ذكرت|ذكر|يذكر|تذكر|أشارت|أشار|يشير|تشير|نشرت|نشر|ينشر|تنشر|دشنت|دشن|يدشن|أبرمت|أبرم|يبرم|منحت|منح|يمنح|حصلت|حصل|يحصل|تستعد|يستعد|أصبح|يصبح|تصبح|تسبب|تسببت|سربت|تسرب|ظهرت|ظهر|يظهر|تظهر|ارتفع|ارتفعت|انخفض|انخفضت|انضمت|انضم|تجاوز|بلغ|بلغت|وصل|وصلت|حطم|حطمت|توقفت|ألغى|ألغت|أعاد|أعادت|دعم|دعمت|شارك|شاركت|نفى|نفت|ألمح|ألمحت|حذر|حذرت|دعا|دعت|طالب|طالبت|يعمل|تعمل|يدعم|تدعم|يشمل|تشمل|يأتي|تأتي|يستخدم|تستخدم|يمكن|أجرت|أجرى|يجري|اختبرت|اختبر|يختبر)(?![\u0621-\u064A])/;
+const S32_GUARD_OLD = "      for (const k of ['social_title', 'telegram_summary']) if (a[k] && !hasAr(a[k])) { a[k] = arTitle(); fixed.push(k); }";
+const S32_GUARD_NEW = ("      for (const k of ['social_title', 'telegram_summary']) if (a[k] && !hasAr(a[k])) { a[k] = arTitle(); fixed.push(k); }\n      // a caption with no verb reads as a broken sentence on the page (main, 20 Dec 2026)\n      if (a.social_title && !S32_VERB_SRC.test(String(a.social_title))) { a.social_title = arTitle(); fixed.push('social_title (no verb)'); }").replace('S32_VERB_SRC', '/' + S32_VERB.source + '/');
+const S32_PROMPT_OLD = "- social_title: أول سطر لبوست السوشيال.";
+const S32_PROMPT_NEW = "- social_title: جملة عربية كاملة فيها فعل (ماضي أو مضارع)، مش عنوان ولا اسم منتج لوحده. مثال صح: «سامسونج خفّضت سعر جالاكسي S26 ألترا في مصر». مثال غلط: «Samsung انخفاض سعر هاتف جالاكسي S26 ألترا» أو «سعر ومواصفات سامسونج جالاكسي A37». اسم المنتج بالإنجليزي مسموح جوّه الجملة، والجملة نفسها عربية سليمة. أول سطر لبوست السوشيال.";
+if (s.includes('social_title (no verb)')) { /* already there */ }
+else if (s.includes(S32_GUARD_OLD) && s.includes(S32_PROMPT_OLD)) {
+  s = s.replace(S32_GUARD_OLD, S32_GUARD_NEW);
+  s = s.replace(S32_PROMPT_OLD, S32_PROMPT_NEW);
+  applied.push('social_title must carry an Arabic verb, else the title is used');
+} else missing.push('social verb guard');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

@@ -1,0 +1,27 @@
+{
+ "note": "Baseline of whether AI answer engines cite td-arabi.com. One question is a baseline, not a verdict on the whole site (owner via main, 20 Dec 2026). Only recorded citations count; nothing here is inferred.",
+ "baseline": [
+  {
+   "at": "2026-12-20T08:37Z",
+   "engine": "perplexity.ai",
+   "question": "أفضل موبايل في حدود 20 ألف جنيه في مصر",
+   "cited_td_arabi": false,
+   "sources_count": 10,
+   "sources": ["mobiarabia.com", "mobi3araby.com", "mobizil.com", "as3ar-mobile.blogspot.com", "amazon.eg", "2b.com.eg", "amanstores.com", "tahertech.com", "fonescore.com"],
+   "observed": "الإجابة رشّحت Honor X9d بسعر 18,999 جنيه من Amazon.eg، واستندت على مواقع مقارنة أسعار ومدونات."
+  },
+  {
+   "at": "2026-12-20T08:38Z",
+   "engine": "chatgpt.com",
+   "question": "أفضل موبايل في حدود ٢٠ ألف جنيه في مصر",
+   "cited_td_arabi": null,
+   "sources_count": null,
+   "observed": "الصفحة مسجّلة خروج (Log in / Sign up) ولم تُجب من غير حساب. لم تُقس."
+  }
+ ],
+ "not_measured": ["gemini.google.com", "claude.ai"],
+ "crawler_hits": "غير متاح: توكن كلاودفلير لا يقرأ تحليلات الزون (يرجع صفر زونات)، فلا بيانات user-agent. لا تُخمّن أرقام.",
+ "referrals_7d": {"chatgpt.com": 6, "perplexity.ai": 1},
+ "referrals_today": {},
+ "checked_at": "2026-12-20T08:39Z"
+}

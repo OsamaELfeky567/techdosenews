@@ -44,6 +44,18 @@ const signals = {};
   }
 }
 
+// 1ب) آخر قرار في الـpipeline: لو كان skipped_daily_cap فالتوقف مقصود (سقف يومي)، مش عطل.
+{
+  const r = await get(`${SITE}/data/execution_history.json?t=${Date.now()}`);
+  if (r.status === 200) {
+    try {
+      const j = JSON.parse(r.body);
+      const last = (Array.isArray(j) ? j : [])[0];
+      signals.history = last ? { ok: true, status: last.status, at: last.at } : { ok: true, status: null };
+    } catch { signals.history = { ok: true, status: null }; }
+  } else signals.history = { ok: false, why: `history ${r.status}` };
+}
+
 // 2) نبضة الوركر
 {
   const r = await get(`${WORKER}/beat`);
@@ -96,6 +108,12 @@ const signals = {};
       for (const run of runs) {
         if (run.status === 'in_progress' || run.status === 'queued') busy.add(run.path ? run.path.split('/').pop() : run.name);
       }
+      // «متوقف مقصود»: workflow معطّل من إعدادات GitHub (state != active) مش عطل، فما يُقترحش إطلاقه.
+      for (const w of bad) {
+        if (process.env.PROBE_RUNS_JSON) { w.state = 'unknown'; continue; } // في الاختبار ما فيه API
+        const wr = await get(`https://api.github.com/repos/${REPO}/actions/workflows/${w.file}`, TOKEN ? { authorization: `Bearer ${TOKEN}` } : {});
+        try { w.state = JSON.parse(wr.body).state || 'unknown'; } catch { w.state = 'unknown'; }
+      }
       signals.workflows = { ok: bad.length === 0, bad, busy: [...busy] };
     }
   }
@@ -110,6 +128,10 @@ if (signals.freshness && signals.freshness.ok === false) {
   const blocked = [];
   if (!(signals.beat && signals.beat.ok)) blocked.push('النبضة ميتة أو غير معروفة (R2) — الإطلاق سيكون بلا جدولة تضمنه');
   if (signals.workflows && (signals.workflows.busy || []).includes('generate.yml')) blocked.push('توليد جارٍ بالفعل — إطلاق ثانٍ قد ينشر مرتين');
+  if (signals.history && signals.history.status === 'skipped_daily_cap') {
+    const hAge = signals.history.at ? Math.round((Date.now() - new Date(signals.history.at)) / 60000) : null;
+    if (hAge === null || hAge < 480) blocked.push(`آخر تشغيل رجع skipped_daily_cap (سقف اليوم ${hAge ?? '؟'} دقيقة) — الإطلاق مش هينشر، التوقف مقصود`);
+  }
   plan.push({
     id: 'R1',
     status: blocked.length ? 'blocked' : 'proposed',
@@ -141,6 +163,7 @@ if (signals.workflows && signals.workflows.ok === false) {
   for (const w of signals.workflows.bad || []) {
     const blocked = [];
     if ((signals.workflows.busy || []).includes(w.file)) blocked.push('تشغيل جارٍ لنفس الـworkflow الآن — إطلاق ثانٍ يزاحم أو يكرر');
+    if (w.state && w.state !== 'active' && w.state !== 'unknown') blocked.push(`الworkflow معطّل في GitHub (state=${w.state}) — توقف مقصود، مش عطل`);
     if (PUBLISH_CAPABLE.includes(w.file)) blocked.push('قادر على النشر/الإرسال — تكراره قد ينشر مرتين، ويحتاج قرارًا بشريًا');
     plan.push({
       id: `R3:${w.file}`,

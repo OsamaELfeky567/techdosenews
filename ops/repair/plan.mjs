@@ -64,7 +64,13 @@ const signals = {};
   try { reg = JSON.parse(fs.readFileSync(regPath, 'utf8')); } catch {}
   if (!reg) signals.workflows = { ok: false, why: 'registry missing' };
   else {
-    const r = await get(`https://api.github.com/repos/${REPO}/actions/runs?per_page=100`, TOKEN ? { authorization: `Bearer ${TOKEN}` } : {});
+    // في الاختبار: PROBE_RUNS_JSON يشير لملف تشغيلات محفوظ بدل نداء الـAPI.
+    let runsBody = null;
+    if (process.env.PROBE_RUNS_JSON) {
+      try { runsBody = fs.readFileSync(process.env.PROBE_RUNS_JSON, 'utf8'); } catch {}
+    }
+    const r = runsBody ? { status: 200, body: runsBody }
+      : await get(`https://api.github.com/repos/${REPO}/actions/runs?per_page=100`, TOKEN ? { authorization: `Bearer ${TOKEN}` } : {});
     if (r.status !== 200) signals.workflows = { ok: false, why: `runs API ${r.status}` };
     else {
       const runs = JSON.parse(r.body).workflow_runs || [];
@@ -85,7 +91,12 @@ const signals = {};
         if (!last && maxGap <= 1440) bad.push({ file, verdict: 'stopped', gap: null, maxGap });
         else if (last && gap > maxGap) bad.push({ file, verdict: 'late', gap, maxGap });
       }
-      signals.workflows = { ok: bad.length === 0, bad };
+      // تشغيلات جارية الآن: أي workflow له run بحالة in_progress/queued لا يُعاد إطلاقه.
+      const busy = new Set();
+      for (const run of runs) {
+        if (run.status === 'in_progress' || run.status === 'queued') busy.add(run.path ? run.path.split('/').pop() : run.name);
+      }
+      signals.workflows = { ok: bad.length === 0, bad, busy: [...busy] };
     }
   }
 }
@@ -95,19 +106,27 @@ const plan = [];
 const nowIso = new Date().toISOString();
 
 if (signals.freshness && signals.freshness.ok === false) {
+  // R1 مقترح فقط لو النبضة حية ومفيش توليد جارٍ. غير كده يظهر **موقوفًا بسببه**، لا توصية.
+  const blocked = [];
+  if (!(signals.beat && signals.beat.ok)) blocked.push('النبضة ميتة أو غير معروفة (R2) — الإطلاق سيكون بلا جدولة تضمنه');
+  if (signals.workflows && (signals.workflows.busy || []).includes('generate.yml')) blocked.push('توليد جارٍ بالفعل — إطلاق ثانٍ قد ينشر مرتين');
   plan.push({
     id: 'R1',
+    status: blocked.length ? 'blocked' : 'proposed',
+    blocked_by: blocked,
     trigger: `أحدث مقال عمره ${signals.freshness.ageMin ?? '؟'} دقيقة (الحد ١٢٠)`,
     action: 'dispatch generate.yml مرة واحدة',
     risk: 'low',
     why: 'التوليد لا ينشر بلا طبقة تحريرية؛ إعادة الإطلاق لا تكسر شيئًا ولا تكرر مقالًا (المرشحات تمنع التكرار).',
-    preconditions: ['نبضة الوركر حية (R2 سليم)', 'الكوتة اليومية غير مستنفدة (تُقرأ من execution_history)'],
+    preconditions: ['نبضة الوركر حية (R2 سليم)', 'لا تشغيل توليد جارٍ', 'الكوتة اليومية غير مستنفدة'],
   });
 }
 
 if (signals.beat && signals.beat.ok === false) {
   plan.push({
     id: 'R2',
+    status: 'blocked',
+    blocked_by: ['قرار المالك مطلوب — rollback لا يُنفَّذ آليًا'],
     trigger: `نبضة الوركر ${signals.beat.ageMin ?? 'غير مقروءة'} دقيقة (الحد ١٦)`,
     action: 'لا إصلاح آلي — تنبيه للمالك فقط',
     risk: 'high',
@@ -117,14 +136,21 @@ if (signals.beat && signals.beat.ok === false) {
 }
 
 if (signals.workflows && signals.workflows.ok === false) {
+  // ما يقدر ينشر أو يبعت لجمهور: إطلاقه يحتاج قرارًا بشريًا، لا يُقترح آليًا أبدًا.
+  const PUBLISH_CAPABLE = ['generate.yml','trend-desk.yml','publish-keeper.yml','auto-publish.yml','carousel.yml','x-post.yml','fb-story.yml','fb-tools-post.yml','news-video.yml','tts-article.yml','push-manual.yml','tg-digest.yml','backfill-social.yml'];
   for (const w of signals.workflows.bad || []) {
+    const blocked = [];
+    if ((signals.workflows.busy || []).includes(w.file)) blocked.push('تشغيل جارٍ لنفس الـworkflow الآن — إطلاق ثانٍ يزاحم أو يكرر');
+    if (PUBLISH_CAPABLE.includes(w.file)) blocked.push('قادر على النشر/الإرسال — تكراره قد ينشر مرتين، ويحتاج قرارًا بشريًا');
     plan.push({
       id: `R3:${w.file}`,
+      status: blocked.length ? 'blocked' : 'proposed',
+      blocked_by: blocked,
       trigger: `${w.file} ${w.verdict === 'stopped' ? 'بلا تشغيل في ٢٤ ساعة' : `متأخر ${w.gap} دقيقة (المسموح ${w.maxGap})`}`,
       action: `dispatch ${w.file}`,
-      risk: w.file.includes('publish') || w.file.includes('generate') ? 'medium' : 'low',
-      why: 'إعادة الإطلاق آمنة للـworkflows القراءة/البناء؛ أي workflow يلمس النشر يحتاج تأكيدًا لأن تكراره قد ينشر مرتين.',
-      preconditions: ['فحص التزامن: لا تشغيل جارٍ لنفس الـworkflow'],
+      risk: blocked.length ? 'high' : 'low',
+      why: 'الإطلاق آمن للـworkflows القراءة/البناء التي لا تنشر ولا ترسل؛ وما عداها موقوف بقرار.',
+      preconditions: ['لا تشغيل جارٍ', 'الworkflow مفعّل (state=active)'],
     });
   }
 }
@@ -135,7 +161,11 @@ const out = {
   note: 'لا شيء هنا نُفِّذ. هذه خطة فقط.',
   signals,
   plan,
-  counts: { signals_bad: Object.values(signals).filter((s) => s && s.ok === false).length, actions: plan.length },
+  counts: {
+    signals_bad: Object.values(signals).filter((s) => s && s.ok === false).length,
+    proposed: plan.filter((p) => p.status === 'proposed').length,
+    blocked: plan.filter((p) => p.status === 'blocked').length,
+  },
 };
 
 if (process.argv.includes('--json')) console.log(JSON.stringify(out, null, 2));
@@ -144,8 +174,12 @@ else {
   console.log(`\nالإشارات: ${Object.entries(signals).map(([k, v]) => `${k}=${v && v.ok ? 'سليم' : 'مش سليم'}`).join(' · ')}`);
   if (!plan.length) console.log('\nمفيش إجراء مقترح: كل الإشارات سليمة.');
   else {
-    console.log(`\n| # | السبب | الإجراء المقترح | الخطورة |\n|---|---|---|---|`);
-    for (const p of plan) console.log(`| ${p.id} | ${p.trigger} | ${p.action} | ${p.risk} |`);
+    console.log(`\n| # | السبب | الإجراء | الحالة | لماذا موقوف |\n|---|---|---|---|---|`);
+    for (const p of plan) console.log(`| ${p.id} | ${p.trigger} | ${p.action} | ${p.status === 'proposed' ? 'مقترح' : '**موقوف**'} | ${(p.blocked_by || []).join(' · ') || '—'} |`);
+    console.log(`\nمقترح: ${out.counts.proposed} · موقوف: ${out.counts.blocked} — **الظل لا ينفّذ شيئًا**.`);
   }
 }
-try { fs.writeFileSync('ops/repair/last-plan.json', JSON.stringify(out, null, 2)); } catch (e) { console.error(`تعذّر كتابة الخطة: ${e.message}`); }
+try {
+  fs.mkdirSync('ops/repair', { recursive: true });
+  fs.writeFileSync('ops/repair/last-plan.json', JSON.stringify(out, null, 2));
+} catch (e) { console.error(`تعذّر كتابة الخطة: ${e.message}`); }

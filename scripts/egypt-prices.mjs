@@ -1148,6 +1148,7 @@ function writeModelPrices(items) {
   const out = rj(PRICES, { as_of: today, models: {} });
   out.models = out.models || {};
   let rows = 0;
+  const spread = [];
   for (const m of models) {
     const want = toks(m.name_en);
     if (!want.length || !want.some(w => /\d/.test(w))) continue;
@@ -1163,13 +1164,25 @@ function writeModelPrices(items) {
       return true;
     });
     if (!hit.length) continue;
-    const vals = hit.map(r => r.price);
+    // One row per model, and the number that answers "how much does it cost" is the base capacity's:
+    // mixing 256GB with 1TB made a 48% spread look like a market range (owner via main, 20 Dec 2026).
+    const caps2 = [...new Set(hit.map(r => +r.storage || 0).filter(Boolean))].sort((a, b) => a - b);
+    const base = caps2.length > 1 ? hit.filter(r => (+r.storage || 0) === caps2[0]) : hit;
+    const vals = (base.length ? base : hit).map(r => r.price);
+    const lo = Math.min(...vals), hi = Math.max(...vals);
+    // A spread wider than 40% on one model is not market movement on a phone: it is two different
+    // versions matched on the same name (Smart 10 vs Smart 10 HD, 64GB vs 256GB). An average of those
+    // is a number nobody should act on, so the model keeps no price row and the reason is recorded
+    // (owner via main, 20 Dec 2026).
+    if (lo > 0 && hi / lo > 1.4) { spread.push({ slug: m.slug, min: lo, max: hi, n: vals.length, pct: Math.round((hi / lo - 1) * 100) }); continue; }
     out.models[m.slug] = out.models[m.slug] || {};
-    out.models[m.slug].EG = { currency: 'EGP', min: Math.min(...vals), max: Math.max(...vals), n: vals.length, source: 'egypt-catalog', date: today };
+    out.models[m.slug].EG = { currency: 'EGP', min: lo, max: hi, n: vals.length, source: 'egypt-catalog', date: today };
     rows++;
   }
   fs.writeFileSync(PRICES, JSON.stringify(out, null, 1) + '\n');
-  return { rows };
+  fs.writeFileSync('data/phones/prices-spread.json', JSON.stringify({ at: today, note: 'models left without an Egypt price row because the offers disagreed by more than 40%', models: spread }, null, 1) + '\n');
+  for (const s2 of spread) console.log(`[prices] spread too wide, no row: ${s2.slug} ${s2.min}-${s2.max} (${s2.pct}%)`);
+  return { rows, spread: spread.length };
 }
 
 function build() {

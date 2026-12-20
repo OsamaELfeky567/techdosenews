@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-20T15:43:24.589Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T15:01:14.580Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -575,13 +582,6 @@
       "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
       "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` "
     ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-19T05:01:14.833Z",
-    "status": "deferred_quota",
-    "title": "",
-    "errors": [],
     "provider": ""
   }
 ]

@@ -1314,6 +1314,23 @@ function entityHistoryProblem(c) {
   if (!key) return 'no named entity';
   const now = Date.now(), h24 = 24 * 3600e3, h72 = 72 * 3600e3;
   const recent = index.filter(a => { const t = a.date ? new Date(a.date).getTime() : 0; return t && now - t < h72; });
+  // same story from another outlet: the Arabic titles differ, the Latin product names do not (main, 20 Dec 2026)
+  {
+    const EN_STOP = new Set(['with', 'from', 'that', 'this', 'have', 'will', 'been', 'they', 'their', 'about', 'after', 'into', 'over', 'more', 'than', 'which', 'while', 'when', 'what', 'your', 'also', 'just', 'says', 'said', 'report', 'news', 'update', 'could', 'would', 'should', 'these', 'those', 'there', 'here', 'then', 'them', 'made', 'make', 'first', 'best', 'new', 'model', 'models', 'the', 'and', 'for']);
+    const lat = (t) => new Set(String(t || '').replace(/[^A-Za-z0-9 ]/g, ' ').toLowerCase().split(/ +/).filter(w => w.length > 3 && !EN_STOP.has(w)));
+    const mine = lat(title + ' ' + (c.title || ''));
+    if (mine.size) {
+      const df = {};
+      for (const a of index.slice(0, 60)) for (const w of lat((a.title || '') + ' ' + (a.source_title || ''))) df[w] = (df[w] || 0) + 1;
+      const clash = recent.find(a => {
+        const theirs = lat((a.title || '') + ' ' + (a.source_title || ''));
+        let sh = 0, rare = 0;
+        for (const w of mine) if (theirs.has(w)) { sh++; if ((df[w] || 0) <= 2) rare++; }
+        return sh >= 2 && rare >= 1;
+      });
+      if (clash) return 'same source story as ' + clash.id;
+    }
+  }
   const ofEntity = recent.filter(a => [a.title, ...(a.tags || []), a.primary_company || ''].join(' ').toLowerCase().includes(key));
   const day = ofEntity.filter(a => now - new Date(a.date).getTime() < h24);
   if (day.length >= 3) return `entity daily cap: ${key} already has ${day.length} today`;
@@ -1391,7 +1408,7 @@ function entityHistoryProblem(c) {
     // Audit 18 Dec, item 3: the filler sections (spec lists, storage/RAM paragraphs, "hardware and software
     // integration") go before anything is measured, so the word floor is filled with real content.
     { const cl = stripFiller(a.body); if (cl.removedSections || cl.removedSentences) { log('  filler stripped:', cl.removedSections, 'section(s),', cl.removedSentences, 'sentence(s)'); a.body = cleanBody(cleanBody(sanitize(cl.html))); } }
-    { let op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); const fixed = openingRepairNoAi(a); if (fixed) { a.body = cleanBody(cleanBody(sanitize(fixed))); op = openingProblem(a.body); } if (op) { a.weak_opening = op; log('  opening gate: still weak after the reorder (' + op + ') - publishes only if every other gate passes'); } else log('  opening gate pass after repair'); } else log('  opening gate pass'); }
+    { let op = openingProblem(a.body); if (op) { log('  opening gate: ' + op); const fixed = openingRepairNoAi(a); if (fixed) { a.body = cleanBody(cleanBody(sanitize(fixed))); op = openingProblem(a.body); } if (op) { res.errors.push('opening gate: ' + op); log('  opening gate: still weak after the reorder (' + op + ') - candidate rejected'); reject(c, 'opening gate: ' + op); continue; } else log('  opening gate pass after repair'); } else log('  opening gate pass'); }
     let q = check(a, cats);
     let rounds = 0;
     log('  quality', q.score, q.reasons.join(','), 'words', q.words);

@@ -916,7 +916,8 @@ const S41_FN = `function evergreenCandidates(now, index) {
         lines.push('- ' + x.m.name_ar + ' (' + x.m.name_en + '): من ' + x.eg.min + ' إلى ' + hi + ' جنيه، المتوسط ' + avg + ' جنيه' + (sp.chip ? ' — المعالج ' + sp.chip : '') + (sp.screen ? '، الشاشة ' + sp.screen : ''));
       }
       const body = lines.join('\\n');
-      out.push({ title, link: 'https://td-arabi.com/prices/egypt/', noFetch: true, text: body, fullText: body, sourceName: 'رصد أسعار td-arabi', date: now, geo: 'EG', trend: 0, score: 62, qIntent: 'price', singleSourceOk: true, qAsk: 'أرخص موبايل ' + ar + ' في مصر بكام؟', phoneish: true, evergreen: 'brand-cheapest' });
+      const facts = sorted.slice(0, 4).map(x => ({ name: 'رصد أسعار td-arabi (مصر)', url: 'https://td-arabi.com/prices/egypt/', as_of: asOf, value: 'من ' + x.eg.min + ' إلى ' + (x.eg.max || x.eg.min) + ' جنيه', label: 'سعر ' + x.m.name_ar + ' في مصر يوم الرصد' }));
+      out.push({ title, link: 'https://td-arabi.com/prices/egypt/', noFetch: true, text: body, fullText: body, sourceName: 'رصد أسعار td-arabi', date: now, geo: 'EG', trend: 0, score: 62, qIntent: 'price', singleSourceOk: true, qAsk: title, phoneish: true, facts, evergreen: 'brand-cheapest' });
     }
   } catch (e) { log('evergreen brands failed:', e.message); }
   try {
@@ -928,7 +929,8 @@ const S41_FN = `function evergreenCandidates(now, index) {
       for (const m of sorted) lines.push('- ' + m.name + ': دخل ' + m.price_in + ' دولار وخروج ' + m.price_out + ' دولار لكل مليون توكن' + (m.context ? '، سياق ' + m.context + ' توكن' : ''));
       const body = lines.join('\\n');
       const title = 'مقارنة أسعار نماذج الذكاء الاصطناعي: إيه أرخص نموذج لشغلك اليومي؟';
-      out.push({ title, link: 'https://td-arabi.com/ai/', noFetch: true, text: body, fullText: body, sourceName: 'أسعار النماذج الرسمية', date: now, trend: 0, score: 62, qIntent: 'compare', singleSourceOk: true, qAsk: 'إيه أرخص نموذج لشغلي اليومي؟ ' + sorted.slice(0, 3).map(m => m.name).join(' أو '), evergreen: 'ai-prices' });
+      const afacts = sorted.slice(0, 4).map(m => ({ name: 'أسعار النماذج الرسمية', url: 'https://td-arabi.com/ai/', as_of: ai.as_of || '', value: m.price_in + ' دولار دخل و' + m.price_out + ' خروج لكل مليون توكن', label: 'سعر ' + m.name }));
+      out.push({ title, link: 'https://td-arabi.com/ai/', noFetch: true, text: body, fullText: body, sourceName: 'أسعار النماذج الرسمية', date: now, trend: 0, score: 62, qIntent: 'compare', singleSourceOk: true, qAsk: title, facts: afacts, evergreen: 'ai-prices' });
     }
   } catch (e) { log('evergreen ai failed:', e.message); }
   return out;
@@ -993,6 +995,29 @@ const S43_NEW = "const hit = hasTerm(String(c.title || '') + ' ' + String(c.qAsk
 if (s.includes(S43_NEW)) { /* already there */ }
 else if (s.includes(S43_OLD)) { s = s.replace(S43_OLD, S43_NEW); applied.push('groundFacts: AI models matched from the question as well as the title'); }
 else missing.push('groundFacts ai qAsk');
+
+
+// 44) evergreen pages must carry their own facts (21 Dec 2026): the generic grounding picked the first model name it
+// found in the text, so a Samsung price page was given an iPhone price. A candidate that knows its own rows hands
+// them over, and the reading date opens the page as the owner asked.
+const S44_GROUND_OLD = "function groundFacts(c) {";
+const S44_GROUND_NEW = "function groundFacts(c) {\n  // a candidate that carries its own verified facts uses only those (evergreen pages, 21 Dec 2026)\n  if (Array.isArray(c.facts) && c.facts.length) return c.facts.slice(0, 8);";
+const S44_PROMPT_OLD = "const S44_PROMPT_MARK = 1;";
+if (s.includes('if (Array.isArray(c.facts) && c.facts.length)')) { /* already there */ }
+else if (s.includes(S44_GROUND_OLD)) {
+  s = s.replace(S44_GROUND_OLD, S44_GROUND_NEW);
+  applied.push('groundFacts: a candidate with its own facts uses only those');
+} else missing.push('groundFacts own facts');
+
+
+// 45) an evergreen page never merges another brand (21 Dec 2026): the multi-source step read the Apple price page
+// as the same story as the Samsung one and pulled Apple, Xiaomi and Infinix prices into a Samsung page. A page
+// built from our own rows stands on those rows alone; a brand title never pairs with another brand's title.
+const S45_OLD = "      for (const x of uniq) {\n        if (x === c || x._used || (x.text || '').length < 1200) continue;\n        if (!sameStory(c.title, x.title)) continue;";
+const S45_NEW = "      for (const x of uniq) {\n        if (c.evergreen) break;\n        if (x === c || x._used || (x.text || '').length < 1200) continue;\n        if (evApart(c.title, x.title)) continue;\n        if (!sameStory(c.title, x.title)) continue;";
+if (s.includes('if (c.evergreen) break;')) { /* already there */ }
+else if (s.includes(S45_OLD)) { s = s.replace(S45_OLD, S45_NEW); applied.push('evergreen pages never merge another source'); }
+else missing.push('evergreen multi-source guard');
 
 
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }

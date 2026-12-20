@@ -1,10 +1,16 @@
 // td-publish-keeper: an independent publish trigger that lives outside GitHub Actions and outside td-bot.
 // Cron fires every 10 minutes. Inside a slot window it checks the repo (the single source of truth) and
 // dispatches generate.yml only when that slot has no published article and no run is queued or running.
+import { PLAN, CAP, countToday } from '../../worker/publish-pace.js';
+
 const REPO = 'OsamaELfeky567/techdosenews';
-const SLOT_HOURS = [7, 13, 19];   // Cairo publish slots (three a day since 8 Dec)
-const SLOT_MIN = 17;                          // slots start at :17
-const WINDOW_MIN = 35;                        // act only inside slot+30..slot+35
+// 20 Dec 2026 (owner via main): the day's six articles are spread across 07:00-21:00, so this layer can no
+// longer act on three fixed hours. It is now a safety net for the plan: it dispatches only when the day has
+// fewer articles than the plan had planned by now, and only 20+ minutes after that planned time, so td-bot
+// always gets the first attempt and this layer never pulls a publish forward.
+const SLOT_MIN = 17;                          // kept for /health output only
+const LATE_MIN = 20;                          // wait this long after a planned time before stepping in
+const GIVE_UP_MIN = 150;                      // stop retrying a planned time this long after it
 
 const cairo = (d) => {
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(d);
@@ -16,7 +22,7 @@ async function newestArticleTs() {
   if (!r.ok) return { error: 'index ' + r.status };
   const a = await r.json();
   const ts = a.map((x) => new Date(x.date || 0).getTime()).filter((t) => t > 0);
-  return { ts: ts.length ? Math.max(...ts) : 0, count: a.length };
+  return { ts: ts.length ? Math.max(...ts) : 0, count: a.length, index: a };
 }
 
 async function lastRuns(token, n = 6) {
@@ -42,16 +48,28 @@ async function tick(env, force) {
   const hour = +p.hour, minute = +p.minute;
   const out = { at: now.toISOString(), cairo: p.hour + ':' + p.minute, action: null };
 
+  const nowMin = hour * 60 + minute;
   if (!force) {
-    if (!SLOT_HOURS.includes(hour)) { out.action = 'idle: not a slot hour'; return out; }
-    if (minute < SLOT_MIN + 30 || minute > SLOT_MIN + WINDOW_MIN) { out.action = 'idle: outside this layer window (slot+30..slot+35)'; return out; }
+    const due = PLAN.filter((m) => m <= nowMin);
+    if (!due.length) { out.action = 'idle: before the first planned time'; return out; }
+    const lastDue = due[due.length - 1];
+    if (nowMin - lastDue < LATE_MIN) { out.action = 'idle: td-bot still has its window'; return out; }
+    if (nowMin - lastDue > GIVE_UP_MIN) { out.action = 'idle: planned time passed too long ago'; return out; }
+    out.planned = lastDue;
   }
 
-  const slotStart = force ? Date.now() - 3600e3 : now.getTime() - (minute - SLOT_MIN) * 60000;
   const art = await newestArticleTs();
   if (art.error) { out.action = 'skip: cannot read the article index (' + art.error + ')'; return out; }
   out.newestArticle = new Date(art.ts).toISOString();
-  if (!force && art.ts >= slotStart - 5 * 60000) { out.action = 'skip: slot already published'; return out; }
+  if (!force) {
+    const today = p.year + '-' + p.month + '-' + p.day;
+    const count = countToday(art.index, today);
+    const expected = Math.min(PLAN.filter((m) => m <= nowMin).length, CAP);
+    out.count = count;
+    out.expected = expected;
+    if (count >= expected) { out.action = 'skip: plan already satisfied (' + count + '/' + expected + ')'; return out; }
+    if (art.ts >= now.getTime() - 12 * 60000) { out.action = 'skip: an article landed in the last 12 minutes'; return out; }
+  }
 
   const rr = await lastRuns(env.GH_DISPATCH_TOKEN);
   if (rr.error) { out.action = 'skip: cannot list runs (' + rr.error + ')'; return out; }
@@ -73,7 +91,7 @@ export default {
     if (u.pathname === '/health') {
       const art = await newestArticleTs();
       const p = cairo(new Date());
-      return Response.json({ ok: true, cairo: p.hour + ':' + p.minute, newestArticle: art.ts ? new Date(art.ts).toISOString() : null, slotHours: SLOT_HOURS });
+      return Response.json({ ok: true, cairo: p.hour + ':' + p.minute, newestArticle: art.ts ? new Date(art.ts).toISOString() : null, plan: PLAN.map((m) => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0')) });
     }
     if (u.pathname === '/run') {
       if (u.searchParams.get('key') !== env.KEEPER_KEY) return new Response('no', { status: 403 });

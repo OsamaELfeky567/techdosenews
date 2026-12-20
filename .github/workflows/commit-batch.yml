@@ -1,0 +1,41 @@
+name: Commit batch
+# Owner via main, 21 Dec 2026: seven workflows each pushed their own commit, Cloudflare Pages rebuilt on every
+# one, and 56% of builds failed above 25 builds an hour. Producers now only write their files and upload a
+# patch; this job makes ONE commit and ONE push every 8 minutes, so a day costs about 180 builds instead of
+# 600+. It never force-pushes and never drops a patch it could not apply - it names it in the log instead.
+on:
+  schedule:
+    - cron: '*/8 * * * *'
+  workflow_dispatch: {}
+concurrency:
+  group: commit-batch
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: read
+  pages: read
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Commit and push what the producers staged
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          git config user.name 'td-bot'
+          git config user.email 'td-bot@td-arabi.com'
+          node scripts/commit-batch.mjs
+      # content line, 21 Dec 2026: did the site go live with the commit we just pushed?
+      - name: Verify the site went live
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/verify-build.mjs --wait-minutes 12

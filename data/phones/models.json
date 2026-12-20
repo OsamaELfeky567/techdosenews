@@ -1351,5 +1351,120 @@
    "os": "أندرويد 15",
    "thickness": "6.69 مم"
   }
+ },
+ {
+  "slug": "galaxy-a18",
+  "brand": "Samsung",
+  "name_ar": "سامسونج جالاكسي A18",
+  "name_en": "Samsung Galaxy A18 4G",
+  "launch": "",
+  "keywords": [
+   "galaxy a18",
+   "samsung galaxy a18",
+   "samsung a18",
+   "جالاكسي a18",
+   "سامسونج جالاكسي a18",
+   "a18 4g"
+  ],
+  "specs_source": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a18-black-128gb-sm-a185fzkdeub/",
+  "specs_source_name": "Samsung (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-20",
+  "specs": {
+   "screen": "6.7 بوصة Super AMOLED بدقة 1080×2340 (FHD+)",
+   "chip": "ثماني النواة (2.4 و2.0 جيجاهرتز)",
+   "ram": "4 جيجابايت",
+   "storage": "128 جيجابايت (مع منفذ microSD حتى 2 تيرابايت)",
+   "camera": "خلفية ثلاثية 50MP + 5MP + 2MP",
+   "front": "13MP",
+   "battery": "5000 مللي أمبير",
+   "os": "واجهة One UI 9",
+   "weight": "196 جرام"
+  }
+ },
+ {
+  "slug": "redmi-note-15",
+  "brand": "Xiaomi",
+  "name_ar": "شاومي ريدمي نوت 15",
+  "name_en": "Redmi Note 15",
+  "launch": "",
+  "keywords": [
+   "redmi note 15",
+   "xiaomi note 15",
+   "نوت 15",
+   "شاومي نوت 15",
+   "ريدمي نوت 15"
+  ],
+  "specs_source": "https://www.mi.com/global/product/redmi-note-15/specs/",
+  "specs_source_name": "Xiaomi (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-20",
+  "specs": {
+   "screen": "6.77 بوصة AMOLED بدقة 2392×1080 ومعدل تحديث حتى 120Hz",
+   "ram": "6 أو 8 جيجابايت",
+   "storage": "128 / 256 / 512 جيجابايت (مع كارت حتى 2 تيرابايت)",
+   "camera": "خلفية 108MP + 2MP",
+   "front": "20MP",
+   "battery": "6000 مللي أمبير",
+   "charging": "شحن سريع 33 وات",
+   "os": "Xiaomi HyperOS 2",
+   "weight": "183.7 جرام",
+   "thickness": "7.94 مم"
+  },
+  "bs_key": "xiaomi|mi note 15 4g|256"
+ },
+ {
+  "slug": "xiaomi-17",
+  "brand": "Xiaomi",
+  "name_ar": "شاومي 17",
+  "name_en": "Xiaomi 17",
+  "launch": "",
+  "keywords": [
+   "xiaomi 17",
+   "شاومي 17",
+   "xiaomi 17 5g"
+  ],
+  "specs_source": "https://www.mi.com/global/product/xiaomi-17/specs/",
+  "specs_source_name": "Xiaomi (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-20",
+  "specs": {
+   "screen": "6.3 بوصة OLED بدقة 2656×1220 ومعدل تحديث 1–120Hz",
+   "chip": "Snapdragon 8 Elite Gen 5 (3 نانومتر)",
+   "ram": "12 جيجابايت",
+   "storage": "256 أو 512 جيجابايت",
+   "camera": "ثلاث كاميرات 50MP (رئيسية Leica + تيليفوتو + واسعة)",
+   "front": "50MP",
+   "battery": "6330 مللي أمبير",
+   "charging": "شحن سلكي 100 وات ولاسلكي 50 وات",
+   "weight": "191 جرام",
+   "thickness": "8.06 مم",
+   "water": "مقاومة IP68"
+  }
+ },
+ {
+  "slug": "infinix-hot-70",
+  "brand": "Infinix",
+  "name_ar": "إنفينكس هوت 70",
+  "name_en": "Infinix Hot 70",
+  "launch": "",
+  "keywords": [
+   "infinix hot 70",
+   "hot 70",
+   "إنفينكس هوت 70",
+   "انفينكس هوت 70"
+  ],
+  "specs_source": "https://www.infinixmobility.com/specs/hot-70",
+  "specs_source_name": "Infinix (صفحة المواصفات الرسمية)",
+  "specs_checked": "2026-12-20",
+  "specs": {
+   "screen": "6.78 بوصة HD+ بدقة 720×1576 ومعدل تحديث حتى 120Hz",
+   "chip": "MediaTek Helio G100 Ultimate (ثماني النواة)",
+   "ram": "6 أو 8 جيجابايت + ذاكرة موسعة",
+   "storage": "128 أو 256 جيجابايت",
+   "camera": "خلفية 50MP",
+   "front": "8MP",
+   "battery": "6000 مللي أمبير",
+   "charging": "شحن سريع 45 وات",
+   "weight": "195 جرام",
+   "thickness": "7.49 مم"
+  }
  }
 ]

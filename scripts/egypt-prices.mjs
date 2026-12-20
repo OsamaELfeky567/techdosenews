@@ -1145,10 +1145,32 @@ function writeModelPrices(items) {
   const ALIAS = { redmi: 'xiaomi', poco: 'xiaomi' };
   const vendor = s => { const w = NORM(s).split(' ')[0] || ''; return ALIAS[w] || w; };
   const toks = s => NORM(s).split(' ').filter(w => w.length > 1 && !BRAND_WORDS.has(w) && !['4g', '5g', 'lte'].includes(w));
+  const LINE_WORDS = new Set(['pro', 'max', 'plus', 'ultra', 'fe', 'lite', 'mini', 'note', 'edge', 'fold', 'flip', 'se', 'prime', 'neo', 'برو', 'ماكس', 'بلس', 'الترا', 'نوت']);
   const out = rj(PRICES, { as_of: today, models: {} });
   out.models = out.models || {};
   let rows = 0;
   const spread = [];
+  // A row belongs to the most specific model it fits: "Xiaomi 17" and "Xiaomi Note 17" both fit the
+  // row "Xiaomi Note 17 4G", and giving it to both mixes two phones into one price range (20 Dec 2026).
+  const claims = new Map();
+  for (const r of items) {
+    if (r.cond === 'used' || !(r.price > 0)) continue;
+    const rv = vendor(r.name_en || r.name_ar || '');
+    const have = toks(r.name_en || r.name_ar);
+    let bestM = null, bestLen = 0;
+    for (const m of models) {
+      const want = toks(m.name_en);
+      if (!want.length || !want.some(w => /\d/.test(w))) continue;
+      const mv = vendor(m.brand || m.name_en);
+      if (mv && rv && mv !== rv) continue;
+      if (!want.every(w => have.includes(w))) continue;
+      if (want.length > bestLen) { bestM = m; bestLen = want.length; }
+    }
+    if (bestM) { const k = bestM.slug; if (!claims.has(k)) claims.set(k, new Set()); claims.get(k).add(r.key || r.url || String(r.price)); }
+  }
+  const ownedBy = new Map();
+  for (const [slug, keys] of claims) for (const k of keys) { if (!ownedBy.has(k)) ownedBy.set(k, []); ownedBy.get(k).push(slug); }
+  const sharedRows = [...ownedBy.values()].filter(v => v.length > 1).length;
   for (const m of models) {
     const want = toks(m.name_en);
     if (!want.length || !want.some(w => /\d/.test(w))) continue;
@@ -1160,6 +1182,11 @@ function writeModelPrices(items) {
       if (mv && rv && mv !== rv) return false;
       const have = toks(r.name_en || r.name_ar);
       if (!want.every(w => have.includes(w))) return false;
+      // A line word on the row that the model does not carry means a different phone: "Xiaomi 17 Pro"
+      // is not "Xiaomi 17", and giving it to the plain model produced a 190% spread (20 Dec 2026).
+      if (have.some(w => LINE_WORDS.has(w) && !want.includes(w))) return false;
+      const owners = ownedBy.get(r.key || r.url || String(r.price)) || [];
+      if (owners.length > 1 && !owners.every(o => o === m.slug)) return false;
       if (caps.length && r.storage && !caps.includes(+r.storage)) return false;
       return true;
     });

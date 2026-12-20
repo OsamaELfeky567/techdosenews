@@ -1,0 +1,45 @@
+{
+ "section": {
+  "title": "نصائح IT",
+  "desc": "خطوة واحدة كل مرة: فيديو قصير بخطوات حقيقية مجرَّبة على الشاشة، من غير أي أداة مدفوعة.",
+  "started": "2026-12-20"
+ },
+ "measurement": {
+  "window_hours": 48,
+  "started_at": "2026-12-20T10:00:00+02:00",
+  "ga4_property": "G-XJD3ENNWK9",
+  "events": ["tips_video_start", "tips_video_25", "tips_video_50", "tips_video_75", "tips_video_100", "tips_cta_click"],
+  "read_at_hours": {
+   "views": "count of tips_video_start (unique users) + StatCounter page views for /tips/",
+   "completion_rate": "tips_video_100 / tips_video_start",
+   "interaction": "tips_cta_click count"
+  }
+ },
+ "episodes": [
+  {
+   "slug": "ep1-check-link-before-click",
+   "num": 1,
+   "date": "2026-12-20",
+   "title": "افحص أي لينك جالك في رسالة قبل ما تدوس عليه",
+   "desc": "٤ خطوات مجانية على VirusTotal تكشف اللينك المشبوه من غير ما تفتحه، بالأرقام اللي ظهرت على الشاشة وقت التسجيل.",
+   "duration": 47,
+   "video": "/tips/ep1/ep1.mp4",
+   "cover": "/tips/ep1/cover.jpg",
+   "steps": [
+    {"n": 1, "t": "افتح virustotal.com واختار تابة URL", "note": "مجاني، ومش محتاج تسجيل حساب"},
+    {"n": 2, "t": "الصق اللينك زي ما هو ودوس Search", "note": "من غير ما تفتح اللينك خالص"},
+    {"n": 3, "t": "اقرا الرقم اللي فوق", "note": "ده حكم شركات الأنتي فيرس على اللينك"},
+    {"n": 4, "t": "لو الرقم صفر، ده مش معناه إنه آمن", "note": "متكتبش باسورد ولا بيانات كارت في أي لينك جاي في رسالة"}
+   ],
+   "verified": {
+    "at": "2026-12-20T09:36:00+02:00",
+    "test_url": "http://malware.wicar.org/data/eicar.com",
+    "test_url_note": "لينك اختبار أمني معروف من WICAR، بيتحط في أداة الفحص بس ومبيتدوسش عليه",
+    "result": "16 / 93",
+    "label": "Malware delivery URL",
+    "report_url": "https://www.virustotal.com/gui/url/ab302ebc1e243ee089bee075e603f5146d08462e4a59a7b27270611c9f1ad82d",
+    "note": "الأرقام بتتغير مع الوقت، فالحلقة بتقول الرقم اللي كان على الشاشة وقت التسجيل"
+   }
+  }
+ ]
+}

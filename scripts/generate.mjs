@@ -1750,7 +1750,7 @@ function entityHistoryProblem(c) {
         execFileSync('git', ['fetch', '-q', 'origin', 'main'], { stdio: 'ignore', timeout: 60000 });
         liveIdx = JSON.parse(execFileSync('git', ['show', 'FETCH_HEAD:data/articles/index.json'], { encoding: 'utf8', timeout: 30000, maxBuffer: 64 * 1024 * 1024 }));
       } catch (e) { log('  dup check used the local index (git read failed:', e.message + ')'); }
-      const clash = liveIdx.find(a => a.link && normLink(a.link) === normLink(c.link) && (!a.date || Date.parse(a.date) >= dupCut));
+      const clash = liveIdx.find(a => a.link && normLink(a.link) === normLink(c.link) && (!a.date || Date.parse(a.date) >= dupCut) && !evApart(a.title, c.title));
       if (clash) {
         log('  skip: source link already published by another run', c.link, '->', clash.id);
         res.errors.push('duplicate source link already published: ' + c.link);

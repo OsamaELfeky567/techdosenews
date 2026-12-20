@@ -171,7 +171,8 @@
      "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/samsung-galaxy-s26-5g-512-gb-black/p/100501237"
     ]
    }
-  }
+  },
+  "bs_key": "samsung|s26 5g|256"
  },
  {
   "slug": "galaxy-a17",
@@ -179,7 +180,7 @@
   "name_ar": "سامسونج جالاكسي A17",
   "name_en": "Samsung Galaxy A17",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "samsung|a17 5g|256",
   "keywords": [
    "galaxy a17",
    "جالكسي A17",
@@ -210,7 +211,7 @@
   "name_ar": "أوبو A6x",
   "name_en": "OPPO A6x",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "oppo|a6x 4g|64",
   "keywords": [
    "oppo a6x",
    "أوبو A6x",
@@ -241,7 +242,7 @@
   "name_ar": "سامسونج جالاكسي A07",
   "name_en": "Samsung Galaxy A07",
   "launch": "",
-  "bs_key": "samsung|a07 4g|256",
+  "bs_key": "samsung|a07 4g|64",
   "keywords": [
    "galaxy a07",
    "جالكسي A07",
@@ -271,7 +272,7 @@
   "name_ar": "شاومي ريدمي A7 برو",
   "name_en": "Redmi A7 Pro",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "xiaomi|mi a7 pro 4g|128",
   "keywords": [
    "redmi a7 pro",
    "ريدمي A7 برو",
@@ -361,7 +362,7 @@
   "name_ar": "سامسونج جالاكسي A57 5G",
   "name_en": "Samsung Galaxy A57 5G",
   "launch": "",
-  "bs_key": "samsung|a57 5g|256",
+  "bs_key": "samsung|a57 5g|512",
   "keywords": [
    "galaxy a57",
    "جالكسي A57",
@@ -450,7 +451,7 @@
   "name_ar": "آيفون 18 برو ماكس",
   "name_en": "iPhone 18 Pro Max",
   "launch": "2026",
-  "bs_key": "apple|iphone 18 pro max 5g|1024",
+  "bs_key": "apple|iphone 18 pro max 5g|512",
   "keywords": [
    "iphone 18 pro max",
    "آيفون 18 برو ماكس",
@@ -480,7 +481,7 @@
   "name_ar": "آيفون 17 برو",
   "name_en": "iPhone 17 Pro",
   "launch": "2025",
-  "bs_key": "apple|iphone 17 pro 5g|256",
+  "bs_key": null,
   "keywords": [
    "iphone 17 pro",
    "آيفون 17 برو",
@@ -690,7 +691,7 @@
   "name_ar": "أوبو A6 4G",
   "name_en": "OPPO A6 4G",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "oppo|a6 4g|128",
   "keywords": [
    "oppo a6 4g",
    "أوبو a6 4g",
@@ -721,7 +722,7 @@
   "name_ar": "سامسونج جالاكسي A27 5G",
   "name_en": "Samsung Galaxy A27 5G",
   "launch": "2026",
-  "bs_key": null,
+  "bs_key": "samsung|a27 5g|256",
   "keywords": [
    "galaxy a27",
    "جالاكسي a27",
@@ -752,7 +753,7 @@
   "name_ar": "شاومي ريدمي 15C",
   "name_en": "Redmi 15C",
   "launch": "2025",
-  "bs_key": null,
+  "bs_key": "xiaomi|mi 15c 4g|128",
   "keywords": [
    "redmi 15c",
    "ريديمي 15c",
@@ -782,7 +783,7 @@
   "name_ar": "إنفينكس سمارت 20",
   "name_en": "Infinix Smart 20",
   "launch": "",
-  "bs_key": "infinix|20 4g|64",
+  "bs_key": "infinix|20 4g|128",
   "keywords": [
    "infinix smart 20",
    "إنفينكس سمارت 20",
@@ -844,7 +845,7 @@
   "name_ar": "فيفو Y31D",
   "name_en": "vivo Y31D",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "vivo|y31d 4g|128",
   "keywords": [
    "vivo y31d",
    "فيفو y31d",
@@ -1029,7 +1030,7 @@
   "name_ar": "آيفون 15",
   "name_en": "iPhone 15",
   "launch": "سبتمبر 2023",
-  "bs_key": "apple|iphone 15 5g|128",
+  "bs_key": null,
   "keywords": [
    "iphone 15",
    "آيفون 15",
@@ -1180,7 +1181,7 @@
   "name_ar": "سامسونج جالاكسي A17 5G",
   "name_en": "Samsung Galaxy A17 5G",
   "launch": "2026",
-  "bs_key": null,
+  "bs_key": "samsung|a17 5g|256",
   "keywords": [
    "galaxy a17 5g",
    "جالاكسي a17 5g",
@@ -1379,7 +1380,8 @@
    "battery": "5000 مللي أمبير",
    "os": "واجهة One UI 9",
    "weight": "196 جرام"
-  }
+  },
+  "bs_key": "samsung|a18 4g|128"
  },
  {
   "slug": "redmi-note-15",
@@ -1409,7 +1411,7 @@
    "weight": "183.7 جرام",
    "thickness": "7.94 مم"
   },
-  "bs_key": "xiaomi|mi note 15 4g|256"
+  "bs_key": null
  },
  {
   "slug": "infinix-hot-70",
@@ -1437,7 +1439,8 @@
    "charging": "شحن سريع 45 وات",
    "weight": "195 جرام",
    "thickness": "7.49 مم"
-  }
+  },
+  "bs_key": "infinix|70 4g|256"
  },
  {
   "slug": "vivo-y05e",
@@ -1497,7 +1500,7 @@
    "weight": "196 جرام",
    "thickness": "7.99 مم"
   },
-  "bs_key": "realme|c75x 4g|128"
+  "bs_key": null
  },
  {
   "slug": "infinix-hot-60i",
@@ -1526,7 +1529,7 @@
    "weight": "188 جرام",
    "thickness": "7.7 مم"
   },
-  "bs_key": "infinix|60i 4g|256"
+  "bs_key": null
  },
  {
   "slug": "redmi-note-17",
@@ -1556,6 +1559,6 @@
    "weight": "224 جرام",
    "thickness": "8.45 مم"
   },
-  "bs_key": "xiaomi|note 17 4g|256"
+  "bs_key": "xiaomi|mi note 17 4g|256"
  }
 ]

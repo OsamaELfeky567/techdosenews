@@ -840,6 +840,17 @@ else if (s.includes(S38_FEED_OLD) && s.includes(S38_GATE_OLD)) {
   applied.push('feeds retry once, source gate orders instead of filtering, mix order applied last');
 } else missing.push('zero-article run guard');
 
+// 39) the candidate cap counts candidates that reached the pipeline, not cheap pre-AI rejections (main, 21 Dec 2026)
+// The budget gate sets MAX_TRY=1 when the pool is tight, and the loop was capped by position: one duplicate
+// candidate at the head of the list ended the whole run with zero articles, twice tonight. A rejection that costs
+// no AI call (a repeat of a published story, a topic cap) must not spend the run's one slot.
+const S39_OLD = "  for (const c of uniq.slice(0, MAX_TRY)) {";
+const S39_NEW = `  for (const c of uniq) {
+    if ((res.tried || []).length >= MAX_TRY) { log('  tried ' + res.tried.length + ' candidate(s) (cap ' + MAX_TRY + ') - stopping'); break; }`;
+if (s.includes("(cap ' + MAX_TRY + ') - stopping")) { /* already there */ }
+else if (s.includes(S39_OLD)) { s = s.replace(S39_OLD, S39_NEW); applied.push('cheap rejections no longer spend the run\'s candidate cap'); }
+else missing.push('candidate cap by position');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

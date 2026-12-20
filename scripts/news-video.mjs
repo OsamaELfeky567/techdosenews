@@ -122,6 +122,35 @@ const storyHtml = (s, i, n) => `${CSS}<div class=bg style="background-image:url(
 ${s.imgData ? `<div class=pic style="background-image:url('${s.imgData}')"></div>` : '<div style="height:120px"></div>'}
 <div class=card><span class=tag>${esc(s.section)}</span><h1>${esc(short(s.title, 90))}</h1><p>${esc(short(s.desc, 130))}</p></div>
 <div class=dots>${Array.from({ length: n }, (_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><div class=foot>td-arabi.com</div></div>`;
+// 20 Dec 2026 (owner via main): the story card is its own template, separate from the reel frames.
+// Our generated article image is our own share card (og-v3.jpg) and already carries the headline, so
+// drawing it as the story picture printed the title twice. Here the card carries exactly one title:
+// a text-bearing image gives way to the plain template background, a real photo keeps its place.
+// The section badge comes from data/categories.json so it is Arabic, and the description stops at a
+// full sentence instead of being cut mid-clause. The reel frames keep using storyHtml untouched.
+const TEXTY_IMG = /\/og-[^/]*\.(?:jpe?g|png|webp)(?:[?#]|$)/i;
+const CATS = (() => { try { return JSON.parse(fs.readFileSync('data/categories.json', 'utf8')).reduce((m, c) => (m[c.id] = c.name, m), {}); } catch (e) { return {}; } })();
+const arSection = (sec) => { const k = String(sec || '').toLowerCase(); return CATS[k] || (/[\u0600-\u06FF]/.test(String(sec || '')) ? sec : 'تقنية'); };
+// whole sentences that fit the budget; if not even one fits, cut the first at a word boundary
+const fitSentences = (t, max) => {
+  const clean = String(t || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  if (clean.length <= max) return clean;
+  const parts = clean.split(/(?<=[.؟!])\s+/);
+  let out = '';
+  for (const p of parts) { if (out && (out + ' ' + p).length > max) break; out = out ? out + ' ' + p : p; if (out.length >= max) break; }
+  if (out && out.length <= max) return out;
+  const first = parts[0] || clean;
+  return first.length <= max ? first : first.slice(0, max).replace(/\s+\S*$/, '') + '…';
+};
+const storyCardHtml = (s, i, n) => {
+  const pic = !!s.imgData && !TEXTY_IMG.test(String(s.image || ''));
+  return `${CSS}<div class=bg${pic ? ' style="background-image:url(\'' + s.imgData + '\')"' : ''}></div><div class=ov></div><div class=in>
+<div class=top><div class=pg>${i + 1} / ${n}</div></div>
+${pic ? `<div class=pic style="background-image:url('${s.imgData}')"></div>` : '<div style="height:120px"></div>'}
+<div class=card><span class=tag>${esc(arSection(s.section))}</span><h1>${esc(short(s.title, 90))}</h1><p>${esc(fitSentences(s.desc, 150))}</p></div>
+<div class=dots>${Array.from({ length: n }, (_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><div class=foot>td-arabi.com</div></div>`;
+};
 const outroHtml = `${CSS}<div class=bg></div><div class=ov></div><div class=in>
 <div class=top><div class=pg></div></div>
 <div class=c><div class=big style="font-size:100px">الخبر كامل<br>على الموقع</div><div class=pill>td-arabi.com</div>
@@ -194,7 +223,7 @@ for (const s of picked) {
   if (!s.imgData) { s.imgData = await pexels(s.section); s.imgSource = s.imgData ? 'pexels' : 'none'; }
 }
 const n = picked.length;
-if (KIND === 'pm' || KIND === 'noon') { await writeStory(storyHtml(picked[0], 0, 1), '', picked.map(x => ({ url: x.url, title: x.title }))); process.exit(0); }
+if (KIND === 'pm' || KIND === 'noon') { await writeStory(storyCardHtml(picked[0], 0, 1), '', picked.map(x => ({ url: x.url, title: x.title }))); process.exit(0); }
 const frames = [...picked.map((s, i) => storyHtml(s, i, n)), outroHtml];   // no intro bumper (owner rule, 5 Dec)
 const clips = [];
 const SEG = [...picked.map(() => 9), 4]; // seconds per card: stories, outro

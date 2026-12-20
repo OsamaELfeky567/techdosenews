@@ -1386,8 +1386,11 @@ async function handleVideoPost(env, req) {
               return { id: ph.id };
             },
       });
-      if (ensured.ambiguous) { res.fb_ambiguous = true; res.fb_error = "ambiguous: " + ensured.error; }
-      else if (ensured.error) res.fb_error = ensured.error;
+      // A slot whose earlier create may have landed is left deferred for review, never recreated.
+      if (ensured.deferred) { res.fb_deferred = true; res.fb_error = "deferred for review: " + ensured.reason; }
+      else if (ensured.error) { res.fb_error = ensured.error; if (ensured.definite) res.fb_definite = true; }
+      else if (ensured.needs_review) { res.fb_needs_review = true; res.fb_how = ensured.how; }
+      if (ensured.deferred || ensured.error) { /* nothing to finish */ }
       else if (isReel) {
         const fin = await publishReelMedia(env, ensured.id, meta.caption, mediaUrl, date, kind);
         if (fin.ok) { res.fb = ensured.id; res.fb_how = ensured.how; if (fin.cover) res.fb_cover = fin.cover; delete res.fb_error; }

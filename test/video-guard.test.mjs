@@ -49,7 +49,7 @@ test("20 Dec case: id handed back, then the call fails; the retry resumes the sa
     },
   };
   const a = await ensureFbVideo(opts);
-  assert.equal(a.ambiguous, true);
+  assert.equal(a.deferred, true);
   assert.equal(creates, 1);
 
   const b = await ensureFbVideo({ ...opts, resume: async () => ({ ok: true }) });
@@ -58,7 +58,7 @@ test("20 Dec case: id handed back, then the call fails; the retry resumes the sa
   assert.equal(creates, 1, "the failed attempt's video is reused, never recreated");
 });
 
-test("no id and no definite error is ambiguous: nothing is created again until the page is checked", async () => {
+test("a lost reply defers the slot for review: two empty reads never allow another create", async () => {
   const store = fakeStore();
   let creates = 0, verifies = 0;
   const opts = {
@@ -67,19 +67,21 @@ test("no id and no definite error is ambiguous: nothing is created again until t
     create: async () => { creates++; return { error: "gateway timeout" }; },
   };
   const a = await ensureFbVideo(opts);
-  assert.equal(a.ambiguous, true);
+  assert.equal(a.deferred, true);
   assert.equal(creates, 1);
   assert.ok(store.m.has(ambigKey("2026-12-20", "midday")));
 
-  // next call: two verifications, ten seconds apart, then a single create is allowed
   const b = await ensureFbVideo({ ...opts, create: async ({ onId }) => { creates++; await onId("222"); return { id: "222" }; } });
-  assert.equal(b.id, "222");
-  assert.equal(creates, 2);
-  assert.equal(verifies, 3, "one on the failed call, two before the retry");
-  assert.equal(store.m.has(ambigKey("2026-12-20", "midday")), false);
+  assert.equal(b.deferred, true);
+  assert.equal(b.id, undefined);
+  assert.equal(creates, 1, "still one create: a new one is never allowed automatically");
+
+  const c = await ensureFbVideo(opts);
+  assert.equal(c.deferred, true);
+  assert.equal(creates, 1, "the slot stays deferred however many times it is retried");
 });
 
-test("ambiguous create is resolved by finding the video on the page", async () => {
+test("a caption match is adopted for review, not treated as identity", async () => {
   const store = fakeStore();
   let creates = 0;
   const a = await ensureFbVideo({
@@ -88,9 +90,12 @@ test("ambiguous create is resolved by finding the video on the page", async () =
     create: async () => { creates++; throw new Error("socket hang up"); },
   });
   assert.equal(a.id, "333");
-  assert.equal(a.how, "verified");
+  assert.equal(a.how, "matched-caption");
+  assert.equal(a.needs_review, true);
   assert.equal(creates, 1);
-  assert.equal(JSON.parse(store.m.get(slotKey("2026-12-20", "noon"))).id, "333");
+  const stored = JSON.parse(store.m.get(slotKey("2026-12-20", "noon")));
+  assert.equal(stored.id, "333");
+  assert.equal(stored.needs_review, true);
 });
 
 test("a definite rejection is not ambiguity: the next attempt may create", async () => {
@@ -103,6 +108,7 @@ test("a definite rejection is not ambiguity: the next attempt may create", async
   };
   const a = await ensureFbVideo(opts);
   assert.equal(a.error, "invalid token");
+  assert.equal(a.definite, true);
   assert.equal(a.ambiguous, undefined);
   assert.equal(store.m.has(ambigKey("2026-12-20", "evening")), false);
 

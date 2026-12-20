@@ -5,15 +5,16 @@
 // same asset. The old code only recorded res.fb after a successful finish, so a failed attempt left
 // a live video on the page with nothing written down, and every retry made another one.
 //
-// The rules here:
+// The rules here (main, 20 Dec, second pass):
 // 1. The slot marker is written the moment Facebook hands back an id, before upload or finish. A
 //    retry that finds a marker resumes that video instead of creating a new one.
-// 2. A definite rejection from Facebook (an error object) is not ambiguity: no video exists, so a
-//    retry may create one.
-// 3. An ambiguous result (a throw, a timeout, or a reply with no id) is treated as "maybe created".
-//    Nothing is created again until the page has been checked for a video with the same caption, and
-//    on the next call that check runs twice, 10s apart, because Facebook can surface a video late.
-//    Only after both checks miss is a single create allowed, and the marker is cleared first.
+// 2. A definite rejection from Facebook before anything was created (an error object, no id) is not
+//    ambiguity: no video exists, so a later attempt may create one.
+// 3. An error after creation became possible (a throw, a timeout, a reply with no id) is NOT proof
+//    that creation failed. Two reads that find nothing do not prove it either. The slot is deferred
+//    for review instead: nothing is created again automatically.
+// 4. A video carrying the same caption is a matching signal, not an identity. When one is found it
+//    is adopted and flagged for review, so a person confirms it before the slot counts as done.
 
 const TTL = 60 * 60 * 24 * 14;
 
@@ -35,30 +36,27 @@ async function putJson(store, key, value) {
 
 // create({ onId }) -> { id } | { definite: true, error } | { error } (no id, not definite)
 // resume(id) -> whatever the caller needs to finish an existing video
-// verify(caption) -> { id } | null  (looks for an already-created video with this caption)
+// verify(caption) -> { id } | null  (a video with the same caption; a signal, not an identity)
 export async function ensureFbVideo({ store, date, kind, caption, create, resume, verify, sleep, now = () => Date.now() }) {
   const key = slotKey(date, kind);
 
   const prev = await readJson(store, key);
   if (prev && prev.id) {
-    const out = { id: prev.id, how: "resume" };
+    const out = { id: prev.id, how: prev.how === "matched-caption" ? "matched-caption" : "resume" };
+    if (prev.needs_review) out.needs_review = true;
     if (resume) out.resume = await resume(prev.id);
     return out;
   }
 
-  const ambiguousBefore = await store.get(ambigKey(date, kind));
-  if (ambiguousBefore) {
-    for (let i = 0; i < 2; i++) {
-      const found = await verify(caption);
-      if (found && found.id) {
-        await putJson(store, key, { id: found.id, at: now(), how: "verified" });
-        await store.delete(ambigKey(date, kind));
-        return { id: found.id, how: "verified" };
-      }
-      if (i === 0) await sleep(10000);
+  // A slot whose earlier create may have landed. Never create again on our own: look once, adopt a
+  // caption match for review, otherwise leave the slot deferred.
+  if (await store.get(ambigKey(date, kind))) {
+    const found = await verify(caption);
+    if (found && found.id) {
+      await putJson(store, key, { id: found.id, at: now(), how: "matched-caption", needs_review: true });
+      return { id: found.id, how: "matched-caption", needs_review: true };
     }
-    // Two checks, ten seconds apart, and nothing on the page: the earlier attempt really did fail.
-    await store.delete(ambigKey(date, kind));
+    return { deferred: true, reason: "an earlier create may have landed and nothing was found on the page" };
   }
 
   const remember = async (id) => {
@@ -70,28 +68,26 @@ export async function ensureFbVideo({ store, date, kind, caption, create, resume
   try {
     created = await create({ onId: remember });
   } catch (e) {
+    // the request may or may not have landed
     await store.put(ambigKey(date, kind), "1", { expirationTtl: TTL });
     const found = await verify(caption);
     if (found && found.id) {
-      await putJson(store, key, { id: found.id, at: now(), how: "verified" });
-      await store.delete(ambigKey(date, kind));
-      return { id: found.id, how: "verified" };
+      await putJson(store, key, { id: found.id, at: now(), how: "matched-caption", needs_review: true });
+      return { id: found.id, how: "matched-caption", needs_review: true };
     }
-    return { ambiguous: true, error: String((e && e.message) || e).slice(0, 150) };
+    return { deferred: true, reason: String((e && e.message) || e).slice(0, 150) };
   }
 
   if (created && created.id) return { id: created.id, how: "created" };
-  if (created && created.definite) return { error: created.error || "create rejected" };
+  if (created && created.definite) return { error: created.error || "create rejected", definite: true };
 
-  // No id and no definite error: maybe it was created and the reply was lost.
   await store.put(ambigKey(date, kind), "1", { expirationTtl: TTL });
   const found = await verify(caption);
   if (found && found.id) {
-    await putJson(store, key, { id: found.id, at: now(), how: "verified" });
-    await store.delete(ambigKey(date, kind));
-    return { id: found.id, how: "verified" };
+    await putJson(store, key, { id: found.id, at: now(), how: "matched-caption", needs_review: true });
+    return { id: found.id, how: "matched-caption", needs_review: true };
   }
-  return { ambiguous: true, error: (created && created.error) || "no id returned" };
+  return { deferred: true, reason: (created && created.error) || "no id returned" };
 }
 
 export async function clearSlot(store, date, kind) {

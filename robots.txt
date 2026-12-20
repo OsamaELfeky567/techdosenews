@@ -15,3 +15,45 @@ Disallow: /data/deleted-articles.json
 Disallow: /data/content_hashes.json
 
 Sitemap: https://td-arabi.com/sitemap.xml
+
+# AI answer engines: allowed on public content, kept out of admin and internal data.
+# The wildcard already allows them; these lines are explicit so a future rewrite cannot drop the intent.
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard.html
+Disallow: /data/
+Disallow: /reports/
+Disallow: /scripts/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard.html
+Disallow: /data/
+Disallow: /reports/
+Disallow: /scripts/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard.html
+Disallow: /data/
+Disallow: /reports/
+Disallow: /scripts/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard.html
+Disallow: /data/
+Disallow: /reports/
+Disallow: /scripts/
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard.html
+Disallow: /data/
+Disallow: /reports/
+Disallow: /scripts/

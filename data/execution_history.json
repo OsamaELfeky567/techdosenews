@@ -1,13 +1,12 @@
 [
   {
-    "at": "2026-12-20T05:02:11.338Z",
-    "status": "published",
-    "title": "رصد أول دليل رسمي لهاتف سامسونج Galaxy S27 FE في تسريبات جديدة",
+    "at": "2026-12-20T05:01:15.926Z",
+    "status": "no_article_passed",
+    "title": "",
     "errors": [
-      "candidate rejected: same event within 72h: ومواصفات",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+      "candidate rejected: same event within 72h: ومواصفات"
     ],
-    "provider": "gemini:gemini-3.1-flash-lite"
+    "provider": ""
   },
   {
     "at": "2026-12-20T04:43:25.942Z",
@@ -667,5 +666,15 @@
       "layer rejected: too short (37w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-20T05:02:11.338Z",
+    "status": "published",
+    "title": "رصد أول دليل رسمي لهاتف سامسونج Galaxy S27 FE في تسريبات جديدة",
+    "errors": [
+      "candidate rejected: same event within 72h: ومواصفات",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

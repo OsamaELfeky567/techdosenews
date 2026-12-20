@@ -705,6 +705,17 @@ else if (s.includes(S32_GUARD_OLD) && s.includes(S32_PROMPT_OLD)) {
   applied.push('social_title must carry an Arabic verb, else the title is used');
 } else missing.push('social verb guard');
 
+
+// 33) the same-story check flagged different stories that shared a generic word (main, 20 Dec 2026)
+// Run 50592497730 rejected a Galaxy S26 deal and a case story as same source story as the S26 Ultra price
+// article, because 'deal' and 'ultra' counted as distinctive tokens. News-generic words no longer count; a
+// model code (s26, a37) or a real product name (Gemini, Helium) still does.
+const S33_OLD = "'with', 'from', 'that', 'this', 'have', 'will', 'been', 'they', 'their', 'about', 'after', 'into', 'over', 'more', 'than', 'which', 'while', 'when', 'what', 'your', 'also', 'just', 'says', 'said', 'report', 'news', 'update', 'could', 'would', 'should', 'these', 'those', 'there', 'here', 'then', 'them', 'made', 'make', 'first', 'best', 'new', 'model', 'models', 'the', 'and', 'for'";
+const S33_NEW = "'with', 'from', 'that', 'this', 'have', 'will', 'been', 'they', 'their', 'about', 'after', 'into', 'over', 'more', 'than', 'which', 'while', 'when', 'what', 'your', 'also', 'just', 'says', 'said', 'report', 'news', 'update', 'could', 'would', 'should', 'these', 'those', 'there', 'here', 'then', 'them', 'made', 'make', 'first', 'best', 'new', 'model', 'models', 'the', 'and', 'for', 'deal', 'deals', 'ultra', 'again', 'under', 'back', 'worth', 'wait', 'case', 'cases', 'leather', 'discount', 'cashback', 'price', 'prices', 'review', 'reviews', 'best', 'first', 'new', 'launch', 'launches', 'coming', 'update', 'updates', 'report', 'video', 'photos', 'photo', 'image', 'images', 'design', 'designs', 'specs', 'spec', 'test', 'tests', 'sale', 'sales', 'offer', 'offers', 'free', 'month', 'months', 'week', 'weeks', 'today', 'tomorrow', 'year', 'years', 'users', 'people', 'world', 'time', 'times', 'work', 'works', 'give', 'gives', 'take', 'takes', 'look', 'looks', 'get', 'gets', 'can', 'could', 'still', 'more', 'most', 'less', 'only', 'even', 'just', 'like', 'now', 'next', 'last'";
+if (s.includes('cashback')) { /* already there */ }
+else if (s.includes(S33_OLD)) { s = s.replace(S33_OLD, S33_NEW); applied.push('news-generic words no longer count as a shared product name'); }
+else missing.push('same-story stoplist');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

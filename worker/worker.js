@@ -5,6 +5,8 @@
 // KV binding: SUBS (subscriber ids, post markers)
 
 import { ensureFbVideo } from "./video-guard.js";
+import { pace, countToday } from "./publish-pace.js";
+
 import { handleFbStory } from "./fbstory.js";
 import { carouselGate, carouselTodayFrom, resolvePublish } from "./carousel-logic.js";
 
@@ -1588,6 +1590,21 @@ async function dailyTools(env, force) {
 // ---------- self-dispatch: starts the article workflow when GitHub's own cron has not (needs GH_DISPATCH_TOKEN secret) ----------
 // minMin must stay below the cron's own tick (14 minutes apart here): a gate equal to the wanted interval
 // makes every other tick skip and doubles the real interval.
+// Paced dispatch for generate.yml (20 Dec 2026, owner via main): the same six-article cap, spread across
+// 07:00-21:00 instead of landing before noon. A slot that publishes nothing does not advance the count,
+// so the next tick retries it. Generation and the workflow are untouched.
+async function pacedDispatch(env) {
+  try {
+    const { date, min } = cairoNow();
+    const r = await fetch(RAWREPO + "data/articles/index.json?t=" + Date.now(), { headers: { "user-agent": "td-bot" } });
+    const idx = r.ok ? await r.json().catch(() => []) : [];
+    const count = countToday(idx, date);
+    const p = pace({ count, minute: min });
+    if (!p.allow) return { skipped: p.reason, count, minute: min };
+    return Object.assign({ pace: { slot: p.slot, count, remaining: p.remaining } }, await autoDispatch(env, "generate.yml", 30));
+  } catch (e) { return { error: String((e && e.message) || e).slice(0, 120) }; }
+}
+
 async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
   if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
   const repo = "OsamaELfeky567/techdosenews", H = { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" };
@@ -2982,7 +2999,7 @@ export default {
     // 19 Dec 2026 (owner via main): the gate used to equal the intended 40-minute cadence while this cron
     // ticks every 14 minutes, so a tick that found a 18-39 minute old run skipped it and the next one found
     // 58-79 - a real interval of ~80 minutes, not 40. The gate now sits below the cadence on purpose.
-    if (cairoH >= 6) ctx.waitUntil(autoDispatch(env, "generate.yml", 30).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
+    if (cairoH >= 6) ctx.waitUntil(pacedDispatch(env).then((r) => console.log('paced dispatch:', JSON.stringify(r))).catch((e) => console.log('paced dispatch failed:', e.message)));
     if (cairoH >= 7 && cairoH < 24) ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 200).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     // GitHub's own scheduler cannot be relied on (Actions disruption 7 Dec 2026 left every cron dead in this
     // repo), so the workflows that only had a cron get a keeper here. Each call is gated by the age of that

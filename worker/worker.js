@@ -404,13 +404,52 @@ async function handlePushSubscribe(env, req) {
 // dead subscription: say that plainly instead of "failed".
 function pushFailReason(f) {
   const st = Number(f.status || 0);
-  if (!st && f.error) return 'الجهاز مش متصل أو الشبكة قطعت (' + String(f.error).slice(0, 40) + ')';
+  if (!st && f.error) {
+    // A record with no usable endpoint is not a device that went offline. Say what it is, so a real
+    // network failure is never hidden behind a data problem (owner via main, 20 Dec 2026).
+    if (/Invalid URL/i.test(String(f.error))) return 'اشتراك تالف (بدون عنوان إرسال)';
+    return 'الجهاز مش متصل أو الشبكة قطعت (' + String(f.error).slice(0, 40) + ')';
+  }
   if (st === 404 || st === 410) return 'اشتراك منتهي';
-  if (st === 401 || st === 403) return 'مفتاح الإرسال غير مقبول';
+  if (st === 401 || st === 403) {
+    const d = Number(f.rejected_days || 0);
+    if (f.pruned) return 'مفتاح مرفوض من ' + d + ' يوم فاتشال';
+    return 'مفتاح الإرسال مرفوض' + (d > 0 ? ' من ' + d + ' يوم' : ' (أول مرة)') + ' — بيتشال بعد ٧ أيام';
+  }
   if (st === 413) return 'حجم الرسالة كبير';
   if (st === 429) return 'تجاوز حد الإرسال عند المتصفح';
   if (st >= 500) return 'خدمة الإشعارات عند المتصفح رجّعت خطأ ' + st;
   return 'كود ' + st;
+}
+
+// Only a real device key is a subscription: push:<digest bytes>:<32 b64u chars>. Everything else
+// under the push: prefix is bookkeeping (push:count, push:latest, push:lastsend, push:log,
+// push:dailycap). The send loop used to read those as devices: the push:log array parsed into an
+// object with no endpoint, new URL(undefined) threw "Invalid URL string.", and every send reported
+// 2 phantom failures on top of the real ones - 44% looked like a network problem when it was this
+// (owner via main, 20 Dec 2026).
+const PUSH_SUB_KEY = /^push:\d+:[A-Za-z0-9_-]{32}$/;
+const isPushSubKey = (n) => PUSH_SUB_KEY.test(String(n || ''));
+// A rejected key (401/403) is a dead device only after the push service has refused it for 7 days
+// running (owner via main, 20 Dec 2026): one refused day can be a device that is simply offline, and
+// cutting a subscriber off over that is worse than carrying a dead key.
+const PUSH_REJECT_DAYS = 7;
+async function notePushReject(env, key) {
+  try {
+    const rk = 'pushrej:' + key;
+    let rec = null;
+    try { rec = JSON.parse((await env.SUBS.get(rk)) || 'null'); } catch (e) { rec = null; }
+    const now = Date.now();
+    if (!rec || !rec.first) rec = { first: now, last: now, n: 1 };
+    else { rec.last = now; rec.n = (+rec.n || 0) + 1; }
+    const days = Math.floor((now - (+rec.first || now)) / 86400000);
+    if (days >= PUSH_REJECT_DAYS) { await env.SUBS.delete(key); await env.SUBS.delete(rk); return { pruned: true, days }; }
+    await env.SUBS.put(rk, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 60 });
+    return { pruned: false, days };
+  } catch (e) { return { pruned: false, days: 0 }; }
+}
+async function clearPushReject(env, key) {
+  try { await env.SUBS.delete('pushrej:' + key); } catch (e) {}
 }
 
 // Live subscriptions. The old counter (push:count) only ever went up: it counted every device that
@@ -421,7 +460,7 @@ async function pushSubCount(env) {
   try {
     const list = await env.SUBS.list({ prefix: 'push:' });
     for (const k of list.keys) {
-      if (k.name === 'push:count' || k.name === 'push:latest' || k.name === 'push:lastsend' || k.name === 'push:dailycap') continue;
+      if (!isPushSubKey(k.name)) continue;
       if (await env.SUBS.get(k.name)) n++;
     }
   } catch (e) { return +(await env.SUBS.get('push:count') || 0); }
@@ -432,7 +471,7 @@ async function pushSend(env, title, url) {
   const list = await env.SUBS.list({ prefix: 'push:' });
   const subs = [];
   for (const k of list.keys) {
-    if (!k.name.startsWith('push:') || k.name === 'push:count' || k.name === 'push:latest') continue;
+    if (!isPushSubKey(k.name)) continue;
     const v = await env.SUBS.get(k.name);
     if (v) { try { subs.push({ key: k.name, ...JSON.parse(v) }); } catch (e) {} }
   }
@@ -441,7 +480,7 @@ async function pushSend(env, title, url) {
     const r = await pushOne(env, s);
     if (r.ok) sent++;
     else if (r.gone) gone++;
-    else { failed++; fails.push({ status: r.status || 0, error: String(r.error || r.body || '').slice(0, 120), aud: (() => { try { return new URL(s.endpoint).origin; } catch (e) { return ''; } })() }); }
+    else { failed++; fails.push({ status: r.status || 0, error: String(r.error || r.body || '').slice(0, 120), rejected_days: r.rejected_days, pruned: !!r.pruned, aud: (() => { try { return new URL(s.endpoint).origin; } catch (e) { return ''; } })() }); }
   }
   // The reason a device did not get the push, kept for the last send only (owner asks for it, 18 Dec 2026).
   try { await env.SUBS.put('push:lastsend', JSON.stringify({ at: new Date().toISOString(), title: String(title || '').slice(0, 120), sent, gone, failed, total: subs.length, fails }), { expirationTtl: 60 * 60 * 24 * 14 }); } catch (e) {}
@@ -470,8 +509,18 @@ async function pushOne(env, s) {
       method: 'POST',
       headers: { TTL: '86400', Authorization: 'vapid t=' + jwt + ', k=' + env.PUSH_PUBLIC, 'content-length': '0' },
     });
-    if (r.status === 201 || r.status === 200) return { ok: true, status: r.status };
-    if (r.status === 404 || r.status === 410) { if (s.key) await env.SUBS.delete(s.key); return { ok: false, gone: true, status: r.status }; }
+    if (r.status === 201 || r.status === 200) {
+      if (s.key && isPushSubKey(s.key)) await clearPushReject(env, s.key);
+      return { ok: true, status: r.status };
+    }
+    if (r.status === 404 || r.status === 410) {
+      if (s.key && isPushSubKey(s.key)) { await env.SUBS.delete(s.key); await clearPushReject(env, s.key); }
+      return { ok: false, gone: true, status: r.status };
+    }
+    if (r.status === 401 || r.status === 403) {
+      const rj = (s.key && isPushSubKey(s.key)) ? await notePushReject(env, s.key) : { pruned: false, days: 0 };
+      return { ok: false, status: r.status, rejected_days: rj.days, pruned: rj.pruned, body: (await r.text().catch(() => '')).slice(0, 200) };
+    }
     return { ok: false, status: r.status, body: (await r.text().catch(() => '')).slice(0, 200) };
   } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
 }
@@ -546,7 +595,7 @@ async function handlePushNotify(env, req) {
   } catch (e) { return json({ ok: false, error: 'page check failed' }, 502); }
   await env.SUBS.put('push:latest', JSON.stringify({ title, url: link, at: new Date().toISOString() }), { expirationTtl: 86400 * 7 });
   let r = { ok: false };
-  try { r = await pushSend(env); } catch (e) { r = { ok: false, error: String((e && e.message) || e) }; }
+  try { r = await pushSend(env, title, link); } catch (e) { r = { ok: false, error: String((e && e.message) || e) }; }
   await env.SUBS.put(sentKey, new Date().toISOString(), { expirationTtl: 60 * 60 * 24 * 30 });
   await env.SUBS.put(dayKey, String(used + 1), { expirationTtl: 60 * 60 * 24 * 3 });
   return json({ ok: !!r.ok, sent: r.sent || 0, gone: r.gone || 0, failed: r.failed || 0, total: r.total || 0, cap, used: used + 1, day, title });

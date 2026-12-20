@@ -200,7 +200,10 @@ jobs:
           NEWID=$(node -e "try{const r=JSON.parse(require('fs').readFileSync('.run/result.json','utf8'));(r.published&&r.published.id)?process.stdout.write(String(r.published.id)):'';}catch(e){}")
           if [ -n "$NEWID" ]; then MSG="auto: publish article $NEWID [bot]"; else MSG="auto: rebuild (no new article) [bot]"; fi
           echo "commit message: $MSG"
-          bash scripts/publish-commit-push.sh "$MSG"
+          # 21 Dec 2026 (owner via main): this run no longer pushes. It writes a patch and the commit-batch
+          # job makes the single commit for everybody every 8 minutes, so Pages builds once per batch.
+          git -c user.name='td-bot' -c user.email='td-bot@td-arabi.com' commit -q -m "$MSG" || true
+          bash scripts/stage-changes.sh
 
       # Owner via main, 16 Dec 2026: the TD channel and the Stickman channel stay separate everywhere.
       # This writes both, labeled by handle, so the worker's log never carries one "YouTube" number.
@@ -215,7 +218,6 @@ jobs:
           git config user.name 'td-bot'; git config user.email 'td-bot@td-arabi.com'
           git add data/youtube-stats.json
           git diff --cached --quiet || git commit -q -m "yt: channel stats [bot]"
-          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break || sleep 6; done
 
       - name: Notify (Telegram + IndexNow)
         # 19 Dec 2026: notify.mjs reads .run/result.json, and a run deferred by the budget gate never
@@ -247,4 +249,3 @@ jobs:
           git add data/social 2>/dev/null || exit 0
           if git diff --staged --quiet; then echo "no X record to commit"; exit 0; fi
           git commit -q -m "x: post recorded [bot]"
-          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break || sleep 6; done

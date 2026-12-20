@@ -4398,7 +4398,7 @@
    }
   },
   "2026-12-21": {
-   "runs": 4,
+   "runs": 5,
    "rejected": [
     {
      "at": "2026-12-20T22:01:52.279Z",
@@ -4471,6 +4471,17 @@
      "question_only": null,
      "opening_gate": {
       "passed": 1,
+      "rejected": 0
+     }
+    },
+    {
+     "at": "2026-12-20T22:31:04.838Z",
+     "tried": null,
+     "rejected": 0,
+     "status": null,
+     "question_only": null,
+     "opening_gate": {
+      "passed": 0,
       "rejected": 0
      }
     }
@@ -4575,5 +4586,5 @@
    }
   }
  },
- "updated": "2026-12-20T22:26:31.177Z"
+ "updated": "2026-12-20T22:31:04.838Z"
 }

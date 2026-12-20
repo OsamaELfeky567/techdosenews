@@ -73,11 +73,9 @@ jobs:
               continue
             fi
             git commit -m "auto: phone prices [bot]" || true
-          if false; then echo "pushed on attempt $i"; exit 0; fi
-            sleep 10
-          done
-          echo "push failed after 3 attempts"
-          exit 1
+          # 21 Dec 2026 (owner via main): pushing belongs to commit-batch.yml now. The local
+          # commit above only keeps this run's tree tidy; the steps below upload the patch.
+          echo "changes committed locally; commit-batch.yml will push them"
 
       # 21 Dec 2026 (owner via main): this workflow no longer pushes. It writes a patch; commit-batch.yml
       # applies every patch and makes one commit and one push for everybody every 8 minutes.

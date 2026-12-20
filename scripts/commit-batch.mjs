@@ -16,6 +16,17 @@ import { join } from "node:path";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opts });
 const say = (m) => console.error(m);
+
+// 21 Dec 2026 (owner via main): report the numbers to the worker so an empty batch is an alarm, not a
+// silent success. Never fails the job - the report is telemetry, the commit is the work.
+const WORKER = process.env.TD_WORKER || "https://td-bot.td-arabi.workers.dev";
+async function report(row) {
+  try {
+    await fetch(WORKER + "/batchreport", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(row) });
+  } catch (e) {
+    say("batch report failed: " + String(e.message || e).slice(0, 120));
+  }
+}
 const REPO = process.env.GITHUB_REPOSITORY || "OsamaELfeky567/techdosenews";
 const LOOKBACK_MIN = +(process.env.LOOKBACK_MIN || 90);
 const MAX_ARTIFACTS = +(process.env.MAX_ARTIFACTS || 25);
@@ -60,7 +71,7 @@ if (failed.length) say(JSON.stringify(failed));
 
 // 3. one commit, one push
 const dirty = run("git", ["status", "--porcelain"]).trim();
-if (!dirty) { say("nothing to commit"); console.log(JSON.stringify({ ok: true, applied: applied.length, failed: failed.length, committed: false })); process.exit(0); }
+if (!dirty) { say("nothing to commit"); await report({ applied: applied.length, failed: failed.length, files: 0, committed: false }); console.log(JSON.stringify({ ok: true, applied: applied.length, failed: failed.length, committed: false })); process.exit(0); }
 const files = dirty.split("\n").length;
 run("git", ["add", "-A"]);
 run("git", ["-c", "user.name=td-bot", "-c", "user.email=td-bot@td-arabi.com", "commit", "-q", "-m", `batch: ${files} files from ${applied.length} producer run(s) [bot]`]);
@@ -89,7 +100,9 @@ for (let i = 1; i <= 4 && !pushed; i++) {
 }
 if (!pushed) {
   say("push failed after 4 attempts: " + lastErr);
+  await report({ applied: applied.length, failed: failed.length, files: 0, committed: false, error: "push failed" });
   console.log(JSON.stringify({ ok: false, applied: applied.length, failed: failed.length, error: "push failed", detail: lastErr }));
   process.exit(1);
 }
+await report({ applied: applied.length, failed: failed.length, files, committed: true, head });
 console.log(JSON.stringify({ ok: true, applied: applied.length, failed: failed.length, committed: true, head, files }));

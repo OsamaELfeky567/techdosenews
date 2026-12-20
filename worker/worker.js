@@ -1703,6 +1703,45 @@ async function readArticleIndex() {
 // GitHub's own cron is dead in this repo (the same reason the article dispatcher exists), so the batch
 // committer is dispatched from here. 21 Dec 2026 (owner via main): commit-batch.yml is the single point where
 // everything publishes, and it must never depend on a schedule that does not fire.
+// ---------- batch landing report (owner via main, 21 Dec 2026) ----------
+// The 45-minute "nothing was pushed" alarm is blind when the pushes succeed empty: on 21 Dec every
+// producer committed locally, stage-changes.sh then diffed a clean tree, uploaded no artifact, and an
+// article logged "published" while its page stayed 404. commit-batch.mjs POSTs its numbers here after
+// every run, so "applied patches but committed nothing" and "a patch did not apply" reach the owner.
+async function handleBatchReport(env, req) {
+  let b = {};
+  try { b = await req.json(); } catch (e) {}
+  const row = {
+    t: new Date().toISOString(),
+    applied: Number(b.applied || 0),
+    failed: Number(b.failed || 0),
+    files: Number(b.files || 0),
+    committed: !!b.committed,
+    head: b.head || null,
+    error: b.error ? String(b.error).slice(0, 160) : null,
+  };
+  const hist = JSON.parse((await env.SUBS.get("batch-log")) || "[]");
+  hist.unshift(row);
+  await env.SUBS.put("batch-log", JSON.stringify(hist.slice(0, 20)), { expirationTtl: 7 * 86400 });
+  await env.SUBS.put("batch-last", JSON.stringify(row), { expirationTtl: 7 * 86400 });
+  const empty = row.applied > 0 && !row.committed && !row.error;
+  const applyFail = row.failed > 0;
+  if (empty || applyFail) {
+    const key = "batch-alert-at";
+    const last = await env.SUBS.get(key);
+    if (!(last && Date.now() - Date.parse(last) < 45 * 60000)) {
+      await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 86400 });
+      const text = empty
+        ? "\u26a0\ufe0f الدفعة طبّقت " + row.applied + " باتش ومكتبتش ولا ملف - يعني شغل منتج ضاع في الطريق."
+        : "\u26a0\ufe0f الدفعة فيها " + row.failed + " باتش مش عارف يتطبق (اتطبق " + row.applied + ").";
+      const alertChat = String(env.ALERT_CHAT || "").trim() || (await env.SUBS.get("alert-chat")) || "";
+      if (!alertChat) console.log("batch guard: no private alert chat - " + text.replace(/\n/g, " | "));
+      else await tg(env, "sendMessage", { chat_id: alertChat, text, disable_web_page_preview: true });
+    }
+  }
+  return json({ ok: true, row });
+}
+
 async function batchDispatch(env) {
   if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
   const k = "batch-disp";
@@ -3014,6 +3053,8 @@ export default {
     if (req.method === "POST" && url.pathname === "/igstory") return handleIgStory(env, req);
     if (url.pathname === "/hit" && (req.method === "POST" || req.method === "GET")) return handleHit(env, req, url);
     if (req.method === "GET" && url.pathname === "/hits") return hitsReport(env, url);
+    if (req.method === "POST" && url.pathname === "/batchreport") return handleBatchReport(env, req);
+    if (req.method === "GET" && url.pathname === "/batchlog") return json({ last: JSON.parse((await env.SUBS.get("batch-last")) || "null"), hist: JSON.parse((await env.SUBS.get("batch-log")) || "[]") });
     if (req.method === "POST" && url.pathname === "/fbstory") return handleFbStory(env, req);
     if (req.method === "GET" && url.pathname === "/fbstorylast") return json(JSON.parse((await env.SUBS.get("fbstory-last")) || "null"));
     if (req.method === "POST" && url.pathname === "/storydelete") return handleStoryDelete(env, req);

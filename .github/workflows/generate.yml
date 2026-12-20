@@ -101,6 +101,8 @@ jobs:
           MIN_WORDS: '650'
           GEMINI_API_KEY: ${{ github.event.inputs.poison_key1 || secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}   # optional second key: used as soon as the first answers 503/429
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}   # 20 Dec 2026: a third key must reach the run, not just the vault
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}   # optional fourth; an unset secret is empty and ignored
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}

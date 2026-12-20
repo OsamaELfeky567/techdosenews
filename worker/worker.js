@@ -1303,7 +1303,7 @@ async function igPublishMedia(env, params, res) {
 }
 // Upload + finish + cover for one reel id. Runs for a fresh id and for a resumed one, so a retry
 // after a partial success finishes the same video instead of starting another (20 Dec 2026).
-async function publishReel(env, id, caption, mediaUrl, date, kind) {
+async function publishReelMedia(env, id, caption, mediaUrl, date, kind) {
   try {
     const up = await (await fetch(`https://rupload.facebook.com/video-upload/v21.0/${id}`, { method: "POST", headers: { Authorization: "OAuth " + env.FB_PAGE_TOKEN, file_url: mediaUrl } })).json().catch(() => ({}));
     if (!up.success) return { ok: false, error: "upload " + JSON.stringify(up).slice(0, 120) };
@@ -1389,7 +1389,7 @@ async function handleVideoPost(env, req) {
       if (ensured.ambiguous) { res.fb_ambiguous = true; res.fb_error = "ambiguous: " + ensured.error; }
       else if (ensured.error) res.fb_error = ensured.error;
       else if (isReel) {
-        const fin = await publishReel(env, ensured.id, meta.caption, mediaUrl, date, kind);
+        const fin = await publishReelMedia(env, ensured.id, meta.caption, mediaUrl, date, kind);
         if (fin.ok) { res.fb = ensured.id; res.fb_how = ensured.how; if (fin.cover) res.fb_cover = fin.cover; delete res.fb_error; }
         else { res.fb_pending = ensured.id; res.fb_error = fin.error; }
       } else {

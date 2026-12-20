@@ -1700,6 +1700,23 @@ async function readArticleIndex() {
   return null;
 }
 
+// GitHub's own cron is dead in this repo (the same reason the article dispatcher exists), so the batch
+// committer is dispatched from here. 21 Dec 2026 (owner via main): commit-batch.yml is the single point where
+// everything publishes, and it must never depend on a schedule that does not fire.
+async function batchDispatch(env) {
+  if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
+  const k = "batch-disp";
+  const last = Number((await env.SUBS.get(k)) || 0);
+  if (Date.now() - last < 10 * 60000) return { skipped: "recent", ago_min: Math.round((Date.now() - last) / 60000) };
+  await env.SUBS.put(k, String(Date.now()), { expirationTtl: 172800 });
+  const r = await fetch(`https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/commit-batch.yml/dispatches`, {
+    method: "POST",
+    headers: { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" },
+    body: JSON.stringify({ ref: "main" }),
+  });
+  return { dispatched: r.status };
+}
+
 async function pacedDispatch(env) {
   try {
     const { date, min } = cairoNow();
@@ -3150,6 +3167,7 @@ export default {
     // 58-79 - a real interval of ~80 minutes, not 40. The gate now sits below the cadence on purpose.
     // 24 hours (owner, 20 Dec 23:54): publishing no longer waits for a morning hour.
     if (true) ctx.waitUntil(pacedDispatch(env).then((r) => console.log('paced dispatch:', JSON.stringify(r))).catch((e) => console.log('paced dispatch failed:', e.message)));
+    ctx.waitUntil(batchDispatch(env).then((r) => console.log('batch dispatch:', JSON.stringify(r))).catch((e) => console.log('batch dispatch failed:', e.message)));
     if (cairoH >= 7 && cairoH < 24) ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 200).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     // GitHub's own scheduler cannot be relied on (Actions disruption 7 Dec 2026 left every cron dead in this
     // repo), so the workflows that only had a cron get a keeper here. Each call is gated by the age of that

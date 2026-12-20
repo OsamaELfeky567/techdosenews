@@ -774,6 +774,27 @@ if (s.includes('E.GEMINI_API_KEY_3')) { /* already there */ }
 else if (s.includes(S35_OLD)) { s = s.replace(S35_OLD, S35_NEW); applied.push('third and fourth Gemini key reachable when the workflow passes them in'); }
 else missing.push('gemini key list');
 
+// 36) a 429 must name the quota it broke, not just say 429 (main, 20 Dec 2026)
+// The captured 429 bodies say only "You exceeded your current quota" because the error message is cut at 160
+// characters, and the part that names quotaId/quotaValue is further in the JSON. Without it we cannot tell a
+// per-minute limit from a per-day one, or one key from another. The 429 now logs the violation line itself.
+const S36_OLD = "    if (!r.ok) { const e = new Error('gemini ' + model + ' HTTP ' + r.status + ' ' + (await r.text()).slice(0, 160)); e.status = r.status; throw e; }";
+const S36_NEW = `    if (!r.ok) {
+      const body = await r.text();
+      // the quota fields are the only way to size the key pool: log them short enough to survive the run log
+      if (r.status === 429) {
+        try {
+          const jj = JSON.parse(body);
+          const vs = ((jj.error && jj.error.details) || []).flatMap(x => x.violations || []);
+          log('  429 detail:', vs.length ? vs.map(v => (v.quotaId || v.quotaMetric || '?') + '=' + (v.quotaValue || '?')).join(' | ') : String((jj.error && jj.error.message) || '').slice(0, 140));
+        } catch { log('  429 detail: unparsed body', body.slice(0, 120)); }
+      }
+      const e = new Error('gemini ' + model + ' HTTP ' + r.status + ' ' + body.slice(0, 160)); e.status = r.status; throw e;
+    }`;
+if (s.includes('429 detail:')) { /* already there */ }
+else if (s.includes(S36_OLD)) { s = s.replace(S36_OLD, S36_NEW); applied.push('a 429 logs the quota id and value it broke'); }
+else missing.push('429 quota detail logging');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

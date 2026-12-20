@@ -764,6 +764,16 @@ else if (s.includes(S34_C_OLD) && s.includes(S34_M_OLD) && s.includes(S34_Q_OLD)
   applied.push('at least two non-phone articles a day: non-phone candidates go first while the day is short');
 } else missing.push('non-phone mix steer');
 
+// 35) a third and fourth Gemini key, so one spent free-tier key does not stop the day (main, 20 Dec 2026)
+// The rotation was already there: every model tries every key in turn and a 429 moves to the next. The list was
+// hard-coded to two names, so a new secret in the repo could never be reached. The workflow still has to map the
+// secret into the job env; an unmapped secret never arrives here.
+const S35_OLD = "const GEMINI_KEYS = [...new Set([E.GEMINI_API_KEY, E.GEMINI_API_KEY_2].filter(Boolean))];";
+const S35_NEW = "const GEMINI_KEYS = [...new Set([E.GEMINI_API_KEY, E.GEMINI_API_KEY_2, E.GEMINI_API_KEY_3, E.GEMINI_API_KEY_4].filter(Boolean))];";
+if (s.includes('E.GEMINI_API_KEY_3')) { /* already there */ }
+else if (s.includes(S35_OLD)) { s = s.replace(S35_OLD, S35_NEW); applied.push('third and fourth Gemini key reachable when the workflow passes them in'); }
+else missing.push('gemini key list');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

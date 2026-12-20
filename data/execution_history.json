@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-20T17:57:12.152Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T17:47:50.458Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -548,18 +555,5 @@
       "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1017"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-19T07:53:49.598Z",
-    "status": "run_cap",
-    "title": "",
-    "errors": [
-      "thin after dropping unverified numbers (507w)",
-      "thin after dropping unverified numbers (576w)",
-      "layer rejected: missing",
-      "no editorial layer for عرب هاردوير - not publishing without one",
-      "thin after dropping unverified numbers (634w)"
-    ],
-    "provider": ""
   }
 ]

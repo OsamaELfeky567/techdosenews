@@ -386,6 +386,23 @@ function groundFacts(c) {
       break;
     }
   } catch (e) { log('grounding companies:', e.message); }
+  try {
+    const mk = rj('data/crypto/markets.json', {});
+    const coins = Array.isArray(mk.coins) ? mk.coins : [];
+    const as = mk.as_of || '';
+    const url = BASE + '/crypto/';
+    const name = 'رصد أسعار td-arabi (العملات)';
+    const hit = coins.find(x => (x.name && hasTerm(text, x.name)) || (x.name_en && hasTerm(text, x.name_en)) || (x.symbol && hasTerm(text, x.symbol)));
+    if (hit) {
+      if (hit.price) out.push({ name, url, as_of: as, value: fmtUsd(hit.price), label: 'سعر ' + hit.name + ' اليوم' });
+      if (hit.ch24 != null) out.push({ name, url, as_of: as, value: Number(hit.ch24).toFixed(2) + '%', label: 'تغير سعر ' + hit.name + ' في 24 ساعة' });
+      if (hit.mcap) out.push({ name, url, as_of: as, value: fmtUsd(hit.mcap), label: 'القيمة السوقية لـ' + hit.name });
+      if (hit.ath) out.push({ name, url, as_of: as, value: fmtUsd(hit.ath), label: 'أعلى سعر تاريخي لـ' + hit.name });
+    } else if (mk.global && /crypto|bitcoin|ethereum|blockchain|عملات رقمية|كريبتو|بيتكوين|إيثريوم/i.test(text)) {
+      if (mk.global.mcap) out.push({ name, url, as_of: as, value: fmtUsd(mk.global.mcap), label: 'القيمة السوقية لكل العملات الرقمية' });
+      if (mk.global.btc_dom) out.push({ name, url, as_of: as, value: Number(mk.global.btc_dom).toFixed(2) + '%', label: 'حصة بيتكوين من السوق' });
+    }
+  } catch (e) { log('grounding crypto:', e.message); }
   return out.slice(0, 8);
 }
 function groundingBlock(c) {

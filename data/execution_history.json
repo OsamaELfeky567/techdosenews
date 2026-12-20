@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-20T04:01:14.323Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed techwd: This operation was aborted",
+      "candidate rejected: same event within 72h: ومواصفات"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-19T21:29:27.050Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -658,19 +668,6 @@
       "thin before expansion 144w < 325",
       "thin after dropping unverified numbers (515w)",
       "thin before expansion 297w < 325"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-18T05:23:56.946Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "thin before expansion 221w < 325",
-      "thin after dropping unverified numbers (537w)",
-      "thin before expansion 287w < 325",
-      "thin after dropping unverified numbers (211w)"
     ],
     "provider": ""
   }

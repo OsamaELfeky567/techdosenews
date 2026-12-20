@@ -795,6 +795,15 @@ if (s.includes('429 detail:')) { /* already there */ }
 else if (s.includes(S36_OLD)) { s = s.replace(S36_OLD, S36_NEW); applied.push('a 429 logs the quota id and value it broke'); }
 else missing.push('429 quota detail logging');
 
+// 37) a fifth and sixth Gemini key in the list (main, 20 Dec 2026)
+// The owner is adding two more keys, so the code has to be able to read them the moment the workflow maps them.
+// An unset secret arrives as an empty string and is filtered out, so naming a slot costs nothing until it is used.
+const S37_OLD = "const GEMINI_KEYS = [...new Set([E.GEMINI_API_KEY, E.GEMINI_API_KEY_2, E.GEMINI_API_KEY_3, E.GEMINI_API_KEY_4].filter(Boolean))];";
+const S37_NEW = "const GEMINI_KEYS = [...new Set([E.GEMINI_API_KEY, E.GEMINI_API_KEY_2, E.GEMINI_API_KEY_3, E.GEMINI_API_KEY_4, E.GEMINI_API_KEY_5, E.GEMINI_API_KEY_6].filter(Boolean))];";
+if (s.includes('E.GEMINI_API_KEY_5')) { /* already there */ }
+else if (s.includes(S37_OLD)) { s = s.replace(S37_OLD, S37_NEW); applied.push('fifth and sixth Gemini key reachable when the workflow maps them'); }
+else missing.push('gemini key list 5/6');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

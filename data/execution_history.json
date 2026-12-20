@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-20T05:01:15.926Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: same event within 72h: ومواصفات"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T04:43:25.942Z",
     "status": "no_article_passed",
     "title": "",
@@ -657,16 +666,5 @@
       "layer rejected: too short (37w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-18T06:29:12.879Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "layer rejected: too short (38w)",
-      "no editorial layer for رصد أسعار td-arabi - not publishing without one"
-    ],
-    "provider": ""
   }
 ]

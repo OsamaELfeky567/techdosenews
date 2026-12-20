@@ -671,6 +671,23 @@ if (s.includes("'ومواصفات'")) { /* already there */ }
 else if (s.includes(S30_OLD)) { s = s.replace(S30_OLD, S30_NEW); applied.push('price-page template words no longer count as an entity name'); }
 else missing.push('entity key template words');
 
+
+// 31) a weak opening no longer publishes, and the same story from another outlet is caught (main, 20 Dec 2026)
+// Run 50585902005 published a Gemini Helium article with a 57-word opening, and that story was published the day
+// before from 9to5google. Main's rule: a weak opening does not publish, and fewer articles is acceptable. The
+// duplicate slipped through because the Arabic titles differ (هيليوم vs Helium) while the source headlines are
+// the same story, so the source headline is compared too.
+const S31_GATE_OLD = "if (op) { a.weak_opening = op; log('  opening gate: still weak after the reorder (' + op + ') - publishes only if every other gate passes'); }";
+const S31_GATE_NEW = "if (op) { res.errors.push('opening gate: ' + op); log('  opening gate: still weak after the reorder (' + op + ') - candidate rejected'); reject(c, 'opening gate: ' + op); continue; }";
+const S31_SE_ANCHOR = "  const ofEntity = recent.filter(a => [a.title, ...(a.tags || []), a.primary_company || ''].join(' ').toLowerCase().includes(key));";
+const S31_SE_NEW = "  // same story from another outlet: the Arabic titles differ, the Latin product names do not (main, 20 Dec 2026)\n  {\n    const EN_STOP = new Set(['with', 'from', 'that', 'this', 'have', 'will', 'been', 'they', 'their', 'about', 'after', 'into', 'over', 'more', 'than', 'which', 'while', 'when', 'what', 'your', 'also', 'just', 'says', 'said', 'report', 'news', 'update', 'could', 'would', 'should', 'these', 'those', 'there', 'here', 'then', 'them', 'made', 'make', 'first', 'best', 'new', 'model', 'models', 'the', 'and', 'for']);\n    const lat = (t) => new Set(String(t || '').replace(/[^A-Za-z0-9 ]/g, ' ').toLowerCase().split(/ +/).filter(w => w.length > 3 && !EN_STOP.has(w)));\n    const mine = lat(title + ' ' + (c.title || ''));\n    if (mine.size) {\n      const df = {};\n      for (const a of index.slice(0, 60)) for (const w of lat((a.title || '') + ' ' + (a.source_title || ''))) df[w] = (df[w] || 0) + 1;\n      const clash = recent.find(a => {\n        const theirs = lat((a.title || '') + ' ' + (a.source_title || ''));\n        let sh = 0, rare = 0;\n        for (const w of mine) if (theirs.has(w)) { sh++; if ((df[w] || 0) <= 2) rare++; }\n        return sh >= 2 && rare >= 1;\n      });\n      if (clash) return 'same source story as ' + clash.id;\n    }\n  }\n" + S31_SE_ANCHOR;
+if (s.includes('same source story as')) { /* already there */ }
+else if (s.includes(S31_GATE_OLD) && s.includes(S31_SE_ANCHOR)) {
+  s = s.replace(S31_GATE_OLD, S31_GATE_NEW);
+  s = s.replace(S31_SE_ANCHOR, S31_SE_NEW);
+  applied.push('weak opening rejected + same source story caught across outlets');
+} else missing.push('weak opening reject + source story check');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

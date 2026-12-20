@@ -2009,6 +2009,61 @@ async function handleFbReel(env, req, url) {
   return json({ ok: true, post_id, video_id: st.video_id });
 }
 
+// A post whose article is gone is worse than no post: the reader lands on a dead page (owner via main,
+// 20 Dec 2026). /fbpost/delete removes one post by article URL or post id, and the cron sweeps any post
+// from the last two days whose page now answers 404.
+async function fbDeletePost(env, postId) {
+  if (!env.FB_PAGE_TOKEN || !postId) return { ok: false, error: "no token or id" };
+  const r = await fetch(`${igG}${postId}?access_token=${env.FB_PAGE_TOKEN}`, { method: "DELETE" });
+  const j = await r.json().catch(() => ({}));
+  const ok = r.ok && !j.error;
+  return { ok, detail: ok ? null : String(j.error?.message || r.status).slice(0, 160) };
+}
+async function handleFbDelete(env, url, req) {
+  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
+  const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+  const articleUrl = String(body.url || url.searchParams.get("url") || "");
+  let postId = String(body.post_id || url.searchParams.get("post_id") || "");
+  const key = articleUrl ? "fbpost:" + articleUrl : "";
+  if (!postId && key) postId = String((await env.SUBS.get(key)) || "");
+  if (!postId) return json({ ok: false, error: "no post recorded for that url" }, 404);
+  const r = await fbDeletePost(env, postId);
+  if (!r.ok) return json({ ok: false, error: "graph delete failed", detail: r.detail, post_id: postId }, 502);
+  if (key) { try { await env.SUBS.delete(key); } catch (e) {} }
+  try {
+    const k = "fbtest-log";
+    const a = JSON.parse((await env.SUBS.get(k)) || "[]");
+    a.push({ type: "deleted", post_id: postId, url: articleUrl, day: new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10), at: new Date().toISOString() });
+    await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
+  } catch (e) {}
+  return json({ ok: true, deleted: postId, url: articleUrl || null });
+}
+// Runs on the cron: any post from the last two days whose article answers 404 is removed, so a deleted
+// article never leaves a live post behind (owner rule: within the same hour).
+async function fbDeadLinkSweep(env) {
+  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return { skipped: "fb not configured" };
+  const log = JSON.parse((await env.SUBS.get("fbtest-log")) || "[]");
+  const cut = Date.now() - 48 * 3600e3;
+  const gone = [];
+  for (const row of log) {
+    if (row.type === "deleted" || !row.url || !row.post_id) continue;
+    if (Date.parse(row.at || "") < cut) continue;
+    const clean = String(row.url).split("?")[0];
+    const h = await fetch(clean, { method: "HEAD", headers: { "user-agent": "td-bot" } }).catch(() => null);
+    if (!h || h.status !== 404) continue;
+    const r = await fbDeletePost(env, row.post_id);
+    if (r.ok) gone.push(row.post_id);
+  }
+  if (gone.length) {
+    try {
+      const k = "fbtest-log";
+      const a = JSON.parse((await env.SUBS.get(k)) || "[]");
+      for (const id of gone) a.push({ type: "deleted", post_id: id, url: "", day: new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10), at: new Date().toISOString(), by: "dead-link sweep" });
+      await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
+    } catch (e) {}
+  }
+  return { deleted: gone.length, ids: gone };
+}
 async function handleFbStats(env, url, req) {
   if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
   const days = Math.max(1, Math.min(28, +(url.searchParams.get("days") || 7)));
@@ -2458,6 +2513,7 @@ export default {
       return handleBroadcast(env, req);
     if (req.method === "GET" && url.pathname === "/fbtest") return json((JSON.parse((await env.SUBS.get("fbtest-log")) || "[]")).map((r) => ({ ...r, caption: r.caption || "" })));
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
+    if ((req.method === "POST" || req.method === "DELETE") && url.pathname === "/fbpost/delete") return handleFbDelete(env, url, req);
     if (req.method === "POST" && url.pathname === "/fbcarousel") return handleFbCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/fbreel") return handleFbReel(env, req, url);
     if (req.method === "GET" && url.pathname === "/fbreel") return handleFbReelStatus(env);
@@ -2591,6 +2647,7 @@ export default {
       return;
     }
     ctx.waitUntil(pipelineGuard(env).then((r) => { if (r && r.ok === false) console.log("pipeline guard:", JSON.stringify(r)); }).catch((e) => console.log("pipeline guard failed:", e.message)));
+    ctx.waitUntil(fbDeadLinkSweep(env).then((r) => { if (r && r.deleted) console.log("dead-link sweep:", JSON.stringify(r)); }).catch((e) => console.log("dead-link sweep failed:", e.message)));
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));

@@ -3588,7 +3588,7 @@
    }
   },
   "2026-12-20": {
-   "runs": 10,
+   "runs": 11,
    "rejected": [
     {
      "at": "2026-12-20T04:01:38.420Z",
@@ -3699,7 +3699,7 @@
    "question_only": [],
    "statuses": {
     "no_article_passed": 6,
-    "published": 4
+    "published": 5
    },
    "runs_list": [
     {
@@ -3803,16 +3803,27 @@
       "passed": 0,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-20T08:29:29.534Z",
+     "tried": 1,
+     "rejected": 0,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 7,
+    "passed": 8,
     "rejected": 2,
     "reasons": {
      "the first two sentences run N words before the answer": 1,
      "still weak after the reorder (the first two sentences run N words befo": 1
     },
-    "share_passed": 77.8
+    "share_passed": 80
    },
    "drafts": [
     {
@@ -4006,21 +4017,45 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 6535
+    },
+    {
+     "at": "2026-12-20T08:29:29.534Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4136
+    },
+    {
+     "at": "2026-12-20T08:29:29.534Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1593
+    },
+    {
+     "at": "2026-12-20T08:29:29.534Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1456
+    },
+    {
+     "at": "2026-12-20T08:29:29.534Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5061
     }
    ],
    "quality_rejection": {
-    "tried": 8,
+    "tried": 9,
     "rejected": 23,
-    "share": 287.5
+    "share": 255.6
    },
    "last": {
-    "at": "2026-12-20T07:57:18.253Z",
-    "status": "no_article_passed",
+    "at": "2026-12-20T08:29:29.534Z",
+    "status": "published",
     "candidates": 4,
-    "tried": 0,
-    "rejected": 1
+    "tried": 1,
+    "rejected": 0
    }
   }
  },
- "updated": "2026-12-20T07:57:18.253Z"
+ "updated": "2026-12-20T08:29:29.534Z"
 }

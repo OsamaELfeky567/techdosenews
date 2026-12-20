@@ -1,7 +1,7 @@
 // td-publish-keeper: an independent publish trigger that lives outside GitHub Actions and outside td-bot.
 // Cron fires every 10 minutes. Inside a slot window it checks the repo (the single source of truth) and
 // dispatches generate.yml only when that slot has no published article and no run is queued or running.
-import { PLAN, CAP, countToday } from '../../worker/publish-pace.js';
+import { newestAgeMinutes } from '../../worker/publish-pace.js';
 
 const REPO = 'OsamaELfeky567/techdosenews';
 // 20 Dec 2026 (owner via main): the day's six articles are spread across 07:00-21:00, so this layer can no
@@ -50,25 +50,18 @@ async function tick(env, force) {
 
   const nowMin = hour * 60 + minute;
   if (!force) {
-    const due = PLAN.filter((m) => m <= nowMin);
-    if (!due.length) { out.action = 'idle: before the first planned time'; return out; }
-    const lastDue = due[due.length - 1];
-    if (nowMin - lastDue < LATE_MIN) { out.action = 'idle: td-bot still has its window'; return out; }
-    if (nowMin - lastDue > GIVE_UP_MIN) { out.action = 'idle: planned time passed too long ago'; return out; }
-    out.planned = lastDue;
+    // Event driven (owner, 20 Dec 23:54): this layer only steps in when nothing has published for a while,
+    // so td-bot always gets the first attempt and no schedule is imposed.
+    if (minute % 10 > 4) { out.action = 'idle: not its tick'; return out; }
   }
 
   const art = await newestArticleTs();
   if (art.error) { out.action = 'skip: cannot read the article index (' + art.error + ')'; return out; }
   out.newestArticle = new Date(art.ts).toISOString();
   if (!force) {
-    const today = p.year + '-' + p.month + '-' + p.day;
-    const count = countToday(art.index, today);
-    const expected = Math.min(PLAN.filter((m) => m <= nowMin).length, CAP);
-    out.count = count;
-    out.expected = expected;
-    if (count >= expected) { out.action = 'skip: plan already satisfied (' + count + '/' + expected + ')'; return out; }
-    if (art.ts >= now.getTime() - 12 * 60000) { out.action = 'skip: an article landed in the last 12 minutes'; return out; }
+    const age = newestAgeMinutes(art.index);
+    out.newestAgeMin = age;
+    if (age != null && age < 30) { out.action = 'skip: an article landed ' + age + ' minutes ago'; return out; }
   }
 
   const rr = await lastRuns(env.GH_DISPATCH_TOKEN);
@@ -91,7 +84,7 @@ export default {
     if (u.pathname === '/health') {
       const art = await newestArticleTs();
       const p = cairo(new Date());
-      return Response.json({ ok: true, cairo: p.hour + ':' + p.minute, newestArticle: art.ts ? new Date(art.ts).toISOString() : null, plan: PLAN.map((m) => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0')) });
+      return Response.json({ ok: true, cairo: p.hour + ':' + p.minute, newestArticle: art.ts ? new Date(art.ts).toISOString() : null, mode: 'event-driven' });
     }
     if (u.pathname === '/run') {
       if (u.searchParams.get('key') !== env.KEEPER_KEY) return new Response('no', { status: 403 });

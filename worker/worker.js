@@ -5,7 +5,7 @@
 // KV binding: SUBS (subscriber ids, post markers)
 
 import { ensureFbVideo } from "./video-guard.js";
-import { pace, countToday, cairoMinute } from "./publish-pace.js";
+import { pace, countToday, cairoMinute, newestAgeMinutes } from "./publish-pace.js";
 
 import { handleFbStory } from "./fbstory.js";
 import { carouselGate, carouselTodayFrom, resolvePublish } from "./carousel-logic.js";
@@ -1625,9 +1625,21 @@ async function pacedDispatch(env) {
     const idx = await readArticleIndex();
     const count = countToday(idx, date);
     const newestMinute = newestTodayMinute(idx, date);
-    const p = pace({ count, minute: min, indexOk: idx !== null, newestMinute });
-    if (!p.allow) return { skipped: p.reason, count, minute: min };
-    return Object.assign({ pace: { slot: p.slot, count, remaining: p.remaining } }, await autoDispatch(env, "generate.yml", 30));
+    const age = newestAgeMinutes(idx);
+    const p = pace({ minute: min, indexOk: idx !== null, newestMinute, newestAgeMin: age });
+    if (!p.allow) return { skipped: p.reason, count, minute: min, age };
+    // Pool fallback (owner, 20 Dec 23:54): when nothing new has landed for a while, ask the trend desk for
+    // fresh candidates instead of just waiting. Rate-limited so it cannot spin.
+    let trend = null;
+    if (p.wantTrend && env.GH_DISPATCH_TOKEN) {
+      const k = "trend-dispatch";
+      const last = Number((await env.SUBS.get(k)) || 0);
+      if (Date.now() - last > 45 * 60000) {
+        await env.SUBS.put(k, String(Date.now()), { expirationTtl: 172800 });
+        trend = await autoDispatch(env, "trend-desk.yml", 0).catch((e) => ({ error: String(e && e.message) }));
+      }
+    }
+    return Object.assign({ pace: { age, count, wantTrend: p.wantTrend }, trend }, await autoDispatch(env, "generate.yml", 30));
   } catch (e) { return { error: String((e && e.message) || e).slice(0, 120) }; }
 }
 
@@ -3025,7 +3037,8 @@ export default {
     // 19 Dec 2026 (owner via main): the gate used to equal the intended 40-minute cadence while this cron
     // ticks every 14 minutes, so a tick that found a 18-39 minute old run skipped it and the next one found
     // 58-79 - a real interval of ~80 minutes, not 40. The gate now sits below the cadence on purpose.
-    if (cairoH >= 6) ctx.waitUntil(pacedDispatch(env).then((r) => console.log('paced dispatch:', JSON.stringify(r))).catch((e) => console.log('paced dispatch failed:', e.message)));
+    // 24 hours (owner, 20 Dec 23:54): publishing no longer waits for a morning hour.
+    if (true) ctx.waitUntil(pacedDispatch(env).then((r) => console.log('paced dispatch:', JSON.stringify(r))).catch((e) => console.log('paced dispatch failed:', e.message)));
     if (cairoH >= 7 && cairoH < 24) ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 200).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     // GitHub's own scheduler cannot be relied on (Actions disruption 7 Dec 2026 left every cron dead in this
     // repo), so the workflows that only had a cron get a keeper here. Each call is gated by the age of that

@@ -184,16 +184,17 @@ async function pageHtml(env, link, ua) {
 // that trusted the repo copy put a link in front of people while it still answered 404 - which reads
 // as a dead article. 404/410 defers the post; anything else (200, or the 403 challenge, which still
 // proves a page is there) lets it go.
-async function publicLive(env, link, ua) {
+async function publicLive(env, link, ua, tries) {
   const clean = String(link || "").split("?")[0].split("#")[0];
+  const n = Math.max(1, Math.min(3, +tries || 3));
   let last = 0;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < n; i++) {
     try {
       const r = await fetch(clean, { method: "HEAD", headers: { "user-agent": ua || "td-arabi-bot" }, redirect: "follow" });
       last = r.status;
       if (r.status !== 404 && r.status !== 410) return { live: true, status: r.status };
     } catch (e) { last = 0; }
-    if (i < 2) await new Promise((res) => setTimeout(res, 20000));
+    if (i < n - 1) await new Promise((res) => setTimeout(res, 20000));
   }
   return { live: false, status: last };
 }
@@ -2222,7 +2223,8 @@ async function retryDeferredSocial(env) {
       out.dropped.push({ platform: rec.platform, url: rec.url });
       continue;
     }
-    const pub = await publicLive(env, rec.url, "td-arabi-retry");
+    // one check per tick: the cron runs every 14 minutes, so waiting here would only stall the tick
+    const pub = await publicLive(env, rec.url, "td-arabi-retry", 1);
     if (!pub.live) { rec.tries = (+rec.tries || 0) + 1; out.waiting++; try { await env.SUBS.put(k, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 2 }); } catch (e) {} continue; }
     out.tried++;
     const req = new Request("https://td-arabi.com/retry", { method: "POST", body: JSON.stringify({ url: rec.url }) });

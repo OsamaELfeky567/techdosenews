@@ -4,6 +4,7 @@
 // Env vars: CHANNEL (@TDArabi_News), SITE (https://td-arabi.com), WEBHOOK_PATH
 // KV binding: SUBS (subscriber ids, post markers)
 
+import { ensureFbVideo } from "./video-guard.js";
 import { handleFbStory } from "./fbstory.js";
 import { carouselGate, carouselTodayFrom, resolvePublish } from "./carousel-logic.js";
 
@@ -1300,6 +1301,48 @@ async function igPublishMedia(env, params, res) {
   const p = await postJson(igG + env.IG_USER_ID + "/media_publish", { creation_id: c.id, access_token: env.IG_PAGE_TOKEN });
   if (p.id) { res.ig = p.id; delete res.ig_error; try { res.ig_permalink = (await (await fetch(igG + p.id + "?fields=permalink&access_token=" + env.IG_PAGE_TOKEN)).json()).permalink; } catch {} } else res.ig_error = p.error?.message || "publish";
 }
+// Upload + finish + cover for one reel id. Runs for a fresh id and for a resumed one, so a retry
+// after a partial success finishes the same video instead of starting another (20 Dec 2026).
+async function publishReel(env, id, caption, mediaUrl, date, kind) {
+  try {
+    const up = await (await fetch(`https://rupload.facebook.com/video-upload/v21.0/${id}`, { method: "POST", headers: { Authorization: "OAuth " + env.FB_PAGE_TOKEN, file_url: mediaUrl } })).json().catch(() => ({}));
+    if (!up.success) return { ok: false, error: "upload " + JSON.stringify(up).slice(0, 120) };
+    await new Promise((r) => setTimeout(r, 15000));
+    const f = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "finish", video_id: id, video_state: "PUBLISHED", description: caption, access_token: env.FB_PAGE_TOKEN });
+    if (!f.success) return { ok: false, error: f.error?.message || "finish" };
+    let cover;
+    try {
+      const cv = await env.SUBS.get(`cover:${date}:${kind}`, { type: "arrayBuffer" });
+      if (cv) {
+        await new Promise((r) => setTimeout(r, 8000));
+        const fd = new FormData();
+        fd.append("source", new Blob([cv], { type: "image/jpeg" }), "cover.jpg");
+        fd.append("is_preferred", "true");
+        fd.append("access_token", env.FB_PAGE_TOKEN);
+        const tr = await (await fetch(`${igG}${id}/thumbnails`, { method: "POST", body: fd })).json().catch(() => ({}));
+        cover = tr.success ? "ok" : (tr.error?.message || "fail").slice(0, 80);
+      }
+    } catch (e) { cover = "err"; }
+    return { ok: true, cover };
+  } catch (e) { return { ok: false, error: String(e.message).slice(0, 150) }; }
+}
+
+// Look for a video already on the page with the same caption, so an attempt whose reply was lost is
+// adopted instead of being posted twice (20 Dec 2026).
+async function fbFindVideoByCaption(env, caption) {
+  const head = String(caption || "").trim().slice(0, 40);
+  if (!head) return null;
+  try {
+    const r = await (await fetch(`${igG}${env.FB_PAGE_ID}/videos?fields=id,created_time,description&limit=15&access_token=${env.FB_PAGE_TOKEN}`)).json();
+    for (const v of r.data || []) {
+      const age = (Date.now() - Date.parse(v.created_time)) / 60000;
+      if (!(age <= 60)) continue;
+      if (String(v.description || "").trim().slice(0, 40) === head) return { id: v.id, created_time: v.created_time };
+    }
+  } catch (e) {}
+  return null;
+}
+
 async function handleVideoPost(env, req) {
   const body = await req.json().catch(() => ({}));
   const date = String(body.date || ""), kind = String(body.kind || "evening"), cfg = MEDIA[kind];
@@ -1322,25 +1365,37 @@ async function handleVideoPost(env, req) {
     }
     await save();
   }
-  // Facebook
+  // Facebook (idempotent: one video per slot, a retry resumes instead of creating another)
   if (!res.fb && env.FB_PAGE_TOKEN) {
     try {
-      if (isReel) {
-        const st = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "start", access_token: env.FB_PAGE_TOKEN });
-        if (!st.video_id) res.fb_error = st.error?.message || "start";
-        else {
-          const up = await (await fetch(`https://rupload.facebook.com/video-upload/v21.0/${st.video_id}`, { method: "POST", headers: { Authorization: "OAuth " + env.FB_PAGE_TOKEN, file_url: mediaUrl } })).json().catch(() => ({}));
-          if (!up.success) res.fb_error = "upload " + JSON.stringify(up).slice(0, 120);
-          else {
-            await new Promise((r) => setTimeout(r, 15000));
-            const f = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "finish", video_id: st.video_id, video_state: "PUBLISHED", description: meta.caption, access_token: env.FB_PAGE_TOKEN });
-            if (f.success) { res.fb = st.video_id; delete res.fb_error; try { const cv = await env.SUBS.get(`cover:${date}:${kind}`, { type: "arrayBuffer" }); if (cv) { await new Promise((r) => setTimeout(r, 8000)); const fd = new FormData(); fd.append("source", new Blob([cv], { type: "image/jpeg" }), "cover.jpg"); fd.append("is_preferred", "true"); fd.append("access_token", env.FB_PAGE_TOKEN); const tr = await (await fetch(`${igG}${st.video_id}/thumbnails`, { method: "POST", body: fd })).json().catch(() => ({})); res.fb_cover = tr.success ? "ok" : (tr.error?.message || "fail").slice(0, 80); } } catch (e) { res.fb_cover = "err"; } } else res.fb_error = f.error?.message || "finish";
-          }
-        }
+      const ensured = await ensureFbVideo({
+        store: env.SUBS, date, kind, caption: meta.caption || "",
+        sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+        verify: (cap) => fbFindVideoByCaption(env, cap),
+        create: isReel
+          ? async ({ onId }) => {
+              const st = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "start", access_token: env.FB_PAGE_TOKEN });
+              if (!st.video_id) return { definite: !!st.error, error: st.error?.message || "start" };
+              await onId(st.video_id);
+              return { id: st.video_id };
+            }
+          : async ({ onId }) => {
+              const ph = await postJson(`${igG}${env.FB_PAGE_ID}/photos`, { url: mediaUrl, published: false, access_token: env.FB_PAGE_TOKEN });
+              if (!ph.id) return { definite: !!ph.error, error: ph.error?.message || "photo" };
+              await onId(ph.id);
+              return { id: ph.id };
+            },
+      });
+      if (ensured.ambiguous) { res.fb_ambiguous = true; res.fb_error = "ambiguous: " + ensured.error; }
+      else if (ensured.error) res.fb_error = ensured.error;
+      else if (isReel) {
+        const fin = await publishReel(env, ensured.id, meta.caption, mediaUrl, date, kind);
+        if (fin.ok) { res.fb = ensured.id; res.fb_how = ensured.how; if (fin.cover) res.fb_cover = fin.cover; delete res.fb_error; }
+        else { res.fb_pending = ensured.id; res.fb_error = fin.error; }
       } else {
-        const ph = await postJson(`${igG}${env.FB_PAGE_ID}/photos`, { url: mediaUrl, published: false, access_token: env.FB_PAGE_TOKEN });
-        if (!ph.id) res.fb_error = ph.error?.message || "photo";
-        else { const s = await postJson(`${igG}${env.FB_PAGE_ID}/photo_stories`, { photo_id: ph.id, access_token: env.FB_PAGE_TOKEN }); if (s.success || s.post_id) { res.fb = s.post_id || ph.id; delete res.fb_error; } else res.fb_error = s.error?.message || "story";  }
+        const s = await postJson(`${igG}${env.FB_PAGE_ID}/photo_stories`, { photo_id: ensured.id, access_token: env.FB_PAGE_TOKEN });
+        if (s.success || s.post_id) { res.fb = s.post_id || ensured.id; res.fb_how = ensured.how; delete res.fb_error; }
+        else res.fb_error = s.error?.message || "story";
       }
     } catch (e) { res.fb_error = String(e.message).slice(0, 150); }
     await save();

@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-20T09:57:25.376Z",
+    "status": "published",
+    "title": "سعر ومواصفات فيفو Y05e 4G في مصر",
+    "errors": [
+      "feed techxar: fetch failed",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-20T09:01:13.242Z",
     "status": "published",
     "title": "تخفيضات كبيرة على هاتف سامسونج جالاكسي S26 مع عرض الاسترداد النقدي",
@@ -633,14 +643,5 @@
       "thin before expansion 178w < 227"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-18T11:47:48.257Z",
-    "status": "published",
-    "title": "مايكروسوفت تحذر من خلل في تحديث ويندوز 11 يتطلب إعادة تثبيته",
-    "errors": [
-      "feed coindesk: HTTP 429"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

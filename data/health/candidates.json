@@ -3588,7 +3588,7 @@
    }
   },
   "2026-12-20": {
-   "runs": 12,
+   "runs": 13,
    "rejected": [
     {
      "at": "2026-12-20T04:01:38.420Z",
@@ -3707,7 +3707,7 @@
    "question_only": [],
    "statuses": {
     "no_article_passed": 6,
-    "published": 6
+    "published": 7
    },
    "runs_list": [
     {
@@ -3833,16 +3833,27 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-20T09:57:48.985Z",
+     "tried": 1,
+     "rejected": 0,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 9,
+    "passed": 10,
     "rejected": 2,
     "reasons": {
      "the first two sentences run N words before the answer": 1,
      "still weak after the reorder (the first two sentences run N words befo": 1
     },
-    "share_passed": 81.8
+    "share_passed": 83.3
    },
    "drafts": [
     {
@@ -4084,21 +4095,45 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 1268
+    },
+    {
+     "at": "2026-12-20T09:57:48.985Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4073
+    },
+    {
+     "at": "2026-12-20T09:57:48.985Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2238
+    },
+    {
+     "at": "2026-12-20T09:57:48.985Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1411
+    },
+    {
+     "at": "2026-12-20T09:57:48.985Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3516
     }
    ],
    "quality_rejection": {
-    "tried": 10,
+    "tried": 11,
     "rejected": 25,
-    "share": 250
+    "share": 227.3
    },
    "last": {
-    "at": "2026-12-20T09:01:39.555Z",
+    "at": "2026-12-20T09:57:48.985Z",
     "status": "published",
     "candidates": 3,
     "tried": 1,
-    "rejected": 2
+    "rejected": 0
    }
   }
  },
- "updated": "2026-12-20T09:01:39.555Z"
+ "updated": "2026-12-20T09:57:48.985Z"
 }

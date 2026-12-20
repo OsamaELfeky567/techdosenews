@@ -10,6 +10,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const get = async u => { const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: '*/*' }, redirect: 'follow', signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); };
 const site = rj('data/site.json', {});
 const models = rj('data/phones/models.json', []);
+// Cellular network (4G/5G) per model, copied from the maker's own product page (main, 20 Dec 2026). A model that is
+// not in this file has no verified network: nothing is inferred to fill the gap, and no page shows a network row or a
+// network question for it. Each entry keeps the exact page it came from and the line that proves it.
+const NET = rj('data/phones/network.json', {});
+const netRec = m => ((NET.models || {})[m.slug]) || null;
+const netVerified = m => { const r = netRec(m); return r && r.net ? r.net : ''; };
 const today = new Date(Date.now() + 2 * 36e5).toISOString().slice(0, 10); // Cairo date (approx, UTC+2)
 
 async function priceOne(spec) {
@@ -105,7 +111,7 @@ const priceArticleFor = (() => {
   }
   return (slug) => map.get(slug) || null;
 })();
-const SPEC_ROWS = [['screen', 'الشاشة'], ['chip', 'المعالج'], ['ram', 'الرام'], ['storage', 'السعات'], ['camera', 'الكاميرا الخلفية'], ['front', 'الكاميرا الأمامية'], ['battery', 'البطارية'], ['charging', 'الشحن'], ['weight', 'الوزن'], ['thickness', 'السماكة'], ['water', 'مقاومة الماء'], ['os', 'النظام']];
+const SPEC_ROWS = [['screen', 'الشاشة'], ['chip', 'المعالج'], ['ram', 'الرام'], ['storage', 'السعات'], ['network', 'الشبكة'], ['camera', 'الكاميرا الخلفية'], ['front', 'الكاميرا الأمامية'], ['battery', 'البطارية'], ['charging', 'الشحن'], ['weight', 'الوزن'], ['thickness', 'السماكة'], ['water', 'مقاومة الماء'], ['os', 'النظام']];
 // Storage only (owner via main, 19 Dec 2026): best-sellers.json takes its RAM from store listing rows, not from
 // the manufacturer, so A37 is filed as 12 GB while Samsung lists 6 or 8. RAM and every other spec come from the
 // company's own page in the specs table below; the price line only names the capacity it is quoting.
@@ -271,7 +277,7 @@ ${related.priceArticle ? `<p class="td-phone-more" style="margin:0 0 14px;paddin
 ${bsBadge(m)}
 <p>${esc(n)} (${esc(m.name_en)}) من ${esc(m.brand)}${m.launch ? `، أُطلق في ${esc(m.launch)}` : ''}. ${ranges ? `أسعاره الحالية: ${esc(ranges)}.` : ''}</p>
 <h2>السعر في السعودية ومصر والإمارات</h2>${priceTable(all)}${NOTE(prices.as_of)}
-<h2>المواصفات</h2><div class="pw"><table class="pt"><tbody>${SPEC_ROWS.map(([k, l]) => `<tr><td>${l}</td><td>${esc(m.specs[k] || '—')}</td></tr>`).join('')}</tbody></table></div>
+<h2>المواصفات</h2><div class="pw"><table class="pt"><tbody>${SPEC_ROWS.filter(([k]) => k !== 'network' || netVerified(m)).map(([k, l]) => `<tr><td>${l}</td><td>${specCell(m, k)}</td></tr>`).join('')}</tbody></table></div>
 <p class="pn">المصدر: <a href="${esc(m.specs_source)}" rel="nofollow noopener" target="_blank">${esc(m.specs_source_name)}</a>، تمت المراجعة ${ARD(m.specs_checked)}.</p>
 ${related.cmp.length ? `<h2>مقارنات</h2><ul>${related.cmp.map(c => `<li><a href="${c.path}">${esc(c.title)}</a></li>`).join('')}</ul>` : ''}
 ${related.news.length ? `<h2>آخر الأخبار</h2><ul>${related.news.map(a => `<li><a href="${esc(a.url)}">${esc(a.title)}</a></li>`).join('')}</ul>` : ''}`;
@@ -345,6 +351,23 @@ function productSchema(m, p) {
   return o;
 }
 const schemaTag = o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+// Network answers: a verified row names the maker's own page; a value that only comes from the model name says so,
+// because those two claims are not the same thing to the person reading the page.
+const nameNet = (m) => {
+  const t = [m.name_en, m.name_ar, (m.keywords || []).join(' ')].filter(Boolean).join(' ');
+  if (/\b5G\b/i.test(t)) return '5G';
+  if (/\b4G\b/i.test(t)) return '4G';
+  return '';
+};
+const netAnswer = (m, n) => {
+  const what = n === '5G' ? 'بيدعم شبكات الجيل الخامس 5G' : 'بيدعم شبكات الجيل الرابع 4G، ومش بيدعم 5G';
+  const src = netVerified(m) ? `حسب ${m.specs_source_name || 'صفحة الشركة المصنعة'}` : 'زي ما هو مكتوب في اسم الموديل';
+  return `${m.name_ar} ${what}، ${src}.`;
+};
+const specCell = (m, k) => {
+  if (k === 'network') { const n = netVerified(m); return n ? `${n}${n === '5G' ? ' — شبكات الجيل الخامس' : ' LTE — شبكات الجيل الرابع'}` : '—'; }
+  return esc(m.specs[k] || '—');
+};
 const faqSchema = items => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) });
 function comparePage(a, b, prices) {
   const ea = egPrice(a, prices), eb = egPrice(b, prices);
@@ -357,14 +380,9 @@ function comparePage(a, b, prices) {
   const ans = ANSWER_PAGES.has(key) ? answerSentence(a, b, ea, eb) : null;
   // FAQ on every comparison that has both Egyptian prices (main, 20 Dec 2026): the two questions people actually
   // ask, answered only from this page's own rows, visible in the page and mirrored in FAQPage schema. A model with
-  // no Egyptian price row gets no price question, and a model whose name states neither 4G nor 5G gets no network
-  // question - no question is invented to fill a schema.
-  const netOf = (m) => {
-    const t = [m.name_en, m.name_ar, (m.keywords || []).join(' ')].filter(Boolean).join(' ');
-    if (/\b5G\b/i.test(t)) return '5G';
-    if (/\b4G\b/i.test(t)) return '4G';
-    return '';
-  };
+  // no Egyptian price row gets no price question - no question is invented to fill a schema. The network question
+  // stands on its own row: it is asked whenever the model has a network value, whether or not a price row exists.
+  const netOf = (m) => netVerified(m) || nameNet(m);
   const priceFaq = [];
   if (ea && eb) {
     const va = egAvg(ea), vb = egAvg(eb);
@@ -373,9 +391,12 @@ function comparePage(a, b, prices) {
       priceFaq.push([`إيه فرق السعر بين ${a.name_ar} و${b.name_ar} في مصر؟`,
         `${a.name_ar} ${egText(ea)}، و${b.name_ar} ${egText(eb)}. الفرق بينهم ${AR(fmt(Math.abs(va - vb)))} جنيه، والأرخص فيهم ${(va <= vb ? a : b).name_ar}، والأسعار من المتاجر المصرية بتاريخ ${asOfTxt}.`]);
     }
-    const na = netOf(a), nb = netOf(b);
-    if (na) priceFaq.push([`${a.name_ar} 4G ولا 5G؟`, `${a.name_ar} ${na === '5G' ? 'بيدعم شبكات الجيل الخامس 5G' : 'بيدعم شبكات الجيل الرابع 4G'}، زي ما هو مكتوب في اسم الموديل ومواصفاته.`]);
-    if (nb) priceFaq.push([`${b.name_ar} 4G ولا 5G؟`, `${b.name_ar} ${nb === '5G' ? 'بيدعم شبكات الجيل الخامس 5G' : 'بيدعم شبكات الجيل الرابع 4G'}، زي ما هو مكتوب في اسم الموديل ومواصفاته.`]);
+    // the network row is real data on its own, but it rides on the same price gate main set on 20 Dec: a page where
+    // one model has no Egyptian price row still gets no FAQ block
+    for (const m of [a, b]) {
+      const n = netOf(m);
+      if (n) priceFaq.push([`${m.name_ar} 4G ولا 5G؟`, netAnswer(m, n)]);
+    }
   }
   // the row that decides the choice goes first: price gap and battery gap, the two things people actually pick on
   const decideRow = ans ? (() => {
@@ -397,7 +418,7 @@ function comparePage(a, b, prices) {
 ${ans ? `<p style="margin:0 0 16px;padding:14px 16px;border-radius:12px;background:#f1f5f9;border-right:4px solid #c62828;font-size:1.06rem"><b>الإجابة باختصار:</b> ${esc(ans.text)}</p>` : ''}
 <p>مقارنة بين <a href="/phones/${a.slug}/">${esc(a.name_ar)}</a> و<a href="/phones/${b.slug}/">${esc(b.name_ar)}</a> من حيث الشاشة والمعالج والكاميرا والبطارية والسعر في مصر والسعودية والإمارات. المواصفات من الصفحات الرسمية للشركتين.</p>
 ${bsBadge(a)}${bsBadge(b)}
-<h2>جدول المقارنة</h2><div class="pw"><table class="pt"><thead><tr><th></th><th>${esc(a.name_ar)}</th><th>${esc(b.name_ar)}</th></tr></thead><tbody>${decideRow}${SPEC_ROWS.map(([k, l]) => `<tr><td>${l}</td><td>${esc(a.specs[k] || '—')}</td><td>${esc(b.specs[k] || '—')}</td></tr>`).join('')}${['EG', 'SA', 'AE'].map(cc => `<tr><td>السعر في ${CT[cc][0]}</td><td>${priceCell(pa[cc], cc)}</td><td>${priceCell(pb[cc], cc)}</td></tr>`).join('')}</tbody></table></div>${NOTE(prices.as_of)}
+<h2>جدول المقارنة</h2><div class="pw"><table class="pt"><thead><tr><th></th><th>${esc(a.name_ar)}</th><th>${esc(b.name_ar)}</th></tr></thead><tbody>${decideRow}${SPEC_ROWS.filter(([k]) => k !== 'network' || netVerified(a) || netVerified(b)).map(([k, l]) => `<tr><td>${l}</td><td>${specCell(a, k)}</td><td>${specCell(b, k)}</td></tr>`).join('')}${['EG', 'SA', 'AE'].map(cc => `<tr><td>السعر في ${CT[cc][0]}</td><td>${priceCell(pa[cc], cc)}</td><td>${priceCell(pb[cc], cc)}</td></tr>`).join('')}</tbody></table></div>${NOTE(prices.as_of)}
 ${vd ? `<h2>مين يكسب في إيه؟</h2>${vd.lead ? `<p>${esc(vd.lead)}</p>` : ''}<div class="pw"><table class="pt"><thead><tr><th>الفئة</th><th>الأفضل</th><th>ليه</th></tr></thead><tbody>${vd.rows.map(r => `<tr><td>${esc(r.label)}</td><td><b>${esc(r.winner === 'a' ? a.name_ar : r.winner === 'b' ? b.name_ar : 'متقارب')}</b></td><td>${esc(r.text)}</td></tr>`).join('')}</tbody></table></div><h2>الخلاصة</h2><p>${esc(vd.bottom)}</p>` : ''}
 ${v.length ? `<h2>أبرز الفروق</h2><ul>${v.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 <p class="pn">المصادر: <a href="${esc(a.specs_source)}" rel="nofollow noopener" target="_blank">${esc(a.specs_source_name)}</a> · <a href="${esc(b.specs_source)}" rel="nofollow noopener" target="_blank">${esc(b.specs_source_name)}</a></p>`;
@@ -503,12 +524,7 @@ ${tool}
 // maker's page - nothing is estimated and nothing recommends a purchase. A model with no Egyptian price row does not
 // appear at all.
 function answerPages(prices) {
-  const netOf = (m) => {
-    const t = [m.name_en, m.name_ar, (m.keywords || []).join(' '), (m.specs || {}).chip].filter(Boolean).join(' ');
-    if (/\b5G\b/i.test(t)) return '5G';
-    if (/\b4G\b/i.test(t)) return '4G';
-    return '';
-  };
+  const netOf = (m) => netVerified(m) || nameNet(m);
   const priced = models.map(m => ({ m, eg: egPrice(m, prices) })).filter(x => x.eg && egAvg(x.eg));
   const asOf = prices.as_of ? ARD(prices.as_of) : 'آخر تحديث';
   const money = n => AR(fmt(n)) + ' جنيه';

@@ -2569,9 +2569,20 @@ async function handleFbStats(env, url, req) {
       if (v !== undefined && v !== null) p.reach = +v;
     }));
   }
+  // 21 Dec 2026 (Facebook agent via main): the page's own profile fields, so the team can see whether an
+  // x.com link is declared on the page at all without asking the owner. Read-only, and no existing field
+  // changes shape.
+  const profile = await (await fetch(`${igG}${P}?fields=website,link,about,emails&access_token=${T}`)).json().catch(() => ({}));
   const out = {
     ok: true,
     days,
+    page: {
+      website: profile.website || null,
+      link: profile.link || null,
+      about: profile.about || null,
+      emails: Array.isArray(profile.emails) ? profile.emails : (profile.emails ? [profile.emails] : []),
+      error: profile.error ? String(profile.error.message || "").slice(0, 160) : null,
+    },
     followers: page.followers_count ?? page.fan_count ?? null,
     followers_delta: sum(ins, "page_follows"),
     reach: sum(ins, "page_impressions_unique"),

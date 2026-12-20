@@ -445,19 +445,28 @@ async function handleFbPost(env, req) {
   }
   // keep the message short and link-free (Facebook limits reach of posts with extra external links)
   const message = captionLines({ action: captionAction((link.split("/news/")[1] || "").replace(/\/$/, "")), title: sTitle, reason: captionReason({ saves, category: metaOf(html, "td:category"), egypt: /مصر/.test(String(desc || "")) }) });
-  // Owner decision 12 Dec 2026: the link goes in the FIRST COMMENT of every post, never in the body.
-  // A link-free post keeps its reach and the comment still carries the tracked URL.
+  // 21 Dec 2026 (owner via main): three-day test on link posts. 65 posts, zero reader replies, and the link
+  // buried in the first comment - so half the posts from today carry the link in the body and half keep the
+  // comment, alternating across the day. The variant is written on every log row so the result can be split
+  // by visitors (StatCounter) and by comments_from_others. The 12 Dec "link in the first comment" rule is
+  // suspended for the test and comes back if the body link loses.
+  const abKey = "fbab:" + dayKey.slice(6);
+  const abN = Number((await env.SUBS.get(abKey)) || 0);
+  const variant = abN % 2 === 0 ? "link_in_body" : "link_in_comment";
+  const bodyMessage = variant === "link_in_body" ? [message, tracked].filter(Boolean).join("\n\n") : message;
   const r = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ message, access_token: env.FB_PAGE_TOKEN }),
+    body: JSON.stringify({ message: bodyMessage, access_token: env.FB_PAGE_TOKEN }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.id) return json({ ok: false, error: "graph error", detail: j.error?.message || r.status }, 502);
-  const c = await postJson(`https://graph.facebook.com/v21.0/${j.id}/comments`, { message: "الخبر كامل: " + tracked, access_token: env.FB_PAGE_TOKEN }).catch((e) => ({ error: { message: e.message } }));
+  await env.SUBS.put(abKey, String(abN + 1), { expirationTtl: 60 * 60 * 24 * 30 });
+  let c = null;
+  if (variant === "link_in_comment") c = await postJson(`https://graph.facebook.com/v21.0/${j.id}/comments`, { message: "الخبر كامل: " + tracked, access_token: env.FB_PAGE_TOKEN }).catch((e) => ({ error: { message: e.message } }));
   await done(j.id);
-  await logT({ type: "link-comment", post_id: j.id, comment_id: c.id || null, comment_error: c.error?.message || null, url: tracked, caption: message.slice(0, 200) });
-  return json({ ok: true, post_id: j.id, type: "link-comment", comment_id: c.id || null, comment_error: c.error?.message || null });
+  await logT({ type: variant === "link_in_body" ? "link-body" : "link-comment", post_id: j.id, comment_id: (c && c.id) || null, comment_error: (c && c.error && c.error.message) || null, url: tracked, variant, caption: bodyMessage.slice(0, 200) });
+  return json({ ok: true, post_id: j.id, type: variant === "link_in_body" ? "link-body" : "link-comment", variant, comment_id: (c && c.id) || null, comment_error: (c && c.error && c.error.message) || null });
 }
 
 // ---- Web push, self-hosted (owner 12 Dec 2026) -------------------------------------------------------

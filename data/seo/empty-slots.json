@@ -1,5 +1,29 @@
 [
   {
+    "at": "2026-12-20T21:48:07.848Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 2,
+    "tried": 0,
+    "rejected": [
+      {
+        "title": "جوجل تتيح Gemini Helium مجانًا في التطبيق لكن بشرط!",
+        "source": "عرب هاردوير",
+        "reason": "same source story as art-1797669043571-w6pubn"
+      },
+      {
+        "title": "Google introduces Gemini Helium, a faster and cheaper model for heavy workloads",
+        "source": "GSMArena",
+        "reason": "same source story as art-1797669043571-w6pubn"
+      }
+    ],
+    "errors": [
+      "feed techxar: fetch failed",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "candidate rejected: same source story as art-1797669043571-w6pubn"
+    ]
+  },
+  {
     "at": "2026-12-20T18:51:55.251Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

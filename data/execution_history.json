@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-20T21:48:07.848Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed techxar: fetch failed",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "candidate rejected: same source story as art-1797669043571-w6pubn"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T21:19:38.085Z",
     "status": "published",
     "title": "ميتا تبدأ استخدام محادثات Muse AI لتحسين استهداف إعلانات فيسبوك وإنستجرام",
@@ -519,18 +530,6 @@
       "thin after dropping unverified numbers (549w)",
       "thin after dropping unverified numbers (460w)",
       "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-19T12:29:23.413Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "layer rejected: missing",
-      "layer retry gemini:gemini-3.6-flash: fetch failed",
-      "no editorial layer for Google Trends - not publishing without one",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": ""
   }

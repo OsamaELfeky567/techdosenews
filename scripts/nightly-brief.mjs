@@ -374,7 +374,12 @@ const list = path.join(work, 'vlist.txt');
 fs.writeFileSync(list, stills.map(([p, t]) => `file '${p}'\nduration ${t.toFixed(3)}`).join('\n') + `\nfile '${stills[stills.length - 1][0]}'\n`);
 const silent = path.join(work, 'silent.mp4');
 const totalDur = stills.reduce((a, [, t]) => a + t, 0);
-ff(['-f', 'concat', '-safe', '0', '-i', list, '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-t', totalDur.toFixed(3), silent]);
+// 20 Dec 2026 (owner via main): the end card carried the subscribe line but only for 0.3 s of a 41.3 s
+// reel. The cause was this -t: the concat timeline drifts a fraction of a second per still, so cutting the
+// output at the SUM of the declared durations landed the cut inside the outro and left a sliver of it.
+// Without -t the concat plays every segment for its declared length and the outro keeps its full 3 s.
+ff(['-f', 'concat', '-safe', '0', '-i', list, '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', silent]);
+if (probe(silent) > 50) console.error('WARNING: video is ' + probe(silent).toFixed(1) + ' s, over the 50 s ceiling');
 // news-to-news boundaries: the start of every story card after the first
 const whooshTimes = [];
 if (fs.existsSync(WHOOSH)) { let t = STING_D; for (let i = 0; i < scenes.length; i++) { if (i > 0) whooshTimes.push(Math.max(0, t - WHOOSH_LEAD)); t += clips[i + 1][1]; } }

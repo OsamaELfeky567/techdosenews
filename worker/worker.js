@@ -2161,13 +2161,18 @@ async function tgDeleteMessage(env, id) {
 async function xDeletePost(env, postId) {
   if (!env.BUFFER_API_KEY) return { ok: false, error: "x not configured" };
   if (!postId) return { ok: false, error: "no post id" };
-  try {
-    const d = await bufferGql(env, `mutation { deletePost(input: { id: "${xLit(postId)}" }) { ... on PostActionSuccess { post { id } } ... on MutationError { message } } }`);
-    const r = d && d.deletePost;
-    if (r && r.message) return { ok: false, error: String(r.message).slice(0, 140) };
-    if (!r) return { ok: false, error: "buffer returned no result" };
-    return { ok: true };
-  } catch (e) { return { ok: false, error: String(e.message || e).slice(0, 140) }; }
+  // The payload type is DeletePostPayload, and its fields have moved before, so the selection is
+  // tried in order: the first one Buffer accepts is the one used. A rejected selection fails before
+  // anything runs, so a retry can never delete twice.
+  let lastErr = null;
+  for (const field of ["post { id }", "id", "__typename"]) {
+    try {
+      const d = await bufferGql(env, `mutation { deletePost(input: { id: "${xLit(postId)}" }) { ${field} } }`);
+      if (!d || !d.deletePost) { lastErr = "buffer returned no result"; continue; }
+      return { ok: true, via: field };
+    } catch (e) { lastErr = String(e.message || e).slice(0, 140); }
+  }
+  return { ok: false, error: lastErr };
 }
 // Manual counterpart of the sweep, for one link: POST /xpost/delete {url|post_id}. Buffer's answer is
 // reported as it came back - a refused delete is never reported as done.

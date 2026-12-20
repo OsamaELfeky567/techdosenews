@@ -3588,7 +3588,7 @@
    }
   },
   "2026-12-20": {
-   "runs": 3,
+   "runs": 4,
    "rejected": [
     {
      "at": "2026-12-20T04:01:38.420Z",
@@ -3612,7 +3612,7 @@
    "question_only": [],
    "statuses": {
     "no_article_passed": 2,
-    "published": 1
+    "published": 2
    },
    "runs_list": [
     {
@@ -3639,13 +3639,27 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-20T05:27:01.888Z",
+     "tried": 1,
+     "rejected": 0,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 0,
+      "rejected": 2
+     }
     }
    ],
    "opening_gate": {
     "passed": 1,
-    "rejected": 0,
-    "reasons": {},
-    "share_passed": 100
+    "rejected": 2,
+    "reasons": {
+     "the first two sentences run N words before the answer": 1,
+     "still weak after the reorder (the first two sentences run N words befo": 1
+    },
+    "share_passed": 33.3
    },
    "drafts": [
     {
@@ -3671,21 +3685,45 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 2090
+    },
+    {
+     "at": "2026-12-20T05:27:01.888Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 6386
+    },
+    {
+     "at": "2026-12-20T05:27:01.888Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4867
+    },
+    {
+     "at": "2026-12-20T05:27:01.888Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2137
+    },
+    {
+     "at": "2026-12-20T05:27:01.888Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1326
     }
    ],
    "quality_rejection": {
-    "tried": 1,
+    "tried": 2,
     "rejected": 3,
-    "share": 300
+    "share": 150
    },
    "last": {
-    "at": "2026-12-20T05:02:44.827Z",
+    "at": "2026-12-20T05:27:01.888Z",
     "status": "published",
-    "candidates": 10,
+    "candidates": 8,
     "tried": 1,
-    "rejected": 1
+    "rejected": 0
    }
   }
  },
- "updated": "2026-12-20T05:02:44.827Z"
+ "updated": "2026-12-20T05:27:01.888Z"
 }

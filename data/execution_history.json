@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-20T18:43:13.227Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T18:10:31.077Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -543,14 +550,5 @@
       "layer rejected: missing"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-19T09:15:09.846Z",
-    "status": "published",
-    "title": "سعر ومواصفات إنفينكس سمارت 20 4G في مصر",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

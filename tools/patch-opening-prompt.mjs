@@ -716,6 +716,54 @@ if (s.includes('cashback')) { /* already there */ }
 else if (s.includes(S33_OLD)) { s = s.replace(S33_OLD, S33_NEW); applied.push('news-generic words no longer count as a shared product name'); }
 else missing.push('same-story stoplist');
 
+// 34) the day's mix: at least two of the day's articles should not be about a phone (main, 20 Dec 2026)
+// All six of Sunday's articles were phones, against the Gulf pivot. The rule is a steer, not a gate: while the day
+// has fewer than two non-phone articles, the best non-phone candidates go first in the run (capped at three so a run
+// still gives the phone stream its turn), and a day with no worthy non-phone story stays short instead of carrying a
+// weak one. The mix is logged on every run and can be read back from index.json by category.
+const S34_C_OLD = "const QUESTION_SHARE_MIN = +(E.QUESTION_SHARE_MIN || 0.5);";
+const S34_C_NEW = S34_C_OLD + `
+// Owner via main, 20 Dec 2026: the day's six were all phones. At least two of a day's articles should be non-phone
+// (companies, AI, crypto, world news). A steer, not a gate: a day with no worthy non-phone story stays short.
+const MIX_NON_PHONE_MIN = +(E.MIX_NON_PHONE_MIN || 2);
+const PHONE_RX = /(^|[^a-z])(iphone|galaxy|redmi|poco|reno|pixel|infinix|tecno|realme|oneplus|huawei|nokia|motorola)([^a-z]|$)|آيفون|جالكسي|جالاكسي|شاومي|ريدمي|أوبو|اوبو|فيفو|إنفينكس|انفينكس|تكنو|ريلمي|هونر|هاتف|موبايل|سعر ومواصفات/i;`;
+const S34_M_OLD = "  const qShare = todayArts.length ? qToday / todayArts.length : 0;";
+const S34_M_NEW = S34_M_OLD + `
+  // mix of today's published articles: a phone article is one filed under 'phones', or an older entry whose title
+  // names a handset; everything else counts as non-phone
+  const isPhoneArt = (a) => a.category === 'phones' || (!a.category && PHONE_RX.test(a.title || ''));
+  const phoneToday = todayArts.filter(isPhoneArt).length;
+  const nonPhoneToday = todayArts.length - phoneToday;
+  const needMix = nonPhoneToday < MIX_NON_PHONE_MIN && todayArts.length < MAX_PER_DAY;`;
+const S34_Q_OLD = "    if (qc.length) { cands.push(...qc); log('question desk:', qc.length, 'candidates |', qc.map(c => c.title.slice(0, 45)).join(' || ')); }";
+const S34_Q_NEW = "    if (qc.length) { qc.forEach(c => { c.phoneish = true; }); cands.push(...qc); log('question desk:', qc.length, 'candidates |', qc.map(c => c.title.slice(0, 45)).join(' || ')); }";
+const S34_P_OLD = "score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) + GEO_BOOST + (bsh ? bsh.boost : 0) });";
+const S34_P_NEW = "phoneish: (s.category === 'mobile') || PHONE_RX.test(it.title), score: (s.trust_score || 50) - ageH * 1.5 + focusBoost(hay) + GEO_BOOST + (bsh ? bsh.boost : 0) });";
+const S34_F_OLD = `    log('quota order: longest sources first ->', head.slice(0, 5).map(c => (c.text || '').length + 'ch ' + c.title.slice(0, 35)).join(' | '));
+  }`;
+const S34_F_NEW = S34_F_OLD + `
+  // mix steer (main, 20 Dec 2026): while the day is short of two non-phone articles, the best non-phone candidates
+  // go first. Capped so one run never spends all its attempts there: the phone stream keeps its turn in the same run.
+  if (needMix) {
+    const nonPhone = uniq.filter(c => !c.phoneish);
+    const front = Math.min(3, (MIX_NON_PHONE_MIN - nonPhoneToday) * 2);
+    if (nonPhone.length) {
+      const pick = nonPhone.slice(0, front);
+      const rest = uniq.filter(c => !pick.includes(c));
+      uniq.length = 0; uniq.push(...pick, ...rest);
+      log('mix: ' + phoneToday + ' phone / ' + nonPhoneToday + ' non-phone today (target ' + MIX_NON_PHONE_MIN + ') -> ' + pick.length + ' non-phone first: ' + pick.map(c => c.title.slice(0, 40)).join(' | '));
+    } else log('mix: ' + phoneToday + ' phone / ' + nonPhoneToday + ' non-phone today (target ' + MIX_NON_PHONE_MIN + ') -> no non-phone candidate in this run');
+  } else log('mix today:', phoneToday, 'phone /', nonPhoneToday, 'non-phone of', todayArts.length, '(target', MIX_NON_PHONE_MIN + ')');`;
+if (s.includes('MIX_NON_PHONE_MIN')) { /* already there */ }
+else if (s.includes(S34_C_OLD) && s.includes(S34_M_OLD) && s.includes(S34_Q_OLD) && s.includes(S34_P_OLD) && s.includes(S34_F_OLD)) {
+  s = s.replace(S34_C_OLD, S34_C_NEW);
+  s = s.replace(S34_M_OLD, S34_M_NEW);
+  s = s.replace(S34_Q_OLD, S34_Q_NEW);
+  s = s.replace(S34_P_OLD, S34_P_NEW);
+  s = s.replace(S34_F_OLD, S34_F_NEW);
+  applied.push('at least two non-phone articles a day: non-phone candidates go first while the day is short');
+} else missing.push('non-phone mix steer');
+
 if (missing.length) { console.log('patch-opening-prompt: could not find: ' + missing.join(', ')); if (CHECK) process.exit(1); process.exit(2); }
 if (s === before) { console.log('patch-opening-prompt: already applied, nothing to do'); process.exit(0); }
 if (CHECK) { console.log('patch-opening-prompt: needs: ' + applied.join(', ')); process.exit(1); }

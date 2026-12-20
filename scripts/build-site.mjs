@@ -1137,7 +1137,7 @@ if (!SITEMAPS_ONLY) {
     let made = 0;
     for (const r of (Array.isArray(removed) ? removed : [])) {
       const p = String(r.path || (r.link ? String(r.link).replace(BASE, '') : '')).trim();
-      if (!p.startsWith('/') || p.split('/').filter(Boolean).length < 3) continue;
+      if (!p.startsWith('/') || p.split('/').filter(Boolean).length < 2) continue;
       const rel = p.replace(/^\//, '').replace(/\/?$/, '/') + 'index.html';
       const alt = r.alternate ? String(r.alternate) : '';
       const t = esc(r.title || 'خبر تم سحبه');

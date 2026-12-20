@@ -2321,6 +2321,20 @@ async function handleFbStats(env, url, req) {
     comments: p.comments && p.comments.summary ? p.comments.summary.total_count : null,
     shares: p.shares ? p.shares.count : null,
   }));
+  // Who commented, not just how many (owner via main, 20 Dec 2026): a post that shows only a count
+  // cannot tell the page's own comment from a real reader's, and the link-free test is unreadable
+  // without that. One extra edge read per post that has comments; the text is cut to 100 characters.
+  await Promise.all(posts.filter((p) => p.comments > 0).map(async (p) => {
+    const r = await (await fetch(`${igG}${p.post_id}/comments?fields=from{id,name},message,created_time&limit=25&access_token=${T}`)).json().catch(() => null);
+    if (!r || !Array.isArray(r.data)) { p.comments_detail = null; p.comments_error = String((r && r.error && r.error.message) || "no data").slice(0, 120); return; }
+    p.comments_detail = r.data.map((c) => ({
+      from_id: (c.from && c.from.id) || null,
+      from_name: (c.from && c.from.name) || null,
+      is_page: !!(c.from && String(c.from.id) === String(P)),
+      text: String(c.message || "").slice(0, 100),
+      at: c.created_time || null,
+    }));
+  }));
   // Reach per post: this app refuses post_impressions_unique ("#100 The value must be a valid insights
   // metric"), so probe a few names on the newest post and use whichever answers. A metric that answers
   // nothing leaves reach null - never 0, because a wrong zero is a number someone would act on.

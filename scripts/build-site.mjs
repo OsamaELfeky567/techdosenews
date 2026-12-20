@@ -787,6 +787,7 @@ ${adSlot('160x600', 'td-ad-d')}${adSlot('300x250', 'td-ad-d')}
 ${a.audio && a.audio.url ? AUDIO_JS : ''}
 ${FOOTER}
 <script src="/js/season.js" defer></script>
+<script>addEventListener('load',function(){try{fetch('https://td-bot.td-arabi.workers.dev/hit?p='+encodeURIComponent(location.pathname),{method:'POST',keepalive:true,mode:'no-cors'})}catch(e){}})</script>
 </body>
 </html>
 `;
@@ -847,6 +848,7 @@ ${HEADER}
 </article></div></main>
 ${FOOTER}
 <script src="/js/season.js" defer></script>
+<script>addEventListener('load',function(){try{fetch('https://td-bot.td-arabi.workers.dev/hit?p='+encodeURIComponent(location.pathname),{method:'POST',keepalive:true,mode:'no-cors'})}catch(e){}})</script>
 </body>
 </html>
 `;
@@ -892,6 +894,7 @@ ${HEADER}
 </article></div></main>
 ${FOOTER}
 <script src="/js/season.js" defer></script>
+<script>addEventListener('load',function(){try{fetch('https://td-bot.td-arabi.workers.dev/hit?p='+encodeURIComponent(location.pathname),{method:'POST',keepalive:true,mode:'no-cors'})}catch(e){}})</script>
 </body>
 </html>
 `;
@@ -945,6 +948,7 @@ ${AD_HUB_BOTTOM}
 </div></div></main>
 ${FOOTER}
 <script src="/js/season.js" defer></script>
+<script>addEventListener('load',function(){try{fetch('https://td-bot.td-arabi.workers.dev/hit?p='+encodeURIComponent(location.pathname),{method:'POST',keepalive:true,mode:'no-cors'})}catch(e){}})</script>
 </body>
 </html>
 `;
@@ -1057,6 +1061,7 @@ ${AD_HUB_BOTTOM}
 ${FOOTER}
 ${CAT_MORE_JS}
 <script src="/js/season.js" defer></script>
+<script>addEventListener('load',function(){try{fetch('https://td-bot.td-arabi.workers.dev/hit?p='+encodeURIComponent(location.pathname),{method:'POST',keepalive:true,mode:'no-cors'})}catch(e){}})</script>
 </body>
 </html>
 `;
@@ -1095,6 +1100,7 @@ ${HEADER}
 <main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>${esc(H1)}</h1>${catNav}${AD_HUB_TOP}<ul class="hub-list">${list}</ul>${AD_HUB_BOTTOM}${nav}</div></div></main>
 ${FOOTER}
 <script src="/js/season.js" defer></script>
+<script>addEventListener('load',function(){try{fetch('https://td-bot.td-arabi.workers.dev/hit?p='+encodeURIComponent(location.pathname),{method:'POST',keepalive:true,mode:'no-cors'})}catch(e){}})</script>
 </body>
 </html>
 `;
@@ -1156,7 +1162,8 @@ if (!SITEMAPS_ONLY) {
 ${head}
 <style>body{font-family:system-ui,Arial,sans-serif;background:#0f1115;color:#e8eaed;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}a{color:#7cc4ff}</style>
 </head>
-<body><div style="text-align:center;padding:24px;max-width:560px"><h1 style="font-size:20px">${t}</h1>${inner}</div></body>
+<body><div style="text-align:center;padding:24px;max-width:560px"><h1 style="font-size:20px">${t}</h1>${inner}</div><script>addEventListener('load',function(){try{fetch('https://td-bot.td-arabi.workers.dev/hit?p='+encodeURIComponent(location.pathname),{method:'POST',keepalive:true,mode:'no-cors'})}catch(e){}})</script>
+</body>
 </html>
 `);
       try { const dir = path.join(OUT, p.replace(/^\//, '').replace(/\/?$/, '/')); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, '.redirect'), alt || 'removed'); } catch (e) { console.log('removed-article marker failed: ' + String(e.message).slice(0, 120)); }
@@ -1207,6 +1214,7 @@ ${HEADER}
 <main class="sb-article-main"><div class="sb-container" style="display:block"><div class="sb-article" style="max-width:900px;margin:0 auto"><h1>أدلة</h1><p>أدلة عربية محدّثة باستمرار تجمع كل ما نشرناه عن موضوع واحد في صفحة واحدة: الأخبار والشرح خطوة بخطوة في نفس المكان، وكل دليل بيتحدّث تلقائيًا كل ما ننشر جديدًا عن الموضوع.</p><ul class="hub-list">${items}</ul></div></div></main>
 ${FOOTER}
 <script src="/js/season.js" defer></script>
+<script>addEventListener('load',function(){try{fetch('https://td-bot.td-arabi.workers.dev/hit?p='+encodeURIComponent(location.pathname),{method:'POST',keepalive:true,mode:'no-cors'})}catch(e){}})</script>
 </body>
 </html>
 `);

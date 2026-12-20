@@ -13,6 +13,7 @@ import { mkdtempSync, existsSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opts });
 const say = (m) => console.error(m);
 const REPO = process.env.GITHUB_REPOSITORY || "OsamaELfeky567/techdosenews";
@@ -63,12 +64,32 @@ if (!dirty) { say("nothing to commit"); console.log(JSON.stringify({ ok: true, a
 const files = dirty.split("\n").length;
 run("git", ["add", "-A"]);
 run("git", ["-c", "user.name=td-bot", "-c", "user.email=td-bot@td-arabi.com", "commit", "-q", "-m", `batch: ${files} files from ${applied.length} producer run(s) [bot]`]);
-const head = run("git", ["rev-parse", "--short", "HEAD"]).trim();
-try {
-  run("git", ["push", "origin", "HEAD:main"], { stdio: ["ignore", "inherit", "inherit"] });
-} catch (e) {
-  say("push failed: " + String(e.message || e).slice(0, 200));
-  console.log(JSON.stringify({ ok: false, applied: applied.length, failed: failed.length, error: "push failed" }));
+let head = run("git", ["rev-parse", "--short", "HEAD"]).trim();
+// Other workflows still push directly while they are being switched over, so main can move between our
+// checkout and our push. Retry the push after syncing - never force, never drop our commit.
+let pushed = false, lastErr = "";
+for (let i = 1; i <= 4 && !pushed; i++) {
+  try {
+    run("git", ["push", "origin", "HEAD:main"], { stdio: ["ignore", "pipe", "pipe"] });
+    pushed = true;
+    break;
+  } catch (e) {
+    lastErr = String(e.message || e).slice(0, 200);
+    say("push attempt " + i + " failed: " + lastErr);
+    try {
+      run("git", ["fetch", "-q", "origin", "main"]);
+      run("git", ["-c", "user.name=td-bot", "-c", "user.email=td-bot@td-arabi.com", "rebase", "-q", "origin/main"]);
+    } catch (e2) {
+      say("rebase failed: " + String(e2.message || e2).slice(0, 160));
+      run("git", ["rebase", "--abort"], { stdio: ["ignore", "ignore", "ignore"] });
+    }
+    head = run("git", ["rev-parse", "--short", "HEAD"]).trim();
+    await sleep(i * 5000);
+  }
+}
+if (!pushed) {
+  say("push failed after 4 attempts: " + lastErr);
+  console.log(JSON.stringify({ ok: false, applied: applied.length, failed: failed.length, error: "push failed", detail: lastErr }));
   process.exit(1);
 }
 console.log(JSON.stringify({ ok: true, applied: applied.length, failed: failed.length, committed: true, head, files }));

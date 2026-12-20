@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-20T11:47:52.744Z",
+    "status": "skipped_daily_cap",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T11:32:23.898Z",
     "status": "skipped_daily_cap",
     "title": "",
@@ -610,19 +617,6 @@
       "proofread gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
       "proofread gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
       "layer rejected: missing"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-18T13:57:14.666Z",
-    "status": "ai_failed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "layer rejected: missing",
-      "layer retry gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
-      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
-      "no editorial layer for GameSpot - not publishing without one"
     ],
     "provider": ""
   }

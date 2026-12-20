@@ -1,60 +1,46 @@
 {
- "date": "2026-12-19",
- "checked_at": "2026-12-19T05:02:27.269Z",
+ "date": "2026-12-20",
+ "checked_at": "2026-12-20T05:02:31.059Z",
  "cairo_time": "07:02",
- "overall": "broken",
- "summary": "10/12 platforms published on time, 1 down, 1 not measurable",
+ "overall": "ok",
+ "summary": "11/12 platforms published on time, 1 not measurable",
  "repaired": [],
- "alerts": [
-  "site: no article published in the last 12h (newest is 17.2h old)"
- ],
+ "alerts": [],
  "candidates": {
-  "day": "2026-12-18",
-  "runs": 18,
+  "day": "2026-12-20",
+  "runs": 2,
   "question_only": {
-   "kept": 6,
-   "dropped": 543
+   "kept": 0,
+   "dropped": 0
   },
   "top_rejections": [
-   "thin, expansion budget spent x264",
-   "thin before expansion x36",
-   "no editorial layer x17",
-   "thin after unverified numbers dropped x17",
-   "no named entity x14"
+   "same event within Nh: ومواصفات x2"
   ],
-  "ai_failures": [
-   "groq:openai/gpt-oss-120b :: other (groq HTTP 401 {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_re) x30",
-   "gemini:gemini-3.1-flash-lite :: 429 x17",
-   "gemini:gemini-3.5-flash-lite :: 503 x17",
-   "gemini:gemini-3.6-flash :: 429 x14"
-  ],
+  "ai_failures": [],
   "statuses": {
-   "no_article_passed": 4,
-   "published": 3,
-   "ai_failed": 10,
-   "deferred_quota": 1
+   "no_article_passed": 2
   }
  },
  "platforms": {
   "site": {
    "key": "site",
-   "ok": false,
-   "newest": "2026-12-18T11:47:48.257Z",
-   "age_hours": 17.2,
+   "ok": true,
+   "newest": "2026-12-19T19:53:25.142Z",
+   "age_hours": 9.2,
    "today": 0,
-   "yesterday": 4,
-   "last_24h": 4,
+   "yesterday": 6,
+   "last_24h": 6,
    "target_per_day": "3-4",
    "total": 200,
-   "newest_url": "https://td-arabi.com/news/microsoft-warns-windows-11-update-bug-wzl1hu/",
-   "reason": "no article published in the last 12h (newest is 17.2h old)",
-   "repair": "generate.yml is dispatched by the td-bot worker every 40 minutes; nothing to do here"
+   "newest_url": "https://td-arabi.com/news/xiaomi-begins-hyperos-4-1-beta-tests-jpgrjk/",
+   "reason": null,
+   "repair": null
   },
   "telegram": {
    "key": "telegram",
    "ok": true,
-   "newest": "2026-12-18T20:56:52+00:00",
-   "age_hours": 8.1,
+   "newest": "2026-12-19T19:55:56+00:00",
+   "age_hours": 9.1,
    "posts_on_page": 20,
    "repair": null,
    "reason": null
@@ -62,8 +48,8 @@
   "facebook": {
    "key": "facebook",
    "ok": true,
-   "last_24h": 7,
-   "last_7d": 55,
+   "last_24h": 12,
+   "last_7d": 58,
    "followers": 91,
    "repair": null,
    "reason": null
@@ -71,9 +57,9 @@
   "instagram": {
    "key": "instagram",
    "ok": true,
-   "last_carousel": "2026-12-18",
+   "last_carousel": "2026-12-19",
    "last_status": "published",
-   "permalink": "https://www.instagram.com/p/DhGbYYtD_X6/",
+   "permalink": "https://www.instagram.com/p/DhJAHx2DUAe/",
    "followers": 36,
    "repair": null,
    "reason": null
@@ -82,19 +68,19 @@
    "key": "x",
    "ok": true,
    "measured": true,
-   "last_at": "2026-12-18T11:50:09.677Z",
-   "last_url": "https://td-arabi.com/news/microsoft-warns-windows-11-update-bug-wzl1hu/",
-   "age_hours": 17.2,
-   "posts_recorded": 2,
+   "last_at": "2026-12-19T19:56:00.613Z",
+   "last_url": "https://td-arabi.com/news/xiaomi-begins-hyperos-4-1-beta-tests-jpgrjk/",
+   "age_hours": 9.1,
+   "posts_recorded": 8,
    "reason": null,
    "repair": null
   },
   "youtube_td": {
    "key": "youtube_td",
    "ok": true,
-   "last_date": "2026-12-18",
+   "last_date": "2026-12-19",
    "age_hours": 9.5,
-   "count": 17,
+   "count": 18,
    "reason": null,
    "repair": null
   },
@@ -111,13 +97,13 @@
    "key": "stickman",
    "ok": true,
    "measured": true,
-   "newest_title": "السيرة في الصحيحين | الحلقة الحادية عشرة: دعا ربه يوم بدر، ونادى القتلى في القليب",
-   "newest_published": "2026-12-18T17:00:33Z",
+   "newest_title": "السيرة في الصحيحين | الحلقة الثانية عشرة: حط رماة على الجبل، وقالهم لا تبرحوا",
+   "newest_published": "2026-12-19T17:00:35Z",
    "age_hours": 12,
    "recent": [
-    "2026-12-18T17:00:33Z",
-    "2026-12-18T08:00:29Z",
-    "2026-12-17T17:00:13Z"
+    "2026-12-19T17:00:35Z",
+    "2026-12-19T08:00:36Z",
+    "2026-12-18T17:00:33Z"
    ],
    "reason": null,
    "repair": null,
@@ -126,11 +112,11 @@
   "volume": {
    "key": "volume",
    "ok": true,
-   "last_24h": 4,
+   "last_24h": 6,
    "target": "3-4",
    "runs_24h": {
-    "total": 43,
-    "failed": 7
+    "total": 54,
+    "failed": 8
    },
    "reason": null,
    "repair": null
@@ -139,7 +125,7 @@
    "key": "page_read",
    "ok": true,
    "status": 200,
-   "url": "https://td-arabi.com/news/microsoft-warns-windows-11-update-bug-wzl1hu/",
+   "url": "https://td-arabi.com/news/xiaomi-begins-hyperos-4-1-beta-tests-jpgrjk/",
    "reason": null,
    "repair": null
   },
@@ -149,14 +135,14 @@
    "measured": true,
    "calls": 0,
    "budget": 600,
-   "deferred_runs": 2,
-   "reason": "0/600 AI calls used today, 2 run(s) deferred for quota",
+   "deferred_runs": 0,
+   "reason": "0/600 AI calls used today, 0 run(s) deferred for quota",
    "repair": null
   },
   "worker": {
    "key": "worker",
    "ok": true,
-   "stats_age_hours": 0.3,
+   "stats_age_hours": 0.1,
    "reason": null,
    "repair": null
   }

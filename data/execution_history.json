@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-20T06:29:16.257Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed techxar: HTTP 403",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (625w)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-20T05:47:49.306Z",
     "status": "published",
     "title": "تفاصيل سعر سامسونج جالاكسي S26 ألترا الجديد وتطبيق جالكسي زي فولد 8",
@@ -644,19 +657,6 @@
       "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
       "structure: 1 empty <li>",
       "candidate rejected: no named entity"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-18T07:21:14.418Z",
-    "status": "ai_failed",
-    "title": "",
-    "errors": [
-      "feed coindesk: HTTP 429",
-      "feed techxar: fetch failed",
-      "thin after dropping unverified numbers (567w)",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing detail",
-      "thin after dropping unverified numbers (480w)"
     ],
     "provider": ""
   }

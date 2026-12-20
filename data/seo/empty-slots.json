@@ -1,5 +1,54 @@
 [
   {
+    "at": "2026-12-20T06:29:16.257Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 6,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "Google introduces Gemini Helium, a faster and cheaper model for heavy workloads",
+        "source": "GSMArena",
+        "reason": "same source story as art-1797669043571-w6pubn"
+      },
+      {
+        "title": "Google introduces Gemini Helium, the faster and more efficient model replacing Hydrogen",
+        "source": "Android Authority",
+        "reason": "same source story as art-1797669043571-w6pubn"
+      },
+      {
+        "title": "iPhone Air 2, 18 and 18e dummy units detail their design changes",
+        "source": "GSMArena",
+        "reason": "thin after unverified numbers dropped (625w)"
+      },
+      {
+        "title": "Deal: you can get the Galaxy S26 with a £310 discount and £150 cashback",
+        "source": "GSMArena",
+        "reason": "same source story as art-1797745779354-ep6hvu"
+      },
+      {
+        "title": "Samsung skipped Flex Mode on the Galaxy Z Fold 8, but this unofficial app brings it back",
+        "source": "Android Authority",
+        "reason": "entity daily cap: samsung already has 4 today"
+      },
+      {
+        "title": "Nomad is back on Android, and its Galaxy S26 Ultra leather cases were worth the wait",
+        "source": "9to5Google",
+        "reason": "same source story as art-1797745779354-ep6hvu"
+      }
+    ],
+    "errors": [
+      "feed techxar: HTTP 403",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "thin after dropping unverified numbers (625w)",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu",
+      "candidate rejected: entity daily cap: samsung already has 4 today",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu"
+    ]
+  },
+  {
     "at": "2026-12-20T05:01:15.926Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

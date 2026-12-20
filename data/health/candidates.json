@@ -3588,7 +3588,7 @@
    }
   },
   "2026-12-20": {
-   "runs": 5,
+   "runs": 6,
    "rejected": [
     {
      "at": "2026-12-20T04:01:38.420Z",
@@ -3609,18 +3609,45 @@
     {
      "at": "2026-12-20T05:49:39.697Z",
      "reason": "same source story as art-1797669043571-w6pubn"
+    },
+    {
+     "at": "2026-12-20T06:29:43.531Z",
+     "reason": "same source story as art-1797669043571-w6pubn"
+    },
+    {
+     "at": "2026-12-20T06:29:43.531Z",
+     "reason": "same source story as art-1797669043571-w6pubn"
+    },
+    {
+     "at": "2026-12-20T06:29:43.531Z",
+     "reason": "thin after unverified numbers dropped (625w)"
+    },
+    {
+     "at": "2026-12-20T06:29:43.531Z",
+     "reason": "same source story as art-1797745779354-ep6hvu"
+    },
+    {
+     "at": "2026-12-20T06:29:43.531Z",
+     "reason": "entity daily cap: samsung already has 4 today"
+    },
+    {
+     "at": "2026-12-20T06:29:43.531Z",
+     "reason": "same source story as art-1797745779354-ep6hvu"
     }
    ],
    "counts": {
     "same event within Nh: ومواصفات": 3,
-    "same source story as art-N-wNpubn": 2
+    "same source story as art-N-wNpubn": 4,
+    "thin after unverified numbers dropped": 1,
+    "same source story as art-N-epNhvu": 2,
+    "entity daily cap: samsung already has N today": 1
    },
    "ai_failures": {
     "gemini:gemini-3.5-flash-lite :: 503": 1
    },
    "question_only": [],
    "statuses": {
-    "no_article_passed": 2,
+    "no_article_passed": 3,
     "published": 3
    },
    "runs_list": [
@@ -3670,16 +3697,27 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-20T06:29:43.531Z",
+     "tried": 1,
+     "rejected": 6,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 2,
+    "passed": 3,
     "rejected": 2,
     "reasons": {
      "the first two sentences run N words before the answer": 1,
      "still weak after the reorder (the first two sentences run N words befo": 1
     },
-    "share_passed": 50
+    "share_passed": 60
    },
    "drafts": [
     {
@@ -3765,21 +3803,39 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 2222
+    },
+    {
+     "at": "2026-12-20T06:29:43.531Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 6245
+    },
+    {
+     "at": "2026-12-20T06:29:43.531Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4757
+    },
+    {
+     "at": "2026-12-20T06:29:43.531Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1595
     }
    ],
    "quality_rejection": {
-    "tried": 3,
-    "rejected": 5,
-    "share": 166.7
+    "tried": 4,
+    "rejected": 11,
+    "share": 275
    },
    "last": {
-    "at": "2026-12-20T05:49:39.697Z",
-    "status": "published",
-    "candidates": 7,
+    "at": "2026-12-20T06:29:43.531Z",
+    "status": "no_article_passed",
+    "candidates": 6,
     "tried": 1,
-    "rejected": 2
+    "rejected": 6
    }
   }
  },
- "updated": "2026-12-20T05:49:39.697Z"
+ "updated": "2026-12-20T06:29:43.531Z"
 }

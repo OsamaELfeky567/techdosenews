@@ -253,6 +253,54 @@
    "source": "https://www.vivo.com/ph/products/param/y31d",
    "evidence": "Network: 2G GSM, 3G WCDMA, 4G FDD-LTE, 4G TD-LTE (no 5G band); processor listed as Snapdragon 6s Gen 2 4G Mobile Platform",
    "checked": "2026-12-20"
+  },
+  "honor-600-5g": {
+   "net": "5G",
+   "source": "https://www.honor.com/global/phones/honor-600/spec/",
+   "evidence": "Cellular Network - Network Standard: 5G NR / 4G LTE-FDD/LTE-TDD / 3G WCDMA / 2G GSM",
+   "checked": "2026-12-20"
+  },
+  "honor-x7e": {
+   "net": "4G",
+   "source": "https://www.honor.com/global/phones/honor-x7e/spec/",
+   "evidence": "Cellular Network - Network Standard: LAB-LX1 4G (LTE FDD) / 3G (WCDMA) / 2G (GSM); no 5G NR entry",
+   "checked": "2026-12-20"
+  },
+  "infinix-smart-20": {
+   "net": "4G",
+   "source": "https://eg.infinixmobility.com/specs/smart-20",
+   "evidence": "NETWORK TECHNOLOGY 4G/3G/2G; 4G bands B1/2/3/4/5/7/8/20/28A/28B/38/41/40 (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "infinix-smart-10": {
+   "net": "4G",
+   "source": "https://eg.infinixmobility.com/specs/smart-10",
+   "evidence": "NETWORK TECHNOLOGY GSM/GPRS/WCDMA/HSPA+/LTE/DL EDGE; 4G bands up to B41 (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "infinix-hot-70": {
+   "net": "4G",
+   "source": "https://eg.infinixmobility.com/specs/hot-70",
+   "evidence": "NETWORK TECHNOLOGY 4G/3G/2G (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "infinix-hot-60i": {
+   "net": "4G",
+   "source": "https://eg.infinixmobility.com/specs/hot-60i",
+   "evidence": "NETWORK TECHNOLOGY GSM/GPRS/WCDMA/HSPA+/LTE/DL EDGE; 4G bands B1/2/3/4/5/7/8/20/28A/28B/38/41/40 (no 5G band)",
+   "checked": "2026-12-20"
+  },
+  "galaxy-s26": {
+   "net": "5G",
+   "source": "https://www.samsung.com/eg/smartphones/galaxy-s26/specs/",
+   "evidence": "دعم الشبكة: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD",
+   "checked": "2026-12-20"
+  },
+  "galaxy-s26-ultra": {
+   "net": "5G",
+   "source": "https://www.samsung.com/eg/smartphones/galaxy-s26-ultra/specs/",
+   "evidence": "دعم الشبكة: 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD",
+   "checked": "2026-12-20"
   }
  }
 }

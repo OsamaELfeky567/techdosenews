@@ -1236,6 +1236,36 @@ ${FOOTER}
       } catch (e) {}
     }
   }
+  // 44) our own page-view counter on every page, hand-written ones included (main, 21 Dec 2026). Generated pages
+  // already carry it; this sweep covers index.html, free-tools, the legal pages and anything another script writes.
+  {
+    const COUNTER = `<script>addEventListener('load',function(){try{fetch('https://td-bot.td-arabi.workers.dev/hit?p='+encodeURIComponent(location.pathname),{method:'POST',keepalive:true,mode:'no-cors'})}catch(e){}})</script>`;
+    const skip = new Set(['node_modules', '.git', '.github', 'data', 'scripts', 'assets', 'js', 'css', '.gitignore']);
+    const files = [];
+    const walk = (d, depth) => {
+      if (depth > 5) return;
+      let ents = [];
+      try { ents = fs.readdirSync(d, { withFileTypes: true }); } catch (e) { return; }
+      for (const e of ents) {
+        if (skip.has(e.name) || e.name.startsWith('.')) continue;
+        const f = d === '.' ? e.name : d + '/' + e.name;
+        if (e.isDirectory()) walk(f, depth + 1);
+        else if (e.name.endsWith('.html')) files.push(f);
+      }
+    };
+    walk(OUT, 0);
+    let fixed = 0;
+    for (const f of files) {
+      try {
+        const before = fs.readFileSync(f, 'utf8');
+        if (before.indexOf('td-arabi.workers.dev/hit') >= 0) continue;
+        if (before.indexOf('</body>') < 0) continue;
+        fs.writeFileSync(f, before.replace('</body>', COUNTER + '\n</body>'), 'utf8');
+        fixed++;
+      } catch (e) {}
+    }
+    console.log('page-view counter: added to ' + fixed + ' page(s), already on ' + (files.length - fixed) + ' of ' + files.length + ' html file(s)');
+  }
   console.log(`pages: ${n} article pages written, ${pages} hub pages, ${hubCats().length} category hubs`);
   if (OUT === '.') { try { fs.writeFileSync('data/articles/clean-report.json', JSON.stringify({ at: new Date().toISOString(), stats: cleanStats, chrome: binAvailable('google-chrome'), convert: binAvailable('convert'), magick: binAvailable('magick'), curl: binAvailable('curl') }, null, 1)); } catch (e) {} }
 }

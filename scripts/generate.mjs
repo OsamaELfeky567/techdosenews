@@ -913,7 +913,7 @@ function gate(a, c, index) {
   if (hasMarkdownLeak(a.body)) problems.push('markdown/scrape leak in body');
   const bt = bodyToks(a.body);
   for (const x of index.slice(0, 120)) {
-    if (x.link && x.link === c.link) { problems.push('same source link as ' + x.id); break; }
+    if (x.link && x.link === c.link && !evApart(x.title, c.title)) { problems.push('same source link as ' + x.id); break; }
     // Question-desk titles share one template («سعر ومواصفات X في مصر»), so the raw comparison called two
     // different phones duplicates and blocked every second question article (17 Dec 2026). The template words
     // are removed before the comparison, so the model name is what decides.

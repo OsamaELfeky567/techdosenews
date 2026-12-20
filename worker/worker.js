@@ -371,6 +371,11 @@ async function handleFbPost(env, req) {
   const force = String(body.force || "") === "1";
   // A/B test from 29 Nov (approved by the owner): 3 article posts a day, one of them a photo post with the link in the first comment, two plain link posts. 7 days. Raised to 5 article posts a day on 16 Dec 2026 (owner decision: the test ran 17 days without review and 3 posts left half the articles with no reach); the 2.5h gap and the 6-post daily cap stay.
   const tKey = "fbt:" + dayKey.slice(6), tCount = +(await env.SUBS.get(tKey) || 0);
+  // The miss line was written through logT before logT was declared: the const sat below this branch,
+  // so every paced skip threw a ReferenceError into an empty catch and no missed row was ever recorded
+  // (found in the publish logs of 20 Dec 2026, where the worker answered "daily cap" twice and /fbtest
+  // showed nothing). Declared here, above the branch that writes it.
+  const logT = async (entry) => { const k = "fbtest-log"; const a = JSON.parse((await env.SUBS.get(k)) || "[]"); a.push({ ...entry, day: dayKey.slice(6), at: new Date().toISOString() }); await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 }); };
   if (!force && (dayCount >= 6 || tCount >= 5 || Date.now() - lastAt < FB_GAP_MS)) {
     const miss = { type: "missed", reason: dayCount >= 6 || tCount >= 5 ? "daily cap" : "gap", gap_min: Math.round((Date.now() - lastAt) / 60e3), day_count: dayCount, test_count: tCount, url: tracked, at: new Date().toISOString() };
     try { await logT(miss); } catch (e) {}
@@ -388,7 +393,6 @@ async function handleFbPost(env, req) {
   const photoSlot = [0, 1, 2, 0, 1, 2, 0][dIdx % 7];
   const WM = /gsmarena|wccftech|sammobile|phonearena|gettyimages|shutterstock|alamy|youtube|ytimg|twitter|twimg|fbcdn|instagram/i; // hosts whose images usually carry another site/app logo or watermark
   const wantPhoto = tCount === photoSlot && !!img && /og-v3\.jpg$/.test(img); // only our own branded card is posted as a photo
-  const logT = async (entry) => { const k = "fbtest-log"; const a = JSON.parse((await env.SUBS.get(k)) || "[]"); a.push({ ...entry, day: dayKey.slice(6), at: new Date().toISOString() }); await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 }); };
   const done = async (id) => { await env.SUBS.put(key, id, { expirationTtl: 60 * 60 * 24 * 90 }); await env.SUBS.put(dayKey, String(dayCount + 1), { expirationTtl: 172800 }); await env.SUBS.put(tKey, String(tCount + 1), { expirationTtl: 172800 }); await env.SUBS.put("fblast", String(Date.now()), { expirationTtl: 172800 }); };
   if (wantPhoto) {
     // Owner via main, 18 Dec 2026: no og:description in the caption - it is the same template on every

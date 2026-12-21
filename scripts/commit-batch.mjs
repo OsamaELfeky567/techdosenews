@@ -22,8 +22,8 @@ const REPO = process.env.GITHUB_REPOSITORY || "OsamaELfeky567/techdosenews";
 const LOOKBACK_MIN = +(process.env.LOOKBACK_MIN || 90);
 const MAX_ARTIFACTS = +(process.env.MAX_ARTIFACTS || 25);
 const MAX_AGE_MIN = +(process.env.MAX_AGE_MIN || 15);
-// Owner via main, 21 Dec 2026: a producer writes content, never the pipeline. Those sections are cut out of
-// the patch before it is applied (stripPipelineFiles) - the article inside still lands.
+// Owner via main, 21 Dec 2026: a producer writes content, never the pipeline. A patch that carries a script,
+// the worker or a workflow is refused whole - that is how the batch scripts were reverted twice tonight.
 const FORBIDDEN = /^(scripts|worker|workers|\.github)\//;
 
 // Report every batch to the worker so an empty batch is an alarm, not a silent success. Never fails the
@@ -45,13 +45,6 @@ function dropArtifacts(ids) {
     try { run("gh", ["api", "-X", "DELETE", `/repos/${REPO}/actions/artifacts/${id}`], { stdio: ["ignore", "ignore", "ignore"] }); }
     catch (e) { say("could not delete artifact " + id + ": " + String(e.message || e).slice(0, 100)); }
   }
-}
-
-// Owner via main, 21 Dec 2026: a producer patch that carries scripts/, worker/ or .github/ is not thrown
-// away - those sections are cut out and the content is applied. The article must not be lost because the
-// operator happened to be editing the worker.
-function stripPipelineFiles(txt) {
-  return txt.split(/^(?=diff --git )/m).filter((sec) => !/^diff --git a\/(scripts|worker|workers|\.github)\//.test(sec)).join("");
 }
 
 // A conflicted data json is usually a list (articles index, archive, list) where main and the patch each
@@ -157,21 +150,13 @@ for (const a of arts) {
     dropArtifacts([a.id]);
     continue;
   }
-  let touched = patchPaths(readFileSync(patch, "utf8"));
+  const touched = patchPaths(readFileSync(patch, "utf8"));
   const forbidden = touched.filter((f) => FORBIDDEN.test(f));
-  let patchFile = patch;
   if (forbidden.length) {
-    const kept = stripPipelineFiles(readFileSync(patch, "utf8"));
-    if (!kept.trim()) {
-      say("artifact " + a.id + " carries only pipeline files (" + forbidden.slice(0, 4).join(", ") + ") - nothing to apply");
-      failed.push({ id: a.id, error: "only pipeline files: " + forbidden.slice(0, 4).join(", ") });
-      dropArtifacts([a.id]);
-      continue;
-    }
-    patchFile = join(dir, "content-only.patch");
-    writeFileSync(patchFile, kept);
-    touched = patchPaths(kept);
-    say("stripped " + forbidden.length + " pipeline file(s) from artifact " + a.id + " (" + forbidden.slice(0, 4).join(", ") + ") and kept the content");
+    say("refusing artifact " + a.id + ": it writes pipeline files (" + forbidden.slice(0, 6).join(", ") + ")");
+    failed.push({ id: a.id, error: "producer patch writes pipeline files: " + forbidden.slice(0, 4).join(", ") });
+    dropArtifacts([a.id]);
+    continue;
   }
   let runHead = a.workflow_run && a.workflow_run.head_sha;
   if (!runHead && a.workflow_run && a.workflow_run.id) {
@@ -208,11 +193,11 @@ for (const a of arts) {
       try { run("node", ["scripts/build-site.mjs", "--all"]); } catch (e3) { say("rebuild after conflict failed: " + String(e3.message || e3).slice(0, 120)); }
       try { run("git", ["add", "-A"]); } catch (e3) {}
     } else {
-      const appliedCount = applyDataOnly(patchFile, dir);
-      const ok = appliedCount > 0;
+      const touched = applyDataOnly(patch, dir);
+      const ok = touched > 0;
       if (ok) {
         const cf3 = conflicted();
-        say("artifact " + a.id + " applied as data-only (" + appliedCount + " file(s)); resolving " + cf3.length + " conflicted file(s)");
+        say("artifact " + a.id + " applied as data-only (" + touched + " file(s)); resolving " + cf3.length + " conflicted file(s)");
         resolveConflicts(cf3);
         try { run("node", ["scripts/build-site.mjs", "--all"]); } catch (e4) { say("rebuild failed: " + String(e4.message || e4).slice(0, 120)); }
         try { run("git", ["add", "-A"]); } catch (e4) {}

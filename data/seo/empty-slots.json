@@ -1,5 +1,42 @@
 [
   {
+    "at": "2026-12-21T21:29:15.719Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 5,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات فيفو Y05 4G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "same event within 72h: y05"
+      },
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A08 4G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "same Arabic story within 72h as art-1797665071444-klannd"
+      },
+      {
+        "title": "Google rolls out Antigravity mobile app for Android and iOS",
+        "source": "Android Authority",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Google releases Antigravity app on Android and iPhone",
+        "source": "9to5Google",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same event within 72h: y05",
+      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+      "layer rejected: missing",
+      "no editorial layer for Android Authority - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for 9to5Google - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-21T20:43:13.225Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

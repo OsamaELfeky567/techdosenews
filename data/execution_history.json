@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-21T21:29:15.719Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: same event within 72h: y05",
+      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+      "layer rejected: missing",
+      "no editorial layer for Android Authority - not publishing without one",
+      "layer rejected: missing"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-21T20:43:13.225Z",
     "status": "no_article_passed",
     "title": "",
@@ -597,13 +610,6 @@
   },
   {
     "at": "2026-12-20T11:01:12.673Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-20T10:43:16.501Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

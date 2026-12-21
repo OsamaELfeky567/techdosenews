@@ -2747,8 +2747,8 @@ async function handleFbStats(env, url, req) {
   // 21 Dec 2026 (owner via main): Meta answers "#100 The value must be a valid insights metric" for every
   // post-level name this app tried. Probe a wider list - post-level first, then the page-level names - and
   // keep a record of what each one answered, so the next report carries the real reason instead of a null.
-  const REACH_METRICS = ["post_impressions_unique", "post_reach", "post_impressions", "post_engaged_users", "post_clicks", "post_reactions_by_type_total"];
-  const PAGE_METRICS = ["page_impressions_unique", "page_post_engagements", "page_impressions", "page_engaged_users"];
+  const REACH_METRICS = ["post_impressions_unique", "post_reach", "post_impressions"];
+  const PAGE_METRICS = ["page_impressions_unique", "page_post_engagements"];
   let reachMetric = null, reachErr = null;
   const probe = [];
   if (posts.length) {
@@ -2767,14 +2767,14 @@ async function handleFbStats(env, url, req) {
       probe.push({ scope: "post-field", metric: "insights.metric(...)", ok, error: ok ? null : String((r && r.error && r.error.message) || "no data").slice(0, 120) });
       if (ok) reachMetric = "field:" + d[0].name;
     }
-    for (const m of PAGE_METRICS) {
+    for (const m of (reachMetric ? [] : PAGE_METRICS)) {
       const r = await (await fetch(`${igG}${P}/insights?metric=${m}&period=day&since=${since}&until=${until}&access_token=${T}`)).json().catch(() => null);
       const ok = !!(r && Array.isArray(r.data) && r.data.length && r.data[0].values && r.data[0].values.length);
       probe.push({ scope: "page", metric: m, ok, error: ok ? null : String((r && r.error && r.error.message) || "no data").slice(0, 120) });
     }
   }
-  if (reachMetric) {
-    await Promise.all(posts.map(async (p) => {
+  if (reachMetric && !String(reachMetric).startsWith("field:")) {
+    await Promise.all(posts.slice(0, 10).map(async (p) => {
       const r = await (await fetch(`${igG}${p.post_id}/insights?metric=${reachMetric}&access_token=${T}`)).json().catch(() => null);
       const v = r && r.data && r.data[0] && r.data[0].values && r.data[0].values[0] && r.data[0].values[0].value;
       if (v !== undefined && v !== null) p.reach = +v;
@@ -3203,7 +3203,10 @@ export default {
     if (req.method === "POST" && url.pathname === "/fbcarousel") return handleFbCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/fbreel") return handleFbReel(env, req, url);
     if (req.method === "GET" && url.pathname === "/fbreel") return handleFbReelStatus(env);
-    if (req.method === "GET" && url.pathname === "/fbstats") return handleFbStats(env, url, req);
+    if (req.method === "GET" && url.pathname === "/fbstats") {
+      try { return await handleFbStats(env, url, req); }
+      catch (e) { return json({ ok: false, error: "fbstats failed: " + String((e && e.message) || e).slice(0, 200) }); }
+    }
     if (req.method === "POST" && url.pathname === "/xpost") return handleXPost(env, req);
     if (req.method === "POST" && url.pathname === "/xpost/delete") return handleXDelete(env, req);
     if (req.method === "POST" && url.pathname === "/igcarousel") return handleIgCarousel(env, req);

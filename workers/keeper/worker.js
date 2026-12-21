@@ -33,6 +33,21 @@ async function lastRuns(token, n = 6) {
   return { runs: (await r.json()).workflow_runs || [] };
 }
 
+// Owner via main, 21 Dec 2026: two producer runs 72 seconds apart lost an article, because the GitHub runs
+// list lags a fresh dispatch. This worker and td-bot share one KV lock, written the moment a run is dispatched.
+const GEN_LOCK_MIN = 9;
+async function genLockAge(env) {
+  try {
+    const v = env.SUBS && await env.SUBS.get('gen:lock');
+    if (!v) return null;
+    const age = (Date.now() - Number(v)) / 60000;
+    return age < GEN_LOCK_MIN ? Math.max(0, Math.round(age)) : null;
+  } catch (e) { return null; }
+}
+async function genLockSet(env) {
+  try { if (env.SUBS) await env.SUBS.put('gen:lock', String(Date.now()), { expirationTtl: 1800 }); } catch (e) {}
+}
+
 async function dispatch(token, forceInput) {
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/generate.yml/dispatches`, {
     method: 'POST',
@@ -64,6 +79,9 @@ async function tick(env, force) {
     if (age != null && age < 30) { out.action = 'skip: an article landed ' + age + ' minutes ago'; return out; }
   }
 
+  const held = await genLockAge(env);
+  if (held !== null) { out.action = 'skip: producer lock held (' + held + ' min)'; return out; }
+
   const rr = await lastRuns(env.GH_DISPATCH_TOKEN);
   if (rr.error) { out.action = 'skip: cannot list runs (' + rr.error + ')'; return out; }
   const live = rr.runs.find((x) => x.status === 'queued' || x.status === 'in_progress');
@@ -71,6 +89,7 @@ async function tick(env, force) {
 
   out.recent = rr.runs.slice(0, 3).map((x) => x.id + ':' + x.status + ':' + x.conclusion);
   out.dispatchStatus = await dispatch(env.GH_DISPATCH_TOKEN, !!force);
+  if (out.dispatchStatus === 204) await genLockSet(env);
   out.action = out.dispatchStatus === 204 ? 'dispatched' : 'dispatch failed ' + out.dispatchStatus;
   return out;
 }

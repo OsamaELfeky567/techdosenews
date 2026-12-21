@@ -4,5 +4,10 @@ compatibility_date = "2026-11-25"
 account_id = "bf3f4d5c30022c3f7e41d61eb08c90c5"
 workers_dev = true
 
+# Same namespace as td-bot so both dispatchers share one producer lock (21 Dec 2026).
+[[kv_namespaces]]
+binding = "SUBS"
+id = "a075f1b2d78941188cde4af2c31a2354"
+
 [triggers]
 crons = ["47 5,8,11,14,17,20 * * *"]

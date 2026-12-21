@@ -683,6 +683,7 @@ ${LAYER_MODE === 'separate' ? '' : `${groundingBlock(c)}
 واكتب معها في نفس الرد:
 - analysis: طبقة تحريرية من 4 إلى 6 جمل (60 إلى 110 كلمات، ولا تقل عن 60): معلومة واحدة ملموسة من البيانات الموثقة أعلاه بنفس رقمها حرفيا، ثم رأي واضح للموقع. ابدأ بالمعلومة مباشرة، وممنوع أي رقم أو تاريخ غير موجود في المصدر أو في البيانات الموثقة.
 - analysis_facts: مصدر تلك المعلومة كما ورد في البيانات الموثقة (name وurl وvalue وas_of).
+${(c.facts && c.facts.length) ? '- كل البيانات الموثقة أعلاه من ماركة واحدة فقط: اكتب الطبقة في 4 إلى 6 جمل (60 إلى 110 كلمات)، واستخدم رقمين منها على الأقل، وممنوع تماما ذكر أي موديل أو سعر من ماركة أخرى.' : ''}
 ${(c.facts && c.facts.length) ? '- كل البيانات الموثقة أعلاه من ماركة واحدة فقط: اكتب الطبقة في 4 إلى 6 جمل (60 إلى 110 كلمات)، واستخدم رقمين منها على الأقل، وممنوع تماما ذكر أي موديل أو سعر من ماركة أخرى.\n- أول سطر في المقال لازم يكون تاريخ القراءة أو الرصد كما هو مكتوب في المصدر، قبل أي كلام تاني.' : ''}
 `}
 الرد JSON فقط بهذا الشكل: {"addition":"<h2>عنوان فرعي</h2><p>..</p><p>..</p>"${LAYER_MODE === 'separate' ? '' : ',"analysis":"...","analysis_facts":[{"name":"...","url":"https://...","value":"...","as_of":"YYYY-MM-DD"}]'}}`;
@@ -1466,7 +1467,10 @@ function entityHistoryProblem(c) {
   }
   const ofEntity = recent.filter(a => [a.title, ...(a.tags || []), a.primary_company || ''].join(' ').toLowerCase().includes(key));
   const day = ofEntity.filter(a => now - new Date(a.date).getTime() < h24);
-  if (day.length >= 3) return `entity daily cap: ${key} already has ${day.length} today`;
+  if (c.evergreen) {
+    const evToday = index.filter(a => { const t = a.date ? new Date(a.date).getTime() : 0; return t && now - t < h24 && /أرخص موبايل |مقارنة أسعار نماذج/.test(String(a.title || '')); });
+    if (evToday.length >= 3) return 'evergreen daily cap: 3 permanent pages already today';
+  } else if (day.length >= 3) return `entity daily cap: ${key} already has ${day.length} today`;
   if (/gta|جي تي ايه/.test(key) && day.length >= 2) return `topic cap: GTA already has ${day.length} today`;
   if (ofEntity.some(a => sameTopic(a.title, title) && !evApart(a.title, title))) return `same event within 72h: ${key}`;
   return '';

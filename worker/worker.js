@@ -1872,8 +1872,22 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
         // a narration) blocked the article generator, and the site went 60+ minutes with no article while the
         // generator kept being told "a patch is waiting". A patch younger than 12 minutes is really waiting;
         // anything older has missed its batch window, and generating wins.
-        const waiting = arts.filter((x) => x.name === "pending-changes" && !x.expired && Date.now() - Date.parse(x.created_at) < 12 * 60000);
-        if (waiting.length) return { skipped: "a patch is waiting for the batch committer", artifacts: waiting.length };
+        // Owner via main, 21 Dec 2026 (second time today): the guard still starved publishing, because the
+        // phone-price, narration and probe producers all upload pending-changes too, so "a patch is waiting" was
+        // almost always true. Only OUR OWN waiting patch - one whose run is generate.yml - can hold the generator.
+        const candidates = arts.filter((x) => x.name === "pending-changes" && !x.expired && Date.now() - Date.parse(x.created_at) < 30 * 60000);
+        let ownWaiting = 0;
+        for (const art of candidates.slice(0, 6)) {
+          const runId = art.workflow_run && art.workflow_run.id;
+          if (!runId) continue;
+          try {
+            const rr = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${runId}`, { headers: H });
+            if (!rr.ok) continue;
+            const jr = await rr.json();
+            if (/generate/i.test(String(jr.name || jr.path || ""))) ownWaiting++;
+          } catch (e) {}
+        }
+        if (ownWaiting) return { skipped: "an earlier generate patch is waiting for the batch committer", artifacts: ownWaiting };
       }
     } catch (e) {}
   }

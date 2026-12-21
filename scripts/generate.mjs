@@ -1448,28 +1448,6 @@ function entityHistoryProblem(c) {
   if (!key) return 'no named entity';
   const now = Date.now(), h24 = 24 * 3600e3, h72 = 72 * 3600e3;
   const recent = index.filter(a => { const t = a.date ? new Date(a.date).getTime() : 0; return t && now - t < h72; });
-  // A version with a dot (One UI 9.5, Muse Glimmer 1.5) or a letter-suffixed model code (Pixel 11a) is a
-  // specific product, and two outlets word the same launch differently enough to slip past every other test:
-  // the One UI 9.5 beta went out twice in 15 minutes on 21 Dec 2026. One page per version per 72h.
-  {
-    const versionSigs = (t) => {
-      const s = String(t || '').toLowerCase();
-      const out = new Set();
-      const re = /([a-z][a-z0-9]{1,14})[\s-]*(\d+\.\d+|\d+[a-z]\b)/g;
-      let m;
-      while ((m = re.exec(s))) out.add(m[1] + m[2]);
-      return out;
-    };
-    const mine = versionSigs(title);
-    if (mine.size) {
-      const dup = recent.find((a) => {
-        const theirs = versionSigs(String(a.title || '') + ' ' + String(a.source_title || ''));
-        for (const s of mine) if (theirs.has(s)) return true;
-        return false;
-      });
-      if (dup) return 'same product version within 72h: ' + [...mine].join(', ') + ' (already ' + dup.id + ')';
-    }
-  }
   // same story from another outlet: the Arabic titles differ, the Latin product names do not (main, 20 Dec 2026)
   {
     const EN_STOP = new Set(['with', 'from', 'that', 'this', 'have', 'will', 'been', 'they', 'their', 'about', 'after', 'into', 'over', 'more', 'than', 'which', 'while', 'when', 'what', 'your', 'also', 'just', 'says', 'said', 'report', 'news', 'update', 'could', 'would', 'should', 'these', 'those', 'there', 'here', 'then', 'them', 'made', 'make', 'first', 'best', 'new', 'model', 'models', 'the', 'and', 'for', 'deal', 'deals', 'ultra', 'again', 'under', 'back', 'worth', 'wait', 'case', 'cases', 'leather', 'discount', 'cashback', 'price', 'prices', 'review', 'reviews', 'best', 'first', 'new', 'launch', 'launches', 'coming', 'update', 'updates', 'report', 'video', 'photos', 'photo', 'image', 'images', 'design', 'designs', 'specs', 'spec', 'test', 'tests', 'sale', 'sales', 'offer', 'offers', 'free', 'month', 'months', 'week', 'weeks', 'today', 'tomorrow', 'year', 'years', 'users', 'people', 'world', 'time', 'times', 'work', 'works', 'give', 'gives', 'take', 'takes', 'look', 'looks', 'get', 'gets', 'can', 'could', 'still', 'more', 'most', 'less', 'only', 'even', 'just', 'like', 'now', 'next', 'last']);

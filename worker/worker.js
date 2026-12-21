@@ -2610,7 +2610,10 @@ async function socialDeadLinkSweep(env) {
   if (!live) { out.index = "unreadable"; return out; }
   const cands = new Set();
   const postedAt = new Map(); // url -> newest time we posted it; a fresh post is never judged
-  const add = (u) => { const c = String(u || "").split("?")[0].split("#")[0]; if (c.startsWith(env.SITE + "/news/")) cands.add(c); };
+  // 21 Dec 2026: the sweep's own test page (queue-probe) was a real fbtest-log row, so it came back as a
+  // confirmed-dead link every 14 minutes and buried the alert list. Test URLs are never candidates.
+  const TEST_PATH = /queue-probe|not-a-real-page/i;
+  const add = (u) => { const c = String(u || "").split("?")[0].split("#")[0]; if (TEST_PATH.test(c)) return; if (c.startsWith(env.SITE + "/news/")) cands.add(c); };
   try { for (const row of JSON.parse((await env.SUBS.get("fbtest-log")) || "[]")) { if (row.type !== "deleted" && row.url) { add(row.url); const c = String(row.url).split("?")[0].split("#")[0]; const t = Date.parse(row.at || 0) || 0; if (!postedAt.has(c) || t > postedAt.get(c)) postedAt.set(c, t); } } } catch (e) {}
   for (const prefix of ["tgpost:", "xpost:"]) {
     try { const l = await env.SUBS.list({ prefix }); for (const k of l.keys) add(k.name.slice(prefix.length)); } catch (e) {}
@@ -3191,7 +3194,11 @@ export default {
     }
     if (req.method === "POST" && url.pathname === `/broadcast/${env.BROADCAST_SECRET}`)
       return handleBroadcast(env, req);
-    if (req.method === "GET" && url.pathname === "/deadlinkalerts") return json(JSON.parse((await env.SUBS.get("deadlink-alerts")) || "[]"));
+    if (req.method === "GET" && url.pathname === "/deadlinkalerts") {
+      // Test URLs already written before the filter above stay in KV; never hand them out as alerts.
+      const rows = JSON.parse((await env.SUBS.get("deadlink-alerts")) || "[]");
+      return json(rows.filter((r) => !/queue-probe|not-a-real-page/i.test(String((r && r.url) || ""))));
+    }
     if (req.method === "GET" && url.pathname === "/fbtest") return json((JSON.parse((await env.SUBS.get("fbtest-log")) || "[]")).map((r) => ({ ...r, caption: r.caption || "" })));
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
     if ((req.method === "POST" || req.method === "DELETE") && url.pathname === "/fbpost/delete") return handleFbDelete(env, url, req);

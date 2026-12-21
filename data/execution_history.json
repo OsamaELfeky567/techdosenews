@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-21T11:49:38.954Z",
+    "status": "published",
+    "title": "رئيس كوينبيس يؤكد أن غالبية العملات الرقمية تعتمد على المضاربة",
+    "errors": [
+      "candidate rejected: same event within 72h: y05",
+      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-21T11:15:12.800Z",
     "status": "no_article_passed",
     "title": "",
@@ -567,14 +580,5 @@
     "title": "جوجل تطلق نموذج Gemini Helium للسرعة والكفاءة",
     "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-20T05:01:15.926Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same event within 72h: ومواصفات"
-    ],
-    "provider": ""
   }
 ]

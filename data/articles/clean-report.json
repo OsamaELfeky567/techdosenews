@@ -1,11 +1,11 @@
 {
- "at": "2026-12-21T11:22:50.265Z",
+ "at": "2026-12-21T11:50:34.255Z",
  "stats": {
   "exists": 295,
   "no-photo": 4
  },
  "chrome": true,
- "convert": false,
- "magick": false,
+ "convert": true,
+ "magick": true,
  "curl": true
 }

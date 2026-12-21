@@ -1448,6 +1448,49 @@ function entityHistoryProblem(c) {
   if (!key) return 'no named entity';
   const now = Date.now(), h24 = 24 * 3600e3, h72 = 72 * 3600e3;
   const recent = index.filter(a => { const t = a.date ? new Date(a.date).getTime() : 0; return t && now - t < h72; });
+  // A version with a dot (One UI 9.5, Muse Glimmer 1.5) or a letter-suffixed model code (Pixel 11a) is a
+  // specific product, and two outlets word the same launch differently enough to slip past every other test:
+  // the One UI 9.5 beta went out twice in 15 minutes on 21 Dec 2026. One page per version per 72h.
+  {
+    const versionSigs = (t) => {
+      const s = String(t || '').toLowerCase();
+      const out = new Set();
+      const re = /([a-z][a-z0-9]{1,14})[\s-]*(\d+\.\d+|\d+[a-z]\b)/g;
+      let m;
+      while ((m = re.exec(s))) out.add(m[1] + m[2]);
+      return out;
+    };
+    const mineV = versionSigs(title);
+    if (mineV.size) {
+      const dupV = recent.find((a) => {
+        const theirs = versionSigs(String(a.title || '') + ' ' + String(a.source_title || ''));
+        for (const s of mineV) if (theirs.has(s)) return true;
+        return false;
+      });
+      if (dupV) return 'same product version within 72h: ' + [...mineV].join(', ') + ' (already ' + dupV.id + ')';
+    }
+  }
+  // Arabic-only titles have no Latin token to compare, so the test below never ran on them and the same
+  // Saylor/bitcoin story was generated twice in 12 minutes (21 Dec 2026). Two outlets covering one story
+  // share its content words even when the sentences differ. Brand pages are excluded: they share a template.
+  if (!c.evergreen) {
+    const AR_STOP = new Set(['هذه', 'هذا', 'ذلك', 'التي', 'الذي', 'على', 'إلى', 'الى', 'عن', 'مع', 'بعد', 'قبل', 'حول', 'خلال', 'ضد', 'بين', 'في', 'من', 'أن', 'ان', 'إن', 'قد', 'كان', 'كانت', 'يكون', 'أيضا', 'ايضا', 'لكن', 'حتى', 'ولا', 'وهو', 'وهي', 'كما', 'منذ', 'عند', 'لدى', 'نحو', 'دون', 'غير', 'بشأن', 'حاجة', 'جديد', 'جديدة', 'أول', 'اول', 'اليوم', 'أمس', 'غدا', 'عام', 'سنة', 'شركة', 'تقنية', 'تكنولوجيا', 'أخبار', 'اخبار', 'تقرير', 'مصدر', 'مصادر']);
+    const arTokens = (t) => new Set(String(t || '')
+      .replace(/[^\p{Script=Arabic}\p{N} ]+/gu, ' ')
+      .split(/\s+/)
+      .map((w) => w.replace(/^(ال|وال|بال|كال|فال|لل|و|ب|ل|ف)/, ''))
+      .filter((w) => w.length >= 4 && !AR_STOP.has(w)));
+    const mineAr = arTokens(title);
+    if (mineAr.size >= 3) {
+      const clashAr = recent.find((a) => {
+        const theirs = arTokens(String(a.title || '') + ' ' + String(a.source_title || ''));
+        let n = 0;
+        for (const w of mineAr) if (theirs.has(w)) n++;
+        return n >= 3;
+      });
+      if (clashAr) return 'same Arabic story within 72h as ' + clashAr.id;
+    }
+  }
   // same story from another outlet: the Arabic titles differ, the Latin product names do not (main, 20 Dec 2026)
   {
     const EN_STOP = new Set(['with', 'from', 'that', 'this', 'have', 'will', 'been', 'they', 'their', 'about', 'after', 'into', 'over', 'more', 'than', 'which', 'while', 'when', 'what', 'your', 'also', 'just', 'says', 'said', 'report', 'news', 'update', 'could', 'would', 'should', 'these', 'those', 'there', 'here', 'then', 'them', 'made', 'make', 'first', 'best', 'new', 'model', 'models', 'the', 'and', 'for', 'deal', 'deals', 'ultra', 'again', 'under', 'back', 'worth', 'wait', 'case', 'cases', 'leather', 'discount', 'cashback', 'price', 'prices', 'review', 'reviews', 'best', 'first', 'new', 'launch', 'launches', 'coming', 'update', 'updates', 'report', 'video', 'photos', 'photo', 'image', 'images', 'design', 'designs', 'specs', 'spec', 'test', 'tests', 'sale', 'sales', 'offer', 'offers', 'free', 'month', 'months', 'week', 'weeks', 'today', 'tomorrow', 'year', 'years', 'users', 'people', 'world', 'time', 'times', 'work', 'works', 'give', 'gives', 'take', 'takes', 'look', 'looks', 'get', 'gets', 'can', 'could', 'still', 'more', 'most', 'less', 'only', 'even', 'just', 'like', 'now', 'next', 'last']);

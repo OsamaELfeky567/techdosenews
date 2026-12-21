@@ -1713,7 +1713,13 @@ async function handleVideoPost(env, req) {
       const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       const capHead = "<b>🎧 نشرة التقنية المسائية</b>";
       const capTail = "🌐 " + env.SITE + "\n\nMusic: \"News Intro\" by \"Wavelayers\" Licensed free through RouteNote Licensing";
-      const capLines = (meta.stories || []).map((s, i) => `${i + 1}. <a href="${esc(s.url)}">${esc(s.title)}</a>`);
+      // 21 Dec 2026 (owner via main): Telegram sends no referrer, so channel visits counted as "direct".
+      // Every story link in the brief carries UTM tags too.
+      const tgUtm = (u) => {
+        try { const x = new URL(String(u)); x.searchParams.set("utm_source", "telegram"); x.searchParams.set("utm_medium", "social"); x.searchParams.set("utm_campaign", "brief"); return x.toString(); }
+        catch (e) { return String(u); }
+      };
+      const capLines = (meta.stories || []).map((s, i) => `${i + 1}. <a href="${esc(tgUtm(s.url))}">${esc(s.title)}</a>`);
       const cap = capText(capHead, capLines, capTail, 1024);
       let r = await tg(env, "sendVideo", { chat_id: env.CHANNEL, video: mediaUrl, caption: cap, parse_mode: "HTML", supports_streaming: true });
       if (!r?.ok) r = await tg(env, "sendVideo", { chat_id: env.CHANNEL, video: mediaUrl, caption: plainOf(cap).slice(0, 1024), supports_streaming: true });
@@ -1781,7 +1787,19 @@ async function handleTgPost(env, req) {
   // every price article, so the channel post carries the headline, the link and the site line only.
   const tgReason = captionReason({ saves: metaOf(html, "td:saves"), category: metaOf(html, "td:category"), egypt: /مصر/.test(String(desc || "")) });
   // Owner via main, 21 Dec 2026: the headline opens the post - no promotional line above it.
-  const text = `<b>${esc(title)}</b>\n\n${esc(tgReason)}\n\n🔗 ${link}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: ${env.SITE}`;
+  // 21 Dec 2026 (owner via main): Telegram strips the referrer, so every visit from the channel landed in
+  // StatCounter as "direct" and our most important source was invisible. The posted link now carries UTM
+  // tags; the dedupe key above stays the clean URL.
+  const tgLink = (() => {
+    try {
+      const u = new URL(link);
+      u.searchParams.set("utm_source", "telegram");
+      u.searchParams.set("utm_medium", "social");
+      u.searchParams.set("utm_campaign", "article");
+      return u.toString();
+    } catch (e) { return link; }
+  })();
+  const text = `<b>${esc(title)}</b>\n\n${esc(tgReason)}\n\n🔗 ${tgLink}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: ${env.SITE}`;
   let r = img && !/og-image\.png$/.test(img) ? await tg(env, "sendPhoto", { chat_id: env.CHANNEL, photo: img, caption: text, parse_mode: "HTML", disable_notification: true }) : null;
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_notification: true });
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_notification: true });

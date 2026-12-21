@@ -136,29 +136,22 @@ function analysisOf(html) {
 }
 function xText(title, desc, link, opinion) {
   const room = X_MAX - X_URL_WEIGHT - 2;
-  // Owner via main, 21 Dec 2026: the text is built from THIS article and nothing else - its own title, the
-  // first sentence of its own description, and the full link. The page's analysis block is gone from the
-  // post: it was read out of the page and could belong to a different story (a GTA 6 article went out with
-  // a coin's market cap in it), and one post even lost its slug. No other source is allowed here.
+  // Owner via main, 21 Dec 2026: no promotional opening line. The first line of the post IS the news - a
+  // short verb and the story's name, which is what the headline already is - then one reason to open it,
+  // then the full link. Built from this article only; no analysis block, no other source.
   const t = String(title || "").replace(/\s+/g, " ").trim();
   if (!t) return "";
   const d = String(desc || "").replace(/\s+/g, " ").trim();
-  // The price articles share one template description; it says nothing about the story, so it is dropped.
   const GENERIC = /تعرف على سعر ومواصفات|تعرف على أسعار ومواصفات|أسعار مرصودة، من غير ترجيح/;
   let first = "";
   if (d && !GENERIC.test(d)) {
     const m = d.match(/^.*?[.!؟…](\s|$)/);
     first = (m ? m[0] : d).trim();
   }
-  const act = captionAction(t);
-  let body = first && first !== t ? [act, t, first].join("\n\n") : [act, t].join("\n\n");
+  let body = first && first !== t ? t + "\n\n" + first : t;
   if (body.length > room) {
-    // drop the description sentence first, then shorten the headline
-    if (first) body = [act, t].join("\n\n");
-    if (body.length > room) {
-      const keep = Math.max(0, room - act.length - 4);
-      body = act + "\n\n" + t.slice(0, Math.max(0, keep - 1)).trim() + "…";
-    }
+    if (first) body = t;
+    if (body.length > room) body = t.slice(0, Math.max(0, room - 1)).trim() + "…";
   }
   return body + "\n\n" + link;
 }

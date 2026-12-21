@@ -1725,20 +1725,14 @@ async function handleBatchReport(env, req) {
   hist.unshift(row);
   await env.SUBS.put("batch-log", JSON.stringify(hist.slice(0, 20)), { expirationTtl: 7 * 86400 });
   await env.SUBS.put("batch-last", JSON.stringify(row), { expirationTtl: 7 * 86400 });
+  // 21 Dec 2026 (owner via main): these alerts reached the owner's own chat five times overnight, which is
+  // not acceptable - a technical alert is the operator's, not his. Nothing is sent from here any more; the
+  // row is kept in KV and read by the monitors, which report to main.
   const empty = row.applied > 0 && !row.committed && !row.error;
   const applyFail = row.failed > 0;
   if (empty || applyFail) {
-    const key = "batch-alert-at";
-    const last = await env.SUBS.get(key);
-    if (!(last && Date.now() - Date.parse(last) < 45 * 60000)) {
-      await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 86400 });
-      const text = empty
-        ? "\u26a0\ufe0f الدفعة طبّقت " + row.applied + " باتش ومكتبتش ولا ملف - يعني شغل منتج ضاع في الطريق."
-        : "\u26a0\ufe0f الدفعة فيها " + row.failed + " باتش مش عارف يتطبق (اتطبق " + row.applied + ").";
-      const alertChat = String(env.ALERT_CHAT || "").trim() || (await env.SUBS.get("alert-chat")) || "";
-      if (!alertChat) console.log("batch guard: no private alert chat - " + text.replace(/\n/g, " | "));
-      else await tg(env, "sendMessage", { chat_id: alertChat, text, disable_web_page_preview: true });
-    }
+    console.log("batch guard (no message sent): " + JSON.stringify(row));
+    await env.SUBS.put("batch-last-bad", JSON.stringify(row), { expirationTtl: 3 * 86400 });
   }
   return json({ ok: true, row });
 }

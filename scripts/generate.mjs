@@ -291,6 +291,63 @@ function evergreenCandidates(now, index) {
       out.push({ title, link: 'https://td-arabi.com/ai/', noFetch: true, text: body, fullText: body, sourceName: 'أسعار النماذج الرسمية', date: now, trend: 0, score: 62, qIntent: 'compare', singleSourceOk: true, qAsk: title, facts: sorted.slice(0, 4).map(m => ({ name: 'أسعار النماذج الرسمية', url: 'https://td-arabi.com/ai/', as_of: ai.as_of || '', value: m.price_in + ' دولار دخل و' + m.price_out + ' خروج لكل مليون توكن', label: 'سعر ' + m.name })), evergreen: 'ai-prices' });
     }
   } catch (e) { log('evergreen ai failed:', e.message); }
+  // 21 Dec 2026 (main): the permanent series is not only "cheapest per brand". Two more shapes, each built
+  // from our own price desk, each with its own title and its own facts - a two-model comparison, and a
+  // best-for-use page whose ranking criterion is printed on the page and whose every line is a spec line we
+  // already store. No number enters a title; the reading date opens the page.
+  try {
+    const models2 = rj('data/phones/models.json', []);
+    const pr2 = rj('data/phones/prices.json', {});
+    const asOf2 = String(pr2.as_of || '').slice(0, 10);
+    const rows2 = pr2.models || {};
+    const lat2 = (s) => String(s || '').replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    const pickNum = (s, re) => { const m = lat2(s).match(re); return m ? +m[1] : 0; };
+    const live = [];
+    for (const m of models2) {
+      const r = rows2[m.slug], eg = r && r.EG;
+      if (!eg || !eg.min) continue;
+      live.push({ m, eg, sp: m.specs || {} });
+    }
+    const byBrand2 = {};
+    for (const x of live) (byBrand2[x.m.brand] = byBrand2[x.m.brand] || []).push(x);
+    // (1) two models of one brand: the two cheapest we hold, compared on our prices and our specs
+    for (const brand of Object.keys(byBrand2)) {
+      const list = byBrand2[brand].slice().sort((a, b) => a.eg.min - b.eg.min);
+      if (list.length < 2) continue;
+      const a = list[0], b = list[1];
+      const title = a.m.name_ar + ' ولا ' + b.m.name_ar + '؟ مقارنة الأسعار والمواصفات المرصودة';
+      if (published.some(t => t.indexOf(a.m.name_ar) >= 0 && t.indexOf(b.m.name_ar) >= 0)) continue;
+      const lines = ['تاريخ الرصد: ' + asOf2 + '. الأسعار من متاجر مصرية يوم الرصد، والمواصفات من صفحة الشركة الرسمية.', 'الموديلان من ' + (brandAr[brand] || brand) + '، وده اللي بنعرفه عن كل واحد:'];
+      for (const x of [a, b]) {
+        const hi = x.eg.max || x.eg.min;
+        lines.push('- ' + x.m.name_ar + ': من ' + x.eg.min + ' إلى ' + hi + ' جنيه' + (x.sp.chip ? ' — المعالج ' + x.sp.chip : '') + (x.sp.screen ? '، الشاشة ' + x.sp.screen : '') + (x.sp.camera ? '، الكاميرا ' + x.sp.camera : '') + (x.sp.battery ? '، البطارية ' + x.sp.battery : ''));
+      }
+      const body = lines.join('\n');
+      out.push({ title, link: 'https://td-arabi.com/prices/egypt/', noFetch: true, text: body, fullText: body, sourceName: 'رصد أسعار td-arabi', date: now, geo: 'EG', trend: 0, score: 60, qIntent: 'compare', singleSourceOk: true, qAsk: title, phoneish: true, facts: [a, b].map(x => ({ name: 'رصد أسعار td-arabi (مصر)', url: 'https://td-arabi.com/prices/egypt/', as_of: asOf2, value: 'من ' + x.eg.min + ' إلى ' + (x.eg.max || x.eg.min) + ' جنيه', label: 'سعر ' + x.m.name_ar + ' في مصر يوم الرصد' })), evergreen: 'model-vs' });
+    }
+    // (2) best phone for a use: the criterion is printed on the page, every line is a spec line we hold
+    const USES = [
+      { key: 'camera', ar: 'التصوير', field: 'camera', re: /(\d{2,3})\s*MP/i, criterion: 'أعلى دقة كاميرا معلنة في المواصفات الرسمية' },
+      { key: 'battery', ar: 'البطارية', field: 'battery', re: /(\d{4,5})\s*(?:mAh|مللي)/i, criterion: 'أكبر سعة بطارية معلنة بالمللي أمبير' },
+    ];
+    for (const use of USES) {
+      const title = 'أفضل موبايل ' + use.ar + ' في مصر — الأسعار المرصودة';
+      if (published.some(t => t.indexOf('أفضل موبايل ' + use.ar) >= 0)) continue;
+      const ranked = live
+        .map(x => ({ ...x, v: pickNum(x.sp[use.field], use.re) }))
+        .filter(x => x.v > 0)
+        .sort((a, b) => b.v - a.v || a.eg.min - b.eg.min)
+        .slice(0, 5);
+      if (ranked.length < 3) continue;
+      const lines = ['تاريخ الرصد: ' + asOf2 + '. الترتيب على ' + use.criterion + '، وكل سطر مواصفة من صفحة الشركة الرسمية.', 'الأجهزة مرتبة من الأعلى في المعيار للأقل:'];
+      for (const x of ranked) {
+        const hi = x.eg.max || x.eg.min;
+        lines.push('- ' + x.m.name_ar + ': ' + String(x.sp[use.field] || '').trim() + ' — من ' + x.eg.min + ' إلى ' + hi + ' جنيه');
+      }
+      const body = lines.join('\n');
+      out.push({ title, link: 'https://td-arabi.com/prices/egypt/', noFetch: true, text: body, fullText: body, sourceName: 'رصد أسعار td-arabi', date: now, geo: 'EG', trend: 0, score: 60, qIntent: 'price', singleSourceOk: true, qAsk: title, phoneish: true, facts: ranked.slice(0, 4).map(x => ({ name: 'رصد أسعار td-arabi (مصر)', url: 'https://td-arabi.com/prices/egypt/', as_of: asOf2, value: 'من ' + x.eg.min + ' إلى ' + (x.eg.max || x.eg.min) + ' جنيه', label: 'سعر ' + x.m.name_ar + ' في مصر يوم الرصد' })), evergreen: 'best-for-use' });
+    }
+  } catch (e) { log('evergreen shapes failed:', e.message); }
   return out;
 }
 
@@ -345,7 +402,13 @@ const toks = s => new Set((s || '').toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' 
 import { TOPIC_STOP, stemAr, topicSig, sameTopic, genericTitleWords, entsOf, sameEvent } from './lib/same-event.mjs';
 function jaccard(a, b) { const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / (A.size + B.size - n); }
 // evergreen pages share one template; the brand is what makes them different pages (21 Dec 2026)
-const evBrandKey = (t) => { const m = String(t || '').match(/أرخص موبايل (\S+) في مصر/); if (m) return 'ev-brand:' + m[1]; return /مقارنة أسعار نماذج/.test(String(t || '')) ? 'ev-ai' : ''; };
+const evBrandKey = (t) => {
+  const s = String(t || '');
+  let m = s.match(/أرخص موبايل (\S+) في مصر/); if (m) return 'ev-brand:' + m[1];
+  m = s.match(/^(.+?) ولا (.+?)؟ مقارنة الأسعار/); if (m) return 'ev-vs:' + m[1] + '|' + m[2];
+  m = s.match(/أفضل موبايل (.+?) في مصر/); if (m) return 'ev-use:' + m[1];
+  return /مقارنة أسعار نماذج/.test(s) ? 'ev-ai' : '';
+};
 const evApart = (a, b) => { const x = evBrandKey(a), y = evBrandKey(b); return !!x && !!y && x !== y; };
 
 
@@ -1511,8 +1574,8 @@ function entityHistoryProblem(c) {
   const ofEntity = recent.filter(a => [a.title, ...(a.tags || []), a.primary_company || ''].join(' ').toLowerCase().includes(key));
   const day = ofEntity.filter(a => now - new Date(a.date).getTime() < h24);
   if (c.evergreen) {
-    const evToday = index.filter(a => { const t = a.date ? new Date(a.date).getTime() : 0; return t && now - t < h24 && /أرخص موبايل |مقارنة أسعار نماذج/.test(String(a.title || '')); });
-    if (evToday.length >= 3) return 'evergreen daily cap: 3 permanent pages already today';
+    const evToday = index.filter(a => { const t = a.date ? new Date(a.date).getTime() : 0; return t && now - t < h24 && /أرخص موبايل |مقارنة أسعار نماذج|أفضل موبايل |ولا .*مقارنة الأسعار/.test(String(a.title || '')); });
+    if (evToday.length >= 6) return 'evergreen daily cap: 6 permanent pages already today';
   } else if (day.length >= 3) return `entity daily cap: ${key} already has ${day.length} today`;
   if (/gta|جي تي ايه/.test(key) && day.length >= 2) return `topic cap: GTA already has ${day.length} today`;
   if (ofEntity.some(a => sameTopic(a.title, title) && !evApart(a.title, title))) return `same event within 72h: ${key}`;

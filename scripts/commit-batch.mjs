@@ -71,7 +71,24 @@ function mergeConflictedJson(f) {
       if (!prev) { map.set(k, x); continue; }
       if (String(x.date || "") > String(prev.date || "")) map.set(k, x);
     }
-    writeFileSync(f, JSON.stringify([...map.values()], null, 1) + "\n");
+    // Owner via main, 21 Dec 2026: an article the owner removed must stay removed. A patch built before the
+    // removal still carries its index entry, and a plain union put it back. Anything recorded in
+    // data/health/removed-articles.json is dropped from the merge.
+    let removed = new Set();
+    try {
+      const hist = JSON.parse(readFileSync("data/health/removed-articles.json", "utf8"));
+      for (const r of Array.isArray(hist) ? hist : []) {
+        if (r && r.id) removed.add(String(r.id));
+        if (r && r.path) removed.add(String(r.path));
+      }
+    } catch (e) {}
+    const keep = [...map.values()].filter((x) => {
+      if (!removed.size) return true;
+      const k = String(key(x));
+      const path = String((x && x.path) || "");
+      return !removed.has(k) && !(path && removed.has(path)) && !(path && [...removed].some((r) => r && path.startsWith(String(r).replace(/\/$/, ""))));
+    });
+    writeFileSync(f, JSON.stringify(keep, null, 1) + "\n");
     run("git", ["add", "--", f]);
     return true;
   } catch (e) { return false; }

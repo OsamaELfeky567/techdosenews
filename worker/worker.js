@@ -2744,13 +2744,33 @@ async function handleFbStats(env, url, req) {
   // Reach per post: this app refuses post_impressions_unique ("#100 The value must be a valid insights
   // metric"), so probe a few names on the newest post and use whichever answers. A metric that answers
   // nothing leaves reach null - never 0, because a wrong zero is a number someone would act on.
-  const REACH_METRICS = ["post_impressions_unique", "post_reach", "post_impressions", "post_engaged_users"];
+  // 21 Dec 2026 (owner via main): Meta answers "#100 The value must be a valid insights metric" for every
+  // post-level name this app tried. Probe a wider list - post-level first, then the page-level names - and
+  // keep a record of what each one answered, so the next report carries the real reason instead of a null.
+  const REACH_METRICS = ["post_impressions_unique", "post_reach", "post_impressions", "post_engaged_users", "post_clicks", "post_reactions_by_type_total"];
+  const PAGE_METRICS = ["page_impressions_unique", "page_post_engagements", "page_impressions", "page_engaged_users"];
   let reachMetric = null, reachErr = null;
+  const probe = [];
   if (posts.length) {
     for (const m of REACH_METRICS) {
       const r = await (await fetch(`${igG}${posts[0].post_id}/insights?metric=${m}&access_token=${T}`)).json().catch(() => null);
-      if (r && Array.isArray(r.data) && r.data.length && r.data[0].values && r.data[0].values[0]) { reachMetric = m; break; }
+      const ok = !!(r && Array.isArray(r.data) && r.data.length && r.data[0].values && r.data[0].values[0]);
+      probe.push({ scope: "post", metric: m, ok, error: ok ? null : String((r && r.error && r.error.message) || "no data").slice(0, 120) });
+      if (ok) { reachMetric = m; break; }
       reachErr = (r && r.error && r.error.message) || "no data";
+    }
+    // field expansion sometimes answers where the insights edge refuses
+    if (!reachMetric) {
+      const r = await (await fetch(`${igG}${posts[0].post_id}?fields=insights.metric(post_impressions_unique,post_reach)&access_token=${T}`)).json().catch(() => null);
+      const d = r && r.insights && Array.isArray(r.insights.data) ? r.insights.data : null;
+      const ok = !!(d && d.length && d[0].values && d[0].values[0]);
+      probe.push({ scope: "post-field", metric: "insights.metric(...)", ok, error: ok ? null : String((r && r.error && r.error.message) || "no data").slice(0, 120) });
+      if (ok) reachMetric = "field:" + d[0].name;
+    }
+    for (const m of PAGE_METRICS) {
+      const r = await (await fetch(`${igG}${P}/insights?metric=${m}&period=day&since=${since}&until=${until}&access_token=${T}`)).json().catch(() => null);
+      const ok = !!(r && Array.isArray(r.data) && r.data.length && r.data[0].values && r.data[0].values.length);
+      probe.push({ scope: "page", metric: m, ok, error: ok ? null : String((r && r.error && r.error.message) || "no data").slice(0, 120) });
     }
   }
   if (reachMetric) {
@@ -2779,6 +2799,7 @@ async function handleFbStats(env, url, req) {
     reach: sum(ins, "page_impressions_unique"),
     engagements: sum(ins, "page_post_engagements"),
     reach_metric: reachMetric,
+    reach_probe: probe,
     posts,
     since: new Date(since * 1000).toISOString(),
     until: new Date(until * 1000).toISOString(),

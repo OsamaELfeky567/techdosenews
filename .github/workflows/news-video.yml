@@ -150,6 +150,9 @@ jobs:
           already() { curl -s --max-time 20 "$W/videolast" | jq -e --arg d "$D" --arg k "$KIND" '.[$k].date == $d' >/dev/null 2>&1; }
           for try in 1 2 3; do
             curl -sf --retry 3 --retry-delay 3 --max-time 180 -X POST --data-binary @$F -H "content-type: $CT" "$W/videoupload?$Q" || echo "upload attempt $try did not confirm"
+            # 21 Dec 2026: KV reads are eventually consistent, so /videopost answered "media not uploaded" three
+            # times right after a successful upload (the 17:56 s19 run). Wait until the file is actually served.
+            for i in $(seq 1 12); do curl -sf -o /dev/null --max-time 15 "$W/v/$D-$KIND.mp4" && break; sleep 5; done
             if [ -f $V/cover.jpg ]; then curl -s --retry 2 --max-time 60 -X POST --data-binary @$V/cover.jpg -H "content-type: image/jpeg" "$W/videocover?$Q" || true; fi
             jq '{caption, stories}' $V/meta.json | curl -sf --retry 3 --retry-delay 3 --max-time 60 -X POST -H 'content-type: application/json' -d @- "$W/videometa?$Q" || echo "meta attempt $try did not confirm"
             curl -s --max-time 120 -X POST "$W/videopost" -H 'content-type: application/json' -d "{\"date\":\"$D\",\"kind\":\"$KIND\"}" -o /tmp/post.out || true

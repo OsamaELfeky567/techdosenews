@@ -529,7 +529,13 @@ function groundFacts(c) {
     const as = mk.as_of || '';
     const url = BASE + '/crypto/';
     const name = 'رصد أسعار td-arabi (العملات)';
-    const hit = coins.find(x => (x.name && hasTerm(text, x.name)) || (x.name_en && hasTerm(text, x.name_en)) || (x.symbol && hasTerm(text, x.symbol)));
+    // 21 Dec 2026 (owner via main): a coin symbol is not a word. "GATE" matched "Golden Gate", "JUST"
+    // matched the word "just" and "ADA" matched "GPT-Ada", so four live articles carried a coin price that
+    // had nothing to do with them. A symbol now needs a crypto context and a whole-word match, and a coin
+    // name needs a whole word too.
+    const wholeWord = (t, w, ci) => { const esc = String(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return new RegExp('(^|[^\\p{L}\\p{N}])' + esc + '($|[^\\p{L}\\p{N}])', ci ? 'iu' : 'u').test(t); };
+    const cryptoCtx = /crypto|bitcoin|ethereum|blockchain|token|عملات رقمية|كريبتو|بيتكوين|إيثريوم|عملة رقمية|تشفير/i.test(text);
+    const hit = cryptoCtx ? coins.find(x => (x.name && wholeWord(text, x.name, true)) || (x.name_en && wholeWord(text, x.name_en, true)) || (x.symbol && wholeWord(text, x.symbol))) : null;
     if (hit) {
       if (hit.price) out.push({ name, url, as_of: as, value: fmtUsd(hit.price), label: 'سعر ' + hit.name + ' اليوم' });
       if (hit.ch24 != null) out.push({ name, url, as_of: as, value: Number(hit.ch24).toFixed(2) + '%', label: 'تغير سعر ' + hit.name + ' في 24 ساعة' });
@@ -541,6 +547,25 @@ function groundFacts(c) {
     }
   } catch (e) { log('grounding crypto:', e.message); }
   return out.slice(0, 8);
+}
+// A fact that does not belong to the article never ships (owner via main, 21 Dec 2026). A price or a
+// market cap from our own desks is only allowed when the article is about that company, that device or
+// that market; otherwise the layer keeps the site's opinion and loses the number.
+function sanitizeLayer(a) {
+  if (!a) return a;
+  const cat = String(a.category || '');
+  const moneyCat = /crypto|markets|finance|money/i.test(cat);
+  const aboutMoney = /بيتكوين|عملة|عملات|كريبتو|crypto|bitcoin|ethereum|تداول|بورصة|أسهم|سهم/i.test(String(a.title || '') + ' ' + String(a.body || ''));
+  const facts = Array.isArray(a.analysis_facts) ? a.analysis_facts : [];
+  const keep = facts.filter((f) => !(/العملات|Yahoo Finance|رصد أسعار/.test(String(f.name || '')) && !moneyCat && !aboutMoney));
+  if (keep.length === facts.length) return a;
+  a.analysis_facts = keep;
+  let an = String(a.analysis || '').trim();
+  const dot = an.search(/[.؟]\s/);
+  if (dot > 0) an = an.slice(dot + 1).trim();
+  a.analysis = an;
+  log('  layer guard: dropped a price fact that does not belong to this article');
+  return a;
 }
 function groundingBlock(c) {
   const gf = groundFacts(c);
@@ -1678,6 +1703,7 @@ function entityHistoryProblem(c, opts) {
     }
     const errsBefore = res.errors.length;
     let a = await generate(c, recentTitles.slice(0, 25), cats, res.errors);
+    a = sanitizeLayer(a);
     // A 429 or a "high demand" answer is temporary: move to the next candidate instead of ending the run.
     // The run only ends as ai_failed when every provider failed for several candidates in a row.
     if (!a) {

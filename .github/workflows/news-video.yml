@@ -58,8 +58,11 @@ jobs:
         run: |
           curl -sf -o /tmp/news-intro.mp3 "$W/music?date=$D&kind=$KIND&t=${{ inputs.token }}"
           ls -l /tmp/news-intro.mp3
+      # Owner via main, 21 Dec 2026: the render step runs nightly-brief.mjs for reel10 and reel13 too, but the
+      # deps were installed only for evening and weekly - so both daytime reels died with
+      # "Cannot find package '@google/genai'" and the 13:00 slot published nothing.
       - name: Install brief deps
-        if: inputs.kind == 'evening' || inputs.kind == 'weekly'
+        if: inputs.kind == 'evening' || inputs.kind == 'weekly' || inputs.kind == 'reel10' || inputs.kind == 'reel13'
         run: |
           npm i --no-save @google/genai@latest
           pip install -q edge-tts

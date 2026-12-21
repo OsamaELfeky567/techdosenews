@@ -61,7 +61,7 @@ async function isMember(env, userId) {
 // ---- KV: subscribers + daily quota ----
 async function addSub(env, id) {
   const key = `sub:${id}`;
-  if (!(await env.SUBS.get(key))) await env.SUBS.put(key, String(Date.now()));
+  if (!(await env.SUBS.get(key))) await kvPut(env, key, String(Date.now()));
 }
 async function removeSub(env, id) { await env.SUBS.delete(`sub:${id}`); }
 
@@ -306,8 +306,8 @@ async function handleXPost(env, req) {
     const res = m && m.createPost;
     if (res && res.message) return json({ ok: false, error: "buffer rejected", detail: res.message }, 502);
     const post = (res && res.post) || {};
-    await env.SUBS.put(marker, String(post.id || "1"), { expirationTtl: 60 * 60 * 24 * 120 });
-    await env.SUBS.put("xlast", String(Date.now()), { expirationTtl: 86400 });
+    await kvPut(env, marker, String(post.id || "1"), { expirationTtl: 60 * 60 * 24 * 120 });
+    await kvPut(env, "xlast", String(Date.now()), { expirationTtl: 86400 });
     return json({ ok: true, post_id: post.id || null, status: post.status || null, due_at: post.dueAt || null, mode, queue_scheduled: scheduled, text });
   } catch (e) {
     return json({ ok: false, error: "buffer error", detail: String((e && e.message) || e) }, 502);
@@ -348,14 +348,14 @@ async function handleFbText(env, { text, imageUrl, force }) {
     if (!r.ok || !j.id) return json({ ok: false, error: "graph error", detail: String(j.error?.message || r.status).slice(0, 160) }, 502);
     postId = j.id;
   }
-  await env.SUBS.put(key, postId, { expirationTtl: 60 * 60 * 24 * 90 });
-  await env.SUBS.put(dayKey, String(dayCount + 1), { expirationTtl: 172800 });
-  await env.SUBS.put("fblast", String(Date.now()), { expirationTtl: 172800 });
+  await kvPut(env, key, postId, { expirationTtl: 60 * 60 * 24 * 90 });
+  await kvPut(env, dayKey, String(dayCount + 1), { expirationTtl: 172800 });
+  await kvPut(env, "fblast", String(Date.now()), { expirationTtl: 172800 });
   try {
     const k = "fbtest-log";
     const a = JSON.parse((await env.SUBS.get(k)) || "[]");
     a.push({ type, post_id: postId, url: "", caption: text.slice(0, 200), day: dayKey.slice(6), at: new Date().toISOString() });
-    await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
+    await kvPut(env, k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
   } catch (e) {}
   return json({ ok: true, post_id: postId, type });
 }
@@ -391,6 +391,20 @@ function captionLines({ action, title, reason }) {
   return [title, reason].filter((x) => x && String(x).trim()).join("\n\n");
 }
 
+// Is this link already on the page? Reads the newest posts and looks for the article URL (the utm query is
+// stripped on both sides). Used before posting, because the KV ledger can lose a row when the write fails.
+async function fbPageHasLink(env, link) {
+  try {
+    const base = String(link).split("?")[0].replace(/\/+$/, "");
+    const r = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/posts?fields=message,permalink_url&limit=30&access_token=${env.FB_PAGE_TOKEN}`);
+    const j = await r.json().catch(() => ({}));
+    for (const p of (j.data || [])) {
+      const m = String(p.message || "");
+      if (m.includes(base)) return p.id || "found";
+    }
+  } catch (e) { console.log("fb page check failed:", e && e.message); }
+  return null;
+}
 async function handleFbPost(env, req) {
   if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
   const body = await req.json().catch(() => ({}));
@@ -421,6 +435,16 @@ async function handleFbPost(env, req) {
   })();
   const key = "fbpost:" + link;
   if (!forceEarly && await env.SUBS.get(key)) return json({ ok: true, skipped: "already posted" });
+  // 21 Dec 2026 (owner via main): the ledger write can fail while the post itself went out - that is exactly
+  // what the KV write limit did. A missing row must never become a second post, so ask the page first. A
+  // genuine re-post after a deletion still works: the link is not on the page, so the check passes through.
+  if (!forceEarly) {
+    const onPage = await fbPageHasLink(env, link);
+    if (onPage) {
+      await kvPut(env, key, "on-page:" + String(onPage).slice(0, 40), { expirationTtl: 60 * 60 * 24 * 90 }, "high");
+      return json({ ok: true, skipped: "already on the page", post_id: onPage });
+    }
+  }
   // pacing: a new page with few followers looks spammy if it posts every hour. Max 4 posts per day (Cairo), at least 4h apart.
   const dayKey = "fbday:" + new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
   const dayCount = +(await env.SUBS.get(dayKey) || 0), lastAt = +(await env.SUBS.get("fblast") || 0);
@@ -435,7 +459,7 @@ async function handleFbPost(env, req) {
   // so every paced skip threw a ReferenceError into an empty catch and no missed row was ever recorded
   // (found in the publish logs of 20 Dec 2026, where the worker answered "daily cap" twice and /fbtest
   // showed nothing). Declared here, above the branch that writes it.
-  const logT = async (entry) => { const k = "fbtest-log"; const a = JSON.parse((await env.SUBS.get(k)) || "[]"); a.push({ ...entry, day: dayKey.slice(6), at: new Date().toISOString() }); await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 }); };
+  const logT = async (entry) => { const k = "fbtest-log"; const a = JSON.parse((await env.SUBS.get(k)) || "[]"); a.push({ ...entry, day: dayKey.slice(6), at: new Date().toISOString() }); await kvPut(env, k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 }); };
   if (!force && (dayCount >= 6 || tCount >= 5 || Date.now() - lastAt < FB_GAP_MS)) {
     const miss = { type: "missed", reason: dayCount >= 6 || tCount >= 5 ? "daily cap" : "gap", gap_min: Math.round((Date.now() - lastAt) / 60e3), day_count: dayCount, test_count: tCount, url: tracked, at: new Date().toISOString() };
     try { await logT(miss); } catch (e) {}
@@ -468,7 +492,7 @@ async function handleFbPost(env, req) {
   // 21 Dec 2026: none of these four ledger writes may throw after the post already exists. The KV daily
   // write limit ran out at 16:40 and a 500 on a post that had gone out invites a retry that posts it twice.
   const done = async (id) => {
-    const put = async (k, v, ttl) => { try { await env.SUBS.put(k, v, { expirationTtl: ttl }); } catch (e) { console.log("fb ledger write failed (" + k + "):", e && e.message); } };
+    const put = async (k, v, ttl) => { await kvPut(env, k, v, { expirationTtl: ttl }, "high"); };
     await put(key, id, 60 * 60 * 24 * 90);
     await put(dayKey, String(dayCount + 1), 172800);
     await put(tKey, String(tCount + 1), 172800);
@@ -506,7 +530,7 @@ async function handleFbPost(env, req) {
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.id) return json({ ok: false, error: "graph error", detail: j.error?.message || r.status }, 502);
-  await env.SUBS.put(abKey, String(abN + 1), { expirationTtl: 60 * 60 * 24 * 30 });
+  await kvPut(env, abKey, String(abN + 1), { expirationTtl: 60 * 60 * 24 * 30 });
   let c = null;
   if (variant === "link_in_comment") c = await postJson(`https://graph.facebook.com/v21.0/${j.id}/comments`, { message: "الخبر كامل: " + tracked, access_token: env.FB_PAGE_TOKEN }).catch((e) => ({ error: { message: e.message } }));
   await done(j.id);
@@ -531,7 +555,7 @@ async function handleHit(env, req, url) {
   cur.pv = (cur.pv || 0) + 1;
   cur.paths = cur.paths || {};
   cur.paths[path] = (cur.paths[path] || 0) + 1;
-  await env.SUBS.put(k, JSON.stringify(cur), { expirationTtl: 60 * 60 * 24 * 400 });
+  await kvPut(env, k, JSON.stringify(cur), { expirationTtl: 60 * 60 * 24 * 400 });
   return json({ ok: true });
 }
 async function hitsReport(env, url) {
@@ -575,9 +599,9 @@ async function handlePushSubscribe(env, req) {
   if (!sub || !sub.endpoint || !sub.keys) return jsonCors(req, { ok: false, error: 'bad subscription' }, 400);
   const id = 'push:' + (await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sub.endpoint))).byteLength + ':' +
     b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sub.endpoint))).slice(0, 32);
-  await env.SUBS.put(id, JSON.stringify({ endpoint: sub.endpoint, keys: sub.keys, at: new Date().toISOString(), ua: String(req.headers.get('user-agent') || '').slice(0, 120) }), { expirationTtl: 60 * 60 * 24 * 400 });
+  await kvPut(env, id, JSON.stringify({ endpoint: sub.endpoint, keys: sub.keys, at: new Date().toISOString(), ua: String(req.headers.get('user-agent') || '').slice(0, 120) }), { expirationTtl: 60 * 60 * 24 * 400 });
   const n = +(await env.SUBS.get('push:count') || 0);
-  await env.SUBS.put('push:count', String(n + 1));
+  await kvPut(env, 'push:count', String(n + 1));
   return jsonCors(req, { ok: true, id });
 }
 // Why a device did not get a push, in words the daily report can print (owner via main, 18 Dec 2026).
@@ -625,7 +649,7 @@ async function notePushReject(env, key) {
     else { rec.last = now; rec.n = (+rec.n || 0) + 1; }
     const days = Math.floor((now - (+rec.first || now)) / 86400000);
     if (days >= PUSH_REJECT_DAYS) { await env.SUBS.delete(key); await env.SUBS.delete(rk); return { pruned: true, days }; }
-    await env.SUBS.put(rk, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 60 });
+    await kvPut(env, rk, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 60 });
     return { pruned: false, days };
   } catch (e) { return { pruned: false, days: 0 }; }
 }
@@ -664,13 +688,13 @@ async function pushSend(env, title, url) {
     else { failed++; fails.push({ status: r.status || 0, error: String(r.error || r.body || '').slice(0, 120), rejected_days: r.rejected_days, pruned: !!r.pruned, aud: (() => { try { return new URL(s.endpoint).origin; } catch (e) { return ''; } })() }); }
   }
   // The reason a device did not get the push, kept for the last send only (owner asks for it, 18 Dec 2026).
-  try { await env.SUBS.put('push:lastsend', JSON.stringify({ at: new Date().toISOString(), title: String(title || '').slice(0, 120), sent, gone, failed, total: subs.length, fails }), { expirationTtl: 60 * 60 * 24 * 14 }); } catch (e) {}
+  try { await kvPut(env, 'push:lastsend', JSON.stringify({ at: new Date().toISOString(), title: String(title || '').slice(0, 120), sent, gone, failed, total: subs.length, fails }), { expirationTtl: 60 * 60 * 24 * 14 }); } catch (e) {}
   // Per-article history the daily report reads: one row per send, newest first, bounded.
   try {
     let log = [];
     try { log = JSON.parse((await env.SUBS.get('push:log')) || '[]'); } catch (e) { log = []; }
     log.unshift({ at: new Date().toISOString(), path: String((url || '')).replace(env.SITE || '', ''), title: String(title || '').slice(0, 120), sent, gone, failed, total: subs.length, reasons: [...new Set(fails.map(pushFailReason))] });
-    await env.SUBS.put('push:log', JSON.stringify(log.slice(0, 200)));
+    await kvPut(env, 'push:log', JSON.stringify(log.slice(0, 200)));
   } catch (e) {}
   return { ok: true, sent, gone, failed, total: subs.length, fails };
 }
@@ -774,11 +798,11 @@ async function handlePushNotify(env, req) {
       title = ((h.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']*)["']/i) || [])[1] || '').replace(/&amp;/g, '&');
     }
   } catch (e) { return json({ ok: false, error: 'page check failed' }, 502); }
-  await env.SUBS.put('push:latest', JSON.stringify({ title, url: link, at: new Date().toISOString() }), { expirationTtl: 86400 * 7 });
+  await kvPut(env, 'push:latest', JSON.stringify({ title, url: link, at: new Date().toISOString() }), { expirationTtl: 86400 * 7 });
   let r = { ok: false };
   try { r = await pushSend(env, title, link); } catch (e) { r = { ok: false, error: String((e && e.message) || e) }; }
-  await env.SUBS.put(sentKey, new Date().toISOString(), { expirationTtl: 60 * 60 * 24 * 30 });
-  await env.SUBS.put(dayKey, String(used + 1), { expirationTtl: 60 * 60 * 24 * 3 });
+  await kvPut(env, sentKey, new Date().toISOString(), { expirationTtl: 60 * 60 * 24 * 30 });
+  await kvPut(env, dayKey, String(used + 1), { expirationTtl: 60 * 60 * 24 * 3 });
   return json({ ok: !!r.ok, sent: r.sent || 0, gone: r.gone || 0, failed: r.failed || 0, total: r.total || 0, cap, used: used + 1, day, title });
 }
 
@@ -814,7 +838,7 @@ async function handleFbCarousel(env, req) {
   const caption = String(meta.caption || "").slice(0, 2000);
   if (images.length < 2) return json({ ok: false, error: "too few images" }, 422);
   if (!caption) return json({ ok: false, error: "no caption" }, 422);
-  const record = async (o) => { await env.SUBS.put("fbcar-last", JSON.stringify(Object.assign({ date, at: new Date().toISOString() }, o)), { expirationTtl: 60 * 60 * 24 * 14 }); return json(o); };
+  const record = async (o) => { await kvPut(env, "fbcar-last", JSON.stringify(Object.assign({ date, at: new Date().toISOString() }, o)), { expirationTtl: 60 * 60 * 24 * 14 }); return json(o); };
   // every image must be live first: a missing one would leave a half-built post
   for (const u of images) {
     const h = await fetch(u, { method: "HEAD" }).catch(() => ({ ok: false, status: 0 }));
@@ -845,7 +869,7 @@ async function handleFbCarousel(env, req) {
   }
   let permalink = "";
   try { permalink = (await (await fetch(`${igG}${postId}?fields=permalink_url&access_token=${env.FB_PAGE_TOKEN}`)).json()).permalink_url || ""; } catch (e) {}
-  await env.SUBS.put(key, postId, { expirationTtl: 60 * 60 * 24 * 30 });
+  await kvPut(env, key, postId, { expirationTtl: 60 * 60 * 24 * 30 });
   return record({ ok: true, post_id: postId, permalink, images: images.length, mode, feed_error: feedError });
 }
 
@@ -908,9 +932,45 @@ async function igFindPosted(env, caption, sinceMs) {
 async function kvGet(env, key) {
   try { return { ok: true, value: await env.SUBS.get(key) }; } catch (e) { return { ok: false, value: null, error: String((e && e.message) || e) }; }
 }
-async function kvPut(env, key, value, opts) {
-  try { await env.SUBS.put(key, value, opts || {}); return true; } catch (e) { return false; }
+// ---- KV write budget (owner via main, 21 Dec 2026) -------------------------------------------------
+// The free tier allows 1,000 writes a day and the day ran out at 16:40 Cairo on 21 Dec: video uploads, the
+// Facebook dedupe ledger and the batch landing report all started failing. Writes are budgeted by priority
+// so the two that must never fail keep working:
+//   high  video upload (media/cover/meta) and the Facebook ledger - always allowed
+//   mid   the batch landing report - stops at 90% of the day
+//   low   everything else (beat, sweeps, alerts, locks, logs) - stops at 75%
+// The counter is flushed at most once per 10 writes, so counting itself costs about a tenth of what it saves.
+const KV_LIMIT = 1000, KV_STOP = { high: 1.5, mid: 0.9, low: 0.75 };
+let kvDay = "", kvSpent = -1, kvFlush = 0;
+async function kvBudget(env) {
+  const day = new Date().toISOString().slice(0, 10);
+  if (kvDay !== day || kvSpent < 0) {
+    let spent = 0;
+    try { spent = +(await env.SUBS.get("kvbudget:" + day) || 0) || 0; } catch (e) { spent = 0; }
+    kvDay = day; kvSpent = spent; kvFlush = 0;
+  }
+  return kvSpent;
 }
+async function kvPut(env, key, value, opts, prio) {
+  const p = KV_STOP[prio] ? prio : "low";
+  let spent = 0;
+  try { spent = await kvBudget(env); } catch (e) { spent = 0; }
+  if (spent >= KV_LIMIT * KV_STOP[p]) {
+    console.log("kv budget: " + p + " write skipped at " + spent + "/" + KV_LIMIT + " (" + key + ")");
+    return false;
+  }
+  try { await env.SUBS.put(key, value, opts || {}); } catch (e) {
+    console.log("kv write failed (" + key + "): " + (e && e.message));
+    return false;
+  }
+  kvSpent = spent + 1;
+  if (++kvFlush >= 10) {
+    kvFlush = 0;
+    try { await env.SUBS.put("kvbudget:" + kvDay, String(kvSpent), { expirationTtl: 172800 }); } catch (e) {}
+  }
+  return true;
+}
+
 async function handleIgCarousel(env, req) {
   if (!env.IG_PAGE_TOKEN || !env.IG_USER_ID) return json({ ok: false, error: "ig not configured" }, 503);
   const body = await req.json().catch(() => ({}));
@@ -1170,9 +1230,9 @@ async function igStoryBody(env, req) {
     } catch (e) { res.fb_error = e.message; }
   }
   if (res.ok) {
-    await env.SUBS.put(capKey, String(posted + 1), { expirationTtl: 172800 });
-    if (articleUrl) await env.SUBS.put("igstory:u:" + articleUrl, "1", { expirationTtl: 172800 });
-    await env.SUBS.put("igstory-last", JSON.stringify({ ...res, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
+    await kvPut(env, capKey, String(posted + 1), { expirationTtl: 172800 });
+    if (articleUrl) await kvPut(env, "igstory:u:" + articleUrl, "1", { expirationTtl: 172800 });
+    await kvPut(env, "igstory-last", JSON.stringify({ ...res, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
   }
   return json(res, res.ok ? 200 : 502);
 }
@@ -1190,8 +1250,8 @@ async function postTgDigest(env, date) {
   let r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_web_page_preview: true });
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_web_page_preview: true });
   if (!r?.ok) return { ok: false, error: "telegram error", detail: r?.description };
-  await env.SUBS.put(key, String(r.result?.message_id || 1), { expirationTtl: 172800 });
-  await env.SUBS.put("tgdigest-last", JSON.stringify({ date, ok: true, message_id: r.result?.message_id || 1, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
+  await kvPut(env, key, String(r.result?.message_id || 1), { expirationTtl: 172800 });
+  await kvPut(env, "tgdigest-last", JSON.stringify({ date, ok: true, message_id: r.result?.message_id || 1, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
   return { ok: true, message_id: r.result?.message_id };
 }
 async function handleTgDigest(env, req) {
@@ -1300,7 +1360,7 @@ async function weeklyPhonePrices(env) {
   if (!d.text) return { skipped: "too few prices" };
   const r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: d.text, parse_mode: "HTML", disable_web_page_preview: true });
   if (!r?.ok) return { error: "telegram", detail: r?.description };
-  await env.SUBS.put(key, String(r.result?.message_id || 1), { expirationTtl: 60 * 60 * 24 * 8 });
+  await kvPut(env, key, String(r.result?.message_id || 1), { expirationTtl: 60 * 60 * 24 * 8 });
   return { ok: true, message_id: r.result?.message_id, models: d.models };
 }
 // cron: start the carousel workflow from 20:30 Cairo if today's carousel is not posted (retries every ~30 min, max 3 runs, until 22:30)
@@ -1313,8 +1373,8 @@ async function igCarouselCron(env) {
   if (d.n >= 3 || Date.now() - d.t < 28 * 60000) return { skipped: "wait", n: d.n };
   const repo = "OsamaELfeky567/techdosenews";
   const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/carousel.yml/dispatches`, { method: "POST", headers: { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" }, body: JSON.stringify({ ref: "main" }) });
-  await env.SUBS.put(dk, JSON.stringify({ n: d.n + 1, t: Date.now() }), { expirationTtl: 172800 });
-  if (r.status !== 204) await env.SUBS.put("igcar-last", JSON.stringify({ date, ok: false, error: "dispatch " + r.status, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
+  await kvPut(env, dk, JSON.stringify({ n: d.n + 1, t: Date.now() }), { expirationTtl: 172800 });
+  if (r.status !== 204) await kvPut(env, "igcar-last", JSON.stringify({ date, ok: false, error: "dispatch " + r.status, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
   return { dispatched: r.status, n: d.n + 1 };
 }
 
@@ -1375,25 +1435,32 @@ async function handleVideoStore(env, req, url) {
   if (url.pathname === "/videoupload") {
     const buf = await req.arrayBuffer();
     if (buf.byteLength < 30000 || buf.byteLength > 24 * 1024 * 1024) return json({ ok: false, error: "bad size", size: buf.byteLength }, 422);
-    await env.SUBS.put(`media:${date}:${kind}`, buf, { expirationTtl: 60 * 60 * 24 * 400 });
+    await kvPut(env, `media:${date}:${kind}`, buf, { expirationTtl: 60 * 60 * 24 * 400 }, "high");
     return json({ ok: true, size: buf.byteLength });
   }
   if (url.pathname === "/videocover") {
     const buf = await req.arrayBuffer();
     if (buf.byteLength < 5000 || buf.byteLength > 2 * 1024 * 1024) return json({ ok: false, error: "bad size" }, 422);
-    await env.SUBS.put(`cover:${date}:${kind}`, buf, { expirationTtl: 60 * 60 * 24 * 400 });
+    await kvPut(env, `cover:${date}:${kind}`, buf, { expirationTtl: 60 * 60 * 24 * 400 }, "high");
     return json({ ok: true });
   }
   if (url.pathname === "/videometa") {
     const b = await req.json().catch(() => ({}));
-    await env.SUBS.put(`mmeta:${date}:${kind}`, JSON.stringify({ caption: String(b.caption || "").slice(0, 2000), stories: (b.stories || []).slice(0, 6) }), { expirationTtl: 60 * 60 * 24 * 400 });
+    await kvPut(env, `mmeta:${date}:${kind}`, JSON.stringify({ caption: String(b.caption || "").slice(0, 2000), stories: (b.stories || []).slice(0, 6) }), { expirationTtl: 60 * 60 * 24 * 400 }, "high");
     return json({ ok: true });
   }
   return json({ ok: false }, 404);
 }
-async function handleMediaFile(env, url) {
+// A stored buffer goes out with the type its own bytes say, not the extension the caller asked for: a story
+// slot stores a JPEG, so /v/latest-tease.mp4 used to answer image bytes labelled video/mp4.
+function mediaType(buf) { return buf && buf.byteLength > 2 && new Uint8Array(buf)[0] === 0xFF && new Uint8Array(buf)[1] === 0xD8 ? "image/jpeg" : "video/mp4"; }
+function mediaResponse(buf, req, fallback) {
+  const type = mediaType(buf) || fallback;
+  return new Response(req && req.method === "HEAD" ? null : buf, { headers: { "content-type": type, "content-length": String(buf.byteLength), "cache-control": "no-store" } });
+}
+async function handleMediaFile(env, url, req) {
   let m = url.pathname.match(/^\/c\/(\d{4}-\d{2}-\d{2})-(\w+)\.jpg$/);
-  if (m) { const v = await env.SUBS.get(`cover:${m[1]}:${m[2]}`, { type: "arrayBuffer" }); if (!v) return new Response("not found", { status: 404 }); return new Response(v, { headers: { "content-type": "image/jpeg", "cache-control": "no-store" } }); }
+  if (m) { const v = await env.SUBS.get(`cover:${m[1]}:${m[2]}`, { type: "arrayBuffer" }); if (!v) return new Response("not found", { status: 404 }); return mediaResponse(v, req, "image/jpeg"); }
   // 21 Dec 2026 (for the TikTok agent, via main): a date in the URL means the platform has to be handed a new
   // link every day, and a stale link is indistinguishable from a broken one. /v/latest-<kind>.mp4 serves the
   // newest stored media for that kind (today, then up to two days back) without a new KV write per day.
@@ -1404,12 +1471,14 @@ async function handleMediaFile(env, url) {
       const d = new Date(Date.now() + 2 * 3600e3 - i * 86400e3).toISOString().slice(0, 10);
       const v = await env.SUBS.get(`media:${d}:${kind}`, { type: "arrayBuffer" });
       if (!v) continue;
-      return new Response(v, { headers: { "content-type": wantMp4 ? "video/mp4" : "image/jpeg", "content-length": String(v.byteLength), "cache-control": "no-store", "x-media-date": d } });
+      const r = mediaResponse(v, req, wantMp4 ? "video/mp4" : "image/jpeg");
+      r.headers.set("x-media-date", d);
+      return r;
     }
     return new Response("not found", { status: 404 });
   }
   m = url.pathname.match(/^\/v\/(\d{4}-\d{2}-\d{2})-(\w+)\.(mp4|jpg)$/);
-  if (m) { const v = await env.SUBS.get(`media:${m[1]}:${m[2]}`, { type: "arrayBuffer" }); if (!v) return new Response("not found", { status: 404 }); return new Response(v, { headers: { "content-type": m[3] === "mp4" ? "video/mp4" : "image/jpeg", "content-length": String(v.byteLength), "cache-control": "no-store" } }); }
+  if (m) { const v = await env.SUBS.get(`media:${m[1]}:${m[2]}`, { type: "arrayBuffer" }); if (!v) return new Response("not found", { status: 404 }); return mediaResponse(v, req, m[3] === "mp4" ? "video/mp4" : "image/jpeg"); }
   m = url.pathname.match(/^\/vmeta\/(\d{4}-\d{2}-\d{2})\/(\w+)$/);
   if (m) { const v = await env.SUBS.get(`mmeta:${m[1]}:${m[2]}`); if (!v) return new Response("not found", { status: 404 }); return new Response(v, { headers: { "content-type": "application/json" } }); }
   return new Response("not found", { status: 404 });
@@ -1494,7 +1563,7 @@ async function handleVideoPost(env, req) {
   if (!mraw || !(await env.SUBS.get(`media:${date}:${kind}`, { type: "stream" }))) return json({ ok: false, error: "media not uploaded" }, 404);
   const meta = JSON.parse(mraw), W = "https://td-bot.td-arabi.workers.dev";
   const isReel = cfg.type === "reel", mediaUrl = `${W}/v/${date}-${kind}.${isReel ? "mp4" : "jpg"}`;
-  const save = () => env.SUBS.put(key, JSON.stringify(res), { expirationTtl: 60 * 60 * 24 * 14 });
+  const save = () => kvPut(env, key, JSON.stringify(res), { expirationTtl: 60 * 60 * 24 * 14 });
   // Instagram
   if (!res.ig && env.IG_PAGE_TOKEN) {
     // the trend-desk card may have covered this slot a few minutes ago; one story per slot, not two
@@ -1559,7 +1628,7 @@ async function handleVideoPost(env, req) {
   }
   res.at = new Date().toISOString();
   await save();
-  await env.SUBS.put("vid-last:" + kind, JSON.stringify({ date, ...res }), { expirationTtl: 60 * 60 * 24 * 14 });
+  await kvPut(env, "vid-last:" + kind, JSON.stringify({ date, ...res }), { expirationTtl: 60 * 60 * 24 * 14 });
   return json({ ok: !!(res.ig || res.fb || res.ig_skipped), ...res });
 }
 async function mediaCron(env) {
@@ -1575,8 +1644,8 @@ async function mediaCron(env) {
     // article lands, not 28 minutes later (12 Dec: the third story published 12s after an attempt).
     if (d.n >= 10 || Date.now() - d.t < 10 * 60000) { out[kind] = "wait " + d.n; continue; }
     const r = await fetch(`https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/news-video.yml/dispatches`, { method: "POST", headers: { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" }, body: JSON.stringify({ ref: "main", inputs: { token: await vidToken(env, date, kind), date, kind } }) });
-    await env.SUBS.put(dk, JSON.stringify({ n: d.n + 1, t: Date.now() }), { expirationTtl: 172800 });
-    if (r.status !== 204) await env.SUBS.put("vid-last:" + kind, JSON.stringify({ date, ok: false, error: "dispatch " + r.status, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
+    await kvPut(env, dk, JSON.stringify({ n: d.n + 1, t: Date.now() }), { expirationTtl: 172800 });
+    if (r.status !== 204) await kvPut(env, "vid-last:" + kind, JSON.stringify({ date, ok: false, error: "dispatch " + r.status, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
     out[kind] = "dispatched " + r.status;
   }
   return out;
@@ -1595,7 +1664,7 @@ async function handleTgPost(env, req) {
     if (pg.ok) {
       const h = await pg.text();
       const t = (h.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']*)["']/i) || [])[1] || '';
-      if (t) await env.SUBS.put("push:latest", JSON.stringify({ title: t.replace(/&amp;/g, '&').replace(/&quot;/g, '"'), url: link, at: new Date().toISOString() }), { expirationTtl: 86400 * 7 });
+      if (t) await kvPut(env, "push:latest", JSON.stringify({ title: t.replace(/&amp;/g, '&').replace(/&quot;/g, '"'), url: link, at: new Date().toISOString() }), { expirationTtl: 86400 * 7 });
     }
   } catch (e) {}
   try { const pr = await pushSend(env); console.log('push:', JSON.stringify(pr)); } catch (e) { console.log('push failed:', e.message); }
@@ -1615,7 +1684,7 @@ async function handleTgPost(env, req) {
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_notification: true });
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_notification: true });
   if (!r?.ok) return json({ ok: false, error: "telegram error", detail: r?.description }, 502);
-  await env.SUBS.put(key, String(r.result?.message_id || 1), { expirationTtl: 60 * 60 * 24 * 90 });
+  await kvPut(env, key, String(r.result?.message_id || 1), { expirationTtl: 60 * 60 * 24 * 90 });
   return json({ ok: true, message_id: r.result?.message_id });
 }
 
@@ -1682,7 +1751,7 @@ async function handleAnnounce(env, req) {
   } else if (want("instagram")) out.instagram = { ok: false, error: "ig not configured" };
 
   const anyOk = !!(out.telegram?.ok || out.facebook?.ok || out.instagram?.ok);
-  if (anyOk) await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 60 * 60 * 24 * 365 });
+  if (anyOk) await kvPut(env, key, new Date().toISOString(), { expirationTtl: 60 * 60 * 24 * 365 });
   return json({ ok: anyOk, section: id, ...out });
 }
 
@@ -1720,9 +1789,9 @@ async function dailyTools(env, force) {
     const f = await fetch(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/feed`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: text, link: env.SITE + "/free-tools/", access_token: env.FB_PAGE_TOKEN }) });
     const fj = await f.json().catch(() => ({}));
     res.facebook = !!fj.id;
-    if (fj.id) { await env.SUBS.put(dayKey, String(dayCount + 1), { expirationTtl: 172800 }); await env.SUBS.put("fblast", String(Date.now()), { expirationTtl: 172800 }); }
+    if (fj.id) { await kvPut(env, dayKey, String(dayCount + 1), { expirationTtl: 172800 }); await kvPut(env, "fblast", String(Date.now()), { expirationTtl: 172800 }); }
   }
-  if (res.telegram || res.facebook) await env.SUBS.put(dkey, JSON.stringify(res), { expirationTtl: 172800 });
+  if (res.telegram || res.facebook) await kvPut(env, dkey, JSON.stringify(res), { expirationTtl: 172800 });
   return res;
 }
 
@@ -1786,8 +1855,8 @@ async function handleBatchReport(env, req) {
   try {
     const hist = JSON.parse((await env.SUBS.get("batch-log")) || "[]");
     hist.unshift(row);
-    await env.SUBS.put("batch-log", JSON.stringify(hist.slice(0, 20)), { expirationTtl: 7 * 86400 });
-    await env.SUBS.put("batch-last", JSON.stringify(row), { expirationTtl: 7 * 86400 });
+    await kvPut(env, "batch-log", JSON.stringify(hist.slice(0, 20)), { expirationTtl: 7 * 86400 }, "mid");
+    await kvPut(env, "batch-last", JSON.stringify(row), { expirationTtl: 7 * 86400 }, "mid");
   } catch (e) { stored = false; console.log("batch report not stored:", e && e.message); }
   // 21 Dec 2026 (owner via main): these alerts reached the owner's own chat five times overnight, which is
   // not acceptable - a technical alert is the operator's, not his. Nothing is sent from here any more; the
@@ -1796,7 +1865,7 @@ async function handleBatchReport(env, req) {
   const applyFail = row.failed > 0;
   if (empty || applyFail) {
     console.log("batch guard (no message sent): " + JSON.stringify(row));
-    await env.SUBS.put("batch-last-bad", JSON.stringify(row), { expirationTtl: 3 * 86400 });
+    await kvPut(env, "batch-last-bad", JSON.stringify(row), { expirationTtl: 3 * 86400 });
   }
   return json({ ok: true, stored, row });
 }
@@ -1819,7 +1888,7 @@ async function figuresDispatch(env) {
       headers: { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" },
       body: JSON.stringify({ ref: "main" }),
     });
-    if (r.status === 204) await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 8 * 86400 });
+    if (r.status === 204) await kvPut(env, key, new Date().toISOString(), { expirationTtl: 8 * 86400 });
     return { dispatched: r.status, day };
   } catch (e) { return { error: String((e && e.message) || e).slice(0, 120) }; }
 }
@@ -1829,7 +1898,7 @@ async function batchDispatch(env) {
   const k = "batch-disp";
   const last = Number((await env.SUBS.get(k)) || 0);
   if (Date.now() - last < 10 * 60000) return { skipped: "recent", ago_min: Math.round((Date.now() - last) / 60000) };
-  await env.SUBS.put(k, String(Date.now()), { expirationTtl: 172800 });
+  await kvPut(env, k, String(Date.now()), { expirationTtl: 172800 });
   const r = await fetch(`https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/commit-batch.yml/dispatches`, {
     method: "POST",
     headers: { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" },
@@ -1854,7 +1923,7 @@ async function pacedDispatch(env) {
       const k = "trend-dispatch";
       const last = Number((await env.SUBS.get(k)) || 0);
       if (Date.now() - last > 45 * 60000) {
-        await env.SUBS.put(k, String(Date.now()), { expirationTtl: 172800 });
+        await kvPut(env, k, String(Date.now()), { expirationTtl: 172800 });
         trend = await autoDispatch(env, "trend-desk.yml", 0).catch((e) => ({ error: String(e && e.message) }));
       }
     }
@@ -1875,7 +1944,7 @@ async function genLockAge(env) {
   } catch (e) { return null; }
 }
 async function genLockSet(env) {
-  try { await env.SUBS.put("gen:lock", String(Date.now()), { expirationTtl: 1800 }); } catch (e) {}
+  try { await kvPut(env, "gen:lock", String(Date.now()), { expirationTtl: 1800 }); } catch (e) {}
 }
 async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
   if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
@@ -1959,7 +2028,7 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
   }
   if (force) {
     min = 0;
-    await env.SUBS.put("gen:force:at", String(Date.now()), { expirationTtl: 7200 });
+    await kvPut(env, "gen:force:at", String(Date.now()), { expirationTtl: 7200 });
   }
   if (run && (Date.now() - new Date(run.created_at).getTime() < min * 60000 || run.status !== "completed")) return { skipped: "recent run", min };
   const d = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/dispatches`, {
@@ -1996,8 +2065,8 @@ async function pipelineGuard(env) {
   // the bot - ALERT_CHAT (worker var) or the "alert-chat" KV key - and NEVER falls back to the channel.
   // 21 Dec 2026 (owner via main): a technical alert is the operator's, never the owner's. It is recorded for
   // the monitors to read and report to main; nothing is sent to his chat from here.
-  await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 86400 });
-  await env.SUBS.put("pipeline-alert", JSON.stringify({ at: new Date().toISOString(), fails: fails.length, runs: runs.length, newest: fails[0].run_number, text }), { expirationTtl: 3 * 86400 });
+  await kvPut(env, key, new Date().toISOString(), { expirationTtl: 86400 });
+  await kvPut(env, "pipeline-alert", JSON.stringify({ at: new Date().toISOString(), fails: fails.length, runs: runs.length, newest: fails[0].run_number, text }), { expirationTtl: 3 * 86400 });
   console.log("pipeline guard (no message sent): " + text.replace(/\n/g, " | "));
   return { ok: false, fails: fails.length, alerted: "recorded for the monitors", newest: fails[0].run_number };
 }
@@ -2021,7 +2090,7 @@ async function leakCleanup(env) {
     }
     if (owner) {
       const chatId = String(owner.user.id);
-      await env.SUBS.put("alert-chat", chatId);
+      await kvPut(env, "alert-chat", chatId);
       out.owner = "set";
       const s = await tg(env, "sendMessage", {
         chat_id: chatId,
@@ -2032,7 +2101,7 @@ async function leakCleanup(env) {
       if (!out.dm) out.dm_error = (s && s.description) || "unknown";
     }
   } catch (e) { out.error = String((e && e.message) || e); }
-  await env.SUBS.put("leak-cleanup-v1", JSON.stringify(out), { expirationTtl: 60 * 60 * 24 * 30 });
+  await kvPut(env, "leak-cleanup-v1", JSON.stringify(out), { expirationTtl: 60 * 60 * 24 * 30 });
   console.log("leak cleanup:", JSON.stringify(out));
   return out;
 }
@@ -2070,7 +2139,7 @@ async function slotDispatch(env) {
   for (const h of SLOT_HOURS_UTC) { const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h, 17); if (t <= now && (slot === null || t > slot)) slot = t; }
   if (slot === null) slot = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - 1, 20, 17);
   const iso = new Date(slot).toISOString();
-  const rec = async (o) => { try { await env.SUBS.put("slot-dispatch-last", JSON.stringify(Object.assign({ slot: iso, at: new Date().toISOString() }, o)), { expirationTtl: 86400 }); } catch (e) {} return o; };
+  const rec = async (o) => { try { await kvPut(env, "slot-dispatch-last", JSON.stringify(Object.assign({ slot: iso, at: new Date().toISOString() }, o)), { expirationTtl: 86400 }); } catch (e) {} return o; };
   const idx = await gj(RAWREPO + "data/articles/index.json?t=" + now);
   const arts = Array.isArray(idx) ? idx : [];
   const newest = arts.reduce((m, a) => Math.max(m, new Date(a.date).getTime() || 0), 0);
@@ -2152,7 +2221,7 @@ async function handleRef(env, req) {
   const key = `ref:${day}:${host}`;
   try {
     const n = +(await env.SUBS.get(key)) || 0;
-    await env.SUBS.put(key, String(n + 1), { expirationTtl: 60 * 60 * 24 * 45 });
+    await kvPut(env, key, String(n + 1), { expirationTtl: 60 * 60 * 24 * 45 });
   } catch (e) { return jsonCors(req, { ok: false }, 200); }
   return jsonCors(req, { ok: true });
 }
@@ -2249,7 +2318,7 @@ async function collectStats(env) {
     if (!snap[tdy]) {
       snap[tdy] = cur;
       snap = Object.fromEntries(Object.keys(snap).sort().slice(-60).map((k) => [k, snap[k]]));
-      await env.SUBS.put(snapKey, JSON.stringify(snap));
+      await kvPut(env, snapKey, JSON.stringify(snap));
     }
     const days = Object.keys(snap).sort().filter((k) => k <= tdy);
     const base = days.length > 7 ? days[days.length - 8] : null;
@@ -2274,13 +2343,13 @@ async function collectStats(env) {
     if (!same && (fresh || moved)) {
       if (i >= 0) log[i] = row; else log.push(row);
       log = log.sort((a, b) => (a.date < b.date ? -1 : 1)).slice(-400);
-      await env.SUBS.put("log:daily", JSON.stringify(log));
+      await kvPut(env, "log:daily", JSON.stringify(log));
     }
     out.daily_log_rows = log.length;
   } catch (e) { out.notes.push("سجل البيانات اليومي مش اتكتب: " + String((e && e.message) || e).slice(0, 80)); }
   let hist = JSON.parse((await env.SUBS.get("stats:history")) || "[]");
   const pt = { t: out.updated.slice(0, 16) + "Z", fb_followers: fb.followers ?? null, tg_members: out.telegram.members ?? null, articles: arts.length, pv_today: out.traffic.today.pv };
-  if (!hist.length || hist[hist.length - 1].t.slice(0, 13) !== pt.t.slice(0, 13)) { hist.push(pt); hist = hist.slice(-24 * 60); await env.SUBS.put("stats:history", JSON.stringify(hist)); }
+  if (!hist.length || hist[hist.length - 1].t.slice(0, 13) !== pt.t.slice(0, 13)) { hist.push(pt); hist = hist.slice(-24 * 60); await kvPut(env, "stats:history", JSON.stringify(hist)); }
   out.history = hist.slice(-72);
   // write only when something actually moved: /stats is polled by monitors and the admin page,
   // and an unconditional put here burned the daily KV write quota (13 Dec 2026)
@@ -2288,7 +2357,7 @@ async function collectStats(env) {
     const next = JSON.stringify(out);
     const pv = prev ? JSON.parse(prev) : null;
     const same = pv && JSON.stringify({ ...pv, updated: null, history: null }) === JSON.stringify({ ...out, updated: null, history: null });
-    if (!same) await env.SUBS.put("stats:latest", next); }
+    if (!same) await kvPut(env, "stats:latest", next); }
   return out;
 }
 async function handleStats(env, ctx) {
@@ -2365,7 +2434,7 @@ async function handleReelUpload(env, req, url) {
   const kind = url.searchParams.get("kind") === "cover" ? "cover" : "video";
   const buf = await req.arrayBuffer();
   if (!buf || !buf.byteLength) return json({ ok: false, error: "empty body" }, 400);
-  await env.SUBS.put(REEL_KEY(id, kind), buf);
+  await kvPut(env, REEL_KEY(id, kind), buf);
   return json({ ok: true, id, kind, bytes: buf.byteLength });
 }
 
@@ -2377,7 +2446,7 @@ async function handleReelJob(env, req) {
   if (!publish_at || isNaN(Date.parse(publish_at))) return json({ ok: false, error: "bad publish_at" }, 400);
   const prev = JSON.parse((await env.SUBS.get(REEL_KEY(id, "meta"))) || "null");
   const job = { id, publish_at, caption: String(b.caption || ""), created_at: new Date().toISOString(), status: (prev && prev.status === "published") ? "published" : "pending", video_id: prev && prev.video_id || null };
-  await env.SUBS.put(REEL_KEY(id, "meta"), JSON.stringify(job));
+  await kvPut(env, REEL_KEY(id, "meta"), JSON.stringify(job));
   await reelIndexAdd(env, id);
   return json({ ok: true, job });
 }
@@ -2427,7 +2496,7 @@ async function publishReel(env, id) {
       job.cover = tr.success ? "ok" : String(tr.error?.message || "fail").slice(0, 80);
     } catch (e) { job.cover = "err"; }
   }
-  await env.SUBS.put(REEL_KEY(id, "meta"), JSON.stringify(job));
+  await kvPut(env, REEL_KEY(id, "meta"), JSON.stringify(job));
   return { ok: true, video_id: st.video_id, cover: job.cover || null, published_at: job.published_at };
 }
 
@@ -2465,8 +2534,8 @@ async function handleFbReel(env, req, url) {
     const r = await publishReel(env, jobId);
     if (r.ok) {
       const rec = { date, post_id: r.video_id, video_id: r.video_id, job_id: jobId, at: new Date().toISOString() };
-      await env.SUBS.put("fbreel:" + date, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 30 });
-      await env.SUBS.put("fbreel-last", JSON.stringify(rec));
+      await kvPut(env, "fbreel:" + date, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 30 });
+      await kvPut(env, "fbreel-last", JSON.stringify(rec));
     }
     return json(r, r.ok ? 200 : 502);
   }
@@ -2497,8 +2566,8 @@ async function handleFbReel(env, req, url) {
   if (!fin.success) return json({ ok: false, error: "finish", detail: String(fin.error?.message || "").slice(0, 200) }, 502);
   const post_id = fin.post_id || `${env.FB_PAGE_ID}_${st.video_id}`;
   const rec = { date, post_id, video_id: st.video_id, bytes: buf.byteLength, at: new Date().toISOString() };
-  await env.SUBS.put(key, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 30 });
-  await env.SUBS.put("fbreel-last", JSON.stringify(rec));
+  await kvPut(env, key, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 30 });
+  await kvPut(env, "fbreel-last", JSON.stringify(rec));
   return json({ ok: true, post_id, video_id: st.video_id });
 }
 
@@ -2527,7 +2596,7 @@ async function handleFbDelete(env, url, req) {
     const k = "fbtest-log";
     const a = JSON.parse((await env.SUBS.get(k)) || "[]");
     a.push({ type: "deleted", post_id: postId, url: articleUrl, day: new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10), at: new Date().toISOString() });
-    await env.SUBS.put(k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
+    await kvPut(env, k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
   } catch (e) {}
   return json({ ok: true, deleted: postId, url: articleUrl || null });
 }
@@ -2587,7 +2656,7 @@ async function queueDeferred(env, platform, link) {
   try {
     const k = "socialq:" + platform + ":" + link;
     if (await env.SUBS.get(k)) return k;
-    await env.SUBS.put(k, JSON.stringify({ platform, url: link, at: Date.now(), tries: 0 }), { expirationTtl: 60 * 60 * 24 * 2 });
+    await kvPut(env, k, JSON.stringify({ platform, url: link, at: Date.now(), tries: 0 }), { expirationTtl: 60 * 60 * 24 * 2 });
     return k;
   } catch (e) { return null; }
 }
@@ -2604,7 +2673,7 @@ async function retryDeferredSocial(env) {
       try {
         const f = JSON.parse((await env.SUBS.get("socialq-failed")) || "[]");
         f.push({ platform: rec.platform, url: rec.url, tries: +rec.tries || 0, last_error: rec.last_error || null, queued_at: new Date(+rec.at || now).toISOString(), gave_up_at: new Date().toISOString() });
-        await env.SUBS.put("socialq-failed", JSON.stringify(f.slice(-50)), { expirationTtl: 60 * 60 * 24 * 30 });
+        await kvPut(env, "socialq-failed", JSON.stringify(f.slice(-50)), { expirationTtl: 60 * 60 * 24 * 30 });
         await env.SUBS.delete(k);
       } catch (e) {}
       out.dropped.push({ platform: rec.platform, url: rec.url });
@@ -2612,7 +2681,7 @@ async function retryDeferredSocial(env) {
     }
     // one check per tick: the cron runs every 14 minutes, so waiting here would only stall the tick
     const pub = await publicLive(env, rec.url, "td-arabi-retry", 1);
-    if (!pub.live) { rec.tries = (+rec.tries || 0) + 1; out.waiting++; try { await env.SUBS.put(k, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 2 }); } catch (e) {} continue; }
+    if (!pub.live) { rec.tries = (+rec.tries || 0) + 1; out.waiting++; try { await kvPut(env, k, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 2 }); } catch (e) {} continue; }
     out.tried++;
     const req = new Request("https://td-arabi.com/retry", { method: "POST", body: JSON.stringify({ url: rec.url }) });
     let r = null;
@@ -2623,9 +2692,9 @@ async function retryDeferredSocial(env) {
     } catch (e) { r = { ok: false, error: String(e.message || e) }; }
     const done = r && (r.ok === true) && !(r.skipped === "paced");
     if (done) { out.sent.push({ platform: rec.platform, url: rec.url, id: r.post_id || r.message_id || null, skipped: r.skipped || null }); try { await env.SUBS.delete(k); } catch (e) {} }
-    else { rec.tries = (+rec.tries || 0) + 1; rec.last_error = (r && (r.error || r.skipped)) || "no result"; try { await env.SUBS.put(k, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 2 }); } catch (e) {} }
+    else { rec.tries = (+rec.tries || 0) + 1; rec.last_error = (r && (r.error || r.skipped)) || "no result"; try { await kvPut(env, k, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 2 }); } catch (e) {} }
   }
-  if (out.sent.length || out.dropped.length) { try { await env.SUBS.put("socialq-last", JSON.stringify({ ...out, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 30 }); } catch (e) {} }
+  if (out.sent.length || out.dropped.length) { try { await kvPut(env, "socialq-last", JSON.stringify({ ...out, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 30 }); } catch (e) {} }
   return out;
 }
 async function socialDeadLinkSweep(env) {
@@ -2664,7 +2733,7 @@ async function socialDeadLinkSweep(env) {
     try { prev = JSON.parse((await env.SUBS.get("deadcand:" + link)) || "null"); } catch (e) { prev = null; }
     const confirmed = !!(prev && prev.code === verdict.code && Date.now() - Date.parse(prev.at) >= 10 * 60000);
     if (!confirmed) {
-      try { await env.SUBS.put("deadcand:" + link, JSON.stringify({ at: new Date().toISOString(), code: verdict.code, final_url: verdict.final_url }), { expirationTtl: 86400 }); } catch (e) {}
+      try { await kvPut(env, "deadcand:" + link, JSON.stringify({ at: new Date().toISOString(), code: verdict.code, final_url: verdict.final_url }), { expirationTtl: 86400 }); } catch (e) {}
       out.pending = (out.pending || []).concat([{ url: link, code: verdict.code, final_url: verdict.final_url, note: "first confirmation, waiting 10 minutes" }]);
       continue;
     }
@@ -2674,7 +2743,7 @@ async function socialDeadLinkSweep(env) {
     try {
       const prevAlerts = JSON.parse((await env.SUBS.get("deadlink-alerts")) || "[]");
       prevAlerts.push({ at: new Date().toISOString(), url: link, code: verdict.code, final_url: verdict.final_url, posts: [] });
-      await env.SUBS.put("deadlink-alerts", JSON.stringify(prevAlerts.slice(-50)), { expirationTtl: 60 * 60 * 24 * 30 });
+      await kvPut(env, "deadlink-alerts", JSON.stringify(prevAlerts.slice(-50)), { expirationTtl: 60 * 60 * 24 * 30 });
     } catch (e) {}
     // Facebook: every recorded post id for this link
     const ids = new Set();
@@ -2688,7 +2757,7 @@ async function socialDeadLinkSweep(env) {
       try {
         const log = JSON.parse((await env.SUBS.get("fbtest-log")) || "[]");
         log.push({ type: "deleted", post_id: id, url: link, code: verdict.code, final_url: verdict.final_url, day: new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10), at: new Date().toISOString(), by: "social dead-link sweep" });
-        await env.SUBS.put("fbtest-log", JSON.stringify(log.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
+        await kvPut(env, "fbtest-log", JSON.stringify(log.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
       } catch (e) {}
     }
     if (DELETE_ENABLED) { try { await env.SUBS.delete("fbpost:" + link); } catch (e) {} }
@@ -2708,7 +2777,7 @@ async function socialDeadLinkSweep(env) {
       else out.x_failed.push({ post_id: String(xId), error: r.error || null });
     }
   }
-  try { await env.SUBS.put("social-sweep", JSON.stringify({ ...out, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 30 }); } catch (e) {}
+  try { await kvPut(env, "social-sweep", JSON.stringify({ ...out, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 30 }); } catch (e) {}
   return out;
 }
 async function handleFbStats(env, url, req) {
@@ -2882,7 +2951,7 @@ async function handleReelPublish(env, req, url) {
 
 async function reelIndexAdd(env, id) {
   const idx = JSON.parse((await env.SUBS.get("reel:index")) || "[]");
-  if (!idx.includes(id)) { idx.push(id); await env.SUBS.put("reel:index", JSON.stringify(idx.slice(-40))); }
+  if (!idx.includes(id)) { idx.push(id); await kvPut(env, "reel:index", JSON.stringify(idx.slice(-40))); }
 }
 
 // Public, read-only dashboard for the owner. Renders the same numbers /stats already serves,
@@ -3200,7 +3269,7 @@ async function heartbeatProbe(env) {
     edge: { browser: home.status, googlebot: gbot.status, ok: edgeOk },
     fresh: { newest: newest && newest.date, path: newest && newest.path, slot: slotIso, late, total, ok: freshOk },
   };
-  try { await env.SUBS.put("probe:last", JSON.stringify(out)); } catch (e) { out.store_error = String((e && e.message) || e); }
+  try { await kvPut(env, "probe:last", JSON.stringify(out)); } catch (e) { out.store_error = String((e && e.message) || e); }
   return out;
 }
 
@@ -3248,6 +3317,7 @@ export default {
     if (url.pathname === "/hit" && (req.method === "POST" || req.method === "GET")) return handleHit(env, req, url);
     if (req.method === "GET" && url.pathname === "/hits") return hitsReport(env, url);
     if (req.method === "POST" && url.pathname === "/batchreport") return handleBatchReport(env, req);
+    if (req.method === "GET" && url.pathname === "/kvbudget") return json({ day: kvDay || new Date().toISOString().slice(0, 10), spent: kvSpent < 0 ? null : kvSpent, limit: KV_LIMIT, stop: KV_STOP });
     if (req.method === "GET" && url.pathname === "/batchlog") return json({ last: JSON.parse((await env.SUBS.get("batch-last")) || "null"), hist: JSON.parse((await env.SUBS.get("batch-log")) || "[]") });
     if (req.method === "POST" && url.pathname === "/fbstory") return handleFbStory(env, req);
     if (req.method === "GET" && url.pathname === "/fbstorylast") return json(JSON.parse((await env.SUBS.get("fbstory-last")) || "null"));
@@ -3257,7 +3327,9 @@ export default {
     if (req.method === "GET" && url.pathname === "/iginsights") return handleIgInsights(env, url, req);
     if (req.method === "GET" && url.pathname === "/igstorylast") return json(JSON.parse((await env.SUBS.get("igstory-last")) || "null"));
     if (["/music", "/videoupload", "/videometa", "/videocover"].includes(url.pathname) && (req.method === "POST" || url.pathname === "/music")) return handleVideoStore(env, req, url);
-    if (req.method === "GET" && (url.pathname.startsWith("/v/") || url.pathname.startsWith("/c/") || url.pathname.startsWith("/vmeta/"))) return handleMediaFile(env, url);
+    // 21 Dec 2026 (via main, from the TikTok agent): HEAD on a media path answered 404 because only GET was
+    // routed, so any caller that checks a file with HEAD saw it missing while it was there.
+    if ((req.method === "GET" || req.method === "HEAD") && (url.pathname.startsWith("/v/") || url.pathname.startsWith("/c/") || url.pathname.startsWith("/vmeta/"))) return handleMediaFile(env, url, req);
     if (req.method === "POST" && url.pathname === "/videopost") return handleVideoPost(env, req);
     if (req.method === "OPTIONS" && url.pathname.startsWith("/push/")) return new Response(null, { status: 204, headers: corsHeaders(req) });
     if (req.method === "POST" && url.pathname === "/push/subscribe") return handlePushSubscribe(env, req);
@@ -3377,8 +3449,8 @@ export default {
         try { prev = JSON.parse((await env.SUBS.get("beat:last")) || "null"); } catch (e) { prev = null; }
         const ageMs = prev && prev.at ? Date.now() - Date.parse(prev.at) : Infinity;
         if (ageMs < 10 * 60e3) return;
-        await env.SUBS.put("beat:last", JSON.stringify({ cron, at: beatAt }));
-        if (cron) await env.SUBS.put("beat:" + cron, beatAt);
+        await kvPut(env, "beat:last", JSON.stringify({ cron, at: beatAt }));
+        if (cron) await kvPut(env, "beat:" + cron, beatAt);
       } catch (e) { console.log("beat write failed:", e && e.message); }
     })());
     // Awaited, so "alert-chat" is set before pipelineGuard can run in this same invocation (19 Dec 2026).
@@ -3417,7 +3489,7 @@ export default {
                 r = { dispatched: d.status };
               }
             }
-            await env.SUBS.put("probe:dispatch", JSON.stringify({ at: new Date().toISOString(), tick: n, r }));
+            await kvPut(env, "probe:dispatch", JSON.stringify({ at: new Date().toISOString(), tick: n, r }));
             console.log("probes dispatch:", JSON.stringify(r));
           }
         } catch (e) { console.log("probes dispatch failed:", e && e.message); }
@@ -3441,7 +3513,7 @@ export default {
       try {
         const last = await env.SUBS.get("deadlink:lastrun");
         if (last && Date.now() - Date.parse(last) < 55 * 60e3) return;
-        await env.SUBS.put("deadlink:lastrun", new Date().toISOString(), { expirationTtl: 172800 }).catch(() => {});
+        await kvPut(env, "deadlink:lastrun", new Date().toISOString(), { expirationTtl: 172800 }).catch(() => {});
         const r = await socialDeadLinkSweep(env);
         if (r && (r.dead || []).length) console.log("dead-link sweep:", JSON.stringify(r));
       } catch (e) { console.log("dead-link sweep failed:", e && e.message); }

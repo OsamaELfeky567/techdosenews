@@ -365,30 +365,27 @@ async function handleFbText(env, { text, imageUrl, force }) {
 // one repeated shape reads as a template. New order on every channel: an action first, the news itself,
 // then ONE reason to open it. The action rotates by a hash of the slug so consecutive posts do not match,
 // and the reason comes from the article's own data rather than a fixed sentence.
-const CAPTION_ACTIONS = [
-  "اعرف السعر والمواصفات قبل ما تقرر",
-  "شوف التفاصيل والأرقام الرسمية",
-  "قارن قبل ما تشتري",
-  "اتأكد من السعر الحالي",
-  "افهم الفرق في دقيقة",
-  "اعرف الخبر وتأثيره عليك",
-];
-function captionAction(slug) {
-  const k = String(slug || "");
-  let h = 0;
-  for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
-  return CAPTION_ACTIONS[h % CAPTION_ACTIONS.length];
-}
 function captionReason({ saves, category, egypt } = {}) {
   const s = String(saves || "").trim();
   if (s) return s;                                  // the article's own saving line when it has one
   if (category === "phones") return egypt ? "أقل سعر مرصود في مصر والمواصفات الرسمية" : "المواصفات الرسمية والسعر المتوقع";
   return "التفاصيل الكاملة في صفحة واحدة";
 }
-function captionLines({ action, title, reason }) {
-  // Owner via main, 21 Dec 2026: the first line of every post is the news itself. The promotional opener
-  // ("اتأكد من السعر الحالي", "شوف التفاصيل"...) is gone from Facebook, Telegram and X alike.
+function captionLines({ title, reason }) {
+  // Owner via main, 21 and 22 Dec 2026: the first line of every post is the news itself. The rotating
+  // promotional opener is gone for good - no action line, no format name, nothing above the headline.
   return [title, reason].filter((x) => x && String(x).trim()).join("\n\n");
+}
+// Owner via main, 22 Dec 2026: carousel captions are generated upstream and used to open with a format
+// name ("أهم أخبار التقنية اليوم — <date>:"). The first line of a post is the news, so the top story
+// headline takes that line and the list follows.
+function newsFirstCaption(caption, stories) {
+  const text = String(caption || "");
+  const top = (stories && stories[0] && stories[0].title) || "";
+  if (!top) return text;
+  const lines = text.split("\n");
+  if (/^\s*أهم\s+أخبار\s+التقنية/.test(lines[0] || "")) { lines[0] = top; return lines.join("\n"); }
+  return text;
 }
 
 // Is this link already on the page? Reads the newest posts and looks for the article URL (the utm query is
@@ -501,10 +498,14 @@ async function handleFbPost(env, req) {
     await put(tKey, String(tCount + 1), 172800);
     await put("fblast", String(Date.now()), 172800);
   };
+  // Owner via main, 22 Dec 2026: a post whose headline could not be read is not posted at all. A caption
+  // that opens with a filler line ("التفاصيل الكاملة في صفحة واحدة") reads as an ad, and one went out
+  // on 21 Dec that was only that line.
+  if (!String(sTitle || "").trim()) return json({ ok: false, error: "no headline in the page" }, 422);
   if (wantPhoto) {
     // Owner via main, 18 Dec 2026: no og:description in the caption - it is the same template on every
     // price article, so every such post read alike. Title + site line + the saving line only.
-    const message = captionLines({ action: captionAction((link.split("/news/")[1] || "").replace(/\/$/, "")), title: sTitle, reason: captionReason({ saves, category: metaOf(html, "td:category"), egypt: /مصر/.test(String(desc || "")) }) });
+    const message = captionLines({ title: sTitle, reason: captionReason({ saves, category: metaOf(html, "td:category"), egypt: /مصر/.test(String(desc || "")) }) });
     const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: img, message, access_token: env.FB_PAGE_TOKEN });
     if (f.id) {
       const postId = f.post_id || f.id;
@@ -516,7 +517,7 @@ async function handleFbPost(env, req) {
     // photo failed (image not fetchable): fall through to a normal link post, the slot is not counted as photo
   }
   // keep the message short and link-free (Facebook limits reach of posts with extra external links)
-  const message = captionLines({ action: captionAction((link.split("/news/")[1] || "").replace(/\/$/, "")), title: sTitle, reason: captionReason({ saves, category: metaOf(html, "td:category"), egypt: /مصر/.test(String(desc || "")) }) });
+  const message = captionLines({ title: sTitle, reason: captionReason({ saves, category: metaOf(html, "td:category"), egypt: /مصر/.test(String(desc || "")) }) });
   // 21 Dec 2026 (owner via main): three-day test on link posts. 65 posts, zero reader replies, and the link
   // buried in the first comment - so half the posts from today carry the link in the body and half keep the
   // comment, alternating across the day. The variant is written on every log row so the result can be split
@@ -838,7 +839,7 @@ async function handleFbCarousel(env, req) {
   if (!mr.ok) return json({ ok: false, error: "meta not live", status: mr.status }, 404);
   const meta = await mr.json().catch(() => ({}));
   const images = (meta.images || []).slice(0, 10).map((f) => base + String(f));
-  const caption = String(meta.caption || "").slice(0, 2000);
+  const caption = newsFirstCaption(String(meta.caption || ""), meta.stories).slice(0, 2000);
   if (images.length < 2) return json({ ok: false, error: "too few images" }, 422);
   if (!caption) return json({ ok: false, error: "no caption" }, 422);
   const record = async (o) => { await kvPut(env, "fbcar-last", JSON.stringify(Object.assign({ date, at: new Date().toISOString() }, o)), { expirationTtl: 60 * 60 * 24 * 14 }); return json(o); };
@@ -1153,8 +1154,11 @@ async function handleIgCarousel(env, req) {
   let fbNative = false;
   const fbg = await kvGet(env, "fbnative:" + date);
   if (env.FB_PAGE_TOKEN && fbg.ok && !fbg.value) {
-    const heads = (meta.stories || []).slice(0, 5).map((s, i) => `${i + 1}. ${s.title}`).join("\n");
-    const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: base + slides[0], message: "أهم أخبار التقنية اليوم:\n\n" + heads + "\n\nأي خبر منهم لفت انتباهك أكثر؟ اكتب رقمه في التعليقات 👇", access_token: env.FB_PAGE_TOKEN });
+    const st5 = (meta.stories || []).slice(0, 5);
+    const top = st5.length ? st5[0].title : "";
+    const rest = st5.slice(1).map((s, i) => `${i + 1}. ${s.title}`).join("\n");
+    const msg = (top ? top + "\n\n" : "") + (rest ? "باقي أخبار النهاردة:\n" + rest + "\n\n" : "") + "أي خبر منهم يهمك أكثر؟ اكتب رقمه في التعليقات 👇";
+    const f = await postJson(`https://graph.facebook.com/v21.0/${env.FB_PAGE_ID}/photos`, { url: base + slides[0], message: msg, access_token: env.FB_PAGE_TOKEN });
     if (f.id) { fbNative = true; await kvPut(env, "fbnative:" + date, f.id, { expirationTtl: 172800 }); }
   }
   return json({ ok: true, status: res.status, media_id: res.media_id, permalink, fb_native: fbNative, recovered: !!res.recovered, record_error: res.record_error || null });

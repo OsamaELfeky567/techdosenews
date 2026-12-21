@@ -25,7 +25,9 @@ const MIN_SCORE = +(E.MIN_SCORE || 60);
 // 650 is the owner's floor and it is hard: a draft below it is grown, retried on another model, grown
 // again, and then dropped - the cycle ends with no article. The default is 650 here as well, so a
 // workflow that forgets MIN_WORDS can never quietly lower the gate (12 Dec).
-const MIN_WORDS = +(E.MIN_WORDS || 650);
+// Owner via main, 21 Dec 2026: nothing publishes under 850 words. The median page sat at 689 and that is
+// exactly what a low-value judgment keys on, so the floor is the rule, not the target.
+const MIN_WORDS = +(E.MIN_WORDS || 850);
 const EXPAND_CEILING = +(E.EXPAND_CEILING || 950);  // editorial ceiling for one article
 const EXPAND_ROUNDS = +(E.EXPAND_ROUNDS || 4);   // 18 Dec 2026: provider quota is the bottleneck, four rounds is what a 200-350w draft needs      // append-only expansion rounds per draft
 const MULTI_MIN_CHARS = +(E.MULTI_MIN_CHARS || 5000); // a source shorter than this is combined with related sources

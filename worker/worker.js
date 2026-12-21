@@ -1243,7 +1243,9 @@ async function handleIgMedia(env, url) {
   try {
     const r = await fetch(igG + env.IG_USER_ID + "/media?fields=id,media_type,media_product_type,timestamp,permalink,caption&limit=" + limit + "&access_token=" + env.IG_PAGE_TOKEN);
     const j = await r.json().catch(() => ({}));
-    return json({ ok: r.ok, status: r.status, media: (j.data || []).map((m) => ({ id: m.id, type: m.media_product_type || m.media_type, at: m.timestamp, url: m.permalink, caption: String(m.caption || "").slice(0, 90) })), error: j.error?.message });
+    // 22 Dec 2026 (owner via main): media_product_type is FEED for every feed item, carousel or single
+    // image, so a carousel read as a plain photo. media_type is the field that tells them apart.
+    return json({ ok: r.ok, status: r.status, media: (j.data || []).map((m) => ({ id: m.id, type: m.media_type || m.media_product_type, product_type: m.media_product_type || null, at: m.timestamp, url: m.permalink, caption: String(m.caption || "").slice(0, 90) })), error: j.error?.message });
   } catch (e) { return json({ ok: false, error: String(e && e.message) }, 502); }
 }
 // Live Instagram stories on the account (id, time, permalink) - used to confirm a story
@@ -3798,6 +3800,17 @@ export default {
     // Two keys a tick, and only every third tick: every state write is two or three GitHub calls and the
     // cron has to keep enough subrequests for the batch dispatch, which is what actually publishes.
     if (Math.floor(Date.now() / 60000) % 3 === 0) ctx.waitUntil(stateMigrateStep(env).then((r) => console.log("state migrate:", JSON.stringify(r))).catch((e) => console.log("state migrate failed:", e && e.message)));
+    // One-shot (owner via main, 22 Dec 2026): the 21 Dec carousel went out on Instagram at 19:17Z but its
+    // record was never written, so /stats still showed 20 Dec. Backfilled from the API's own media id.
+    if (Date.now() < Date.parse("2026-12-22T06:00:00Z") && !(await stGet(env, "backfill:igcar:2026-12-21"))) {
+      try {
+        const cur = JSON.parse((await stGet(env, "igcar-last")) || "null");
+        if (!cur || String(cur.date || "") < "2026-12-21") {
+          await kvPut(env, "igcar-last", JSON.stringify({ date: "2026-12-21", ok: true, status: "published", media_id: "18102600563444112", permalink: "https://www.instagram.com/p/DhONY0zI0_f/", slides: 7, backfilled: true, at: "2026-12-21T19:17:12.000Z" }), { expirationTtl: 60 * 60 * 24 * 30 }, "high");
+        }
+        await kvPut(env, "backfill:igcar:2026-12-21", "done", { expirationTtl: 60 * 60 * 24 * 30 }, "high");
+      } catch (e) { console.log("igcar backfill failed:", e && e.message); }
+    }
     // One-shot (owner via main, 21 Dec 2026): the duplicate channel posts. Keeps 142 of 142/143/145 and
     // 140 of 140/146. Idempotent - a second pass finds nothing to delete - and it stops itself at the
     // deadline below, so it can never remove anything later.

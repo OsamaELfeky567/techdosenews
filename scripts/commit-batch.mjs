@@ -310,6 +310,20 @@ try {
 //  2) a patch that DELETES one is never normal - stop the whole batch, keep the artifacts, and report it at once.
 // (A stale copy of scripts/commit-batch.mjs once rode inside a batch commit and silently reverted a rule; the
 //  cut keeps that from happening without stopping publishing.)
+// 22 Dec 2026 (owner via main): a stale carousel patch deleted carousel/2026-12-21 twenty minutes after
+// that carousel had been published, so /carousel/2026-12-21/meta.json answered 404 until it was restored
+// by hand. A carousel is built once and never removed: a deletion under carousel/ is undone, the rest of
+// the batch ships.
+try {
+  const carDel = run("git", ["diff", "--cached", "--name-status", "--", "carousel"]).trim().split("\n").filter((l) => /^D/.test(l));
+  if (carDel.length) {
+    say("carousel deletions undone: " + carDel.join(" | ").slice(0, 300));
+    for (const line of carDel) {
+      const path = line.split("\t")[1];
+      if (path) { try { run("git", ["checkout", "HEAD", "--", path]); } catch (e) {} }
+    }
+  }
+} catch (e) { say("carousel delete guard failed: " + String(e.message || e).slice(0, 150)); }
 const pipeStaged = run("git", ["diff", "--cached", "--name-status", "--", "scripts", "worker", "workers"]).trim();
 if (pipeStaged) {
   const pipeLines = pipeStaged.split("\n").filter(Boolean);

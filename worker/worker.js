@@ -987,15 +987,22 @@ async function stRelease(env, tag) {
   if (!tag) ghRelId = j.id;
   return j.id;
 }
+let stAssetsCache = { at: 0, rel: 0, map: null };
 async function stAssets(env, rel) {
+  if (stAssetsCache.map && stAssetsCache.rel === rel && Date.now() - stAssetsCache.at < 45000) return new Map(stAssetsCache.map);
   const r = await fetch("https://api.github.com/repos/" + GH_STATE_REPO + "/releases/" + rel + "/assets?per_page=100", { headers: ghHeaders(env) });
   if (!r.ok) throw new Error("assets " + r.status);
   const j = await r.json();
   const m = new Map();
   for (const a of (Array.isArray(j) ? j : [])) m.set(a.name, a.id);
+  stAssetsCache = { at: Date.now(), rel, map: m };
   return m;
 }
+const stBodyCache = new Map();          // shard -> { at, map }
 async function stReadShard(env, shard, tag) {
+  const ck = (tag || GH_STATE_TAG) + "/" + shard;
+  const hit = stBodyCache.get(ck);
+  if (hit && Date.now() - hit.at < 4000) return { ...hit.map };
   const rel = await stRelease(env, tag);
   const ids = await stAssets(env, rel);
   const id = ids.get(shard + ".json");
@@ -1003,7 +1010,10 @@ async function stReadShard(env, shard, tag) {
   const r = await fetch("https://api.github.com/repos/" + GH_STATE_REPO + "/releases/assets/" + id, { headers: ghHeaders(env, { accept: "application/octet-stream" }) });
   if (!r.ok) throw new Error("asset read " + r.status);
   const txt = await r.text();
-  try { return JSON.parse(txt) || {}; } catch (e) { return {}; }
+  let parsed = {};
+  try { parsed = JSON.parse(txt) || {}; } catch (e) { parsed = {}; }
+  stBodyCache.set(ck, { at: Date.now(), map: parsed });
+  return { ...parsed };
 }
 async function stWriteShard(env, shard, map, tag) {
   const rel = await stRelease(env, tag);
@@ -1015,6 +1025,8 @@ async function stWriteShard(env, shard, map, tag) {
   }
   const u = await fetch("https://uploads.github.com/repos/" + GH_STATE_REPO + "/releases/" + rel + "/assets?name=" + encodeURIComponent(name), { method: "POST", headers: ghHeaders(env, { "content-type": "application/json" }), body: JSON.stringify(map) });
   if (!u.ok) throw new Error("asset upload " + u.status);
+  stBodyCache.set((tag || GH_STATE_TAG) + "/" + shard, { at: Date.now(), map: { ...map } });
+  stAssetsCache = { at: 0, rel: 0, map: null };
   return true;
 }
 async function stGet(env, key) {
@@ -3778,6 +3790,9 @@ export default {
         if (cron) await kvPut(env, "beat:" + cron, beatAt);
       } catch (e) { console.log("beat write failed:", e && e.message); }
     })());
+    // 22 Dec 2026: the batch dispatch runs first, before anything that can spend the invocation's
+    // subrequest budget. It is what actually publishes; the rest of the tick can wait a round.
+    ctx.waitUntil(batchDispatch(env).then((r) => console.log('batch dispatch:', JSON.stringify(r))).catch((e) => console.log('batch dispatch failed:', e.message)));
     // Awaited, so "alert-chat" is set before pipelineGuard can run in this same invocation (19 Dec 2026).
     try { await leakCleanup(env); } catch (e) { console.log("leak cleanup failed:", e && e.message); }
     // Two keys a tick, and only every third tick: every state write is two or three GitHub calls and the
@@ -3882,7 +3897,7 @@ export default {
     // 58-79 - a real interval of ~80 minutes, not 40. The gate now sits below the cadence on purpose.
     // 24 hours (owner, 20 Dec 23:54): publishing no longer waits for a morning hour.
     if (true) ctx.waitUntil(pacedDispatch(env).then((r) => console.log('paced dispatch:', JSON.stringify(r))).catch((e) => console.log('paced dispatch failed:', e.message)));
-    ctx.waitUntil(batchDispatch(env).then((r) => console.log('batch dispatch:', JSON.stringify(r))).catch((e) => console.log('batch dispatch failed:', e.message)));
+
     if (cairoH >= 7 && cairoH < 24) ctx.waitUntil(autoDispatch(env, "trend-desk.yml", 200).then((r) => console.log('trend dispatch:', JSON.stringify(r))).catch((e) => console.log('trend dispatch failed:', e.message)));
     // GitHub's own scheduler cannot be relied on (Actions disruption 7 Dec 2026 left every cron dead in this
     // repo), so the workflows that only had a cron get a keeper here. Each call is gated by the age of that

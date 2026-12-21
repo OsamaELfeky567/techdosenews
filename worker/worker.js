@@ -448,7 +448,19 @@ async function handleFbPost(env, req) {
   const html = page.html;
   const title = metaOf(html, "og:title"), desc = metaOf(html, "og:description"), img = metaOf(html, "og:image");
   // Known name first + the saving line before the link (owner, 7 Dec 2026).
-  const sTitle = metaOf(html, "td:social_title") || title, saves = metaOf(html, "td:saves");
+  let sTitle = metaOf(html, "td:social_title") || title;
+  // Owner via main, 21 Dec 2026: the first line of every post is the news. When the page gives no title (an
+  // older page, or a fetch that came back without meta), take the headline from the article index by path
+  // instead of shipping a caption that starts with the reason line.
+  if (!String(sTitle || "").trim()) {
+    try {
+      const idx = await (await fetch(RAWREPO + "data/articles/index.json?t=" + Date.now(), { headers: { "user-agent": "td-bot" } })).json();
+      const want = String(link).replace(env.SITE, "").replace(/\/+$/, "") + "/";
+      const a = (Array.isArray(idx) ? idx : []).find((x) => String((x && x.path) || "").replace(/\/+$/, "") + "/" === want);
+      if (a && a.title) sTitle = String(a.title).slice(0, 200);
+    } catch (e) {}
+  }
+  const saves = metaOf(html, "td:saves");
   const dIdx = Math.max(0, Math.round((Date.parse(dayKey.slice(6)) - Date.parse("2026-11-29")) / 86400e3));
   const photoSlot = [0, 1, 2, 0, 1, 2, 0][dIdx % 7];
   const WM = /gsmarena|wccftech|sammobile|phonearena|gettyimages|shutterstock|alamy|youtube|ytimg|twitter|twimg|fbcdn|instagram/i; // hosts whose images usually carry another site/app logo or watermark

@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
-  actions: read
+  actions: write    # delete an artifact once its patch has landed (21 Dec 2026)
   pages: read
 jobs:
   batch:

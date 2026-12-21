@@ -10,7 +10,7 @@
 // fails the gate, is named in the log and in the batch report), nothing is committed when nothing changed,
 // and no commit is made while a data/*.json is invalid or a file carries git conflict markers.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, existsSync, statSync, readFileSync, unlinkSync } from "node:fs";
+import { mkdtempSync, existsSync, statSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkFiles, patchPaths } from "./batch-validate.mjs";
@@ -41,6 +41,53 @@ function dropArtifacts(ids) {
     try { run("gh", ["api", "-X", "DELETE", `/repos/${REPO}/actions/artifacts/${id}`], { stdio: ["ignore", "ignore", "ignore"] }); }
     catch (e) { say("could not delete artifact " + id + ": " + String(e.message || e).slice(0, 100)); }
   }
+}
+
+// A conflicted data json is usually a list (articles index, archive, list) where main and the patch each
+// added entries. Taking one side drops somebody's article, so merge the two sides by id instead. Anything
+// that does not parse on both sides keeps main's copy.
+function mergeConflictedJson(f) {
+  try {
+    const ours = JSON.parse(run("git", ["show", ":2:" + f]));
+    const theirs = JSON.parse(run("git", ["show", ":3:" + f]));
+    if (!Array.isArray(ours) || !Array.isArray(theirs)) return false;
+    const key = (x) => (x && (x.id || x.path || x.url)) || JSON.stringify(x).slice(0, 40);
+    const map = new Map();
+    for (const x of ours) map.set(key(x), x);
+    for (const x of theirs) {
+      const k = key(x);
+      const prev = map.get(k);
+      if (!prev) { map.set(k, x); continue; }
+      if (String(x.date || "") > String(prev.date || "")) map.set(k, x);
+    }
+    writeFileSync(f, JSON.stringify([...map.values()], null, 1) + "\n");
+    run("git", ["add", "--", f]);
+    return true;
+  } catch (e) { return false; }
+}
+
+// A patch whose generated HTML conflicts can still carry the article itself. data/ and news/ are the work;
+// every page is derived from them, so apply just those and rebuild.
+function dataOnlyPatch(patch, dir) {
+  let txt = "";
+  try { txt = readFileSync(patch, "utf8"); } catch (e) { return null; }
+  const keep = txt.split(/^(?=diff --git )/m).filter((p) => /^diff --git a\/(data|news)\//.test(p));
+  if (!keep.length) return null;
+  const out = join(dir, "data-only.patch");
+  writeFileSync(out, keep.join(""));
+  return out;
+}
+
+function conflicted() {
+  try { return run("git", ["diff", "--name-only", "--diff-filter=U"]).trim().split("\n").filter(Boolean); } catch (e) { return []; }
+}
+
+function resolveConflicts(files) {
+  for (const f of files) {
+    if (/^data\/.*\.json$/.test(f) && mergeConflictedJson(f)) { say("merged " + f + " by id"); continue; }
+    try { run("git", ["checkout", "--ours", "--", f]); } catch (e) {}
+  }
+  try { run("git", ["add", "-A"]); } catch (e) {}
 }
 
 // A patch that fails the gate is undone file by file, so the patches before it stay applied and the bad one
@@ -91,20 +138,33 @@ for (const a of arts) {
     applyError = e;
   }
   if (applyError) {
-    // A patch built on a main that has since moved conflicts on the generated pages. Dropping it loses the
-    // article the run already announced. The data files apply cleanly; the HTML is derived, so keep main's
-    // copy of every conflicted file and rebuild the pages from the patched data.
-    let cf = [];
-    try { cf = run("git", ["diff", "--name-only", "--diff-filter=U"]).trim().split("\n").filter(Boolean); } catch (e2) {}
-    if (!cf.length) {
-      failed.push({ id: a.id, error: "apply: " + String(applyError.message || applyError).slice(0, 140) });
-      continue;
+    // A patch built on a main that has since moved conflicts on the generated pages, or on a counter file.
+    // Dropping it loses the article the run already announced, so keep what is ours for the pages, merge the
+    // data lists by id, and rebuild every page from the patched data.
+    const cf = conflicted();
+    if (cf.length) {
+      say("conflicts on " + cf.length + " file(s) from artifact " + a.id + " - resolving and rebuilding: " + cf.slice(0, 6).join(", "));
+      resolveConflicts(cf);
+      try { run("node", ["scripts/build-site.mjs", "--all"]); } catch (e3) { say("rebuild after conflict failed: " + String(e3.message || e3).slice(0, 120)); }
+      try { run("git", ["add", "-A"]); } catch (e3) {}
+    } else {
+      const slim = dataOnlyPatch(patch, dir);
+      let ok = false;
+      if (slim) {
+        try { run("git", ["apply", "--3way", "--whitespace=nowarn", slim]); ok = true; } catch (e4) { ok = conflicted().length > 0; }
+        if (ok) {
+          const cf3 = conflicted();
+          say("artifact " + a.id + " applied as data-only; resolving " + cf3.length + " conflicted file(s)");
+          resolveConflicts(cf3);
+          try { run("node", ["scripts/build-site.mjs", "--all"]); } catch (e4) { say("rebuild failed: " + String(e4.message || e4).slice(0, 120)); }
+          try { run("git", ["add", "-A"]); } catch (e4) {}
+        }
+      }
+      if (!ok) {
+        failed.push({ id: a.id, error: "apply: " + String(applyError.message || applyError).slice(0, 140) });
+        continue;
+      }
     }
-    say("conflicts on " + cf.length + " file(s) from artifact " + a.id + " - keeping main's copy and rebuilding: " + cf.slice(0, 6).join(", "));
-    for (const f of cf) { try { run("git", ["checkout", "--ours", "--", f]); } catch (e3) {} }
-    try { run("git", ["add", "-A"]); } catch (e3) {}
-    try { run("node", ["scripts/build-site.mjs", "--all"]); } catch (e3) { say("rebuild after conflict failed: " + String(e3.message || e3).slice(0, 120)); }
-    try { run("git", ["add", "-A"]); } catch (e3) {}
   }
   // The gate: no conflict markers anywhere, every data json parses, every news page is a full document.
   const problems = checkFiles(touched);

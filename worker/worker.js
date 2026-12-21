@@ -1067,6 +1067,15 @@ async function handleStoryDelete(env, req) {
   }
   return json(out);
 }
+async function handleIgMedia(env, url) {
+  if (!env.IG_PAGE_TOKEN || !env.IG_USER_ID) return json({ ok: false, error: "ig not configured" }, 503);
+  const limit = Math.min(25, +(url.searchParams.get("limit") || 10));
+  try {
+    const r = await fetch(igG + env.IG_USER_ID + "/media?fields=id,media_type,media_product_type,timestamp,permalink,caption&limit=" + limit + "&access_token=" + env.IG_PAGE_TOKEN);
+    const j = await r.json().catch(() => ({}));
+    return json({ ok: r.ok, status: r.status, media: (j.data || []).map((m) => ({ id: m.id, type: m.media_product_type || m.media_type, at: m.timestamp, url: m.permalink, caption: String(m.caption || "").slice(0, 90) })), error: j.error?.message });
+  } catch (e) { return json({ ok: false, error: String(e && e.message) }, 502); }
+}
 // Live Instagram stories on the account (id, time, permalink) - used to confirm a story
 // really went up, and to find duplicates when a publish retried.
 async function handleIgStories(env) {
@@ -1683,6 +1692,13 @@ async function mediaCron(env) {
     const done = JSON.parse((await env.SUBS.get(`mpost:${date}:${kind}`)) || "{}");
     if (done.ig || done.fb) { out[kind] = "posted"; continue; }
     if (cfg.after) { const afters = Array.isArray(cfg.after) ? cfg.after : [cfg.after]; let ready = false; for (const a of afters) { const pre = JSON.parse((await env.SUBS.get(`mpost:${date}:${a}`)) || "{}"); if (pre.ig || pre.fb) { ready = true; break; } } if (!ready) { out[kind] = "waiting for " + afters.join(" or "); continue; } }
+    // 21 Dec 2026: the "posted" record lives in KV, and when the daily write limit is reached it cannot be
+    // written - so this loop re-dispatched the same evening brief every 14 minutes and Instagram got it three
+    // times in half an hour. The media itself is the reliable signal: if it exists (KV or the GitHub release
+    // the fallback writes), the slot has already been produced and is not dispatched again.
+    const mediaThere = !!(await env.SUBS.get(`media:${date}:${kind}`, { type: "stream" }))
+      || await ghMediaExists(ghMediaUrl(date, kind, "mp4")) || await ghMediaExists(ghMediaUrl(date, kind, "jpg"));
+    if (mediaThere) { out[kind] = "media already stored"; continue; }
     const dk = `mdisp:${date}:${kind}`, d = JSON.parse((await env.SUBS.get(dk)) || '{"n":0,"t":0}');
     // a slot that missed because the story pool was one short should go out as soon as the next
     // article lands, not 28 minutes later (12 Dec: the third story published 12s after an attempt).
@@ -3377,6 +3393,9 @@ export default {
     if (req.method === "POST" && url.pathname === "/storydelete") return handleStoryDelete(env, req);
     if (req.method === "GET" && url.pathname === "/igcheck") return handleIgCheck(env, url);
     if (req.method === "GET" && url.pathname === "/igstories") return handleIgStories(env);
+    // 21 Dec 2026 (owner via main): the evening brief went out three times in half an hour and nothing could
+    // list the account's recent media to find the duplicates. Read-only.
+    if (req.method === "GET" && url.pathname === "/igmedia") return handleIgMedia(env, url);
     if (req.method === "GET" && url.pathname === "/iginsights") return handleIgInsights(env, url, req);
     if (req.method === "GET" && url.pathname === "/igstorylast") return json(JSON.parse((await env.SUBS.get("igstory-last")) || "null"));
     if (["/music", "/videoupload", "/videometa", "/videocover"].includes(url.pathname) && (req.method === "POST" || url.pathname === "/music")) return handleVideoStore(env, req, url);

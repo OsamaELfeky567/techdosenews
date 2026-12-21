@@ -1521,7 +1521,7 @@ function entityKey(c) {
   const w = String(c.title || '').split(/\s+/).find((x) => x.length > 4 && !stop.has(x));
   return w ? w.toLowerCase() : '';
 }
-function entityHistoryProblem(c) {
+function entityHistoryProblem(c, opts) {
   const title = String(c.title || '');
   if (US_LOCAL.test(title + ' ' + String(c.fullText || '').slice(0, 400)) && !GULF_EG_ANGLE.test(title)) return 'US-local story with no Egypt/Gulf angle';
   const key = entityKey(c);
@@ -1591,8 +1591,13 @@ function entityHistoryProblem(c) {
   const ofEntity = recent.filter(a => [a.title, ...(a.tags || []), a.primary_company || ''].join(' ').toLowerCase().includes(key));
   const day = ofEntity.filter(a => now - new Date(a.date).getTime() < h24);
   if (c.evergreen) {
+    // Owner via main, 21 Dec 2026: the evergreen cap must never close a slot. It only decides the ORDER -
+    // a news candidate always wins over an evergreen page - and when nothing but evergreen is left, the page
+    // is published instead of ending the run with nothing. (The cap still keeps the day at 6 permanent pages
+    // whenever real news exists.)
     const evToday = index.filter(a => { const t = a.date ? new Date(a.date).getTime() : 0; return t && now - t < h24 && /أرخص موبايل |مقارنة أسعار نماذج|أفضل موبايل |ولا .*مقارنة الأسعار/.test(String(a.title || '')); });
-    if (evToday.length >= 6) return 'evergreen daily cap: 6 permanent pages already today';
+    const capApplies = !(opts && opts.onlyEvergreenLeft);
+    if (capApplies && evToday.length >= 6) return 'evergreen daily cap: 6 permanent pages already today';
   } else if (day.length >= 3) return `entity daily cap: ${key} already has ${day.length} today`;
   if (/gta|جي تي ايه/.test(key) && day.length >= 2) return `topic cap: GTA already has ${day.length} today`;
   if (ofEntity.some(a => sameTopic(a.title, title) && !evApart(a.title, title))) return `same event within 72h: ${key}`;
@@ -1609,7 +1614,10 @@ function entityHistoryProblem(c) {
     if (Date.now() - runStart > RUN_BUDGET_MS) { log('time budget spent - stop trying new candidates'); res.errors.push('time budget spent after ' + (res.tried || []).length + ' candidates'); break; }
     log('try:', (c.bsRank ? 'best-seller #' + c.bsRank + ' | ' : '') + c.sourceName, '|', c.title);
     c._used = true;
-    { const eh = entityHistoryProblem(c); if (eh) { res.errors.push('candidate rejected: ' + eh); reject(c, eh); continue; } }
+    // Is any non-evergreen candidate still untried? If not, an evergreen page may go over the cap rather than
+    // leave the slot empty (owner via main, 21 Dec 2026).
+    const onlyEvergreenLeft = !uniq.some((x) => !x._used && !x.evergreen);
+    { const eh = entityHistoryProblem(c, { onlyEvergreenLeft }); if (eh) { res.errors.push('candidate rejected: ' + eh); reject(c, eh); continue; } }
     (res.tried = res.tried || []).push(c.sourceName);
     c.fullText = c.text;
     if (!c.noFetch && c.link) { try { const t = strip(await get('https://r.jina.ai/' + c.link, 15000, { Accept: 'text/plain' })); if (t.length > c.text.length) c.fullText = t.slice(0, 7000); } catch {} }

@@ -2556,12 +2556,18 @@ async function publishReel(env, id) {
 // 20 Dec 2026: the Facebook agent read a 404 on /fbreel and reported the endpoint did not exist - GET was
 // never routed, so a plain status check looked like a missing endpoint. GET answers that, and a stored reel
 // job or a video URL can be published without shipping the bytes through the request body.
-async function handleFbReelStatus(env) {
+// 21 Dec 2026 (owner via main): one reel a day was all this allowed, because the dedupe key was the date
+// alone - the Facebook agent had a second, ready reel and could not publish it. The key is now date + slot
+// (?slot=am|pm|evening, or ?seq=2). A call with no slot keeps the old key exactly, so nothing that works
+// today breaks; a slot call gets its own key and its own record.
+function reelSlotKey(date, slot) { return slot && slot !== "default" ? "fbreel:" + date + ":" + slot : "fbreel:" + date; }
+async function handleFbReelStatus(env, url) {
   if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
   const today = cairoNow().date;
-  const todayRec = await env.SUBS.get("fbreel:" + today);
+  const slot = String(url.searchParams.get("slot") || url.searchParams.get("seq") || "").trim();
+  const todayRec = await env.SUBS.get(reelSlotKey(today, slot));
   const last = JSON.parse((await env.SUBS.get("fbreel-last")) || "null");
-  return json({ ok: true, endpoint: "POST /fbreel", today, posted_today: !!todayRec, today_record: todayRec ? JSON.parse(todayRec) : null, last });
+  return json({ ok: true, endpoint: "POST /fbreel", today, slot: slot || "default", posted_today: !!todayRec, today_record: todayRec ? JSON.parse(todayRec) : null, last });
 }
 async function handleFbReel(env, req, url) {
   if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
@@ -2569,6 +2575,9 @@ async function handleFbReel(env, req, url) {
   const isJson = (req.headers.get("content-type") || "").toLowerCase().includes("application/json");
   const body = isJson ? await req.json().catch(() => ({})) : {};
   const date = String(body.date || url.searchParams.get("date") || now.date);
+  // 21 Dec 2026 (owner via main): a slot makes the dedupe key date + slot; no slot keeps the old behaviour.
+  const slot = String(body.slot || body.seq || url.searchParams.get("slot") || url.searchParams.get("seq") || "").trim();
+  const slotKey = reelSlotKey(date, slot);
   const caption = String(body.caption || url.searchParams.get("caption") || "").slice(0, 2000);
   const dry = String(body.dry || url.searchParams.get("dry") || "") === "1";
   const jobId = String(body.job_id || url.searchParams.get("job_id") || "");
@@ -2577,16 +2586,16 @@ async function handleFbReel(env, req, url) {
   if (jobId) {
     const r = await publishReel(env, jobId);
     if (r.ok) {
-      const rec = { date, post_id: r.video_id, video_id: r.video_id, job_id: jobId, at: new Date().toISOString() };
-      await kvPut(env, "fbreel:" + date, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 30 });
+      const rec = { date, slot: slot || "default", post_id: r.video_id, video_id: r.video_id, job_id: jobId, at: new Date().toISOString() };
+      await kvPut(env, slotKey, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 30 });
       await kvPut(env, "fbreel-last", JSON.stringify(rec));
     }
     return json(r, r.ok ? 200 : 502);
   }
   if (!caption) return json({ ok: false, error: "no caption" }, 422);
-  const key = "fbreel:" + date;
+  const key = slotKey;
   const prev = await env.SUBS.get(key);
-  if (prev) { const p = JSON.parse(prev); return json({ ok: true, skipped: "already posted", post_id: p.post_id, video_id: p.video_id }); }
+  if (prev) { const p = JSON.parse(prev); return json({ ok: true, skipped: "already posted", slot: slot || "default", post_id: p.post_id, video_id: p.video_id }); }
   let buf = null;
   if (body.video_url) {
     const vr = await fetch(String(body.video_url)).catch(() => null);
@@ -2609,7 +2618,7 @@ async function handleFbReel(env, req, url) {
   const fin = await postJson(`${igG}${env.FB_PAGE_ID}/video_reels`, { upload_phase: "finish", video_id: st.video_id, video_state: "PUBLISHED", description: caption, access_token: env.FB_PAGE_TOKEN });
   if (!fin.success) return json({ ok: false, error: "finish", detail: String(fin.error?.message || "").slice(0, 200) }, 502);
   const post_id = fin.post_id || `${env.FB_PAGE_ID}_${st.video_id}`;
-  const rec = { date, post_id, video_id: st.video_id, bytes: buf.byteLength, at: new Date().toISOString() };
+  const rec = { date, slot: slot || "default", post_id, video_id: st.video_id, bytes: buf.byteLength, at: new Date().toISOString() };
   await kvPut(env, key, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 30 });
   await kvPut(env, "fbreel-last", JSON.stringify(rec));
   return json({ ok: true, post_id, video_id: st.video_id });
@@ -3349,7 +3358,7 @@ export default {
     if (req.method === "GET" && url.pathname === "/social/retry") return json(await retryDeferredSocial(env));
     if (req.method === "POST" && url.pathname === "/fbcarousel") return handleFbCarousel(env, req);
     if (req.method === "POST" && url.pathname === "/fbreel") return handleFbReel(env, req, url);
-    if (req.method === "GET" && url.pathname === "/fbreel") return handleFbReelStatus(env);
+    if (req.method === "GET" && url.pathname === "/fbreel") return handleFbReelStatus(env, url);
     if (req.method === "GET" && url.pathname === "/fbstats") {
       try { return await handleFbStats(env, url, req); }
       catch (e) { return json({ ok: false, error: "fbstats failed: " + String((e && e.message) || e).slice(0, 200) }); }

@@ -247,19 +247,6 @@ if (!dirty) {
 }
 const files = dirty.split("\n").length;
 run("git", ["add", "-A"]);
-// 21 Dec 2026: the batch commit itself reverted my own pipeline fix once - a stale copy of
-// scripts/commit-batch.mjs arrived inside a producer patch and `git add -A` committed it, which put the
-// old refuse-the-whole-patch rule back on main. A batch commit never carries pipeline files: main's copy
-// stays and pipeline changes ship from my own commits, the same way .github is handled below.
-for (const d of ["scripts", "worker", "workers"]) {
-  try {
-    const pf = run("git", ["diff", "--cached", "--name-only", "--", d]).trim();
-    if (pf) {
-      say("pipeline files kept as main's: " + pf.replace(/\n/g, " ").slice(0, 300));
-      run("git", ["checkout", "HEAD", "--", d]);
-    }
-  } catch (e) { say("could not reset " + d + ": " + String(e.message || e).slice(0, 120)); }
-}
 // Final gate over everything that is about to be committed, not only what the patches named.
 // 21 Dec 2026: GitHub refuses any push from the Actions token that creates or updates a file under
 // .github/ ("refusing to allow a GitHub App to create or update workflow"), and one producer patch carrying a
@@ -281,6 +268,17 @@ try {
   if (out && !/"changes":0/.test(out)) say("index consistency: " + out.trim().slice(0, 300));
   run("git", ["add", "-A"]);
 } catch (e) { say("index consistency failed: " + String(e.message || e).slice(0, 200)); }
+// Owner via main, 21 Dec 2026: a pipeline file must never ride inside a batch commit - a stale copy of
+// scripts/commit-batch.mjs did exactly that and silently put the old refuse-the-whole-patch rule back on main.
+// Do not repair it quietly: stop the whole batch, keep the artifacts, and report it so main hears immediately.
+const pipeStaged = run("git", ["diff", "--cached", "--name-status", "--", "scripts", "worker", "workers"]).trim();
+if (pipeStaged) {
+  const line = pipeStaged.replace(/\n/g, " | ").slice(0, 400);
+  say("STOP: this batch would commit pipeline files, nothing committed: " + line);
+  await report({ applied: applied.length, failed: failed.length, files: 0, committed: false, error: "pipeline files in a batch commit: " + line.slice(0, 250) });
+  console.log(JSON.stringify({ ok: false, applied: applied.length, failed: failed.length, error: "pipeline", staged: line }));
+  process.exit(1);
+}
 const staged = run("git", ["diff", "--cached", "--name-only"]).trim().split("\n").filter(Boolean);
 const finalProblems = checkFiles(staged);
 if (finalProblems.length) {

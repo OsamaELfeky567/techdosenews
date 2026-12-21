@@ -36,6 +36,10 @@ const FORCE = flag('force');
 // Fresh articles first: --max-age-hours keeps a publish-run narration to the article it just
 // published, so a publish never spends its budget on the backlog; --dry-run prints the pick.
 const MAX_AGE_HOURS = Number(arg('max-age-hours', '0')) || 0;
+// Owner via main, 21 Dec 2026: the TTS model allows 10 requests a day on the free tier, and every publish run
+// narrated its own article, so the quota was gone by 07:18 and two articles went out silent. Narration is a
+// daily budget now - 10 a day, spent on the most important articles first (a news story before a price page).
+const PER_DAY = Number(arg('per-day', process.env.TTS_PER_DAY || '10')) || 0;
 const DRY_RUN = flag('dry-run');
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -318,19 +322,27 @@ async function main() {
   else if (gsc && typeof gsc === 'object') for (const [u, v] of Object.entries(gsc)) seen.set(u, Number(v) || 0);
   const BASE = 'https://td-arabi.com';
   const ageDays = a => (Date.now() - new Date(a.date)) / 86400000;
+  const evergreen = a => /^\/(prices|compare)\//.test(a.path || '') || /الأسعار المرصودة|مقارنة الأسعار/.test(a.title || '');
   const order = (a, b) => {
+    const ea = evergreen(a), eb = evergreen(b);
+    if (ea !== eb) return ea ? 1 : -1;
     const fa = ageDays(a) <= 3, fb = ageDays(b) <= 3;
     if (fa !== fb) return fa ? -1 : 1;
     if (fa) return new Date(b.date) - new Date(a.date);
     return (seen.get(BASE + b.path) ?? -1) - (seen.get(BASE + a.path) ?? -1);
   };
   const fresh = a => !MAX_AGE_HOURS || ageDays(a) * 24 <= MAX_AGE_HOURS;
+  const cairoDay = d => new Date(new Date(d).getTime() + 2 * 3600e3).toISOString().slice(0, 10);
+  const today = cairoDay(Date.now());
+  const spent = published.filter(a => a.audio && a.audio.at && cairoDay(a.audio.at) === today).length;
+  const left = Math.max(0, PER_DAY - spent);
+  if (!IDS.length && !FORCE && left <= 0) { console.log(JSON.stringify({ ok: true, done: 0, note: `daily audio budget used (${spent}/${PER_DAY})` })); return; }
   const candidates = IDS.length
     ? published.filter(a => IDS.includes(a.id))
     : published
       .filter(a => fresh(a) && (FORCE || !(a.audio && a.audio.url)) && words(articleText(a.body).text) >= MIN_WORDS)
       .sort(order)
-      .slice(0, LIMIT);
+      .slice(0, Math.min(LIMIT, IDS.length ? LIMIT : left));
   if (!candidates.length) { console.log(JSON.stringify({ ok: true, done: 0, note: 'nothing to narrate' })); return; }
   if (DRY_RUN) { console.log(JSON.stringify({ ok: true, dry_run: true, max_age_hours: MAX_AGE_HOURS, pick: candidates.map(a => ({ id: a.id, date: a.date, title: a.title })) })); return; }
   if (!KEY) { console.log(JSON.stringify({ ok: false, error: 'GEMINI_API_KEY missing' })); return; }

@@ -1799,8 +1799,24 @@ async function pacedDispatch(env) {
   } catch (e) { return { error: String((e && e.message) || e).slice(0, 120) }; }
 }
 
+// Owner via main, 21 Dec 2026: two producer runs 72 seconds apart lost an article. The GitHub runs list
+// lags a fresh dispatch, so "is a run active" missed the second one; a KV lock written at dispatch time is
+// the only thing both dispatchers see immediately (this worker's cron and the keeper).
+const GEN_LOCK_MIN = 9;
+async function genLockAge(env) {
+  try {
+    const v = await env.SUBS.get("gen:lock");
+    if (!v) return null;
+    const age = (Date.now() - Number(v)) / 60000;
+    return age < GEN_LOCK_MIN ? Math.max(0, Math.round(age)) : null;
+  } catch (e) { return null; }
+}
+async function genLockSet(env) {
+  try { await env.SUBS.put("gen:lock", String(Date.now()), { expirationTtl: 1800 }); } catch (e) {}
+}
 async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
   if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
+  if (wf === "generate.yml") { const held = await genLockAge(env); if (held !== null) return { skipped: "producer lock held", lock_age_min: held }; }
   const repo = "OsamaELfeky567/techdosenews", H = { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" };
   const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/runs?per_page=1`, { headers: H });
   if (!r.ok) return { error: "runs " + r.status };
@@ -1869,6 +1885,7 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
     method: "POST", headers: H,
     body: JSON.stringify(force ? { ref: "main", inputs: { max_try: "1" } } : { ref: "main" }),
   });
+  if (wf === "generate.yml" && (d.status === 204 || d.status === 201)) await genLockSet(env);
   return { dispatched: d.status, forced: force || undefined };
 }
 
@@ -1962,6 +1979,7 @@ async function slotHours() {
 }
 async function slotDispatch(env) {
   if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
+  { const held = await genLockAge(env); if (held !== null) return { skipped: "producer lock held", lock_age_min: held }; }
   const repo = "OsamaELfeky567/techdosenews";
   const H = { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" };
   const now = Date.now();
@@ -1980,6 +1998,7 @@ async function slotDispatch(env) {
   const live = (runs?.workflow_runs || []).filter((r) => r.status !== "completed" && new Date(r.created_at).getTime() >= slot - 5 * 60e3);
   if (live.length) return rec({ skipped: "run already queued or running" });
   const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/generate.yml/dispatches`, { method: "POST", headers: H, body: JSON.stringify({ ref: "main", inputs: { via: "dispatcher" } }) });
+  if (res.status === 204 || res.status === 201) await genLockSet(env);
   return rec({ dispatched: res.status });
 }
 

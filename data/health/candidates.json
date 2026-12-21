@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-21": {
-   "runs": 26,
+   "runs": 27,
    "rejected": [
     {
      "at": "2026-12-21T00:19:42.392Z",
@@ -958,24 +958,88 @@
     {
      "at": "2026-12-21T16:58:21.429Z",
      "reason": "thin body 481w"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "same event within 72h: y05"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "same Arabic story within 72h as art-1797665071444-klannd"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "reason": "same source story as art-1797669043571-w6pubn"
     }
    ],
    "counts": {
     "structure N empty <li>": 4,
     "same source story as art-N-epNhvu": 7,
-    "same source story as art-N-wNpubn": 20,
+    "same source story as art-N-wNpubn": 21,
     "entity daily cap: موبايل already has N today": 10,
     "opening gate: the first two sentences carry no fact": 9,
     "body number written in words: \"السابع\"": 1,
-    "evergreen daily cap: N permanent pages already today": 154,
+    "evergreen daily cap: N permanent pages already today": 167,
     "same source story as art-N-NoN": 4,
     "no editorial layer": 5,
     "summary summary has no figure or named entity": 1,
     "structure N empty <p>": 2,
     "thin body Nw": 5,
     "structure N heading": 1,
-    "same event within Nh: yN": 8,
-    "same Arabic story within Nh as art-N-klannd": 8
+    "same event within Nh: yN": 9,
+    "same Arabic story within Nh as art-N-klannd": 9
    },
    "ai_failures": {
     "gemini:gemini-3.5-flash-lite :: 503": 11,
@@ -984,7 +1048,7 @@
    },
    "question_only": [],
    "statuses": {
-    "published": 14,
+    "published": 15,
     "no_article_passed": 12
    },
    "runs_list": [
@@ -1273,17 +1337,28 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "tried": 1,
+     "rejected": 16,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 0,
+      "rejected": 1
+     }
     }
    ],
    "opening_gate": {
     "passed": 24,
-    "rejected": 28,
+    "rejected": 29,
     "reasons": {
-     "the first two sentences carry no fact (no number, company or product)": 19,
+     "the first two sentences carry no fact (no number, company or product)": 20,
      "still weak after the reorder (the first two sentences carry no fact (n": 9,
      "the first two sentences run N words before the answer": 1
     },
-    "share_passed": 46.2
+    "share_passed": 45.3
    },
    "drafts": [
     {
@@ -2041,21 +2116,39 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 4872
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 6184
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1592
+    },
+    {
+     "at": "2026-12-21T17:20:20.145Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 3214
     }
    ],
    "quality_rejection": {
-    "tried": 44,
-    "rejected": 239,
-    "share": 543.2
+    "tried": 45,
+    "rejected": 255,
+    "share": 566.7
    },
    "last": {
-    "at": "2026-12-21T16:58:21.429Z",
-    "status": "no_article_passed",
+    "at": "2026-12-21T17:20:20.145Z",
+    "status": "published",
     "candidates": 21,
     "tried": 1,
-    "rejected": 17
+    "rejected": 16
    }
   }
  },
- "updated": "2026-12-21T16:58:21.429Z"
+ "updated": "2026-12-21T17:20:20.145Z"
 }

@@ -276,7 +276,24 @@ function evergreenCandidates(now, index) {
         lines.push('- ' + x.m.name_ar + ' (' + x.m.name_en + '): من ' + x.eg.min + ' إلى ' + hi + ' جنيه، المتوسط ' + avg + ' جنيه' + (sp.chip ? ' — المعالج ' + sp.chip : '') + (sp.screen ? '، الشاشة ' + sp.screen : ''));
       }
       const body = lines.join('\n');
-      out.push({ title, link: 'https://td-arabi.com/prices/egypt/', noFetch: true, text: body, fullText: body, sourceName: 'رصد أسعار td-arabi', date: now, geo: 'EG', trend: 0, score: 62, qIntent: 'price', singleSourceOk: true, qAsk: title, phoneish: true, facts: sorted.slice(0, 4).map(x => ({ name: 'رصد أسعار td-arabi (مصر)', url: 'https://td-arabi.com/prices/egypt/', as_of: asOf, value: 'من ' + x.eg.min + ' إلى ' + (x.eg.max || x.eg.min) + ' جنيه', label: 'سعر ' + x.m.name_ar + ' في مصر يوم الرصد' })), evergreen: 'brand-cheapest' });
+      // Answer-first shape (main, 21 Dec 2026): the number in the first paragraph, a comparison table, and a
+      // real Q&A block, all built from the same price rows - no AI, so every permanent page has the same
+      // structure and every number in it is one we already hold.
+      const g0 = sorted[0], g0hi = g0.eg.max || g0.eg.min;
+      const geoOpen = '<p><strong>أرخص موبايل ' + ar + ' في مصر: ' + g0.m.name_ar + ' بسعر ' + g0.eg.min + ' جنيه</strong> (من ' + g0.eg.min + ' إلى ' + g0hi + ' جنيه)، بتاريخ رصد ' + asOf + '. الأسعار مسجّلة من متاجر مصرية يوم الرصد.</p>';
+      let geoTbl = '<table><thead><tr><th>الموديل</th><th>السعر (جنيه)</th><th>المعالج</th><th>الكاميرا</th></tr></thead><tbody>';
+      for (const x of sorted.slice(0, 6)) { const sx = x.m.specs || {}; geoTbl += '<tr><td>' + x.m.name_ar + '</td><td>من ' + x.eg.min + ' إلى ' + (x.eg.max || x.eg.min) + '</td><td>' + (sx.chip || '—') + '</td><td>' + String(sx.camera || '—').slice(0, 70) + '</td></tr>'; }
+      geoTbl += '</tbody></table>';
+      const geoQ = [
+        { q: 'إيه أرخص موبايل ' + ar + ' في مصر؟', a: g0.m.name_ar + ' بسعر ' + g0.eg.min + ' جنيه، بتاريخ رصد ' + asOf + '.' },
+        { q: 'كام سعر ' + g0.m.name_ar + ' في مصر؟', a: 'من ' + g0.eg.min + ' إلى ' + g0hi + ' جنيه حسب المتجر، والفرق بيرجع لطريقة الدفع والضمان.' },
+        { q: 'إيه أهم مواصفات ' + g0.m.name_ar + '؟', a: 'المعالج ' + ((g0.m.specs || {}).chip || 'غير معلن') + '، والشاشة ' + ((g0.m.specs || {}).screen || 'غير معلنة') + '، والكاميرا ' + ((g0.m.specs || {}).camera || 'غير معلنة') + '.' },
+      ];
+      if (sorted[1]) geoQ.push({ q: 'إيه الفرق بين ' + g0.m.name_ar + ' و' + sorted[1].m.name_ar + '؟', a: g0.m.name_ar + ' بيبدأ من ' + g0.eg.min + ' جنيه، و' + sorted[1].m.name_ar + ' من ' + sorted[1].eg.min + ' جنيه، والفروق في المعالج والشاشة والكاميرا.' });
+      geoQ.push({ q: 'الأسعار دي اتحدثت امتى؟', a: 'آخر رصد ' + asOf + '، وكل سعر مسجّل يوم الرصد.' });
+      geoQ.push({ q: 'ليه السعر بيختلف من متجر للتاني؟', a: 'الفرق بيرجع للضمان والدفعة والتوفر؛ الرقم هنا أقل وأعلى سعر مسجّل يوم الرصد.' });
+      const geoFaqHtml = '<h2>أسئلة شائعة</h2>' + geoQ.map(x => '<h3>' + x.q + '</h3><p>' + x.a + '</p>').join('');
+      out.push({ title, link: 'https://td-arabi.com/prices/egypt/', noFetch: true, text: body, fullText: body, sourceName: 'رصد أسعار td-arabi', date: now, geo: 'EG', trend: 0, score: 62, qIntent: 'price', singleSourceOk: true, qAsk: title, phoneish: true, facts: sorted.slice(0, 4).map(x => ({ name: 'رصد أسعار td-arabi (مصر)', url: 'https://td-arabi.com/prices/egypt/', as_of: asOf, value: 'من ' + x.eg.min + ' إلى ' + (x.eg.max || x.eg.min) + ' جنيه', label: 'سعر ' + x.m.name_ar + ' في مصر يوم الرصد' })), evergreen: 'brand-cheapest', geoBlocks: { open: geoOpen, table: geoTbl, faqHtml: geoFaqHtml, faq: geoQ } });
     }
   } catch (e) { log('evergreen brands failed:', e.message); }
   try {
@@ -1830,8 +1847,19 @@ function entityHistoryProblem(c) {
       if (a.excerpt && !hasAr(a.excerpt)) { a.excerpt = arLine(60); fixed.push('excerpt'); }
       if (fixed.length) log('  social-line guard: replaced non-Arabic ' + fixed.join(', ') + ' with the Arabic title');
     }
+    // a permanent price page is published in the answer-first shape: the generated opening paragraph is
+    // replaced by the number-first one, the table follows it, and the Q&A closes the page. Every number in
+    // those blocks comes from the price rows the candidate was built from.
+    let geoFaq = null;
+    if (c.evergreen && c.geoBlocks) {
+      const gb = c.geoBlocks;
+      const firstP = String(a.body || '').match(/<p[^>]*>[\s\S]*?<\/p>/);
+      a.body = gb.open + gb.table + (firstP ? String(a.body).replace(firstP[0], '') : String(a.body)) + gb.faqHtml;
+      geoFaq = gb.faq;
+      log('  answer-first blocks added: table + ' + gb.faq.length + ' Q/A');
+    }
     const entry = {
-      id, no, title: a.title.trim(), excerpt: a.excerpt.trim(), body: a.body, analysis, analysis_facts: analysisFacts.map(f => ({ name: String(f.name || ''), url: String(f.url || ''), value: String(f.value || ''), as_of: String(f.as_of || '') })), analysis_added: factKindOf(analysisFacts), category: a.category, tags: (a.tags || []).slice(0, 6), image_fit: String(a.image_fit || 'generic'),
+      id, no, title: a.title.trim(), excerpt: a.excerpt.trim(), body: a.body, faq: geoFaq || undefined, analysis, analysis_facts: analysisFacts.map(f => ({ name: String(f.name || ''), url: String(f.url || ''), value: String(f.value || ''), as_of: String(f.as_of || '') })), analysis_added: factKindOf(analysisFacts), category: a.category, tags: (a.tags || []).slice(0, 6), image_fit: String(a.image_fit || 'generic'),
       image: img.url, image_source: img.source, image_query: a.image_query || '', date: now.toISOString(),
       readTime: Math.max(2, Math.round(q.words / 200)) + ' min read', views: 0, hasEgyptImpact: !!a.hasEgyptImpact,
       source: c.sourceName, link: c.link, source_title: c.title, techdose_link: '', status: 'published',

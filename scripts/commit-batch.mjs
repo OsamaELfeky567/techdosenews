@@ -68,14 +68,18 @@ function mergeConflictedJson(f) {
 
 // A patch whose generated HTML conflicts can still carry the article itself. data/ and news/ are the work;
 // every page is derived from them, so apply just those and rebuild.
-function dataOnlyPatch(patch, dir) {
+function applyDataOnly(patch, dir) {
   let txt = "";
-  try { txt = readFileSync(patch, "utf8"); } catch (e) { return null; }
+  try { txt = readFileSync(patch, "utf8"); } catch (e) { return 0; }
   const keep = txt.split(/^(?=diff --git )/m).filter((p) => /^diff --git a\/(data|news)\//.test(p));
-  if (!keep.length) return null;
-  const out = join(dir, "data-only.patch");
-  writeFileSync(out, keep.join(""));
-  return out;
+  let touched = 0, i = 0;
+  for (const section of keep) {
+    const f = join(dir, "s" + (i++) + ".patch");
+    try { writeFileSync(f, section); } catch (e) { continue; }
+    // one counter file that conflicts must not take the article down with it
+    try { run("git", ["apply", "--3way", "--whitespace=nowarn", f]); touched++; } catch (e) { }
+  }
+  return touched;
 }
 
 function conflicted() {
@@ -148,17 +152,14 @@ for (const a of arts) {
       try { run("node", ["scripts/build-site.mjs", "--all"]); } catch (e3) { say("rebuild after conflict failed: " + String(e3.message || e3).slice(0, 120)); }
       try { run("git", ["add", "-A"]); } catch (e3) {}
     } else {
-      const slim = dataOnlyPatch(patch, dir);
-      let ok = false;
-      if (slim) {
-        try { run("git", ["apply", "--3way", "--whitespace=nowarn", slim]); ok = true; } catch (e4) { ok = conflicted().length > 0; }
-        if (ok) {
-          const cf3 = conflicted();
-          say("artifact " + a.id + " applied as data-only; resolving " + cf3.length + " conflicted file(s)");
-          resolveConflicts(cf3);
-          try { run("node", ["scripts/build-site.mjs", "--all"]); } catch (e4) { say("rebuild failed: " + String(e4.message || e4).slice(0, 120)); }
-          try { run("git", ["add", "-A"]); } catch (e4) {}
-        }
+      const touched = applyDataOnly(patch, dir);
+      const ok = touched > 0;
+      if (ok) {
+        const cf3 = conflicted();
+        say("artifact " + a.id + " applied as data-only (" + touched + " file(s)); resolving " + cf3.length + " conflicted file(s)");
+        resolveConflicts(cf3);
+        try { run("node", ["scripts/build-site.mjs", "--all"]); } catch (e4) { say("rebuild failed: " + String(e4.message || e4).slice(0, 120)); }
+        try { run("git", ["add", "-A"]); } catch (e4) {}
       }
       if (!ok) {
         failed.push({ id: a.id, error: "apply: " + String(applyError.message || applyError).slice(0, 140) });

@@ -3612,6 +3612,17 @@ export default {
     })());
     // Awaited, so "alert-chat" is set before pipelineGuard can run in this same invocation (19 Dec 2026).
     try { await leakCleanup(env); } catch (e) { console.log("leak cleanup failed:", e && e.message); }
+    // One-shot (owner via main, 21 Dec 2026): the duplicate channel posts. Keeps 142 of 142/143/145 and
+    // 140 of 140/146. Idempotent - a second pass finds nothing to delete - and it stops itself at the
+    // deadline below, so it can never remove anything later.
+    if (Date.now() < Date.parse("2026-12-22T02:30:00Z") && !(await env.SUBS.get("dup-clean-20261221"))) {
+      try {
+        const gone = [];
+        for (const id of [143, 145, 146]) { const r = await tg(env, "deleteMessage", { chat_id: env.CHANNEL, message_id: id }); gone.push({ id, ok: !!(r && r.ok) }); }
+        console.log("dup cleanup:", JSON.stringify(gone));
+        await kvPut(env, "dup-clean-20261221", "done", { expirationTtl: 60 * 60 * 24 * 30 }, "high");
+      } catch (e) { console.log("dup cleanup failed:", e && e.message); }
+    }
     // 3.2 (18 Dec 2026): the probe has its own cron invocation and returns here, before any
     // publishing code runs. A failing beat cannot reach publishing. Rollback: `wrangler rollback`.
     if (cron === "7,37 * * * *") {

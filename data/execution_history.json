@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-21T01:38:35.486Z",
+    "status": "published",
+    "title": "مقارنة بين هاتف سامسونج جالاكسي S26 ألترا وS24 ألترا ومعرفة ما إذا كان التحديث الفوري مناسبا أو الانتظار للسلسلة المقبلة",
+    "errors": [
+      "structure: 1 empty <li>; 3 empty <p>",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu",
+      "candidate rejected: entity daily cap: موبايل already has 3 today",
+      "candidate rejected: entity daily cap: موبايل already has 3 today",
+      "candidate rejected: entity daily cap: موبايل already has 3 today"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-21T01:07:52.145Z",
     "status": "published",
     "title": "أرخص موبايل فيفو في مصر — الأسعار المرصودة",
@@ -511,16 +524,6 @@
       "feed decrypt: This operation was aborted",
       "layer rejected: too short (38w)",
       "no editorial layer for عرب هاردوير - not publishing without one"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-19T15:52:00.250Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed decrypt: This operation was aborted",
-      "structure: 1 duplicated paragraph(s)"
     ],
     "provider": ""
   }

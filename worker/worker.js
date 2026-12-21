@@ -1872,14 +1872,12 @@ async function pipelineGuard(env) {
   // 19 Dec 2026 (owner via main): this alert belongs to the owner, not to the channel. Four of them sat in
   // @TDArabi_News on 18-19 Dec where every subscriber could read them. It goes to the owner's own chat with
   // the bot - ALERT_CHAT (worker var) or the "alert-chat" KV key - and NEVER falls back to the channel.
-  const alertChat = String(env.ALERT_CHAT || "").trim() || (await env.SUBS.get("alert-chat")) || "";
+  // 21 Dec 2026 (owner via main): a technical alert is the operator's, never the owner's. It is recorded for
+  // the monitors to read and report to main; nothing is sent to his chat from here.
   await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 86400 });
-  if (!alertChat) {
-    console.log("pipeline guard: no private alert chat set - alert kept in the log only: " + text.replace(/\n/g, " | "));
-    return { ok: false, fails: fails.length, alerted: "no private chat", newest: fails[0].run_number };
-  }
-  const sent = await tg(env, "sendMessage", { chat_id: alertChat, text, disable_web_page_preview: true });
-  return { ok: false, fails: fails.length, alerted: !!(sent && sent.ok), newest: fails[0].run_number, private_chat: true, error: sent && sent.ok ? undefined : (sent && sent.description) };
+  await env.SUBS.put("pipeline-alert", JSON.stringify({ at: new Date().toISOString(), fails: fails.length, runs: runs.length, newest: fails[0].run_number, text }), { expirationTtl: 3 * 86400 });
+  console.log("pipeline guard (no message sent): " + text.replace(/\n/g, " | "));
+  return { ok: false, fails: fails.length, alerted: "recorded for the monitors", newest: fails[0].run_number };
 }
 
 // ---------- one-off, 19 Dec 2026: four pipeline alerts sat in the public channel ----------

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T09:06:00+02:00",
+ "updated": "2026-12-21T08:19:00+02:00",
  "bing": {
   "status": "needs Microsoft login, no data",
   "note": "Bing Webmaster cannot be read without a Microsoft account. Osama has it as a manual item (main, 12 Dec 2026). No nightly re-check until a login exists; earlier readings are in git history."
@@ -17,22 +17,22 @@
    "removed": 0,
    "as_of": "2026-12-14",
    "header_says": "Search updates to December 18",
-   "note": "العنوان بيقول 18 ديسمبر لكن النافذة المكتوبة نفسها 2–14 ديسمبر، والأرقام زي ما هي من 16 ديسمبر — الصفحة متجمدة."
+   "note": "العنوان بيقول 18 ديسمبر لكن النافذة نفسها 2–14 ديسمبر، والأرقام زي 16 و18 ديسمبر — الصفحة متجمدة."
   },
   "reindex_sent_today": 0,
   "unread_notifications": 54,
-  "note": "Summary لسه موقوف من عند ياندكس. مفيش كليكات ولا SQI (بيقول مفيش بيانات كافية). الصفحات في البحث 13 مضافة / 0 محذوفة — نفس رقم 16 و18 ديسمبر، فمفيش تحديث جديد. 0 مشاكل، توصية واحدة (2 وصف مكرر). الإشعارات 54 بدل 55. آخر زحف 20 ديسمبر بدل 18.",
-  "read_at": "2026-12-20 09:06 Cairo",
+  "note": "Summary لسه موقوف من عند ياندكس (رسالة الخدمة). مفيش كليكات ولا SQI. الصفحات في البحث 13 مضافة / 0 محذوفة زي 16 و18 ديسمبر — متجمدة. 0 مشاكل، توصية واحدة (2 وصف مكرر). 54 إشعار. آخر زحف 20 ديسمبر: 4 صفحات 2XX و2 صفحات 4XX — الاتنين 404 اترصدوا 20 ديسمبر والاتنين لايف 200 دلوقتي (اتأكدت 21 ديسمبر).",
+  "read_at": "2026-12-21 08:19 Cairo",
   "crawl": {
    "last_crawl_date": "2026-12-20",
-   "last_change": "/news/amd-radeon-rx-9050-r3gugr/ N/A -> N/A",
+   "http_2xx": 4,
+   "http_4xx": 2,
    "recent": [
-    "/news/amd-radeon-rx-9050-r3gugr/ N/A -> N/A (20 Dec)",
-    "/news/xiaomi-begins-hyperos-4-1-beta-tests-jpgrjk/ N/A -> 404 (19 Dec)",
-    "/news/microsoft-post-quantum-cryptography-2027-nettik/ N/A -> 200 (19 Dec)",
-    "/news/samsung-galaxy-a07-4g-price-egypt-klannd/ N/A -> 200 (19 Dec)"
-   ],
-   "note": "الـ404 على مقال شاومي كان لحظة الزحف؛ الرابط بيرد 200 دلوقتي."
+    "/news/samsung-galaxy-s26-discount-amazon-uk-16c6vr/ N/A -> 200 (20 Dec)",
+    "/news/apple-iphone-air-2-and-18-dummy-units-fiyc9e/ N/A -> 404 (20 Dec)",
+    "/news/samsung-galaxy-s26-ultra-price-drop-and-fold-8-app-ep6hvu/ N/A -> 404 (20 Dec)",
+    "/news/xiaomi-begins-hyperos-4-1-beta-tests-jpgrjk/ 404 -> 200 (20 Dec)"
+   ]
   },
   "crawl_window": {
    "from": "2026-11-23",

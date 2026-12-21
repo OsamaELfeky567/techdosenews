@@ -459,7 +459,10 @@ async function handleFbPost(env, req) {
   // so every paced skip threw a ReferenceError into an empty catch and no missed row was ever recorded
   // (found in the publish logs of 20 Dec 2026, where the worker answered "daily cap" twice and /fbtest
   // showed nothing). Declared here, above the branch that writes it.
-  const logT = async (entry) => { const k = "fbtest-log"; const a = JSON.parse((await env.SUBS.get(k)) || "[]"); a.push({ ...entry, day: dayKey.slice(6), at: new Date().toISOString() }); await kvPut(env, k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 }); };
+  // 21 Dec 2026 (owner via main): this ledger is the only audit trail of what reached the page, so it is
+  // written at high priority - a budget skip here made /fbtest look like two articles were never posted
+  // when they had been, and the coverage check then posted them a second time.
+  const logT = async (entry) => { const k = "fbtest-log"; const a = JSON.parse((await env.SUBS.get(k)) || "[]"); a.push({ ...entry, day: dayKey.slice(6), at: new Date().toISOString() }); await kvPut(env, k, JSON.stringify(a.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 }, "high"); };
   if (!force && (dayCount >= 6 || tCount >= 5 || Date.now() - lastAt < FB_GAP_MS)) {
     const miss = { type: "missed", reason: dayCount >= 6 || tCount >= 5 ? "daily cap" : "gap", gap_min: Math.round((Date.now() - lastAt) / 60e3), day_count: dayCount, test_count: tCount, url: tracked, at: new Date().toISOString() };
     try { await logT(miss); } catch (e) {}

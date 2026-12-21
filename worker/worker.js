@@ -1738,6 +1738,29 @@ async function handleBatchReport(env, req) {
   return json({ ok: true, row });
 }
 
+// Owner via main, 21 Dec 2026: figures-pick.yml is scheduled for Monday 06:23Z (08:23 Cairo) and GitHub's own
+// cron never fires in this repo, so the worker owns it. Once per Cairo Monday, at or after 08:23, and never a
+// second time that day. It only writes the candidate file - nothing is published from here.
+async function figuresDispatch(env) {
+  if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
+  try {
+    const now = new Date(Date.now() + 2 * 3600e3);      // Cairo wall clock
+    const day = now.toISOString().slice(0, 10);
+    if (now.getUTCDay() !== 1) return { skipped: "not monday" };
+    const hhmm = now.getUTCHours() * 100 + now.getUTCMinutes();
+    if (hhmm < 823) return { skipped: "before 08:23 Cairo" };
+    const key = "figpick:" + day;
+    if (await env.SUBS.get(key)) return { skipped: "already dispatched today" };
+    const r = await fetch(`https://api.github.com/repos/OsamaELfeky567/techdosenews/actions/workflows/figures-pick.yml/dispatches`, {
+      method: "POST",
+      headers: { authorization: "Bearer " + env.GH_DISPATCH_TOKEN, "user-agent": "td-bot", accept: "application/vnd.github+json" },
+      body: JSON.stringify({ ref: "main" }),
+    });
+    if (r.status === 204) await env.SUBS.put(key, new Date().toISOString(), { expirationTtl: 8 * 86400 });
+    return { dispatched: r.status, day };
+  } catch (e) { return { error: String((e && e.message) || e).slice(0, 120) }; }
+}
+
 async function batchDispatch(env) {
   if (!env.GH_DISPATCH_TOKEN) return { skipped: "no token" };
   const k = "batch-disp";
@@ -3234,6 +3257,7 @@ export default {
     const priceGate = utcH >= 1 && utcH <= 5 ? 6 * 60 : 20 * 60;
     ctx.waitUntil(autoDispatch(env, "phone-prices.yml", priceGate).then((r) => console.log('phone prices dispatch:', JSON.stringify(r), 'gate', priceGate)).catch((e) => console.log('phone prices dispatch failed:', e.message)));
     ctx.waitUntil(weeklyPhonePrices(env).then((r) => console.log('phone prices:', JSON.stringify(r))).catch((e) => console.log('phone prices failed:', e.message)));
+    ctx.waitUntil(figuresDispatch(env).then((r) => { if (r && !r.skipped) console.log('figures dispatch:', JSON.stringify(r)); }).catch((e) => console.log('figures dispatch failed:', e.message)));
     ctx.waitUntil(collectStats(env).catch((e) => console.log("stats failed:", e.message)));
   },
 };

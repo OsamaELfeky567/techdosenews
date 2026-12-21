@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-20",
+ "as_of": "2026-12-21",
  "source": {
   "quotes": "Yahoo Finance quote API (price × shares outstanding)",
   "fx": "Yahoo Finance FX pairs",
@@ -15,7 +15,7 @@
    "price": 337.76,
    "prev": 328.73,
    "market_cap_usd": 4908390023168,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -27,7 +27,7 @@
    "price": 282.49,
    "prev": 279.92,
    "market_cap_usd": 3472931946496,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -39,7 +39,7 @@
    "price": 141.22,
    "prev": 137.77,
    "market_cap_usd": 3389279961088,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -51,7 +51,7 @@
    "price": 452.15,
    "prev": 439.2,
    "market_cap_usd": 3357753737216,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -63,7 +63,7 @@
    "price": 264.38,
    "prev": 259.43,
    "market_cap_usd": 2858777575424,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -75,7 +75,7 @@
    "price": 154,
    "prev": 152.41,
    "market_cap_usd": 2091483922432,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -87,7 +87,7 @@
    "price": 155.07,
    "prev": 137.5,
    "market_cap_usd": 2072765399040,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -99,7 +99,7 @@
    "price": 391.05,
    "prev": 389.05,
    "market_cap_usd": 1870773878784,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -111,7 +111,7 @@
    "price": 355.06,
    "prev": 357.07,
    "market_cap_usd": 1841509040128,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -123,7 +123,7 @@
    "price": 712.46,
    "prev": 703.8,
    "market_cap_usd": 1821219618816,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -135,8 +135,23 @@
    "price": 393.33,
    "prev": 376.03,
    "market_cap_usd": 1554738315264,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
+  },
+  {
+   "symbol": "005930.KS",
+   "name": "سامسونج",
+   "name_en": "Samsung Electronics Co., Ltd.",
+   "role": "ذاكرة وشرائح",
+   "currency": "KRW",
+   "price": 185600,
+   "prev": 178100,
+   "market_cap_usd": 966890983365,
+   "date": "2026-12-21",
+   "fx": {
+    "code": "KRW",
+    "rate": 0.0008
+   }
   },
   {
    "symbol": "MU",
@@ -147,7 +162,7 @@
    "price": 806.37,
    "prev": 859.81,
    "market_cap_usd": 911726346240,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -159,23 +174,8 @@
    "price": 512.84,
    "prev": 507.18,
    "market_cap_usd": 848783867904,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
-  },
-  {
-   "symbol": "005930.KS",
-   "name": "سامسونج",
-   "name_en": "Samsung Electronics Co., Ltd.",
-   "role": "ذاكرة وشرائح",
-   "currency": "KRW",
-   "price": 178100,
-   "prev": 179000,
-   "market_cap_usd": 811842019734,
-   "date": "2026-12-20",
-   "fx": {
-    "code": "KRW",
-    "rate": 0.0007
-   }
   },
   {
    "symbol": "VOLV-B.ST",
@@ -183,10 +183,10 @@
    "name_en": "AB Volvo (publ)",
    "role": "سيارات",
    "currency": "SEK",
-   "price": 335.1,
-   "prev": 330.3,
-   "market_cap_usd": 681409773568,
-   "date": "2026-12-20",
+   "price": 340.4,
+   "prev": 335.1,
+   "market_cap_usd": 692187037696,
+   "date": "2026-12-21",
    "fx": {
     "code": "SEK",
     "rate": 1
@@ -201,7 +201,7 @@
    "price": 130.97,
    "prev": 125.22,
    "market_cap_usd": 516342448128,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -213,7 +213,7 @@
    "price": 204.26,
    "prev": 194.8,
    "market_cap_usd": 492163956736,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -222,13 +222,13 @@
    "name_en": "Tencent Holdings Limited",
    "role": "نماذج ونشر",
    "currency": "HKD",
-   "price": 341,
-   "prev": 342,
-   "market_cap_usd": 391804866370,
-   "date": "2026-12-20",
+   "price": 349.4,
+   "prev": 341,
+   "market_cap_usd": 401770994100,
+   "date": "2026-12-21",
    "fx": {
     "code": "HKD",
-    "rate": 0.1276
+    "rate": 0.1277
    }
   },
   {
@@ -240,7 +240,7 @@
    "price": 120.46,
    "prev": 120.01,
    "market_cap_usd": 378177781760,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -252,7 +252,7 @@
    "price": 58.8,
    "prev": 58.59,
    "market_cap_usd": 312521981952,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -264,7 +264,7 @@
    "price": 255.14,
    "prev": 241.1,
    "market_cap_usd": 262946406400,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -276,7 +276,7 @@
    "price": 276.58,
    "prev": 270.82,
    "market_cap_usd": 261401509888,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -288,7 +288,7 @@
    "price": 206.25,
    "prev": 202.36,
    "market_cap_usd": 241991008256,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -300,7 +300,7 @@
    "price": 199.82,
    "prev": 196.03,
    "market_cap_usd": 230633111552,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -312,7 +312,7 @@
    "price": 354.25,
    "prev": 349.76,
    "market_cap_usd": 220886269952,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -324,7 +324,7 @@
    "price": 129.12,
    "prev": 126.37,
    "market_cap_usd": 220540780544,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -336,7 +336,7 @@
    "price": 195.25,
    "prev": 192.6,
    "market_cap_usd": 208917495808,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -348,7 +348,7 @@
    "price": 83.64,
    "prev": 83.58,
    "market_cap_usd": 208223469568,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -360,7 +360,7 @@
    "price": 50.11,
    "prev": 48.47,
    "market_cap_usd": 207685828608,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -372,7 +372,7 @@
    "price": 168.85,
    "prev": 168.01,
    "market_cap_usd": 180669513728,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -384,7 +384,7 @@
    "price": 164.96,
    "prev": 156.48,
    "market_cap_usd": 174737604608,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -396,7 +396,7 @@
    "price": 1106.31,
    "prev": 1093.04,
    "market_cap_usd": 170840195072,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -408,7 +408,7 @@
    "price": 23.62,
    "prev": 22.76,
    "market_cap_usd": 159115509760,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -420,7 +420,7 @@
    "price": 25.47,
    "prev": 25.02,
    "market_cap_usd": 148193427456,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -429,13 +429,13 @@
    "name_en": "Deutsche Telekom AG",
    "role": "اتصالات",
    "currency": "EUR",
-   "price": 27.95,
-   "prev": 27.36,
-   "market_cap_usd": 142616756050,
-   "date": "2026-12-20",
+   "price": 28.1,
+   "prev": 27.95,
+   "market_cap_usd": 143919704682,
+   "date": "2026-12-21",
    "fx": {
     "code": "EUR",
-    "rate": 1.0669
+    "rate": 1.0709
    }
   },
   {
@@ -447,7 +447,7 @@
    "price": 374.83,
    "prev": 366.05,
    "market_cap_usd": 134336167936,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -459,7 +459,7 @@
    "price": 222.15,
    "prev": 213.98,
    "market_cap_usd": 131021692928,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -471,7 +471,7 @@
    "price": 157.66,
    "prev": 159.24,
    "market_cap_usd": 125497360384,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -483,7 +483,7 @@
    "price": 598.79,
    "prev": 582.15,
    "market_cap_usd": 123066580992,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -495,7 +495,7 @@
    "price": 59.83,
    "prev": 58.93,
    "market_cap_usd": 122166771712,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -507,7 +507,7 @@
    "price": 184.37,
    "prev": 182.45,
    "market_cap_usd": 110021361664,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -519,7 +519,7 @@
    "price": 294.88,
    "prev": 285.05,
    "market_cap_usd": 105036259328,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -528,13 +528,13 @@
    "name_en": "Hon Hai Precision Industry Co., Ltd.",
    "role": "تصنيع تعاقدي",
    "currency": "TWD",
-   "price": 222.5,
-   "prev": 216,
-   "market_cap_usd": 94572016566,
-   "date": "2026-12-20",
+   "price": 228,
+   "prev": 222.5,
+   "market_cap_usd": 97230638599,
+   "date": "2026-12-21",
    "fx": {
     "code": "TWD",
-    "rate": 0.0302
+    "rate": 0.0303
    }
   },
   {
@@ -546,7 +546,7 @@
    "price": 79.49,
    "prev": 79.14,
    "market_cap_usd": 82504015872,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -555,13 +555,13 @@
    "name_en": "Xiaomi Corporation",
    "role": "أجهزة ونماذج على الجهاز",
    "currency": "HKD",
-   "price": 24.22,
-   "prev": 24.16,
-   "market_cap_usd": 79452447939,
-   "date": "2026-12-20",
+   "price": 24.7,
+   "prev": 24.22,
+   "market_cap_usd": 81090562399,
+   "date": "2026-12-21",
    "fx": {
     "code": "HKD",
-    "rate": 0.1276
+    "rate": 0.1277
    }
   },
   {
@@ -573,7 +573,7 @@
    "price": 166.83,
    "prev": 163.19,
    "market_cap_usd": 75530969088,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -585,7 +585,7 @@
    "price": 171.67,
    "prev": 169.94,
    "market_cap_usd": 74844135424,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -597,7 +597,7 @@
    "price": 203.12,
    "prev": 201.23,
    "market_cap_usd": 73334964224,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -609,7 +609,7 @@
    "price": 277.76,
    "prev": 274.02,
    "market_cap_usd": 73181249536,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -621,8 +621,23 @@
    "price": 395.89,
    "prev": 387.62,
    "market_cap_usd": 69276786688,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
+  },
+  {
+   "symbol": "005380.KS",
+   "name": "هيونداي",
+   "name_en": "Hyundai Motor Company",
+   "role": "سيارات",
+   "currency": "KRW",
+   "price": 314000,
+   "prev": 272500,
+   "market_cap_usd": 66003460214,
+   "date": "2026-12-21",
+   "fx": {
+    "code": "KRW",
+    "rate": 0.0008
+   }
   },
   {
    "symbol": "1211.HK",
@@ -630,13 +645,13 @@
    "name_en": "BYD Company Limited",
    "role": "سيارات كهربائية",
    "currency": "HKD",
-   "price": 54.95,
-   "prev": 55.3,
-   "market_cap_usd": 63926322056,
-   "date": "2026-12-20",
+   "price": 56.3,
+   "prev": 54.95,
+   "market_cap_usd": 65548180475,
+   "date": "2026-12-21",
    "fx": {
     "code": "HKD",
-    "rate": 0.1276
+    "rate": 0.1277
    }
   },
   {
@@ -648,7 +663,7 @@
    "price": 13.82,
    "prev": 13.15,
    "market_cap_usd": 63733354496,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -660,23 +675,8 @@
    "price": 274.54,
    "prev": 273.16,
    "market_cap_usd": 52902567936,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
-  },
-  {
-   "symbol": "005380.KS",
-   "name": "هيونداي",
-   "name_en": "Hyundai Motor Company",
-   "role": "سيارات",
-   "currency": "KRW",
-   "price": 272500,
-   "prev": 265000,
-   "market_cap_usd": 50120063818,
-   "date": "2026-12-20",
-   "fx": {
-    "code": "KRW",
-    "rate": 0.0007
-   }
   },
   {
    "symbol": "XYZ",
@@ -687,7 +687,7 @@
    "price": 73.85,
    "prev": 73.54,
    "market_cap_usd": 44643946496,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -696,13 +696,13 @@
    "name_en": "Mercedes-Benz Group AG",
    "role": "سيارات",
    "currency": "EUR",
-   "price": 36.865,
-   "prev": 36.415,
-   "market_cap_usd": 37334512880,
-   "date": "2026-12-20",
+   "price": 37.445,
+   "prev": 36.865,
+   "market_cap_usd": 38064072342,
+   "date": "2026-12-21",
    "fx": {
     "code": "EUR",
-    "rate": 1.0669
+    "rate": 1.0709
    }
   },
   {
@@ -711,13 +711,13 @@
    "name_en": "Bayerische Motoren Werke Aktiengesellschaft",
    "role": "سيارات",
    "currency": "EUR",
-   "price": 58.54,
-   "prev": 58.26,
-   "market_cap_usd": 36920038106,
-   "date": "2026-12-20",
+   "price": 58.92,
+   "prev": 58.54,
+   "market_cap_usd": 37299012883,
+   "date": "2026-12-21",
    "fx": {
     "code": "EUR",
-    "rate": 1.0669
+    "rate": 1.0709
    }
   },
   {
@@ -726,13 +726,28 @@
    "name_en": "Volkswagen AG",
    "role": "سيارات",
    "currency": "EUR",
-   "price": 65.18,
-   "prev": 64.54,
-   "market_cap_usd": 34860343853,
-   "date": "2026-12-20",
+   "price": 66.4,
+   "prev": 65.18,
+   "market_cap_usd": 35645984665,
+   "date": "2026-12-21",
    "fx": {
     "code": "EUR",
-    "rate": 1.0669
+    "rate": 1.0709
+   }
+  },
+  {
+   "symbol": "000270.KS",
+   "name": "كيا",
+   "name_en": "Kia Corporation",
+   "role": "سيارات",
+   "currency": "KRW",
+   "price": 103200,
+   "prev": 96300,
+   "market_cap_usd": 32232172631,
+   "date": "2026-12-21",
+   "fx": {
+    "code": "KRW",
+    "rate": 0.0008
    }
   },
   {
@@ -744,8 +759,23 @@
    "price": 127.69,
    "prev": 128.94,
    "market_cap_usd": 32159107072,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
+  },
+  {
+   "symbol": "0992.HK",
+   "name": "لينوفو",
+   "name_en": "Lenovo Group Limited",
+   "role": "حواسيب",
+   "currency": "HKD",
+   "price": 19.05,
+   "prev": 18.92,
+   "market_cap_usd": 31201724069,
+   "date": "2026-12-21",
+   "fx": {
+    "code": "HKD",
+    "rate": 0.1277
+   }
   },
   {
    "symbol": "NBIS",
@@ -756,23 +786,8 @@
    "price": 106.17,
    "prev": 102.34,
    "market_cap_usd": 31097446400,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
-  },
-  {
-   "symbol": "0992.HK",
-   "name": "لينوفو",
-   "name_en": "Lenovo Group Limited",
-   "role": "حواسيب",
-   "currency": "HKD",
-   "price": 18.92,
-   "prev": 18.82,
-   "market_cap_usd": 30964534437,
-   "date": "2026-12-20",
-   "fx": {
-    "code": "HKD",
-    "rate": 0.1276
-   }
   },
   {
    "symbol": "EXPE",
@@ -783,7 +798,7 @@
    "price": 234.95,
    "prev": 233.66,
    "market_cap_usd": 27859032064,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -795,23 +810,8 @@
    "price": 29.85,
    "prev": 28.98,
    "market_cap_usd": 26441535488,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
-  },
-  {
-   "symbol": "000270.KS",
-   "name": "كيا",
-   "name_en": "Kia Corporation",
-   "role": "سيارات",
-   "currency": "KRW",
-   "price": 96300,
-   "prev": 95200,
-   "market_cap_usd": 26317476279,
-   "date": "2026-12-20",
-   "fx": {
-    "code": "KRW",
-    "rate": 0.0007
-   }
   },
   {
    "symbol": "COIN",
@@ -822,8 +822,23 @@
    "price": 93.67,
    "prev": 92.87,
    "market_cap_usd": 24800389120,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
+  },
+  {
+   "symbol": "066570.KS",
+   "name": "إل جي",
+   "name_en": "LG Electronics Inc.",
+   "role": "إلكترونيات",
+   "currency": "KRW",
+   "price": 168600,
+   "prev": 161700,
+   "market_cap_usd": 24188772627,
+   "date": "2026-12-21",
+   "fx": {
+    "code": "KRW",
+    "rate": 0.0008
+   }
   },
   {
    "symbol": "RDDT",
@@ -834,23 +849,8 @@
    "price": 107.84,
    "prev": 100.53,
    "market_cap_usd": 20823226368,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
-  },
-  {
-   "symbol": "066570.KS",
-   "name": "إل جي",
-   "name_en": "LG Electronics Inc.",
-   "role": "إلكترونيات",
-   "currency": "KRW",
-   "price": 161700,
-   "prev": 161500,
-   "market_cap_usd": 20298986213,
-   "date": "2026-12-20",
-   "fx": {
-    "code": "KRW",
-    "rate": 0.0007
-   }
   },
   {
    "symbol": "RIVN",
@@ -861,7 +861,7 @@
    "price": 12.57,
    "prev": 11.82,
    "market_cap_usd": 18602240000,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -873,7 +873,7 @@
    "price": 97.23,
    "prev": 94.12,
    "market_cap_usd": 13789017088,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -885,7 +885,7 @@
    "price": 56.33,
    "prev": 56.28,
    "market_cap_usd": 13329374208,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -894,10 +894,10 @@
    "name_en": "Capcom Co., Ltd.",
    "role": "ألعاب",
    "currency": "JPY",
-   "price": 4560,
-   "prev": 4403,
-   "market_cap_usd": 11827354036,
-   "date": "2026-12-20",
+   "price": 4659,
+   "prev": 4560,
+   "market_cap_usd": 12084131607,
+   "date": "2026-12-21",
    "fx": {
     "code": "JPY",
     "rate": 0.0062
@@ -912,7 +912,7 @@
    "price": 2.72,
    "prev": 2.69,
    "market_cap_usd": 10980639744,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -924,7 +924,7 @@
    "price": 2.87,
    "prev": 2.82,
    "market_cap_usd": 8336191488,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -936,7 +936,7 @@
    "price": 3.12,
    "prev": 2.99,
    "market_cap_usd": 1236308736,
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "fx": null
   },
   {
@@ -945,13 +945,13 @@
    "name_en": "Ubisoft Entertainment SA",
    "role": "ألعاب",
    "currency": "EUR",
-   "price": 4.128,
-   "prev": 3.915,
-   "market_cap_usd": 612495921,
-   "date": "2026-12-20",
+   "price": 4.27,
+   "prev": 4.128,
+   "market_cap_usd": 635940652,
+   "date": "2026-12-21",
    "fx": {
     "code": "EUR",
-    "rate": 1.0669
+    "rate": 1.0709
    }
   }
  ],

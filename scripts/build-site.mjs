@@ -679,7 +679,14 @@ function articlePage(a) {
   const variant = a.layout_variant != null ? ((Number(a.layout_variant) % 3) + 3) % 3 : Math.abs(Number(a.no) || 0) % 3;
   // Editorial layer (18 Dec 2026): the added fact is shown with its own source, so a reader can check
   // the number that is not in the original story.
-  const analysisFacts = (Array.isArray(a.analysis_facts) ? a.analysis_facts : []).filter(f => f && f.name && /^https?:\/\//.test(String(f.url || '')));
+  // One line, once (main, 21 Dec 2026): the producer can list the same source several times - the price
+  // desk adds one row per model - and the fact line repeated the same sentence two or three times on the page.
+  const analysisFacts = (() => {
+    const seen = new Set();
+    return (Array.isArray(a.analysis_facts) ? a.analysis_facts : [])
+      .filter(f => f && f.name && /^https?:\/\//.test(String(f.url || '')))
+      .filter(f => { const k = [String(f.name).trim(), String(f.as_of || '').slice(0, 10), String(f.url)].join('|'); if (seen.has(k)) return false; seen.add(k); return true; });
+  })();
   // Direction isolation for the fact line (main, 21 Dec 2026): a fact name like "رصد أسعار td-arabi (مصر)"
   // put a Latin run and neutral parentheses inside an Arabic sentence and the browser reordered them, so the
   // line read as gibberish on every price page. Every Latin/digit run gets an LTR isolate and the name and the

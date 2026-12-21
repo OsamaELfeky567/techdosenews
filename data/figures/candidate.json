@@ -34,6 +34,58 @@
  },
  "ready": false,
  "reason": "أقل من 3 ظهور في 7 أيام",
+ "same_event": false,
+ "publishable_by_evidence": false,
+ "stories": [
+  {
+   "lead_title": "Elon Musk promised Tesla shareholders an AWS. He built it at SpaceX instead",
+   "items": [
+    {
+     "title": "Elon Musk promised Tesla shareholders an AWS. He built it at SpaceX instead",
+     "outlet": "Electrek",
+     "link": "https://electrek.co/2026/12/14/elon-musk-tesla-aws-dojo-compute-spacex/",
+     "date": "2026-12-14"
+    }
+   ],
+   "outlets": [
+    "Electrek"
+   ],
+   "independent_outlets": 1,
+   "same_event": false,
+   "evidence": null
+  },
+  {
+   "lead_title": "دعوى ضد xAI وإيلون ماسك تتهم Grok بتشجيع المراهنات وتجاهل مؤشرات الخطر",
+   "items": [
+    {
+     "title": "دعوى ضد xAI وإيلون ماسك تتهم Grok بتشجيع المراهنات وتجاهل مؤشرات الخطر",
+     "outlet": "عرب هاردوير",
+     "link": "https://arabhardware.net/news/grok-webb-lawsuit",
+     "date": "2026-12-20"
+    }
+   ],
+   "outlets": [
+    "عرب هاردوير"
+   ],
+   "independent_outlets": 1,
+   "same_event": false,
+   "evidence": null
+  }
+ ],
+ "appearances": [
+  {
+   "title": "Elon Musk promised Tesla shareholders an AWS. He built it at SpaceX instead",
+   "outlet": "Electrek",
+   "link": "https://electrek.co/2026/12/14/elon-musk-tesla-aws-dojo-compute-spacex/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "دعوى ضد xAI وإيلون ماسك تتهم Grok بتشجيع المراهنات وتجاهل مؤشرات الخطر",
+   "outlet": "عرب هاردوير",
+   "link": "https://arabhardware.net/news/grok-webb-lawsuit",
+   "date": "2026-12-20"
+  }
+ ],
  "decision": "skip",
  "decision_reason": "مفيش كلاستر فيه منفذين مستقلين على نفس الحدث"
 }

@@ -1435,18 +1435,23 @@ async function handleVideoStore(env, req, url) {
   if (url.pathname === "/videoupload") {
     const buf = await req.arrayBuffer();
     if (buf.byteLength < 30000 || buf.byteLength > 24 * 1024 * 1024) return json({ ok: false, error: "bad size", size: buf.byteLength }, 422);
-    await kvPut(env, `media:${date}:${kind}`, buf, { expirationTtl: 60 * 60 * 24 * 400 }, "high");
+    // 21 Dec 2026: this answered ok:true even when the KV write failed (the daily write limit), so the
+    // workflow logged a successful upload and then /videopost said "media not uploaded" three times.
+    const stored = await kvPut(env, `media:${date}:${kind}`, buf, { expirationTtl: 60 * 60 * 24 * 400 }, "high");
+    if (!stored) return json({ ok: false, error: "storage write failed", size: buf.byteLength }, 503);
     return json({ ok: true, size: buf.byteLength });
   }
   if (url.pathname === "/videocover") {
     const buf = await req.arrayBuffer();
     if (buf.byteLength < 5000 || buf.byteLength > 2 * 1024 * 1024) return json({ ok: false, error: "bad size" }, 422);
-    await kvPut(env, `cover:${date}:${kind}`, buf, { expirationTtl: 60 * 60 * 24 * 400 }, "high");
+    const stored = await kvPut(env, `cover:${date}:${kind}`, buf, { expirationTtl: 60 * 60 * 24 * 400 }, "high");
+    if (!stored) return json({ ok: false, error: "storage write failed" }, 503);
     return json({ ok: true });
   }
   if (url.pathname === "/videometa") {
     const b = await req.json().catch(() => ({}));
-    await kvPut(env, `mmeta:${date}:${kind}`, JSON.stringify({ caption: String(b.caption || "").slice(0, 2000), stories: (b.stories || []).slice(0, 6) }), { expirationTtl: 60 * 60 * 24 * 400 }, "high");
+    const stored = await kvPut(env, `mmeta:${date}:${kind}`, JSON.stringify({ caption: String(b.caption || "").slice(0, 2000), stories: (b.stories || []).slice(0, 6) }), { expirationTtl: 60 * 60 * 24 * 400 }, "high");
+    if (!stored) return json({ ok: false, error: "storage write failed" }, 503);
     return json({ ok: true });
   }
   return json({ ok: false }, 404);

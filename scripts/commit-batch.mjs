@@ -268,16 +268,24 @@ try {
   if (out && !/"changes":0/.test(out)) say("index consistency: " + out.trim().slice(0, 300));
   run("git", ["add", "-A"]);
 } catch (e) { say("index consistency failed: " + String(e.message || e).slice(0, 200)); }
-// Owner via main, 21 Dec 2026: a pipeline file must never ride inside a batch commit - a stale copy of
-// scripts/commit-batch.mjs did exactly that and silently put the old refuse-the-whole-patch rule back on main.
-// Do not repair it quietly: stop the whole batch, keep the artifacts, and report it so main hears immediately.
+// Owner via main, 21 Dec 2026, two different cases:
+//  1) a patch that ADDS or EDITS a pipeline file is normal noise - cut it out of the commit and ship the content.
+//  2) a patch that DELETES one is never normal - stop the whole batch, keep the artifacts, and report it at once.
+// (A stale copy of scripts/commit-batch.mjs once rode inside a batch commit and silently reverted a rule; the
+//  cut keeps that from happening without stopping publishing.)
 const pipeStaged = run("git", ["diff", "--cached", "--name-status", "--", "scripts", "worker", "workers"]).trim();
 if (pipeStaged) {
-  const line = pipeStaged.replace(/\n/g, " | ").slice(0, 400);
-  say("STOP: this batch would commit pipeline files, nothing committed: " + line);
-  await report({ applied: applied.length, failed: failed.length, files: 0, committed: false, error: "pipeline files in a batch commit: " + line.slice(0, 250) });
-  console.log(JSON.stringify({ ok: false, applied: applied.length, failed: failed.length, error: "pipeline", staged: line }));
-  process.exit(1);
+  const pipeLines = pipeStaged.split("\n").filter(Boolean);
+  const deleted = pipeLines.filter((l) => /^D/.test(l));
+  if (deleted.length) {
+    const line = deleted.join(" | ").slice(0, 400);
+    say("STOP: this batch would delete pipeline files, nothing committed: " + line);
+    await report({ applied: applied.length, failed: failed.length, files: 0, committed: false, error: "pipeline files deleted in a batch: " + line.slice(0, 250) });
+    console.log(JSON.stringify({ ok: false, applied: applied.length, failed: failed.length, error: "pipeline deleted", staged: line }));
+    process.exit(1);
+  }
+  say("pipeline files cut from the batch (not deletions, main's copy kept): " + pipeLines.join(" | ").slice(0, 300));
+  run("git", ["checkout", "HEAD", "--", "scripts", "worker", "workers"]);
 }
 const staged = run("git", ["diff", "--cached", "--name-only"]).trim().split("\n").filter(Boolean);
 const finalProblems = checkFiles(staged);

@@ -1,10 +1,10 @@
 [
   {
-    "at": "2026-12-21T14:15:11.481Z",
+    "at": "2026-12-21T14:29:14.042Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",
-    "candidates": 5,
-    "tried": 2,
+    "candidates": 21,
+    "tried": 1,
     "rejected": [
       {
         "title": "سعر ومواصفات فيفو Y05 4G في مصر",
@@ -17,19 +17,80 @@
         "reason": "same Arabic story within 72h as art-1797665071444-klannd"
       },
       {
-        "title": "OpenAI shuts down experimental model after agents wrote poetry, created a ‘daughter’ and h",
-        "source": "Google Trends",
-        "reason": "thin body 445w"
+        "title": "أرخص موبايل ريلمي في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أرخص موبايل هونر في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أرخص موبايل أوبو في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "هونر X7e ولا هونر 600 5G؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "آيفون 15 ولا آيفون 16؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أفضل موبايل التصوير في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "إنفينكس سمارت 20 ولا إنفينكس سمارت 10؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "سامسونج جالاكسي A07s ولا سامسونج جالاكسي A08؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "شاومي ريدمي A7 برو ولا شاومي ريدمي 15C؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "فيفو Y05e ولا فيفو Y05 4G؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "ريلمي C100i ولا ريلمي نوت 70؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أوبو A6x ولا أوبو A6 4G؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أفضل موبايل البطارية في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
       }
     ],
     "errors": [
+      "feed techxar: fetch failed",
       "candidate rejected: same event within 72h: y05",
       "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
-      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
-      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Plea",
-      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
-      "thin body 445w < 650"
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
     ]
   },
   {

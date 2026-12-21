@@ -61,15 +61,12 @@ for (const a of before) {
   const k = keyOf(a);
   if (inIndex.has(k)) continue;
   const slug = slugOf(a.path);
-  if (pageSet.has(slug)) {
-    problems.push("restored to the index: " + (a.path || k));
-    next.push(a);
-    inIndex.add(k);
-    indexSlugs.add(slug);
-  } else {
-    removed.push({ id: a.id || k, path: a.path || "", date: a.date || "", at: new Date().toISOString(), reason: "page no longer exists under news/" });
-    problems.push("removed (page gone): " + (a.path || k));
-  }
+  // The page is rebuilt from this entry by build-site, so a missing page is a reason to restore, not to drop:
+  // a run whose page never got pushed used to disappear here without a trace (owner via main, 21 Dec 2026).
+  problems.push("restored to the index" + (pageSet.has(slug) ? "" : " and rebuilt its page") + ": " + (a.path || k));
+  next.push(a);
+  inIndex.add(k);
+  indexSlugs.add(slug);
 }
 
 // 2. every page on disk has an entry somewhere

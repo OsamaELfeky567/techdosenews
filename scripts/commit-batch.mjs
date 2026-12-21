@@ -21,6 +21,7 @@ const say = (m) => console.error(m);
 const REPO = process.env.GITHUB_REPOSITORY || "OsamaELfeky567/techdosenews";
 const LOOKBACK_MIN = +(process.env.LOOKBACK_MIN || 90);
 const MAX_ARTIFACTS = +(process.env.MAX_ARTIFACTS || 25);
+const MAX_AGE_MIN = +(process.env.MAX_AGE_MIN || 15);   // owner via main, 21 Dec 2026: an older patch is dropped
 
 // Report every batch to the worker so an empty batch is an alarm, not a silent success. Never fails the
 // job: the report is telemetry, the commit is the work.
@@ -134,7 +135,35 @@ for (const a of arts) {
   }
   const patch = join(dir, "changes.patch");
   if (!existsSync(patch) || statSync(patch).size === 0) { failed.push({ id: a.id, error: "empty or missing changes.patch" }); continue; }
+  // 21 Dec 2026 (owner via main): a patch that waited is a patch that ships old code over newer work. Drop
+  // anything older than MAX_AGE_MIN, and anything whose own files moved on main after it was built - that is
+  // how a script edit was silently reverted twice tonight.
+  const ageMin = (Date.now() - Date.parse(a.created_at)) / 60000;
+  if (ageMin > MAX_AGE_MIN) {
+    say("dropping artifact " + a.id + ": " + Math.round(ageMin) + " minutes old (limit " + MAX_AGE_MIN + ")");
+    failed.push({ id: a.id, error: "stale: " + Math.round(ageMin) + " min old, dropped" });
+    dropArtifacts([a.id]);
+    continue;
+  }
   const touched = patchPaths(readFileSync(patch, "utf8"));
+  let runHead = a.workflow_run && a.workflow_run.head_sha;
+  if (!runHead && a.workflow_run && a.workflow_run.id) {
+    try { runHead = JSON.parse(run("gh", ["api", `/repos/${REPO}/actions/runs/${a.workflow_run.id}`])).head_sha; } catch (e) { runHead = null; }
+  }
+  if (runHead) {
+    let moved = [];
+    try {
+      const out = run("git", ["diff", "--name-only", runHead, "HEAD", "--"].concat(touched)).trim();
+      moved = out ? out.split("\n").filter(Boolean) : [];
+    } catch (e) { moved = []; }
+    if (moved.length) {
+      const scripts = moved.filter((f) => /^(scripts|worker|workers|\.github)\//.test(f));
+      say("dropping artifact " + a.id + ": " + moved.length + " of its file(s) changed on main after it was built" + (scripts.length ? " (scripts: " + scripts.slice(0, 4).join(", ") + ")" : ""));
+      failed.push({ id: a.id, error: "stale base: main moved under " + moved.length + " file(s)" + (scripts.length ? "; touched pipeline files " + scripts.slice(0, 3).join(",") : "") });
+      dropArtifacts([a.id]);
+      continue;
+    }
+  }
   let applyError = null;
   try {
     run("git", ["apply", "--3way", "--whitespace=nowarn", patch]);

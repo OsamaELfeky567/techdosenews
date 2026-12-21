@@ -183,12 +183,20 @@ for (const a of arts) {
       const out = run("git", ["diff", "--name-only", runHead, "HEAD", "--"].concat(touched)).trim();
       moved = out ? out.split("\n").filter(Boolean) : [];
     } catch (e) { moved = []; }
+    // Owner via main, 21 Dec 2026: this check dropped whole article patches as "stale" because every build
+    // rewrites 600-700 pages (ad slots), so any push between the producer run and the batch made the patch
+    // look stale - publishing stopped for 90 minutes and the Xiaomi price page was lost twice. Only a PIPELINE
+    // file moving is a real hazard (that is how a script got reverted twice); page and data churn is handled by
+    // the conflict path below, which merges the data lists and rebuilds every page from them.
     if (moved.length) {
       const scripts = moved.filter((f) => /^(scripts|worker|workers|\.github)\//.test(f));
-      say("dropping artifact " + a.id + ": " + moved.length + " of its file(s) changed on main after it was built" + (scripts.length ? " (scripts: " + scripts.slice(0, 4).join(", ") + ")" : ""));
-      failed.push({ id: a.id, error: "stale base: main moved under " + moved.length + " file(s)" + (scripts.length ? "; touched pipeline files " + scripts.slice(0, 3).join(",") : "") });
-      dropArtifacts([a.id]);
-      continue;
+      if (scripts.length) {
+        say("dropping artifact " + a.id + ": a pipeline file changed on main after it was built (" + scripts.slice(0, 4).join(", ") + ")");
+        failed.push({ id: a.id, error: "stale base: pipeline file moved on main (" + scripts.slice(0, 3).join(",") + ")" });
+        dropArtifacts([a.id]);
+        continue;
+      }
+      say("artifact " + a.id + " is behind main on " + moved.length + " generated file(s) - applying it and rebuilding, not dropping it");
     }
   }
   let applyError = null;

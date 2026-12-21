@@ -1067,6 +1067,26 @@ async function handleStoryDelete(env, req) {
   }
   return json(out);
 }
+// 21 Dec 2026 (owner via main): before deleting a duplicate post, check whether anyone actually reacted to
+// it. Read-only: comments, shares and the reaction summary for one post id.
+async function handleFbEngage(env, url) {
+  if (!env.FB_PAGE_TOKEN) return json({ ok: false, error: "fb not configured" }, 503);
+  const id = String(url.searchParams.get("post_id") || url.searchParams.get("id") || "");
+  if (!id) return json({ ok: false, error: "post_id required" }, 400);
+  const out = { ok: true, post_id: id };
+  try {
+    const r = await fetch(`https://graph.facebook.com/v21.0/${id}?fields=created_time,message,shares,comments.summary(true).limit(0),reactions.summary(true).limit(0),insights.metric(post_impressions)&access_token=${env.FB_PAGE_TOKEN}`);
+    const j = await r.json().catch(() => ({}));
+    out.at = j.created_time || null;
+    out.text = String(j.message || "").slice(0, 80);
+    out.shares = j.shares ? j.shares.count : 0;
+    out.comments = j.comments && j.comments.summary ? j.comments.summary.total_count : 0;
+    out.reactions = j.reactions && j.reactions.summary ? j.reactions.summary.total_count : 0;
+    out.impressions = (j.insights && j.insights.data && j.insights.data[0]) ? j.insights.data[0].values?.[0]?.value ?? null : null;
+    if (j.error) out.error = j.error.message;
+  } catch (e) { out.error = String(e && e.message); }
+  return json(out);
+}
 // 21 Dec 2026: the same retry that duplicated the evening brief on Instagram also posts to the page, so the
 // page's newest posts and reels have to be listable to find duplicates. Read-only.
 async function handleFbRecent(env, url) {
@@ -3417,6 +3437,7 @@ export default {
     // list the account's recent media to find the duplicates. Read-only.
     if (req.method === "GET" && url.pathname === "/igmedia") return handleIgMedia(env, url);
     if (req.method === "GET" && url.pathname === "/fbrecent") return handleFbRecent(env, url);
+    if (req.method === "GET" && url.pathname === "/fbengage") return handleFbEngage(env, url);
     if (req.method === "GET" && url.pathname === "/iginsights") return handleIgInsights(env, url, req);
     if (req.method === "GET" && url.pathname === "/igstorylast") return json(JSON.parse((await env.SUBS.get("igstory-last")) || "null"));
     if (["/music", "/videoupload", "/videometa", "/videocover"].includes(url.pathname) && (req.method === "POST" || url.pathname === "/music")) return handleVideoStore(env, req, url);

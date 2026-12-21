@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-21T07:32:35.866Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-21T07:17:11.081Z",
     "status": "no_article_passed",
     "title": "",
@@ -547,13 +560,6 @@
   },
   {
     "at": "2026-12-19T20:57:13.743Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-19T20:16:29.617Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

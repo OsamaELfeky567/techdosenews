@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-21T00:04:36.274Z",
+    "status": "published",
+    "title": "مقارنة أسعار نماذج الذكاء الاصطناعي: إيه أرخص نموذج لشغلك اليومي؟",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-20T23:51:57.403Z",
     "status": "published",
     "title": "أرخص موبايل آبل في مصر — الأسعار المرصودة",
@@ -514,17 +521,6 @@
     "errors": [
       "feed decrypt: This operation was aborted",
       "structure: 3 empty <li>"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-19T15:39:12.685Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed decrypt: This operation was aborted",
-      "proofread gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (585w)"
     ],
     "provider": ""
   }

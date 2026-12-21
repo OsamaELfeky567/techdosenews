@@ -1,15 +1,11 @@
 {
-<<<<<<< ours
- "at": "2026-12-20T23:54:28.341Z",
-=======
- "at": "2026-12-20T22:45:30.570Z",
->>>>>>> theirs
+ "at": "2026-12-21T00:14:44.710Z",
  "stats": {
   "exists": 295,
   "no-photo": 4
  },
  "chrome": true,
- "convert": true,
- "magick": true,
+ "convert": false,
+ "magick": false,
  "curl": true
 }

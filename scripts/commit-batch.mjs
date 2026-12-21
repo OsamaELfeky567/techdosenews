@@ -52,26 +52,7 @@ for (const a of arts) {
     run("git", ["apply", "--3way", "--whitespace=nowarn", patch]);
     applied.push(a.id);
   } catch (e) {
-    // 21 Dec 2026 (owner via main): a patch built on a main that has since moved conflicts on the generated
-    // pages (about.html, category pages, index.html). Dropping it loses the article the run already
-    // announced. The data files apply cleanly; the HTML is derived, so keep main's copy of every conflicted
-    // file and rebuild the pages from the patched data - the same recipe publish-commit-push.sh used.
-    let cf = [];
-    try { cf = run("git", ["diff", "--name-only", "--diff-filter=U"]).trim().split("\n").filter(Boolean); } catch (e2) {}
-    if (!cf.length) {
-      failed.push({ id: a.id, error: "apply: " + String(e.message || e).slice(0, 140) });
-      continue;
-    }
-    say("conflicts on " + cf.length + " file(s) from artifact " + a.id + " - keeping main's copy and rebuilding: " + cf.slice(0, 6).join(", "));
-    for (const f of cf) { try { run("git", ["checkout", "--ours", "--", f]); } catch (e3) {} }
-    try { run("git", ["add", "-A"]); } catch (e3) {}
-    try { run("node", ["scripts/build-site.mjs", "--all"]); } catch (e3) { say("rebuild after conflict failed: " + String(e3.message || e3).slice(0, 120)); }
-    try { run("git", ["add", "-A"]); } catch (e3) {}
-    // never commit conflict markers: if one survived, this patch is dropped and named in the log
-    let markers = "";
-    try { markers = run("bash", ["-lc", "git diff --cached -U0 | grep -c '^+<<<<<<<' || true"]).trim(); } catch (e3) {}
-    if (markers && markers !== "0") { failed.push({ id: a.id, error: "conflict markers left after rebuild" }); continue; }
-    applied.push(a.id);
+    failed.push({ id: a.id, error: "apply: " + String(e.message || e).slice(0, 140) });
   }
 }
 say("applied: " + applied.length + ", failed: " + failed.length);

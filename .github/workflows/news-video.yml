@@ -74,13 +74,21 @@ jobs:
           BRIEF_SPEED: '1.2'
         run: |
           if [ "$KIND" = midday ] || [ "$KIND" = reel10 ] || [ "$KIND" = reel13 ]; then export MUSIC_FILE=/tmp/news-intro.mp3; fi
+          # 21 Dec 2026: the worker's MEDIA table gained the story slots s11, s16 and s19 (ten posts a day,
+          # owner via main, 20 Dec) but scripts/news-video.mjs only knows am/noon/pm/tease, so every one of
+          # those dispatches died with "bad kind" (exit 4) and the slot stayed empty all day. Render them as
+          # the one-story slot and hand the output back under the real kind, so every step below and the
+          # /videoupload + /videopost calls keep using s11/s16/s19.
+          RK="$KIND"
+          case "$KIND" in s11|s16|s19) RK=pm;; esac
           # The narrated brief is the evening and weekly slot. There is no music-only fallback:
           # if the brief cannot be built properly, nothing is posted for that slot (his call, 2 Dec).
           if [ "$KIND" = evening ] || [ "$KIND" = weekly ] || [ "$KIND" = reel10 ] || [ "$KIND" = reel13 ]; then
             node scripts/nightly-brief.mjs --kind "$KIND" --out /tmp/vid | tee /tmp/vid.json
           else
-            node scripts/news-video.mjs --kind "$KIND" --out /tmp/vid | tee /tmp/vid.json
+            node scripts/news-video.mjs --kind "$RK" --out /tmp/vid | tee /tmp/vid.json
           fi
+          if [ "$RK" != "$KIND" ] && [ -d "/tmp/vid/$D/$RK" ]; then mv "/tmp/vid/$D/$RK" "/tmp/vid/$D/$KIND"; fi
           # A thin story pool is a normal outcome, not a failure: the slot stays empty on purpose.
           # Exiting 1 here made GitHub email a "Run failed" alert for every skipped slot (13 Dec).
           if jq -e '.ok != true' /tmp/vid.json >/dev/null 2>&1 && grep -q 'fewer than' /tmp/vid.json; then

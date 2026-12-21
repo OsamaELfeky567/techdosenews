@@ -2552,6 +2552,9 @@ async function retryDeferredSocial(env) {
   return out;
 }
 async function socialDeadLinkSweep(env) {
+  // Owner via main, 21 Dec 2026 11:28 Cairo: this sweep deleted three live posts today (every article was 200).
+  // Deletion is OFF until the two-confirmation logic below is in place. Record only, touch nothing.
+  const DELETE_ENABLED = false;
   const out = { checked: 0, dead: [], fb: [], tg: [], x: [], x_failed: [], index: "ok" };
   const live = await liveArticlePaths(env);
   if (!live) { out.index = "unreadable"; return out; }
@@ -2575,6 +2578,7 @@ async function socialDeadLinkSweep(env) {
     try { const k = await env.SUBS.get("fbpost:" + link); if (k) ids.add(String(k)); } catch (e) {}
     try { for (const row of JSON.parse((await env.SUBS.get("fbtest-log")) || "[]")) { if (row.post_id && String(row.url || "").split("?")[0] === link) ids.add(String(row.post_id)); } } catch (e) {}
     for (const id of ids) {
+      if (!DELETE_ENABLED) { out.fb.push("would-delete:" + id); continue; }
       const r = await fbDeletePost(env, id);
       if (!r.ok) continue;
       out.fb.push(id);
@@ -2584,16 +2588,18 @@ async function socialDeadLinkSweep(env) {
         await env.SUBS.put("fbtest-log", JSON.stringify(log.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
       } catch (e) {}
     }
-    try { await env.SUBS.delete("fbpost:" + link); } catch (e) {}
+    if (DELETE_ENABLED) { try { await env.SUBS.delete("fbpost:" + link); } catch (e) {} }
     // Telegram
     const tgId = await env.SUBS.get("tgpost:" + link).catch(() => null);
-    if (tgId) {
+    if (tgId && !DELETE_ENABLED) { out.tg.push("would-delete:" + tgId); }
+    if (tgId && DELETE_ENABLED) {
       const r = await tgDeleteMessage(env, tgId);
       if (r.ok) { out.tg.push(String(tgId)); try { await env.SUBS.delete("tgpost:" + link); } catch (e) {} }
     }
     // X through Buffer
     const xId = await env.SUBS.get("xpost:" + link).catch(() => null);
-    if (xId && xId !== "1") {
+    if (xId && xId !== "1" && !DELETE_ENABLED) { out.x.push("would-delete:" + xId); }
+    if (xId && xId !== "1" && DELETE_ENABLED) {
       const r = await xDeletePost(env, xId);
       if (r.ok) { out.x.push(String(xId) + (r.unverified ? " (accepted, unconfirmed)" : "")); try { await env.SUBS.delete("xpost:" + link); } catch (e) {} }
       else out.x_failed.push({ post_id: String(xId), error: r.error || null });

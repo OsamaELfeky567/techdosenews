@@ -48,6 +48,26 @@ const before = headIndex();
 const pages = existsSync("news") ? readdirSync("news", { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : [];
 const pageSet = new Set(pages);
 
+// 21 Dec 2026 (owner via main): a removed article kept coming back into the archive. Step 2 rebuilds an
+// entry from any page file on disk, so as long as the page was still there the row returned even though the
+// article had been removed. data/health/removed-articles.json is the ban list: an id, path, slug, merged
+// alternate or removed file named there is never written into the index again. Nothing else changes here.
+const removedLog = readJson(REMOVED, []);
+const blockedIds = new Set();
+const blockedSlugs = new Set();
+for (const r of (Array.isArray(removedLog) ? removedLog : [])) {
+  if (!r) continue;
+  if (r.id) blockedIds.add(String(r.id));
+  if (r.slug) blockedSlugs.add(String(r.slug));
+  for (const v of [r.path, r.source_url, r.alternate]) {
+    if (!v) continue;
+    const clean = String(v).replace(/^https?:\/\/[^/]+/, "");
+    blockedSlugs.add(slugOf(clean));
+  }
+  for (const f of (Array.isArray(r.files_removed) ? r.files_removed : [])) blockedSlugs.add(slugOf(f));
+}
+const isBlocked = (slug, id) => blockedSlugs.has(slug) || (id && blockedIds.has(String(id)));
+
 const inIndex = new Set(index.map(keyOf));
 const indexSlugs = new Set(index.map((a) => slugOf(a.path)));
 const archiveSlugs = new Set((Array.isArray(archive) ? archive : []).map((a) => slugOf(a.path)));
@@ -61,6 +81,7 @@ for (const a of before) {
   const k = keyOf(a);
   if (inIndex.has(k)) continue;
   const slug = slugOf(a.path);
+  if (isBlocked(slug, k)) { problems.push("kept out (removed article): " + (a.path || k)); continue; }
   // The page is rebuilt from this entry by build-site, so a missing page is a reason to restore, not to drop:
   // a run whose page never got pushed used to disappear here without a trace (owner via main, 21 Dec 2026).
   problems.push("restored to the index" + (pageSet.has(slug) ? "" : " and rebuilt its page") + ": " + (a.path || k));
@@ -73,6 +94,7 @@ for (const a of before) {
 for (const slug of pages) {
   if (slug === "page") continue;
   if (indexSlugs.has(slug) || archiveSlugs.has(slug)) continue;
+  if (isBlocked(slug, "art-" + slug)) continue;
   const meta = pageMeta(slug);
   if (!meta) continue;
   // A leftover page whose canonical points at another slug is a duplicate of that article, not a lost one:

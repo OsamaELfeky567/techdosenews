@@ -1787,6 +1787,22 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
   const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/runs?per_page=1`, { headers: H });
   if (!r.ok) return { error: "runs " + r.status };
   const run = (await r.json()).workflow_runs?.[0];
+  // Owner via main, 21 Dec 2026: two producer runs 12 minutes apart lost an article - the second run's patch
+  // replaced the first run's index and the first article's page was never pushed. One producer at a time:
+  // while a run is queued or running, or while a patch is still waiting to be committed, nothing new starts.
+  if (wf === "generate.yml" && run && ["queued", "in_progress", "pending", "waiting", "requested"].includes(run.status)) {
+    return { skipped: "a producer run is still active", run: run.id, status: run.status };
+  }
+  if (wf === "generate.yml") {
+    try {
+      const ar = await fetch(`https://api.github.com/repos/${repo}/actions/artifacts?per_page=20`, { headers: H });
+      if (ar.ok) {
+        const arts = (await ar.json()).artifacts || [];
+        const waiting = arts.filter((x) => x.name === "pending-changes" && !x.expired && Date.now() - Date.parse(x.created_at) < 60 * 60000);
+        if (waiting.length) return { skipped: "a patch is waiting for the batch committer", artifacts: waiting.length };
+      }
+    } catch (e) {}
+  }
   // A run that ended as ai_failed was spent on a temporary 429 / "high demand", not on a real miss:
   // retry it in ~12 minutes instead of waiting for the next 40-minute tick (owner via main, 17 Dec 2026).
   let min = minMin;

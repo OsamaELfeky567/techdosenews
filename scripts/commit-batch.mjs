@@ -192,6 +192,18 @@ if (!dirty) {
 const files = dirty.split("\n").length;
 run("git", ["add", "-A"]);
 // Final gate over everything that is about to be committed, not only what the patches named.
+// 21 Dec 2026: GitHub refuses any push from the Actions token that creates or updates a file under
+// .github/ ("refusing to allow a GitHub App to create or update workflow"), and one producer patch carrying a
+// workflow file blocked every other producer for 15 minutes. Keep main's copy here; workflow changes ship
+// from my own commits, which use the account token.
+try {
+  const wf = run("git", ["diff", "--cached", "--name-only", "--", ".github"]).trim();
+  if (wf) {
+    say("workflow files kept as main's (the Actions token cannot change them): " + wf.replace(/\n/g, " "));
+    run("git", ["checkout", "HEAD", "--", ".github"]);
+    run("git", ["add", "-A"]);
+  }
+} catch (e) { say("could not reset .github: " + String(e.message || e).slice(0, 120)); }
 const staged = run("git", ["diff", "--cached", "--name-only"]).trim().split("\n").filter(Boolean);
 const finalProblems = checkFiles(staged);
 if (finalProblems.length) {

@@ -365,7 +365,9 @@ function captionReason({ saves, category, egypt } = {}) {
   return "التفاصيل الكاملة في صفحة واحدة";
 }
 function captionLines({ action, title, reason }) {
-  return [action, title, reason].filter((x) => x && String(x).trim()).join("\n\n");
+  // Owner via main, 21 Dec 2026: the first line of every post is the news itself. The promotional opener
+  // ("اتأكد من السعر الحالي", "شوف التفاصيل"...) is gone from Facebook, Telegram and X alike.
+  return [title, reason].filter((x) => x && String(x).trim()).join("\n\n");
 }
 
 async function handleFbPost(env, req) {
@@ -1548,9 +1550,9 @@ async function handleTgPost(env, req) {
   const title = metaOf(html, "og:title"), desc = metaOf(html, "og:description"), img = metaOf(html, "og:image");
   // Same rule on Telegram (owner via main, 18 Dec 2026): the og:description is a template shared by
   // every price article, so the channel post carries the headline, the link and the site line only.
-  const tgAction = captionAction((link.split("/news/")[1] || "").replace(/\/$/, ""));
   const tgReason = captionReason({ saves: metaOf(html, "td:saves"), category: metaOf(html, "td:category"), egypt: /مصر/.test(String(desc || "")) });
-  const text = `<b>${esc(tgAction)}</b>\n\n<b>${esc(title)}</b>\n\n${esc(tgReason)}\n\n🔗 ${link}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: ${env.SITE}`;
+  // Owner via main, 21 Dec 2026: the headline opens the post - no promotional line above it.
+  const text = `<b>${esc(title)}</b>\n\n${esc(tgReason)}\n\n🔗 ${link}\n\n📘 فيسبوك: https://www.facebook.com/tdarabi\n🌐 الموقع: ${env.SITE}`;
   let r = img && !/og-image\.png$/.test(img) ? await tg(env, "sendPhoto", { chat_id: env.CHANNEL, photo: img, caption: text, parse_mode: "HTML", disable_notification: true }) : null;
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_notification: true });
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_notification: true });

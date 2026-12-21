@@ -1075,14 +1075,16 @@ async function handleFbEngage(env, url) {
   if (!id) return json({ ok: false, error: "post_id required" }, 400);
   const out = { ok: true, post_id: id };
   try {
-    const r = await fetch(`https://graph.facebook.com/v21.0/${id}?fields=created_time,message,shares,comments.summary(true).limit(0),reactions.summary(true).limit(0),insights.metric(post_impressions)&access_token=${env.FB_PAGE_TOKEN}`);
+    const r = await fetch(`https://graph.facebook.com/v21.0/${id}?fields=created_time,message,shares,comments.summary(true).limit(0),reactions.summary(true).limit(0)&access_token=${env.FB_PAGE_TOKEN}`);
     const j = await r.json().catch(() => ({}));
     out.at = j.created_time || null;
     out.text = String(j.message || "").slice(0, 80);
     out.shares = j.shares ? j.shares.count : 0;
     out.comments = j.comments && j.comments.summary ? j.comments.summary.total_count : 0;
     out.reactions = j.reactions && j.reactions.summary ? j.reactions.summary.total_count : 0;
-    out.impressions = (j.insights && j.insights.data && j.insights.data[0]) ? j.insights.data[0].values?.[0]?.value ?? null : null;
+    // post impressions need a page-token metric that answers #100 here, so it is not asked for; the counts
+    // above are the ones a duplicate decision needs.
+
     if (j.error) out.error = j.error.message;
   } catch (e) { out.error = String(e && e.message); }
   return json(out);

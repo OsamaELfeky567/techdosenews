@@ -1596,6 +1596,13 @@ function entityHistoryProblem(c) {
     (res.tried = res.tried || []).push(c.sourceName);
     c.fullText = c.text;
     if (!c.noFetch && c.link) { try { const t = strip(await get('https://r.jina.ai/' + c.link, 15000, { Accept: 'text/plain' })); if (t.length > c.text.length) c.fullText = t.slice(0, 7000); } catch {} }
+    // A source that answers with a protection page is not a story: on 21 Dec 2026 the Razr Flex 27 article
+    // was written about a human-verification page ("تواجه مواقع الإنترنت تحديات أمنية ... التحقق البشري").
+    // The text is rejected here, before any AI call, and the candidate is recorded with the reason.
+    {
+      const PROT_RX = /just a moment|checking your browser|attention required|access denied|captcha|cloudflare|verify you are human|ddos protection|enable javascript and cookies|التحقق البشري|تحديات أمنية|خدمات حماية متطورة|رمز التحقق|الطلبات غير المتوقعة/i;
+      if (PROT_RX.test(String(c.fullText || '').slice(0, 5000))) { res.errors.push('candidate rejected: source returned a protection page'); reject(c, 'source is a protection page, not a story'); continue; }
+    }
     // Combine the story with up to two related sources: a short source needs them to reach MIN_WORDS, and every
     // article needs a second independent source for its numbers (owner rule, 11 Dec: one source is not enough).
     if (true) {

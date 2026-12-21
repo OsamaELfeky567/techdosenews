@@ -1337,3 +1337,25 @@ catch (e) { console.error('ads-inject failed:', String(e.message).slice(0, 200))
 // so a rebuild can never wipe the section or leave a hand-made page behind.
 try { execFileSync(process.execPath, ['scripts/tips-library.mjs'], { stdio: 'inherit' }); }
 catch (e) { console.error('tips-library failed:', String(e.message).slice(0, 200)); }
+
+// Owner via main, 21 Dec 2026: a patch must never carry an index row without its page. Two merged
+// articles were added to index.json, the build then failed on a data shape, and the row sat in the
+// index with no page until the consistency guard removed it - which looks exactly like the article
+// disappearing. So the build now checks its own output: every published entry must have the page file
+// it just rendered, and any entry that does not is dropped from index.json in the same run, before the
+// patch is staged. The log line is the evidence.
+if (OUT === '.') {
+  try {
+    const orphans = live.filter(a => a && a.id && a.status === 'published' && a.path && !pageExists(a));
+    if (orphans.length) {
+      const drop = new Set(orphans.map(a => a.id));
+      const kept = live.filter(a => !drop.has(a.id));
+      fs.writeFileSync(INDEX, JSON.stringify(kept, null, 2) + '\n');
+      console.log(`index guard: dropped ${orphans.length} published entr${orphans.length === 1 ? 'y' : 'ies'} with no page: ${orphans.map(a => a.path).join(', ')}`);
+    } else {
+      console.log(`index guard: every published entry has its page (${live.filter(a => a.status === 'published').length} checked)`);
+    }
+  } catch (e) {
+    console.error('index guard failed:', String(e.message).slice(0, 200));
+  }
+}

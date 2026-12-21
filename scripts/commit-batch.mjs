@@ -317,5 +317,33 @@ if (!pushed) {
   process.exit(1);
 }
 dropArtifacts(applied);
+// Owner via main, 21 Dec 2026: a pushed batch has to reach a built site, not just a green push. A superseded
+// build is not a failure - GitHub records a cancelled "pages build and deployment" run as status "errored" in
+// /pages/builds, which is what the 07:47-08:15 burst of 11 was: every one of them has a cancelled workflow run
+// at the same second, and every burst ended in a successful build. So only a build of OUR commit counts, and it
+// gets one automatic rebuild before the batch stops and says so.
+const buildStatusFor = (sha) => {
+  const j = JSON.parse(run("gh", ["api", `/repos/${REPO}/pages/builds?per_page=15`]));
+  const list = Array.isArray(j) ? j : (j.builds || []);
+  const mine = list.filter((b) => b && b.commit === sha);
+  return mine.length ? mine[0].status : null;
+};
+const fullSha = run("git", ["rev-parse", "HEAD"]).trim();
+let bstatus = null;
+try { await sleep(15000); bstatus = buildStatusFor(fullSha); } catch (e) { say("build check failed: " + String(e.message || e).slice(0, 140)); }
+if (bstatus === "errored") {
+  say("pages build errored for " + head + " - asking Pages for one rebuild");
+  try { run("gh", ["api", "-X", "POST", `/repos/${REPO}/pages/builds`], { stdio: ["ignore", "pipe", "pipe"] }); }
+  catch (e) { say("rebuild request failed: " + String(e.message || e).slice(0, 140)); }
+  await sleep(50000);
+  try { bstatus = buildStatusFor(fullSha); } catch (e) {}
+  if (bstatus === "errored") {
+    say("STOP: pages build errored twice for " + head + " - reporting and stopping");
+    await report({ applied: applied.length, failed: failed.length, files, committed: true, head, error: "pages build errored twice for " + head });
+    console.log(JSON.stringify({ ok: false, committed: true, head, error: "pages build errored twice" }));
+    process.exit(1);
+  }
+  say("rebuild after the error: " + bstatus);
+}
 await report({ applied: applied.length, failed: failed.length, files, committed: true, head });
 console.log(JSON.stringify({ ok: true, applied: applied.length, failed: failed.length, committed: true, head, files }));

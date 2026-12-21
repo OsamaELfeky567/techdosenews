@@ -10,7 +10,7 @@
 // fails the gate, is named in the log and in the batch report), nothing is committed when nothing changed,
 // and no commit is made while a data/*.json is invalid or a file carries git conflict markers.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, existsSync, statSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
+import { mkdtempSync, existsSync, statSync, readFileSync, writeFileSync, unlinkSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkFiles, patchPaths } from "./batch-validate.mjs";
@@ -295,6 +295,73 @@ if (pipeStaged) {
   say("pipeline files cut from the batch (not deletions, main's copy kept): " + pipeLines.join(" | ").slice(0, 300));
   run("git", ["checkout", "HEAD", "--", "scripts", "worker", "workers"]);
 }
+// Duplicate gate (owner via main, 21 Dec 2026): the same story under two URLs hurts AdSense more than a quiet
+// day. A NEW article whose headline shares most of its words with one published in the last 48 hours is not
+// published: its page leaves this commit and the pair is recorded. Everything is logged, nothing is silent.
+const DUP_WINDOW_MS = 48 * 3600e3;
+const words = (s) => String(s || "").toLowerCase()
+  .replace(/[^\u0621-\u064aa-z0-9\s]/g, " ")
+  .split(/\s+/).filter((w) => w.length > 2);
+const jaccard = (a, b) => {
+  const A = new Set(a), B = new Set(b);
+  if (!A.size || !B.size) return 0;
+  let inter = 0; for (const w of A) if (B.has(w)) inter++;
+  return inter / (A.size + B.size - inter);
+};
+// The primary entity is the Latin/digit part of a headline ("One UI 9.5", "Galaxy S26 Ultra", "iPhone 17"):
+// two stories about the same product are the same news even when the Arabic wording is completely different.
+const entities = (s) => (String(s || "").toLowerCase().match(/[a-z][a-z0-9.+-]*|\d+(?:\.\d+)?/g) || []);
+try {
+  const added = run("git", ["diff", "--cached", "--name-status", "--", "news"]).split("\n").filter((l) => /^A\s/.test(l));
+  if (added.length) {
+    const idxPath = "data/articles/index.json";
+    const idx = JSON.parse(readFileSync(idxPath, "utf8"));
+    const now = Date.now();
+    const recent = idx.filter((a) => a && a.title && a.date && now - Date.parse(a.date) <= DUP_WINDOW_MS);
+    const dropped = [];
+    for (const line of added) {
+      const file = line.split(/\s+/).pop();
+      const m = /^news\/([^/]+)\/index\.html$/.exec(file || "");
+      if (!m) continue;
+      const slug = m[1];
+      const entry = idx.find((a) => String(a.path || "").replace(/^\//, "").replace(/\/$/, "") === "news/" + slug);
+      if (!entry || !entry.title) continue;
+      const mine = words(entry.title);
+      let worst = null;
+      for (const other of recent) {
+        if (other === entry) continue;
+        if (String(other.path || "").replace(/^\//, "").replace(/\/$/, "") === "news/" + slug) continue;
+        const score = jaccard(mine, words(other.title));
+        const entA = entities(entry.title), entB = entities(other.title);
+        const entScore = jaccard(entA, entB);
+        const sharedEnt = entA.filter((w) => new Set(entB).has(w)).length;
+        // 3+ shared Latin/digit tokens is a product name, not a coincidence ("one ui 9.5", "galaxy s26 ultra");
+        // 2 is too common ("iphone 17" covers a review and a price story) and is left alone.
+        const sameStory = score >= 0.8 || (entScore >= 0.6 && sharedEnt >= 3);
+        if (sameStory && (!worst || score > worst.score)) worst = { score: Math.max(score, entScore), title: other.title, path: other.path, why: score >= 0.8 ? "same headline" : "same product: " + entA.join(" ") };
+      }
+      if (!worst) continue;
+      say("duplicate: " + slug + " repeats \"" + worst.title + "\" (" + worst.why + ", " + worst.score.toFixed(2) + ") - not publishing it");
+      try { run("git", ["rm", "-r", "-q", "--cached", "--", "news/" + slug]); } catch (e) {}
+      try { run("rm", ["-rf", "news/" + slug]); } catch (e) {}
+      const at = idx.indexOf(entry);
+      if (at > -1) idx.splice(at, 1);
+      dropped.push({ slug, title: entry.title, duplicate_of: worst.path, duplicate_title: worst.title, score: Number(worst.score.toFixed(2)) });
+    }
+    if (dropped.length) {
+      writeFileSync(idxPath, JSON.stringify(idx, null, 2) + "\n");
+      try {
+        mkdirSync("data/health", { recursive: true });
+        const hp = "data/health/duplicate-articles.json";
+        let hist = [];
+        try { hist = JSON.parse(readFileSync(hp, "utf8")); } catch (e) { hist = []; }
+        for (const d of dropped) hist.push({ at: new Date().toISOString(), ...d });
+        writeFileSync(hp, JSON.stringify(hist.slice(-100), null, 2) + "\n");
+      } catch (e) {}
+      run("git", ["add", "-A"]);
+    }
+  }
+} catch (e) { say("duplicate gate failed: " + String(e.message || e).slice(0, 160)); }
 const staged = run("git", ["diff", "--cached", "--name-only"]).trim().split("\n").filter(Boolean);
 const finalProblems = checkFiles(staged);
 if (finalProblems.length) {

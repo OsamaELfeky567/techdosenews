@@ -1,16 +1,16 @@
 [
   {
-    "at": "2026-12-21T13:15:12.402Z",
-    "status": "published",
-    "title": "إل جي تكشف عن حاسوب LG Gram Pro المحمول بوزن أقل من 1 كيلوجرام",
+    "at": "2026-12-21T13:29:12.552Z",
+    "status": "no_article_passed",
+    "title": "",
     "errors": [
       "candidate rejected: same event within 72h: y05",
       "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
     ],
-    "provider": "gemini:gemini-3.1-flash-lite"
+    "provider": ""
   },
   {
     "at": "2026-12-21T11:49:38.954Z",

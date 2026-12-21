@@ -1628,9 +1628,9 @@ function entityHistoryProblem(c, opts) {
   // source URL, its title (same story from another outlet) and its slug.
   const REMOVED_ROWS = rj('data/health/removed-articles.json', []) || [];
   const banSlugOf = (p) => String(p || '').replace(/^\/news\//, '').replace(/\/$/, '').replace(/-[a-z0-9]{6}$/, '').toLowerCase();
-  const normLink = (u) => String(u || '').trim().replace(/[?#].*$/, '').replace(/\/$/, '');
+  const banLink = (u) => String(u || '').trim().replace(/[?#].*$/, '').replace(/\/$/, '');
   const BANNED_SLUGS = new Set(REMOVED_ROWS.map((r) => banSlugOf(r.path)).filter(Boolean));
-  const BANNED_LINKS = new Set(REMOVED_ROWS.map((r) => normLink(r.source_url || r.link)).filter(Boolean));
+  const BANNED_LINKS = new Set(REMOVED_ROWS.map((r) => banLink(r.source_url || r.link)).filter(Boolean));
   const BANNED_TITLES = REMOVED_ROWS.map((r) => String(r.title || '')).filter((t) => t.length > 15);
   for (const c of uniq) {
     if ((res.tried || []).length >= MAX_TRY) { log('  tried ' + res.tried.length + ' candidate(s) (cap ' + MAX_TRY + ') - stopping'); break; }
@@ -1638,7 +1638,7 @@ function entityHistoryProblem(c, opts) {
     if (Date.now() - runStart > RUN_BUDGET_MS) { log('time budget spent - stop trying new candidates'); res.errors.push('time budget spent after ' + (res.tried || []).length + ' candidates'); break; }
     log('try:', (c.bsRank ? 'best-seller #' + c.bsRank + ' | ' : '') + c.sourceName, '|', c.title);
     {
-      const link = normLink(c.link);
+      const link = banLink(c.link);
       const bannedByLink = link && BANNED_LINKS.has(link);
       const bannedByTitle = BANNED_TITLES.some((t) => jaccard(t, c.title) > 0.55);
       if (bannedByLink || bannedByTitle) { res.errors.push('candidate rejected: on the permanent removal list'); reject(c, 'on the permanent removal list'); continue; }

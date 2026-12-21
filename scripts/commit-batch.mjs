@@ -218,6 +218,16 @@ for (let i = 1; i <= 4 && !pushed; i++) {
     } catch (e2) {
       say("rebase failed: " + String(e2.message || e2).slice(0, 160));
       run("git", ["rebase", "--abort"], { stdio: ["ignore", "ignore", "ignore"] });
+      // 21 Dec 2026: a rebase that conflicts left the same commit to be rejected again four times and the
+      // whole batch stalled. Merge main in instead, keeping our side of a conflicted file (the pages are
+      // rebuilt from data, so our side is the newer content), then push the merge.
+      try {
+        run("git", ["-c", "user.name=td-bot", "-c", "user.email=td-bot@td-arabi.com", "merge", "-X", "ours", "--no-edit", "origin/main"]);
+        say("merged origin/main with -X ours after the rebase failed");
+      } catch (e3) {
+        say("merge also failed: " + String(e3.message || e3).slice(0, 160));
+        run("git", ["merge", "--abort"], { stdio: ["ignore", "ignore", "ignore"] });
+      }
     }
     head = run("git", ["rev-parse", "--short", "HEAD"]).trim();
     await sleep(i * 5000);

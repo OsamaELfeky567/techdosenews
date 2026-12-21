@@ -165,7 +165,16 @@
       "9+5+11+1"
     ],
     "path": "/news/samsung-one-ui-9-5-beta-update-f1h07c/",
-    "hero_card": true
+    "hero_card": true,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797818173909-f1h07c.mp3",
+      "dur": 368.5,
+      "size": 2211788,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-21T03:02:06.138Z"
+    }
   },
   {
     "id": "art-1797815314594-zxg3xg",

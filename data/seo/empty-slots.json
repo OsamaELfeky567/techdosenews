@@ -1,5 +1,74 @@
 [
   {
+    "at": "2026-12-21T02:58:05.744Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 13,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "أرخص موبايل شاومي في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "entity daily cap: موبايل already has 3 today"
+      },
+      {
+        "title": "أرخص موبايل إنفينكس في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "entity daily cap: موبايل already has 3 today"
+      },
+      {
+        "title": "أرخص موبايل ريلمي في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "entity daily cap: موبايل already has 3 today"
+      },
+      {
+        "title": "أرخص موبايل هونر في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "entity daily cap: موبايل already has 3 today"
+      },
+      {
+        "title": "أرخص موبايل أوبو في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "entity daily cap: موبايل already has 3 today"
+      },
+      {
+        "title": "Deals: Samsung Galaxy S26 Ultra and Z Flip8 are on sale, Apple AirPods Max 2 are 27% off",
+        "source": "GSMArena",
+        "reason": "same source story as art-1797745779354-ep6hvu"
+      },
+      {
+        "title": "جوجل تتيح Gemini Helium مجانًا في التطبيق لكن بشرط!",
+        "source": "عرب هاردوير",
+        "reason": "same source story as art-1797669043571-w6pubn"
+      },
+      {
+        "title": "North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months",
+        "source": "Decrypt",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      },
+      {
+        "title": "Here’s what happened in crypto today",
+        "source": "Cointelegraph",
+        "reason": "body number written in words: \"السابع\""
+      },
+      {
+        "title": "Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027",
+        "source": "Decrypt",
+        "reason": "structure 1 empty <li>"
+      }
+    ],
+    "errors": [
+      "candidate rejected: entity daily cap: موبايل already has 3 today",
+      "candidate rejected: entity daily cap: موبايل already has 3 today",
+      "candidate rejected: entity daily cap: موبايل already has 3 today",
+      "candidate rejected: entity daily cap: موبايل already has 3 today",
+      "candidate rejected: entity daily cap: موبايل already has 3 today",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ]
+  },
+  {
     "at": "2026-12-21T00:16:15.511Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

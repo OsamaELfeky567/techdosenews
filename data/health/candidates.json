@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-21": {
-   "runs": 5,
+   "runs": 6,
    "rejected": [
     {
      "at": "2026-12-21T00:19:42.392Z",
@@ -46,18 +46,64 @@
     {
      "at": "2026-12-21T02:30:34.324Z",
      "reason": "entity daily cap: موبايل already has 3 today"
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "reason": "entity daily cap: موبايل already has 3 today"
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "reason": "entity daily cap: موبايل already has 3 today"
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "reason": "entity daily cap: موبايل already has 3 today"
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "reason": "entity daily cap: موبايل already has 3 today"
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "reason": "entity daily cap: موبايل already has 3 today"
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "reason": "same source story as art-1797745779354-ep6hvu"
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "reason": "same source story as art-1797669043571-w6pubn"
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "reason": "body number written in words: \"السابع\""
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "reason": "structure 1 empty <li>"
     }
    ],
    "counts": {
-    "structure N empty <li>": 2,
-    "same source story as art-N-epNhvu": 3,
-    "same source story as art-N-wNpubn": 1,
-    "entity daily cap: موبايل already has N today": 5
+    "structure N empty <li>": 3,
+    "same source story as art-N-epNhvu": 4,
+    "same source story as art-N-wNpubn": 2,
+    "entity daily cap: موبايل already has N today": 10,
+    "opening gate: the first two sentences carry no fact": 1,
+    "body number written in words: \"السابع\"": 1
    },
-   "ai_failures": {},
+   "ai_failures": {
+    "gemini:gemini-3.5-flash-lite :: 503": 1,
+    "gemini:gemini-3.1-flash-lite :: 503": 1
+   },
    "question_only": [],
    "statuses": {
-    "published": 5
+    "published": 5,
+    "no_article_passed": 1
    },
    "runs_list": [
     {
@@ -114,15 +160,27 @@
       "passed": 2,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "tried": 3,
+     "rejected": 10,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 2,
+      "rejected": 2
+     }
     }
    ],
    "opening_gate": {
-    "passed": 7,
-    "rejected": 1,
+    "passed": 9,
+    "rejected": 3,
     "reasons": {
-     "the first two sentences carry no fact (no number, company or product)": 2
+     "the first two sentences carry no fact (no number, company or product)": 3,
+     "still weak after the reorder (the first two sentences carry no fact (n": 1
     },
-    "share_passed": 87.5
+    "share_passed": 75
    },
    "drafts": [
     {
@@ -322,21 +380,63 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 1761
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5556
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 4769
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2375
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3647
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1546
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "model": "gemini-3.6-flash",
+     "finish": "STOP",
+     "chars": 8482
+    },
+    {
+     "at": "2026-12-21T03:00:07.045Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 7220
     }
    ],
    "quality_rejection": {
-    "tried": 8,
-    "rejected": 11,
-    "share": 137.5
+    "tried": 11,
+    "rejected": 21,
+    "share": 190.9
    },
    "last": {
-    "at": "2026-12-21T02:30:34.324Z",
-    "status": "published",
-    "candidates": 15,
-    "tried": 2,
-    "rejected": 7
+    "at": "2026-12-21T03:00:07.045Z",
+    "status": "no_article_passed",
+    "candidates": 13,
+    "tried": 3,
+    "rejected": 10
    }
   }
  },
- "updated": "2026-12-21T02:30:34.324Z"
+ "updated": "2026-12-21T03:00:07.045Z"
 }

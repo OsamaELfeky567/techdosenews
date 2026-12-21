@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-21T01:07:52.145Z",
+    "status": "published",
+    "title": "أرخص موبايل فيفو في مصر — الأسعار المرصودة",
+    "errors": [
+      "structure: 2 empty <li>",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-21T00:18:48.113Z",
     "status": "published",
     "title": "تفاصيل جديدة حول منافسة موتورولا Razr Flex لأجهزة سامسونج وآبل القابلة للطي",
@@ -511,17 +521,6 @@
     "errors": [
       "feed decrypt: This operation was aborted",
       "structure: 1 duplicated paragraph(s)"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-19T15:47:48.884Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed techxar: fetch failed",
-      "feed decrypt: This operation was aborted",
-      "thin after dropping unverified numbers (604w)"
     ],
     "provider": ""
   }

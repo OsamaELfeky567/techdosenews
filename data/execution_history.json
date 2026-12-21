@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-21T07:17:11.081Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-21T07:04:26.334Z",
     "status": "published",
     "title": "سعر ومواصفات آيتل Itel A100C في مصر والسعودية",
@@ -545,16 +558,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-19T19:53:25.142Z",
-    "status": "published",
-    "title": "بدء اختبارات نظام شاومي HyperOS 4.1 Beta لعشرة أجهزة",
-    "errors": [
-      "feed decrypt: This operation was aborted",
-      "candidate rejected: same event within 72h: ومواصفات",
-      "layer rejected: too short (34w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

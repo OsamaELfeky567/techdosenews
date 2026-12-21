@@ -1,5 +1,25 @@
 [
   {
+    "at": "2026-12-21T07:17:11.081Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "Decrypt",
+      "PhoneArena",
+      "TECHx Arabic"
+    ],
+    "reasons": [
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ]
+  },
+  {
     "at": "2026-12-21T06:15:17.890Z",
     "status": "no_article_passed",
     "words_tried": [],

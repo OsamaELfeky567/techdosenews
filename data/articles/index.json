@@ -154,7 +154,16 @@
     "facts_source": "https://td-arabi.com/phones/tecno-spark-go-3/",
     "facts_extra_sources": [],
     "path": "/news/tecno-spark-go-3-4g-price-egypt-mq4qgk/",
-    "hero_card": true
+    "hero_card": true,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797835594922-mq4qgk.mp3",
+      "dur": 396.1,
+      "size": 2377244,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-21T07:28:26.846Z"
+    }
   },
   {
     "id": "art-1797830423500-id610m",

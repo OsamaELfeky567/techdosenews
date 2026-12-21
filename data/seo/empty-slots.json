@@ -1,5 +1,74 @@
 [
   {
+    "at": "2026-12-21T07:17:11.081Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 10,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "أرخص موبايل شاومي في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 3 permanent pages already today"
+      },
+      {
+        "title": "أرخص موبايل إنفينكس في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 3 permanent pages already today"
+      },
+      {
+        "title": "أرخص موبايل ريلمي في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 3 permanent pages already today"
+      },
+      {
+        "title": "أرخص موبايل هونر في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 3 permanent pages already today"
+      },
+      {
+        "title": "أرخص موبايل أوبو في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 3 permanent pages already today"
+      },
+      {
+        "title": "جوجل تتيح Gemini Helium مجانًا في التطبيق لكن بشرط!",
+        "source": "عرب هاردوير",
+        "reason": "same source story as art-1797669043571-w6pubn"
+      },
+      {
+        "title": "North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months",
+        "source": "Decrypt",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      },
+      {
+        "title": "Monday is the last day you can claim your share of Apple's $250 million Siri AI settlement",
+        "source": "PhoneArena",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "تسريب: Motorola Razr Flex 27 قد يصدر بشريحة Snapdragon 8 Gen 5 جديدة",
+        "source": "التقنية بلا حدود",
+        "reason": "same source story as art-1797812381995-29o933"
+      },
+      {
+        "title": "تقرير SANS يحذّر من تهديدات الذكاء الاصطناعي لأمن التكنولوجيا التشغيلية",
+        "source": "TECHx Arabic",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: same source story as art-1797669043571-w6pubn",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ]
+  },
+  {
     "at": "2026-12-21T06:15:17.890Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

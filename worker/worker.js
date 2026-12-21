@@ -2613,6 +2613,13 @@ async function socialDeadLinkSweep(env) {
       continue;
     }
     out.dead.push({ url: link, code: verdict.code, final_url: verdict.final_url });
+    // Owner via main, 21 Dec 2026: the sweep is an alert, never a cleaner. Every confirmed-dead link is written
+    // here for the agent to report and for the owner to decide; nothing is deleted.
+    try {
+      const prevAlerts = JSON.parse((await env.SUBS.get("deadlink-alerts")) || "[]");
+      prevAlerts.push({ at: new Date().toISOString(), url: link, code: verdict.code, final_url: verdict.final_url, posts: [] });
+      await env.SUBS.put("deadlink-alerts", JSON.stringify(prevAlerts.slice(-50)), { expirationTtl: 60 * 60 * 24 * 30 });
+    } catch (e) {}
     // Facebook: every recorded post id for this link
     const ids = new Set();
     try { const k = await env.SUBS.get("fbpost:" + link); if (k) ids.add(String(k)); } catch (e) {}
@@ -3137,6 +3144,7 @@ export default {
     }
     if (req.method === "POST" && url.pathname === `/broadcast/${env.BROADCAST_SECRET}`)
       return handleBroadcast(env, req);
+    if (req.method === "GET" && url.pathname === "/deadlinkalerts") return json(JSON.parse((await env.SUBS.get("deadlink-alerts")) || "[]"));
     if (req.method === "GET" && url.pathname === "/fbtest") return json((JSON.parse((await env.SUBS.get("fbtest-log")) || "[]")).map((r) => ({ ...r, caption: r.caption || "" })));
     if (req.method === "POST" && url.pathname === "/fbpost") return handleFbPost(env, req);
     if ((req.method === "POST" || req.method === "DELETE") && url.pathname === "/fbpost/delete") return handleFbDelete(env, url, req);

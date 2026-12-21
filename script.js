@@ -585,30 +585,57 @@ function sbIndex(a) {
   const words = new Set((t + ' ' + tg.join(' ') + ' ' + kw).split(' ').filter(w => w.length > 2));
   return (a._s = { t, tc: t.replace(/ /g, ''), ex, exc: ex.replace(/ /g, ''), bd, bdc: bd.replace(/ /g, ''), tg, tgc: tg.map(x => x.replace(/ /g, '')), kw, kwc: kw.replace(/ /g, ''), words: Array.from(words) });
 }
+function sbHit(h, f) {
+  if (!/\d/.test(f)) return h.indexOf(f);
+  const ld = /\d/.test(f[0]), rd = /\d/.test(f[f.length - 1]);
+  for (let i = h.indexOf(f); i >= 0; i = h.indexOf(f, i + 1)) {
+    if ((!ld || !i || !/\d/.test(h[i - 1])) && (!rd || !/\d/.test(h[i + f.length] || ''))) return i;
+  }
+  return -1;
+}
 function sbHas(h, hc, f, fc) {
   if (!f) return false;
   if (/^[a-z0-9 ]+$/.test(f) && fc.length <= 4 && !/\d/.test(f)) return (' ' + h + ' ').indexOf(' ' + f + ' ') >= 0 || (fc.length === 4 && h.indexOf(f) >= 0);
-  if (h.indexOf(f) >= 0) return true;
-  return (f.indexOf(' ') >= 0 || /\d/.test(f)) && hc.indexOf(fc) >= 0;
+  if (sbHit(h, f) >= 0) return true;
+  return (f.indexOf(' ') >= 0 || /\d/.test(f)) && sbHit(hc, fc) >= 0;
 }
 function sbScoreForm(s, f, loose) {
   const fc = f.replace(/ /g, ''); if (!fc) return 0;
   let sc = 0;
-  if (sbHas(s.t, s.tc, f, fc)) sc = Math.max(sc, 100 + (s.t.indexOf(f) === 0 ? 20 : 0));
+  if (sbHas(s.t, s.tc, f, fc)) sc = Math.max(sc, 100 + (sbHit(s.t, f) === 0 ? 20 : 0));
   s.tg.forEach((x, i) => { if (x === f) sc = Math.max(sc, 95); else if (sbHas(x, s.tgc[i], f, fc)) sc = Math.max(sc, 70); });
   if (sbHas(s.kw, s.kwc, f, fc)) sc = Math.max(sc, 60);
   if (sbHas(s.ex, s.exc, f, fc)) sc = Math.max(sc, 40);
   if (sbHas(s.bd, s.bdc, f, fc)) sc = Math.max(sc, 20);
   if (!sc && loose) { // all words present somewhere (any order)
     const toks = f.split(' ');
-    if (toks.length > 1 && toks.every(w => s.t.indexOf(w) >= 0 || s.ex.indexOf(w) >= 0 || s.bd.indexOf(w) >= 0 || s.tg.some(x => x.indexOf(w) >= 0))) sc = 15 + toks.filter(w => s.t.indexOf(w) >= 0).length * 5;
+    if (toks.length > 1 && toks.every(w => sbHit(s.t, w) >= 0 || sbHit(s.ex, w) >= 0 || sbHit(s.bd, w) >= 0 || s.tg.some(x => sbHit(x, w) >= 0))) sc = 15 + toks.filter(w => sbHit(s.t, w) >= 0).length * 5;
   }
   return sc;
+}
+function sbChunks(nq) {
+  const toks = nq.split(' '), out = [];
+  for (let i = 0; i < toks.length; ) {
+    let best = null;
+    SB_ALIAS_N.forEach(g => g.forEach(v => {
+      const vt = v.split(' ');
+      if ((!best || vt.length > best.len) && vt.every((w, k) => toks[i + k] === w)) best = { len: vt.length, opts: g };
+    }));
+    out.push(best ? best.opts : [toks[i]]);
+    i += best ? best.len : 1;
+  }
+  return out;
+}
+function sbHasAny(s, opts, titleOnly) {
+  return opts.some(o => {
+    const oc = o.replace(/ /g, '');
+    return sbHas(s.t, s.tc, o, oc) || (!titleOnly && (sbHas(s.ex, s.exc, o, oc) || sbHas(s.bd, s.bdc, o, oc) || s.tg.some((x, i) => sbHas(x, s.tgc[i], o, oc))));
+  });
 }
 function sbFuzzy(s, nq) {
   const all = nq.split(' '), toks = all.filter(w => w.length >= 4); if (!toks.length) return 0;
   let total = 0;
-  for (const w of all.filter(w => w.length < 4)) { if (!(' ' + s.t + ' ' + s.tg.join(' ') + ' ').includes(w)) return 0; }
+  for (const w of all.filter(w => w.length < 4)) { if (sbHit(' ' + s.t + ' ' + s.tg.join(' ') + ' ', w) < 0) return 0; }
   for (const w of toks) {
     const max = w.length >= 8 ? 2 : 1; let ok = false;
     for (const x of s.words) { if (sbLev(w, x, max) <= max || (x.length > w.length && sbLev(w, x.slice(0, w.length), 1) <= 1 && w.length >= 5)) { ok = true; break; } }
@@ -618,8 +645,13 @@ function sbFuzzy(s, nq) {
 }
 function sbSearch(list, query) {
   const nq = sbNorm(query); if (!nq) return list.slice();
-  const forms = sbForms(nq), res = [];
-  list.forEach((a, i) => { const s = sbIndex(a); let sc = 0; forms.forEach(f => { sc = Math.max(sc, sbScoreForm(s, f, f === nq)); }); if (sc) res.push([a, sc, i]); });
+  const forms = sbForms(nq), ch = sbChunks(nq), res = [];
+  list.forEach((a, i) => {
+    const s = sbIndex(a); let sc = 0;
+    forms.forEach(f => { sc = Math.max(sc, sbScoreForm(s, f, f === nq)); });
+    if (!sc && ch.length > 1 && ch.every(o => sbHasAny(s, o))) sc = 15 + ch.filter(o => sbHasAny(s, o, 1)).length * 5;
+    if (sc) res.push([a, sc, i]);
+  });
   if (!res.length) list.forEach((a, i) => { const sc = sbFuzzy(sbIndex(a), nq); if (sc) res.push([a, sc, i]); });
   res.sort((x, y) => y[1] - x[1] || x[2] - y[2]); // ties keep newest-first order of the list
   return res.map(r => r[0]);

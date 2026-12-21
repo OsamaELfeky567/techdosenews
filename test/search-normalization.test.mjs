@@ -240,3 +240,48 @@ test('SB_ALIASES entries are all non-empty after normalization', () => {
     }
   }
 });
+
+test('regression (#68 Bug 1): multi-token alias queries match across Arabic and English aliases', () => {
+  const articles = [
+    { id: 'both', title: 'لعبة جتا 6 على بلايستيشن 5', excerpt: '', body: '', tags: [] },
+    { id: 'gta-only', title: 'إطلاق جتا 6 رسميًا', excerpt: '', body: '', tags: [] },
+    { id: 'ps5-only', title: 'مقارنة مع بلاي ستيشن ٥', excerpt: '', body: '', tags: [] },
+    { id: 'ps50', title: 'تحديث جتا 6 مع ps50', excerpt: '', body: '', tags: [] },
+    { id: 'noise', title: 'تكنولوجيا جديدة تتيح أي شيء', excerpt: '', body: '', tags: [] },
+  ];
+
+  assert.deepEqual(searchIds(articles, 'gta ps5'), ['both']);
+  assert.deepEqual(searchIds(articles, 'ps5 gta'), ['both']);
+  assert.deepEqual(searchIds(articles, 'gta إطلاق'), ['gta-only']);
+  assert.deepEqual(searchIds(articles, 'gta'), ['both', 'gta-only', 'ps50']);
+});
+
+test('regression (#68 Bug 1): alias chunk fallback matches across title and tags', () => {
+  const articles = [
+    { id: 'split', title: 'مراجعة بلايستيشن 5', excerpt: '', body: '', tags: ['GTA'] },
+    { id: 'missing', title: 'مراجعة بلايستيشن 5', excerpt: '', body: '', tags: ['ألعاب'] },
+  ];
+
+  assert.deepEqual(searchIds(articles, 'gta ps5'), ['split']);
+});
+
+test('regression (#68 Bug 2): numeric tokens do not match longer numbers', () => {
+  const articles = [
+    { id: 'ps5', title: 'مراجعة PS5 Pro', excerpt: '', body: '', tags: [] },
+    { id: 'ps50', title: 'ps50 chip', excerpt: '', body: '', tags: [] },
+    { id: 'ps50-and-ps5', title: 'ps50 vs ps5', excerpt: '', body: '', tags: [] },
+    { id: 'ar-ps50', title: 'مقارنة مع بلاي ستيشن 50', excerpt: '', body: '', tags: [] },
+    { id: 'iphone17', title: 'مراجعة iphone17 الكاملة', excerpt: '', body: '', tags: [] },
+    { id: 'iphone170', title: 'مراجعة iphone 170 الجديدة', excerpt: '', body: '', tags: [] },
+    { id: 'gta6', title: 'إطلاق جتا 6', excerpt: '', body: '', tags: [] },
+    { id: 'gta60', title: 'إطلاق جتا 60', excerpt: '', body: '', tags: [] },
+    { id: 'iphone15', title: 'ايفون 15 الجديد', excerpt: '', body: '', tags: [] },
+    { id: 'year', title: 'هواتف 2025 الجديدة', excerpt: '', body: '', tags: [] },
+  ];
+
+  assert.deepEqual(searchIds(articles, 'ps5'), ['ps5', 'ps50-and-ps5']);
+  assert.deepEqual(searchIds(articles, 'iphone 17'), ['iphone17']);
+  assert.deepEqual(searchIds(articles, 'iphone 7'), []);
+  assert.deepEqual(searchIds(articles, 'جتا 6'), ['gta6']);
+  assert.deepEqual(searchIds(articles, '5'), ['ps5', 'ps50-and-ps5']);
+});

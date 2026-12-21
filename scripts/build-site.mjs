@@ -517,13 +517,16 @@ const cleanStats = {};
 // prints every article that still has such a run so the next one can be fixed before it reaches a page.
 const bidiRisky = [];
 const bidiCheck = (path, html) => {
+  // The case that scrambled the fact line: a Latin run sitting against a parenthesis inside an Arabic sentence
+  // ("رصد أسعار td-arabi (مصر)"). Numbers inside Arabic parentheses are not flagged - they render in order.
   const txt = String(html || '').replace(/<[^>]+>/g, ' ');
-  const re = /\(([^()]{0,40})\)/g;
+  const re = /[A-Za-z][A-Za-z0-9._+/:-]*/g;
   let m, n = 0;
   while ((m = re.exec(txt))) {
-    if (!/[A-Za-z0-9]/.test(m[1])) continue;
-    const before = txt.slice(Math.max(0, m.index - 1), m.index);
-    if (before === '\u2066' || before === '\u2068') continue;
+    const before = txt.slice(Math.max(0, m.index - 2), m.index);
+    const after = txt.slice(m.index + m[0].length, m.index + m[0].length + 2);
+    if (!/[()]/.test(before + after)) continue;
+    if (/[\u2066\u2068]\s*$/.test(before) || /^\s*[\u2069\u2067]/.test(after)) continue;
     n++;
   }
   if (n) bidiRisky.push({ path, runs: n });

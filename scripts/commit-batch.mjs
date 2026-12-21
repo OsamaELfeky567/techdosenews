@@ -6,12 +6,14 @@
 // a "pending-changes" artifact; this job runs every 8 minutes, applies every pending artifact onto a fresh
 // checkout, and makes ONE commit and ONE push - about 7.5 builds an hour instead of 25+.
 //
-// Rules: never force-push, never drop a producer's files (a patch that does not apply is reported, not
-// skipped silently), and nothing is committed when nothing changed.
+// Rules: never force-push, never drop a producer's files silently (a patch that does not apply, or that
+// fails the gate, is named in the log and in the batch report), nothing is committed when nothing changed,
+// and no commit is made while a data/*.json is invalid or a file carries git conflict markers.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, existsSync, statSync } from "node:fs";
+import { mkdtempSync, existsSync, statSync, readFileSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { checkFiles, patchPaths } from "./batch-validate.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opts });
@@ -19,6 +21,39 @@ const say = (m) => console.error(m);
 const REPO = process.env.GITHUB_REPOSITORY || "OsamaELfeky567/techdosenews";
 const LOOKBACK_MIN = +(process.env.LOOKBACK_MIN || 90);
 const MAX_ARTIFACTS = +(process.env.MAX_ARTIFACTS || 25);
+
+// Report every batch to the worker so an empty batch is an alarm, not a silent success. Never fails the
+// job: the report is telemetry, the commit is the work.
+const WORKER = process.env.TD_WORKER || "https://td-bot.td-arabi.workers.dev";
+async function report(row) {
+  try {
+    const r = await fetch(WORKER + "/batchreport", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(row) });
+    say("batch report: http " + r.status + " " + JSON.stringify(row));
+  } catch (e) {
+    say("batch report failed: " + String(e.message || e).slice(0, 160) + " cause=" + String((e.cause && e.cause.message) || "").slice(0, 120));
+  }
+}
+
+// An artifact whose patch already landed keeps failing to apply on every later batch, which would page the
+// owner every 45 minutes for a non-event. Delete what landed, only after the push is verified.
+function dropArtifacts(ids) {
+  for (const id of ids) {
+    try { run("gh", ["api", "-X", "DELETE", `/repos/${REPO}/actions/artifacts/${id}`], { stdio: ["ignore", "ignore", "ignore"] }); }
+    catch (e) { say("could not delete artifact " + id + ": " + String(e.message || e).slice(0, 100)); }
+  }
+}
+
+// A patch that fails the gate is undone file by file, so the patches before it stay applied and the bad one
+// is named instead of blocking every other producer.
+function dropPaths(paths) {
+  for (const f of paths) {
+    try { run("git", ["checkout", "HEAD", "--", f], { stdio: ["ignore", "ignore", "ignore"] }); }
+    catch (e) {
+      try { unlinkSync(f); } catch (e2) {}
+      try { run("git", ["rm", "--cached", "--ignore-unmatch", "-q", f], { stdio: ["ignore", "ignore", "ignore"] }); } catch (e2) {}
+    }
+  }
+}
 
 // 1. list recent artifacts named pending-changes
 let arts = [];
@@ -34,7 +69,7 @@ try {
 }
 say("pending artifacts: " + arts.length);
 
-// 2. download and apply each one (a patch of the files the producer wrote)
+// 2. download, apply and gate each one
 const work = mkdtempSync(join(tmpdir(), "td-batch-"));
 const applied = [];
 const failed = [];
@@ -48,25 +83,65 @@ for (const a of arts) {
   }
   const patch = join(dir, "changes.patch");
   if (!existsSync(patch) || statSync(patch).size === 0) { failed.push({ id: a.id, error: "empty or missing changes.patch" }); continue; }
+  const touched = patchPaths(readFileSync(patch, "utf8"));
+  let applyError = null;
   try {
     run("git", ["apply", "--3way", "--whitespace=nowarn", patch]);
-    applied.push(a.id);
   } catch (e) {
-    failed.push({ id: a.id, error: "apply: " + String(e.message || e).slice(0, 140) });
+    applyError = e;
   }
+  if (applyError) {
+    // A patch built on a main that has since moved conflicts on the generated pages. Dropping it loses the
+    // article the run already announced. The data files apply cleanly; the HTML is derived, so keep main's
+    // copy of every conflicted file and rebuild the pages from the patched data.
+    let cf = [];
+    try { cf = run("git", ["diff", "--name-only", "--diff-filter=U"]).trim().split("\n").filter(Boolean); } catch (e2) {}
+    if (!cf.length) {
+      failed.push({ id: a.id, error: "apply: " + String(applyError.message || applyError).slice(0, 140) });
+      continue;
+    }
+    say("conflicts on " + cf.length + " file(s) from artifact " + a.id + " - keeping main's copy and rebuilding: " + cf.slice(0, 6).join(", "));
+    for (const f of cf) { try { run("git", ["checkout", "--ours", "--", f]); } catch (e3) {} }
+    try { run("git", ["add", "-A"]); } catch (e3) {}
+    try { run("node", ["scripts/build-site.mjs", "--all"]); } catch (e3) { say("rebuild after conflict failed: " + String(e3.message || e3).slice(0, 120)); }
+    try { run("git", ["add", "-A"]); } catch (e3) {}
+  }
+  // The gate: no conflict markers anywhere, every data json parses, every news page is a full document.
+  const problems = checkFiles(touched);
+  if (problems.length) {
+    say("gate rejected artifact " + a.id + ": " + problems.join("; ").slice(0, 300));
+    dropPaths(touched);
+    failed.push({ id: a.id, error: problems.join("; ").slice(0, 300) });
+    continue;
+  }
+  applied.push(a.id);
 }
 say("applied: " + applied.length + ", failed: " + failed.length);
 if (failed.length) say(JSON.stringify(failed));
 
 // 3. one commit, one push
 const dirty = run("git", ["status", "--porcelain"]).trim();
-if (!dirty) { say("nothing to commit"); console.log(JSON.stringify({ ok: true, applied: applied.length, failed: failed.length, committed: false })); process.exit(0); }
+if (!dirty) {
+  say("nothing to commit");
+  if (applied.length) dropArtifacts(applied);   // applied with a clean tree = already on main, not a loss
+  await report({ applied: applied.length, failed: failed.length, files: 0, committed: false });
+  console.log(JSON.stringify({ ok: true, applied: applied.length, failed: failed.length, committed: false }));
+  process.exit(0);
+}
 const files = dirty.split("\n").length;
 run("git", ["add", "-A"]);
+// Final gate over everything that is about to be committed, not only what the patches named.
+const staged = run("git", ["diff", "--cached", "--name-only"]).trim().split("\n").filter(Boolean);
+const finalProblems = checkFiles(staged);
+if (finalProblems.length) {
+  say("gate rejected the commit: " + finalProblems.join("; ").slice(0, 300));
+  await report({ applied: applied.length, failed: failed.length, files: 0, committed: false, error: "gate: " + finalProblems.join("; ").slice(0, 200) });
+  console.log(JSON.stringify({ ok: false, applied: applied.length, failed: failed.length, error: "gate", problems: finalProblems.slice(0, 10) }));
+  process.exit(1);
+}
 run("git", ["-c", "user.name=td-bot", "-c", "user.email=td-bot@td-arabi.com", "commit", "-q", "-m", `batch: ${files} files from ${applied.length} producer run(s) [bot]`]);
 let head = run("git", ["rev-parse", "--short", "HEAD"]).trim();
-// Other workflows still push directly while they are being switched over, so main can move between our
-// checkout and our push. Retry the push after syncing - never force, never drop our commit.
+// main can move between our checkout and our push. Retry after syncing - never force, never drop our commit.
 let pushed = false, lastErr = "";
 for (let i = 1; i <= 4 && !pushed; i++) {
   try {
@@ -89,7 +164,10 @@ for (let i = 1; i <= 4 && !pushed; i++) {
 }
 if (!pushed) {
   say("push failed after 4 attempts: " + lastErr);
+  await report({ applied: applied.length, failed: failed.length, files: 0, committed: false, error: "push failed" });
   console.log(JSON.stringify({ ok: false, applied: applied.length, failed: failed.length, error: "push failed", detail: lastErr }));
   process.exit(1);
 }
+dropArtifacts(applied);
+await report({ applied: applied.length, failed: failed.length, files, committed: true, head });
 console.log(JSON.stringify({ ok: true, applied: applied.length, failed: failed.length, committed: true, head, files }));

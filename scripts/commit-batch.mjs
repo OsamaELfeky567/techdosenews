@@ -210,7 +210,7 @@ for (let i = 1; i <= 4 && !pushed; i++) {
     pushed = true;
     break;
   } catch (e) {
-    lastErr = String(e.message || e).slice(0, 200);
+    lastErr = String(e.message || e).slice(0, 200) + " | stderr: " + String((e.stderr || "")).slice(0, 300).replace(/\n/g, " ");
     say("push attempt " + i + " failed: " + lastErr);
     try {
       run("git", ["fetch", "-q", "origin", "main"]);

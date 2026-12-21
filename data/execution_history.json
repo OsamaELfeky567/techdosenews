@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-21T13:15:12.402Z",
+    "status": "published",
+    "title": "إل جي تكشف عن حاسوب LG Gram Pro المحمول بوزن أقل من 1 كيلوجرام",
+    "errors": [
+      "candidate rejected: same event within 72h: y05",
+      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-21T11:49:38.954Z",
     "status": "published",
     "title": "رئيس كوينبيس يؤكد أن غالبية العملات الرقمية تعتمد على المضاربة",
@@ -572,13 +585,6 @@
       "candidate rejected: same source story as art-1797669043571-w6pubn",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-20T05:26:31.578Z",
-    "status": "published",
-    "title": "جوجل تطلق نموذج Gemini Helium للسرعة والكفاءة",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

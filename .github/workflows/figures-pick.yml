@@ -31,14 +31,13 @@ jobs:
           const fs = require("fs");
           const f = "data/figures/candidate.json";
           const c = JSON.parse(fs.readFileSync(f, "utf8"));
-          const p = c.picked || {};
-          const outlets = Array.isArray(p.outlets) ? p.outlets : [];
-          const clusters = +(p.headline_clusters || 0);
-          const ok = outlets.length >= 2 && clusters >= 2;
+          // Owner via main, 21 Dec 2026: the picker must store the evidence itself. A count of outlets and
+          // headline clusters is not proof that two independent outlets carried the SAME event, so the gate
+          // reads publishable_by_evidence - a field only the picker can set, from stored stories - and never
+          // decides from the counts again.
+          const ok = c.publishable_by_evidence === true;
           c.decision = ok ? "publishable" : "skip";
-          c.decision_reason = ok
-            ? outlets.length + " independent outlets across " + clusters + " headline clusters"
-            : "needs two independent sources for the same event - found " + outlets.length + " outlet(s) and " + clusters + " headline cluster(s)";
+          c.decision_reason = ok ? "منفذين مستقلين على نفس الحدث (دليل مخزّن في stories)" : "مفيش كلاستر فيه منفذين مستقلين على نفس الحدث";
           fs.writeFileSync(f, JSON.stringify(c, null, 1) + "\n");
           console.log("figures gate: " + c.decision + " - " + c.decision_reason);
           '

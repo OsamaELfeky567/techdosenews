@@ -3262,7 +3262,7 @@ export default {
       if (!/^-?\d{5,}$/.test(chat)) return json({ ok: false, error: "bad chat id" }, 400);
       const call = async (m) => {
         const r = await (await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${m}?chat_id=${chat}`)).json().catch((e) => ({ ok: false, error: { description: String(e.message || e) } }));
-        return { ok: !!(r && r.ok), error: (r && r.error && r.error.description) || null, result: (r && r.result) || null };
+        return { ok: !!(r && r.ok), error: (r && (r.description || (r.error && r.error.description))) || null, error_code: (r && r.error_code) || null, result: (r && r.result) || null };
       };
       const g = await call("getChat");
       const cnt = await call("getChatMemberCount");
@@ -3270,7 +3270,7 @@ export default {
       const c = g.result || {};
       return json({
         chat_id: chat,
-        getChat: { ok: g.ok, error: g.error, type: c.type || null, title: c.title || null, username: c.username || null, description: c.description || null, linked_chat_id: c.linked_chat_id || null, invite_link: c.invite_link || null },
+        getChat: { ok: g.ok, error: g.error, error_code: g.error_code, type: c.type || null, title: c.title || null, username: c.username || null, description: c.description || null, linked_chat_id: c.linked_chat_id || null, invite_link: c.invite_link || null },
         member_count: { ok: cnt.ok, error: cnt.error, count: cnt.result ?? null },
         administrators: { ok: adm.ok, error: adm.error, list: Array.isArray(adm.result) ? adm.result.map((a) => ({ id: a.user && a.user.id, username: (a.user && a.user.username) || null, name: [a.user && a.user.first_name, a.user && a.user.last_name].filter(Boolean).join(" "), status: a.status, is_bot: !!(a.user && a.user.is_bot) })) : null },
       });

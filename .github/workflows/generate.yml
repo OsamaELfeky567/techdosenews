@@ -99,6 +99,11 @@ jobs:
           MIN_GAP_MIN: '20'
           TG_PER_ARTICLE: '1'
           MIN_WORDS: '650'
+          # 21 Dec 2026 (owner via main): Google answered 503 "experiencing high demand" on all three models
+          # and the run lost the slot. A cooled model comes back after 30s instead of 75, so a later candidate
+          # in the same run can still use it. (Two attempts per model is hardcoded at 1 in generate.mjs, which
+          # belongs to the content agent - raised with main, not changed here.)
+          AI_COOLDOWN_SEC: '30'
           GEMINI_API_KEY: ${{ github.event.inputs.poison_key1 || secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}   # optional second key: used as soon as the first answers 503/429
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}   # 20 Dec 2026: a third key must reach the run, not just the vault

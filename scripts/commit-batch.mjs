@@ -426,7 +426,13 @@ const buildStatusFor = (sha) => {
   const j = JSON.parse(run("gh", ["api", `/repos/${REPO}/pages/builds?per_page=15`]));
   const list = Array.isArray(j) ? j : (j.builds || []);
   const mine = list.filter((b) => b && b.commit === sha);
-  return mine.length ? mine[0].status : null;
+  if (!mine.length) return null;
+  const b = mine[0];
+  // 21 Dec 2026: GitHub records a build that a newer push superseded as status "errored" with duration 0 and
+  // no message. Counting those as failures raised a false alarm on 5c5124f2 and would have stopped a batch
+  // that had nothing wrong with it. A build that never ran is not a failed build.
+  if (b.status === "errored" && !(Number(b.duration) > 0)) return "superseded";
+  return b.status;
 };
 const fullSha = run("git", ["rev-parse", "HEAD"]).trim();
 let bstatus = null;

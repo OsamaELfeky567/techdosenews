@@ -211,13 +211,34 @@ async function repoHasPage(env, link) {
     return r.ok;
   } catch (e) { return true; } // cannot tell -> treat as alive, never delete on a guess
 }
+// Owner via main, 21 Dec 2026: a live post was deleted three times today because this answered "dead" for an
+// article that was simply not deployed yet, or whose check timed out. Every answer now carries the HTTP code and
+// the URL it actually landed on, and only a real 404/410 on our own domain counts - a 5xx, a timeout, a
+// rate limit or a redirect is "not sure", never "dead".
 async function linkIsDead(env, link) {
   const clean = String(link || "").split("?")[0].split("#")[0];
-  let st = 0;
-  try { const h = await fetch(clean, { method: "HEAD", headers: { "user-agent": "td-bot" }, redirect: "follow" }); st = h.status; } catch (e) { return false; }
-  if (st !== 404 && st !== 410) return false;
-  if (await repoHasPage(env, clean)) return false;
-  return true;
+  const out = { dead: false, unsure: true, code: 0, final_url: clean, why: "" };
+  const own = clean.startsWith(env.SITE + "/");
+  if (!own) { out.why = "not our domain"; return out; }
+  let st = 0, finalUrl = clean;
+  try {
+    const h = await fetch(clean, { method: "GET", headers: { "user-agent": "td-bot" }, redirect: "follow" });
+    st = h.status; finalUrl = h.url || clean;
+  } catch (e) {
+    out.code = 0; out.why = "fetch failed: " + String(e.message || e).slice(0, 80);
+    return out;
+  }
+  out.code = st; out.final_url = finalUrl;
+  if (st === 404 || st === 410) {
+    if (String(finalUrl).split("?")[0].replace(/\/+$/, "") !== clean.replace(/\/+$/, "")) { out.why = "redirected before answering"; return out; }
+    if (await repoHasPage(env, clean)) { out.why = "the page is still in the repo"; return out; }
+    out.dead = true; out.unsure = false; out.why = "404/410 and gone from the repo";
+    return out;
+  }
+  if (st >= 500 || st === 429 || st === 0) { out.why = "server error or rate limit"; return out; }
+  if (st >= 300 && st < 400) { out.why = "redirect"; return out; }
+  out.unsure = false; out.why = "answers " + st;
+  return out;
 }
 const pathOfLink = (env, link) => String(link || "").replace(env.SITE, "").split("?")[0].split("#")[0];
 async function liveArticlePaths(env) {
@@ -245,7 +266,7 @@ async function handleXPost(env, req) {
   if (!env.BUFFER_API_KEY) return json({ ok: false, error: "x not configured" }, 503);
   const body = await req.json().catch(() => ({}));
   const link = String(body.url || "");
-  if (!link.startsWith(env.SITE + "/news/") || link.length > 300) return json({ ok: false, error: "bad url" }, 400);
+  if (!link.startsWith(env.SITE + "/") || link.length > 300) return json({ ok: false, error: "bad url" }, 400);
   const marker = "xpost:" + link;
   if (await env.SUBS.get(marker)) return json({ ok: true, skipped: "already posted" });
   const pub = await publicLive(env, link, "td-arabi-x-poster");
@@ -373,7 +394,10 @@ function captionLines({ action, title, reason }) {
 async function handleFbPost(env, req) {
   if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID) return json({ ok: false, error: "fb not configured" }, 503);
   const body = await req.json().catch(() => ({}));
-  const link = String(body.url || "");
+  // Owner via main, 21 Dec 2026: a re-post has to be possible after a bad deletion, and a link post is not only
+  // for /news/ - a price or compare page can be posted too. force=1 re-posts a link that is already recorded.
+  const link = String(body.url || body.link || "");
+  const forceEarly = String(body.force || "") === "1";
   if (!link) {
     return handleFbText(env, {
       text: String(body.message || body.text || "").trim(),
@@ -396,7 +420,7 @@ async function handleFbPost(env, req) {
     } catch (e) { return link; }
   })();
   const key = "fbpost:" + link;
-  if (await env.SUBS.get(key)) return json({ ok: true, skipped: "already posted" });
+  if (!forceEarly && await env.SUBS.get(key)) return json({ ok: true, skipped: "already posted" });
   // pacing: a new page with few followers looks spammy if it posts every hour. Max 4 posts per day (Cairo), at least 4h apart.
   const dayKey = "fbday:" + new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
   const dayCount = +(await env.SUBS.get(dayKey) || 0), lastAt = +(await env.SUBS.get("fblast") || 0);
@@ -2559,20 +2583,36 @@ async function socialDeadLinkSweep(env) {
   const live = await liveArticlePaths(env);
   if (!live) { out.index = "unreadable"; return out; }
   const cands = new Set();
+  const postedAt = new Map(); // url -> newest time we posted it; a fresh post is never judged
   const add = (u) => { const c = String(u || "").split("?")[0].split("#")[0]; if (c.startsWith(env.SITE + "/news/")) cands.add(c); };
-  try { for (const row of JSON.parse((await env.SUBS.get("fbtest-log")) || "[]")) { if (row.type !== "deleted" && row.url) add(row.url); } } catch (e) {}
+  try { for (const row of JSON.parse((await env.SUBS.get("fbtest-log")) || "[]")) { if (row.type !== "deleted" && row.url) { add(row.url); const c = String(row.url).split("?")[0].split("#")[0]; const t = Date.parse(row.at || 0) || 0; if (!postedAt.has(c) || t > postedAt.get(c)) postedAt.set(c, t); } } } catch (e) {}
   for (const prefix of ["tgpost:", "xpost:"]) {
     try { const l = await env.SUBS.list({ prefix }); for (const k of l.keys) add(k.name.slice(prefix.length)); } catch (e) {}
   }
   // Only a link whose article has left the index is worth a network check.
+  // A link we posted in the last 30 minutes is never a suspect: a page that is still deploying answers 404 for
+  // a minute or two, and that is exactly what deleted three live posts today.
   const suspects = [...cands].filter((u) => {
     const p = pathOfLink(env, u);
-    return !live.has(p.endsWith("/") ? p : p + "/");
+    if (live.has(p.endsWith("/") ? p : p + "/")) return false;
+    const t = postedAt.get(u) || 0;
+    return !t || Date.now() - t > 30 * 60000;
   });
   for (const link of suspects.slice(0, 12)) {
     out.checked++;
-    if (!(await linkIsDead(env, link))) continue;
-    out.dead.push(link);
+    const verdict = await linkIsDead(env, link);
+    // Two confirmations, at least 10 minutes apart, both 404/410 with the same code on our own domain.
+    // One answer - or an unsure one - records the candidate and changes nothing.
+    if (!verdict.dead) { try { await env.SUBS.delete("deadcand:" + link); } catch (e) {} out.unsure = (out.unsure || 0) + (verdict.unsure ? 1 : 0); continue; }
+    let prev = null;
+    try { prev = JSON.parse((await env.SUBS.get("deadcand:" + link)) || "null"); } catch (e) { prev = null; }
+    const confirmed = !!(prev && prev.code === verdict.code && Date.now() - Date.parse(prev.at) >= 10 * 60000);
+    if (!confirmed) {
+      try { await env.SUBS.put("deadcand:" + link, JSON.stringify({ at: new Date().toISOString(), code: verdict.code, final_url: verdict.final_url }), { expirationTtl: 86400 }); } catch (e) {}
+      out.pending = (out.pending || []).concat([{ url: link, code: verdict.code, final_url: verdict.final_url, note: "first confirmation, waiting 10 minutes" }]);
+      continue;
+    }
+    out.dead.push({ url: link, code: verdict.code, final_url: verdict.final_url });
     // Facebook: every recorded post id for this link
     const ids = new Set();
     try { const k = await env.SUBS.get("fbpost:" + link); if (k) ids.add(String(k)); } catch (e) {}
@@ -2584,7 +2624,7 @@ async function socialDeadLinkSweep(env) {
       out.fb.push(id);
       try {
         const log = JSON.parse((await env.SUBS.get("fbtest-log")) || "[]");
-        log.push({ type: "deleted", post_id: id, url: link, day: new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10), at: new Date().toISOString(), by: "social dead-link sweep" });
+        log.push({ type: "deleted", post_id: id, url: link, code: verdict.code, final_url: verdict.final_url, day: new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10), at: new Date().toISOString(), by: "social dead-link sweep" });
         await env.SUBS.put("fbtest-log", JSON.stringify(log.slice(-60)), { expirationTtl: 60 * 60 * 24 * 60 });
       } catch (e) {}
     }

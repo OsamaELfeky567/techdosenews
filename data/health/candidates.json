@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-21": {
-   "runs": 13,
+   "runs": 14,
    "rejected": [
     {
      "at": "2026-12-21T00:19:42.392Z",
@@ -314,28 +314,56 @@
     {
      "at": "2026-12-21T06:46:35.256Z",
      "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "reason": "evergreen daily cap: 3 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "reason": "evergreen daily cap: 3 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "reason": "evergreen daily cap: 3 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "reason": "evergreen daily cap: 3 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "reason": "evergreen daily cap: 3 permanent pages already today"
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "reason": "same source story as art-1797669043571-w6pubn"
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
     }
    ],
    "counts": {
     "structure N empty <li>": 4,
     "same source story as art-N-epNhvu": 7,
-    "same source story as art-N-wNpubn": 9,
+    "same source story as art-N-wNpubn": 10,
     "entity daily cap: موبايل already has N today": 10,
-    "opening gate: the first two sentences carry no fact": 5,
+    "opening gate: the first two sentences carry no fact": 6,
     "body number written in words: \"السابع\"": 1,
-    "evergreen daily cap: N permanent pages already today": 35,
+    "evergreen daily cap: N permanent pages already today": 40,
     "same source story as art-N-NoN": 2,
     "no editorial layer": 3,
     "summary summary has no figure or named entity": 1,
     "structure N empty <p>": 1
    },
    "ai_failures": {
-    "gemini:gemini-3.5-flash-lite :: 503": 2,
+    "gemini:gemini-3.5-flash-lite :: 503": 3,
     "gemini:gemini-3.1-flash-lite :: 503": 1
    },
    "question_only": [],
    "statuses": {
-    "published": 9,
+    "published": 10,
     "no_article_passed": 4
    },
    "runs_list": [
@@ -481,17 +509,28 @@
       "passed": 1,
       "rejected": 2
      }
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "tried": 2,
+     "rejected": 7,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 2
+     }
     }
    ],
    "opening_gate": {
-    "passed": 15,
-    "rejected": 15,
+    "passed": 16,
+    "rejected": 17,
     "reasons": {
-     "the first two sentences carry no fact (no number, company or product)": 10,
-     "still weak after the reorder (the first two sentences carry no fact (n": 5,
+     "the first two sentences carry no fact (no number, company or product)": 11,
+     "still weak after the reorder (the first two sentences carry no fact (n": 6,
      "the first two sentences run N words before the answer": 1
     },
-    "share_passed": 50
+    "share_passed": 48.5
    },
    "drafts": [
     {
@@ -973,15 +1012,57 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 5535
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3740
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3492
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2586
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1406
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3109
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3093
+    },
+    {
+     "at": "2026-12-21T07:06:27.678Z",
+     "model": "gemini-3.6-flash",
+     "finish": "STOP",
+     "chars": 5339
     }
    ],
    "quality_rejection": {
-    "tried": 25,
-    "rejected": 78,
-    "share": 312
+    "tried": 27,
+    "rejected": 85,
+    "share": 314.8
    },
    "last": {
-    "at": "2026-12-21T06:46:35.256Z",
+    "at": "2026-12-21T07:06:27.678Z",
     "status": "published",
     "candidates": 10,
     "tried": 2,
@@ -989,5 +1070,5 @@
    }
   }
  },
- "updated": "2026-12-21T06:46:35.256Z"
+ "updated": "2026-12-21T07:06:27.678Z"
 }

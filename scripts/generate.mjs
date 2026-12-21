@@ -673,7 +673,7 @@ async function callGemini(model, sys, user) {
     }
     if (allQuota && GEMINI_KEYS.length > 1) GEMINI_KEYS.push(GEMINI_KEYS.shift());
     throw lastErr || new Error('gemini ' + model + ' no key answered');
-  }, { attempts: 1 });
+  }, { attempts: 2 });   // 21 Dec 2026 (owner via main): one retry per model, same reason as groq below
 }
 // A new key is tried once, alone, before it joins the rotation (owner via main, 18 Dec 2026). A key that
 // answers 401 is dropped here, so the run never spends candidates on it.
@@ -712,7 +712,7 @@ async function callGroq(sys, user) {
     if (!t) throw new Error('groq empty');
     AI_OK.n++;
     return t;
-  }, { attempts: 1 });   // 18 Dec 2026: one attempt per provider, see callGemini
+  }, { attempts: 2 });   // 21 Dec 2026 (owner via main): a transient 503 or 429 must not drop the model for the whole run
 }
 function parseJSON(t) {
   t = t.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();

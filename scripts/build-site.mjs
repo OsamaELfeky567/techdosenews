@@ -413,12 +413,6 @@ const PAGE_CSS = `<style>
 .td-article h1{font-size:2rem;line-height:1.5;margin:6px 0 12px;font-weight:800}
 .td-article .sb-article-body{font-size:1.15rem;line-height:2}
 .td-article .sb-article-body p{margin:0 0 1.1em}
-.td-article .sb-article-body table{width:100%;border-collapse:collapse;margin:1.3em 0;font-size:.95rem;background:var(--surface,#fff)}
-.td-article .sb-article-body th,.td-article .sb-article-body td{border:1px solid var(--border-light,#e5e7eb);padding:8px 10px;text-align:right;vertical-align:top;line-height:1.7}
-.td-article .sb-article-body thead th{background:var(--surface-2,#eef2f7);font-weight:700;white-space:nowrap}
-.td-article .sb-article-body h2{margin:1.7em 0 .6em;font-size:1.25rem;line-height:1.5}
-.td-article .sb-article-body h3{margin:1.2em 0 .35em;font-size:1.06rem;line-height:1.6}
-@media(max-width:600px){.td-article .sb-article-body table{display:block;overflow-x:auto}}
 .td-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted);margin-bottom:16px}
 .td-meta b{color:var(--text);font-weight:600}
 .td-fig{margin:0 0 22px}.td-fig-box{position:relative;width:100%;padding-top:56.25%;background:#0b1530;border-radius:10px;overflow:hidden}.td-fig-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
@@ -518,6 +512,22 @@ function related(a, n = 5) {
 
 let cleanBudget = Number(process.env.CLEAN_BUDGET || 120); // text-light Discover images are capped per build so a full --all run stays inside the workflow timeout
 const cleanStats = {};
+// Bidi guard (main, 21 Dec 2026): an Arabic sentence that carries a parenthesised group with Latin letters or
+// Western digits, and no direction isolate, renders out of order. This is a warning, not a failure: the build
+// prints every article that still has such a run so the next one can be fixed before it reaches a page.
+const bidiRisky = [];
+const bidiCheck = (path, html) => {
+  const txt = String(html || '').replace(/<[^>]+>/g, ' ');
+  const re = /\(([^()]{0,40})\)/g;
+  let m, n = 0;
+  while ((m = re.exec(txt))) {
+    if (!/[A-Za-z0-9]/.test(m[1])) continue;
+    const before = txt.slice(Math.max(0, m.index - 1), m.index);
+    if (before === '\u2066' || before === '\u2068') continue;
+    n++;
+  }
+  if (n) bidiRisky.push({ path, runs: n });
+};
 
 // Narration is served by our own worker as audio/mpeg: the GitHub release asset arrives as
 // application/octet-stream with content-disposition: attachment and some browsers refuse to play it.
@@ -667,9 +677,15 @@ function articlePage(a) {
   // Editorial layer (18 Dec 2026): the added fact is shown with its own source, so a reader can check
   // the number that is not in the original story.
   const analysisFacts = (Array.isArray(a.analysis_facts) ? a.analysis_facts : []).filter(f => f && f.name && /^https?:\/\//.test(String(f.url || '')));
-  const analysisSrc = analysisFacts.length ? `<p class="td-analysis-src">المعلومة المضافة: ${analysisFacts.map(f => `<a href="${esc(f.url)}" rel="nofollow noopener" target="_blank">${esc(f.name)}</a>${f.as_of ? ' — قراءة ' + esc(fmtDate(f.as_of)) : ''}`).join(' · ')}</p>` : '';
+  // Direction isolation for the fact line (main, 21 Dec 2026): a fact name like "رصد أسعار td-arabi (مصر)"
+  // put a Latin run and neutral parentheses inside an Arabic sentence and the browser reordered them, so the
+  // line read as gibberish on every price page. Every Latin/digit run gets an LTR isolate and the name and the
+  // date get <bdi>, so the Arabic keeps its order and the Latin keeps its own.
+  const isolateLatin = (s) => String(s || '').replace(/[A-Za-z][A-Za-z0-9._+/:-]*/g, (m) => '\u2066' + m + '\u2069');
+  const analysisSrc = analysisFacts.length ? `<p class="td-analysis-src">المعلومة المضافة: ${analysisFacts.map(f => `<a href="${esc(f.url)}" rel="nofollow noopener" target="_blank"><bdi>${esc(isolateLatin(f.name))}</bdi></a>${f.as_of ? ' — قراءة <bdi>' + esc(fmtDate(f.as_of)) + '</bdi>' : ''}`).join(' · ')}</p>` : '';
   const analysisBox = analysis ? `<div class="td-analysis"><b>قراءة تحريرية من ${esc(site.site_name)}</b><p>${esc(analysis)}</p>${analysisSrc}</div>` : '';
   const quickChips = `<div class="td-quick"><span>${esc(catLabel(a.category))}</span><span>${esc(readLabel(a.readTime))}</span><span>المصدر: ${esc(a.source || '')}</span></div>`;
+  bidiCheck(a.path || '', String(a.body || '') + analysisSrc);
   const bodyWithSlots = a => {
     const body = sanitize(a.body); const parts = body.split('</p>'); const out = [];
     parts.forEach((p, i) => { if (!p.trim()) return; out.push(p + '</p>');
@@ -1273,6 +1289,7 @@ ${FOOTER}
     console.log('page-view counter: added to ' + fixed + ' page(s), already on ' + (files.length - fixed) + ' of ' + files.length + ' html file(s)');
   }
   console.log(`pages: ${n} article pages written, ${pages} hub pages, ${hubCats().length} category hubs`);
+  if (bidiRisky.length) { console.log('bidi warning: ' + bidiRisky.length + ' page(s) carry a parenthesised Latin/number run with no direction isolate: ' + bidiRisky.slice(0, 8).map(x => x.path + ' (' + x.runs + ')').join(', ')); } else console.log('bidi warning: none');
   if (OUT === '.') { try { fs.writeFileSync('data/articles/clean-report.json', JSON.stringify({ at: new Date().toISOString(), stats: cleanStats, chrome: binAvailable('google-chrome'), convert: binAvailable('convert'), magick: binAvailable('magick'), curl: binAvailable('curl') }, null, 1)); } catch (e) {} }
 }
 

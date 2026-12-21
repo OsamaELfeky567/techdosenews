@@ -465,7 +465,15 @@ async function handleFbPost(env, req) {
   const photoSlot = [0, 1, 2, 0, 1, 2, 0][dIdx % 7];
   const WM = /gsmarena|wccftech|sammobile|phonearena|gettyimages|shutterstock|alamy|youtube|ytimg|twitter|twimg|fbcdn|instagram/i; // hosts whose images usually carry another site/app logo or watermark
   const wantPhoto = tCount === photoSlot && !!img && /og-v3\.jpg$/.test(img); // only our own branded card is posted as a photo
-  const done = async (id) => { await env.SUBS.put(key, id, { expirationTtl: 60 * 60 * 24 * 90 }); await env.SUBS.put(dayKey, String(dayCount + 1), { expirationTtl: 172800 }); await env.SUBS.put(tKey, String(tCount + 1), { expirationTtl: 172800 }); await env.SUBS.put("fblast", String(Date.now()), { expirationTtl: 172800 }); };
+  // 21 Dec 2026: none of these four ledger writes may throw after the post already exists. The KV daily
+  // write limit ran out at 16:40 and a 500 on a post that had gone out invites a retry that posts it twice.
+  const done = async (id) => {
+    const put = async (k, v, ttl) => { try { await env.SUBS.put(k, v, { expirationTtl: ttl }); } catch (e) { console.log("fb ledger write failed (" + k + "):", e && e.message); } };
+    await put(key, id, 60 * 60 * 24 * 90);
+    await put(dayKey, String(dayCount + 1), 172800);
+    await put(tKey, String(tCount + 1), 172800);
+    await put("fblast", String(Date.now()), 172800);
+  };
   if (wantPhoto) {
     // Owner via main, 18 Dec 2026: no og:description in the caption - it is the same template on every
     // price article, so every such post read alike. Title + site line + the saving line only.
@@ -1758,10 +1766,15 @@ async function handleBatchReport(env, req) {
     head: b.head || null,
     error: b.error ? String(b.error).slice(0, 160) : null,
   };
-  const hist = JSON.parse((await env.SUBS.get("batch-log")) || "[]");
-  hist.unshift(row);
-  await env.SUBS.put("batch-log", JSON.stringify(hist.slice(0, 20)), { expirationTtl: 7 * 86400 });
-  await env.SUBS.put("batch-last", JSON.stringify(row), { expirationTtl: 7 * 86400 });
+  // 21 Dec 2026: with the KV daily write limit reached this threw and answered 500, so the batch looked
+  // like it had failed although it had already pushed. Answer 200 with stored:false instead.
+  let stored = true;
+  try {
+    const hist = JSON.parse((await env.SUBS.get("batch-log")) || "[]");
+    hist.unshift(row);
+    await env.SUBS.put("batch-log", JSON.stringify(hist.slice(0, 20)), { expirationTtl: 7 * 86400 });
+    await env.SUBS.put("batch-last", JSON.stringify(row), { expirationTtl: 7 * 86400 });
+  } catch (e) { stored = false; console.log("batch report not stored:", e && e.message); }
   // 21 Dec 2026 (owner via main): these alerts reached the owner's own chat five times overnight, which is
   // not acceptable - a technical alert is the operator's, not his. Nothing is sent from here any more; the
   // row is kept in KV and read by the monitors, which report to main.
@@ -1771,7 +1784,7 @@ async function handleBatchReport(env, req) {
     console.log("batch guard (no message sent): " + JSON.stringify(row));
     await env.SUBS.put("batch-last-bad", JSON.stringify(row), { expirationTtl: 3 * 86400 });
   }
-  return json({ ok: true, row });
+  return json({ ok: true, stored, row });
 }
 
 // Owner via main, 21 Dec 2026: figures-pick.yml is scheduled for Monday 06:23Z (08:23 Cairo) and GitHub's own
@@ -3339,9 +3352,21 @@ export default {
     // Heartbeat on EVERY scheduled invocation, before any branch (owner via main, 18 Dec 2026):
     // /stats.updated only moves when a stats collection runs, so it never proved the cron fired.
     // This writes the cron name and the time whatever the outcome, so a silent schedule is visible.
+    // 21 Dec 2026: the KV free tier allows 1,000 writes a day and this beat alone wrote twice every 14
+    // minutes. The day's quota ran out at 16:40 Cairo and every ledger write after it failed (the batch
+    // report answered 500 "KV put() limit exceeded"). One write per 10 minutes is enough to prove the
+    // schedule alive: /beat's alarm is 20 minutes, so two consecutive skips cannot hide a dead cron.
     const beatAt = new Date().toISOString();
-    ctx.waitUntil(env.SUBS.put("beat:last", JSON.stringify({ cron, at: beatAt })).catch(() => {}));
-    if (cron) ctx.waitUntil(env.SUBS.put("beat:" + cron, beatAt).catch(() => {}));
+    ctx.waitUntil((async () => {
+      try {
+        let prev = null;
+        try { prev = JSON.parse((await env.SUBS.get("beat:last")) || "null"); } catch (e) { prev = null; }
+        const ageMs = prev && prev.at ? Date.now() - Date.parse(prev.at) : Infinity;
+        if (ageMs < 10 * 60e3) return;
+        await env.SUBS.put("beat:last", JSON.stringify({ cron, at: beatAt }));
+        if (cron) await env.SUBS.put("beat:" + cron, beatAt);
+      } catch (e) { console.log("beat write failed:", e && e.message); }
+    })());
     // Awaited, so "alert-chat" is set before pipelineGuard can run in this same invocation (19 Dec 2026).
     try { await leakCleanup(env); } catch (e) { console.log("leak cleanup failed:", e && e.message); }
     // 3.2 (18 Dec 2026): the probe has its own cron invocation and returns here, before any
@@ -3356,9 +3381,12 @@ export default {
     if (cron === "*/14 * * * *") {
       ctx.waitUntil((async () => {
         try {
-          const n = +(await env.SUBS.get("probe:tick") || 0) + 1;
-          await env.SUBS.put("probe:tick", String(n));
-          if (n % 4 === 0) {
+          // The tick counter used to be a KV key written every 14 minutes (103 writes a day) only to
+          // reach every 4th tick. The clock is free: */14 fires at :00 :14 :28 :42 :56, so :28 is exactly
+          // once an hour and no key has to be written to know it.
+          const tickMin = new Date().getUTCMinutes();
+          const n = 4;
+          if (tickMin === 28) {
             // Not autoDispatch: that skips whenever ANY recent run exists, and probes.yml also runs on
             // every push to main, so all afternoon it read "recent run" and never dispatched (18 Dec).
             // Only our own dispatches count as recent here; a push run does not mean the schedule ran.
@@ -3393,7 +3421,17 @@ export default {
     }
     ctx.waitUntil(pipelineGuard(env).then((r) => { if (r && r.ok === false) console.log("pipeline guard:", JSON.stringify(r)); }).catch((e) => console.log("pipeline guard failed:", e.message)));
     ctx.waitUntil(retryDeferredSocial(env).then((r) => { if (r && (r.sent.length || r.dropped.length)) console.log("social retry:", JSON.stringify(r)); }).catch((e) => console.log("social retry failed:", e.message)));
-    ctx.waitUntil(socialDeadLinkSweep(env).then((r) => { if (r && (r.dead || []).length) console.log("dead-link sweep:", JSON.stringify(r)); }).catch((e) => console.log("dead-link sweep failed:", e.message)));
+    // 21 Dec 2026: hourly, not every 14 minutes. The sweep is the second biggest KV writer (a candidate
+    // key per suspect per run) and a dead link does not appear and vanish inside an hour.
+    ctx.waitUntil((async () => {
+      try {
+        const last = await env.SUBS.get("deadlink:lastrun");
+        if (last && Date.now() - Date.parse(last) < 55 * 60e3) return;
+        await env.SUBS.put("deadlink:lastrun", new Date().toISOString(), { expirationTtl: 172800 }).catch(() => {});
+        const r = await socialDeadLinkSweep(env);
+        if (r && (r.dead || []).length) console.log("dead-link sweep:", JSON.stringify(r));
+      } catch (e) { console.log("dead-link sweep failed:", e && e.message); }
+    })());
     ctx.waitUntil(dailyTools(env, false).then((r) => console.log('daily tools:', JSON.stringify(r))).catch((e) => console.log('daily tools failed:', e.message)));
     ctx.waitUntil(igCarouselCron(env).then((r) => console.log('ig carousel cron:', JSON.stringify(r))).catch((e) => console.log('ig carousel cron failed:', e.message)));
     ctx.waitUntil(mediaCron(env).then((r) => console.log('video cron:', JSON.stringify(r))).catch((e) => console.log('video cron failed:', e.message)));

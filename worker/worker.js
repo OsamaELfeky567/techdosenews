@@ -1298,9 +1298,13 @@ async function postTgDigest(env, date) {
   const items = (meta.stories || []).slice(0, 5);
   if (items.length < 3) return { ok: false, error: "too few stories" };
   const text = `<b>🗞 أهم ${items.length} أخبار التقنية اليوم</b>\n\n` + items.map((s, i) => `${i + 1}. <a href="${s.url}">${esc(s.title)}</a>`).join("\n\n") + `\n\n🌐 ${env.SITE}`;
+  // 21 Dec 2026 (owner via main): the marker used to be written after the post, so once the daily KV
+  // write limit was reached nothing recorded the post and the next tick sent the same digest again
+  // (channel posts 140 and 146 were one digest twice). Arm the marker first: no record, no post.
+  if (!(await kvPut(env, key, "pending", { expirationTtl: 172800 }, "high"))) return { ok: false, error: "state not writable" };
   let r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text, parse_mode: "HTML", disable_web_page_preview: true });
   if (!r?.ok) r = await tg(env, "sendMessage", { chat_id: env.CHANNEL, text: plainOf(text), disable_web_page_preview: true });
-  if (!r?.ok) return { ok: false, error: "telegram error", detail: r?.description };
+  if (!r?.ok) { try { await env.SUBS.delete(key); } catch (e) {} return { ok: false, error: "telegram error", detail: r?.description }; }
   await kvPut(env, key, String(r.result?.message_id || 1), { expirationTtl: 172800 });
   await kvPut(env, "tgdigest-last", JSON.stringify({ date, ok: true, message_id: r.result?.message_id || 1, at: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 14 });
   return { ok: true, message_id: r.result?.message_id };
@@ -1709,7 +1713,14 @@ async function handleVideoPost(env, req) {
   }
   // Telegram channel (evening Reel only)
   if (cfg.tg && !res.tg) {
-    try {
+    // 21 Dec 2026 (owner via main): three copies of the same evening brief (142, 143, 145) came from the
+    // workflow retrying /videopost while the "posted" record could not be written to KV. Arm a marker
+    // first: when the state cannot be recorded the post is skipped, never repeated.
+    const tgPrev = await env.SUBS.get(`tgvid:${date}:${kind}`).catch(() => null);
+    const tgArm = tgPrev ? null : await kvPut(env, `tgvid:${date}:${kind}`, "pending", { expirationTtl: 60 * 60 * 24 * 3 }, "high");
+    if (tgPrev) res.tg_skipped = "already posted (marker)";
+    else if (!tgArm) res.tg_skipped = "state not writable (KV)";
+    else try {
       const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       const capHead = "<b>🎧 نشرة التقنية المسائية</b>";
       const capTail = "🌐 " + env.SITE + "\n\nMusic: \"News Intro\" by \"Wavelayers\" Licensed free through RouteNote Licensing";
@@ -1723,7 +1734,8 @@ async function handleVideoPost(env, req) {
       const cap = capText(capHead, capLines, capTail, 1024);
       let r = await tg(env, "sendVideo", { chat_id: env.CHANNEL, video: mediaUrl, caption: cap, parse_mode: "HTML", supports_streaming: true });
       if (!r?.ok) r = await tg(env, "sendVideo", { chat_id: env.CHANNEL, video: mediaUrl, caption: plainOf(cap).slice(0, 1024), supports_streaming: true });
-      if (r?.ok) res.tg = r.result?.message_id || 1; else res.tg_error = r?.description || "tg";
+      if (r?.ok) res.tg = r.result?.message_id || 1;
+      else { res.tg_error = r?.description || "tg"; try { await env.SUBS.delete(`tgvid:${date}:${kind}`); } catch (e) {} }
     } catch (e) { res.tg_error = String(e.message).slice(0, 150); }
     await save();
   }
@@ -3417,6 +3429,15 @@ export default {
       }
       return json({ ok: true });
     }
+    if (req.method === "POST" && url.pathname === `/tgdelete/${env.BROADCAST_SECRET}`) {
+      // owner via main, 21 Dec 2026: remove duplicate channel posts by id. Read the ids back from the
+      // channel before using it; it deletes what it is told and nothing else.
+      const b = await req.json().catch(() => ({}));
+      const ids = (Array.isArray(b.ids) ? b.ids : [b.id]).map((x) => +x).filter(Boolean).slice(0, 20);
+      const out = [];
+      for (const id of ids) out.push({ id, ...(await tgDeleteMessage(env, id)) });
+      return json({ ok: out.length > 0 && out.every((x) => x.ok), results: out });
+    }
     if (req.method === "POST" && url.pathname === `/broadcast/${env.BROADCAST_SECRET}`)
       return handleBroadcast(env, req);
     if (req.method === "GET" && url.pathname === "/deadlinkalerts") {
@@ -3520,6 +3541,8 @@ export default {
       const g = await (await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/getChat?chat_id=${TGCHAT}`)).json().catch(() => ({}));
       const c = (g && g.result) || {};
       const out = { ok: !!(g && g.ok), type: c.type || null, title: c.title || null, username: c.username || null, description: c.description || null, linked_chat_id: c.linked_chat_id || null, error: (g && g.error && g.error.description) || null };
+      // owner via main, 21 Dec 2026: the public preview's subscriber number lags, so the real count comes from the API
+      try { const cnt = await (await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/getChatMemberCount?chat_id=${TGCHAT}`)).json(); out.member_count = (cnt && cnt.ok) ? cnt.result : null; } catch (e) { out.member_count = null; }
       if (out.linked_chat_id) {
         const l = await (await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/getChat?chat_id=${out.linked_chat_id}`)).json().catch(() => ({}));
         const lc = (l && l.result) || {};

@@ -1477,7 +1477,19 @@ async function main() {
     const mixFront = (arr) => { const np = arr.filter(c => !c.phoneish), ph = arr.filter(c => c.phoneish); const k = Math.min(np.length, Math.max(0, MIX_NON_PHONE_MIN - nonPhoneToday), 2); const out = []; for (let i = 0; i < k; i++) { if (np[i]) out.push(np[i]); if (ph[i]) out.push(ph[i]); } return [...out, ...ph.slice(k), ...np.slice(k)]; };
     uniq.length = 0; uniq.push(...mixFront(g), ...mixFront(rest).slice(0, MAX_UNGROUNDED_TRY));
   }
-  const MAX_TRY = +(E.MAX_TRY || Math.min(uniq.length, 8));
+  // Per-run try budget (owner via main, 21 Dec 2026). A dispatch can still set max_try and that wins - the
+  // worker sends 1 on a forced retry of an empty slot - but with no input a run tries 2 candidates, and 3
+  // while today's calls are still under 60% of the daily budget. Reason: one provider 503 or one gate failure
+  // on the first candidate emptied a whole slot (21 Dec: "layer rejected: too short (41w)", "structure 1 empty
+  // <li>"), while the same pool published from a later candidate. Candidates rejected before any AI call
+  // (duplicate, daily cap, entity) cost nothing, so a second try costs at most one extra call.
+  // The daily quota itself lives in scripts/ai-budget.mjs and is not decided here.
+  const BUDGET_FILE_TRY = rj('data/ai-budget.json', {}) || {};
+  const BUDGET_TOTAL = +(BUDGET_FILE_TRY.budget || 300);
+  const BUDGET_TODAY = +(BUDGET_FILE_TRY.day === new Date().toISOString().slice(0, 10) ? (BUDGET_FILE_TRY.calls || 0) : 0);
+  const TRY_DEFAULT = BUDGET_TODAY < BUDGET_TOTAL * 0.6 ? 3 : 2;
+  const MAX_TRY = +(E.MAX_TRY || Math.min(uniq.length, TRY_DEFAULT));
+  log('try budget: ' + MAX_TRY + ' candidate(s) this run (' + BUDGET_TODAY + '/' + BUDGET_TOTAL + ' calls today, default ' + TRY_DEFAULT + ')');
   // 17 Dec 2026: three runs in a row died on the first 429 (Groq rate limit + Gemini "high demand") and
   // nothing published for six hours. A provider failure now costs one candidate, not the run.
   // 17 Dec 2026 (owner via main): the free quota was being spent growing drafts that then failed the

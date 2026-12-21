@@ -25,15 +25,20 @@ const rawPathOf = (url) => {
   if (q.endsWith('.html')) return q;
   return q.endsWith('/') ? q + 'index.html' : q + '/index.html';
 };
+let LAST_STATUS = 'no answer';
+// 21 Dec 2026 (owner via main): 45 tries (15 minutes) instead of 18 (6). The wait still returns the moment
+// the page answers with its own canonical - it never sits out the full window on a live page.
+const LIVE_TRIES = +(E.LIVE_TRIES || 45);
 async function waitLive() {
-  const tries = +(E.LIVE_TRIES || 18);
+  const tries = LIVE_TRIES;
   for (let i = 0; i < tries; i++) {
     const mark = `rel="canonical" href="${p.url}"`;
     try {
       const res = await fetch(p.url + '?cb=' + Date.now(), { headers: { 'User-Agent': 'td-arabi-notify' } });
       if (res.ok && (await res.text()).includes(mark)) { console.log('live after', i * 20, 's'); return true; }
+      LAST_STATUS = res.ok ? 'page 200 without the canonical' : 'page ' + res.status;
       if (!res.ok) console.log('page answered', res.status, '- reading the repo copy');
-    } catch {}
+    } catch (e) { LAST_STATUS = 'fetch failed: ' + String(e.message || e).slice(0, 60); }
     try {
       const raw = await fetch(RAW_PAGES + rawPathOf(p.url) + '?cb=' + Date.now(), { headers: { 'User-Agent': 'td-arabi-notify' } });
       if (raw.ok && (await raw.text()).includes(mark)) { console.log('live (repo copy) after', i * 20, 's'); return true; }
@@ -43,7 +48,11 @@ async function waitLive() {
   return false;
 }
 const live = await waitLive();
-if (!live) console.log('WARNING: page not live after wait; skipping Telegram/IndexNow so no dead link is shared');
+if (!live) {
+  // 21 Dec 2026 (owner via main): say exactly how long it waited and what the page last answered, so a
+  // skipped Telegram/X post can be counted later instead of reading as a silent gap.
+  console.log('WARNING: page not live after ' + (LIVE_TRIES * 20) + 's (' + LAST_STATUS + '); skipping Telegram, X and IndexNow so no dead link is shared');
+}
 
 if (live && process.env.TG_PER_ARTICLE === '1') {
   // Telegram channel post goes through the worker first (it holds the bot token, posts to our channel

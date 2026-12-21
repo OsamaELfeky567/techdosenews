@@ -98,6 +98,10 @@ jobs:
           BASE_PER_DAY: ${{ github.event.inputs.max_per_day || '9999' }}
           MIN_GAP_MIN: '20'
           TG_PER_ARTICLE: '1'
+          # 21 Dec 2026 (owner via main): the batch migration pushes every ~14 minutes and Pages builds after
+          # that, so 6 minutes of waiting skipped Telegram, X and IndexNow on real articles. 15 minutes now, and
+          # the wait still returns the moment the page answers with its canonical, not at the end.
+          LIVE_TRIES: '45'
           MIN_WORDS: '650'
           # 21 Dec 2026 (owner via main): Google answered 503 "experiencing high demand" on all three models
           # and the run lost the slot. A cooled model comes back after 30s instead of 75, so a later candidate

@@ -26,5 +26,12 @@
   "path": "/news/samsung-one-ui-9-5-beta-update-f1h07c/",
   "alternate": "https://td-arabi.com/news/samsung-one-ui-9-5-beta-update-snurpt/",
   "at": "2026-12-21T04:18:00Z"
+ },
+ {
+  "id": "obj8ld",
+  "path": "",
+  "date": "",
+  "at": "2026-12-21T05:36:58Z",
+  "reason": "its run published it but the patch never reached main: a second producer run 12 minutes later replaced the index and the page was never pushed; no copy exists in the repo, the artifacts or the index history (checked 21 Dec 07:36)"
  }
 ]

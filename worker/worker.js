@@ -2332,7 +2332,7 @@ async function stateMigrateStep(env) {
   if (await stGet(env, "migrated:kv-to-gh")) return { skipped: "done" };
   const cur = await stGet(env, "migrate:cursor");
   let page;
-  try { page = await env.SUBS.list({ cursor: cur || undefined, limit: 10 }); } catch (e) { return { error: "kv list failed" }; }
+  try { page = await env.SUBS.list({ cursor: cur || undefined, limit: 2 }); } catch (e) { return { error: "kv list failed" }; }
   let n = 0;
   for (const k of (page.keys || [])) {
     const name = k.name;
@@ -3780,7 +3780,9 @@ export default {
     })());
     // Awaited, so "alert-chat" is set before pipelineGuard can run in this same invocation (19 Dec 2026).
     try { await leakCleanup(env); } catch (e) { console.log("leak cleanup failed:", e && e.message); }
-    ctx.waitUntil(stateMigrateStep(env).then((r) => console.log("state migrate:", JSON.stringify(r))).catch((e) => console.log("state migrate failed:", e && e.message)));
+    // Two keys a tick, and only every third tick: every state write is two or three GitHub calls and the
+    // cron has to keep enough subrequests for the batch dispatch, which is what actually publishes.
+    if (Math.floor(Date.now() / 60000) % 3 === 0) ctx.waitUntil(stateMigrateStep(env).then((r) => console.log("state migrate:", JSON.stringify(r))).catch((e) => console.log("state migrate failed:", e && e.message)));
     // One-shot (owner via main, 21 Dec 2026): the duplicate channel posts. Keeps 142 of 142/143/145 and
     // 140 of 140/146. Idempotent - a second pass finds nothing to delete - and it stops itself at the
     // deadline below, so it can never remove anything later.

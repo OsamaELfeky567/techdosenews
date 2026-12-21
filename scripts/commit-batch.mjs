@@ -21,7 +21,7 @@ const say = (m) => console.error(m);
 const REPO = process.env.GITHUB_REPOSITORY || "OsamaELfeky567/techdosenews";
 const LOOKBACK_MIN = +(process.env.LOOKBACK_MIN || 90);
 const MAX_ARTIFACTS = +(process.env.MAX_ARTIFACTS || 25);
-const MAX_AGE_MIN = +(process.env.MAX_AGE_MIN || 15);
+const MAX_AGE_MIN = +(process.env.MAX_AGE_MIN || 40);
 // Owner via main, 21 Dec 2026: a producer writes content, never the pipeline. Those sections are cut out of
 // the patch before it is applied (stripPipelineFiles) - the article inside still lands.
 const FORBIDDEN = /^(scripts|worker|workers|\.github)\//;
@@ -167,12 +167,21 @@ for (const a of arts) {
   // 21 Dec 2026 (owner via main): a patch that waited is a patch that ships old code over newer work. Drop
   // anything older than MAX_AGE_MIN, and anything whose own files moved on main after it was built - that is
   // how a script edit was silently reverted twice tonight.
+  // 21 Dec 2026: the limit was 15 min against a ~14 min batch cadence, so a producer that finished a minute
+  // after a batch was 16-17 min old at the next one and got dropped as stale (run 50816328695, artifact
+  // 17443539056 - no article in it, only health files). The real hazard is a patch carrying OLD PIPELINE code,
+  // and that is checked separately below; age alone must never throw away an article a run already announced.
   const ageMin = (Date.now() - Date.parse(a.created_at)) / 60000;
   if (ageMin > MAX_AGE_MIN) {
-    say("dropping artifact " + a.id + ": " + Math.round(ageMin) + " minutes old (limit " + MAX_AGE_MIN + ")");
-    failed.push({ id: a.id, error: "stale: " + Math.round(ageMin) + " min old, dropped" });
-    dropArtifacts([a.id]);
-    continue;
+    const touchedNow = patchPaths(readFileSync(patch, "utf8"));
+    const newArticle = touchedNow.some((f) => /^news\/[^/]+\/index\.html$/.test(f) && !existsSync(f));
+    if (!newArticle) {
+      say("dropping artifact " + a.id + ": " + Math.round(ageMin) + " minutes old (limit " + MAX_AGE_MIN + "), no new article inside");
+      failed.push({ id: a.id, error: "stale: " + Math.round(ageMin) + " min old, dropped" });
+      dropArtifacts([a.id]);
+      continue;
+    }
+    say("artifact " + a.id + " is " + Math.round(ageMin) + " minutes old but carries a new article page - applying it instead of dropping");
   }
   let touched = patchPaths(readFileSync(patch, "utf8"));
   const forbidden = touched.filter((f) => FORBIDDEN.test(f));

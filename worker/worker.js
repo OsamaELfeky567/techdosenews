@@ -1021,7 +1021,7 @@ async function stGet(env, key) {
     try {
       const map = await stReadShard(env, stShard(key));
       const e = map[key];
-      if (!e) return null;
+      if (!e) return env.SUBS.get(key);        // still in KV: the migration has not reached this key yet
       if (e.e && e.e < Date.now()) return null;
       return e.v;
     } catch (err) { console.log("state read fell back to KV: " + (err && err.message)); }
@@ -1056,7 +1056,9 @@ async function stDel(env, key) {
     };
     const p = ghChain.then(run, run).catch((err) => { console.log("state delete failed: " + (err && err.message)); return false; });
     ghChain = p.catch(() => {});
-    if (await p) return true;
+    const done = await p;
+    try { await env.SUBS.delete(key); } catch (e) {}
+    if (done) return true;
   }
   try { await stDel(env, key); return true; } catch (e) { return false; }
 }
@@ -2326,7 +2328,7 @@ async function stateMigrateStep(env) {
   if (await stGet(env, "migrated:kv-to-gh")) return { skipped: "done" };
   const cur = await stGet(env, "migrate:cursor");
   let page;
-  try { page = await env.SUBS.list({ cursor: cur || undefined, limit: 5 }); } catch (e) { return { error: "kv list failed" }; }
+  try { page = await env.SUBS.list({ cursor: cur || undefined, limit: 10 }); } catch (e) { return { error: "kv list failed" }; }
   let n = 0;
   for (const k of (page.keys || [])) {
     const name = k.name;

@@ -12,7 +12,7 @@ CHANNEL = "@TDArabi_News"
 SITE = "https://td-arabi.com"
 # 21 Dec 2026 (owner via main): publishing state lives in the GitHub release "state-2026"; set to "gh"
 # once the store is tested. "kv" keeps everything on KV, which is also the runtime fallback.
-STATE_STORE = "kv"
+STATE_STORE = "gh"
 DAILY_QUOTA = "3"
 FB_PAGE_ID = "994129860452027"
 IG_USER_ID = "17841414476167218"

@@ -413,6 +413,12 @@ const PAGE_CSS = `<style>
 .td-article h1{font-size:2rem;line-height:1.5;margin:6px 0 12px;font-weight:800}
 .td-article .sb-article-body{font-size:1.15rem;line-height:2}
 .td-article .sb-article-body p{margin:0 0 1.1em}
+.td-article .sb-article-body table{width:100%;border-collapse:collapse;margin:1.3em 0;font-size:.95rem;background:var(--surface,#fff)}
+.td-article .sb-article-body th,.td-article .sb-article-body td{border:1px solid var(--border-light,#e5e7eb);padding:8px 10px;text-align:right;vertical-align:top;line-height:1.7}
+.td-article .sb-article-body thead th{background:var(--surface-2,#eef2f7);font-weight:700;white-space:nowrap}
+.td-article .sb-article-body h2{margin:1.7em 0 .6em;font-size:1.25rem;line-height:1.5}
+.td-article .sb-article-body h3{margin:1.2em 0 .35em;font-size:1.06rem;line-height:1.6}
+@media(max-width:600px){.td-article .sb-article-body table{display:block;overflow-x:auto}}
 .td-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted);margin-bottom:16px}
 .td-meta b{color:var(--text);font-weight:600}
 .td-fig{margin:0 0 22px}.td-fig-box{position:relative;width:100%;padding-top:56.25%;background:#0b1530;border-radius:10px;overflow:hidden}.td-fig-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}

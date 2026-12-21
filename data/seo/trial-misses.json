@@ -1,5 +1,43 @@
 [
  {
+  "at": "2026-12-21T16:15:11.419Z",
+  "status": "no_article_passed",
+  "words_tried": [
+   375
+  ],
+  "sources_tried": [
+   "OpenAI Blog"
+  ],
+  "reasons": [
+   "feed elbalad: This operation was aborted",
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ]
+ },
+ {
+  "at": "2026-12-21T15:43:13.468Z",
+  "status": "no_article_passed",
+  "words_tried": [],
+  "sources_tried": [
+   "OpenAI Blog"
+  ],
+  "reasons": [
+   "feed elbalad: This operation was aborted",
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ]
+ },
+ {
   "at": "2026-12-21T15:01:14.955Z",
   "status": "no_article_passed",
   "words_tried": [
@@ -3222,27 +3260,6 @@
    "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Plea",
    "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
    "thin body 514w < 650"
-  ]
- },
- {
-  "at": "2026-12-21T15:57:11.685Z",
-  "status": "no_article_passed",
-  "words_tried": [
-   429
-  ],
-  "sources_tried": [
-   "Google Trends",
-   "Google Trends"
-  ],
-  "reasons": [
-   "feed elbalad: This operation was aborted",
-   "candidate rejected: same event within 72h: y05",
-   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
-   "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
-   "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Plea",
-   "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
-   "thin body 429w < 650"
   ]
  }
 ]

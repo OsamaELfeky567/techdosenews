@@ -1,5 +1,31 @@
 [
  {
+  "at": "2026-12-21T16:15:11.419Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed elbalad: This operation was aborted",
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T15:43:13.468Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed elbalad: This operation was aborted",
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
   "at": "2026-12-21T15:01:14.955Z",
   "status": "no_article_passed",
   "title": "",
@@ -575,44 +601,5 @@
    "candidate rejected: same source story as art-1797669043571-w6pubn"
   ],
   "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-20T06:42:33.881Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed techxar: fetch failed",
-   "candidate rejected: same source story as art-1797669043571-w6pubn",
-   "candidate rejected: same source story as art-1797669043571-w6pubn",
-   "layer rejected: number not backed by a source: 9",
-   "no editorial layer for GSMArena - not publishing without one"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-21T15:03:21.947Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed techwd: This operation was aborted",
-   "candidate rejected: same event within 72h: y05",
-   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-   "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-21T15:57:11.685Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed elbalad: This operation was aborted",
-   "candidate rejected: same event within 72h: y05",
-   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-   "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-  ],
-  "provider": ""
  }
 ]

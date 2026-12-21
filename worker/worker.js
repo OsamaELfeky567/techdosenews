@@ -3254,6 +3254,27 @@ export default {
     // Owner via main, 21 Dec 2026: a scam account is using the channel's own title. Two small ops endpoints:
     // GET /tgchat answers what our chat actually is (type, linked discussion group, description) so an
     // impersonation question gets an evidence answer, and POST /tgdesc sets the description.
+    // Owner via main, 21 Dec 2026: a chat id came in from a report and we need to know, literally, whether our
+    // bot is in it and what Telegram answers. Read-only: getChat, getChatMemberCount, getChatAdministrators.
+    if (req.method === "GET" && url.pathname === "/tgprobe") {
+      if (!env.BOT_TOKEN) return json({ ok: false, error: "no bot token" }, 503);
+      const chat = String(url.searchParams.get("chat") || "");
+      if (!/^-?\d{5,}$/.test(chat)) return json({ ok: false, error: "bad chat id" }, 400);
+      const call = async (m) => {
+        const r = await (await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${m}?chat_id=${chat}`)).json().catch((e) => ({ ok: false, error: { description: String(e.message || e) } }));
+        return { ok: !!(r && r.ok), error: (r && r.error && r.error.description) || null, result: (r && r.result) || null };
+      };
+      const g = await call("getChat");
+      const cnt = await call("getChatMemberCount");
+      const adm = await call("getChatAdministrators");
+      const c = g.result || {};
+      return json({
+        chat_id: chat,
+        getChat: { ok: g.ok, error: g.error, type: c.type || null, title: c.title || null, username: c.username || null, description: c.description || null, linked_chat_id: c.linked_chat_id || null, invite_link: c.invite_link || null },
+        member_count: { ok: cnt.ok, error: cnt.error, count: cnt.result ?? null },
+        administrators: { ok: adm.ok, error: adm.error, list: Array.isArray(adm.result) ? adm.result.map((a) => ({ id: a.user && a.user.id, username: (a.user && a.user.username) || null, name: [a.user && a.user.first_name, a.user && a.user.last_name].filter(Boolean).join(" "), status: a.status, is_bot: !!(a.user && a.user.is_bot) })) : null },
+      });
+    }
     if (req.method === "GET" && url.pathname === "/tgchat") {
       if (!env.BOT_TOKEN) return json({ ok: false, error: "no bot token" }, 503);
       const g = await (await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/getChat?chat_id=${TGCHAT}`)).json().catch(() => ({}));

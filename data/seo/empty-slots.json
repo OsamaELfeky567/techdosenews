@@ -1,5 +1,99 @@
 [
   {
+    "at": "2026-12-21T19:43:15.258Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 19,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات فيفو Y05 4G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "same event within 72h: y05"
+      },
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A08 4G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "same Arabic story within 72h as art-1797665071444-klannd"
+      },
+      {
+        "title": "أرخص موبايل ريلمي في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أرخص موبايل هونر في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أرخص موبايل أوبو في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "هونر X7e ولا هونر 600 5G؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "آيفون 15 ولا آيفون 16؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أفضل موبايل التصوير في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "إنفينكس سمارت 20 ولا إنفينكس سمارت 10؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "سامسونج جالاكسي A07s ولا سامسونج جالاكسي A08؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "شاومي ريدمي A7 برو ولا شاومي ريدمي 15C؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "فيفو Y05e ولا فيفو Y05 4G؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "ريلمي C100i ولا ريلمي نوت 70؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أوبو A6x ولا أوبو A6 4G؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أفضل موبايل البطارية في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same event within 72h: y05",
+      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+    ]
+  },
+  {
     "at": "2026-12-21T16:57:16.635Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

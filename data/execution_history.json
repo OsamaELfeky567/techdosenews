@@ -1,16 +1,29 @@
 [
   {
-    "at": "2026-12-21T03:29:15.266Z",
+    "at": "2026-12-21T03:37:43.036Z",
     "status": "published",
-    "title": "أطلقت ميتا نموذج ميوز جليمر 1.5 للذكاء الاصطناعي بدعم لـ 300 مليار بارامتر",
+    "title": "ميتا تطلق نموذج الذكاء الاصطناعي Muse Glimmer 1.5 بقدرة 300 مليار بارامتر",
     "errors": [
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu",
       "candidate rejected: evergreen daily cap: 3 permanent pages already today",
       "candidate rejected: evergreen daily cap: 3 permanent pages already today",
       "candidate rejected: evergreen daily cap: 3 permanent pages already today",
       "candidate rejected: evergreen daily cap: 3 permanent pages already today"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
+    "at": "2026-12-21T03:13:04.732Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed techwd: This operation was aborted",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 3 permanent pages already today"
+    ],
+    "provider": ""
   },
   {
     "at": "2026-12-21T02:58:05.744Z",
@@ -514,15 +527,6 @@
   },
   {
     "at": "2026-12-19T17:15:13.198Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "gate: near-duplicate title of art-1797665071444-klannd"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-19T16:57:10.703Z",
     "status": "no_article_passed",
     "title": "",
     "errors": [

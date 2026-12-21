@@ -21,7 +21,10 @@ const say = (m) => console.error(m);
 const REPO = process.env.GITHUB_REPOSITORY || "OsamaELfeky567/techdosenews";
 const LOOKBACK_MIN = +(process.env.LOOKBACK_MIN || 90);
 const MAX_ARTIFACTS = +(process.env.MAX_ARTIFACTS || 25);
-const MAX_AGE_MIN = +(process.env.MAX_AGE_MIN || 15);   // owner via main, 21 Dec 2026: an older patch is dropped
+const MAX_AGE_MIN = +(process.env.MAX_AGE_MIN || 15);
+// Owner via main, 21 Dec 2026: a producer writes content, never the pipeline. A patch that carries a script,
+// the worker or a workflow is refused whole - that is how the batch scripts were reverted twice tonight.
+const FORBIDDEN = /^(scripts|worker|workers|\.github)\//;
 
 // Report every batch to the worker so an empty batch is an alarm, not a silent success. Never fails the
 // job: the report is telemetry, the commit is the work.
@@ -72,7 +75,9 @@ function mergeConflictedJson(f) {
 function applyDataOnly(patch, dir) {
   let txt = "";
   try { txt = readFileSync(patch, "utf8"); } catch (e) { return 0; }
-  const keep = txt.split(/^(?=diff --git )/m).filter((p) => /^diff --git a\/(data|news)\//.test(p));
+  // Owner via main, 21 Dec 2026: when the whole patch will not apply, drop only the files that conflict and
+  // keep the rest - the article inside must not be lost because one file moved on main.
+  const keep = txt.split(/^(?=diff --git )/m).filter((p) => /^diff --git a\//.test(p) && !/^diff --git a\/(scripts|worker|workers|\.github)\//.test(p));
   let touched = 0, i = 0;
   for (const section of keep) {
     const f = join(dir, "s" + (i++) + ".patch");
@@ -146,6 +151,13 @@ for (const a of arts) {
     continue;
   }
   const touched = patchPaths(readFileSync(patch, "utf8"));
+  const forbidden = touched.filter((f) => FORBIDDEN.test(f));
+  if (forbidden.length) {
+    say("refusing artifact " + a.id + ": it writes pipeline files (" + forbidden.slice(0, 6).join(", ") + ")");
+    failed.push({ id: a.id, error: "producer patch writes pipeline files: " + forbidden.slice(0, 4).join(", ") });
+    dropArtifacts([a.id]);
+    continue;
+  }
   let runHead = a.workflow_run && a.workflow_run.head_sha;
   if (!runHead && a.workflow_run && a.workflow_run.id) {
     try { runHead = JSON.parse(run("gh", ["api", `/repos/${REPO}/actions/runs/${a.workflow_run.id}`])).head_sha; } catch (e) { runHead = null; }

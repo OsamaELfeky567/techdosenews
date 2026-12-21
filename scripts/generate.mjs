@@ -684,7 +684,6 @@ ${LAYER_MODE === 'separate' ? '' : `${groundingBlock(c)}
 - analysis: طبقة تحريرية من 4 إلى 6 جمل (60 إلى 110 كلمات، ولا تقل عن 60): معلومة واحدة ملموسة من البيانات الموثقة أعلاه بنفس رقمها حرفيا، ثم رأي واضح للموقع. ابدأ بالمعلومة مباشرة، وممنوع أي رقم أو تاريخ غير موجود في المصدر أو في البيانات الموثقة.
 - analysis_facts: مصدر تلك المعلومة كما ورد في البيانات الموثقة (name وurl وvalue وas_of).
 ${(c.facts && c.facts.length) ? '- كل البيانات الموثقة أعلاه من ماركة واحدة فقط: اكتب الطبقة في 4 إلى 6 جمل (60 إلى 110 كلمات)، واستخدم رقمين منها على الأقل، وممنوع تماما ذكر أي موديل أو سعر من ماركة أخرى.' : ''}
-${(c.facts && c.facts.length) ? '- كل البيانات الموثقة أعلاه من ماركة واحدة فقط: اكتب الطبقة في 4 إلى 6 جمل (60 إلى 110 كلمات)، واستخدم رقمين منها على الأقل، وممنوع تماما ذكر أي موديل أو سعر من ماركة أخرى.\n- أول سطر في المقال لازم يكون تاريخ القراءة أو الرصد كما هو مكتوب في المصدر، قبل أي كلام تاني.' : ''}
 `}
 الرد JSON فقط بهذا الشكل: {"addition":"<h2>عنوان فرعي</h2><p>..</p><p>..</p>"${LAYER_MODE === 'separate' ? '' : ',"analysis":"...","analysis_facts":[{"name":"...","url":"https://...","value":"...","as_of":"YYYY-MM-DD"}]'}}`;
   const tries = [];
@@ -1394,7 +1393,7 @@ async function main() {
     const g = uniq.filter(c => c._grounded), rest = uniq.filter(c => !c._grounded);
     log('  source gate: ' + g.length + ' of ' + uniq.length + ' candidates carry site data for the layer; ' + rest.length + ' follow without data, at most ' + MAX_UNGROUNDED_TRY + ' of them per run');
     // the mix steer belongs here, after every other ordering: non-phone first inside each group while the day is short
-    const mixFront = (arr) => { const np = arr.filter(c => !c.phoneish), ph = arr.filter(c => c.phoneish); const k = Math.min(np.length, Math.max(0, MIX_NON_PHONE_MIN - nonPhoneToday), 2); const out = []; for (let i = 0; i < k; i++) { if (np[i]) out.push(np[i]); if (ph[i]) out.push(ph[i]); } return [...out, ...ph.slice(k), ...np.slice(k)]; };
+    const mixFront = (arr) => { const np = arr.filter(c => !c.phoneish), ph = arr.filter(c => c.phoneish); const k = Math.min(np.length, Math.max(0, MIX_NON_PHONE_MIN - nonPhoneToday)); return [...np.slice(0, k), ...ph, ...np.slice(k)]; };
     uniq.length = 0; uniq.push(...mixFront(g), ...mixFront(rest).slice(0, MAX_UNGROUNDED_TRY));
   }
   const MAX_TRY = +(E.MAX_TRY || Math.min(uniq.length, 8));

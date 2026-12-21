@@ -1832,7 +1832,11 @@ async function autoDispatch(env, wf = "generate.yml", minMin = 28) {
       const ar = await fetch(`https://api.github.com/repos/${repo}/actions/artifacts?per_page=20`, { headers: H });
       if (ar.ok) {
         const arts = (await ar.json()).artifacts || [];
-        const waiting = arts.filter((x) => x.name === "pending-changes" && !x.expired && Date.now() - Date.parse(x.created_at) < 60 * 60000);
+        // Owner via main, 21 Dec 2026: this guard starved publishing - ANY producer's patch (a price rebuild,
+        // a narration) blocked the article generator, and the site went 60+ minutes with no article while the
+        // generator kept being told "a patch is waiting". A patch younger than 12 minutes is really waiting;
+        // anything older has missed its batch window, and generating wins.
+        const waiting = arts.filter((x) => x.name === "pending-changes" && !x.expired && Date.now() - Date.parse(x.created_at) < 12 * 60000);
         if (waiting.length) return { skipped: "a patch is waiting for the batch committer", artifacts: waiting.length };
       }
     } catch (e) {}

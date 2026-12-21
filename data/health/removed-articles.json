@@ -1,69 +1,63 @@
 [
-  {
-    "at": "2026-12-20T07:31:00Z",
-    "id": "art-1797744421509-7r1u25",
-    "title": "جوجل تطلق نموذج Gemini Helium للسرعة والكفاءة",
-    "date_published": "2026-12-20T05:26:12Z",
-    "reason": "مكرر: نفس خبر 19 ديسمبر (art-1797669043571-w6pubn) من مصدر تاني، واتنشر بافتتاحية ضعيفة (الجملتان الأوليان 57 كلمة)",
-    "removed_by": "خط المحتوى التحريري (task agent)",
-    "files_removed": [
-      "news/google-launches-gemini-helium-model-7r1u25/index.html",
-      "news/google-launches-gemini-helium-model-7r1u25/og-v3.jpg"
-    ],
-    "path": "/news/google-launches-gemini-helium-model-7r1u25/",
-    "alternate": "https://td-arabi.com/news/google-announces-gemini-helium-to-replace-hydrogen-w6pubn/"
-  },
-  {
-    "id": "art-1797818173909-f1h07c",
-    "title": "أعلنت سامسونج توفير تحديث One UI 9.5 بيتا لنحو 11 جهاز جديد",
-    "date_published": "2026-12-21T01:55:53.653Z",
-    "reason": "مكرر: نفس خبر One UI 9.5 بيتا من مصدر تاني بعد 15 دقيقة (snurpt)، والصفحتين كانوا self-canonical فالاتنين كانوا في الفهرس",
-    "removed_by": "خط المحتوى التحريري (task agent)",
-    "files_removed": [
-      "news/samsung-one-ui-9-5-beta-update-f1h07c/index.html",
-      "news/samsung-one-ui-9-5-beta-update-f1h07c/og-v3.jpg"
-    ],
-    "path": "/news/samsung-one-ui-9-5-beta-update-f1h07c/",
-    "alternate": "https://td-arabi.com/news/samsung-one-ui-9-5-beta-update-snurpt/",
-    "at": "2026-12-21T04:18:00Z"
-  },
-  {
-    "id": "obj8ld",
-    "path": "",
-    "date": "",
-    "at": "2026-12-21T05:36:58Z",
-    "reason": "its run published it but the patch never reached main: a second producer run 12 minutes later replaced the index and the page was never pushed; no copy exists in the repo, the artifacts or the index history (checked 21 Dec 07:36)"
-  },
-  {
-    "id": "art-1797824310444-mlvdt9",
-    "title": "ميتا تطلق نموذج الذكاء الاصطناعي Muse Glimmer 1.5 بقدرة 300 مليار بارامتر",
-    "date_published": "2026-12-21T03:37:43.036Z",
-    "reason": "مكرر: نفس خبر Muse Glimmer 1.5 اللي اتنشر قبله بـ8 دقايق (5lcpsu)، والصفحتين كانوا self-canonical وفيهم نفس الخبر",
-    "removed_by": "خط المحتوى التحريري (task agent)",
-    "files_removed": [
-      "news/meta-releases-muse-glimmer-1-5-ai-model-mlvdt9/index.html"
-    ],
-    "path": "/news/meta-releases-muse-glimmer-1-5-ai-model-mlvdt9/",
-    "alternate": "https://td-arabi.com/news/meta-muse-glimmer-15-ai-model-5lcpsu/",
-    "at": "2026-12-21T06:02:00Z"
-  },
-  {
-    "id": "art-1797812381995-29o933",
-    "title": "تفاصيل جديدة حول منافسة موتورولا Razr Flex لأجهزة سامسونج وآبل القابلة للطي",
-    "date_published": "2026-12-21T00:18:48.113Z",
-    "reason": "المتن مكتوب عن صفحة حماية/تحقق بشري مش عن الخبر: المصدر رجّع صفحة حماية والمولّد كتب عنها (فحص محتوى 21 ديسمبر 2026)",
-    "removed_by": "خط المحتوى التحريري (task agent)",
-    "files_removed": [
-      "news/motorola-razr-flex-27-details-29o933/index.html",
-      "news/motorola-razr-flex-27-details-29o933/og-v3.jpg"
-    ],
-    "path": "/news/motorola-razr-flex-27-details-29o933/",
-    "at": "2026-12-21T08:16:00Z"
-  },
-  {
-    "at": "2026-12-21T10:06:25.217Z",
-    "id": "art-1797818173909-f1h07c",
-    "path": "/news/samsung-one-ui-9-5-beta-update-f1h07c/",
-    "reason": "مكرر: نفس خبر One UI 9.5 بيتا اللي اتنشر بعدها بـ15 دقيقة في /news/samsung-one-ui-9-5-beta-update-snurpt/ — قرار main 21 ديسمبر: الأحدث يفضل، والصفحة القديمة بقت تحويل 301 للأحدث"
-  }
+ {
+  "at": "2026-12-20T07:31:00Z",
+  "id": "art-1797744421509-7r1u25",
+  "title": "جوجل تطلق نموذج Gemini Helium للسرعة والكفاءة",
+  "date_published": "2026-12-20T05:26:12Z",
+  "reason": "مكرر: نفس خبر 19 ديسمبر (art-1797669043571-w6pubn) من مصدر تاني، واتنشر بافتتاحية ضعيفة (الجملتان الأوليان 57 كلمة)",
+  "removed_by": "خط المحتوى التحريري (task agent)",
+  "files_removed": [
+   "news/google-launches-gemini-helium-model-7r1u25/index.html",
+   "news/google-launches-gemini-helium-model-7r1u25/og-v3.jpg"
+  ],
+  "path": "/news/google-launches-gemini-helium-model-7r1u25/",
+  "alternate": "https://td-arabi.com/news/google-announces-gemini-helium-to-replace-hydrogen-w6pubn/"
+ },
+ {
+  "id": "art-1797818173909-f1h07c",
+  "title": "أعلنت سامسونج توفير تحديث One UI 9.5 بيتا لنحو 11 جهاز جديد",
+  "date_published": "2026-12-21T01:55:53.653Z",
+  "reason": "مكرر: نفس خبر One UI 9.5 بيتا من مصدر تاني بعد 15 دقيقة (snurpt)، والصفحتين كانوا self-canonical فالاتنين كانوا في الفهرس",
+  "removed_by": "خط المحتوى التحريري (task agent)",
+  "files_removed": [
+   "news/samsung-one-ui-9-5-beta-update-f1h07c/index.html",
+   "news/samsung-one-ui-9-5-beta-update-f1h07c/og-v3.jpg"
+  ],
+  "path": "/news/samsung-one-ui-9-5-beta-update-f1h07c/",
+  "alternate": "https://td-arabi.com/news/samsung-one-ui-9-5-beta-update-snurpt/",
+  "at": "2026-12-21T04:18:00Z"
+ },
+ {
+  "id": "obj8ld",
+  "path": "",
+  "date": "",
+  "at": "2026-12-21T05:36:58Z",
+  "reason": "its run published it but the patch never reached main: a second producer run 12 minutes later replaced the index and the page was never pushed; no copy exists in the repo, the artifacts or the index history (checked 21 Dec 07:36)"
+ },
+ {
+  "id": "art-1797824310444-mlvdt9",
+  "title": "ميتا تطلق نموذج الذكاء الاصطناعي Muse Glimmer 1.5 بقدرة 300 مليار بارامتر",
+  "date_published": "2026-12-21T03:37:43.036Z",
+  "reason": "مكرر: نفس خبر Muse Glimmer 1.5 اللي اتنشر قبله بـ8 دقايق (5lcpsu)، والصفحتين كانوا self-canonical وفيهم نفس الخبر",
+  "removed_by": "خط المحتوى التحريري (task agent)",
+  "files_removed": [
+   "news/meta-releases-muse-glimmer-1-5-ai-model-mlvdt9/index.html"
+  ],
+  "path": "/news/meta-releases-muse-glimmer-1-5-ai-model-mlvdt9/",
+  "alternate": "https://td-arabi.com/news/meta-muse-glimmer-15-ai-model-5lcpsu/",
+  "at": "2026-12-21T06:02:00Z"
+ },
+ {
+  "id": "art-1797812381995-29o933",
+  "title": "تفاصيل جديدة حول منافسة موتورولا Razr Flex لأجهزة سامسونج وآبل القابلة للطي",
+  "date_published": "2026-12-21T00:18:48.113Z",
+  "reason": "المتن مكتوب عن صفحة حماية/تحقق بشري مش عن الخبر: المصدر رجّع صفحة حماية والمولّد كتب عنها (فحص محتوى 21 ديسمبر 2026)",
+  "removed_by": "خط المحتوى التحريري (task agent)",
+  "files_removed": [
+   "news/motorola-razr-flex-27-details-29o933/index.html",
+   "news/motorola-razr-flex-27-details-29o933/og-v3.jpg"
+  ],
+  "path": "/news/motorola-razr-flex-27-details-29o933/",
+  "at": "2026-12-21T08:16:00Z"
+ }
 ]

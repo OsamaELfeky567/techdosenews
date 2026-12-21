@@ -38,4 +38,8 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/verify-build.mjs --wait-minutes 12
+        run: |
+          node scripts/verify-build.mjs --wait-minutes 12
+          # every page needs an index entry and every entry needs a page; a difference is a warning here,
+          # because the next batch repairs it with --fix before it commits
+          node scripts/index-consistency.mjs || echo "::warning::index.json disagrees with the pages on disk - the next batch repairs it"

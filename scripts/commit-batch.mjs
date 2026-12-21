@@ -204,6 +204,14 @@ try {
     run("git", ["add", "-A"]);
   }
 } catch (e) { say("could not reset .github: " + String(e.message || e).slice(0, 120)); }
+// 21 Dec 2026 (owner via main): index.json lost entries twice tonight - a stale patch replaces the whole
+// file, so an article that landed a minute earlier dropped out of the index and its page disappeared. The
+// pages on disk are the truth; reconcile the index against them before anything is committed.
+try {
+  const out = run("node", ["scripts/index-consistency.mjs", "--fix"]);
+  if (out && !/"changes":0/.test(out)) say("index consistency: " + out.trim().slice(0, 300));
+  run("git", ["add", "-A"]);
+} catch (e) { say("index consistency failed: " + String(e.message || e).slice(0, 200)); }
 const staged = run("git", ["diff", "--cached", "--name-only"]).trim().split("\n").filter(Boolean);
 const finalProblems = checkFiles(staged);
 if (finalProblems.length) {

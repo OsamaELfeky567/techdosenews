@@ -3251,6 +3251,29 @@ export default {
     if (req.method === "POST" && url.pathname === "/pushtest") return handlePushTest(env, req);
     if (req.method === "POST" && url.pathname === "/pushnotify") return handlePushNotify(env, req);
     if (req.method === "GET" && url.pathname === "/videolast") { const o = {}; for (const k of Object.keys(MEDIA)) o[k] = JSON.parse((await env.SUBS.get("vid-last:" + k)) || "null"); return json(o); }
+    // Owner via main, 21 Dec 2026: a scam account is using the channel's own title. Two small ops endpoints:
+    // GET /tgchat answers what our chat actually is (type, linked discussion group, description) so an
+    // impersonation question gets an evidence answer, and POST /tgdesc sets the description.
+    if (req.method === "GET" && url.pathname === "/tgchat") {
+      if (!env.BOT_TOKEN) return json({ ok: false, error: "no bot token" }, 503);
+      const g = await (await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/getChat?chat_id=${TGCHAT}`)).json().catch(() => ({}));
+      const c = (g && g.result) || {};
+      const out = { ok: !!(g && g.ok), type: c.type || null, title: c.title || null, username: c.username || null, description: c.description || null, linked_chat_id: c.linked_chat_id || null, error: (g && g.error && g.error.description) || null };
+      if (out.linked_chat_id) {
+        const l = await (await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/getChat?chat_id=${out.linked_chat_id}`)).json().catch(() => ({}));
+        const lc = (l && l.result) || {};
+        out.linked = { id: out.linked_chat_id, type: lc.type || null, title: lc.title || null, member_count: lc.member_count ?? null };
+      }
+      return json(out);
+    }
+    if (req.method === "POST" && url.pathname === "/tgdesc") {
+      if (!env.BOT_TOKEN) return json({ ok: false, error: "no bot token" }, 503);
+      const b = await req.json().catch(() => ({}));
+      const desc = String(b.description || "").slice(0, 255);
+      if (!desc) return json({ ok: false, error: "no description" }, 422);
+      const r = await (await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/setChatDescription`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: TGCHAT, description: desc }) })).json().catch(() => ({}));
+      return json({ ok: !!(r && r.ok), error: (r && r.error && r.error.description) || null, sent_chars: desc.length });
+    }
     if (req.method === "POST" && url.pathname === "/tgdigest") return handleTgDigest(env, req);
     if (req.method === "POST" && url.pathname === "/tgpost") return handleTgPost(env, req);
     if (req.method === "POST" && url.pathname === "/announce") return handleAnnounce(env, req);

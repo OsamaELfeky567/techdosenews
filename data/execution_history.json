@@ -1,10 +1,13 @@
 [
   {
-    "at": "2026-12-21T22:57:17.155Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
+    "at": "2026-12-21T23:15:16.080Z",
+    "status": "published",
+    "title": "أرخص موبايل ريلمي في مصر — الأسعار المرصودة",
+    "errors": [
+      "candidate rejected: same event within 72h: y05",
+      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
   },
   {
     "at": "2026-12-21T21:29:15.719Z",

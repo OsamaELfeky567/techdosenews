@@ -1456,6 +1456,25 @@ async function handleVideoStore(env, req, url) {
   }
   return json({ ok: false }, 404);
 }
+// ---- Media storage fallback (owner via main, 21 Dec 2026) ------------------------------------------
+// The KV free tier's daily write limit kills every upload from about 16:30 Cairo, so half a day's slots
+// had no media at all. A failed KV write now falls back to a GitHub release asset (no KV write, no money)
+// and the worker serves it from there under the same /v/ path, so Instagram, Telegram and TikTok cannot
+// tell the difference. The workflow uploads the asset; this side only reads it.
+const GH_MEDIA = "https://github.com/OsamaELfeky567/techdosenews/releases/download";
+function ghMediaUrl(date, kind, ext) { return GH_MEDIA + "/media-" + String(date).slice(0, 4) + "/" + date + "-" + kind + "." + ext; }
+async function ghMediaExists(url) { try { const r = await fetch(url, { method: "HEAD" }); return r.ok; } catch (e) { return false; } }
+async function ghMediaServe(url, fallbackType, req) {
+  try {
+    const r = await fetch(url);
+    if (!r.ok) return null;
+    const buf = await r.arrayBuffer();
+    if (!buf || buf.byteLength < 1000) return null;
+    const res = mediaResponse(buf, req, fallbackType);
+    res.headers.set("x-media-source", "github");
+    return res;
+  } catch (e) { return null; }
+}
 // A stored buffer goes out with the type its own bytes say, not the extension the caller asked for: a story
 // slot stores a JPEG, so /v/latest-tease.mp4 used to answer image bytes labelled video/mp4.
 function mediaType(buf) { return buf && buf.byteLength > 2 && new Uint8Array(buf)[0] === 0xFF && new Uint8Array(buf)[1] === 0xD8 ? "image/jpeg" : "video/mp4"; }
@@ -1465,7 +1484,13 @@ function mediaResponse(buf, req, fallback) {
 }
 async function handleMediaFile(env, url, req) {
   let m = url.pathname.match(/^\/c\/(\d{4}-\d{2}-\d{2})-(\w+)\.jpg$/);
-  if (m) { const v = await env.SUBS.get(`cover:${m[1]}:${m[2]}`, { type: "arrayBuffer" }); if (!v) return new Response("not found", { status: 404 }); return mediaResponse(v, req, "image/jpeg"); }
+  if (m) {
+    const v = await env.SUBS.get(`cover:${m[1]}:${m[2]}`, { type: "arrayBuffer" });
+    if (v) return mediaResponse(v, req, "image/jpeg");
+    const g = await ghMediaServe(ghMediaUrl(m[1], m[2], "cover.jpg"), "image/jpeg", req);
+    if (g) return g;
+    return new Response("not found", { status: 404 });
+  }
   // 21 Dec 2026 (for the TikTok agent, via main): a date in the URL means the platform has to be handed a new
   // link every day, and a stale link is indistinguishable from a broken one. /v/latest-<kind>.mp4 serves the
   // newest stored media for that kind (today, then up to two days back) without a new KV write per day.
@@ -1474,8 +1499,12 @@ async function handleMediaFile(env, url, req) {
     const kind = m[1], wantMp4 = m[2] === "mp4";
     for (let i = 0; i < 3; i++) {
       const d = new Date(Date.now() + 2 * 3600e3 - i * 86400e3).toISOString().slice(0, 10);
-      const v = await env.SUBS.get(`media:${d}:${kind}`, { type: "arrayBuffer" });
-      if (!v) continue;
+      let v = await env.SUBS.get(`media:${d}:${kind}`, { type: "arrayBuffer" });
+      if (!v) {
+        const g = await ghMediaServe(ghMediaUrl(d, kind, wantMp4 ? "mp4" : "jpg"), wantMp4 ? "video/mp4" : "image/jpeg", req);
+        if (g) { g.headers.set("x-media-date", d); return g; }
+        continue;
+      }
       const r = mediaResponse(v, req, wantMp4 ? "video/mp4" : "image/jpeg");
       r.headers.set("x-media-date", d);
       return r;
@@ -1483,7 +1512,14 @@ async function handleMediaFile(env, url, req) {
     return new Response("not found", { status: 404 });
   }
   m = url.pathname.match(/^\/v\/(\d{4}-\d{2}-\d{2})-(\w+)\.(mp4|jpg)$/);
-  if (m) { const v = await env.SUBS.get(`media:${m[1]}:${m[2]}`, { type: "arrayBuffer" }); if (!v) return new Response("not found", { status: 404 }); return mediaResponse(v, req, m[3] === "mp4" ? "video/mp4" : "image/jpeg"); }
+  if (m) {
+    const v = await env.SUBS.get(`media:${m[1]}:${m[2]}`, { type: "arrayBuffer" });
+    if (v) return mediaResponse(v, req, m[3] === "mp4" ? "video/mp4" : "image/jpeg");
+    const other = m[3] === "mp4" ? "jpg" : "mp4";
+    const g = await ghMediaServe(ghMediaUrl(m[1], m[2], m[3]), "video/mp4", req) || await ghMediaServe(ghMediaUrl(m[1], m[2], other), "image/jpeg", req);
+    if (g) return g;
+    return new Response("not found", { status: 404 });
+  }
   m = url.pathname.match(/^\/vmeta\/(\d{4}-\d{2}-\d{2})\/(\w+)$/);
   if (m) { const v = await env.SUBS.get(`mmeta:${m[1]}:${m[2]}`); if (!v) return new Response("not found", { status: 404 }); return new Response(v, { headers: { "content-type": "application/json" } }); }
   return new Response("not found", { status: 404 });
@@ -1564,8 +1600,11 @@ async function handleVideoPost(env, req) {
   if (date !== cairoNow().date) return json({ ok: false, error: "date is not today (Cairo)" }, 400);
   const key = `mpost:${date}:${kind}`;
   const res = JSON.parse((await env.SUBS.get(key)) || "{}");
-  const mraw = await env.SUBS.get(`mmeta:${date}:${kind}`);
-  if (!mraw || !(await env.SUBS.get(`media:${date}:${kind}`, { type: "stream" }))) return json({ ok: false, error: "media not uploaded" }, 404);
+  let mraw = await env.SUBS.get(`mmeta:${date}:${kind}`);
+  if (!mraw) { try { const r = await fetch(ghMediaUrl(date, kind, "json")); if (r.ok) mraw = await r.text(); } catch (e) {} }
+  const hasMedia = (await env.SUBS.get(`media:${date}:${kind}`, { type: "stream" }))
+    || await ghMediaExists(ghMediaUrl(date, kind, "mp4")) || await ghMediaExists(ghMediaUrl(date, kind, "jpg"));
+  if (!mraw || !hasMedia) return json({ ok: false, error: "media not uploaded" }, 404);
   const meta = JSON.parse(mraw), W = "https://td-bot.td-arabi.workers.dev";
   const isReel = cfg.type === "reel", mediaUrl = `${W}/v/${date}-${kind}.${isReel ? "mp4" : "jpg"}`;
   const save = () => kvPut(env, key, JSON.stringify(res), { expirationTtl: 60 * 60 * 24 * 14 });

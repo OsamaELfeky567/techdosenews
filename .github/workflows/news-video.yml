@@ -141,6 +141,8 @@ jobs:
           echo "pushes are batched (commit-batch.yml)"
       - name: Upload and post (via worker)
         if: env.skip != 'thin'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           V=/tmp/vid/$D/$KIND
           if [ -f $V/news.mp4 ]; then F=$V/news.mp4; CT=video/mp4; else F=$V/story.jpg; CT=image/jpeg; fi
@@ -153,6 +155,23 @@ jobs:
             # 21 Dec 2026: KV reads are eventually consistent, so /videopost answered "media not uploaded" three
             # times right after a successful upload (the 17:56 s19 run). Wait until the file is actually served.
             for i in $(seq 1 12); do curl -sf -o /dev/null --max-time 15 "$W/v/$D-$KIND.mp4" && break; sleep 5; done
+            # 21 Dec 2026 (owner via main): KV's free-tier daily write limit kills uploads from about 16:30
+            # Cairo, so half a day's slots had no media. When the worker cannot serve the file, publish it as a
+            # GitHub release asset; the worker serves it from there under the same /v/ path, so Instagram,
+            # Telegram and TikTok see no difference. No KV write, no money.
+            if ! curl -sf -o /dev/null --max-time 15 "$W/v/$D-$KIND.mp4"; then
+              EXT=mp4; if [ ! -f $V/news.mp4 ] && [ -f $V/story.jpg ]; then EXT=jpg; fi
+              Y=$(echo "$D" | cut -c1-4); TAG="media-$Y"; TMP=$(mktemp -d)
+              gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" -t "media $Y" -n "Video and story assets, served by the worker when a KV write fails" >/dev/null
+              cp "$F" "$TMP/$D-$KIND.$EXT"
+              gh release upload "$TAG" "$TMP/$D-$KIND.$EXT" --clobber
+              if [ -f $V/cover.jpg ]; then cp $V/cover.jpg "$TMP/$D-$KIND-cover.jpg"; gh release upload "$TAG" "$TMP/$D-$KIND-cover.jpg" --clobber; fi
+              jq '{caption, stories}' $V/meta.json > "$TMP/$D-$KIND.json"
+              gh release upload "$TAG" "$TMP/$D-$KIND.json" --clobber
+              echo "$D $KIND $(date -u +%H:%MZ)" >> /tmp/media-fallback.txt
+              echo "media published to the GitHub release $TAG (KV write limit)"
+              sleep 5
+            fi
             if [ -f $V/cover.jpg ]; then curl -s --retry 2 --max-time 60 -X POST --data-binary @$V/cover.jpg -H "content-type: image/jpeg" "$W/videocover?$Q" || true; fi
             jq '{caption, stories}' $V/meta.json | curl -sf --retry 3 --retry-delay 3 --max-time 60 -X POST -H 'content-type: application/json' -d @- "$W/videometa?$Q" || echo "meta attempt $try did not confirm"
             curl -s --max-time 120 -X POST "$W/videopost" -H 'content-type: application/json' -d "{\"date\":\"$D\",\"kind\":\"$KIND\"}" -o /tmp/post.out || true
@@ -162,6 +181,27 @@ jobs:
           done
           cat /tmp/post.out 2>/dev/null; exit 1
 
+
+      - name: Record the GitHub media fallback
+        if: always()
+        run: |
+          if [ ! -f /tmp/media-fallback.txt ]; then echo "no fallback used"; exit 0; fi
+          node -e '
+            const fs = require("fs");
+            const p = "data/health/media-fallback.json";
+            let a = [];
+            try { a = JSON.parse(fs.readFileSync(p, "utf8")); } catch (e) { a = []; }
+            for (const line of fs.readFileSync("/tmp/media-fallback.txt", "utf8").trim().split("\n")) {
+              const [date, kind, at] = line.split(" ");
+              if (date && kind) a.push({ date, kind, at, why: "KV write limit, served from the GitHub release" });
+            }
+            fs.mkdirSync("data/health", { recursive: true });
+            fs.writeFileSync(p, JSON.stringify(a.slice(-200), null, 1));
+          '
+          git config user.name "td-bot"; git config user.email "td-bot@td-arabi.com"
+          git add data/health/media-fallback.json
+          git diff --cached --quiet || git commit -q -m "media: $D $KIND served from the GitHub release (KV write limit)"
+          echo "pushes are batched (commit-batch.yml)"
 
       # 16 Dec 2026: the token uploads fine but videos.update answers 403 insufficient scopes, so the
       # private-then-publish pair left the video Private. Upload public here, after the FB/IG post, and

@@ -173,8 +173,11 @@ for (const a of arts) {
   // and that is checked separately below; age alone must never throw away an article a run already announced.
   const ageMin = (Date.now() - Date.parse(a.created_at)) / 60000;
   if (ageMin > MAX_AGE_MIN) {
+    // The article exception is narrow on purpose: a patch from the old full-site-build era carries every page
+    // and would revert hours of work, so it must stay dropped no matter what is inside it.
     const touchedNow = patchPaths(readFileSync(patch, "utf8"));
-    const newArticle = touchedNow.some((f) => /^news\/[^/]+\/index\.html$/.test(f) && !existsSync(f));
+    const articlePages = touchedNow.filter((f) => /^news\/[^/]+\/index\.html$/.test(f) && !existsSync(f));
+    const newArticle = articlePages.length > 0 && articlePages.length <= 3 && touchedNow.length <= 40 && ageMin <= 120;
     if (!newArticle) {
       say("dropping artifact " + a.id + ": " + Math.round(ageMin) + " minutes old (limit " + MAX_AGE_MIN + "), no new article inside");
       failed.push({ id: a.id, error: "stale: " + Math.round(ageMin) + " min old, dropped" });

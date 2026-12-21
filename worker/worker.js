@@ -1394,6 +1394,20 @@ async function handleVideoStore(env, req, url) {
 async function handleMediaFile(env, url) {
   let m = url.pathname.match(/^\/c\/(\d{4}-\d{2}-\d{2})-(\w+)\.jpg$/);
   if (m) { const v = await env.SUBS.get(`cover:${m[1]}:${m[2]}`, { type: "arrayBuffer" }); if (!v) return new Response("not found", { status: 404 }); return new Response(v, { headers: { "content-type": "image/jpeg", "cache-control": "no-store" } }); }
+  // 21 Dec 2026 (for the TikTok agent, via main): a date in the URL means the platform has to be handed a new
+  // link every day, and a stale link is indistinguishable from a broken one. /v/latest-<kind>.mp4 serves the
+  // newest stored media for that kind (today, then up to two days back) without a new KV write per day.
+  m = url.pathname.match(/^\/v\/latest-(\w+)\.(mp4|jpg)$/);
+  if (m) {
+    const kind = m[1], wantMp4 = m[2] === "mp4";
+    for (let i = 0; i < 3; i++) {
+      const d = new Date(Date.now() + 2 * 3600e3 - i * 86400e3).toISOString().slice(0, 10);
+      const v = await env.SUBS.get(`media:${d}:${kind}`, { type: "arrayBuffer" });
+      if (!v) continue;
+      return new Response(v, { headers: { "content-type": wantMp4 ? "video/mp4" : "image/jpeg", "content-length": String(v.byteLength), "cache-control": "no-store", "x-media-date": d } });
+    }
+    return new Response("not found", { status: 404 });
+  }
   m = url.pathname.match(/^\/v\/(\d{4}-\d{2}-\d{2})-(\w+)\.(mp4|jpg)$/);
   if (m) { const v = await env.SUBS.get(`media:${m[1]}:${m[2]}`, { type: "arrayBuffer" }); if (!v) return new Response("not found", { status: 404 }); return new Response(v, { headers: { "content-type": m[3] === "mp4" ? "video/mp4" : "image/jpeg", "content-length": String(v.byteLength), "cache-control": "no-store" } }); }
   m = url.pathname.match(/^\/vmeta\/(\d{4}-\d{2}-\d{2})\/(\w+)$/);

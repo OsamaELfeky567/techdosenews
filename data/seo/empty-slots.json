@@ -1,5 +1,38 @@
 [
   {
+    "at": "2026-12-21T14:15:11.481Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 5,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات فيفو Y05 4G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "same event within 72h: y05"
+      },
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A08 4G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "same Arabic story within 72h as art-1797665071444-klannd"
+      },
+      {
+        "title": "OpenAI shuts down experimental model after agents wrote poetry, created a ‘daughter’ and h",
+        "source": "Google Trends",
+        "reason": "thin body 445w"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same event within 72h: y05",
+      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Plea",
+      "expand groq:openai/gpt-oss-120b: groq HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kta7zs4ff498420wn2yyykxr` service tier `on_demand` ",
+      "thin body 445w < 650"
+    ]
+  },
+  {
     "at": "2026-12-21T13:29:12.552Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

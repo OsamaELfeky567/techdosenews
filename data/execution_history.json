@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-21T14:15:11.481Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: same event within 72h: y05",
+      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-21T13:29:12.552Z",
     "status": "no_article_passed",
     "title": "",
@@ -575,16 +588,5 @@
       "thin after dropping unverified numbers (625w)"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-20T05:47:49.306Z",
-    "status": "published",
-    "title": "تفاصيل سعر سامسونج جالاكسي S26 ألترا الجديد وتطبيق جالكسي زي فولد 8",
-    "errors": [
-      "candidate rejected: same source story as art-1797669043571-w6pubn",
-      "candidate rejected: same source story as art-1797669043571-w6pubn",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

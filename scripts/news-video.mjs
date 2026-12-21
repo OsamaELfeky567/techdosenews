@@ -201,13 +201,21 @@ async function newestVideoMeta() {
   return null;
 }
 if (KIND === 'tease') {
-  // The tease points at the reel that went out in the 21:30 slot. On Friday that slot is the weekly
-  // brief, not the evening one (18 Dec 2026: the tease failed six times in a row because it asked for
-  // /vmeta/<date>/evening on a day that only ever produced weekly).
-  const ev = await newestVideoMeta();
-  if (!ev || !(ev.stories || []).length) { console.log(JSON.stringify({ ok: false, skipped: 'no evening video meta' })); process.exit(0); }
-  const headline = ev.kind === 'weekly' ? 'الموجز الأسبوعي<br><span>نزل 🎧</span>' : 'ريل الليلة<br><span>نزل 🎧</span>';
-  await writeStory(headHtml(headline, 'اتفرج عليه في صفحتنا', ev.stories.slice(0, 4).map(x => x.title)), '', ev.stories);
+  // 21 Dec 2026 (owner via main): the tease is its own story built from today's top headlines, not a pointer
+  // to the evening brief. It runs at 19:15, peak audience time, and the brief is only rendered at 21:05 - so
+  // it failed every single day with "no evening video meta", and a copy of the brief after it went out was
+  // just the same content twice. Two or three of today's newest headlines, every link on td-arabi.com.
+  const RAW = 'https://raw.githubusercontent.com/OsamaELfeky567/techdosenews/main/data/articles/index.json';
+  const startOfCairoDay = new Date(today + 'T00:00:00+02:00').toISOString();
+  let idx = [];
+  try { idx = JSON.parse(await get(RAW + '?c=' + Date.now())); } catch (e) { console.error('tease index fetch failed:', e.message); }
+  const todays = (Array.isArray(idx) ? idx : [])
+    .filter((a) => a && a.path && a.title && String(a.date || '') >= startOfCairoDay)
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+    .slice(0, 3);
+  console.error('tease: ' + todays.length + ' headline(s) from today (' + today + ')');
+  if (todays.length < 2) { console.log(JSON.stringify({ ok: false, skipped: 'fewer than 2 headlines today (' + todays.length + ')' })); process.exit(0); }
+  await writeStory(headHtml('عناوين<br><span>المساء</span>', arDate, todays.map((a) => a.title)), '', todays.map((a) => ({ url: SITE + a.path, title: a.title })));
   process.exit(0);
 }
 const { picked, usedCount } = await pickStories();

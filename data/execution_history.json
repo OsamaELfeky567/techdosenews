@@ -1,14 +1,16 @@
 [
   {
-    "at": "2026-12-22T12:26:02.732Z",
-    "status": "published",
-    "title": "آيفون 15 ولا آيفون 16؟ مقارنة الأسعار والمواصفات المرصودة",
+    "at": "2026-12-22T12:43:32.165Z",
+    "status": "no_article_passed",
+    "title": "",
     "errors": [
-      "structure: 2 empty <li>",
       "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: source returned a protection page"
+      "layer rejected: missing",
+      "no editorial layer for 9to5Google - not publishing without one",
+      "structure: 1 empty <li>",
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
     ],
-    "provider": "gemini:gemini-3.1-flash-lite"
+    "provider": ""
   },
   {
     "at": "2026-12-22T11:01:17.731Z",

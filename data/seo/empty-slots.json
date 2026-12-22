@@ -1,49 +1,5 @@
 [
   {
-    "at": "2026-12-22T05:01:15.445Z",
-    "slot_utc": "00:17Z",
-    "status": "no_article_passed",
-    "candidates": 5,
-    "tried": 2,
-    "rejected": [
-      {
-        "title": "Anthropic launches Opus 5.6 and Sonnet 5.6, with cryptography restrictions",
-        "source": "ZDNet AI",
-        "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
-      },
-      {
-        "title": "Kryptomarkt 21. Dezember 2026: Bitcoin-Kurs aktuell: unter 45.000 US-Dollar, Strategy und ",
-        "source": "Google Trends",
-        "reason": "same source story as art-1797804665206-e9sd0q"
-      },
-      {
-        "title": "Google rolls out Antigravity mobile app for Android and iOS",
-        "source": "Android Authority",
-        "reason": "no editorial layer"
-      },
-      {
-        "title": "Google releases Antigravity app on Android and iPhone",
-        "source": "9to5Google",
-        "reason": "no editorial layer"
-      },
-      {
-        "title": "Anthropic upgrades Claude with new Opus 5.6 and Sonnet 5.6 models, details here",
-        "source": "9to5Mac",
-        "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
-      }
-    ],
-    "errors": [
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: same source story as art-1797804665206-e9sd0q",
-      "layer rejected: missing",
-      "no editorial layer for Android Authority - not publishing without one",
-      "layer rejected: missing",
-      "layer retry gemini:gemini-3.1-flash-lite: Unexpected end of JSON input",
-      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. Fo",
-      "no editorial layer for 9to5Google - not publishing without one"
-    ]
-  },
-  {
     "at": "2026-12-22T04:01:38.462Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

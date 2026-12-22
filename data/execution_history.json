@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-22T21:15:19.302Z",
+    "status": "published",
+    "title": "تعهُّد شركات صينية بشراء مليوني رقاقة ذكاء اصطناعي من إنتل",
+    "errors": [
+      "feed insideevs: HTTP 404",
+      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-22T20:33:57.652Z",
     "status": "no_article_passed",
     "title": "",
@@ -703,15 +716,5 @@
       "feed techxar: fetch failed"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-20T22:10:28.293Z",
-    "status": "published",
-    "title": "تحليل أداء عملة بيتكوين خلال عام 2026 وتأثير المتغيرات السياسية والتقنية",
-    "errors": [
-      "candidate rejected: same source story as art-1797669043571-w6pubn",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

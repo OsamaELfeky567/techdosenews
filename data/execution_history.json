@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-22T02:01:16.028Z",
+    "status": "published",
+    "title": "أرخص موبايل أوبو في مصر — الأسعار المرصودة",
+    "errors": [
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu",
+      "layer rejected: too short (27w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-22T01:29:13.839Z",
     "status": "published",
     "title": "سعر ومواصفات ريلمي C100i 4G في مصر",
@@ -616,13 +628,6 @@
   },
   {
     "at": "2026-12-20T13:29:16.111Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-20T12:57:09.859Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-22T18:15:22.707Z",
+    "status": "published",
+    "title": "تفاصيل تعويضات مستخدمي آيفون 16 بقيمة تتراوح بين 25 و95 دولاراً",
+    "errors": [
+      "feed insideevs: HTTP 404",
+      "candidate rejected: same source story as art-1797948154321-bcswcv",
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-22T17:29:29.641Z",
     "status": "published",
     "title": "قضاء الولايات المتحدة يلزم جالاكسي ديجيتال بدفع 100 مليون دولار لشركة بيتجو",
@@ -694,14 +707,5 @@
       "candidate rejected: same source story as art-1797669043571-w6pubn"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-20T21:19:38.085Z",
-    "status": "published",
-    "title": "ميتا تبدأ استخدام محادثات Muse AI لتحسين استهداف إعلانات فيسبوك وإنستجرام",
-    "errors": [
-      "feed techxar: fetch failed"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

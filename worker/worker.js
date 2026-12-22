@@ -463,7 +463,11 @@ async function handleFbPost(env, req) {
   if (!force && (dayCount >= 6 || tCount >= 5 || Date.now() - lastAt < FB_GAP_MS)) {
     const miss = { type: "missed", reason: dayCount >= 6 || tCount >= 5 ? "daily cap" : "gap", gap_min: Math.round((Date.now() - lastAt) / 60e3), day_count: dayCount, test_count: tCount, url: tracked, at: new Date().toISOString() };
     try { await logT(miss); } catch (e) {}
-    return json({ ok: true, skipped: "paced", ...miss });
+    // 22 Dec 2026: a post skipped only because it landed too close to the previous one was lost - the
+    // pipeline posts at publish time and never comes back. It goes on the retry queue instead, where the
+    // cron tries it again every 14 minutes until the gap allows it.
+    if (miss.reason === "gap") { try { await queueDeferred(env, "fb", link); } catch (e) {} }
+    return json({ ok: true, skipped: "paced", queued: miss.reason === "gap", ...miss });
   }
   const pub = await publicLive(env, link, "td-arabi-fb-poster");
   if (!pub.live) { const q = await queueDeferred(env, "fb", link); return json({ ok: false, error: "page not live yet", status: pub.status || null, retry: true, queued: q }, 409); }

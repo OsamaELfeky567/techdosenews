@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-22T01:29:13.839Z",
+    "status": "published",
+    "title": "سعر ومواصفات ريلمي C100i 4G في مصر",
+    "errors": [
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-22T00:43:14.823Z",
     "status": "published",
     "title": "إطلاق نموذجي أنثروبيك كلود أوبوس وسوننت بنسختيهما الجديدتين",
@@ -613,13 +623,6 @@
   },
   {
     "at": "2026-12-20T12:57:09.859Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-20T12:15:10.551Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

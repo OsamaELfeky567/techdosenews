@@ -687,7 +687,16 @@
     "facts_source": "https://td-arabi.com/prices/egypt/",
     "facts_extra_sources": [],
     "path": "/news/cheapest-realme-phone-in-egypt-prices-0wq3ke/",
-    "hero_card": true
+    "hero_card": true,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797894962638-0wq3ke.mp3",
+      "dur": 523.6,
+      "size": 3141884,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-22T04:04:36.118Z"
+    }
   },
   {
     "id": "art-1797880284776-j22fif",

@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-22T10:15:21.503Z",
+    "status": "published",
+    "title": "جوجل تطلق نموذج Gemini Helium للذكاء الاصطناعي بسرعة وكفاءة عالية",
+    "errors": [
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-22T08:29:21.779Z",
     "status": "no_article_passed",
     "title": "",
@@ -658,13 +668,6 @@
   },
   {
     "at": "2026-12-20T17:47:50.458Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-20T17:15:12.179Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

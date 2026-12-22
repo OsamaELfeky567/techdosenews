@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-22T14:43:37.948Z",
+    "status": "published",
+    "title": "أفضل موبايل التصوير في مصر — الأسعار المرصودة",
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "structure: 1 heading(s) with no text under them",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-22T14:01:19.299Z",
     "status": "published",
     "title": "إصدار Redmi Note 17 Aura Edition وتصميم جديد كلياً",
@@ -674,13 +687,6 @@
       "structure: 2 empty <li>; 1 empty <h2>",
       "opening gate: the first two sentences carry no fact (no number, company or product)"
     ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-20T18:43:13.227Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
     "provider": ""
   }
 ]

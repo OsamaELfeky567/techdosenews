@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-22T15:29:19.677Z",
+    "status": "published",
+    "title": "آيفون 15 ولا آيفون 16؟ مقارنة الأسعار والمواصفات المرصودة",
+    "errors": [
+      "candidate rejected: same source story as art-1797948154321-bcswcv",
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-22T14:43:37.948Z",
     "status": "published",
     "title": "أفضل موبايل التصوير في مصر — الأسعار المرصودة",
@@ -677,16 +690,6 @@
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-20T18:51:55.251Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "structure: 2 empty <li>; 1 empty <h2>",
-      "opening gate: the first two sentences carry no fact (no number, company or product)"
-    ],
     "provider": ""
   }
 ]

@@ -2338,7 +2338,7 @@
    }
   },
   "2026-12-22": {
-   "runs": 14,
+   "runs": 15,
    "rejected": [
     {
      "at": "2026-12-21T23:16:03.298Z",
@@ -2611,26 +2611,49 @@
     {
      "at": "2026-12-22T14:47:06.279Z",
      "reason": "structure 1 heading(s) with no text under them"
+    },
+    {
+     "at": "2026-12-22T15:30:19.772Z",
+     "reason": "same source story as art-1797948154321-bcswcv"
+    },
+    {
+     "at": "2026-12-22T15:30:19.772Z",
+     "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+    },
+    {
+     "at": "2026-12-22T15:30:19.772Z",
+     "reason": "source is a protection page, not a story"
+    },
+    {
+     "at": "2026-12-22T15:30:19.772Z",
+     "reason": "same source story as art-1797745779354-ep6hvu"
+    },
+    {
+     "at": "2026-12-22T15:30:19.772Z",
+     "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
     }
    ],
    "counts": {
     "same event within Nh: yN": 2,
     "same Arabic story within Nh as art-N-klannd": 3,
-    "same product version within Nh: opusN.N, sonnetN.N": 8,
+    "same product version within Nh: opusN.N, sonnetN.N": 9,
     "same Arabic story within Nh as art-N-fNuN": 6,
-    "same source story as art-N-epNhvu": 10,
+    "same source story as art-N-epNhvu": 11,
     "evergreen daily cap: N permanent pages already today": 36,
     "structure N empty <li>; N empty <hN>": 1,
     "same Arabic story within Nh as art-N-lxafjN": 1,
-    "structure N heading": 1
+    "structure N heading": 1,
+    "same source story as art-N-bcswcv": 1,
+    "source is a protection page, not a story": 1,
+    "opening gate: the first two sentences carry no fact": 1
    },
    "ai_failures": {
-    "gemini:gemini-3.5-flash-lite :: 503": 6,
+    "gemini:gemini-3.5-flash-lite :: 503": 7,
     "gemini:gemini-3.6-flash :: 503": 1
    },
    "question_only": [],
    "statuses": {
-    "published": 13,
+    "published": 14,
     "no_article_passed": 1
    },
    "runs_list": [
@@ -2787,15 +2810,27 @@
       "passed": 1,
       "rejected": 1
      }
+    },
+    {
+     "at": "2026-12-22T15:30:19.772Z",
+     "tried": 3,
+     "rejected": 5,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 2
+     }
     }
    ],
    "opening_gate": {
-    "passed": 13,
-    "rejected": 2,
+    "passed": 14,
+    "rejected": 4,
     "reasons": {
-     "the first two sentences carry no fact (no number, company or product)": 2
+     "the first two sentences carry no fact (no number, company or product)": 3,
+     "still weak after the reorder (the first two sentences carry no fact (n": 1
     },
-    "share_passed": 86.7
+    "share_passed": 77.8
    },
    "drafts": [
     {
@@ -3163,21 +3198,51 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 3351
+    },
+    {
+     "at": "2026-12-22T15:30:19.772Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5664
+    },
+    {
+     "at": "2026-12-22T15:30:19.772Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 4126
+    },
+    {
+     "at": "2026-12-22T15:30:19.772Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2211
+    },
+    {
+     "at": "2026-12-22T15:30:19.772Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1860
+    },
+    {
+     "at": "2026-12-22T15:30:19.772Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2857
     }
    ],
    "quality_rejection": {
-    "tried": 15,
-    "rejected": 68,
-    "share": 453.3
+    "tried": 18,
+    "rejected": 73,
+    "share": 405.6
    },
    "last": {
-    "at": "2026-12-22T14:47:06.279Z",
+    "at": "2026-12-22T15:30:19.772Z",
     "status": "published",
-    "candidates": 33,
-    "tried": 2,
-    "rejected": 2
+    "candidates": 38,
+    "tried": 3,
+    "rejected": 5
    }
   }
  },
- "updated": "2026-12-22T14:47:06.279Z"
+ "updated": "2026-12-22T15:30:19.772Z"
 }

@@ -2347,15 +2347,24 @@ async function stateMigrateStep(env) {
   const cur = await stGet(env, "migrate:cursor");
   let page;
   try { page = await env.SUBS.list({ cursor: cur || undefined, limit: 2 }); } catch (e) { return { error: "kv list failed" }; }
-  let n = 0;
+  let n = 0, kept = 0;
   for (const k of (page.keys || [])) {
     const name = k.name;
     if (/^(media:|cover:|reel:|music-|kvbudget)/.test(name)) continue;
-    try { const v = await env.SUBS.get(name); if (v !== null) { await stPut(env, name, v); n++; } } catch (e) {}
+    try {
+      // 22 Dec 2026: KV stopped being written when the quota ran out, so its copy of a key can be older
+      // than the one already in the shard. The migration copies what GitHub does not have and never
+      // overwrites it - it wrote a stale batch-last over the live one and /batchlog went backwards.
+      const shard = stShard(name);
+      const have = await stReadShard(env, shard);
+      if (have[name]) { kept++; continue; }
+      const v = await env.SUBS.get(name);
+      if (v !== null) { await stPut(env, name, v); n++; }
+    } catch (e) {}
   }
   if (page.cursor) await stPut(env, "migrate:cursor", page.cursor);
   else { await stPut(env, "migrated:kv-to-gh", new Date().toISOString()); await stDel(env, "migrate:cursor"); }
-  return { migrated: n, more: !!page.cursor };
+  return { migrated: n, kept, more: !!page.cursor };
 }
 async function leakCleanup(env) {
   if (await stGet(env, "leak-cleanup-v1")) return { skipped: "done" };

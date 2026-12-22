@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-22T17:29:29.641Z",
+    "status": "published",
+    "title": "قضاء الولايات المتحدة يلزم جالاكسي ديجيتال بدفع 100 مليون دولار لشركة بيتجو",
+    "errors": [
+      "feed insideevs: HTTP 404",
+      "feed aitnews: This operation was aborted",
+      "candidate rejected: same source story as art-1797948154321-bcswcv",
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-22T16:15:19.568Z",
     "status": "no_article_passed",
     "title": "",
@@ -690,12 +703,5 @@
       "feed techxar: fetch failed"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-20T20:34:54.552Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

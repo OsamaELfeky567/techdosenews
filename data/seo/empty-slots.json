@@ -1,5 +1,43 @@
 [
   {
+    "at": "2026-12-22T08:29:21.779Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 4,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "Anthropic launches Opus 5.6 and Sonnet 5.6, with cryptography restrictions",
+        "source": "ZDNet AI",
+        "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+      },
+      {
+        "title": "Google rolls out Antigravity mobile app for Android and iOS",
+        "source": "Android Authority",
+        "reason": "structure 1 empty <li>"
+      },
+      {
+        "title": "Google releases Antigravity app on Android and iPhone",
+        "source": "9to5Google",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Anthropic upgrades Claude with new Opus 5.6 and Sonnet 5.6 models, details here",
+        "source": "9to5Mac",
+        "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "structure: 1 empty <li>",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "no editorial layer for 9to5Google - not publishing without one",
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+    ]
+  },
+  {
     "at": "2026-12-22T04:01:38.462Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

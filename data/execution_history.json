@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-22T21:57:31.329Z",
+    "status": "published",
+    "title": "جيميني توسع نشاط التنبؤات",
+    "errors": [
+      "feed insideevs: HTTP 404",
+      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-22T21:15:19.302Z",
     "status": "published",
     "title": "تعهُّد شركات صينية بشراء مليوني رقاقة ذكاء اصطناعي من إنتل",
@@ -705,15 +718,6 @@
     "title": "أرخص موبايل آبل في مصر — الأسعار المرصودة",
     "errors": [
       "layer rejected: too short (34w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-20T22:26:03.414Z",
-    "status": "published",
-    "title": "أرخص موبايل سامسونج في مصر بكام؟",
-    "errors": [
-      "feed techxar: fetch failed"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

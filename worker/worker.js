@@ -1038,17 +1038,48 @@ async function stWriteShard(env, shard, map, tag) {
   stAssetsCache = { at: 0, rel: 0, map: null };
   return true;
 }
-async function stGet(env, key) {
+async function stGetSrc(env, key) {
   if (stOn(env)) {
     try {
       const map = await stReadShard(env, stShard(key));
       const e = map[key];
-      if (!e) return env.SUBS.get(key);        // still in KV: the migration has not reached this key yet
-      if (e.e && e.e < Date.now()) return null;
-      return e.v;
-    } catch (err) { console.log("state read fell back to KV: " + (err && err.message)); }
+      if (!e) return { value: await env.SUBS.get(key), src: "kv" };   // not migrated yet
+      if (e.e && e.e < Date.now()) return { value: null, src: "gh" };
+      return { value: e.v, src: "gh" };
+    } catch (err) { console.log("state read fell back to KV: " + (err && err.message)); return { value: await env.SUBS.get(key), src: "kv", error: String(err && err.message) }; }
   }
-  return stGet(env, key);
+  return { value: await env.SUBS.get(key), src: "kv" };
+}
+// 22 Dec 2026: the sweep that moved every read onto the store rewrote the store's own fallback into a call
+// to itself, so a key the shard did not have recursed until the invocation died. It reads KV directly again.
+async function stGet(env, key) { return (await stGetSrc(env, key)).value; }
+// Owner via main, 22 Dec 2026: three different faults in this path were each found hours late. Every cron
+// tick writes a canary shard and reads it straight back; if the value is not what was just written, or the
+// read came from the KV fallback instead of GitHub, the state store is not healthy and this says so at once.
+async function stateCanary(env, cron) {
+  const at = new Date().toISOString();
+  const token = at + "|" + Math.random().toString(36).slice(2, 8);
+  const out = { at, cron, token, ok: false };
+  try {
+    const wrote = await stPut(env, "canary:last", token, { expirationTtl: 172800 }, "high");
+    const back = await stGetSrc(env, "canary:last");
+    out.wrote = !!wrote;
+    out.src = back.src;
+    out.match = back.value === token;
+    out.ok = !!(wrote && back.src === "gh" && back.value === token);
+  } catch (e) { out.error = String(e && e.message).slice(0, 160); }
+  if (!out.ok) {
+    out.failed_at = new Date().toISOString();
+    try { await stPut(env, "canary:fail", JSON.stringify(out), { expirationTtl: 604800 }, "high"); } catch (e) {}
+    try {
+      const chat = await stGet(env, "alert-chat");
+      if (chat && env.BOT_TOKEN) await tg(env, "sendMessage", { chat_id: chat, text: "⚠️ state store canary failed\n" + JSON.stringify(out).slice(0, 300), disable_web_page_preview: true });
+    } catch (e) {}
+    console.log("state canary FAILED: " + JSON.stringify(out));
+  } else {
+    try { await stPut(env, "canary:ok", JSON.stringify(out), { expirationTtl: 604800 }, "low"); } catch (e) {}
+  }
+  return out;
 }
 async function stPut(env, key, value, opts, prio) {
   if (stOn(env)) {
@@ -3667,6 +3698,7 @@ export default {
       } catch (e) { out.ok = false; out.error = String(e && e.message); }
       return json(out);
     }
+    if (req.method === "GET" && url.pathname === "/canary") return json({ ok: JSON.parse((await stGet(env, "canary:ok")) || "null"), fail: JSON.parse((await stGet(env, "canary:fail")) || "null") });
     if (req.method === "GET" && url.pathname === "/kvbudget") return json({ day: kvDay || new Date().toISOString().slice(0, 10), spent: kvSpent < 0 ? null : kvSpent, limit: KV_LIMIT, stop: KV_STOP });
     if (req.method === "GET" && url.pathname === "/batchlog") return json({ last: JSON.parse((await stGet(env, "batch-last")) || "null"), hist: JSON.parse((await stGet(env, "batch-log")) || "[]") });
     if (req.method === "POST" && url.pathname === "/fbstory") return handleFbStory(env, req);
@@ -3800,16 +3832,18 @@ export default {
     // report answered 500 "KV put() limit exceeded"). One write per 10 minutes is enough to prove the
     // schedule alive: /beat's alarm is 20 minutes, so two consecutive skips cannot hide a dead cron.
     const beatAt = new Date().toISOString();
-    ctx.waitUntil((async () => {
-      try {
-        let prev = null;
-        try { prev = JSON.parse((await stGet(env, "beat:last")) || "null"); } catch (e) { prev = null; }
-        const ageMs = prev && prev.at ? Date.now() - Date.parse(prev.at) : Infinity;
-        if (ageMs < 10 * 60e3) return;
-        await kvPut(env, "beat:last", JSON.stringify({ cron, at: beatAt }));
-        if (cron) await kvPut(env, "beat:" + cron, beatAt);
-      } catch (e) { console.log("beat write failed:", e && e.message); }
-    })());
+    // Awaited, not waitUntil: a backgrounded write was dropped when the invocation ended, and /beat sat
+    // four hours stale while the cron was perfectly alive.
+    try {
+      let prev = null;
+      try { prev = JSON.parse((await stGet(env, "beat:last")) || "null"); } catch (e) { prev = null; }
+      const ageMs = prev && prev.at ? Date.now() - Date.parse(prev.at) : Infinity;
+      if (!(ageMs < 10 * 60e3)) {
+        await kvPut(env, "beat:last", JSON.stringify({ cron, at: beatAt }), { expirationTtl: 172800 }, "high");
+        if (cron) await kvPut(env, "beat:" + cron, beatAt, { expirationTtl: 172800 }, "high");
+      }
+    } catch (e) { console.log("beat write failed:", e && e.message); }
+    try { await stateCanary(env, cron); } catch (e) { console.log("canary threw:", e && e.message); }
     // 22 Dec 2026: the batch dispatch runs first, before anything that can spend the invocation's
     // subrequest budget. It is what actually publishes; the rest of the tick can wait a round.
     ctx.waitUntil(batchDispatch(env).then((r) => console.log('batch dispatch:', JSON.stringify(r))).catch((e) => console.log('batch dispatch failed:', e.message)));

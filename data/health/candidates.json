@@ -2338,7 +2338,7 @@
    }
   },
   "2026-12-22": {
-   "runs": 12,
+   "runs": 13,
    "rejected": [
     {
      "at": "2026-12-21T23:16:03.298Z",
@@ -2603,24 +2603,38 @@
     {
      "at": "2026-12-22T06:16:31.897Z",
      "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "reason": "body number written in words: \"الخامس\""
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "reason": "source is a protection page, not a story"
     }
    ],
    "counts": {
     "same event within Nh: yN": 2,
     "same Arabic story within Nh as art-N-klannd": 3,
-    "same product version within Nh: opusN.N, sonnetN.N": 8,
+    "same product version within Nh: opusN.N, sonnetN.N": 9,
     "same Arabic story within Nh as art-N-fNuN": 6,
     "same source story as art-N-epNhvu": 10,
     "evergreen daily cap: N permanent pages already today": 36,
-    "structure N empty <li>; N empty <hN>": 1
+    "structure N empty <li>; N empty <hN>": 1,
+    "body number written in words: \"الخامس\"": 1,
+    "source is a protection page, not a story": 1
    },
    "ai_failures": {
-    "gemini:gemini-3.5-flash-lite :: 503": 4,
+    "gemini:gemini-3.5-flash-lite :: 503": 5,
     "gemini:gemini-3.6-flash :: 503": 1
    },
    "question_only": [],
    "statuses": {
-    "published": 11,
+    "published": 12,
     "no_article_passed": 1
    },
    "runs_list": [
@@ -2755,15 +2769,26 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "tried": 3,
+     "rejected": 3,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 2,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 11,
+    "passed": 13,
     "rejected": 1,
     "reasons": {
      "the first two sentences carry no fact (no number, company or product)": 1
     },
-    "share_passed": 91.7
+    "share_passed": 92.9
    },
    "drafts": [
     {
@@ -3041,21 +3066,81 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 5430
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 4009
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2278
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1353
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2940
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1873
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3926
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2383
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1133
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2417
+    },
+    {
+     "at": "2026-12-22T11:33:28.896Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1301
     }
    ],
    "quality_rejection": {
-    "tried": 12,
-    "rejected": 66,
-    "share": 550
+    "tried": 15,
+    "rejected": 69,
+    "share": 460
    },
    "last": {
-    "at": "2026-12-22T11:01:59.645Z",
+    "at": "2026-12-22T11:33:28.896Z",
     "status": "published",
-    "candidates": 30,
-    "tried": 1,
-    "rejected": 0
+    "candidates": 29,
+    "tried": 3,
+    "rejected": 3
    }
   }
  },
- "updated": "2026-12-22T11:01:59.645Z"
+ "updated": "2026-12-22T11:33:28.896Z"
 }

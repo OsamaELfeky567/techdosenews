@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-22T11:32:30.198Z",
+    "status": "published",
+    "title": "آيفون 15 ولا آيفون 16؟ مقارنة الأسعار والمواصفات المرصودة",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "body rejected: number written in words: \"الخامس\"",
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-22T11:01:17.731Z",
     "status": "published",
     "title": "سعر ومواصفات سامسونج جالاكسي A08 4G في مصر",
@@ -663,13 +675,6 @@
   },
   {
     "at": "2026-12-20T18:10:31.077Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-20T17:57:12.152Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

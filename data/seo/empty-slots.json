@@ -1,49 +1,5 @@
 [
   {
-    "at": "2026-12-22T19:43:27.221Z",
-    "slot_utc": "00:17Z",
-    "status": "no_article_passed",
-    "candidates": 5,
-    "tried": 2,
-    "rejected": [
-      {
-        "title": "سعر ومواصفات سامسونج جالاكسي A18 4G في مصر",
-        "source": "رصد أسعار td-arabi",
-        "reason": "same Arabic story within 72h as art-1797937319302-lxafj4"
-      },
-      {
-        "title": "Anthropic launches Opus 5.6 and Sonnet 5.6, with cryptography restrictions",
-        "source": "ZDNet AI",
-        "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
-      },
-      {
-        "title": "Anthropic upgrades Claude with new Opus 5.6 and Sonnet 5.6 models, details here",
-        "source": "9to5Mac",
-        "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
-      },
-      {
-        "title": "Google rolls out Antigravity mobile app for Android and iOS",
-        "source": "Android Authority",
-        "reason": "no editorial layer"
-      },
-      {
-        "title": "Where are you in GTA 6? Only a fraction of players have managed to finish the game, and mo",
-        "source": "Eurogamer",
-        "reason": "no editorial layer"
-      }
-    ],
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "feed aitnews: This operation was aborted",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "layer rejected: missing",
-      "layer retry gemini:gemini-3.1-flash-lite: Unexpected end of JSON input",
-      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
-    ]
-  },
-  {
     "at": "2026-12-22T16:15:19.568Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

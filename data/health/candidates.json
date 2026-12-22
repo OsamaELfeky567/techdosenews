@@ -2338,7 +2338,7 @@
    }
   },
   "2026-12-22": {
-   "runs": 17,
+   "runs": 19,
    "rejected": [
     {
      "at": "2026-12-21T23:16:03.298Z",
@@ -2711,20 +2711,100 @@
     {
      "at": "2026-12-22T18:21:55.142Z",
      "reason": "same source story as art-1797745779354-ep6hvu"
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "reason": "same Arabic story within 72h as art-1797937319302-lxafj4"
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "reason": "same source story as art-1797948154321-bcswcv"
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "reason": "same Arabic story within 72h as art-1797937319302-lxafj4"
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "reason": "same source story as art-1797948154321-bcswcv"
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "reason": "source is a protection page, not a story"
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "reason": "same source story as art-1797745779354-ep6hvu"
     }
    ],
    "counts": {
     "same event within Nh: yN": 2,
     "same Arabic story within Nh as art-N-klannd": 3,
-    "same product version within Nh: opusN.N, sonnetN.N": 11,
+    "same product version within Nh: opusN.N, sonnetN.N": 13,
     "same Arabic story within Nh as art-N-fNuN": 6,
-    "same source story as art-N-epNhvu": 13,
-    "evergreen daily cap: N permanent pages already today": 48,
+    "same source story as art-N-epNhvu": 14,
+    "evergreen daily cap: N permanent pages already today": 60,
     "structure N empty <li>; N empty <hN>": 1,
-    "same Arabic story within Nh as art-N-lxafjN": 1,
+    "same Arabic story within Nh as art-N-lxafjN": 3,
     "structure N heading": 1,
-    "same source story as art-N-bcswcv": 3,
-    "source is a protection page, not a story": 3,
+    "same source story as art-N-bcswcv": 5,
+    "source is a protection page, not a story": 4,
     "opening gate: the first two sentences carry no fact": 1
    },
    "ai_failures": {
@@ -2733,7 +2813,7 @@
    },
    "question_only": [],
    "statuses": {
-    "published": 16,
+    "published": 18,
     "no_article_passed": 1
    },
    "runs_list": [
@@ -2923,16 +3003,38 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "tried": 1,
+     "rejected": 9,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "tried": 2,
+     "rejected": 11,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 16,
+    "passed": 18,
     "rejected": 4,
     "reasons": {
      "the first two sentences carry no fact (no number, company or product)": 3,
      "still weak after the reorder (the first two sentences carry no fact (n": 1
     },
-    "share_passed": 80
+    "share_passed": 81.8
    },
    "drafts": [
     {
@@ -3384,21 +3486,69 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 1156
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4414
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1707
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1087
+    },
+    {
+     "at": "2026-12-22T19:02:10.607Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4619
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4559
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2346
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4647
+    },
+    {
+     "at": "2026-12-22T19:56:08.156Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2523
     }
    ],
    "quality_rejection": {
-    "tried": 22,
-    "rejected": 93,
-    "share": 422.7
+    "tried": 25,
+    "rejected": 113,
+    "share": 452
    },
    "last": {
-    "at": "2026-12-22T18:21:55.142Z",
+    "at": "2026-12-22T19:56:08.156Z",
     "status": "published",
-    "candidates": 36,
+    "candidates": 39,
     "tried": 2,
-    "rejected": 10
+    "rejected": 11
    }
   }
  },
- "updated": "2026-12-22T18:21:55.142Z"
+ "updated": "2026-12-22T19:56:08.156Z"
 }

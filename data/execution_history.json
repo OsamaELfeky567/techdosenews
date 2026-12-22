@@ -1,16 +1,16 @@
 [
  {
-  "at": "2026-12-22T19:43:27.221Z",
-  "status": "no_article_passed",
-  "title": "",
+  "at": "2026-12-22T19:55:17.906Z",
+  "status": "published",
+  "title": "تفاصيل دور نموذج كلود في تطوير نماذج الذكاء الاصطناعي الجديدة",
   "errors": [
    "feed insideevs: HTTP 404",
-   "feed aitnews: This operation was aborted",
    "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
-   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
   ],
-  "provider": ""
+  "provider": "gemini:gemini-3.5-flash-lite"
  },
  {
   "at": "2026-12-22T19:01:27.522Z",
@@ -719,17 +719,6 @@
   "title": "",
   "errors": [
    "feed techxar: fetch failed",
-   "candidate rejected: same source story as art-1797669043571-w6pubn"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-20T21:48:07.848Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed techxar: fetch failed",
-   "candidate rejected: same source story as art-1797669043571-w6pubn",
    "candidate rejected: same source story as art-1797669043571-w6pubn"
   ],
   "provider": ""

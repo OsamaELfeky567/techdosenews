@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-22T11:01:17.731Z",
+    "status": "published",
+    "title": "سعر ومواصفات سامسونج جالاكسي A08 4G في مصر",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-22T10:15:21.503Z",
     "status": "published",
     "title": "جوجل تطلق نموذج Gemini Helium للذكاء الاصطناعي بسرعة وكفاءة عالية",
@@ -661,13 +670,6 @@
   },
   {
     "at": "2026-12-20T17:57:12.152Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-20T17:47:50.458Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

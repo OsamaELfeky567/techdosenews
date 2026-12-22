@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-22T05:01:15.445Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "candidate rejected: same source story as art-1797804665206-e9sd0q",
+      "layer rejected: missing",
+      "no editorial layer for Android Authority - not publishing without one",
+      "layer rejected: missing"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-22T04:01:38.462Z",
     "status": "no_article_passed",
     "title": "",
@@ -638,13 +651,6 @@
   },
   {
     "at": "2026-12-20T15:43:24.589Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-20T15:01:14.580Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

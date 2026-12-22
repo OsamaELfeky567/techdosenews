@@ -1005,7 +1005,14 @@ async function stReadShard(env, shard, tag) {
   if (hit && Date.now() - hit.at < 4000) return { ...hit.map };
   const rel = await stRelease(env, tag);
   const ids = await stAssets(env, rel);
-  const id = ids.get(shard + ".json");
+  // 22 Dec 2026: a shard is written as "<shard>.<epoch>.json" and the previous generation is deleted only
+  // after the new one lands, because delete-then-upload lost beat.json when the upload failed. The legacy
+  // "<shard>.json" name still reads, so nothing written before this change is lost.
+  let id = ids.get(shard + ".json"), best = 0;
+  for (const [name, aid] of ids) {
+    const m = name.match(new RegExp("^" + shard.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\.(\\d+)\\.json$"));
+    if (m && +m[1] > best) { best = +m[1]; id = aid; }
+  }
   if (!id) return {};
   const r = await fetch("https://api.github.com/repos/" + GH_STATE_REPO + "/releases/assets/" + id, { headers: ghHeaders(env, { accept: "application/octet-stream" }) });
   if (!r.ok) throw new Error("asset read " + r.status);
@@ -1018,13 +1025,15 @@ async function stReadShard(env, shard, tag) {
 async function stWriteShard(env, shard, map, tag) {
   const rel = await stRelease(env, tag);
   const ids = await stAssets(env, rel);
-  const name = shard + ".json";
-  if (ids.has(name)) {
-    const d = await fetch("https://api.github.com/repos/" + GH_STATE_REPO + "/releases/assets/" + ids.get(name), { method: "DELETE", headers: ghHeaders(env) });
-    if (!d.ok && d.status !== 404) throw new Error("asset delete " + d.status);
-  }
+  const name = shard + "." + Date.now() + ".json";
   const u = await fetch("https://uploads.github.com/repos/" + GH_STATE_REPO + "/releases/" + rel + "/assets?name=" + encodeURIComponent(name), { method: "POST", headers: ghHeaders(env, { "content-type": "application/json" }), body: JSON.stringify(map) });
   if (!u.ok) throw new Error("asset upload " + u.status);
+  // the new generation is on the release now; the older ones for this shard can go
+  for (const [old, oid] of ids) {
+    if (old === name) continue;
+    if (old !== shard + ".json" && !new RegExp("^" + shard.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\.\\d+\\.json$").test(old)) continue;
+    try { await fetch("https://api.github.com/repos/" + GH_STATE_REPO + "/releases/assets/" + oid, { method: "DELETE", headers: ghHeaders(env) }); } catch (e) {}
+  }
   stBodyCache.set((tag || GH_STATE_TAG) + "/" + shard, { at: Date.now(), map: { ...map } });
   stAssetsCache = { at: 0, rel: 0, map: null };
   return true;

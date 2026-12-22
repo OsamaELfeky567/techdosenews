@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-22T06:15:23.160Z",
+    "status": "published",
+    "title": "أنثروبيك تعدل دستور كلود لضبط صلاحيات وكلاء الذكاء الاصطناعي",
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "candidate rejected: same source story as art-1797745779354-ep6hvu",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-22T05:32:32.604Z",
     "status": "published",
     "title": "أنثروبيك تطلق نموذجي كلود 5.6 وتتيح تصميم مجسمات ثلاثية الأبعاد",
@@ -644,13 +657,6 @@
   },
   {
     "at": "2026-12-20T16:09:43.762Z",
-    "status": "skipped_daily_cap",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-20T15:43:24.589Z",
     "status": "skipped_daily_cap",
     "title": "",
     "errors": [],

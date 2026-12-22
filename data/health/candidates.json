@@ -3723,7 +3723,115 @@
     "tried": 2,
     "rejected": 12
    }
+  },
+  "2026-12-23": {
+   "runs": 1,
+   "rejected": [
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "reason": "same Arabic story within 72h as art-1797937319302-lxafj4"
+    },
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "reason": "evergreen daily cap: 6 permanent pages already today"
+    },
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "reason": "same source story as art-1797948154321-bcswcv"
+    },
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+    },
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "reason": "structure 1 empty <li>"
+    }
+   ],
+   "counts": {
+    "same Arabic story within Nh as art-N-lxafjN": 1,
+    "evergreen daily cap: N permanent pages already today": 6,
+    "same source story as art-N-bcswcv": 1,
+    "same product version within Nh: opusN.N, sonnetN.N": 1,
+    "structure N empty <li>": 1
+   },
+   "ai_failures": {},
+   "question_only": [],
+   "statuses": {
+    "no_article_passed": 1
+   },
+   "runs_list": [
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "tried": 1,
+     "rejected": 10,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
+    }
+   ],
+   "opening_gate": {
+    "passed": 1,
+    "rejected": 0,
+    "reasons": {},
+    "share_passed": 100
+   },
+   "drafts": [
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4726
+    },
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2218
+    },
+    {
+     "at": "2026-12-22T22:44:02.087Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5483
+    }
+   ],
+   "quality_rejection": {
+    "tried": 1,
+    "rejected": 10,
+    "share": 1000
+   },
+   "last": {
+    "at": "2026-12-22T22:44:02.087Z",
+    "status": "no_article_passed",
+    "candidates": 41,
+    "tried": 1,
+    "rejected": 10
+   }
   }
  },
- "updated": "2026-12-22T21:58:10.418Z"
+ "updated": "2026-12-22T22:44:02.087Z"
 }

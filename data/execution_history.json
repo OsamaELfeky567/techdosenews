@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-22T22:43:20.691Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed insideevs: HTTP 404",
+      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-22T21:57:31.329Z",
     "status": "published",
     "title": "جيميني توسع نشاط التنبؤات",
@@ -710,15 +723,6 @@
     "status": "published",
     "title": "مقارنة أسعار نماذج الذكاء الاصطناعي: إيه أرخص نموذج لشغلك اليومي؟",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-20T23:51:57.403Z",
-    "status": "published",
-    "title": "أرخص موبايل آبل في مصر — الأسعار المرصودة",
-    "errors": [
-      "layer rejected: too short (34w)"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -1,5 +1,74 @@
 [
   {
+    "at": "2026-12-22T22:43:20.691Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 41,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A18 4G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "same Arabic story within 72h as art-1797937319302-lxafj4"
+      },
+      {
+        "title": "شاومي ريدمي A7 برو ولا شاومي ريدمي 15C؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "فيفو Y05e ولا فيفو Y05 4G؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "إنفينكس سمارت 20 ولا إنفينكس هوت 60i؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "ريلمي C100i ولا ريلمي نوت 70؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أوبو A6x ولا أوبو A6 4G؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أفضل موبايل البطارية في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "شاومي تطلق سلسلة Redmi Note 18 رسميًا ببطارية تصل إلى 10080 مللي أمبير",
+        "source": "عرب هاردوير",
+        "reason": "same source story as art-1797948154321-bcswcv"
+      },
+      {
+        "title": "Anthropic&#8217;s new Claude Opus 5.6 and Sonnet 5.6 are smarter but cost the same",
+        "source": "Android Authority",
+        "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+      },
+      {
+        "title": "سامسونج تخفض إنتاج Galaxy A بـ 26 مليون هاتف.. والسبب ارتفاع أسعار الذاكرة",
+        "source": "صدى البلد - تقنية",
+        "reason": "structure 1 empty <li>"
+      }
+    ],
+    "errors": [
+      "feed insideevs: HTTP 404",
+      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+    ]
+  },
+  {
     "at": "2026-12-22T20:33:57.652Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

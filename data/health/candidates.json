@@ -2338,7 +2338,7 @@
    }
   },
   "2026-12-22": {
-   "runs": 1,
+   "runs": 2,
    "rejected": [
     {
      "at": "2026-12-21T23:16:03.298Z",
@@ -2347,16 +2347,24 @@
     {
      "at": "2026-12-21T23:16:03.298Z",
      "reason": "same Arabic story within 72h as art-1797665071444-klannd"
+    },
+    {
+     "at": "2026-12-21T23:57:57.940Z",
+     "reason": "same event within 72h: y05"
+    },
+    {
+     "at": "2026-12-21T23:57:57.940Z",
+     "reason": "same Arabic story within 72h as art-1797665071444-klannd"
     }
    ],
    "counts": {
-    "same event within Nh: yN": 1,
-    "same Arabic story within Nh as art-N-klannd": 1
+    "same event within Nh: yN": 2,
+    "same Arabic story within Nh as art-N-klannd": 2
    },
    "ai_failures": {},
    "question_only": [],
    "statuses": {
-    "published": 1
+    "published": 2
    },
    "runs_list": [
     {
@@ -2369,10 +2377,21 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-21T23:57:57.940Z",
+     "tried": 1,
+     "rejected": 2,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 1,
+    "passed": 2,
     "rejected": 0,
     "reasons": {},
     "share_passed": 100
@@ -2407,21 +2426,45 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 1421
+    },
+    {
+     "at": "2026-12-21T23:57:57.940Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5299
+    },
+    {
+     "at": "2026-12-21T23:57:57.940Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1923
+    },
+    {
+     "at": "2026-12-21T23:57:57.940Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5200
+    },
+    {
+     "at": "2026-12-21T23:57:57.940Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 5601
     }
    ],
    "quality_rejection": {
-    "tried": 1,
-    "rejected": 2,
+    "tried": 2,
+    "rejected": 4,
     "share": 200
    },
    "last": {
-    "at": "2026-12-21T23:16:03.298Z",
+    "at": "2026-12-21T23:57:57.940Z",
     "status": "published",
-    "candidates": 23,
+    "candidates": 22,
     "tried": 1,
     "rejected": 2
    }
   }
  },
- "updated": "2026-12-21T23:16:03.298Z"
+ "updated": "2026-12-21T23:57:57.940Z"
 }

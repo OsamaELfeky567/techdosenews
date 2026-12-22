@@ -1,5 +1,24 @@
 [
   {
+    "at": "2026-12-22T20:33:57.652Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "Android Authority",
+      "Eurogamer"
+    ],
+    "reasons": [
+      "feed insideevs: HTTP 404",
+      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "layer rejected: filler phrasing: تعد هذه",
+      "no editorial layer for Android Authority - not publishing without one",
+      "structure: 1 empty <h2>"
+    ]
+  },
+  {
     "at": "2026-12-22T16:15:19.568Z",
     "status": "no_article_passed",
     "words_tried": [],

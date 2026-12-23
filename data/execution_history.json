@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-22T23:57:28.446Z",
+    "status": "published",
+    "title": "شاومي ريدمي A7 برو ولا شاومي ريدمي 15C؟ مقارنة الأسعار والمواصفات المرصودة",
+    "errors": [
+      "feed insideevs: HTTP 404",
+      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-22T22:43:20.691Z",
     "status": "no_article_passed",
     "title": "",
@@ -716,13 +726,6 @@
       "structure: 2 empty <li>",
       "candidate rejected: same source story as art-1797745779354-ep6hvu"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T00:04:36.274Z",
-    "status": "published",
-    "title": "مقارنة أسعار نماذج الذكاء الاصطناعي: إيه أرخص نموذج لشغلك اليومي؟",
-    "errors": [],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

@@ -1,5 +1,13 @@
 {
- "at": "2026-12-22",
+ "at": "2026-12-23",
  "note": "models left without an Egypt price row because the offers disagreed by more than 40%",
- "models": []
+ "models": [
+  {
+   "slug": "infinix-smart-10",
+   "min": 8022,
+   "max": 17000,
+   "n": 2,
+   "pct": 112
+  }
+ ]
 }

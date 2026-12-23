@@ -1,13 +1,13 @@
 {
- "as_of": "2026-12-22",
- "generated_at": "2026-12-22T01:07:53.210Z",
+ "as_of": "2026-12-23",
+ "generated_at": "2026-12-23T01:05:46.774Z",
  "source": "extra.com (Saudi Arabia)",
  "currency": "SAR",
- "tried": 40,
- "failed": 2,
- "added": 38,
- "count": 1421,
- "cursor": 1760,
+ "tried": 25,
+ "failed": 19,
+ "added": 6,
+ "count": 1423,
+ "cursor": 1785,
  "urls_total": 1785,
  "items": [
   {
@@ -17059,6 +17059,30 @@
    "ram": 12,
    "storage": 256,
    "price": 1399,
+   "currency": "SAR",
+   "in_stock": true
+  },
+  {
+   "url": "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/y05-dual-sim-black-4gb-ram-128gb-4g-middle-east-version/p/MP00057996",
+   "sku": "MP00057996",
+   "name": "Y05 dual sim black 4gb ram 128gb 4g-middle east version",
+   "brand": "vivo",
+   "model": "Y05 dual sim black ram 4g-middle east version",
+   "ram": 4,
+   "storage": 128,
+   "price": 699,
+   "currency": "SAR",
+   "in_stock": true
+  },
+  {
+   "url": "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/y31s-256gb-8gb-ram-5g-black/p/MP00057995",
+   "sku": "MP00057995",
+   "name": "Y31s 256gb 8gb ram 5g black",
+   "brand": "vivo",
+   "model": "Y31s ram 5g black",
+   "ram": 8,
+   "storage": 8,
+   "price": 1320,
    "currency": "SAR",
    "in_stock": true
   }

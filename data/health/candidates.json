@@ -3725,7 +3725,7 @@
    }
   },
   "2026-12-23": {
-   "runs": 7,
+   "runs": 8,
    "rejected": [
     {
      "at": "2026-12-22T22:44:02.087Z",
@@ -3826,6 +3826,10 @@
     {
      "at": "2026-12-23T02:58:00.906Z",
      "reason": "structure 1 empty <li>"
+    },
+    {
+     "at": "2026-12-23T05:33:03.955Z",
+     "reason": "body number written in words: \"الاول\""
     }
    ],
    "counts": {
@@ -3835,12 +3839,13 @@
     "same product version within Nh: opusN.N, sonnetN.N": 3,
     "structure N empty <li>": 2,
     "same Arabic story within Nh as art-N-tNioNu": 3,
-    "source is a protection page, not a story": 1
+    "source is a protection page, not a story": 1,
+    "body number written in words: \"الاول\"": 1
    },
    "ai_failures": {},
    "question_only": [],
    "statuses": {
-    "no_article_passed": 3,
+    "no_article_passed": 4,
     "published": 4
    },
    "runs_list": [
@@ -3920,10 +3925,21 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-23T05:33:03.955Z",
+     "tried": 1,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 6,
+    "passed": 7,
     "rejected": 0,
     "reasons": {},
     "share_passed": 100
@@ -4066,21 +4082,45 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 5239
+    },
+    {
+     "at": "2026-12-23T05:33:03.955Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5747
+    },
+    {
+     "at": "2026-12-23T05:33:03.955Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1292
+    },
+    {
+     "at": "2026-12-23T05:33:03.955Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5112
+    },
+    {
+     "at": "2026-12-23T05:33:03.955Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1369
     }
    ],
    "quality_rejection": {
-    "tried": 7,
-    "rejected": 25,
-    "share": 357.1
+    "tried": 8,
+    "rejected": 26,
+    "share": 325
    },
    "last": {
-    "at": "2026-12-23T02:58:00.906Z",
+    "at": "2026-12-23T05:33:03.955Z",
     "status": "no_article_passed",
-    "candidates": 28,
+    "candidates": 29,
     "tried": 1,
     "rejected": 1
    }
   }
  },
- "updated": "2026-12-23T02:58:00.906Z"
+ "updated": "2026-12-23T05:33:03.955Z"
 }

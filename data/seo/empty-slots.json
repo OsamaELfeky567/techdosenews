@@ -1,5 +1,23 @@
 [
   {
+    "at": "2026-12-23T05:32:37.003Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 29,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "Bitcoin rallies after Anthropic research appears to temper quantum jitters",
+        "source": "Google Trends",
+        "reason": "body number written in words: \"الاول\""
+      }
+    ],
+    "errors": [
+      "feed insideevs: HTTP 404",
+      "body rejected: number written in words: \"الاول\""
+    ]
+  },
+  {
     "at": "2026-12-23T02:57:35.454Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

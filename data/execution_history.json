@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-23T00:29:18.929Z",
+    "status": "published",
+    "title": "سامسونج تعرض ثلاجة جديدة بسعة 702 لتر وفرنا ذكيا في معرض CES",
+    "errors": [
+      "feed insideevs: HTTP 404"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-22T23:57:28.446Z",
     "status": "published",
     "title": "شاومي ريدمي A7 برو ولا شاومي ريدمي 15C؟ مقارنة الأسعار والمواصفات المرصودة",
@@ -712,17 +721,6 @@
     "status": "published",
     "title": "أرخص موبايل فيفو في مصر — الأسعار المرصودة",
     "errors": [
-      "structure: 2 empty <li>",
-      "candidate rejected: same source story as art-1797745779354-ep6hvu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T00:18:48.113Z",
-    "status": "published",
-    "title": "تفاصيل جديدة حول منافسة موتورولا Razr Flex لأجهزة سامسونج وآبل القابلة للطي",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 751",
       "structure: 2 empty <li>",
       "candidate rejected: same source story as art-1797745779354-ep6hvu"
     ],

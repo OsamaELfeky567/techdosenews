@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-23T12:57:22.366Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed insideevs: HTTP 404",
+      "layer rejected: missing",
+      "no editorial layer for Ars Technica - not publishing without one",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "layer rejected: missing"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-23T09:29:24.580Z",
     "status": "published",
     "title": "استثمارات سامسونج وTSMC في تكساس تدعم صناعة أشباه الموصلات",
@@ -701,19 +714,6 @@
   },
   {
     "at": "2026-12-21T04:53:16.418Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T04:24:35.579Z",
     "status": "no_article_passed",
     "title": "",
     "errors": [

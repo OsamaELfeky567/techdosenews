@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-23T02:15:19.643Z",
+    "status": "published",
+    "title": "إنفينكس سمارت 20 ولا إنفينكس هوت 60i؟ مقارنة الأسعار والمواصفات المرصودة",
+    "errors": [
+      "feed insideevs: HTTP 404",
+      "feed aitnews: This operation was aborted",
+      "candidate rejected: same Arabic story within 72h as art-1797969367802-t4io7u",
+      "candidate rejected: same source story as art-1797948154321-bcswcv",
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-23T01:43:21.191Z",
     "status": "no_article_passed",
     "title": "",
@@ -719,18 +732,5 @@
       "candidate rejected: entity daily cap: موبايل already has 3 today"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-21T02:28:37.612Z",
-    "status": "published",
-    "title": "لعبة Pearl Abyss الجديدة تظهر مجددا وتحدد موعد إصدارها في عام 2028",
-    "errors": [
-      "candidate rejected: same source story as art-1797669043571-w6pubn",
-      "candidate rejected: same source story as art-1797745779354-ep6hvu",
-      "candidate rejected: entity daily cap: موبايل already has 3 today",
-      "candidate rejected: entity daily cap: موبايل already has 3 today",
-      "candidate rejected: entity daily cap: موبايل already has 3 today"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

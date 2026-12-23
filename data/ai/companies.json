@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22",
+ "as_of": "2026-12-23",
  "source": {
   "quotes": "Yahoo Finance quote API (price × shares outstanding)",
   "fx": "Yahoo Finance FX pairs",
@@ -12,10 +12,10 @@
    "name_en": "Apple Inc.",
    "role": "أجهزة ومساعد ذكي",
    "currency": "USD",
-   "price": 342.01,
-   "prev": 337.76,
-   "market_cap_usd": 4970151673856,
-   "date": "2026-12-22",
+   "price": 341.54,
+   "prev": 342.01,
+   "market_cap_usd": 4963321774080,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -24,10 +24,10 @@
    "name_en": "Alphabet Inc.",
    "role": "جيميناي وشرائح TPU",
    "currency": "USD",
-   "price": 290.16,
-   "prev": 282.49,
-   "market_cap_usd": 3567226978304,
-   "date": "2026-12-22",
+   "price": 289.92,
+   "prev": 290.16,
+   "market_cap_usd": 3564276547584,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -36,10 +36,10 @@
    "name_en": "Microsoft Corporation",
    "role": "Azure وشريك أوبن إيه آي",
    "currency": "USD",
-   "price": 458.76,
-   "prev": 452.15,
-   "market_cap_usd": 3406840987648,
-   "date": "2026-12-22",
+   "price": 458.91,
+   "prev": 458.76,
+   "market_cap_usd": 3407954837504,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -48,10 +48,10 @@
    "name_en": "NVIDIA Corporation",
    "role": "المعالجات اللي بتدرّب النماذج",
    "currency": "USD",
-   "price": 141.44,
-   "prev": 141.22,
-   "market_cap_usd": 3394560065536,
-   "date": "2026-12-22",
+   "price": 134.93,
+   "prev": 141.44,
+   "market_cap_usd": 3238319882240,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -60,10 +60,10 @@
    "name_en": "Amazon.com, Inc.",
    "role": "AWS ومستثمر في أنثروبيك",
    "currency": "USD",
-   "price": 269.62,
-   "prev": 264.38,
-   "market_cap_usd": 2915438166016,
-   "date": "2026-12-22",
+   "price": 272.83,
+   "prev": 269.62,
+   "market_cap_usd": 2950148390912,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -72,46 +72,10 @@
    "name_en": "Space Exploration Technologies Corp.",
    "role": "ستارلينك وبنية تحتية للحوسبة",
    "currency": "USD",
-   "price": 151.77,
-   "prev": 154,
-   "market_cap_usd": 2061198163968,
-   "date": "2026-12-22",
-   "fx": null
-  },
-  {
-   "symbol": "ANT",
-   "name": "أنثروبيك",
-   "name_en": "Anthropic, PBC",
-   "role": "كلود والنماذج التجارية",
-   "currency": "USD",
-   "price": 148.5,
-   "prev": 155.07,
-   "market_cap_usd": 1984946503680,
-   "date": "2026-12-22",
-   "fx": null
-  },
-  {
-   "symbol": "AVGO",
-   "name": "برودكوم",
-   "name_en": "Broadcom Inc.",
-   "role": "شرائح مراكز البيانات",
-   "currency": "USD",
-   "price": 399.79,
-   "prev": 390.33,
-   "market_cap_usd": 1912585977856,
-   "date": "2026-12-22",
-   "fx": null
-  },
-  {
-   "symbol": "TSM",
-   "name": "TSMC",
-   "name_en": "Taiwan Semiconductor Manufacturing Company Limited",
-   "role": "تصنيع شرائح الذكاء الاصطناعي",
-   "currency": "USD",
-   "price": 358.04,
-   "prev": 355.06,
-   "market_cap_usd": 1856964788224,
-   "date": "2026-12-22",
+   "price": 150.35,
+   "prev": 151.77,
+   "market_cap_usd": 2041913147392,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -120,10 +84,46 @@
    "name_en": "Meta Platforms, Inc.",
    "role": "نماذج مفتوحة ومراكز بيانات",
    "currency": "USD",
-   "price": 722.49,
-   "prev": 712.46,
-   "market_cap_usd": 1846858612736,
-   "date": "2026-12-22",
+   "price": 732.04,
+   "prev": 722.49,
+   "market_cap_usd": 1871270772736,
+   "date": "2026-12-23",
+   "fx": null
+  },
+  {
+   "symbol": "AVGO",
+   "name": "برودكوم",
+   "name_en": "Broadcom Inc.",
+   "role": "شرائح مراكز البيانات",
+   "currency": "USD",
+   "price": 388.94,
+   "prev": 399.79,
+   "market_cap_usd": 1860679761920,
+   "date": "2026-12-23",
+   "fx": null
+  },
+  {
+   "symbol": "ANT",
+   "name": "أنثروبيك",
+   "name_en": "Anthropic, PBC",
+   "role": "كلود والنماذج التجارية",
+   "currency": "USD",
+   "price": 137.85,
+   "prev": 148.5,
+   "market_cap_usd": 1842591825920,
+   "date": "2026-12-23",
+   "fx": null
+  },
+  {
+   "symbol": "TSM",
+   "name": "TSMC",
+   "name_en": "Taiwan Semiconductor Manufacturing Company Limited",
+   "role": "تصنيع شرائح الذكاء الاصطناعي",
+   "currency": "USD",
+   "price": 347.09,
+   "prev": 358.04,
+   "market_cap_usd": 1800172863488,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -132,10 +132,10 @@
    "name_en": "Tesla, Inc.",
    "role": "قيادة ذاتية وروبوت",
    "currency": "USD",
-   "price": 391.54,
-   "prev": 393.33,
-   "market_cap_usd": 1547662917632,
-   "date": "2026-12-22",
+   "price": 392.16,
+   "prev": 391.54,
+   "market_cap_usd": 1550113570816,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -144,22 +144,10 @@
    "name_en": "Micron Technology, Inc.",
    "role": "ذاكرة HBM",
    "currency": "USD",
-   "price": 800,
-   "prev": 806.37,
-   "market_cap_usd": 904524070912,
-   "date": "2026-12-22",
-   "fx": null
-  },
-  {
-   "symbol": "AMD",
-   "name": "إيه إم دي",
-   "name_en": "Advanced Micro Devices, Inc.",
-   "role": "معالجات منافسة",
-   "currency": "USD",
-   "price": 504.94,
-   "prev": 512.84,
-   "market_cap_usd": 835708846080,
-   "date": "2026-12-22",
+   "price": 773.915,
+   "prev": 800,
+   "market_cap_usd": 875030904832,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -168,14 +156,26 @@
    "name_en": "Samsung Electronics Co., Ltd.",
    "role": "ذاكرة وشرائح",
    "currency": "KRW",
-   "price": 178900,
-   "prev": 185600,
-   "market_cap_usd": 815488688561,
-   "date": "2026-12-22",
+   "price": 182900,
+   "prev": 178900,
+   "market_cap_usd": 833722032692,
+   "date": "2026-12-23",
    "fx": {
     "code": "KRW",
     "rate": 0.0007
    }
+  },
+  {
+   "symbol": "AMD",
+   "name": "إيه إم دي",
+   "name_en": "Advanced Micro Devices, Inc.",
+   "role": "معالجات منافسة",
+   "currency": "USD",
+   "price": 475.64,
+   "prev": 504.94,
+   "market_cap_usd": 787215417344,
+   "date": "2026-12-23",
+   "fx": null
   },
   {
    "symbol": "VOLV-B.ST",
@@ -183,10 +183,10 @@
    "name_en": "AB Volvo (publ)",
    "role": "سيارات",
    "currency": "SEK",
-   "price": 346.4,
+   "price": 348,
    "prev": 340.9,
-   "market_cap_usd": 704387743744,
-   "date": "2026-12-22",
+   "market_cap_usd": 707641278464,
+   "date": "2026-12-23",
    "fx": {
     "code": "SEK",
     "rate": 1
@@ -198,10 +198,10 @@
    "name_en": "Cisco Systems, Inc.",
    "role": "شبكات",
    "currency": "USD",
-   "price": 131.5,
-   "prev": 130.97,
-   "market_cap_usd": 518431932416,
-   "date": "2026-12-22",
+   "price": 130.62,
+   "prev": 131.5,
+   "market_cap_usd": 514962554880,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -210,10 +210,10 @@
    "name_en": "Palantir Technologies Inc.",
    "role": "برمجيات ذكاء اصطناعي للمؤسسات",
    "currency": "USD",
-   "price": 207.04,
-   "prev": 204.26,
-   "market_cap_usd": 498862358528,
-   "date": "2026-12-22",
+   "price": 205.75,
+   "prev": 207.04,
+   "market_cap_usd": 495754117120,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -222,13 +222,13 @@
    "name_en": "Tencent Holdings Limited",
    "role": "نماذج ونشر",
    "currency": "HKD",
-   "price": 344.6,
-   "prev": 349.4,
-   "market_cap_usd": 396251539518,
-   "date": "2026-12-22",
+   "price": 351.4,
+   "prev": 344.6,
+   "market_cap_usd": 403754358879,
+   "date": "2026-12-23",
    "fx": {
     "code": "HKD",
-    "rate": 0.1277
+    "rate": 0.1276
    }
   },
   {
@@ -237,10 +237,10 @@
    "name_en": "Oracle Corporation",
    "role": "سحابة لتدريب النماذج",
    "currency": "USD",
-   "price": 120.98,
-   "prev": 120.46,
-   "market_cap_usd": 379810316288,
-   "date": "2026-12-22",
+   "price": 118.06,
+   "prev": 120.98,
+   "market_cap_usd": 370643107840,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -249,10 +249,10 @@
    "name_en": "Intel Corporation",
    "role": "معالجات وسحب",
    "currency": "USD",
-   "price": 59.2,
-   "prev": 58.8,
-   "market_cap_usd": 314648002560,
-   "date": "2026-12-22",
+   "price": 56.87,
+   "prev": 59.2,
+   "market_cap_usd": 302264025088,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -261,10 +261,10 @@
    "name_en": "International Business Machines Corporation",
    "role": "ذكاء اصطناعي للمؤسسات",
    "currency": "USD",
-   "price": 281.44,
-   "prev": 276.58,
-   "market_cap_usd": 265994813440,
-   "date": "2026-12-22",
+   "price": 280.76,
+   "prev": 281.44,
+   "market_cap_usd": 265352134656,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -273,10 +273,10 @@
    "name_en": "CrowdStrike Holdings, Inc.",
    "role": "أمن سيبراني بالذكاء الاصطناعي",
    "currency": "USD",
-   "price": 256.12,
-   "prev": 255.14,
-   "market_cap_usd": 263956381696,
-   "date": "2026-12-22",
+   "price": 253.46,
+   "prev": 256.12,
+   "market_cap_usd": 261215010816,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -285,10 +285,10 @@
    "name_en": "Toyota Motor Corporation",
    "role": "سيارات",
    "currency": "USD",
-   "price": 217.56,
-   "prev": 206.25,
-   "market_cap_usd": 255260917760,
-   "date": "2026-12-22",
+   "price": 221.12,
+   "prev": 217.56,
+   "market_cap_usd": 259437821952,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -297,10 +297,10 @@
    "name_en": "SAP SE",
    "role": "برمجيات أعمال",
    "currency": "USD",
-   "price": 201.15,
-   "prev": 199.82,
-   "market_cap_usd": 232168177664,
-   "date": "2026-12-22",
+   "price": 201.36,
+   "prev": 201.15,
+   "market_cap_usd": 232410578944,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -309,10 +309,10 @@
    "name_en": "The Walt Disney Company",
    "role": "ترفيه",
    "currency": "USD",
-   "price": 130.73,
-   "prev": 129.12,
-   "market_cap_usd": 223290720256,
-   "date": "2026-12-22",
+   "price": 132.15,
+   "prev": 130.73,
+   "market_cap_usd": 225716109312,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -321,22 +321,10 @@
    "name_en": "Dell Technologies Inc.",
    "role": "حواسيب",
    "currency": "USD",
-   "price": 355.68,
-   "prev": 354.25,
-   "market_cap_usd": 221777920000,
-   "date": "2026-12-22",
-   "fx": null
-  },
-  {
-   "symbol": "ARM",
-   "name": "أرم",
-   "name_en": "Arm Holdings plc",
-   "role": "تصميم معالجات",
-   "currency": "USD",
-   "price": 197.2,
-   "prev": 195.25,
-   "market_cap_usd": 211003998208,
-   "date": "2026-12-22",
+   "price": 348.72,
+   "prev": 355.68,
+   "market_cap_usd": 217438142464,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -345,10 +333,10 @@
    "name_en": "Alibaba Group Holding Limited",
    "role": "نماذج كوين وسحابة",
    "currency": "USD",
-   "price": 84.72,
-   "prev": 83.64,
-   "market_cap_usd": 210912149504,
-   "date": "2026-12-22",
+   "price": 84.65,
+   "prev": 84.72,
+   "market_cap_usd": 210737889280,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -357,10 +345,22 @@
    "name_en": "Verizon Communications Inc.",
    "role": "اتصالات",
    "currency": "USD",
-   "price": 50.18,
-   "prev": 50.11,
-   "market_cap_usd": 207975940096,
-   "date": "2026-12-22",
+   "price": 50.41,
+   "prev": 50.18,
+   "market_cap_usd": 208929193984,
+   "date": "2026-12-23",
+   "fx": null
+  },
+  {
+   "symbol": "ARM",
+   "name": "أرم",
+   "name_en": "Arm Holdings plc",
+   "role": "تصميم معالجات",
+   "currency": "USD",
+   "price": 187.13,
+   "prev": 197.2,
+   "market_cap_usd": 200229109760,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -369,10 +369,10 @@
    "name_en": "T-Mobile US, Inc.",
    "role": "اتصالات",
    "currency": "USD",
-   "price": 168.55,
-   "prev": 164.96,
-   "market_cap_usd": 178540396544,
-   "date": "2026-12-22",
+   "price": 169.045,
+   "prev": 168.55,
+   "market_cap_usd": 179064733696,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -381,10 +381,10 @@
    "name_en": "QUALCOMM Incorporated",
    "role": "شرائح الهواتف",
    "currency": "USD",
-   "price": 165.15,
-   "prev": 168.85,
-   "market_cap_usd": 176710500352,
-   "date": "2026-12-22",
+   "price": 161.79,
+   "prev": 165.15,
+   "market_cap_usd": 173115293696,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -393,10 +393,10 @@
    "name_en": "BlackRock, Inc.",
    "role": "إدارة أصول",
    "currency": "USD",
-   "price": 1117.8,
-   "prev": 1106.31,
-   "market_cap_usd": 172614516736,
-   "date": "2026-12-22",
+   "price": 1118.57,
+   "prev": 1117.8,
+   "market_cap_usd": 172733399040,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -405,10 +405,10 @@
    "name_en": "AT&T Inc.",
    "role": "اتصالات",
    "currency": "USD",
-   "price": 23.57,
-   "prev": 23.62,
-   "market_cap_usd": 158778687488,
-   "date": "2026-12-22",
+   "price": 23.95,
+   "prev": 23.57,
+   "market_cap_usd": 161338540032,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -417,10 +417,10 @@
    "name_en": "Sony Group Corporation",
    "role": "أجهزة وألعاب",
    "currency": "USD",
-   "price": 26.23,
-   "prev": 25.47,
-   "market_cap_usd": 152615370752,
-   "date": "2026-12-22",
+   "price": 26.4,
+   "prev": 26.23,
+   "market_cap_usd": 153604489216,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -429,13 +429,13 @@
    "name_en": "Deutsche Telekom AG",
    "role": "اتصالات",
    "currency": "EUR",
-   "price": 28.97,
+   "price": 28.87,
    "prev": 28.47,
-   "market_cap_usd": 148320144556,
-   "date": "2026-12-22",
+   "market_cap_usd": 147725334666,
+   "date": "2026-12-23",
    "fx": {
     "code": "EUR",
-    "rate": 1.0705
+    "rate": 1.0699
    }
   },
   {
@@ -444,10 +444,10 @@
    "name_en": "Cloudflare, Inc.",
    "role": "شبكات وأمن",
    "currency": "USD",
-   "price": 398,
-   "prev": 374.83,
-   "market_cap_usd": 142640119808,
-   "date": "2026-12-22",
+   "price": 388.59,
+   "prev": 398,
+   "market_cap_usd": 139267653632,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -456,10 +456,10 @@
    "name_en": "Accenture plc",
    "role": "استشارات",
    "currency": "USD",
-   "price": 218.71,
-   "prev": 222.15,
-   "market_cap_usd": 128992821248,
-   "date": "2026-12-22",
+   "price": 223.75,
+   "prev": 218.71,
+   "market_cap_usd": 131965362176,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -468,22 +468,10 @@
    "name_en": "Spotify Technology S.A.",
    "role": "بث صوت",
    "currency": "USD",
-   "price": 611.14,
-   "prev": 598.79,
-   "market_cap_usd": 125604831232,
-   "date": "2026-12-22",
-   "fx": null
-  },
-  {
-   "symbol": "CRM",
-   "name": "سيلزفورس",
-   "name_en": "Salesforce, Inc.",
-   "role": "وكلاء للمبيعات",
-   "currency": "USD",
-   "price": 155.35,
-   "prev": 157.66,
-   "market_cap_usd": 123658608640,
-   "date": "2026-12-22",
+   "price": 618.72,
+   "prev": 611.14,
+   "market_cap_usd": 127162703872,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -492,10 +480,22 @@
    "name_en": "Uber Technologies, Inc.",
    "role": "نقل",
    "currency": "USD",
-   "price": 60.42,
-   "prev": 59.83,
-   "market_cap_usd": 123371479040,
-   "date": "2026-12-22",
+   "price": 60.92,
+   "prev": 60.42,
+   "market_cap_usd": 124392431616,
+   "date": "2026-12-23",
+   "fx": null
+  },
+  {
+   "symbol": "CRM",
+   "name": "سيلزفورس",
+   "name_en": "Salesforce, Inc.",
+   "role": "وكلاء للمبيعات",
+   "currency": "USD",
+   "price": 154.69,
+   "prev": 155.35,
+   "market_cap_usd": 123133239296,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -504,10 +504,10 @@
    "name_en": "Airbnb, Inc.",
    "role": "إقامة",
    "currency": "USD",
-   "price": 185.18,
-   "prev": 184.37,
-   "market_cap_usd": 110504714240,
-   "date": "2026-12-22",
+   "price": 184.61,
+   "prev": 185.18,
+   "market_cap_usd": 110164582400,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -516,10 +516,10 @@
    "name_en": "Snowflake Inc.",
    "role": "منصات بيانات",
    "currency": "USD",
-   "price": 296.92,
-   "prev": 294.88,
-   "market_cap_usd": 105762906112,
-   "date": "2026-12-22",
+   "price": 294.59,
+   "prev": 296.92,
+   "market_cap_usd": 104932958208,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -528,10 +528,10 @@
    "name_en": "Hon Hai Precision Industry Co., Ltd.",
    "role": "تصنيع تعاقدي",
    "currency": "TWD",
-   "price": 225.5,
-   "prev": 228,
-   "market_cap_usd": 95847143545,
-   "date": "2026-12-22",
+   "price": 224,
+   "prev": 225.5,
+   "market_cap_usd": 95209576097,
+   "date": "2026-12-23",
    "fx": {
     "code": "TWD",
     "rate": 0.0302
@@ -543,10 +543,10 @@
    "name_en": "ServiceNow, Inc.",
    "role": "أتمتة العمليات",
    "currency": "USD",
-   "price": 78.59,
-   "prev": 79.49,
-   "market_cap_usd": 81569890304,
-   "date": "2026-12-22",
+   "price": 78.9,
+   "prev": 78.59,
+   "market_cap_usd": 81891655680,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -555,13 +555,13 @@
    "name_en": "Xiaomi Corporation",
    "role": "أجهزة ونماذج على الجهاز",
    "currency": "HKD",
-   "price": 24.46,
-   "prev": 24.7,
-   "market_cap_usd": 80302634389,
-   "date": "2026-12-22",
+   "price": 24.9,
+   "prev": 24.46,
+   "market_cap_usd": 81683149881,
+   "date": "2026-12-23",
    "fx": {
     "code": "HKD",
-    "rate": 0.1277
+    "rate": 0.1276
    }
   },
   {
@@ -570,22 +570,10 @@
    "name_en": "DoorDash, Inc.",
    "role": "توصيل طعام",
    "currency": "USD",
-   "price": 175.56,
-   "prev": 171.67,
-   "market_cap_usd": 76540084224,
-   "date": "2026-12-22",
-   "fx": null
-  },
-  {
-   "symbol": "DDOG",
-   "name": "داتادوج",
-   "name_en": "Datadog, Inc.",
-   "role": "مراقبة",
-   "currency": "USD",
-   "price": 204.14,
-   "prev": 203.12,
-   "market_cap_usd": 73703227392,
-   "date": "2026-12-22",
+   "price": 174.89,
+   "prev": 175.56,
+   "market_cap_usd": 76247982080,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -594,10 +582,10 @@
    "name_en": "Intuit Inc.",
    "role": "برمجيات محاسبة",
    "currency": "USD",
-   "price": 276.47,
-   "prev": 277.76,
-   "market_cap_usd": 72841371648,
-   "date": "2026-12-22",
+   "price": 278.02,
+   "prev": 276.47,
+   "market_cap_usd": 73249751040,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -606,10 +594,10 @@
    "name_en": "Target Corporation",
    "role": "تجزئة",
    "currency": "USD",
-   "price": 159.19,
-   "prev": 166.83,
-   "market_cap_usd": 72072019968,
-   "date": "2026-12-22",
+   "price": 160.64,
+   "prev": 159.19,
+   "market_cap_usd": 72728494080,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -618,22 +606,22 @@
    "name_en": "Ferrari N.V.",
    "role": "سيارات",
    "currency": "USD",
-   "price": 404.47,
-   "prev": 395.89,
-   "market_cap_usd": 70778200064,
-   "date": "2026-12-22",
+   "price": 409.68,
+   "prev": 404.47,
+   "market_cap_usd": 71689895936,
+   "date": "2026-12-23",
    "fx": null
   },
   {
-   "symbol": "NTDOY",
-   "name": "نينتندو",
-   "name_en": "Nintendo Co., Ltd.",
-   "role": "ألعاب",
+   "symbol": "DDOG",
+   "name": "داتادوج",
+   "name_en": "Datadog, Inc.",
+   "role": "مراقبة",
    "currency": "USD",
-   "price": 14.24,
-   "prev": 13.82,
-   "market_cap_usd": 65670258688,
-   "date": "2026-12-22",
+   "price": 196.45,
+   "prev": 204.14,
+   "market_cap_usd": 70926811136,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -642,14 +630,26 @@
    "name_en": "BYD Company Limited",
    "role": "سيارات كهربائية",
    "currency": "HKD",
-   "price": 56.15,
-   "prev": 56.3,
-   "market_cap_usd": 65373541469,
-   "date": "2026-12-22",
+   "price": 57,
+   "prev": 56.15,
+   "market_cap_usd": 66311201450,
+   "date": "2026-12-23",
    "fx": {
     "code": "HKD",
-    "rate": 0.1277
+    "rate": 0.1276
    }
+  },
+  {
+   "symbol": "NTDOY",
+   "name": "نينتندو",
+   "name_en": "Nintendo Co., Ltd.",
+   "role": "ألعاب",
+   "currency": "USD",
+   "price": 14.22,
+   "prev": 13.82,
+   "market_cap_usd": 65578029056,
+   "date": "2026-12-23",
+   "fx": null
   },
   {
    "symbol": "005380.KS",
@@ -657,10 +657,10 @@
    "name_en": "Hyundai Motor Company",
    "role": "سيارات",
    "currency": "KRW",
-   "price": 316000,
-   "prev": 314000,
-   "market_cap_usd": 58120880731,
-   "date": "2026-12-22",
+   "price": 317000,
+   "prev": 316000,
+   "market_cap_usd": 58304810189,
+   "date": "2026-12-23",
    "fx": {
     "code": "KRW",
     "rate": 0.0007
@@ -672,10 +672,10 @@
    "name_en": "Garmin Ltd.",
    "role": "أجهزة قابلة للارتداء",
    "currency": "USD",
-   "price": 278.13,
-   "prev": 274.54,
-   "market_cap_usd": 53594345472,
-   "date": "2026-12-22",
+   "price": 277.87,
+   "prev": 278.13,
+   "market_cap_usd": 53544239104,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -684,10 +684,10 @@
    "name_en": "Block, Inc.",
    "role": "مدفوعات",
    "currency": "USD",
-   "price": 73.52,
-   "prev": 73.85,
-   "market_cap_usd": 44444454912,
-   "date": "2026-12-22",
+   "price": 74.27,
+   "prev": 73.52,
+   "market_cap_usd": 44897845248,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -696,13 +696,13 @@
    "name_en": "Mercedes-Benz Group AG",
    "role": "سيارات",
    "currency": "EUR",
-   "price": 39.055,
+   "price": 39.015,
    "prev": 38.04,
-   "market_cap_usd": 39685864298,
-   "date": "2026-12-22",
+   "market_cap_usd": 39622996920,
+   "date": "2026-12-23",
    "fx": {
     "code": "EUR",
-    "rate": 1.0705
+    "rate": 1.0699
    }
   },
   {
@@ -711,13 +711,13 @@
    "name_en": "Bayerische Motoren Werke Aktiengesellschaft",
    "role": "سيارات",
    "currency": "EUR",
-   "price": 61.26,
+   "price": 61.3,
    "prev": 60,
-   "market_cap_usd": 38765856662,
-   "date": "2026-12-22",
+   "market_cap_usd": 37460690469,
+   "date": "2026-12-23",
    "fx": {
     "code": "EUR",
-    "rate": 1.0705
+    "rate": 1.0699
    }
   },
   {
@@ -726,13 +726,13 @@
    "name_en": "Volkswagen AG",
    "role": "سيارات",
    "currency": "EUR",
-   "price": 68.7,
+   "price": 68.32,
    "prev": 67.3,
-   "market_cap_usd": 36866932029,
-   "date": "2026-12-22",
+   "market_cap_usd": 36642462721,
+   "date": "2026-12-23",
    "fx": {
     "code": "EUR",
-    "rate": 1.0705
+    "rate": 1.0699
    }
   },
   {
@@ -741,26 +741,11 @@
    "name_en": "Atlassian Corporation",
    "role": "أدوات فرق",
    "currency": "USD",
-   "price": 129.55,
-   "prev": 127.69,
-   "market_cap_usd": 32627554304,
-   "date": "2026-12-22",
+   "price": 127.43,
+   "prev": 129.55,
+   "market_cap_usd": 32093624320,
+   "date": "2026-12-23",
    "fx": null
-  },
-  {
-   "symbol": "0992.HK",
-   "name": "لينوفو",
-   "name_en": "Lenovo Group Limited",
-   "role": "حواسيب",
-   "currency": "HKD",
-   "price": 18.11,
-   "prev": 19.05,
-   "market_cap_usd": 29662113959,
-   "date": "2026-12-22",
-   "fx": {
-    "code": "HKD",
-    "rate": 0.1277
-   }
   },
   {
    "symbol": "000270.KS",
@@ -768,26 +753,29 @@
    "name_en": "Kia Corporation",
    "role": "سيارات",
    "currency": "KRW",
-   "price": 107000,
-   "prev": 103200,
-   "market_cap_usd": 29241639331,
-   "date": "2026-12-22",
+   "price": 109000,
+   "prev": 107000,
+   "market_cap_usd": 29788213346,
+   "date": "2026-12-23",
    "fx": {
     "code": "KRW",
     "rate": 0.0007
    }
   },
   {
-   "symbol": "NBIS",
-   "name": "نيبيوس",
-   "name_en": "Nebius Group N.V.",
-   "role": "حوسبة سحابية",
-   "currency": "USD",
-   "price": 99.37,
-   "prev": 106.17,
-   "market_cap_usd": 29105713152,
-   "date": "2026-12-22",
-   "fx": null
+   "symbol": "0992.HK",
+   "name": "لينوفو",
+   "name_en": "Lenovo Group Limited",
+   "role": "حواسيب",
+   "currency": "HKD",
+   "price": 18.2,
+   "prev": 18.11,
+   "market_cap_usd": 29786181193,
+   "date": "2026-12-23",
+   "fx": {
+    "code": "HKD",
+    "rate": 0.1276
+   }
   },
   {
    "symbol": "EXPE",
@@ -795,10 +783,10 @@
    "name_en": "Expedia Group, Inc.",
    "role": "حجوزات",
    "currency": "USD",
-   "price": 236.78,
-   "prev": 234.95,
-   "market_cap_usd": 28076023808,
-   "date": "2026-12-22",
+   "price": 239.17,
+   "prev": 236.78,
+   "market_cap_usd": 28359415808,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -807,10 +795,22 @@
    "name_en": "HP Inc.",
    "role": "حواسيب",
    "currency": "USD",
-   "price": 31.09,
-   "prev": 29.85,
-   "market_cap_usd": 27539943424,
-   "date": "2026-12-22",
+   "price": 31.78,
+   "prev": 31.09,
+   "market_cap_usd": 28151156736,
+   "date": "2026-12-23",
+   "fx": null
+  },
+  {
+   "symbol": "NBIS",
+   "name": "نيبيوس",
+   "name_en": "Nebius Group N.V.",
+   "role": "حوسبة سحابية",
+   "currency": "USD",
+   "price": 93.03,
+   "prev": 99.3775,
+   "market_cap_usd": 27248709632,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -819,10 +819,10 @@
    "name_en": "Coinbase Global, Inc.",
    "role": "عملات رقمية",
    "currency": "USD",
-   "price": 96.83,
-   "prev": 93.67,
-   "market_cap_usd": 25637042176,
-   "date": "2026-12-22",
+   "price": 97.08,
+   "prev": 96.83,
+   "market_cap_usd": 25703233536,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -831,10 +831,10 @@
    "name_en": "Reddit, Inc.",
    "role": "شبكات",
    "currency": "USD",
-   "price": 113.44,
-   "prev": 107.84,
-   "market_cap_usd": 21904553984,
-   "date": "2026-12-22",
+   "price": 114.23,
+   "prev": 113.44,
+   "market_cap_usd": 22057097216,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -843,10 +843,10 @@
    "name_en": "LG Electronics Inc.",
    "role": "إلكترونيات",
    "currency": "KRW",
-   "price": 167600,
-   "prev": 168600,
-   "market_cap_usd": 21039640950,
-   "date": "2026-12-22",
+   "price": 167900,
+   "prev": 167600,
+   "market_cap_usd": 21077301186,
+   "date": "2026-12-23",
    "fx": {
     "code": "KRW",
     "rate": 0.0007
@@ -858,10 +858,10 @@
    "name_en": "Rivian Automotive, Inc.",
    "role": "سيارات كهربائية",
    "currency": "USD",
-   "price": 13.86,
-   "prev": 12.57,
-   "market_cap_usd": 20511299584,
-   "date": "2026-12-22",
+   "price": 13.14,
+   "prev": 13.86,
+   "market_cap_usd": 19445778432,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -870,10 +870,10 @@
    "name_en": "Logitech International S.A.",
    "role": "ملحقات",
    "currency": "USD",
-   "price": 97.21,
-   "prev": 97.23,
-   "market_cap_usd": 13786180608,
-   "date": "2026-12-22",
+   "price": 98.58,
+   "prev": 97.21,
+   "market_cap_usd": 13980472320,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -882,10 +882,10 @@
    "name_en": "Maplebear Inc.",
    "role": "توصيل",
    "currency": "USD",
-   "price": 56.27,
-   "prev": 56.33,
-   "market_cap_usd": 13315175424,
-   "date": "2026-12-22",
+   "price": 56.33,
+   "prev": 56.27,
+   "market_cap_usd": 13329374208,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -894,10 +894,10 @@
    "name_en": "Capcom Co., Ltd.",
    "role": "ألعاب",
    "currency": "JPY",
-   "price": 4690,
-   "prev": 4659,
-   "market_cap_usd": 12164537280,
-   "date": "2026-12-22",
+   "price": 4651,
+   "prev": 4690,
+   "market_cap_usd": 12063382307,
+   "date": "2026-12-23",
    "fx": {
     "code": "JPY",
     "rate": 0.0062
@@ -909,10 +909,10 @@
    "name_en": "Grab Holdings Limited",
    "role": "نقل وتوصيل",
    "currency": "USD",
-   "price": 2.69,
-   "prev": 2.72,
-   "market_cap_usd": 10859530240,
-   "date": "2026-12-22",
+   "price": 2.71,
+   "prev": 2.69,
+   "market_cap_usd": 10940269568,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -921,10 +921,10 @@
    "name_en": "Stellantis N.V.",
    "role": "سيارات",
    "currency": "USD",
-   "price": 3.09,
-   "prev": 2.87,
-   "market_cap_usd": 8975203328,
-   "date": "2026-12-22",
+   "price": 3.05,
+   "prev": 3.09,
+   "market_cap_usd": 8859019264,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -933,10 +933,10 @@
    "name_en": "Lucid Group, Inc.",
    "role": "سيارات كهربائية",
    "currency": "USD",
-   "price": 3.12,
+   "price": 3.06,
    "prev": 3.12,
-   "market_cap_usd": 1236308736,
-   "date": "2026-12-22",
+   "market_cap_usd": 1212533632,
+   "date": "2026-12-23",
    "fx": null
   },
   {
@@ -945,13 +945,13 @@
    "name_en": "Ubisoft Entertainment SA",
    "role": "ألعاب",
    "currency": "EUR",
-   "price": 4.051,
+   "price": 4.199,
    "prev": 4.107,
-   "market_cap_usd": 603099146,
-   "date": "2026-12-22",
+   "market_cap_usd": 624782502,
+   "date": "2026-12-23",
    "fx": {
     "code": "EUR",
-    "rate": 1.0705
+    "rate": 1.0699
    }
   }
  ],

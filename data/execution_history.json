@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-23T01:43:21.191Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed insideevs: HTTP 404",
+      "candidate rejected: same Arabic story within 72h as art-1797969367802-t4io7u",
+      "candidate rejected: same source story as art-1797948154321-bcswcv",
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-23T01:01:19.377Z",
     "status": "published",
     "title": "فيفو Y05e ولا فيفو Y05 4G؟ مقارنة الأسعار والمواصفات المرصودة",
@@ -719,12 +732,5 @@
       "candidate rejected: entity daily cap: موبايل already has 3 today"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-21T01:55:53.653Z",
-    "status": "published",
-    "title": "أعلنت سامسونج توفير تحديث One UI 9.5 بيتا لنحو 11 جهاز جديد",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

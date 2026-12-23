@@ -1,5 +1,64 @@
 [
   {
+    "at": "2026-12-23T01:43:21.191Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 31,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "أنثروبيك تختبر \"حد سرعة\" لتطوير الذكاء الاصطناعي مدته 14 يومًا",
+        "source": "عرب هاردوير",
+        "reason": "same Arabic story within 72h as art-1797969367802-t4io7u"
+      },
+      {
+        "title": "شاومي تطلق سلسلة Redmi Note 18 رسميًا ببطارية تصل إلى 10080 مللي أمبير",
+        "source": "عرب هاردوير",
+        "reason": "same source story as art-1797948154321-bcswcv"
+      },
+      {
+        "title": "Anthropic&#8217;s new Claude Opus 5.6 and Sonnet 5.6 are smarter but cost the same",
+        "source": "Android Authority",
+        "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+      },
+      {
+        "title": "إنفينكس سمارت 20 ولا إنفينكس هوت 60i؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "ريلمي C100i ولا ريلمي نوت 70؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أوبو A6x ولا أوبو A6 4G؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "أفضل موبايل البطارية في مصر — الأسعار المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "evergreen daily cap: 6 permanent pages already today"
+      },
+      {
+        "title": "دعم أوامر ChatGPT الصوتية قادم لهواتف سامسونج جالاكسي… متى يصل؟",
+        "source": "التقنية بلا حدود",
+        "reason": "source is a protection page, not a story"
+      }
+    ],
+    "errors": [
+      "feed insideevs: HTTP 404",
+      "candidate rejected: same Arabic story within 72h as art-1797969367802-t4io7u",
+      "candidate rejected: same source story as art-1797948154321-bcswcv",
+      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+    ]
+  },
+  {
     "at": "2026-12-22T22:43:20.691Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

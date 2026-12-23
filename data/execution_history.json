@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-23T16:29:20.840Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "expand gemini:gemini-3.1-flash-lite: fetch failed",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-23T12:57:22.366Z",
     "status": "no_article_passed",
     "title": "",
@@ -711,18 +724,5 @@
       "summary rejected: summary has no figure or named entity"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T04:53:16.418Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today"
-    ],
-    "provider": ""
   }
 ]

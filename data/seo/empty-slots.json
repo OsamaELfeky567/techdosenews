@@ -1,5 +1,39 @@
 [
   {
+    "at": "2026-12-23T16:29:20.840Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "Ars Technica's top video games of 2026",
+        "source": "Ars Technica",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "GTA 6 Boobie Ike Actor Says He's Received Death Threats for the Way His Character Treats L",
+        "source": "IGN",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Oppo dropped the A7 Ultra from the edge of space for a Guinness record - GSMArena.com news",
+        "source": "Google Trends",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "expand gemini:gemini-3.1-flash-lite: fetch failed",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are u",
+      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "no editorial layer for Ars Technica - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for IGN - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-23T12:57:22.366Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

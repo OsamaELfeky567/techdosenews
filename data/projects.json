@@ -1,6 +1,6 @@
 {
  "_doc": "One block per project for the /admin panel. Any owning agent writes only its own project here; the panel renders whatever it finds and never hardcodes a source. TD's block is built live by the worker, so this file carries the other projects. Leave a value null when the source is not connected yet - the panel shows a dash, never a zero. daily: [{date, metrics:{key:value}}] with the same metric keys as the platforms, and daily_cols to name the CSV columns.",
- "updated": "2026-12-23T11:38:54.063Z",
+ "updated": "2026-12-23T02:35:57.387Z",
  "projects": [
   {
    "key": "stickman",
@@ -35,7 +35,7 @@
       }
      ],
      "note": "المشتركين والمشاهدات والفيديوهات من الـAPI. ساعات المشاهدة والشورتس والمجدول محتاجين YouTube Analytics بصلاحية صاحب القناة - مش متاحة للووركر",
-     "as_of": "2026-12-23T11:38:54Z"
+     "as_of": "2026-12-23T02:35:57Z"
     },
     {
      "key": "fb_stickman",

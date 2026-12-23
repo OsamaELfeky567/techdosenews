@@ -3725,7 +3725,7 @@
    }
   },
   "2026-12-23": {
-   "runs": 6,
+   "runs": 7,
    "rejected": [
     {
      "at": "2026-12-22T22:44:02.087Z",
@@ -3822,6 +3822,10 @@
     {
      "at": "2026-12-23T02:16:22.839Z",
      "reason": "same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+    },
+    {
+     "at": "2026-12-23T02:58:00.906Z",
+     "reason": "structure 1 empty <li>"
     }
    ],
    "counts": {
@@ -3829,14 +3833,14 @@
     "evergreen daily cap: N permanent pages already today": 10,
     "same source story as art-N-bcswcv": 3,
     "same product version within Nh: opusN.N, sonnetN.N": 3,
-    "structure N empty <li>": 1,
+    "structure N empty <li>": 2,
     "same Arabic story within Nh as art-N-tNioNu": 3,
     "source is a protection page, not a story": 1
    },
    "ai_failures": {},
    "question_only": [],
    "statuses": {
-    "no_article_passed": 2,
+    "no_article_passed": 3,
     "published": 4
    },
    "runs_list": [
@@ -3905,10 +3909,21 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-23T02:58:00.906Z",
+     "tried": 1,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 5,
+    "passed": 6,
     "rejected": 0,
     "reasons": {},
     "share_passed": 100
@@ -4039,21 +4054,33 @@
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
      "chars": 1782
+    },
+    {
+     "at": "2026-12-23T02:58:00.906Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 6910
+    },
+    {
+     "at": "2026-12-23T02:58:00.906Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5239
     }
    ],
    "quality_rejection": {
-    "tried": 6,
-    "rejected": 24,
-    "share": 400
+    "tried": 7,
+    "rejected": 25,
+    "share": 357.1
    },
    "last": {
-    "at": "2026-12-23T02:16:22.839Z",
-    "status": "published",
-    "candidates": 30,
+    "at": "2026-12-23T02:58:00.906Z",
+    "status": "no_article_passed",
+    "candidates": 28,
     "tried": 1,
-    "rejected": 3
+    "rejected": 1
    }
   }
  },
- "updated": "2026-12-23T02:16:22.839Z"
+ "updated": "2026-12-23T02:58:00.906Z"
 }

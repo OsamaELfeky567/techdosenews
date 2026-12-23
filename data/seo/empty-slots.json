@@ -1,5 +1,24 @@
 [
   {
+    "at": "2026-12-23T02:57:35.454Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 28,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’",
+        "source": "Cointelegraph",
+        "reason": "structure 1 empty <li>"
+      }
+    ],
+    "errors": [
+      "feed techxar: fetch failed",
+      "feed insideevs: HTTP 404",
+      "structure: 1 empty <li>"
+    ]
+  },
+  {
     "at": "2026-12-23T01:43:21.191Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

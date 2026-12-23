@@ -357,7 +357,16 @@
       "1000"
     ],
     "path": "/news/xiaomi-redmi-a7-pro-vs-redmi-15c-prices-specs-ej6rec/",
-    "hero_card": true
+    "hero_card": true,
+    "audio": {
+      "url": "https://github.com/OsamaELfeky567/techdosenews/releases/download/audio-2026/art-1797983883373-ej6rec.mp3",
+      "dur": 379.6,
+      "size": 2277884,
+      "voice": "Alnilam",
+      "model": "gemini-3.8-flash-tts",
+      "speed": 1.2,
+      "at": "2026-12-23T02:59:43.783Z"
+    }
   },
   {
     "id": "art-1797976690036-eosm8v",

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-23T02:57:35.454Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "Cointelegraph"
+    ],
+    "reasons": [
+      "feed techxar: fetch failed",
+      "feed insideevs: HTTP 404",
+      "structure: 1 empty <li>"
+    ]
+  },
+  {
     "at": "2026-12-23T01:43:21.191Z",
     "status": "no_article_passed",
     "words_tried": [],

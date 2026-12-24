@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-24T17:32:30.542Z",
+    "status": "published",
+    "title": "إنفينكس سمارت 20 ولا إنفينكس سمارت 10؟ مقارنة الأسعار والمواصفات المرصودة",
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1797983883373-ej6rec",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-24T15:29:20.130Z",
     "status": "published",
     "title": "أمازون تسحب ألعاب أطفال ذكاء اصطناعي بسبب الجنس والأسلحة",
@@ -705,18 +715,5 @@
       "candidate rejected: evergreen daily cap: 3 permanent pages already today"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-21T07:04:26.334Z",
-    "status": "published",
-    "title": "سعر ومواصفات آيتل Itel A100C في مصر والسعودية",
-    "errors": [
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

@@ -1,45 +1,45 @@
 {
- "at": "2026-12-24T11:42:15.011Z",
+ "at": "2026-12-24T06:22:32.012Z",
  "alerts": [
   {
    "type": "jump",
-   "key": "jumia|honor|هونر X6E|4|128",
-   "name": "هونر X6E",
+   "key": "jumia|honor|هونر X7e 4G|6|256",
+   "name": "هونر X7e 4G",
    "store": "jumia",
-   "old": 10499,
-   "new": 20000,
-   "pct": 90.5,
-   "at": "2026-12-24T11:42:15.011Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|samsung|سامسونج جالاكسي A07 4G|4|64",
-   "name": "سامسونج جالاكسي A07 4G",
-   "store": "jumia",
-   "old": 9522,
-   "new": 19970,
-   "pct": 109.7,
-   "at": "2026-12-24T11:42:15.011Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|infinix|إنفينكس سمارت 20 4G||",
-   "name": "إنفينكس سمارت 20 4G",
-   "store": "jumia",
-   "old": 7299,
-   "new": 11970,
-   "pct": 64,
-   "at": "2026-12-24T11:42:15.011Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|honor|هونر X7d 5G|8|256",
-   "name": "هونر X7d 5G",
-   "store": "jumia",
-   "old": 18399,
+   "old": 13859,
    "new": 30000,
-   "pct": 63.1,
-   "at": "2026-12-24T11:42:15.011Z"
+   "pct": 116.5,
+   "at": "2026-12-24T06:22:32.012Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|honor|هونر X7e 4G|6|128",
+   "name": "هونر X7e 4G",
+   "store": "jumia",
+   "old": 11999,
+   "new": 30000,
+   "pct": 150,
+   "at": "2026-12-24T06:22:32.012Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|samsung|سامسونج جالاكسي A17 5G|6|128",
+   "name": "سامسونج جالاكسي A17 5G",
+   "store": "jumia",
+   "old": 15254,
+   "new": 156770,
+   "pct": 927.7,
+   "at": "2026-12-24T06:22:32.012Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|oppo|أوبو A6x 4G|4|128",
+   "name": "أوبو A6x 4G",
+   "store": "jumia",
+   "old": 12222,
+   "new": 30000,
+   "pct": 145.5,
+   "at": "2026-12-24T06:22:32.012Z"
   },
   {
    "type": "jump",
@@ -49,15 +49,25 @@
    "old": 15450,
    "new": 30000,
    "pct": 94.2,
-   "at": "2026-12-24T11:42:15.011Z"
+   "at": "2026-12-24T06:22:32.012Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|honor|هونر X7d 5G|8|256",
+   "name": "هونر X7d 5G",
+   "store": "jumia",
+   "old": 18399,
+   "new": 30000,
+   "pct": 63.1,
+   "at": "2026-12-24T06:22:32.012Z"
   }
  ],
  "sources": [
   {
    "id": "jumia",
    "ok": true,
-   "rows": 323,
-   "held": 5
+   "rows": 324,
+   "held": 6
   }
  ]
 }

@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-24T11:57:19.970Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "IGN",
+      "IGN",
+      "Ars Technica"
+    ],
+    "reasons": [
+      "layer rejected: missing",
+      "no editorial layer for IGN - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for IGN - not publishing without one",
+      "structure: 1 empty <li>"
+    ]
+  },
+  {
     "at": "2026-12-23T16:29:20.840Z",
     "status": "no_article_passed",
     "words_tried": [],

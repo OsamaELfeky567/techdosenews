@@ -1,5 +1,36 @@
 [
   {
+    "at": "2026-12-24T11:57:19.970Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "Activision Says Modern Warfare 4 Delivered 'Meaningful' Year-Over-Year Growth for Call of ",
+        "source": "IGN",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "5 Ways GTA 6 Out-Horizons Forza (and One Important Way it Doesn’t)",
+        "source": "IGN",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Ars Technica's top video games of 2026",
+        "source": "Ars Technica",
+        "reason": "structure 1 empty <li>"
+      }
+    ],
+    "errors": [
+      "layer rejected: missing",
+      "no editorial layer for IGN - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for IGN - not publishing without one",
+      "structure: 1 empty <li>"
+    ]
+  },
+  {
     "at": "2026-12-23T16:29:20.840Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

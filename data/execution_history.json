@@ -1,732 +1,738 @@
 [
-  {
-    "at": "2026-12-23T17:01:48.349Z",
-    "status": "published",
-    "title": "فيفو قد تعمل على هاتف ببطارية ضخمة بسعة 15000 مللي أمبير في العام المقبل",
-    "errors": [
-      "feed vgc: HTTP 403",
-      "feed aitnews: HTTP 403",
-      "feed techxar: fetch failed",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "thin after dropping unverified numbers (581w)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-23T16:29:20.840Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "expand gemini:gemini-3.1-flash-lite: fetch failed",
-      "layer rejected: missing",
-      "layer retry gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-23T12:57:22.366Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "layer rejected: missing",
-      "no editorial layer for Ars Technica - not publishing without one",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "layer rejected: missing"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-23T09:29:24.580Z",
-    "status": "published",
-    "title": "استثمارات سامسونج وTSMC في تكساس تدعم صناعة أشباه الموصلات",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: source returned a protection page"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-23T05:32:37.003Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "body rejected: number written in words: \"الاول\""
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-23T02:57:35.454Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed techxar: fetch failed",
-      "feed insideevs: HTTP 404",
-      "structure: 1 empty <li>"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-23T02:15:19.643Z",
-    "status": "published",
-    "title": "إنفينكس سمارت 20 ولا إنفينكس هوت 60i؟ مقارنة الأسعار والمواصفات المرصودة",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "feed aitnews: This operation was aborted",
-      "candidate rejected: same Arabic story within 72h as art-1797969367802-t4io7u",
-      "candidate rejected: same source story as art-1797948154321-bcswcv",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-23T01:43:21.191Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797969367802-t4io7u",
-      "candidate rejected: same source story as art-1797948154321-bcswcv",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-23T01:01:19.377Z",
-    "status": "published",
-    "title": "فيفو Y05e ولا فيفو Y05 4G؟ مقارنة الأسعار والمواصفات المرصودة",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797969367802-t4io7u",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-23T00:29:18.929Z",
-    "status": "published",
-    "title": "سامسونج تعرض ثلاجة جديدة بسعة 702 لتر وفرنا ذكيا في معرض CES",
-    "errors": [
-      "feed insideevs: HTTP 404"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T23:57:28.446Z",
-    "status": "published",
-    "title": "شاومي ريدمي A7 برو ولا شاومي ريدمي 15C؟ مقارنة الأسعار والمواصفات المرصودة",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T22:43:20.691Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-22T21:57:31.329Z",
-    "status": "published",
-    "title": "جيميني توسع نشاط التنبؤات",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T21:15:19.302Z",
-    "status": "published",
-    "title": "تعهُّد شركات صينية بشراء مليوني رقاقة ذكاء اصطناعي من إنتل",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T20:33:57.652Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-22T19:55:17.906Z",
-    "status": "published",
-    "title": "تفاصيل دور نموذج كلود في تطوير نماذج الذكاء الاصطناعي الجديدة",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T19:01:27.522Z",
-    "status": "published",
-    "title": "العمل مستمر على آيفون إير 2 وتفاصيل جديدة",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T18:15:22.707Z",
-    "status": "published",
-    "title": "تفاصيل تعويضات مستخدمي آيفون 16 بقيمة تتراوح بين 25 و95 دولاراً",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same source story as art-1797948154321-bcswcv",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: source returned a protection page",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-22T17:29:29.641Z",
-    "status": "published",
-    "title": "قضاء الولايات المتحدة يلزم جالاكسي ديجيتال بدفع 100 مليون دولار لشركة بيتجو",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "feed aitnews: This operation was aborted",
-      "candidate rejected: same source story as art-1797948154321-bcswcv",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: source returned a protection page"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-22T16:15:19.568Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "structure: 1 empty <li>",
-      "layer rejected: missing",
-      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-22T15:29:19.677Z",
-    "status": "published",
-    "title": "آيفون 15 ولا آيفون 16؟ مقارنة الأسعار والمواصفات المرصودة",
-    "errors": [
-      "candidate rejected: same source story as art-1797948154321-bcswcv",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: source returned a protection page",
-      "candidate rejected: same source story as art-1797745779354-ep6hvu",
-      "opening gate: the first two sentences carry no fact (no number, company or product)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-22T14:43:37.948Z",
-    "status": "published",
-    "title": "أفضل موبايل التصوير في مصر — الأسعار المرصودة",
-    "errors": [
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "structure: 1 heading(s) with no text under them",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-22T14:01:19.299Z",
-    "status": "published",
-    "title": "إصدار Redmi Note 17 Aura Edition وتصميم جديد كلياً",
-    "errors": [
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T12:43:32.165Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "layer rejected: missing",
-      "no editorial layer for 9to5Google - not publishing without one",
-      "structure: 1 empty <li>",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-22T11:01:17.731Z",
-    "status": "published",
-    "title": "سعر ومواصفات سامسونج جالاكسي A08 4G في مصر",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-22T10:15:21.503Z",
-    "status": "published",
-    "title": "جوجل تطلق نموذج Gemini Helium للذكاء الاصطناعي بسرعة وكفاءة عالية",
-    "errors": [
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-22T08:29:21.779Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "structure: 1 empty <li>",
-      "layer rejected: missing",
-      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-22T06:57:34.576Z",
-    "status": "published",
-    "title": "سعر ومواصفات هونر X7e 4G في مصر",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-22T06:15:23.160Z",
-    "status": "published",
-    "title": "أنثروبيك تعدل دستور كلود لضبط صلاحيات وكلاء الذكاء الاصطناعي",
-    "errors": [
-      "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: same source story as art-1797745779354-ep6hvu",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-22T05:32:32.604Z",
-    "status": "published",
-    "title": "أنثروبيك تطلق نموذجي كلود 5.6 وتتيح تصميم مجسمات ثلاثية الأبعاد",
-    "errors": [
-      "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
-      "candidate rejected: same source story as art-1797745779354-ep6hvu",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T04:01:38.462Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
-      "candidate rejected: same source story as art-1797745779354-ep6hvu",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-22T03:29:23.435Z",
-    "status": "published",
-    "title": "إتاحة نموذج الأمن السيبراني الجديد من OpenAI لمؤسسات محددة",
-    "errors": [
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
-      "candidate rejected: same source story as art-1797745779354-ep6hvu",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T02:43:37.478Z",
-    "status": "published",
-    "title": "هونر X7e ولا هونر 600 5G؟ مقارنة الأسعار والمواصفات المرصودة",
-    "errors": [
-      "feed elbalad: This operation was aborted",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
-      "candidate rejected: same source story as art-1797745779354-ep6hvu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T02:01:16.028Z",
-    "status": "published",
-    "title": "أرخص موبايل أوبو في مصر — الأسعار المرصودة",
-    "errors": [
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
-      "candidate rejected: same source story as art-1797745779354-ep6hvu",
-      "layer rejected: too short (27w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T01:29:13.839Z",
-    "status": "published",
-    "title": "سعر ومواصفات ريلمي C100i 4G في مصر",
-    "errors": [
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T00:43:14.823Z",
-    "status": "published",
-    "title": "إطلاق نموذجي أنثروبيك كلود أوبوس وسوننت بنسختيهما الجديدتين",
-    "errors": [
-      "feed elbalad: This operation was aborted",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T23:57:21.530Z",
-    "status": "published",
-    "title": "أرخص موبايل هونر في مصر — الأسعار المرصودة",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "proofread gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 4799"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T23:15:16.080Z",
-    "status": "published",
-    "title": "أرخص موبايل ريلمي في مصر — الأسعار المرصودة",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T21:29:15.719Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "layer rejected: missing",
-      "no editorial layer for Android Authority - not publishing without one",
-      "layer rejected: missing"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T20:43:13.225Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed elbalad: This operation was aborted",
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T20:15:17.765Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T19:10:29.733Z",
-    "status": "published",
-    "title": "أطلقت آبل تحديث ماك أو إس جولدن جيت وتحديثات أمنية أخرى",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T17:19:50.262Z",
-    "status": "published",
-    "title": "أداة GPT-Ada تساعد الفيزيائيين في حل مشكلات علمية معقدة",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T16:57:16.635Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed elbalad: This operation was aborted",
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T16:15:11.419Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed elbalad: This operation was aborted",
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T15:43:13.468Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed elbalad: This operation was aborted",
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T15:01:14.955Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed techwd: This operation was aborted",
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T14:29:14.042Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed techxar: fetch failed",
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T13:29:12.552Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T11:49:38.954Z",
-    "status": "published",
-    "title": "رئيس كوينبيس يؤكد أن غالبية العملات الرقمية تعتمد على المضاربة",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T11:15:12.800Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T10:43:59.190Z",
-    "status": "published",
-    "title": "تراجع عملة بيتكوين إلى مستوى أقل من 46 ألف دولار بعد تدفقات خارجة من صناديق الاستثمار",
-    "errors": [
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-21T09:57:12.711Z",
-    "status": "published",
-    "title": "خمس ميزات خفية في جهاز Xbox Series X لتحسين تجربة اللعب",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-21T08:23:45.192Z",
-    "status": "published",
-    "title": "أرخص موبايل إنفينكس في مصر — الأسعار المرصودة",
-    "errors": [
-      "structure: 1 heading(s) with no text under them",
-      "layer rejected: too short (28w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T07:32:35.866Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T07:17:11.081Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T07:04:26.334Z",
-    "status": "published",
-    "title": "سعر ومواصفات آيتل Itel A100C في مصر والسعودية",
-    "errors": [
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-21T06:45:57.262Z",
-    "status": "published",
-    "title": "سعر ومواصفات تكنو سبارك Go 3 4G في مصر",
-    "errors": [
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-21T06:15:17.890Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T05:19:20.324Z",
-    "status": "published",
-    "title": "مايكل سيلور يرفض إجبار حاملي بيتكوين على ترحيل العملات",
-    "errors": [
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 3 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  }
+ {
+  "at": "2026-12-24T05:16:40.736Z",
+  "status": "published",
+  "title": "مايكروسوفت تعزز كفاءة استهلاك الذاكرة في نظام ويندوز 11 عبر تحديثات مرتقبة",
+  "errors": [
+   "feed aitnews: HTTP 403",
+   "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 29"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-23T17:01:48.349Z",
+  "status": "published",
+  "title": "فيفو قد تعمل على هاتف ببطارية ضخمة بسعة 15000 مللي أمبير في العام المقبل",
+  "errors": [
+   "feed vgc: HTTP 403",
+   "feed aitnews: HTTP 403",
+   "feed techxar: fetch failed",
+   "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+   "thin after dropping unverified numbers (581w)"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-23T16:29:20.840Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed aitnews: HTTP 403",
+   "expand gemini:gemini-3.1-flash-lite: fetch failed",
+   "layer rejected: missing",
+   "layer retry gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+   "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-23T12:57:22.366Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "layer rejected: missing",
+   "no editorial layer for Ars Technica - not publishing without one",
+   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "layer rejected: missing"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-23T09:29:24.580Z",
+  "status": "published",
+  "title": "استثمارات سامسونج وTSMC في تكساس تدعم صناعة أشباه الموصلات",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "candidate rejected: source returned a protection page"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-23T05:32:37.003Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "body rejected: number written in words: \"الاول\""
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-23T02:57:35.454Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed techxar: fetch failed",
+   "feed insideevs: HTTP 404",
+   "structure: 1 empty <li>"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-23T02:15:19.643Z",
+  "status": "published",
+  "title": "إنفينكس سمارت 20 ولا إنفينكس هوت 60i؟ مقارنة الأسعار والمواصفات المرصودة",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "feed aitnews: This operation was aborted",
+   "candidate rejected: same Arabic story within 72h as art-1797969367802-t4io7u",
+   "candidate rejected: same source story as art-1797948154321-bcswcv",
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-23T01:43:21.191Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "candidate rejected: same Arabic story within 72h as art-1797969367802-t4io7u",
+   "candidate rejected: same source story as art-1797948154321-bcswcv",
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-23T01:01:19.377Z",
+  "status": "published",
+  "title": "فيفو Y05e ولا فيفو Y05 4G؟ مقارنة الأسعار والمواصفات المرصودة",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "candidate rejected: same Arabic story within 72h as art-1797969367802-t4io7u",
+   "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-23T00:29:18.929Z",
+  "status": "published",
+  "title": "سامسونج تعرض ثلاجة جديدة بسعة 702 لتر وفرنا ذكيا في معرض CES",
+  "errors": [
+   "feed insideevs: HTTP 404"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-22T23:57:28.446Z",
+  "status": "published",
+  "title": "شاومي ريدمي A7 برو ولا شاومي ريدمي 15C؟ مقارنة الأسعار والمواصفات المرصودة",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-22T22:43:20.691Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-22T21:57:31.329Z",
+  "status": "published",
+  "title": "جيميني توسع نشاط التنبؤات",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-22T21:15:19.302Z",
+  "status": "published",
+  "title": "تعهُّد شركات صينية بشراء مليوني رقاقة ذكاء اصطناعي من إنتل",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-22T20:33:57.652Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-22T19:55:17.906Z",
+  "status": "published",
+  "title": "تفاصيل دور نموذج كلود في تطوير نماذج الذكاء الاصطناعي الجديدة",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-22T19:01:27.522Z",
+  "status": "published",
+  "title": "العمل مستمر على آيفون إير 2 وتفاصيل جديدة",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-22T18:15:22.707Z",
+  "status": "published",
+  "title": "تفاصيل تعويضات مستخدمي آيفون 16 بقيمة تتراوح بين 25 و95 دولاراً",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "candidate rejected: same source story as art-1797948154321-bcswcv",
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "candidate rejected: source returned a protection page",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-22T17:29:29.641Z",
+  "status": "published",
+  "title": "قضاء الولايات المتحدة يلزم جالاكسي ديجيتال بدفع 100 مليون دولار لشركة بيتجو",
+  "errors": [
+   "feed insideevs: HTTP 404",
+   "feed aitnews: This operation was aborted",
+   "candidate rejected: same source story as art-1797948154321-bcswcv",
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "candidate rejected: source returned a protection page"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-22T16:15:19.568Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "structure: 1 empty <li>",
+   "layer rejected: missing",
+   "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-22T15:29:19.677Z",
+  "status": "published",
+  "title": "آيفون 15 ولا آيفون 16؟ مقارنة الأسعار والمواصفات المرصودة",
+  "errors": [
+   "candidate rejected: same source story as art-1797948154321-bcswcv",
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "candidate rejected: source returned a protection page",
+   "candidate rejected: same source story as art-1797745779354-ep6hvu",
+   "opening gate: the first two sentences carry no fact (no number, company or product)"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-22T14:43:37.948Z",
+  "status": "published",
+  "title": "أفضل موبايل التصوير في مصر — الأسعار المرصودة",
+  "errors": [
+   "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
+   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+   "structure: 1 heading(s) with no text under them",
+   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-22T14:01:19.299Z",
+  "status": "published",
+  "title": "إصدار Redmi Note 17 Aura Edition وتصميم جديد كلياً",
+  "errors": [
+   "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-22T12:43:32.165Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "layer rejected: missing",
+   "no editorial layer for 9to5Google - not publishing without one",
+   "structure: 1 empty <li>",
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-22T11:01:17.731Z",
+  "status": "published",
+  "title": "سعر ومواصفات سامسونج جالاكسي A08 4G في مصر",
+  "errors": [
+   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-22T10:15:21.503Z",
+  "status": "published",
+  "title": "جوجل تطلق نموذج Gemini Helium للذكاء الاصطناعي بسرعة وكفاءة عالية",
+  "errors": [
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-22T08:29:21.779Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "structure: 1 empty <li>",
+   "layer rejected: missing",
+   "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-22T06:57:34.576Z",
+  "status": "published",
+  "title": "سعر ومواصفات هونر X7e 4G في مصر",
+  "errors": [
+   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-22T06:15:23.160Z",
+  "status": "published",
+  "title": "أنثروبيك تعدل دستور كلود لضبط صلاحيات وكلاء الذكاء الاصطناعي",
+  "errors": [
+   "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "candidate rejected: same source story as art-1797745779354-ep6hvu",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-22T05:32:32.604Z",
+  "status": "published",
+  "title": "أنثروبيك تطلق نموذجي كلود 5.6 وتتيح تصميم مجسمات ثلاثية الأبعاد",
+  "errors": [
+   "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
+   "candidate rejected: same source story as art-1797745779354-ep6hvu",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-22T04:01:38.462Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
+   "candidate rejected: same source story as art-1797745779354-ep6hvu",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-22T03:29:23.435Z",
+  "status": "published",
+  "title": "إتاحة نموذج الأمن السيبراني الجديد من OpenAI لمؤسسات محددة",
+  "errors": [
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
+   "candidate rejected: same source story as art-1797745779354-ep6hvu",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-22T02:43:37.478Z",
+  "status": "published",
+  "title": "هونر X7e ولا هونر 600 5G؟ مقارنة الأسعار والمواصفات المرصودة",
+  "errors": [
+   "feed elbalad: This operation was aborted",
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
+   "candidate rejected: same source story as art-1797745779354-ep6hvu"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-22T02:01:16.028Z",
+  "status": "published",
+  "title": "أرخص موبايل أوبو في مصر — الأسعار المرصودة",
+  "errors": [
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
+   "candidate rejected: same source story as art-1797745779354-ep6hvu",
+   "layer rejected: too short (27w)"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-22T01:29:13.839Z",
+  "status": "published",
+  "title": "سعر ومواصفات ريلمي C100i 4G في مصر",
+  "errors": [
+   "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-22T00:43:14.823Z",
+  "status": "published",
+  "title": "إطلاق نموذجي أنثروبيك كلود أوبوس وسوننت بنسختيهما الجديدتين",
+  "errors": [
+   "feed elbalad: This operation was aborted",
+   "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-21T23:57:21.530Z",
+  "status": "published",
+  "title": "أرخص موبايل هونر في مصر — الأسعار المرصودة",
+  "errors": [
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "proofread gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 4799"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-21T23:15:16.080Z",
+  "status": "published",
+  "title": "أرخص موبايل ريلمي في مصر — الأسعار المرصودة",
+  "errors": [
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-21T21:29:15.719Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "layer rejected: missing",
+   "no editorial layer for Android Authority - not publishing without one",
+   "layer rejected: missing"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T20:43:13.225Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed elbalad: This operation was aborted",
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T20:15:17.765Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T19:10:29.733Z",
+  "status": "published",
+  "title": "أطلقت آبل تحديث ماك أو إس جولدن جيت وتحديثات أمنية أخرى",
+  "errors": [
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-21T17:19:50.262Z",
+  "status": "published",
+  "title": "أداة GPT-Ada تساعد الفيزيائيين في حل مشكلات علمية معقدة",
+  "errors": [
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-21T16:57:16.635Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed elbalad: This operation was aborted",
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T16:15:11.419Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed elbalad: This operation was aborted",
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T15:43:13.468Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed elbalad: This operation was aborted",
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T15:01:14.955Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed techwd: This operation was aborted",
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T14:29:14.042Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "feed techxar: fetch failed",
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T13:29:12.552Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+   "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T11:49:38.954Z",
+  "status": "published",
+  "title": "رئيس كوينبيس يؤكد أن غالبية العملات الرقمية تعتمد على المضاربة",
+  "errors": [
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-21T11:15:12.800Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T10:43:59.190Z",
+  "status": "published",
+  "title": "تراجع عملة بيتكوين إلى مستوى أقل من 46 ألف دولار بعد تدفقات خارجة من صناديق الاستثمار",
+  "errors": [
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 6 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-21T09:57:12.711Z",
+  "status": "published",
+  "title": "خمس ميزات خفية في جهاز Xbox Series X لتحسين تجربة اللعب",
+  "errors": [
+   "candidate rejected: same event within 72h: y05",
+   "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
+   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-21T08:23:45.192Z",
+  "status": "published",
+  "title": "أرخص موبايل إنفينكس في مصر — الأسعار المرصودة",
+  "errors": [
+   "structure: 1 heading(s) with no text under them",
+   "layer rejected: too short (28w)"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
+  "at": "2026-12-21T07:32:35.866Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T07:17:11.081Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-21T07:04:26.334Z",
+  "status": "published",
+  "title": "سعر ومواصفات آيتل Itel A100C في مصر والسعودية",
+  "errors": [
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-21T06:45:57.262Z",
+  "status": "published",
+  "title": "سعر ومواصفات تكنو سبارك Go 3 4G في مصر",
+  "errors": [
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today"
+  ],
+  "provider": "gemini:gemini-3.1-flash-lite"
+ },
+ {
+  "at": "2026-12-21T06:15:17.890Z",
+  "status": "no_article_passed",
+  "title": "",
+  "errors": [
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today",
+   "candidate rejected: evergreen daily cap: 3 permanent pages already today"
+  ],
+  "provider": ""
+ },
+ {
+  "at": "2026-12-24T05:01:16.946Z",
+  "status": "published",
+  "title": "ما مدى ندرة امتلاك عملة بيتكوين واحدة كاملة في المستقبل",
+  "errors": [
+   "feed aitnews: HTTP 403"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ }
 ]

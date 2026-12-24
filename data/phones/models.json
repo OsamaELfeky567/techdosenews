@@ -86,7 +86,7 @@
     "path": "samsung/galaxy-s26-ultra"
    }
   },
-  "bs_key": null
+  "bs_key": "samsung|s26 ultra 5g|512"
  },
  {
   "slug": "iphone-17",
@@ -180,7 +180,7 @@
   "name_ar": "سامسونج جالاكسي A17",
   "name_en": "Samsung Galaxy A17",
   "launch": "",
-  "bs_key": "samsung|a17 4g|128",
+  "bs_key": "samsung|a17 5g|256",
   "keywords": [
    "galaxy a17",
    "جالكسي A17",
@@ -211,7 +211,7 @@
   "name_ar": "أوبو A6x",
   "name_en": "OPPO A6x",
   "launch": "",
-  "bs_key": "oppo|a6x 4g|64",
+  "bs_key": null,
   "keywords": [
    "oppo a6x",
    "أوبو A6x",
@@ -242,7 +242,7 @@
   "name_ar": "سامسونج جالاكسي A07",
   "name_en": "Samsung Galaxy A07",
   "launch": "",
-  "bs_key": "samsung|a07 4 4g|128",
+  "bs_key": "samsung|a07 4g|256",
   "keywords": [
    "galaxy a07",
    "جالكسي A07",
@@ -272,7 +272,7 @@
   "name_ar": "شاومي ريدمي A7 برو",
   "name_en": "Redmi A7 Pro",
   "launch": "",
-  "bs_key": "redmi|mi a7 pro 4g|128",
+  "bs_key": "xiaomi|mi a7 pro 4g|128",
   "keywords": [
    "redmi a7 pro",
    "ريدمي A7 برو",
@@ -302,7 +302,7 @@
   "name_ar": "سامسونج جالاكسي A37 5G",
   "name_en": "Samsung Galaxy A37 5G",
   "launch": "",
-  "bs_key": "samsung|a37 5g|256",
+  "bs_key": null,
   "keywords": [
    "galaxy a37",
    "جالكسي A37",
@@ -421,7 +421,7 @@
   "name_ar": "آيفون 18 برو",
   "name_en": "iPhone 18 Pro",
   "launch": "2026",
-  "bs_key": "apple|iphone 18 pro 5g|256",
+  "bs_key": "apple|iphone 18 pro 5g|512",
   "keywords": [
    "iphone 18 pro",
    "آيفون 18 برو",
@@ -481,7 +481,7 @@
   "name_ar": "آيفون 17 برو",
   "name_en": "iPhone 17 Pro",
   "launch": "2025",
-  "bs_key": null,
+  "bs_key": "apple|iphone 17 pro 5g|256",
   "keywords": [
    "iphone 17 pro",
    "آيفون 17 برو",
@@ -691,7 +691,7 @@
   "name_ar": "أوبو A6 4G",
   "name_en": "OPPO A6 4G",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "oppo|a6 4g|128",
   "keywords": [
    "oppo a6 4g",
    "أوبو a6 4g",
@@ -753,7 +753,7 @@
   "name_ar": "شاومي ريدمي 15C",
   "name_en": "Redmi 15C",
   "launch": "2025",
-  "bs_key": null,
+  "bs_key": "xiaomi|mi 15c 4g|256",
   "keywords": [
    "redmi 15c",
    "ريديمي 15c",
@@ -783,7 +783,7 @@
   "name_ar": "إنفينكس سمارت 20",
   "name_en": "Infinix Smart 20",
   "launch": "",
-  "bs_key": "infinix|20 4g|64",
+  "bs_key": "infinix|20 4g|128",
   "keywords": [
    "infinix smart 20",
    "إنفينكس سمارت 20",
@@ -845,7 +845,7 @@
   "name_ar": "فيفو Y31D",
   "name_en": "vivo Y31D",
   "launch": "",
-  "bs_key": "vivo|y31d 4g|128",
+  "bs_key": "vivo|y31d 4g|256",
   "keywords": [
    "vivo y31d",
    "فيفو y31d",
@@ -970,7 +970,7 @@
   "name_ar": "تكنو سبارك جو 3",
   "name_en": "TECNO Spark Go 3",
   "launch": "2026",
-  "bs_key": "tecno|go 3 4g|128",
+  "bs_key": "tecno|go 3 4g|64",
   "keywords": [
    "tecno spark go 3",
    "تكنو سبارك جو 3",
@@ -1030,7 +1030,7 @@
   "name_ar": "آيفون 15",
   "name_en": "iPhone 15",
   "launch": "سبتمبر 2023",
-  "bs_key": "apple|iphone 15 5g|128",
+  "bs_key": null,
   "keywords": [
    "iphone 15",
    "آيفون 15",
@@ -1082,7 +1082,7 @@
    "water": "IP64",
    "os": "غير محدد الإصدار على الصفحة الرسمية"
   },
-  "bs_key": null
+  "bs_key": "honor|x7e 4g|256"
  },
  {
   "slug": "vivo-y11d",
@@ -1112,7 +1112,7 @@
    "water": "IP65",
    "os": "OriginOS 6 (أندرويد 16)"
   },
-  "bs_key": "vivo|y11d 4g|128"
+  "bs_key": null
  },
  {
   "slug": "iphone-air",
@@ -1150,7 +1150,7 @@
   "name_ar": "فيفو Y05 4G",
   "name_en": "vivo Y05 4G",
   "launch": "2026",
-  "bs_key": "vivo|y05 4g|64",
+  "bs_key": null,
   "keywords": [
    "vivo y05",
    "y05 4g",
@@ -1181,7 +1181,7 @@
   "name_ar": "سامسونج جالاكسي A17 5G",
   "name_en": "Samsung Galaxy A17 5G",
   "launch": "2026",
-  "bs_key": null,
+  "bs_key": "samsung|a17 5g|256",
   "keywords": [
    "galaxy a17 5g",
    "جالاكسي a17 5g",
@@ -1266,7 +1266,7 @@
    "thickness": "8.0 مم",
    "water": "مقاومة IP64 للغبار والرش"
   },
-  "bs_key": null
+  "bs_key": "samsung|a08 4g|64"
  },
  {
   "slug": "infinix-smart-10",
@@ -1324,7 +1324,7 @@
    "weight": "208 جرام",
    "thickness": "8.38 مم"
   },
-  "bs_key": "realme|c100i 4g|128"
+  "bs_key": null
  },
  {
   "slug": "tecno-spark-40-pro",
@@ -1530,7 +1530,7 @@
    "weight": "188 جرام",
    "thickness": "7.7 مم"
   },
-  "bs_key": null
+  "bs_key": "infinix|60i 4g|256"
  },
  {
   "slug": "redmi-note-17",
@@ -1560,6 +1560,6 @@
    "weight": "224 جرام",
    "thickness": "8.45 مم"
   },
-  "bs_key": "xiaomi|mi note 17 4g|256"
+  "bs_key": null
  }
 ]

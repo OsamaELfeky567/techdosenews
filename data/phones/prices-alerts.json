@@ -1,53 +1,73 @@
 {
- "at": "2026-12-23T11:38:26.827Z",
+ "at": "2026-12-24T01:06:40.375Z",
  "alerts": [
   {
    "type": "jump",
-   "key": "jumia|samsung|سامسونج جالاكسي A36 5G|8|256",
-   "name": "سامسونج جالاكسي A36 5G",
+   "key": "jumia|honor|هونر X7e 4G|6|256",
+   "name": "هونر X7e 4G",
    "store": "jumia",
-   "old": 21777,
+   "old": 13859,
    "new": 30000,
-   "pct": 37.8,
-   "at": "2026-12-23T11:38:26.827Z"
+   "pct": 116.5,
+   "at": "2026-12-24T01:06:40.375Z"
   },
   {
    "type": "jump",
-   "key": "jumia|infinix|إنفينكس سمارت 10 4G|4|64",
-   "name": "إنفينكس سمارت 10 4G",
+   "key": "jumia|honor|هونر X7e 4G|6|128",
+   "name": "هونر X7e 4G",
    "store": "jumia",
-   "old": 17000,
-   "new": 35950,
-   "pct": 111.5,
-   "at": "2026-12-23T11:38:26.827Z"
-  },
-  {
-   "type": "jump",
-   "key": "jumia|xiaomi|شاومي ريدمي 15c 4G|6|128",
-   "name": "شاومي ريدمي 15c 4G",
-   "store": "jumia",
-   "old": 12004,
+   "old": 11999,
    "new": 30000,
-   "pct": 149.9,
-   "at": "2026-12-23T11:38:26.827Z"
+   "pct": 150,
+   "at": "2026-12-24T01:06:40.375Z"
   },
   {
    "type": "jump",
-   "key": "jumia|realme|ريلمي نوت 60X|3|64",
-   "name": "ريلمي نوت 60X",
+   "key": "jumia|samsung|سامسونج جالاكسي A17 5G|6|128",
+   "name": "سامسونج جالاكسي A17 5G",
    "store": "jumia",
-   "old": 8500,
-   "new": 12000,
-   "pct": 41.2,
-   "at": "2026-12-23T11:38:26.827Z"
+   "old": 15254,
+   "new": 156770,
+   "pct": 927.7,
+   "at": "2026-12-24T01:06:40.375Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|oppo|أوبو A6x 4G|4|128",
+   "name": "أوبو A6x 4G",
+   "store": "jumia",
+   "old": 12222,
+   "new": 30000,
+   "pct": 145.5,
+   "at": "2026-12-24T01:06:40.375Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|honor|هونر X6c 4G|6|256",
+   "name": "هونر X6c 4G",
+   "store": "jumia",
+   "old": 15450,
+   "new": 30000,
+   "pct": 94.2,
+   "at": "2026-12-24T01:06:40.375Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|honor|هونر X7d 5G|8|256",
+   "name": "هونر X7d 5G",
+   "store": "jumia",
+   "old": 18399,
+   "new": 30000,
+   "pct": 63.1,
+   "at": "2026-12-24T01:06:40.375Z"
   }
  ],
  "sources": [
   {
    "id": "jumia",
    "ok": true,
-   "rows": 325,
-   "held": 4
+   "rows": 324,
+   "held": 6
   }
  ]
 }

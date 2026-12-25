@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-25T03:01:28.201Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-25T02:01:26.404Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -683,18 +690,5 @@
       "candidate rejected: evergreen daily cap: 6 permanent pages already today"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-21T10:43:59.190Z",
-    "status": "published",
-    "title": "تراجع عملة بيتكوين إلى مستوى أقل من 46 ألف دولار بعد تدفقات خارجة من صناديق الاستثمار",
-    "errors": [
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

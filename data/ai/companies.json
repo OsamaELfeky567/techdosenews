@@ -139,21 +139,6 @@
    "fx": null
   },
   {
-   "symbol": "005930.KS",
-   "name": "سامسونج",
-   "name_en": "Samsung Electronics Co., Ltd.",
-   "role": "ذاكرة وشرائح",
-   "currency": "KRW",
-   "price": 183700,
-   "prev": 180800,
-   "market_cap_usd": 956992801735,
-   "date": "2026-12-25",
-   "fx": {
-    "code": "KRW",
-    "rate": 0.0008
-   }
-  },
-  {
    "symbol": "MU",
    "name": "ميكرون",
    "name_en": "Micron Technology, Inc.",
@@ -164,6 +149,21 @@
    "market_cap_usd": 859512700928,
    "date": "2026-12-25",
    "fx": null
+  },
+  {
+   "symbol": "005930.KS",
+   "name": "سامسونج",
+   "name_en": "Samsung Electronics Co., Ltd.",
+   "role": "ذاكرة وشرائح",
+   "currency": "KRW",
+   "price": 183700,
+   "prev": 180800,
+   "market_cap_usd": 837368701518,
+   "date": "2026-12-25",
+   "fx": {
+    "code": "KRW",
+    "rate": 0.0007
+   }
   },
   {
    "symbol": "AMD",
@@ -431,11 +431,11 @@
    "currency": "EUR",
    "price": 29.17,
    "prev": 28.87,
-   "market_cap_usd": 149302258034,
+   "market_cap_usd": 149497570276,
    "date": "2026-12-25",
    "fx": {
     "code": "EUR",
-    "rate": 1.0702
+    "rate": 1.0716
    }
   },
   {
@@ -625,21 +625,6 @@
    "fx": null
   },
   {
-   "symbol": "005380.KS",
-   "name": "هيونداي",
-   "name_en": "Hyundai Motor Company",
-   "role": "سيارات",
-   "currency": "KRW",
-   "price": 326500,
-   "prev": 316500,
-   "market_cap_usd": 68630986988,
-   "date": "2026-12-25",
-   "fx": {
-    "code": "KRW",
-    "rate": 0.0008
-   }
-  },
-  {
    "symbol": "1211.HK",
    "name": "بي واي دي",
    "name_en": "BYD Company Limited",
@@ -660,11 +645,26 @@
    "name_en": "Nintendo Co., Ltd.",
    "role": "ألعاب",
    "currency": "USD",
-   "price": 14.38,
+   "price": 14.35,
    "prev": 14.3,
-   "market_cap_usd": 66315894784,
+   "market_cap_usd": 66177548288,
    "date": "2026-12-25",
    "fx": null
+  },
+  {
+   "symbol": "005380.KS",
+   "name": "هيونداي",
+   "name_en": "Hyundai Motor Company",
+   "role": "سيارات",
+   "currency": "KRW",
+   "price": 326500,
+   "prev": 316500,
+   "market_cap_usd": 60052113614,
+   "date": "2026-12-25",
+   "fx": {
+    "code": "KRW",
+    "rate": 0.0007
+   }
   },
   {
    "symbol": "GRMN",
@@ -698,11 +698,11 @@
    "currency": "EUR",
    "price": 39.78,
    "prev": 39.015,
-   "market_cap_usd": 40411242956,
+   "market_cap_usd": 40464107599,
    "date": "2026-12-25",
    "fx": {
     "code": "EUR",
-    "rate": 1.0702
+    "rate": 1.0716
    }
   },
   {
@@ -713,11 +713,11 @@
    "currency": "EUR",
    "price": 62.7,
    "prev": 61.3,
-   "market_cap_usd": 38326984039,
+   "market_cap_usd": 38377122123,
    "date": "2026-12-25",
    "fx": {
     "code": "EUR",
-    "rate": 1.0702
+    "rate": 1.0716
    }
   },
   {
@@ -728,26 +728,11 @@
    "currency": "EUR",
    "price": 69.44,
    "prev": 68.32,
-   "market_cap_usd": 37253604329,
+   "market_cap_usd": 37302338254,
    "date": "2026-12-25",
    "fx": {
     "code": "EUR",
-    "rate": 1.0702
-   }
-  },
-  {
-   "symbol": "000270.KS",
-   "name": "كيا",
-   "name_en": "Kia Corporation",
-   "role": "سيارات",
-   "currency": "KRW",
-   "price": 111500,
-   "prev": 109900,
-   "market_cap_usd": 34824490739,
-   "date": "2026-12-25",
-   "fx": {
-    "code": "KRW",
-    "rate": 0.0008
+    "rate": 1.0716
    }
   },
   {
@@ -775,6 +760,21 @@
    "fx": {
     "code": "HKD",
     "rate": 0.1276
+   }
+  },
+  {
+   "symbol": "000270.KS",
+   "name": "كيا",
+   "name_en": "Kia Corporation",
+   "role": "سيارات",
+   "currency": "KRW",
+   "price": 111500,
+   "prev": 109900,
+   "market_cap_usd": 30471429397,
+   "date": "2026-12-25",
+   "fx": {
+    "code": "KRW",
+    "rate": 0.0007
    }
   },
   {
@@ -833,11 +833,11 @@
    "currency": "KRW",
    "price": 177800,
    "prev": 168500,
-   "market_cap_usd": 25508681508,
+   "market_cap_usd": 22320096320,
    "date": "2026-12-25",
    "fx": {
     "code": "KRW",
-    "rate": 0.0008
+    "rate": 0.0007
    }
   },
   {
@@ -894,9 +894,9 @@
    "name_en": "Capcom Co., Ltd.",
    "role": "ألعاب",
    "currency": "JPY",
-   "price": 4667,
+   "price": 4661,
    "prev": 4629,
-   "market_cap_usd": 12104881721,
+   "market_cap_usd": 12089319542,
    "date": "2026-12-25",
    "fx": {
     "code": "JPY",
@@ -947,11 +947,11 @@
    "currency": "EUR",
    "price": 4.621,
    "prev": 4.369,
-   "market_cap_usd": 687845725,
+   "market_cap_usd": 688745542,
    "date": "2026-12-25",
    "fx": {
     "code": "EUR",
-    "rate": 1.0702
+    "rate": 1.0716
    }
   }
  ],

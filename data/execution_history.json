@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-25T11:32:22.830Z",
+    "status": "published",
+    "title": "تفاصيل أسعار هواتف سامسونج الجديدة في مصر والسعودية والإمارات",
+    "errors": [
+      "feed aitnews: HTTP 403"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-25T11:03:55.142Z",
     "status": "published",
     "title": "تسريبات تشير إلى توقعات منخفضة لمبيعات هاتف آيفون إير 2",
@@ -655,19 +664,6 @@
   },
   {
     "at": "2026-12-21T16:57:16.635Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed elbalad: This operation was aborted",
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T16:15:11.419Z",
     "status": "no_article_passed",
     "title": "",
     "errors": [

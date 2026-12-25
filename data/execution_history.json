@@ -1,12 +1,16 @@
 [
   {
-    "at": "2026-12-25T06:57:27.530Z",
-    "status": "published",
-    "title": "محكمة هولندية تحظر بيع نظارات ميتا الذكية بأثر فوري",
+    "at": "2026-12-25T07:29:18.257Z",
+    "status": "no_article_passed",
+    "title": "",
     "errors": [
-      "feed aitnews: HTTP 403"
+      "structure: 1 empty <li>; 1 empty <p>",
+      "layer rejected: missing",
+      "no editorial layer for Engadget - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for Google Trends - not publishing without one"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
+    "provider": ""
   },
   {
     "at": "2026-12-25T06:15:19.559Z",

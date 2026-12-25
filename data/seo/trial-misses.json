@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-25T07:29:18.257Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "The Verge",
+      "Engadget",
+      "Google Trends"
+    ],
+    "reasons": [
+      "structure: 1 empty <li>; 1 empty <p>",
+      "layer rejected: missing",
+      "no editorial layer for Engadget - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for Google Trends - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-25T05:01:36.930Z",
     "status": "no_article_passed",
     "words_tried": [],

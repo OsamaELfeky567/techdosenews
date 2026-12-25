@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-25T10:15:47.719Z",
+    "status": "published",
+    "title": "ارتفاع عملة بيتكوين ليصل سعرها إلى 50 ألف دولار في يوم عيد الميلاد",
+    "errors": [
+      "feed gizmochina: HTTP 403",
+      "feed aitnews: HTTP 403",
+      "feed techxar: fetch failed",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-25T07:29:18.257Z",
     "status": "no_article_passed",
     "title": "",
@@ -663,19 +675,6 @@
     "title": "",
     "errors": [
       "feed elbalad: This operation was aborted",
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T15:01:14.955Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed techwd: This operation was aborted",
       "candidate rejected: same event within 72h: y05",
       "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
       "candidate rejected: evergreen daily cap: 6 permanent pages already today",

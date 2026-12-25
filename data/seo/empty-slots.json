@@ -1,5 +1,29 @@
 [
   {
+    "at": "2026-12-25T17:57:17.731Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 2,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "ضبط عاملين لتعرضهما لفتاتين ومحاولة سرقة هاتف في رأس البر بدمياط",
+        "source": "Google Trends",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      },
+      {
+        "title": "NBK, Ooredoo partner to bring NVIDIA AI to Kuwaiti banking",
+        "source": "Google Trends",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      }
+    ],
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ]
+  },
+  {
     "at": "2026-12-25T14:29:25.074Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

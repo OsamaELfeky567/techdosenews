@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-25T06:15:19.559Z",
+    "status": "published",
+    "title": "سعر ومواصفات سامسونج A27 5G في مصر",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.1-flash-lite: fetch failed",
+      "structure: 3 empty <p>"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-25T05:32:32.785Z",
     "status": "published",
     "title": "Tencent تطلق نموذج الذكاء الاصطناعي Hy4.1 flash مفتوح الأوزان",
@@ -668,19 +680,6 @@
       "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
       "candidate rejected: evergreen daily cap: 6 permanent pages already today",
       "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T13:29:12.552Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
     ],
     "provider": ""
   }

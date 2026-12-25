@@ -1,16 +1,25 @@
 [
   {
-    "at": "2026-12-25T10:57:30.629Z",
-    "status": "no_article_passed",
-    "title": "",
+    "at": "2026-12-25T11:03:55.142Z",
+    "status": "published",
+    "title": "تسريبات تشير إلى توقعات منخفضة لمبيعات هاتف آيفون إير 2",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
+    "at": "2026-12-25T10:15:47.719Z",
+    "status": "published",
+    "title": "ارتفاع عملة بيتكوين ليصل سعرها إلى 50 ألف دولار في يوم عيد الميلاد",
     "errors": [
       "feed gizmochina: HTTP 403",
       "feed aitnews: HTTP 403",
-      "structure: 1 empty <p>",
-      "layer rejected: missing",
-      "no editorial layer for Engadget - not publishing without one"
+      "feed techxar: fetch failed",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
-    "provider": ""
+    "provider": "gemini:gemini-3.5-flash-lite"
   },
   {
     "at": "2026-12-25T07:29:18.257Z",
@@ -659,19 +668,6 @@
   },
   {
     "at": "2026-12-21T16:15:11.419Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed elbalad: This operation was aborted",
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T15:43:13.468Z",
     "status": "no_article_passed",
     "title": "",
     "errors": [

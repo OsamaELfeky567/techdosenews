@@ -1,5 +1,37 @@
 [
   {
+    "at": "2026-12-25T14:29:25.074Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "Meta ordered to stop selling smart glasses in the Netherlands",
+        "source": "The Verge",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "The Netherlands bans sales of Meta's smart glasses over privacy concerns",
+        "source": "Engadget",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "NBK, Ooredoo partner to bring NVIDIA AI to Kuwaiti banking",
+        "source": "Google Trends",
+        "reason": "opening gate: no opening paragraph"
+      }
+    ],
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: missing",
+      "no editorial layer for The Verge - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for Engadget - not publishing without one",
+      "opening gate: no opening paragraph"
+    ]
+  },
+  {
     "at": "2026-12-25T07:29:18.257Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

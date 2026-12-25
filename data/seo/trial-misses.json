@@ -1,5 +1,23 @@
 [
   {
+    "at": "2026-12-25T14:29:25.074Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "The Verge",
+      "Engadget",
+      "Google Trends"
+    ],
+    "reasons": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: missing",
+      "no editorial layer for The Verge - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for Engadget - not publishing without one",
+      "opening gate: no opening paragraph"
+    ]
+  },
+  {
     "at": "2026-12-25T07:29:18.257Z",
     "status": "no_article_passed",
     "words_tried": [],

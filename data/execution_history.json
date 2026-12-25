@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-25T05:32:32.785Z",
+    "status": "published",
+    "title": "Tencent تطلق نموذج الذكاء الاصطناعي Hy4.1 flash مفتوح الأوزان",
+    "errors": [
+      "feed aitnews: HTTP 403"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-25T05:01:36.930Z",
     "status": "no_article_passed",
     "title": "",
@@ -674,18 +683,5 @@
       "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-21T11:49:38.954Z",
-    "status": "published",
-    "title": "رئيس كوينبيس يؤكد أن غالبية العملات الرقمية تعتمد على المضاربة",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

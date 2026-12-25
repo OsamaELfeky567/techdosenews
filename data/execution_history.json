@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-25T05:01:36.930Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "thin after dropping unverified numbers (645w)"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-25T03:01:28.201Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -677,18 +687,5 @@
       "candidate rejected: evergreen daily cap: 6 permanent pages already today"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T11:15:12.800Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
   }
 ]

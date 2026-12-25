@@ -4377,7 +4377,75 @@
     "tried": 1,
     "rejected": 1
    }
+  },
+  "2026-12-25": {
+   "runs": 1,
+   "rejected": [
+    {
+     "at": "2026-12-25T05:02:15.946Z",
+     "reason": "thin after unverified numbers dropped (645w)"
+    }
+   ],
+   "counts": {
+    "thin after unverified numbers dropped": 1
+   },
+   "ai_failures": {},
+   "question_only": [],
+   "statuses": {
+    "no_article_passed": 1
+   },
+   "runs_list": [
+    {
+     "at": "2026-12-25T05:02:15.946Z",
+     "tried": 1,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
+    }
+   ],
+   "opening_gate": {
+    "passed": 1,
+    "rejected": 0,
+    "reasons": {},
+    "share_passed": 100
+   },
+   "drafts": [
+    {
+     "at": "2026-12-25T05:02:15.946Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 6190
+    },
+    {
+     "at": "2026-12-25T05:02:15.946Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5230
+    },
+    {
+     "at": "2026-12-25T05:02:15.946Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2508
+    }
+   ],
+   "quality_rejection": {
+    "tried": 1,
+    "rejected": 1,
+    "share": 100
+   },
+   "last": {
+    "at": "2026-12-25T05:02:15.946Z",
+    "status": "no_article_passed",
+    "candidates": 23,
+    "tried": 1,
+    "rejected": 1
+   }
   }
  },
- "updated": "2026-12-24T17:33:28.114Z"
+ "updated": "2026-12-25T05:02:15.946Z"
 }

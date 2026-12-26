@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-26T03:43:28.548Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-26T03:01:22.847Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -637,17 +647,6 @@
     "errors": [
       "feed elbalad: This operation was aborted",
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T23:57:21.530Z",
-    "status": "published",
-    "title": "أرخص موبايل هونر في مصر — الأسعار المرصودة",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "proofread gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 4799"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

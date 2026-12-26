@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-26",
- "fetched_at": "2026-12-26T01:41:39.526Z",
+ "fetched_at": "2026-12-26T10:34:01.575Z",
  "source": {
   "models": "https://openrouter.ai/api/v1/models",
   "benchmarks": "Artificial Analysis (as published in the model data)"
@@ -736,10 +736,10 @@
    "provider_url": "https://www.deepseek.com",
    "created": "2026-12-14",
    "context": 1048576,
-   "max_out": 262144,
-   "price_in": 0.013,
-   "price_out": 0.21,
-   "price_cache": 0.006,
+   "max_out": 943718,
+   "price_in": 0.02,
+   "price_out": 0.1,
+   "price_cache": 0.018,
    "tiered_from": null,
    "tiered_in": null,
    "tiered_out": null,

@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-26T10:01:20.738Z",
+    "status": "published",
+    "title": "سعر ومواصفات أوبو A6x 4G في مصر",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-26T05:32:31.858Z",
     "status": "no_article_passed",
     "title": "",
@@ -632,18 +642,6 @@
       "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
       "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
       "candidate rejected: same source story as art-1797745779354-ep6hvu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T02:01:16.028Z",
-    "status": "published",
-    "title": "أرخص موبايل أوبو في مصر — الأسعار المرصودة",
-    "errors": [
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: same Arabic story within 72h as art-1797668865043-f9u130",
-      "candidate rejected: same source story as art-1797745779354-ep6hvu",
-      "layer rejected: too short (27w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

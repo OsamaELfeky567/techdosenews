@@ -4704,7 +4704,52 @@
     "tried": 1,
     "rejected": 0
    }
+  },
+  "2026-12-26": {
+   "runs": 1,
+   "rejected": [
+    {
+     "at": "2026-12-26T00:01:42.981Z",
+     "reason": "source is a protection page, not a story"
+    }
+   ],
+   "counts": {
+    "source is a protection page, not a story": 1
+   },
+   "ai_failures": {},
+   "question_only": [],
+   "statuses": {
+    "no_article_passed": 1
+   },
+   "runs_list": [
+    {
+     "at": "2026-12-26T00:01:42.981Z",
+     "tried": 1,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null
+    }
+   ],
+   "opening_gate": {
+    "passed": 0,
+    "rejected": 0,
+    "reasons": {},
+    "share_passed": null
+   },
+   "drafts": [],
+   "quality_rejection": {
+    "tried": 1,
+    "rejected": 1,
+    "share": 100
+   },
+   "last": {
+    "at": "2026-12-26T00:01:42.981Z",
+    "status": "no_article_passed",
+    "candidates": 16,
+    "tried": 1,
+    "rejected": 1
+   }
   }
  },
- "updated": "2026-12-25T17:32:57.107Z"
+ "updated": "2026-12-26T00:01:42.981Z"
 }

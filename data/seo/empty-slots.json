@@ -1,5 +1,24 @@
 [
   {
+    "at": "2026-12-26T00:01:18.363Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 16,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "تويوتا تعتمد أنظمة هواوي لمساعدة السائق لأول مرة في الصين",
+        "source": "التقنية بلا حدود",
+        "reason": "source is a protection page, not a story"
+      }
+    ],
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "feed gsmarena: HTTP 503",
+      "candidate rejected: source returned a protection page"
+    ]
+  },
+  {
     "at": "2026-12-25T17:57:17.731Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

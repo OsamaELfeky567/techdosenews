@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-26T00:01:18.363Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "التقنية بلا حدود"
+    ],
+    "reasons": [
+      "feed aitnews: HTTP 403",
+      "feed gsmarena: HTTP 503",
+      "candidate rejected: source returned a protection page"
+    ]
+  },
+  {
     "at": "2026-12-25T17:57:17.731Z",
     "status": "no_article_passed",
     "words_tried": [],

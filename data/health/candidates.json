@@ -4706,7 +4706,7 @@
    }
   },
   "2026-12-26": {
-   "runs": 2,
+   "runs": 3,
    "rejected": [
     {
      "at": "2026-12-26T00:01:42.981Z",
@@ -4715,15 +4715,19 @@
     {
      "at": "2026-12-26T03:43:39.941Z",
      "reason": "source is a protection page, not a story"
+    },
+    {
+     "at": "2026-12-26T05:32:38.781Z",
+     "reason": "source is a protection page, not a story"
     }
    ],
    "counts": {
-    "source is a protection page, not a story": 2
+    "source is a protection page, not a story": 3
    },
    "ai_failures": {},
    "question_only": [],
    "statuses": {
-    "no_article_passed": 2
+    "no_article_passed": 3
    },
    "runs_list": [
     {
@@ -4739,6 +4743,13 @@
      "rejected": 1,
      "status": "no_article_passed",
      "question_only": null
+    },
+    {
+     "at": "2026-12-26T05:32:38.781Z",
+     "tried": 1,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null
     }
    ],
    "opening_gate": {
@@ -4749,12 +4760,12 @@
    },
    "drafts": [],
    "quality_rejection": {
-    "tried": 2,
-    "rejected": 2,
+    "tried": 3,
+    "rejected": 3,
     "share": 100
    },
    "last": {
-    "at": "2026-12-26T03:43:39.941Z",
+    "at": "2026-12-26T05:32:38.781Z",
     "status": "no_article_passed",
     "candidates": 13,
     "tried": 1,
@@ -4762,5 +4773,5 @@
    }
   }
  },
- "updated": "2026-12-26T03:43:39.941Z"
+ "updated": "2026-12-26T05:32:38.781Z"
 }

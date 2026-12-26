@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-26T01:01:27.280Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-26T00:01:18.363Z",
     "status": "no_article_passed",
     "title": "",
@@ -650,19 +657,6 @@
       "layer rejected: missing",
       "no editorial layer for Android Authority - not publishing without one",
       "layer rejected: missing"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-21T20:43:13.225Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed elbalad: This operation was aborted",
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": ""
   }

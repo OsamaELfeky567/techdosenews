@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-26T04:01:18.896Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-26T03:43:28.548Z",
     "status": "no_article_passed",
     "title": "",
@@ -637,16 +644,6 @@
     "errors": [
       "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
       "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T00:43:14.823Z",
-    "status": "published",
-    "title": "إطلاق نموذجي أنثروبيك كلود أوبوس وسوننت بنسختيهما الجديدتين",
-    "errors": [
-      "feed elbalad: This operation was aborted",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

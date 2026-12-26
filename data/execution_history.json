@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-26T03:01:22.847Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-26T02:01:20.078Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -641,16 +648,6 @@
       "candidate rejected: same event within 72h: y05",
       "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd",
       "proofread gemini:gemini-3.5-flash-lite: Bad Unicode escape in JSON at position 4799"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-21T23:15:16.080Z",
-    "status": "published",
-    "title": "أرخص موبايل ريلمي في مصر — الأسعار المرصودة",
-    "errors": [
-      "candidate rejected: same event within 72h: y05",
-      "candidate rejected: same Arabic story within 72h as art-1797665071444-klannd"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

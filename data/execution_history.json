@@ -1,9 +1,13 @@
 [
   {
-    "at": "2026-12-27T04:01:16.500Z",
-    "status": "trend_quiet_hours",
+    "at": "2026-12-27T04:15:26.652Z",
+    "status": "no_article_passed",
     "title": "",
-    "errors": [],
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "feed techxar: fetch failed",
+      "structure: 2 empty <li>"
+    ],
     "provider": ""
   },
   {

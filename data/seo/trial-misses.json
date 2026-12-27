@@ -1,5 +1,20 @@
 [
   {
+    "at": "2026-12-27T08:29:21.175Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "عرب هاردوير",
+      "Google Trends"
+    ],
+    "reasons": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: missing",
+      "no editorial layer for عرب هاردوير - not publishing without one",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ]
+  },
+  {
     "at": "2026-12-27T04:15:26.652Z",
     "status": "no_article_passed",
     "words_tried": [],

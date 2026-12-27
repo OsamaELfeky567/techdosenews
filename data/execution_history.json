@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-27T05:01:16.806Z",
+    "status": "published",
+    "title": "سعر ومواصفات ريلمي نوت 70 4G في مصر",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-27T04:15:26.652Z",
     "status": "no_article_passed",
     "title": "",
@@ -614,18 +624,5 @@
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-22T08:29:21.779Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "structure: 1 empty <li>",
-      "layer rejected: missing",
-      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
-    ],
-    "provider": ""
   }
 ]

@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-27T04:01:16.500Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-27T03:01:25.619Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -616,14 +623,5 @@
       "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-22T06:57:34.576Z",
-    "status": "published",
-    "title": "سعر ومواصفات هونر X7e 4G في مصر",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

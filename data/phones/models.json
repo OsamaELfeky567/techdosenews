@@ -242,7 +242,7 @@
   "name_ar": "سامسونج جالاكسي A07",
   "name_en": "Samsung Galaxy A07",
   "launch": "",
-  "bs_key": "samsung|a07 4g|128",
+  "bs_key": "samsung|a07 4 4g|128",
   "keywords": [
    "galaxy a07",
    "جالكسي A07",
@@ -362,7 +362,7 @@
   "name_ar": "سامسونج جالاكسي A57 5G",
   "name_en": "Samsung Galaxy A57 5G",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "samsung|a57 5g|256",
   "keywords": [
    "galaxy a57",
    "جالكسي A57",
@@ -691,7 +691,7 @@
   "name_ar": "أوبو A6 4G",
   "name_en": "OPPO A6 4G",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "oppo|a6 4g|256",
   "keywords": [
    "oppo a6 4g",
    "أوبو a6 4g",
@@ -845,7 +845,7 @@
   "name_ar": "فيفو Y31D",
   "name_en": "vivo Y31D",
   "launch": "",
-  "bs_key": "vivo|y31d 4g|128",
+  "bs_key": null,
   "keywords": [
    "vivo y31d",
    "فيفو y31d",
@@ -1030,7 +1030,7 @@
   "name_ar": "آيفون 15",
   "name_en": "iPhone 15",
   "launch": "سبتمبر 2023",
-  "bs_key": "apple|iphone 15 5g|128",
+  "bs_key": null,
   "keywords": [
    "iphone 15",
    "آيفون 15",
@@ -1150,7 +1150,7 @@
   "name_ar": "فيفو Y05 4G",
   "name_en": "vivo Y05 4G",
   "launch": "2026",
-  "bs_key": null,
+  "bs_key": "vivo|y05 4g|128",
   "keywords": [
    "vivo y05",
    "y05 4g",
@@ -1181,7 +1181,7 @@
   "name_ar": "سامسونج جالاكسي A17 5G",
   "name_en": "Samsung Galaxy A17 5G",
   "launch": "2026",
-  "bs_key": "samsung|a17 5g|256",
+  "bs_key": null,
   "keywords": [
    "galaxy a17 5g",
    "جالاكسي a17 5g",
@@ -1211,7 +1211,7 @@
   "name_ar": "آيفون 16",
   "name_en": "iPhone 16",
   "launch": "2024",
-  "bs_key": "apple|iphone 16 5g|128",
+  "bs_key": null,
   "keywords": [
    "iphone 16",
    "آيفون 16",
@@ -1412,7 +1412,7 @@
    "weight": "183.7 جرام",
    "thickness": "7.94 مم"
   },
-  "bs_key": "xiaomi|mi note 15 5g|512"
+  "bs_key": null
  },
  {
   "slug": "infinix-hot-70",
@@ -1441,7 +1441,7 @@
    "weight": "195 جرام",
    "thickness": "7.49 مم"
   },
-  "bs_key": "infinix|70 4g|256"
+  "bs_key": null
  },
  {
   "slug": "vivo-y05e",
@@ -1530,7 +1530,7 @@
    "weight": "188 جرام",
    "thickness": "7.7 مم"
   },
-  "bs_key": "infinix|60i 4g|256"
+  "bs_key": null
  },
  {
   "slug": "redmi-note-17",

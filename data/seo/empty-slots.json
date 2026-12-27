@@ -1,5 +1,36 @@
 [
   {
+    "at": "2026-12-27T19:10:21.299Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 4,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "iPhone 18 Pro Max from AT&T shows up at a Verizon customer's door, unordered and unpaid fo",
+        "source": "Google Trends",
+        "reason": "source is a protection page, not a story"
+      },
+      {
+        "title": "The Year in Gaming 2026: AI Changes the Game",
+        "source": "Decrypt",
+        "reason": "structure 1 empty <li>"
+      },
+      {
+        "title": "تعديل جديد يقلل وقت تحميل GTA 6 بنسبة 67% ويشغلها خلال 12.5 ثانية",
+        "source": "عرب هاردوير",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "candidate rejected: source returned a protection page",
+      "structure: 1 empty <li>",
+      "layer rejected: no sourced added fact",
+      "no editorial layer for عرب هاردوير - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-27T15:01:22.607Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

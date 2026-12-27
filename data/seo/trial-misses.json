@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-27T19:10:21.299Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "Google Trends",
+      "Decrypt",
+      "عرب هاردوير"
+    ],
+    "reasons": [
+      "feed aitnews: HTTP 403",
+      "candidate rejected: source returned a protection page",
+      "structure: 1 empty <li>",
+      "layer rejected: no sourced added fact",
+      "no editorial layer for عرب هاردوير - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-27T15:01:22.607Z",
     "status": "no_article_passed",
     "words_tried": [],

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-27T19:10:21.299Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "candidate rejected: source returned a protection page",
+      "structure: 1 empty <li>",
+      "layer rejected: no sourced added fact",
+      "no editorial layer for عرب هاردوير - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-27T17:23:23.506Z",
     "status": "published",
     "title": "إنفينكس سمارت 20 ولا إنفينكس هوت 70؟ مقارنة الأسعار والمواصفات المرصودة",
@@ -609,18 +622,5 @@
       "candidate rejected: source returned a protection page"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-22T16:15:19.568Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "structure: 1 empty <li>",
-      "layer rejected: missing",
-      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
-    ],
-    "provider": ""
   }
 ]

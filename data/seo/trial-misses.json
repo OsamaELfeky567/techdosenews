@@ -1,22 +1,5 @@
 [
   {
-    "at": "2026-12-27T10:01:23.185Z",
-    "status": "no_article_passed",
-    "words_tried": [],
-    "sources_tried": [
-      "عرب هاردوير",
-      "Google Trends"
-    ],
-    "reasons": [
-      "feed aitnews: HTTP 403",
-      "layer rejected: no sourced added fact",
-      "no editorial layer for عرب هاردوير - not publishing without one",
-      "layer rejected: no sourced added fact",
-      "layer retry gemini:gemini-3.1-flash-lite: Bad control character in string literal in JSON at position 3333",
-      "no editorial layer for Google Trends - not publishing without one"
-    ]
-  },
-  {
     "at": "2026-12-27T08:29:21.175Z",
     "status": "no_article_passed",
     "words_tried": [],

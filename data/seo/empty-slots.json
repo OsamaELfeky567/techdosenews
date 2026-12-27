@@ -1,32 +1,5 @@
 [
   {
-    "at": "2026-12-27T10:01:23.185Z",
-    "slot_utc": "00:17Z",
-    "status": "no_article_passed",
-    "candidates": 2,
-    "tried": 2,
-    "rejected": [
-      {
-        "title": "تعديل جديد يقلل وقت تحميل GTA 6 بنسبة 67% ويشغلها خلال 12.5 ثانية",
-        "source": "عرب هاردوير",
-        "reason": "no editorial layer"
-      },
-      {
-        "title": "AI may have solved one of math’s greatest mysteries, but no human understands the proof",
-        "source": "Google Trends",
-        "reason": "no editorial layer"
-      }
-    ],
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "layer rejected: no sourced added fact",
-      "no editorial layer for عرب هاردوير - not publishing without one",
-      "layer rejected: no sourced added fact",
-      "layer retry gemini:gemini-3.1-flash-lite: Bad control character in string literal in JSON at position 3333",
-      "no editorial layer for Google Trends - not publishing without one"
-    ]
-  },
-  {
     "at": "2026-12-27T08:29:21.175Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

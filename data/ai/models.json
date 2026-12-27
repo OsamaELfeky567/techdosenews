@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-27",
- "fetched_at": "2026-12-27T01:00:33.812Z",
+ "fetched_at": "2026-12-27T10:40:54.664Z",
  "source": {
   "models": "https://openrouter.ai/api/v1/models",
   "benchmarks": "Artificial Analysis (as published in the model data)"
@@ -328,10 +328,10 @@
    "provider_url": "https://ai.meta.com",
    "created": "2026-12-18",
    "context": 1048576,
-   "max_out": 943718,
-   "price_in": 0.3,
+   "max_out": 65536,
+   "price_in": 0.29,
    "price_out": 1.2,
-   "price_cache": 0.04,
+   "price_cache": 0.039,
    "tiered_from": null,
    "tiered_in": null,
    "tiered_out": null,

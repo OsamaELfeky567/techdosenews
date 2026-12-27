@@ -1,16 +1,13 @@
 [
   {
-    "at": "2026-12-27T10:01:23.185Z",
-    "status": "no_article_passed",
-    "title": "",
+    "at": "2026-12-27T10:08:42.574Z",
+    "status": "published",
+    "title": "تجربة لعبة ببجي موبايل فلاش الجديدة على نظام أندرويد بحجم صغير",
     "errors": [
       "feed aitnews: HTTP 403",
-      "layer rejected: no sourced added fact",
-      "no editorial layer for عرب هاردوير - not publishing without one",
-      "layer rejected: no sourced added fact",
-      "layer retry gemini:gemini-3.1-flash-lite: Bad control character in string literal in JSON at position 3333"
+      "structure: 2 empty <li>"
     ],
-    "provider": ""
+    "provider": "gemini:gemini-3.5-flash-lite"
   },
   {
     "at": "2026-12-27T08:29:21.175Z",

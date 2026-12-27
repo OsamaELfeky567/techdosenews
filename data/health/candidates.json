@@ -4892,7 +4892,7 @@
    }
   },
   "2026-12-27": {
-   "runs": 2,
+   "runs": 3,
    "rejected": [
     {
      "at": "2026-12-27T04:15:48.819Z",
@@ -4910,7 +4910,7 @@
    "question_only": [],
    "statuses": {
     "no_article_passed": 1,
-    "published": 1
+    "published": 2
    },
    "runs_list": [
     {
@@ -4934,15 +4934,26 @@
       "passed": 1,
       "rejected": 1
      }
+    },
+    {
+     "at": "2026-12-27T11:01:52.535Z",
+     "tried": 1,
+     "rejected": 0,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 0,
+      "rejected": 1
+     }
     }
    ],
    "opening_gate": {
     "passed": 1,
-    "rejected": 2,
+    "rejected": 3,
     "reasons": {
-     "the first two sentences carry no fact (no number, company or product)": 2
+     "the first two sentences carry no fact (no number, company or product)": 3
     },
-    "share_passed": 33.3
+    "share_passed": 25
    },
    "drafts": [
     {
@@ -4998,21 +5009,51 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 1756
+    },
+    {
+     "at": "2026-12-27T11:01:52.535Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5102
+    },
+    {
+     "at": "2026-12-27T11:01:52.535Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1396
+    },
+    {
+     "at": "2026-12-27T11:01:52.535Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1146
+    },
+    {
+     "at": "2026-12-27T11:01:52.535Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5013
+    },
+    {
+     "at": "2026-12-27T11:01:52.535Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1350
     }
    ],
    "quality_rejection": {
-    "tried": 3,
+    "tried": 4,
     "rejected": 2,
-    "share": 66.7
+    "share": 50
    },
    "last": {
-    "at": "2026-12-27T10:09:29.076Z",
+    "at": "2026-12-27T11:01:52.535Z",
     "status": "published",
-    "candidates": 11,
-    "tried": 2,
-    "rejected": 1
+    "candidates": 10,
+    "tried": 1,
+    "rejected": 0
    }
   }
  },
- "updated": "2026-12-27T10:09:29.076Z"
+ "updated": "2026-12-27T11:01:52.535Z"
 }

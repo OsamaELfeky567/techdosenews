@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-27T11:01:15.093Z",
+    "status": "published",
+    "title": "تعرض متداولو العملات الرقمية لهجمات سيبرانية منسوبة لكوريا الشمالية",
+    "errors": [
+      "feed aitnews: HTTP 403"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-27T10:08:42.574Z",
     "status": "published",
     "title": "تجربة لعبة ببجي موبايل فلاش الجديدة على نظام أندرويد بحجم صغير",
@@ -614,18 +623,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T12:43:32.165Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "layer rejected: missing",
-      "no editorial layer for 9to5Google - not publishing without one",
-      "structure: 1 empty <li>",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
-    ],
-    "provider": ""
   }
 ]

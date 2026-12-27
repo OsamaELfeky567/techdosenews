@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-27T10:01:23.185Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: no sourced added fact",
+      "no editorial layer for عرب هاردوير - not publishing without one",
+      "layer rejected: no sourced added fact",
+      "layer retry gemini:gemini-3.1-flash-lite: Bad control character in string literal in JSON at position 3333"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-27T08:29:21.175Z",
     "status": "no_article_passed",
     "title": "",
@@ -617,14 +630,5 @@
       "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-22T11:01:17.731Z",
-    "status": "published",
-    "title": "سعر ومواصفات سامسونج جالاكسي A08 4G في مصر",
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

@@ -1,5 +1,24 @@
 [
   {
+    "at": "2026-12-27T15:01:22.607Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "عرب هاردوير",
+      "Google Trends",
+      "Google Trends"
+    ],
+    "reasons": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: missing",
+      "no editorial layer for عرب هاردوير - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for Google Trends - not publishing without one",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "structure: 2 empty <li>; 1 empty <p>"
+    ]
+  },
+  {
     "at": "2026-12-27T08:29:21.175Z",
     "status": "no_article_passed",
     "words_tried": [],

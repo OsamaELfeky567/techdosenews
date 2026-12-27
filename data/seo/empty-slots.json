@@ -1,5 +1,38 @@
 [
   {
+    "at": "2026-12-27T15:01:22.607Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "تعديل جديد يقلل وقت تحميل GTA 6 بنسبة 67% ويشغلها خلال 12.5 ثانية",
+        "source": "عرب هاردوير",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "البنك المركزي: السماح باستخدام تطبيقات البنوك من خارج الأردن اعتبارا من 10 كانون الثاني",
+        "source": "Google Trends",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Slate starts truck production, says deliveries will start in 2026",
+        "source": "Google Trends",
+        "reason": "structure 2 empty <li>; 1 empty <p>"
+      }
+    ],
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: missing",
+      "no editorial layer for عرب هاردوير - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for Google Trends - not publishing without one",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "structure: 2 empty <li>; 1 empty <p>"
+    ]
+  },
+  {
     "at": "2026-12-27T08:29:21.175Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

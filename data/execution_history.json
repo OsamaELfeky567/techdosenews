@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-27T17:23:23.506Z",
+    "status": "published",
+    "title": "إنفينكس سمارت 20 ولا إنفينكس هوت 70؟ مقارنة الأسعار والمواصفات المرصودة",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "opening gate: the first two sentences run 60 words before the answer",
+      "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 852"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-27T15:01:22.607Z",
     "status": "no_article_passed",
     "title": "",
@@ -611,18 +622,5 @@
       "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually "
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-22T15:29:19.677Z",
-    "status": "published",
-    "title": "آيفون 15 ولا آيفون 16؟ مقارنة الأسعار والمواصفات المرصودة",
-    "errors": [
-      "candidate rejected: same source story as art-1797948154321-bcswcv",
-      "candidate rejected: same product version within 72h: opus5.6, sonnet5.6 (already art-1797900255233-zchvqp)",
-      "candidate rejected: source returned a protection page",
-      "candidate rejected: same source story as art-1797745779354-ep6hvu",
-      "opening gate: the first two sentences carry no fact (no number, company or product)"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

@@ -1,19 +1,11 @@
 [
   {
-    "at": "2026-12-27T11:36:46.762Z",
+    "at": "2026-12-27T11:18:50.032Z",
     "status": "published",
-    "title": "إنفينكس سمارت 20 ولا إنفينكس هوت 70؟ مقارنة الأسعار والمواصفات المرصودة",
+    "title": "تفاصيل ألوان وموعد إطلاق هاتف سامسونج جالاكسي S27 ألترا القادم",
     "errors": [
-      "feed aitnews: HTTP 403"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-27T11:01:15.093Z",
-    "status": "published",
-    "title": "تعرض متداولو العملات الرقمية لهجمات سيبرانية منسوبة لكوريا الشمالية",
-    "errors": [
-      "feed aitnews: HTTP 403"
+      "feed aitnews: HTTP 403",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   },
@@ -623,5 +615,14 @@
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
+    "at": "2026-12-22T14:01:19.299Z",
+    "status": "published",
+    "title": "إصدار Redmi Note 17 Aura Edition وتصميم جديد كلياً",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

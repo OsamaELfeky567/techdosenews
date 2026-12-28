@@ -1,5 +1,39 @@
 [
   {
+    "at": "2026-12-28T14:29:21.625Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "Emergency Doctors Say They Want Violent Hospital Missions Removed From GTA 6 in Letter to ",
+        "source": "IGN",
+        "reason": "structure 2 empty <p>"
+      },
+      {
+        "title": "Silent Hill: Townfall was robbed of its rightful place in the limelight this awards season",
+        "source": "PC Gamer",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "A Florida homeowner stepped outside her house overnight to discover nearly 30 self-driving",
+        "source": "Google Trends",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "structure: 2 empty <p>",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 5259",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are u",
+      "layer retry gemini:gemini-3.1-flash-lite: fetch failed",
+      "no editorial layer for PC Gamer - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for Google Trends - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-28T05:01:37.489Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

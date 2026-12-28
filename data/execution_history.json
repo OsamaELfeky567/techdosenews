@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-28T14:29:21.625Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "structure: 2 empty <p>",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 5259",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "layer retry gemini:gemini-3.1-flash-lite: fetch failed"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-28T13:08:03.934Z",
     "status": "published",
     "title": "تفاصيل تسريبات سلسلة سامسونج جالاكسي الجديدة ومواصفاتها المرتقبة",
@@ -571,15 +584,5 @@
       "candidate rejected: source returned a protection page"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-23T05:32:37.003Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "body rejected: number written in words: \"الاول\""
-    ],
-    "provider": ""
   }
 ]

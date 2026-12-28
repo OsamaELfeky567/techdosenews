@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-28T07:29:20.643Z",
+    "status": "published",
+    "title": "أدوات الذكاء الاصطناعي تعيد تشكيل قطاع الألعاب عبر تعديل الألعاب ونقلها",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: missing",
+      "no editorial layer for IGN - not publishing without one"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-28T05:32:38.258Z",
     "status": "published",
     "title": "اختراق أحد موردي سامسونج يتسبب في تسرب آلاف السجلات الشخصية",
@@ -571,16 +582,6 @@
     "title": "سامسونج تعرض ثلاجة جديدة بسعة 702 لتر وفرنا ذكيا في معرض CES",
     "errors": [
       "feed insideevs: HTTP 404"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T23:57:28.446Z",
-    "status": "published",
-    "title": "شاومي ريدمي A7 برو ولا شاومي ريدمي 15C؟ مقارنة الأسعار والمواصفات المرصودة",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

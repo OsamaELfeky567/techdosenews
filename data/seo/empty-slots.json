@@ -1,5 +1,23 @@
 [
   {
+    "at": "2026-12-28T03:29:21.824Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 12,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "اختراق أحد موردي سامسونج يؤدي إلى تسرب 1625 سجلًا من البيانات الشخصية",
+        "source": "عرب هاردوير",
+        "reason": "opening gate: the first two sentences run 51 words before the answer"
+      }
+    ],
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "opening gate: the first two sentences run 51 words before the answer"
+    ]
+  },
+  {
     "at": "2026-12-27T19:10:21.299Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

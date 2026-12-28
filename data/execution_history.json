@@ -1,16 +1,24 @@
 [
   {
-    "at": "2026-12-28T10:57:21.063Z",
-    "status": "no_article_passed",
-    "title": "",
+    "at": "2026-12-28T11:08:33.097Z",
+    "status": "published",
+    "title": "انخفاض سعر هاتف سامسونج جالاكسي S26 ألترا على متجر أمانزون",
     "errors": [
       "feed aitnews: HTTP 403",
-      "layer rejected: missing",
-      "layer retry gemini:gemini-3.1-flash-lite: fetch failed",
-      "no editorial layer for Google Trends - not publishing without one",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+      "layer rejected: filler phrasing: قبل إتمام عملية الشراء"
     ],
-    "provider": ""
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-28T10:15:34.164Z",
+    "status": "published",
+    "title": "أفضل موبايل البطارية في مصر — الأسعار المرصودة",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: too short (32w)",
+      "layer retry gemini:gemini-3.1-flash-lite: Bad control character in string literal in JSON at position 186"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
   },
   {
     "at": "2026-12-28T07:29:20.643Z",
@@ -577,16 +585,5 @@
       "candidate rejected: evergreen daily cap: 6 permanent pages already today"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-23T01:01:19.377Z",
-    "status": "published",
-    "title": "فيفو Y05e ولا فيفو Y05 4G؟ مقارنة الأسعار والمواصفات المرصودة",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797969367802-t4io7u",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

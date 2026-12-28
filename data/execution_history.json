@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-28T23:01:16.475Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-28T14:29:21.625Z",
     "status": "no_article_passed",
     "title": "",
@@ -574,15 +581,5 @@
       "layer rejected: missing"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-23T09:29:24.580Z",
-    "status": "published",
-    "title": "استثمارات سامسونج وTSMC في تكساس تدعم صناعة أشباه الموصلات",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: source returned a protection page"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

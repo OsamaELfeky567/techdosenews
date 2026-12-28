@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-28T13:08:03.934Z",
+    "status": "published",
+    "title": "تفاصيل تسريبات سلسلة سامسونج جالاكسي الجديدة ومواصفاتها المرتقبة",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "feed techxar: fetch failed",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-28T12:15:33.020Z",
     "status": "published",
     "title": "مستقبل الحفظ الذاتي للعملات الرقمية في ظل تحديات الأمن السيبراني",
@@ -568,17 +579,6 @@
     "errors": [
       "feed insideevs: HTTP 404",
       "body rejected: number written in words: \"الاول\""
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-23T02:57:35.454Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed techxar: fetch failed",
-      "feed insideevs: HTTP 404",
-      "structure: 1 empty <li>"
     ],
     "provider": ""
   }

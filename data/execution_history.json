@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-28T05:01:37.489Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "opening gate: the first two sentences run 56 words before the answer"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-28T04:01:20.237Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -576,18 +586,5 @@
       "candidate rejected: evergreen daily cap: 6 permanent pages already today"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-22T21:57:31.329Z",
-    "status": "published",
-    "title": "جيميني توسع نشاط التنبؤات",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

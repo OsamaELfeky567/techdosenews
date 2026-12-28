@@ -2790,20 +2790,24 @@
    }
   },
   "2026-12-28": {
-   "runs": 1,
+   "runs": 2,
    "rejected": [
     {
      "at": "2026-12-28T03:29:48.048Z",
      "reason": "opening gate: the first two sentences run 51 words before the answer"
+    },
+    {
+     "at": "2026-12-28T05:02:12.859Z",
+     "reason": "opening gate: the first two sentences run 56 words before the answer"
     }
    ],
    "counts": {
-    "opening gate: the first two sentences run N words before the answer": 1
+    "opening gate: the first two sentences run N words before the answer": 2
    },
    "ai_failures": {},
    "question_only": [],
    "statuses": {
-    "no_article_passed": 1
+    "no_article_passed": 2
    },
    "runs_list": [
     {
@@ -2816,14 +2820,25 @@
       "passed": 0,
       "rejected": 2
      }
+    },
+    {
+     "at": "2026-12-28T05:02:12.859Z",
+     "tried": 1,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 0,
+      "rejected": 2
+     }
     }
    ],
    "opening_gate": {
     "passed": 0,
-    "rejected": 2,
+    "rejected": 4,
     "reasons": {
-     "the first two sentences run N words before the answer": 1,
-     "still weak after the reorder (the first two sentences run N words befo": 1
+     "the first two sentences run N words before the answer": 2,
+     "still weak after the reorder (the first two sentences run N words befo": 2
     },
     "share_passed": 0
    },
@@ -2833,21 +2848,27 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 6287
+    },
+    {
+     "at": "2026-12-28T05:02:12.859Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 6822
     }
    ],
    "quality_rejection": {
-    "tried": 1,
-    "rejected": 1,
+    "tried": 2,
+    "rejected": 2,
     "share": 100
    },
    "last": {
-    "at": "2026-12-28T03:29:48.048Z",
+    "at": "2026-12-28T05:02:12.859Z",
     "status": "no_article_passed",
-    "candidates": 12,
+    "candidates": 13,
     "tried": 1,
     "rejected": 1
    }
   }
  },
- "updated": "2026-12-28T03:29:48.048Z"
+ "updated": "2026-12-28T05:02:12.859Z"
 }

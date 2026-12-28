@@ -2790,7 +2790,7 @@
    }
   },
   "2026-12-28": {
-   "runs": 2,
+   "runs": 3,
    "rejected": [
     {
      "at": "2026-12-28T03:29:48.048Z",
@@ -2807,7 +2807,8 @@
    "ai_failures": {},
    "question_only": [],
    "statuses": {
-    "no_article_passed": 2
+    "no_article_passed": 2,
+    "published": 1
    },
    "runs_list": [
     {
@@ -2831,13 +2832,24 @@
       "passed": 0,
       "rejected": 2
      }
+    },
+    {
+     "at": "2026-12-28T05:33:17.384Z",
+     "tried": 1,
+     "rejected": 0,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 0,
+      "rejected": 1
+     }
     }
    ],
    "opening_gate": {
     "passed": 0,
-    "rejected": 4,
+    "rejected": 5,
     "reasons": {
-     "the first two sentences run N words before the answer": 2,
+     "the first two sentences run N words before the answer": 3,
      "still weak after the reorder (the first two sentences run N words befo": 2
     },
     "share_passed": 0
@@ -2854,21 +2866,57 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 6822
+    },
+    {
+     "at": "2026-12-28T05:33:17.384Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 5866
+    },
+    {
+     "at": "2026-12-28T05:33:17.384Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4615
+    },
+    {
+     "at": "2026-12-28T05:33:17.384Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 5242
+    },
+    {
+     "at": "2026-12-28T05:33:17.384Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1851
+    },
+    {
+     "at": "2026-12-28T05:33:17.384Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1670
+    },
+    {
+     "at": "2026-12-28T05:33:17.384Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1859
     }
    ],
    "quality_rejection": {
-    "tried": 2,
+    "tried": 3,
     "rejected": 2,
-    "share": 100
+    "share": 66.7
    },
    "last": {
-    "at": "2026-12-28T05:02:12.859Z",
-    "status": "no_article_passed",
+    "at": "2026-12-28T05:33:17.384Z",
+    "status": "published",
     "candidates": 13,
     "tried": 1,
-    "rejected": 1
+    "rejected": 0
    }
   }
  },
- "updated": "2026-12-28T05:02:12.859Z"
+ "updated": "2026-12-28T05:33:17.384Z"
 }

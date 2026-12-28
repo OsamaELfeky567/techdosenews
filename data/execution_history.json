@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-28T05:32:38.258Z",
+    "status": "published",
+    "title": "اختراق أحد موردي سامسونج يتسبب في تسرب آلاف السجلات الشخصية",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1281"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-28T05:01:37.489Z",
     "status": "no_article_passed",
     "title": "",
@@ -573,18 +583,5 @@
       "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-22T22:43:20.691Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed insideevs: HTTP 404",
-      "candidate rejected: same Arabic story within 72h as art-1797937319302-lxafj4",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today",
-      "candidate rejected: evergreen daily cap: 6 permanent pages already today"
-    ],
-    "provider": ""
   }
 ]

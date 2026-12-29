@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-29T03:01:25.701Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-29T01:29:24.567Z",
     "status": "published",
     "title": "وزارة النقل السعودية تعلن بدء أولى مراحل تجارب تسلا للقيادة الذاتية",
@@ -561,15 +568,5 @@
       "candidate rejected: same Arabic story within 72h as art-1798018197080-9pt7f1"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-24T05:16:40.736Z",
-    "status": "published",
-    "title": "مايكروسوفت تعزز كفاءة استهلاك الذاكرة في نظام ويندوز 11 عبر تحديثات مرتقبة",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 29"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

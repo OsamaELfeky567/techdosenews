@@ -172,7 +172,7 @@
     ]
    }
   },
-  "bs_key": null
+  "bs_key": "samsung|s26 5g|256"
  },
  {
   "slug": "galaxy-a17",
@@ -242,7 +242,7 @@
   "name_ar": "سامسونج جالاكسي A07",
   "name_en": "Samsung Galaxy A07",
   "launch": "",
-  "bs_key": "samsung|a07 4g|256",
+  "bs_key": null,
   "keywords": [
    "galaxy a07",
    "جالكسي A07",
@@ -272,7 +272,7 @@
   "name_ar": "شاومي ريدمي A7 برو",
   "name_en": "Redmi A7 Pro",
   "launch": "",
-  "bs_key": "xiaomi|mi a7 pro 4g|128",
+  "bs_key": null,
   "keywords": [
    "redmi a7 pro",
    "ريدمي A7 برو",
@@ -362,7 +362,7 @@
   "name_ar": "سامسونج جالاكسي A57 5G",
   "name_en": "Samsung Galaxy A57 5G",
   "launch": "",
-  "bs_key": "samsung|a57 5g|256",
+  "bs_key": null,
   "keywords": [
    "galaxy a57",
    "جالكسي A57",
@@ -392,7 +392,7 @@
   "name_ar": "هونر 600 5G",
   "name_en": "HONOR 600 5G",
   "launch": "أبريل 2026",
-  "bs_key": "honor|600 5g|256",
+  "bs_key": null,
   "keywords": [
    "honor 600",
    "هونر 600"
@@ -421,7 +421,7 @@
   "name_ar": "آيفون 18 برو",
   "name_en": "iPhone 18 Pro",
   "launch": "2026",
-  "bs_key": "apple|iphone 18 pro 5g|256",
+  "bs_key": null,
   "keywords": [
    "iphone 18 pro",
    "آيفون 18 برو",
@@ -451,7 +451,7 @@
   "name_ar": "آيفون 18 برو ماكس",
   "name_en": "iPhone 18 Pro Max",
   "launch": "2026",
-  "bs_key": "apple|iphone 18 pro max 5g|256",
+  "bs_key": null,
   "keywords": [
    "iphone 18 pro max",
    "آيفون 18 برو ماكس",
@@ -691,7 +691,7 @@
   "name_ar": "أوبو A6 4G",
   "name_en": "OPPO A6 4G",
   "launch": "",
-  "bs_key": "oppo|a6 4g|128",
+  "bs_key": "oppo|a6 4g|256",
   "keywords": [
    "oppo a6 4g",
    "أوبو a6 4g",
@@ -783,7 +783,7 @@
   "name_ar": "إنفينكس سمارت 20",
   "name_en": "Infinix Smart 20",
   "launch": "",
-  "bs_key": "infinix|20 4g|128",
+  "bs_key": "infinix|20 4g|64",
   "keywords": [
    "infinix smart 20",
    "إنفينكس سمارت 20",
@@ -814,7 +814,7 @@
   "name_ar": "سامسونج جالاكسي A07s",
   "name_en": "Samsung Galaxy A07s",
   "launch": "2026",
-  "bs_key": "samsung|a07s 4g|64",
+  "bs_key": null,
   "keywords": [
    "galaxy a07s",
    "جالاكسي a07s",
@@ -875,7 +875,7 @@
   "name_ar": "ريلمي نوت 70",
   "name_en": "realme Note 70",
   "launch": "2025",
-  "bs_key": "realme|note 70 4g|128",
+  "bs_key": null,
   "keywords": [
    "realme note 70",
    "ريلمي نوت 70",
@@ -1150,7 +1150,7 @@
   "name_ar": "فيفو Y05 4G",
   "name_en": "vivo Y05 4G",
   "launch": "2026",
-  "bs_key": "vivo|y05 4g|64",
+  "bs_key": null,
   "keywords": [
    "vivo y05",
    "y05 4g",
@@ -1211,7 +1211,7 @@
   "name_ar": "آيفون 16",
   "name_en": "iPhone 16",
   "launch": "2024",
-  "bs_key": null,
+  "bs_key": "apple|iphone 16|128",
   "keywords": [
    "iphone 16",
    "آيفون 16",
@@ -1383,7 +1383,7 @@
    "os": "واجهة One UI 9",
    "weight": "196 جرام"
   },
-  "bs_key": "samsung|a18 4g|256"
+  "bs_key": null
  },
  {
   "slug": "redmi-note-15",
@@ -1413,7 +1413,7 @@
    "weight": "183.7 جرام",
    "thickness": "7.94 مم"
   },
-  "bs_key": "xiaomi|mi note 15 4g|256"
+  "bs_key": null
  },
  {
   "slug": "infinix-hot-70",
@@ -1561,6 +1561,6 @@
    "weight": "224 جرام",
    "thickness": "8.45 مم"
   },
-  "bs_key": "xiaomi|mi note 17 4g|256"
+  "bs_key": null
  }
 ]

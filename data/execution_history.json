@@ -1,586 +1,575 @@
 [
- {
-  "at": "2026-12-29T00:01:23.560Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed gsmarena: HTTP 503",
-   "body rejected: number written in words: \"الثالث\""
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-28T23:23:41.591Z",
-  "status": "published",
-  "title": "تسريبات جديدة تكشف تفاصيل هواتف آيفون 20 برو المرتقبة مقارنة بالإصدارات السابقة",
-  "errors": [
-   "feed gizmochina: HTTP 403",
-   "feed techxar: fetch failed"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-28T23:01:16.475Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-28T14:29:21.625Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "structure: 2 empty <p>",
-   "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 5259",
-   "layer rejected: missing",
-   "layer retry gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-   "layer retry gemini:gemini-3.1-flash-lite: fetch failed"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-28T13:08:03.934Z",
-  "status": "published",
-  "title": "تفاصيل تسريبات سلسلة سامسونج جالاكسي الجديدة ومواصفاتها المرتقبة",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "feed techxar: fetch failed",
-   "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-28T12:15:33.020Z",
-  "status": "published",
-  "title": "مستقبل الحفظ الذاتي للعملات الرقمية في ظل تحديات الأمن السيبراني",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "opening gate: the first two sentences carry no fact (no number, company or product)",
-   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-  ],
-  "provider": "gemini:gemini-3.1-flash-lite"
- },
- {
-  "at": "2026-12-28T11:32:26.350Z",
-  "status": "published",
-  "title": "منصة جوسبكس تستأنف الإيداعات والسحب بعد توقف",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "structure: 1 empty <li>",
-   "opening gate: the first two sentences carry no fact (no number, company or product)"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-28T11:08:33.097Z",
-  "status": "published",
-  "title": "انخفاض سعر هاتف سامسونج جالاكسي S26 ألترا على متجر أمانزون",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "layer rejected: filler phrasing: قبل إتمام عملية الشراء"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-28T10:15:34.164Z",
-  "status": "published",
-  "title": "أفضل موبايل البطارية في مصر — الأسعار المرصودة",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "layer rejected: too short (32w)",
-   "layer retry gemini:gemini-3.1-flash-lite: Bad control character in string literal in JSON at position 186"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-28T07:29:20.643Z",
-  "status": "published",
-  "title": "أدوات الذكاء الاصطناعي تعيد تشكيل قطاع الألعاب عبر تعديل الألعاب ونقلها",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "layer rejected: missing",
-   "no editorial layer for IGN - not publishing without one"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-28T05:32:38.258Z",
-  "status": "published",
-  "title": "اختراق أحد موردي سامسونج يتسبب في تسرب آلاف السجلات الشخصية",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1281"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-28T05:01:37.489Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "opening gate: the first two sentences run 56 words before the answer"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-28T04:01:20.237Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-28T03:29:21.824Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "opening gate: the first two sentences run 51 words before the answer"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-28T02:01:18.037Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-28T01:01:34.458Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-28T00:01:24.913Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-27T23:01:23.942Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-27T19:10:21.299Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "candidate rejected: source returned a protection page",
-   "structure: 1 empty <li>",
-   "layer rejected: no sourced added fact",
-   "no editorial layer for عرب هاردوير - not publishing without one"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-27T17:23:23.506Z",
-  "status": "published",
-  "title": "إنفينكس سمارت 20 ولا إنفينكس هوت 70؟ مقارنة الأسعار والمواصفات المرصودة",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "opening gate: the first two sentences run 60 words before the answer",
-   "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 852"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-27T15:01:22.607Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "layer rejected: missing",
-   "no editorial layer for عرب هاردوير - not publishing without one",
-   "layer rejected: missing",
-   "no editorial layer for Google Trends - not publishing without one"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-27T13:01:20.784Z",
-  "status": "published",
-  "title": "سعر ومواصفات فيفو Y05 128 4G في مصر",
-  "errors": [
-   "feed aitnews: HTTP 403"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-27T11:18:50.032Z",
-  "status": "published",
-  "title": "تفاصيل ألوان وموعد إطلاق هاتف سامسونج جالاكسي S27 ألترا القادم",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "opening gate: the first two sentences carry no fact (no number, company or product)"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-27T10:08:42.574Z",
-  "status": "published",
-  "title": "تجربة لعبة ببجي موبايل فلاش الجديدة على نظام أندرويد بحجم صغير",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "structure: 2 empty <li>"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-27T08:29:21.175Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "layer rejected: missing",
-   "no editorial layer for عرب هاردوير - not publishing without one",
-   "opening gate: the first two sentences carry no fact (no number, company or product)"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-27T05:01:16.806Z",
-  "status": "published",
-  "title": "سعر ومواصفات ريلمي نوت 70 4G في مصر",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-27T04:15:26.652Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "feed techxar: fetch failed",
-   "structure: 2 empty <li>"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-27T03:01:25.619Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-27T02:01:19.858Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-27T01:01:18.467Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-26T13:29:34.213Z",
-  "status": "published",
-  "title": "سعر ومواصفات أوبو A6x 4G في مصر",
-  "errors": [
-   "feed gizmochina: HTTP 403",
-   "feed techxar: fetch failed",
-   "feed aitnews: HTTP 403"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-26T10:58:55.070Z",
-  "status": "published",
-  "title": "شركة Launchnodes تنهي عملها كمدقق لشبكة إيثريوم عبر بروتوكول Lido بعد خرق أمني",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "candidate rejected: source returned a protection page",
-   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-   "body rejected: number written in words: \"واحد\""
-  ],
-  "provider": "gemini:gemini-3.1-flash-lite"
- },
- {
-  "at": "2026-12-26T10:16:43.995Z",
-  "status": "published",
-  "title": "سعر ومواصفات أوبو A6x 4G في مصر",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "candidate rejected: source returned a protection page",
-   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-  ],
-  "provider": "gemini:gemini-3.1-flash-lite"
- },
- {
-  "at": "2026-12-26T05:32:31.858Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "candidate rejected: source returned a protection page"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-26T04:01:18.896Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-26T03:43:28.548Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "candidate rejected: source returned a protection page"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-26T03:01:22.847Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-26T02:01:20.078Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-26T01:01:27.280Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-26T00:01:18.363Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "feed gsmarena: HTTP 503",
-   "candidate rejected: source returned a protection page"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-25T17:32:28.454Z",
-  "status": "published",
-  "title": "أوبو A6x ولا أوبو A6 4G؟ مقارنة الأسعار والمواصفات المرصودة",
-  "errors": [
-   "feed aitnews: HTTP 403"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-25T16:57:35.084Z",
-  "status": "published",
-  "title": "ريلمي C100i ولا ريلمي نوت 70؟ مقارنة الأسعار والمواصفات المرصودة",
-  "errors": [
-   "feed techwd: This operation was aborted",
-   "layer rejected: too short (14w)"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-25T14:29:25.074Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "layer rejected: missing",
-   "no editorial layer for The Verge - not publishing without one",
-   "layer rejected: missing",
-   "no editorial layer for Engadget - not publishing without one"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-25T11:56:59.273Z",
-  "status": "published",
-  "title": "أسعار هواتف سامسونج جالاكسي S وA في مصر والسعودية والإمارات",
-  "errors": [
-   "feed aitnews: HTTP 403"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-25T11:03:55.142Z",
-  "status": "published",
-  "title": "تسريبات تشير إلى توقعات منخفضة لمبيعات هاتف آيفون إير 2",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-  ],
-  "provider": "gemini:gemini-3.1-flash-lite"
- },
- {
-  "at": "2026-12-25T10:15:47.719Z",
-  "status": "published",
-  "title": "ارتفاع عملة بيتكوين ليصل سعرها إلى 50 ألف دولار في يوم عيد الميلاد",
-  "errors": [
-   "feed gizmochina: HTTP 403",
-   "feed aitnews: HTTP 403",
-   "feed techxar: fetch failed",
-   "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-25T07:29:18.257Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "structure: 1 empty <li>; 1 empty <p>",
-   "layer rejected: missing",
-   "no editorial layer for Engadget - not publishing without one",
-   "layer rejected: missing",
-   "no editorial layer for Google Trends - not publishing without one"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-25T06:15:19.559Z",
-  "status": "published",
-  "title": "سعر ومواصفات سامسونج A27 5G في مصر",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-   "expand gemini:gemini-3.1-flash-lite: fetch failed",
-   "structure: 3 empty <p>"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-25T05:32:32.785Z",
-  "status": "published",
-  "title": "Tencent تطلق نموذج الذكاء الاصطناعي Hy4.1 flash مفتوح الأوزان",
-  "errors": [
-   "feed aitnews: HTTP 403"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-25T05:01:36.930Z",
-  "status": "no_article_passed",
-  "title": "",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "thin after dropping unverified numbers (645w)"
-  ],
-  "provider": ""
- },
- {
-  "at": "2026-12-25T03:01:28.201Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-25T02:01:26.404Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-25T00:01:32.918Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-24T23:01:17.529Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-24T22:01:18.440Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- },
- {
-  "at": "2026-12-24T17:32:30.542Z",
-  "status": "published",
-  "title": "إنفينكس سمارت 20 ولا إنفينكس سمارت 10؟ مقارنة الأسعار والمواصفات المرصودة",
-  "errors": [
-   "candidate rejected: same Arabic story within 72h as art-1797983883373-ej6rec",
-   "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-24T15:29:20.130Z",
-  "status": "published",
-  "title": "أمازون تسحب ألعاب أطفال ذكاء اصطناعي بسبب الجنس والأسلحة",
-  "errors": [
-   "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1042"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-24T05:57:20.287Z",
-  "status": "published",
-  "title": "سعر ومواصفات فيفو Y31D 4G في مصر",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "candidate rejected: same Arabic story within 72h as art-1798018197080-9pt7f1"
-  ],
-  "provider": "gemini:gemini-3.5-flash-lite"
- },
- {
-  "at": "2026-12-24T05:16:40.736Z",
-  "status": "published",
-  "title": "مايكروسوفت تعزز كفاءة استهلاك الذاكرة في نظام ويندوز 11 عبر تحديثات مرتقبة",
-  "errors": [
-   "feed aitnews: HTTP 403",
-   "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 29"
-  ],
-  "provider": "gemini:gemini-3.1-flash-lite"
- },
- {
-  "at": "2026-12-23T17:01:48.349Z",
-  "status": "published",
-  "title": "فيفو قد تعمل على هاتف ببطارية ضخمة بسعة 15000 مللي أمبير في العام المقبل",
-  "errors": [
-   "feed vgc: HTTP 403",
-   "feed aitnews: HTTP 403",
-   "feed techxar: fetch failed",
-   "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-   "thin after dropping unverified numbers (581w)"
-  ],
-  "provider": "gemini:gemini-3.1-flash-lite"
- },
- {
-  "at": "2026-12-28T23:57:35.794Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
-  "provider": ""
- }
+  {
+    "at": "2026-12-29T01:29:24.567Z",
+    "status": "published",
+    "title": "وزارة النقل السعودية تعلن بدء أولى مراحل تجارب تسلا للقيادة الذاتية",
+    "errors": [
+      "layer rejected: too short (23w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-29T00:01:23.560Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed gsmarena: HTTP 503",
+      "body rejected: number written in words: \"الثالث\""
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-28T23:23:41.591Z",
+    "status": "published",
+    "title": "تسريبات جديدة تكشف تفاصيل هواتف آيفون 20 برو المرتقبة مقارنة بالإصدارات السابقة",
+    "errors": [
+      "feed gizmochina: HTTP 403",
+      "feed techxar: fetch failed"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-28T23:01:16.475Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-28T14:29:21.625Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "structure: 2 empty <p>",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 5259",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "layer retry gemini:gemini-3.1-flash-lite: fetch failed"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-28T13:08:03.934Z",
+    "status": "published",
+    "title": "تفاصيل تسريبات سلسلة سامسونج جالاكسي الجديدة ومواصفاتها المرتقبة",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "feed techxar: fetch failed",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-28T12:15:33.020Z",
+    "status": "published",
+    "title": "مستقبل الحفظ الذاتي للعملات الرقمية في ظل تحديات الأمن السيبراني",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
+    "at": "2026-12-28T11:32:26.350Z",
+    "status": "published",
+    "title": "منصة جوسبكس تستأنف الإيداعات والسحب بعد توقف",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "structure: 1 empty <li>",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-28T11:08:33.097Z",
+    "status": "published",
+    "title": "انخفاض سعر هاتف سامسونج جالاكسي S26 ألترا على متجر أمانزون",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: filler phrasing: قبل إتمام عملية الشراء"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-28T10:15:34.164Z",
+    "status": "published",
+    "title": "أفضل موبايل البطارية في مصر — الأسعار المرصودة",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: too short (32w)",
+      "layer retry gemini:gemini-3.1-flash-lite: Bad control character in string literal in JSON at position 186"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-28T07:29:20.643Z",
+    "status": "published",
+    "title": "أدوات الذكاء الاصطناعي تعيد تشكيل قطاع الألعاب عبر تعديل الألعاب ونقلها",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: missing",
+      "no editorial layer for IGN - not publishing without one"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-28T05:32:38.258Z",
+    "status": "published",
+    "title": "اختراق أحد موردي سامسونج يتسبب في تسرب آلاف السجلات الشخصية",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1281"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-28T05:01:37.489Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "opening gate: the first two sentences run 56 words before the answer"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-28T04:01:20.237Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-28T03:29:21.824Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "opening gate: the first two sentences run 51 words before the answer"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-28T02:01:18.037Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-28T01:01:34.458Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-28T00:01:24.913Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-27T23:01:23.942Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-27T19:10:21.299Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "candidate rejected: source returned a protection page",
+      "structure: 1 empty <li>",
+      "layer rejected: no sourced added fact",
+      "no editorial layer for عرب هاردوير - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-27T17:23:23.506Z",
+    "status": "published",
+    "title": "إنفينكس سمارت 20 ولا إنفينكس هوت 70؟ مقارنة الأسعار والمواصفات المرصودة",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "opening gate: the first two sentences run 60 words before the answer",
+      "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 852"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-27T15:01:22.607Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: missing",
+      "no editorial layer for عرب هاردوير - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for Google Trends - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-27T13:01:20.784Z",
+    "status": "published",
+    "title": "سعر ومواصفات فيفو Y05 128 4G في مصر",
+    "errors": [
+      "feed aitnews: HTTP 403"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-27T11:18:50.032Z",
+    "status": "published",
+    "title": "تفاصيل ألوان وموعد إطلاق هاتف سامسونج جالاكسي S27 ألترا القادم",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-27T10:08:42.574Z",
+    "status": "published",
+    "title": "تجربة لعبة ببجي موبايل فلاش الجديدة على نظام أندرويد بحجم صغير",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "structure: 2 empty <li>"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-27T08:29:21.175Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: missing",
+      "no editorial layer for عرب هاردوير - not publishing without one",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-27T05:01:16.806Z",
+    "status": "published",
+    "title": "سعر ومواصفات ريلمي نوت 70 4G في مصر",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-27T04:15:26.652Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "feed techxar: fetch failed",
+      "structure: 2 empty <li>"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-27T03:01:25.619Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-27T02:01:19.858Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-27T01:01:18.467Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-26T13:29:34.213Z",
+    "status": "published",
+    "title": "سعر ومواصفات أوبو A6x 4G في مصر",
+    "errors": [
+      "feed gizmochina: HTTP 403",
+      "feed techxar: fetch failed",
+      "feed aitnews: HTTP 403"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-26T10:58:55.070Z",
+    "status": "published",
+    "title": "شركة Launchnodes تنهي عملها كمدقق لشبكة إيثريوم عبر بروتوكول Lido بعد خرق أمني",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "candidate rejected: source returned a protection page",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "body rejected: number written in words: \"واحد\""
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
+    "at": "2026-12-26T10:16:43.995Z",
+    "status": "published",
+    "title": "سعر ومواصفات أوبو A6x 4G في مصر",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "candidate rejected: source returned a protection page",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
+    "at": "2026-12-26T05:32:31.858Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-26T04:01:18.896Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-26T03:43:28.548Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-26T03:01:22.847Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-26T02:01:20.078Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-26T01:01:27.280Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-26T00:01:18.363Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "feed gsmarena: HTTP 503",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-25T17:32:28.454Z",
+    "status": "published",
+    "title": "أوبو A6x ولا أوبو A6 4G؟ مقارنة الأسعار والمواصفات المرصودة",
+    "errors": [
+      "feed aitnews: HTTP 403"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-25T16:57:35.084Z",
+    "status": "published",
+    "title": "ريلمي C100i ولا ريلمي نوت 70؟ مقارنة الأسعار والمواصفات المرصودة",
+    "errors": [
+      "feed techwd: This operation was aborted",
+      "layer rejected: too short (14w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-25T14:29:25.074Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "layer rejected: missing",
+      "no editorial layer for The Verge - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for Engadget - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-25T11:56:59.273Z",
+    "status": "published",
+    "title": "أسعار هواتف سامسونج جالاكسي S وA في مصر والسعودية والإمارات",
+    "errors": [
+      "feed aitnews: HTTP 403"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-25T11:03:55.142Z",
+    "status": "published",
+    "title": "تسريبات تشير إلى توقعات منخفضة لمبيعات هاتف آيفون إير 2",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
+    "at": "2026-12-25T10:15:47.719Z",
+    "status": "published",
+    "title": "ارتفاع عملة بيتكوين ليصل سعرها إلى 50 ألف دولار في يوم عيد الميلاد",
+    "errors": [
+      "feed gizmochina: HTTP 403",
+      "feed aitnews: HTTP 403",
+      "feed techxar: fetch failed",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-25T07:29:18.257Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "structure: 1 empty <li>; 1 empty <p>",
+      "layer rejected: missing",
+      "no editorial layer for Engadget - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for Google Trends - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-25T06:15:19.559Z",
+    "status": "published",
+    "title": "سعر ومواصفات سامسونج A27 5G في مصر",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.1-flash-lite: fetch failed",
+      "structure: 3 empty <p>"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-25T05:32:32.785Z",
+    "status": "published",
+    "title": "Tencent تطلق نموذج الذكاء الاصطناعي Hy4.1 flash مفتوح الأوزان",
+    "errors": [
+      "feed aitnews: HTTP 403"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-25T05:01:36.930Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "thin after dropping unverified numbers (645w)"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-25T03:01:28.201Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-25T02:01:26.404Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-25T00:01:32.918Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-24T23:01:17.529Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-24T22:01:18.440Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-24T17:32:30.542Z",
+    "status": "published",
+    "title": "إنفينكس سمارت 20 ولا إنفينكس سمارت 10؟ مقارنة الأسعار والمواصفات المرصودة",
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1797983883373-ej6rec",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-24T15:29:20.130Z",
+    "status": "published",
+    "title": "أمازون تسحب ألعاب أطفال ذكاء اصطناعي بسبب الجنس والأسلحة",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1042"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-24T05:57:20.287Z",
+    "status": "published",
+    "title": "سعر ومواصفات فيفو Y31D 4G في مصر",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "candidate rejected: same Arabic story within 72h as art-1798018197080-9pt7f1"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-24T05:16:40.736Z",
+    "status": "published",
+    "title": "مايكروسوفت تعزز كفاءة استهلاك الذاكرة في نظام ويندوز 11 عبر تحديثات مرتقبة",
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 29"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  }
 ]

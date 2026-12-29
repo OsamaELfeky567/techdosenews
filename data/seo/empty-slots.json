@@ -1,5 +1,23 @@
 [
   {
+    "at": "2026-12-29T00:01:23.560Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 27,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "سنغافورة تتّهم «ميجاسبيد» بالتآمر لنقل 576 خادمًا برقاقات إنفيديا",
+        "source": "AIT News",
+        "reason": "body number written in words: \"الثالث\""
+      }
+    ],
+    "errors": [
+      "feed gsmarena: HTTP 503",
+      "body rejected: number written in words: \"الثالث\""
+    ]
+  },
+  {
     "at": "2026-12-28T14:29:21.625Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

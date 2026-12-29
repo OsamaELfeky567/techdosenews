@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-29T12:33:59.098Z",
+    "status": "published",
+    "title": "أنثروبيك توقف اختبار Claude لمكافحة الاحتيال وتحذف البيانات",
+    "errors": [
+      "candidate rejected: same product version within 72h: a185g, a175g (already art-1798542159331-v2jbhg)",
+      "candidate rejected: source returned a protection page",
+      "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1282"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-29T12:15:21.060Z",
     "status": "no_article_passed",
     "title": "",
@@ -571,13 +582,6 @@
       "feed aitnews: HTTP 403",
       "thin after dropping unverified numbers (645w)"
     ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-25T03:01:28.201Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
     "provider": ""
   }
 ]

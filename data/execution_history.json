@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-29T11:32:29.248Z",
+    "status": "published",
+    "title": "كافيار تطلق إصدارات ذهبية فاخرة من هواتف آيفون الثامنة عشرة برو",
+    "errors": [
+      "feed techxar: HTTP 403",
+      "candidate rejected: same product version within 72h: a185g, a175g (already art-1798542159331-v2jbhg)",
+      "candidate rejected: source returned a protection page",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-29T11:01:30.154Z",
     "status": "published",
     "title": "تسريبات تشير إلى دعم الاتصال عبر الأقمار الصناعية في هاتف سامسونج جالاكسي A18",
@@ -557,13 +569,6 @@
   },
   {
     "at": "2026-12-25T02:01:26.404Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-25T00:01:32.918Z",
     "status": "trend_quiet_hours",
     "title": "",
     "errors": [],

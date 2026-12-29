@@ -1,5 +1,42 @@
 [
   {
+    "at": "2026-12-29T12:15:21.060Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 29,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "هاتف Galaxy A18 5G يتفوق على A17 5G بنحو 17% في عمر البطارية",
+        "source": "التقنية بلا حدود",
+        "reason": "same product version within 72h: a185g, a175g (already art-1798542159331-v2jbhg)"
+      },
+      {
+        "title": "تحديثات سامسونج الجديدة تصل إلى أجهزة Galaxy Tab S8 في مصر والسعودية والإمارات",
+        "source": "التقنية بلا حدود",
+        "reason": "source is a protection page, not a story"
+      },
+      {
+        "title": "أنثروبيك أوقفت اختبارًا لمكافحة الاحتيال في Claude وتحذف ما جمعه",
+        "source": "عرب هاردوير",
+        "reason": "structure 1 empty <li>"
+      },
+      {
+        "title": "«بلاك بورد» تعود لمعظم المؤسسات.. وخدمتها السحابية تعمل في السعودية",
+        "source": "AIT News",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same product version within 72h: a185g, a175g (already art-1798542159331-v2jbhg)",
+      "candidate rejected: source returned a protection page",
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "expand gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "structure: 1 empty <li>",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ]
+  },
+  {
     "at": "2026-12-29T06:16:51.510Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

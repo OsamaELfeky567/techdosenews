@@ -81,7 +81,7 @@
   {
    "symbol": "ANT",
    "name": "أنثروبيك",
-   "name_en": "Anthropic, PBC",
+   "name_en": "Anthropic, PBC Class A Common Stock",
    "role": "كلود والنماذج التجارية",
    "currency": "USD",
    "price": 154.16,
@@ -139,6 +139,21 @@
    "fx": null
   },
   {
+   "symbol": "005930.KS",
+   "name": "سامسونج",
+   "name_en": "Samsung Electronics Co., Ltd.",
+   "role": "ذاكرة وشرائح",
+   "currency": "KRW",
+   "price": 181100,
+   "prev": 178134,
+   "market_cap_usd": 943447978122,
+   "date": "2026-12-29",
+   "fx": {
+    "code": "KRW",
+    "rate": 0.0008
+   }
+  },
+  {
    "symbol": "MU",
    "name": "ميكرون",
    "name_en": "Micron Technology, Inc.",
@@ -149,21 +164,6 @@
    "market_cap_usd": 843762696192,
    "date": "2026-12-29",
    "fx": null
-  },
-  {
-   "symbol": "005930.KS",
-   "name": "سامسونج",
-   "name_en": "Samsung Electronics Co., Ltd.",
-   "role": "ذاكرة وشرائح",
-   "currency": "KRW",
-   "price": 178700,
-   "prev": 183700,
-   "market_cap_usd": 814576974378,
-   "date": "2026-12-29",
-   "fx": {
-    "code": "KRW",
-    "rate": 0.0007
-   }
   },
   {
    "symbol": "AMD",
@@ -183,9 +183,9 @@
    "name_en": "AB Volvo (publ)",
    "role": "سيارات",
    "currency": "SEK",
-   "price": 352.7,
-   "prev": 353.2,
-   "market_cap_usd": 717198524416,
+   "price": 353.7,
+   "prev": 352.7,
+   "market_cap_usd": 719231975424,
    "date": "2026-12-29",
    "fx": {
     "code": "SEK",
@@ -222,9 +222,9 @@
    "name_en": "Tencent Holdings Limited",
    "role": "نماذج ونشر",
    "currency": "HKD",
-   "price": 351.8,
-   "prev": 359,
-   "market_cap_usd": 404213922582,
+   "price": 348.2,
+   "prev": 351.8,
+   "market_cap_usd": 400077615111,
    "date": "2026-12-29",
    "fx": {
     "code": "HKD",
@@ -429,13 +429,13 @@
    "name_en": "Deutsche Telekom AG",
    "role": "اتصالات",
    "currency": "EUR",
-   "price": 29.24,
-   "prev": 29.17,
-   "market_cap_usd": 149324926511,
+   "price": 29.23,
+   "prev": 29.24,
+   "market_cap_usd": 149469555563,
    "date": "2026-12-29",
    "fx": {
     "code": "EUR",
-    "rate": 1.0678
+    "rate": 1.0692
    }
   },
   {
@@ -528,13 +528,13 @@
    "name_en": "Hon Hai Precision Industry Co., Ltd.",
    "role": "تصنيع تعاقدي",
    "currency": "TWD",
-   "price": 223,
-   "prev": 225,
-   "market_cap_usd": 94784533771,
+   "price": 229,
+   "prev": 223,
+   "market_cap_usd": 97657096294,
    "date": "2026-12-29",
    "fx": {
     "code": "TWD",
-    "rate": 0.0302
+    "rate": 0.0303
    }
   },
   {
@@ -555,9 +555,9 @@
    "name_en": "Xiaomi Corporation",
    "role": "أجهزة ونماذج على الجهاز",
    "currency": "HKD",
-   "price": 23.94,
-   "prev": 25.28,
-   "market_cap_usd": 78533922626,
+   "price": 23.98,
+   "prev": 23.94,
+   "market_cap_usd": 78665136944,
    "date": "2026-12-29",
    "fx": {
     "code": "HKD",
@@ -625,6 +625,21 @@
    "fx": null
   },
   {
+   "symbol": "005380.KS",
+   "name": "هيونداي",
+   "name_en": "Hyundai Motor Company",
+   "role": "سيارات",
+   "currency": "KRW",
+   "price": 318000,
+   "prev": 311000,
+   "market_cap_usd": 66844267171,
+   "date": "2026-12-29",
+   "fx": {
+    "code": "KRW",
+    "rate": 0.0008
+   }
+  },
+  {
    "symbol": "NTDOY",
    "name": "نينتندو",
    "name_en": "Nintendo Co., Ltd.",
@@ -642,28 +657,13 @@
    "name_en": "BYD Company Limited",
    "role": "سيارات كهربائية",
    "currency": "HKD",
-   "price": 55,
-   "prev": 57.05,
-   "market_cap_usd": 63984490866,
+   "price": 55.7,
+   "prev": 55,
+   "market_cap_usd": 64798841661,
    "date": "2026-12-29",
    "fx": {
     "code": "HKD",
     "rate": 0.1276
-   }
-  },
-  {
-   "symbol": "005380.KS",
-   "name": "هيونداي",
-   "name_en": "Hyundai Motor Company",
-   "role": "سيارات",
-   "currency": "KRW",
-   "price": 311000,
-   "prev": 326500,
-   "market_cap_usd": 57201245186,
-   "date": "2026-12-29",
-   "fx": {
-    "code": "KRW",
-    "rate": 0.0007
    }
   },
   {
@@ -696,13 +696,13 @@
    "name_en": "Mercedes-Benz Group AG",
    "role": "سيارات",
    "currency": "EUR",
-   "price": 39.43,
-   "prev": 39.78,
-   "market_cap_usd": 39965866335,
+   "price": 39.69,
+   "prev": 39.43,
+   "market_cap_usd": 40282140451,
    "date": "2026-12-29",
    "fx": {
     "code": "EUR",
-    "rate": 1.0678
+    "rate": 1.0692
    }
   },
   {
@@ -711,13 +711,13 @@
    "name_en": "Volkswagen AG",
    "role": "سيارات",
    "currency": "EUR",
-   "price": 68.66,
-   "prev": 69.44,
-   "market_cap_usd": 36752537469,
+   "price": 69.3,
+   "prev": 68.66,
+   "market_cap_usd": 37143757003,
    "date": "2026-12-29",
    "fx": {
     "code": "EUR",
-    "rate": 1.0678
+    "rate": 1.0692
    }
   },
   {
@@ -726,13 +726,43 @@
    "name_en": "Bayerische Motoren Werke Aktiengesellschaft",
    "role": "سيارات",
    "currency": "EUR",
-   "price": 61.94,
-   "prev": 62.7,
-   "market_cap_usd": 36145398895,
+   "price": 62.1,
+   "prev": 61.94,
+   "market_cap_usd": 36286281732,
    "date": "2026-12-29",
    "fx": {
     "code": "EUR",
-    "rate": 1.0678
+    "rate": 1.0692
+   }
+  },
+  {
+   "symbol": "000270.KS",
+   "name": "كيا",
+   "name_en": "Kia Corporation",
+   "role": "سيارات",
+   "currency": "KRW",
+   "price": 109100,
+   "prev": 108900,
+   "market_cap_usd": 34074904861,
+   "date": "2026-12-29",
+   "fx": {
+    "code": "KRW",
+    "rate": 0.0008
+   }
+  },
+  {
+   "symbol": "0992.HK",
+   "name": "لينوفو",
+   "name_en": "Lenovo Group Limited",
+   "role": "حواسيب",
+   "currency": "HKD",
+   "price": 19.71,
+   "prev": 18.35,
+   "market_cap_usd": 32257448293,
+   "date": "2026-12-29",
+   "fx": {
+    "code": "HKD",
+    "rate": 0.1276
    }
   },
   {
@@ -746,36 +776,6 @@
    "market_cap_usd": 32103698432,
    "date": "2026-12-29",
    "fx": null
-  },
-  {
-   "symbol": "0992.HK",
-   "name": "لينوفو",
-   "name_en": "Lenovo Group Limited",
-   "role": "حواسيب",
-   "currency": "HKD",
-   "price": 18.35,
-   "prev": 18.93,
-   "market_cap_usd": 30031669710,
-   "date": "2026-12-29",
-   "fx": {
-    "code": "HKD",
-    "rate": 0.1276
-   }
-  },
-  {
-   "symbol": "000270.KS",
-   "name": "كيا",
-   "name_en": "Kia Corporation",
-   "role": "سيارات",
-   "currency": "KRW",
-   "price": 108900,
-   "prev": 111500,
-   "market_cap_usd": 29760884939,
-   "date": "2026-12-29",
-   "fx": {
-    "code": "KRW",
-    "rate": 0.0007
-   }
   },
   {
    "symbol": "HPQ",
@@ -826,6 +826,21 @@
    "fx": null
   },
   {
+   "symbol": "066570.KS",
+   "name": "إل جي",
+   "name_en": "LG Electronics Inc.",
+   "role": "إلكترونيات",
+   "currency": "KRW",
+   "price": 170200,
+   "prev": 170000,
+   "market_cap_usd": 24418321852,
+   "date": "2026-12-29",
+   "fx": {
+    "code": "KRW",
+    "rate": 0.0008
+   }
+  },
+  {
    "symbol": "RDDT",
    "name": "ريديت",
    "name_en": "Reddit, Inc.",
@@ -836,21 +851,6 @@
    "market_cap_usd": 21641945088,
    "date": "2026-12-29",
    "fx": null
-  },
-  {
-   "symbol": "066570.KS",
-   "name": "إل جي",
-   "name_en": "LG Electronics Inc.",
-   "role": "إلكترونيات",
-   "currency": "KRW",
-   "price": 170000,
-   "prev": 177800,
-   "market_cap_usd": 21340924307,
-   "date": "2026-12-29",
-   "fx": {
-    "code": "KRW",
-    "rate": 0.0007
-   }
   },
   {
    "symbol": "RIVN",
@@ -894,13 +894,13 @@
    "name_en": "Capcom Co., Ltd.",
    "role": "ألعاب",
    "currency": "JPY",
-   "price": 4586,
-   "prev": 4661,
-   "market_cap_usd": 11894790685,
+   "price": 4598,
+   "prev": 4586,
+   "market_cap_usd": 11733561573,
    "date": "2026-12-29",
    "fx": {
     "code": "JPY",
-    "rate": 0.0062
+    "rate": 0.0061
    }
   },
   {
@@ -945,13 +945,13 @@
    "name_en": "Ubisoft Entertainment SA",
    "role": "ألعاب",
    "currency": "EUR",
-   "price": 4.517,
-   "prev": 4.621,
-   "market_cap_usd": 670857361,
+   "price": 4.551,
+   "prev": 4.517,
+   "market_cap_usd": 676793130,
    "date": "2026-12-29",
    "fx": {
     "code": "EUR",
-    "rate": 1.0678
+    "rate": 1.0692
    }
   }
  ],

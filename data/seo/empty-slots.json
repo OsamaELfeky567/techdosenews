@@ -1,5 +1,37 @@
 [
   {
+    "at": "2026-12-29T21:35:30.615Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "Samsung Galaxy S27 Ultra colors leak - GSMArena.com news",
+        "source": "Google Trends",
+        "reason": "same source story as art-1798542159331-v2jbhg"
+      },
+      {
+        "title": "لجنة برلمانية مصرية توصي بحظر الترويج للعبة GTA 6 للأطفال",
+        "source": "عرب هاردوير",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Sony updates PlayStation privacy policy allowing it to 'develop and train AI' on users' da",
+        "source": "PC Gamer",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "feed techxar: fetch failed",
+      "candidate rejected: same source story as art-1798542159331-v2jbhg",
+      "layer rejected: filler phrasing: تعد هذه",
+      "no editorial layer for عرب هاردوير - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for PC Gamer - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-29T13:15:23.157Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

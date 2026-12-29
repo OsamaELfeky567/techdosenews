@@ -20,8 +20,8 @@
    },
    "EG": {
     "currency": "EGP",
-    "min": 109990,
-    "max": 109990,
+    "min": 104200,
+    "max": 104200,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -39,7 +39,7 @@
    "EG": {
     "currency": "EGP",
     "min": 70135,
-    "max": 72999,
+    "max": 89000,
     "n": 2,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -64,8 +64,8 @@
    },
    "EG": {
     "currency": "EGP",
-    "min": 71999,
-    "max": 71999,
+    "min": 71969,
+    "max": 71969,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -90,8 +90,8 @@
    },
    "EG": {
     "currency": "EGP",
-    "min": 55899,
-    "max": 55899,
+    "min": 47206,
+    "max": 47206,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -114,9 +114,9 @@
   "oppo-a6x": {
    "EG": {
     "currency": "EGP",
-    "min": 14000,
-    "max": 14000,
-    "n": 1,
+    "min": 9969,
+    "max": 10049,
+    "n": 2,
     "source": "egypt-catalog",
     "date": "2026-12-29"
    }
@@ -124,18 +124,22 @@
   "galaxy-a07": {
    "EG": {
     "currency": "EGP",
-    "min": 12990,
-    "max": 12990,
-    "n": 1,
+    "min": 12499,
+    "max": 13000,
+    "n": 2,
     "source": "egypt-catalog",
-    "date": "2026-12-29"
+    "date": "2026-12-29",
+    "ram_variants": [
+     4,
+     6
+    ]
    }
   },
   "redmi-a7-pro": {
    "EG": {
     "currency": "EGP",
-    "min": 9590,
-    "max": 9590,
+    "min": 8750,
+    "max": 8750,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -155,8 +159,8 @@
   "galaxy-a57-5g": {
    "EG": {
     "currency": "EGP",
-    "min": 33849,
-    "max": 33849,
+    "min": 37999,
+    "max": 37999,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -166,7 +170,7 @@
    "EG": {
     "currency": "EGP",
     "min": 29545,
-    "max": 29999,
+    "max": 29550,
     "n": 2,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -176,7 +180,7 @@
    "EG": {
     "currency": "EGP",
     "min": 109999,
-    "max": 115772,
+    "max": 115795,
     "n": 2,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -186,7 +190,7 @@
    "EG": {
     "currency": "EGP",
     "min": 114888,
-    "max": 123849,
+    "max": 120999,
     "n": 2,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -195,9 +199,9 @@
   "iphone-17-pro": {
    "EG": {
     "currency": "EGP",
-    "min": 89603,
-    "max": 89603,
-    "n": 1,
+    "min": 85444,
+    "max": 87900,
+    "n": 2,
     "source": "egypt-catalog",
     "date": "2026-12-29"
    }
@@ -239,8 +243,8 @@
   "galaxy-a27-5g": {
    "EG": {
     "currency": "EGP",
-    "min": 22264,
-    "max": 22264,
+    "min": 25770,
+    "max": 25770,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -259,7 +263,7 @@
   "infinix-smart-20": {
    "EG": {
     "currency": "EGP",
-    "min": 7715,
+    "min": 7799,
     "max": 7899,
     "n": 2,
     "source": "egypt-catalog",
@@ -269,8 +273,8 @@
   "galaxy-a07s": {
    "EG": {
     "currency": "EGP",
-    "min": 8820,
-    "max": 8820,
+    "min": 8888,
+    "max": 8888,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -279,8 +283,8 @@
   "vivo-y31d": {
    "EG": {
     "currency": "EGP",
-    "min": 16270,
-    "max": 16270,
+    "min": 15010,
+    "max": 15010,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -289,8 +293,8 @@
   "realme-note-70": {
    "EG": {
     "currency": "EGP",
-    "min": 10820,
-    "max": 10820,
+    "min": 9990,
+    "max": 9990,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -300,8 +304,8 @@
   "galaxy-a26-5g": {
    "EG": {
     "currency": "EGP",
-    "min": 20900,
-    "max": 20900,
+    "min": 20132,
+    "max": 20132,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -322,28 +326,19 @@
   "honor-x7e": {
    "EG": {
     "currency": "EGP",
-    "min": 13820,
-    "max": 13820,
+    "min": 14029,
+    "max": 14029,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
    }
   },
-  "vivo-y11d": {
-   "EG": {
-    "currency": "EGP",
-    "min": 11342,
-    "max": 11999,
-    "n": 2,
-    "source": "egypt-catalog",
-    "date": "2026-12-29"
-   }
-  },
+  "vivo-y11d": {},
   "iphone-air": {},
   "vivo-y05-4g": {
    "EG": {
     "currency": "EGP",
-    "min": 9599,
+    "min": 9099,
     "max": 10449,
     "n": 2,
     "source": "egypt-catalog",
@@ -364,8 +359,8 @@
    "EG": {
     "currency": "EGP",
     "min": 63240,
-    "max": 63240,
-    "n": 1,
+    "max": 63500,
+    "n": 2,
     "source": "egypt-catalog",
     "date": "2026-12-29"
    }
@@ -374,7 +369,7 @@
    "EG": {
     "currency": "EGP",
     "min": 9649,
-    "max": 9777,
+    "max": 10199,
     "n": 2,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -383,8 +378,8 @@
   "realme-c100i": {
    "EG": {
     "currency": "EGP",
-    "min": 9365,
-    "max": 9365,
+    "min": 9499,
+    "max": 9499,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -403,8 +398,8 @@
   "galaxy-a18": {
    "EG": {
     "currency": "EGP",
-    "min": 12950,
-    "max": 14369,
+    "min": 13999,
+    "max": 14955,
     "n": 2,
     "source": "egypt-catalog",
     "date": "2026-12-29",
@@ -417,8 +412,8 @@
   "redmi-note-15": {
    "EG": {
     "currency": "EGP",
-    "min": 19555,
-    "max": 19555,
+    "min": 18162,
+    "max": 18162,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29",
@@ -432,22 +427,18 @@
   "infinix-hot-70": {
    "EG": {
     "currency": "EGP",
-    "min": 9990,
-    "max": 12279,
-    "n": 2,
+    "min": 10150,
+    "max": 10150,
+    "n": 1,
     "source": "egypt-catalog",
-    "date": "2026-12-29",
-    "ram_variants": [
-     4,
-     6
-    ]
+    "date": "2026-12-29"
    }
   },
   "vivo-y05e": {
    "EG": {
     "currency": "EGP",
-    "min": 8429,
-    "max": 8429,
+    "min": 8978,
+    "max": 8978,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"
@@ -467,8 +458,8 @@
   "redmi-note-17": {
    "EG": {
     "currency": "EGP",
-    "min": 15444,
-    "max": 15444,
+    "min": 17099,
+    "max": 17099,
     "n": 1,
     "source": "egypt-catalog",
     "date": "2026-12-29"

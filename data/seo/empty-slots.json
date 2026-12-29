@@ -1,5 +1,37 @@
 [
   {
+    "at": "2026-12-29T13:15:23.157Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "'I Took One Picture' — GTA 6 Cal Actor Bobby Moynihan Says He Was Told to Delete Mocap Sel",
+        "source": "IGN",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "My favourite moment of the year was the worst part of GTA 6",
+        "source": "Eurogamer",
+        "reason": "structure 1 empty <h2>"
+      },
+      {
+        "title": "بنوك مصرية تقيد وصول عملاء الخارج إلى حساباتهم.. ماذا يحدث؟",
+        "source": "Google Trends",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "layer rejected: missing",
+      "no editorial layer for IGN - not publishing without one",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "structure: 1 empty <h2>",
+      "layer rejected: missing",
+      "no editorial layer for Google Trends - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-29T12:15:21.060Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

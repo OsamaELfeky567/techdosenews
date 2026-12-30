@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-30T15:57:20.347Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: source returned a protection page",
+      "layer rejected: no sourced added fact",
+      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "no editorial layer for IGN - not publishing without one",
+      "structure: 1 empty <h2>"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-30T14:57:23.313Z",
     "status": "published",
     "title": "تجربة أدوات ذكاء اصطناعي جديدة على هاتف سامسونج جالاكسي",
@@ -566,16 +579,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-26T13:29:34.213Z",
-    "status": "published",
-    "title": "سعر ومواصفات أوبو A6x 4G في مصر",
-    "errors": [
-      "feed gizmochina: HTTP 403",
-      "feed techxar: fetch failed",
-      "feed aitnews: HTTP 403"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

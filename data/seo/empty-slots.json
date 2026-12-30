@@ -1,5 +1,36 @@
 [
   {
+    "at": "2026-12-30T15:57:20.347Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "Your AirPods Pro 3 may be quietly filling your iPhone storage with the same update",
+        "source": "PhoneArena",
+        "reason": "source is a protection page, not a story"
+      },
+      {
+        "title": "GTA 6 Fans Believe Rockstar Quietly Made It Harder to Maintain Relationship Level in a Rec",
+        "source": "IGN",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "GTA 6 Players Are Making Maps and Studying Cut Content to Predict Potential Single-Player ",
+        "source": "IGN",
+        "reason": "structure 1 empty <h2>"
+      }
+    ],
+    "errors": [
+      "candidate rejected: source returned a protection page",
+      "layer rejected: no sourced added fact",
+      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "no editorial layer for IGN - not publishing without one",
+      "structure: 1 empty <h2>"
+    ]
+  },
+  {
     "at": "2026-12-30T03:43:20.537Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

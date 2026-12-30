@@ -1800,20 +1800,25 @@
    }
   },
   "2026-12-30": {
-   "runs": 1,
+   "runs": 2,
    "rejected": [
     {
      "at": "2026-12-30T00:29:48.125Z",
      "reason": "structure 1 empty <li>"
+    },
+    {
+     "at": "2026-12-30T01:44:01.883Z",
+     "reason": "structure 3 heading(s) with no text under them"
     }
    ],
    "counts": {
-    "structure N empty <li>": 1
+    "structure N empty <li>": 1,
+    "structure N heading": 1
    },
    "ai_failures": {},
    "question_only": [],
    "statuses": {
-    "no_article_passed": 1
+    "no_article_passed": 2
    },
    "runs_list": [
     {
@@ -1826,10 +1831,21 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-30T01:44:01.883Z",
+     "tried": 1,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 1,
+    "passed": 2,
     "rejected": 0,
     "reasons": {},
     "share_passed": 100
@@ -1858,21 +1874,51 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 2815
+    },
+    {
+     "at": "2026-12-30T01:44:01.883Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 6248
+    },
+    {
+     "at": "2026-12-30T01:44:01.883Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4770
+    },
+    {
+     "at": "2026-12-30T01:44:01.883Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2567
+    },
+    {
+     "at": "2026-12-30T01:44:01.883Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2238
+    },
+    {
+     "at": "2026-12-30T01:44:01.883Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1409
     }
    ],
    "quality_rejection": {
-    "tried": 1,
-    "rejected": 1,
+    "tried": 2,
+    "rejected": 2,
     "share": 100
    },
    "last": {
-    "at": "2026-12-30T00:29:48.125Z",
+    "at": "2026-12-30T01:44:01.883Z",
     "status": "no_article_passed",
-    "candidates": 38,
+    "candidates": 37,
     "tried": 1,
     "rejected": 1
    }
   }
  },
- "updated": "2026-12-30T00:29:48.125Z"
+ "updated": "2026-12-30T01:44:01.883Z"
 }

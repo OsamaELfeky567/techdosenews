@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-30T03:01:28.497Z",
+    "status": "published",
+    "title": "أنثروبيك توقف اختبار مكافحة الاحتيال في تطبيق كلود وتحذف البيانات المجمعة",
+    "errors": [
+      "feed gizmochina: HTTP 403",
+      "feed samsungnews: HTTP 403",
+      "feed techxar: fetch failed"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-30T02:15:21.598Z",
     "status": "published",
     "title": "أنثروبيك توقف فحص أجهزة مستخدمي كلود وتوضح بيانات الحواسيب",
@@ -564,18 +575,5 @@
       "layer rejected: too short (14w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-25T14:29:25.074Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "layer rejected: missing",
-      "no editorial layer for The Verge - not publishing without one",
-      "layer rejected: missing",
-      "no editorial layer for Engadget - not publishing without one"
-    ],
-    "provider": ""
   }
 ]

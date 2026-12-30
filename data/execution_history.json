@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-30T10:15:33.611Z",
+    "status": "published",
+    "title": "سعر ومواصفات شاومي ريدمي 17 4G في مصر والسعودية",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-30T06:15:22.523Z",
     "status": "published",
     "title": "شركة 21Shares تقرر إغلاق تسعة صناديق تداول مشفرة في الولايات المتحدة الشهر المقبل",
@@ -571,13 +580,6 @@
       "feed aitnews: HTTP 403",
       "candidate rejected: source returned a protection page"
     ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-26T03:01:22.847Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
     "provider": ""
   }
 ]

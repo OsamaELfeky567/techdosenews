@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-30T00:01:27.419Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-29T21:35:30.615Z",
     "status": "no_article_passed",
     "title": "",
@@ -580,17 +587,5 @@
       "no editorial layer for Google Trends - not publishing without one"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-25T06:15:19.559Z",
-    "status": "published",
-    "title": "سعر ومواصفات سامسونج A27 5G في مصر",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "expand gemini:gemini-3.1-flash-lite: fetch failed",
-      "structure: 3 empty <p>"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

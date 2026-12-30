@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-30T03:43:20.537Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "layer rejected: filler phrasing: قبل إتمام عملية الشراء",
+      "no editorial layer for رصد أسعار td-arabi - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-30T03:01:28.497Z",
     "status": "published",
     "title": "أنثروبيك توقف اختبار مكافحة الاحتيال في تطبيق كلود وتحذف البيانات المجمعة",
@@ -563,16 +573,6 @@
     "title": "أوبو A6x ولا أوبو A6 4G؟ مقارنة الأسعار والمواصفات المرصودة",
     "errors": [
       "feed aitnews: HTTP 403"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-25T16:57:35.084Z",
-    "status": "published",
-    "title": "ريلمي C100i ولا ريلمي نوت 70؟ مقارنة الأسعار والمواصفات المرصودة",
-    "errors": [
-      "feed techwd: This operation was aborted",
-      "layer rejected: too short (14w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

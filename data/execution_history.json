@@ -1,14 +1,5 @@
 [
   {
-    "at": "2026-12-30T06:57:20.686Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "structure: 1 empty <li>; 1 empty <p>"
-    ],
-    "provider": ""
-  },
-  {
     "at": "2026-12-30T06:15:22.523Z",
     "status": "published",
     "title": "شركة 21Shares تقرر إغلاق تسعة صناديق تداول مشفرة في الولايات المتحدة الشهر المقبل",
@@ -580,6 +571,13 @@
       "feed aitnews: HTTP 403",
       "candidate rejected: source returned a protection page"
     ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-26T03:01:22.847Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
     "provider": ""
   }
 ]

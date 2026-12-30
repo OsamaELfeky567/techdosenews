@@ -1,22 +1,5 @@
 [
   {
-    "at": "2026-12-30T06:57:20.686Z",
-    "slot_utc": "00:17Z",
-    "status": "no_article_passed",
-    "candidates": 24,
-    "tried": 1,
-    "rejected": [
-      {
-        "title": "Google says an attacker made off with Gemini 4 Hydrogen and Carbon code",
-        "source": "Android Authority",
-        "reason": "structure 1 empty <li>; 1 empty <p>"
-      }
-    ],
-    "errors": [
-      "structure: 1 empty <li>; 1 empty <p>"
-    ]
-  },
-  {
     "at": "2026-12-30T03:43:20.537Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

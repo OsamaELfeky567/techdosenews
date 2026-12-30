@@ -46,7 +46,7 @@
     ]
    }
   },
-  "bs_key": null
+  "bs_key": "apple|iphone 17 pro max 5g|1024"
  },
  {
   "slug": "galaxy-s26-ultra",
@@ -172,7 +172,7 @@
     ]
    }
   },
-  "bs_key": "samsung|s26 5g|256"
+  "bs_key": null
  },
  {
   "slug": "galaxy-a17",
@@ -180,7 +180,7 @@
   "name_ar": "سامسونج جالاكسي A17",
   "name_en": "Samsung Galaxy A17",
   "launch": "",
-  "bs_key": "samsung|a17 4g|256",
+  "bs_key": null,
   "keywords": [
    "galaxy a17",
    "جالكسي A17",
@@ -211,7 +211,7 @@
   "name_ar": "أوبو A6x",
   "name_en": "OPPO A6x",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "oppo|a6x 4g|128",
   "keywords": [
    "oppo a6x",
    "أوبو A6x",
@@ -242,7 +242,7 @@
   "name_ar": "سامسونج جالاكسي A07",
   "name_en": "Samsung Galaxy A07",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "samsung|a07 4g|64",
   "keywords": [
    "galaxy a07",
    "جالكسي A07",
@@ -362,7 +362,7 @@
   "name_ar": "سامسونج جالاكسي A57 5G",
   "name_en": "Samsung Galaxy A57 5G",
   "launch": "",
-  "bs_key": null,
+  "bs_key": "samsung|a57 5g|256",
   "keywords": [
    "galaxy a57",
    "جالكسي A57",
@@ -691,7 +691,7 @@
   "name_ar": "أوبو A6 4G",
   "name_en": "OPPO A6 4G",
   "launch": "",
-  "bs_key": "oppo|a6 4g|256",
+  "bs_key": "oppo|a6 4g|128",
   "keywords": [
    "oppo a6 4g",
    "أوبو a6 4g",
@@ -722,7 +722,7 @@
   "name_ar": "سامسونج جالاكسي A27 5G",
   "name_en": "Samsung Galaxy A27 5G",
   "launch": "2026",
-  "bs_key": "samsung|a27 5g|256",
+  "bs_key": null,
   "keywords": [
    "galaxy a27",
    "جالاكسي a27",
@@ -783,7 +783,7 @@
   "name_ar": "إنفينكس سمارت 20",
   "name_en": "Infinix Smart 20",
   "launch": "",
-  "bs_key": "infinix|20 4g|64",
+  "bs_key": null,
   "keywords": [
    "infinix smart 20",
    "إنفينكس سمارت 20",
@@ -814,7 +814,7 @@
   "name_ar": "سامسونج جالاكسي A07s",
   "name_en": "Samsung Galaxy A07s",
   "launch": "2026",
-  "bs_key": null,
+  "bs_key": "samsung|a07s 4g|64",
   "keywords": [
    "galaxy a07s",
    "جالاكسي a07s",
@@ -939,7 +939,7 @@
   "name_ar": "سامسونج جالاكسي A26 5G",
   "name_en": "Samsung Galaxy A26 5G",
   "launch": "مارس 2025",
-  "bs_key": null,
+  "bs_key": "samsung|a26 5g|256",
   "keywords": [
    "galaxy a26",
    "a26 5g",
@@ -1266,7 +1266,7 @@
    "thickness": "8.0 مم",
    "water": "مقاومة IP64 للغبار والرش"
   },
-  "bs_key": "samsung|a08 4g|64"
+  "bs_key": null
  },
  {
   "slug": "infinix-smart-10",
@@ -1442,7 +1442,7 @@
    "weight": "195 جرام",
    "thickness": "7.49 مم"
   },
-  "bs_key": "infinix|70 4g|128"
+  "bs_key": "infinix|70 4g|256"
  },
  {
   "slug": "vivo-y05e",
@@ -1473,7 +1473,7 @@
    "thickness": "8.19 مم",
    "water": "مقاومة IP64"
   },
-  "bs_key": null
+  "bs_key": "vivo|y05e 4g|64"
  },
  {
   "slug": "realme-c75x",
@@ -1561,6 +1561,6 @@
    "weight": "224 جرام",
    "thickness": "8.45 مم"
   },
-  "bs_key": null
+  "bs_key": "xiaomi|mi note 17 4g|256"
  }
 ]

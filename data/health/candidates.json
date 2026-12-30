@@ -1800,7 +1800,7 @@
    }
   },
   "2026-12-30": {
-   "runs": 15,
+   "runs": 16,
    "rejected": [
     {
      "at": "2026-12-30T00:29:48.125Z",
@@ -1861,12 +1861,12 @@
     "title failed the language guard": 1
    },
    "ai_failures": {
-    "gemini:gemini-3.5-flash-lite :: 503": 2
+    "gemini:gemini-3.5-flash-lite :: 503": 3
    },
    "question_only": [],
    "statuses": {
     "no_article_passed": 3,
-    "published": 12
+    "published": 13
    },
    "runs_list": [
     {
@@ -2033,17 +2033,28 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2026-12-30T20:34:47.394Z",
+     "tried": 1,
+     "rejected": 0,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 15,
+    "passed": 16,
     "rejected": 5,
     "reasons": {
      "the first two sentences carry no fact (no number, company or product)": 3,
      "still weak after the reorder (the first two sentences carry no fact (n": 1,
      "opening paragraph is a general introduction": 1
     },
-    "share_passed": 75
+    "share_passed": 76.2
    },
    "drafts": [
     {
@@ -2489,21 +2500,45 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 1279
+    },
+    {
+     "at": "2026-12-30T20:34:47.394Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 5243
+    },
+    {
+     "at": "2026-12-30T20:34:47.394Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2376
+    },
+    {
+     "at": "2026-12-30T20:34:47.394Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 3395
+    },
+    {
+     "at": "2026-12-30T20:34:47.394Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1706
     }
    ],
    "quality_rejection": {
-    "tried": 19,
+    "tried": 20,
     "rejected": 12,
-    "share": 63.2
+    "share": 60
    },
    "last": {
-    "at": "2026-12-30T14:58:07.357Z",
+    "at": "2026-12-30T20:34:47.394Z",
     "status": "published",
-    "candidates": 6,
+    "candidates": 4,
     "tried": 1,
     "rejected": 0
    }
   }
  },
- "updated": "2026-12-30T14:58:07.357Z"
+ "updated": "2026-12-30T20:34:47.394Z"
 }

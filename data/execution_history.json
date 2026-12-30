@@ -1,10 +1,12 @@
 [
   {
-    "at": "2026-12-30T02:01:23.022Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
+    "at": "2026-12-30T02:15:21.598Z",
+    "status": "published",
+    "title": "أنثروبيك توقف فحص أجهزة مستخدمي كلود وتوضح بيانات الحواسيب",
+    "errors": [
+      "layer rejected: too short (27w)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
   },
   {
     "at": "2026-12-30T01:43:23.275Z",

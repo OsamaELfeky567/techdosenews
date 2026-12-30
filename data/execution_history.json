@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-30T11:01:24.503Z",
+    "status": "published",
+    "title": "جوجل تكشف عن تعرض بيئة اختبار سحابية لاختراق أدى لسرقة أكواد نماذج Gemini 4",
+    "errors": [],
+    "provider": "gemini:gemini-3.1-flash-lite"
+  },
+  {
     "at": "2026-12-30T10:15:33.611Z",
     "status": "published",
     "title": "سعر ومواصفات شاومي ريدمي 17 4G في مصر والسعودية",
@@ -570,16 +577,6 @@
     "status": "trend_quiet_hours",
     "title": "",
     "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-26T03:43:28.548Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "candidate rejected: source returned a protection page"
-    ],
     "provider": ""
   }
 ]

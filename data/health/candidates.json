@@ -1827,28 +1827,18 @@
      "reason": "same product version within 72h: a185g, a175g (already art-1798542159331-v2jbhg)"
     },
     {
-     "at": "2026-12-30T11:55:03.196Z",
+     "at": "2026-12-30T11:33:24.967Z",
      "reason": "same product version within 72h: a185g, a175g (already art-1798542159331-v2jbhg)"
-    },
-    {
-     "at": "2026-12-30T11:55:03.196Z",
-     "reason": "structure 1 empty <li>; 1 empty <p>"
-    },
-    {
-     "at": "2026-12-30T11:55:03.196Z",
-     "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
     }
    ],
    "counts": {
     "structure N empty <li>": 1,
     "structure N heading": 1,
     "no editorial layer": 1,
-    "same product version within Nh: aNg, aNg": 4,
-    "structure N empty <li>; N empty <p>": 1,
-    "opening gate: the first two sentences carry no fact": 1
+    "same product version within Nh: aNg, aNg": 4
    },
    "ai_failures": {
-    "gemini:gemini-3.5-flash-lite :: 503": 2
+    "gemini:gemini-3.5-flash-lite :: 503": 1
    },
    "question_only": [],
    "statuses": {
@@ -1978,26 +1968,22 @@
      }
     },
     {
-     "at": "2026-12-30T11:55:03.196Z",
-     "tried": 3,
-     "rejected": 3,
+     "at": "2026-12-30T11:33:24.967Z",
+     "tried": 1,
+     "rejected": 1,
      "status": "published",
      "question_only": null,
      "opening_gate": {
       "passed": 1,
-      "rejected": 3
+      "rejected": 0
      }
     }
    ],
    "opening_gate": {
     "passed": 12,
-    "rejected": 3,
-    "reasons": {
-     "the first two sentences carry no fact (no number, company or product)": 1,
-     "still weak after the reorder (the first two sentences carry no fact (n": 1,
-     "opening paragraph is a general introduction": 1
-    },
-    "share_passed": 80
+    "rejected": 0,
+    "reasons": {},
+    "share_passed": 100
    },
    "drafts": [
     {
@@ -2277,73 +2263,55 @@
      "chars": 1535
     },
     {
-     "at": "2026-12-30T11:55:03.196Z",
+     "at": "2026-12-30T11:33:24.967Z",
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
-     "chars": 5744
+     "chars": 5255
     },
     {
-     "at": "2026-12-30T11:55:03.196Z",
+     "at": "2026-12-30T11:33:24.967Z",
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
-     "chars": 1422
+     "chars": 1896
     },
     {
-     "at": "2026-12-30T11:55:03.196Z",
+     "at": "2026-12-30T11:33:24.967Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1602
+    },
+    {
+     "at": "2026-12-30T11:33:24.967Z",
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
-     "chars": 4987
+     "chars": 4448
     },
     {
-     "at": "2026-12-30T11:55:03.196Z",
+     "at": "2026-12-30T11:33:24.967Z",
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
-     "chars": 5941
+     "chars": 1956
     },
     {
-     "at": "2026-12-30T11:55:03.196Z",
+     "at": "2026-12-30T11:33:24.967Z",
      "model": "gemini-3.1-flash-lite",
      "finish": "STOP",
-     "chars": 4395
-    },
-    {
-     "at": "2026-12-30T11:55:03.196Z",
-     "model": "gemini-3.1-flash-lite",
-     "finish": "STOP",
-     "chars": 2500
-    },
-    {
-     "at": "2026-12-30T11:55:03.196Z",
-     "model": "gemini-3.1-flash-lite",
-     "finish": "STOP",
-     "chars": 1606
-    },
-    {
-     "at": "2026-12-30T11:55:03.196Z",
-     "model": "gemini-3.1-flash-lite",
-     "finish": "STOP",
-     "chars": 5672
-    },
-    {
-     "at": "2026-12-30T11:55:03.196Z",
-     "model": "gemini-3.1-flash-lite",
-     "finish": "STOP",
-     "chars": 1581
+     "chars": 1812
     }
    ],
    "quality_rejection": {
-    "tried": 14,
-    "rejected": 9,
-    "share": 64.3
+    "tried": 12,
+    "rejected": 7,
+    "share": 58.3
    },
    "last": {
-    "at": "2026-12-30T11:55:03.196Z",
+    "at": "2026-12-30T11:33:24.967Z",
     "status": "published",
-    "candidates": 26,
-    "tried": 3,
-    "rejected": 3
+    "candidates": 25,
+    "tried": 1,
+    "rejected": 1
    }
   }
  },
- "updated": "2026-12-30T11:55:03.196Z"
+ "updated": "2026-12-30T11:33:24.967Z"
 }

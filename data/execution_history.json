@@ -1,26 +1,26 @@
 [
   {
-    "at": "2026-12-30T12:29:28.475Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed gizmochina: HTTP 403",
-      "layer rejected: missing",
-      "layer retry gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
-      "no editorial layer for رصد أسعار td-arabi - not publishing without one",
-      "layer rejected: missing"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-30T11:32:29.284Z",
+    "at": "2026-12-30T12:43:22.521Z",
     "status": "published",
-    "title": "سامسونج تكشف عن ست شاشات Odyssey للألعاب في معرض CES 2027",
+    "title": "مراقبة نشاط شراء بيتكوين على منصتي كوينبيس وبينانس مع بقاء احتمال تجاوز الحاجز قائما",
     "errors": [
       "candidate rejected: same product version within 72h: a185g, a175g (already art-1798542159331-v2jbhg)",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
+      "duplicate source link already published: https://arabhardware.net/news/samsung-odyssey-ces-2027-monitors",
+      "title rejected by language guard: non-Arabic characters removed: โ ต"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "at": "2026-12-30T11:53:52.623Z",
+    "status": "published",
+    "title": "ثلاثة مسارات لتعزيز ارتباط العملات الرقمية بأسواق وول ستريت في العام المقبل",
+    "errors": [
+      "candidate rejected: same product version within 72h: a185g, a175g (already art-1798542159331-v2jbhg)",
+      "structure: 1 empty <li>; 1 empty <p>",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+    ],
+    "provider": "gemini:gemini-3.1-flash-lite"
   },
   {
     "at": "2026-12-30T11:01:24.503Z",

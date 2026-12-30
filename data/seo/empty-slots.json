@@ -1,38 +1,5 @@
 [
   {
-    "at": "2026-12-30T12:29:28.475Z",
-    "slot_utc": "00:17Z",
-    "status": "no_article_passed",
-    "candidates": 3,
-    "tried": 2,
-    "rejected": [
-      {
-        "title": "سعر ومواصفات هونر X9d 5G في مصر والسعودية",
-        "source": "رصد أسعار td-arabi",
-        "reason": "no editorial layer"
-      },
-      {
-        "title": "Galaxy Buds4 Pro and Buds3 Pro can now work as hearing aids in the US",
-        "source": "GSMArena",
-        "reason": "no editorial layer"
-      },
-      {
-        "title": "Your Samsung Galaxy Buds 3 Pro and 4 Pro can now double as FDA-cleared hearing aids",
-        "source": "Android Authority",
-        "reason": "same source story as art-1798542159331-v2jbhg"
-      }
-    ],
-    "errors": [
-      "feed gizmochina: HTTP 403",
-      "layer rejected: missing",
-      "layer retry gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are u",
-      "no editorial layer for رصد أسعار td-arabi - not publishing without one",
-      "layer rejected: missing",
-      "no editorial layer for GSMArena - not publishing without one",
-      "candidate rejected: same source story as art-1798542159331-v2jbhg"
-    ]
-  },
-  {
     "at": "2026-12-30T03:43:20.537Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

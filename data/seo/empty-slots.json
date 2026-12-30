@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-30T00:29:23.969Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 38,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "أنثروبيك توقف فحص أجهزة مستخدمي «كلود» وتكشف ما جمعته من الحواسيب",
+        "source": "AIT News",
+        "reason": "structure 1 empty <li>"
+      }
+    ],
+    "errors": [
+      "structure: 1 empty <li>"
+    ]
+  },
+  {
     "at": "2026-12-29T21:35:30.615Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

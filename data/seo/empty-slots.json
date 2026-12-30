@@ -1,35 +1,5 @@
 [
   {
-    "at": "2026-12-30T05:29:24.710Z",
-    "slot_utc": "00:17Z",
-    "status": "no_article_passed",
-    "candidates": 3,
-    "tried": 2,
-    "rejected": [
-      {
-        "title": "Galaxy Buds4 Pro and Buds3 Pro can now work as hearing aids in the US",
-        "source": "GSMArena",
-        "reason": "no editorial layer"
-      },
-      {
-        "title": "Your Samsung Galaxy Buds 3 Pro and 4 Pro can now double as FDA-cleared hearing aids",
-        "source": "Android Authority",
-        "reason": "same source story as art-1798542159331-v2jbhg"
-      },
-      {
-        "title": "Your AirPods Pro 3 may be quietly filling your iPhone storage with the same update",
-        "source": "PhoneArena",
-        "reason": "source is a protection page, not a story"
-      }
-    ],
-    "errors": [
-      "layer rejected: missing",
-      "no editorial layer for GSMArena - not publishing without one",
-      "candidate rejected: same source story as art-1798542159331-v2jbhg",
-      "candidate rejected: source returned a protection page"
-    ]
-  },
-  {
     "at": "2026-12-30T03:43:20.537Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

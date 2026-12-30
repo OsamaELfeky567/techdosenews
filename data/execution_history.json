@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-30T05:01:26.974Z",
+    "status": "published",
+    "title": "تفاصيل جديدة حول آيفون 20 برو وهواتف آبل المرتقبة",
+    "errors": [
+      "candidate rejected: same product version within 72h: a185g, a175g (already art-1798542159331-v2jbhg)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-30T04:15:22.962Z",
     "status": "published",
     "title": "سعر ومواصفات أوبو A6x 4G في مصر",
@@ -563,17 +572,6 @@
     "status": "trend_quiet_hours",
     "title": "",
     "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-26T00:01:18.363Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "feed gsmarena: HTTP 503",
-      "candidate rejected: source returned a protection page"
-    ],
     "provider": ""
   }
 ]

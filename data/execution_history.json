@@ -1,12 +1,15 @@
 [
   {
-    "at": "2026-12-30T05:01:26.974Z",
-    "status": "published",
-    "title": "تفاصيل جديدة حول آيفون 20 برو وهواتف آبل المرتقبة",
+    "at": "2026-12-30T05:29:24.710Z",
+    "status": "no_article_passed",
+    "title": "",
     "errors": [
-      "candidate rejected: same product version within 72h: a185g, a175g (already art-1798542159331-v2jbhg)"
+      "layer rejected: missing",
+      "no editorial layer for GSMArena - not publishing without one",
+      "candidate rejected: same source story as art-1798542159331-v2jbhg",
+      "candidate rejected: source returned a protection page"
     ],
-    "provider": "gemini:gemini-3.5-flash-lite"
+    "provider": ""
   },
   {
     "at": "2026-12-30T04:15:22.962Z",

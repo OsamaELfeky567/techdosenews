@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-31T07:43:30.341Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "التقنية بلا حدود"
+    ],
+    "reasons": [
+      "feed gizmochina: HTTP 403",
+      "feed techxar: fetch failed",
+      "structure: 1 empty <h2>"
+    ]
+  },
+  {
     "at": "2026-12-31T04:29:22.311Z",
     "status": "no_article_passed",
     "words_tried": [],

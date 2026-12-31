@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-31T12:53:14.059Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "GSMArena",
+      "التقنية بلا حدود",
+      "التقنية بلا حدود"
+    ],
+    "reasons": [
+      "candidate rejected: same Arabic story within 72h as art-1798596958187-trzlih",
+      "layer rejected: missing",
+      "no editorial layer for GSMArena - not publishing without one",
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: source returned a protection page"
+    ]
+  },
+  {
     "at": "2026-12-31T12:20:48.064Z",
     "status": "no_article_passed",
     "words_tried": [],

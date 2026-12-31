@@ -1,5 +1,18 @@
 [
   {
+    "at": "2026-12-31T12:53:14.059Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1798596958187-trzlih",
+      "layer rejected: missing",
+      "no editorial layer for GSMArena - not publishing without one",
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-31T12:20:48.064Z",
     "status": "no_article_passed",
     "title": "",
@@ -555,16 +568,6 @@
     "status": "trend_quiet_hours",
     "title": "",
     "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-28T03:29:21.824Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "opening gate: the first two sentences run 51 words before the answer"
-    ],
     "provider": ""
   }
 ]

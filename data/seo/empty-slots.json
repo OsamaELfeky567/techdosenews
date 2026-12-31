@@ -1,5 +1,41 @@
 [
   {
+    "at": "2026-12-31T12:53:14.059Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 4,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "دعوى قضائية تتهم أنثروبيك بفحص حواسيب مستخدمي Claude دون إذنهم",
+        "source": "عرب هاردوير",
+        "reason": "same Arabic story within 72h as art-1798596958187-trzlih"
+      },
+      {
+        "title": "Huawei nova 17 SE to pack a 12,100 mAh battery, design revealed",
+        "source": "GSMArena",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "هواتف Galaxy S27 الأربعة تظهر في سجل هيئة تنظيم الاتصالات العُمانية",
+        "source": "التقنية بلا حدود",
+        "reason": "source is a protection page, not a story"
+      },
+      {
+        "title": "تسريب: تقريب 3x في Galaxy S27 Ultra أضعف من سابقه",
+        "source": "التقنية بلا حدود",
+        "reason": "source is a protection page, not a story"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1798596958187-trzlih",
+      "layer rejected: missing",
+      "no editorial layer for GSMArena - not publishing without one",
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: source returned a protection page"
+    ]
+  },
+  {
     "at": "2026-12-31T12:20:48.064Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

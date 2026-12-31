@@ -1,5 +1,21 @@
 [
   {
+    "at": "2026-12-31T10:15:30.276Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "التقنية بلا حدود",
+      "التقنية بلا حدود",
+      "Android Authority"
+    ],
+    "reasons": [
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: source returned a protection page",
+      "layer rejected: missing",
+      "no editorial layer for Android Authority - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-31T09:43:19.943Z",
     "status": "no_article_passed",
     "words_tried": [],

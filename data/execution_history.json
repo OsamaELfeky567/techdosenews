@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-31T10:15:30.276Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: source returned a protection page",
+      "layer rejected: missing",
+      "no editorial layer for Android Authority - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-31T09:43:19.943Z",
     "status": "no_article_passed",
     "title": "",
@@ -544,13 +556,6 @@
   },
   {
     "at": "2026-12-28T01:01:34.458Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-28T00:01:24.913Z",
     "status": "trend_quiet_hours",
     "title": "",
     "errors": [],

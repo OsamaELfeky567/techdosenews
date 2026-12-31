@@ -1,5 +1,21 @@
 [
   {
+    "at": "2026-12-31T13:01:30.828Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "عرب هاردوير",
+      "The Verge"
+    ],
+    "reasons": [
+      "candidate rejected: same source story as art-1798542159331-v2jbhg",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "structure: 1 empty <li>",
+      "layer rejected: missing",
+      "no editorial layer for The Verge - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-31T12:53:14.059Z",
     "status": "no_article_passed",
     "words_tried": [],

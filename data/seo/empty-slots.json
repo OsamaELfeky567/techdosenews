@@ -1,5 +1,36 @@
 [
   {
+    "at": "2026-12-31T13:01:30.828Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "Galaxy S28 Ultra leak says Samsung could finally offer a 200MP zoom camera",
+        "source": "Android Authority",
+        "reason": "same source story as art-1798542159331-v2jbhg"
+      },
+      {
+        "title": "تنظيم الاتصالات في مصر: لا قرار بحجب لعبة GTA 6 حتى الآن",
+        "source": "عرب هاردوير",
+        "reason": "structure 1 empty <li>"
+      },
+      {
+        "title": "Mercedes-AMG GT 55 sounds like a V8, shifts like a supercar, and burns zero gas",
+        "source": "The Verge",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same source story as art-1798542159331-v2jbhg",
+      "expand gemini:gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu",
+      "structure: 1 empty <li>",
+      "layer rejected: missing",
+      "no editorial layer for The Verge - not publishing without one"
+    ]
+  },
+  {
     "at": "2026-12-31T12:53:14.059Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

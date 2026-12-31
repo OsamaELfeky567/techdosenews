@@ -1,5 +1,12 @@
 [
   {
+    "at": "2026-12-31T01:01:29.829Z",
+    "status": "trend_quiet_hours",
+    "title": "",
+    "errors": [],
+    "provider": ""
+  },
+  {
     "at": "2026-12-31T00:01:42.378Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -568,16 +575,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-27T04:15:26.652Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "feed techxar: fetch failed",
-      "structure: 2 empty <li>"
-    ],
-    "provider": ""
   }
 ]

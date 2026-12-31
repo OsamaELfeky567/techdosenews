@@ -1,41 +1,5 @@
 [
   {
-    "at": "2026-12-31T06:15:28.649Z",
-    "slot_utc": "00:17Z",
-    "status": "no_article_passed",
-    "candidates": 4,
-    "tried": 2,
-    "rejected": [
-      {
-        "title": "15 توقعاً مرعبا لعام 2027.. من رئيس الـAI في مايكروسوفت",
-        "source": "Google Trends",
-        "reason": "structure 1 empty <li>; 2 empty <h2>"
-      },
-      {
-        "title": "Galaxy S28 Ultra leak says Samsung could finally offer a 200MP zoom camera",
-        "source": "Android Authority",
-        "reason": "same source story as art-1798542159331-v2jbhg"
-      },
-      {
-        "title": "Galaxy Buds4 Pro and Buds3 Pro can now work as hearing aids in the US",
-        "source": "GSMArena",
-        "reason": "structure 1 empty <p>"
-      },
-      {
-        "title": "Your Samsung Galaxy Buds 3 Pro and 4 Pro can now double as FDA-cleared hearing aids",
-        "source": "Android Authority",
-        "reason": "same source story as art-1798542159331-v2jbhg"
-      }
-    ],
-    "errors": [
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
-      "structure: 1 empty <li>; 2 empty <h2>",
-      "candidate rejected: same source story as art-1798542159331-v2jbhg",
-      "structure: 1 empty <p>",
-      "candidate rejected: same source story as art-1798542159331-v2jbhg"
-    ]
-  },
-  {
     "at": "2026-12-31T04:29:22.311Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

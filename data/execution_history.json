@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-31T12:20:48.064Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "body rejected: number written in words: \"الخامس\"",
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-31T11:32:32.724Z",
     "status": "no_article_passed",
     "title": "",
@@ -554,13 +565,6 @@
       "feed aitnews: HTTP 403",
       "opening gate: the first two sentences run 51 words before the answer"
     ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-28T02:01:18.037Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
     "provider": ""
   }
 ]

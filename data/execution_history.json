@@ -1,12 +1,5 @@
 [
   {
-    "at": "2026-12-31T05:32:33.856Z",
-    "status": "published",
-    "title": "مطور بيتكوين يتمسك بمقترح واجستون رغم تحذيرات وكالة الأمن القومي",
-    "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
     "at": "2026-12-31T04:29:22.311Z",
     "status": "no_article_passed",
     "title": "",
@@ -563,5 +556,14 @@
       "no editorial layer for Google Trends - not publishing without one"
     ],
     "provider": ""
+  },
+  {
+    "at": "2026-12-27T13:01:20.784Z",
+    "status": "published",
+    "title": "سعر ومواصفات فيفو Y05 128 4G في مصر",
+    "errors": [
+      "feed aitnews: HTTP 403"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

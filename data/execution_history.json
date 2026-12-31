@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-31T04:29:22.311Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "structure: 1 empty <li>"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-31T03:43:20.503Z",
     "status": "published",
     "title": "باحث إيثريوم يزعم تطويراً اصطناعياً قد يضعف أمان المحافظ الرقمية",
@@ -554,16 +563,6 @@
     "title": "سعر ومواصفات فيفو Y05 128 4G في مصر",
     "errors": [
       "feed aitnews: HTTP 403"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-27T11:18:50.032Z",
-    "status": "published",
-    "title": "تفاصيل ألوان وموعد إطلاق هاتف سامسونج جالاكسي S27 ألترا القادم",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "opening gate: the first two sentences carry no fact (no number, company or product)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

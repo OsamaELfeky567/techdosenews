@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-31T04:29:22.311Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 17,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "مفاجأة شاومي في 2027.. هاتف Redmi بشاشة عريضة وبطارية عملاقة",
+        "source": "صدى البلد - تقنية",
+        "reason": "structure 1 empty <li>"
+      }
+    ],
+    "errors": [
+      "structure: 1 empty <li>"
+    ]
+  },
+  {
     "at": "2026-12-30T15:57:20.347Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

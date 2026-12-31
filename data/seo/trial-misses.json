@@ -1,5 +1,21 @@
 [
   {
+    "at": "2026-12-31T06:15:28.649Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "Google Trends",
+      "GSMArena"
+    ],
+    "reasons": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tempo",
+      "structure: 1 empty <li>; 2 empty <h2>",
+      "candidate rejected: same source story as art-1798542159331-v2jbhg",
+      "structure: 1 empty <p>",
+      "candidate rejected: same source story as art-1798542159331-v2jbhg"
+    ]
+  },
+  {
     "at": "2026-12-31T04:29:22.311Z",
     "status": "no_article_passed",
     "words_tried": [],

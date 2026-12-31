@@ -1,5 +1,25 @@
 [
   {
+    "at": "2026-12-31T06:15:28.649Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "structure: 1 empty <li>; 2 empty <h2>",
+      "candidate rejected: same source story as art-1798542159331-v2jbhg",
+      "structure: 1 empty <p>",
+      "candidate rejected: same source story as art-1798542159331-v2jbhg"
+    ],
+    "provider": ""
+  },
+  {
+    "at": "2026-12-31T05:32:33.856Z",
+    "status": "published",
+    "title": "مطور بيتكوين يتمسك بمقترح واجستون رغم تحذيرات وكالة الأمن القومي",
+    "errors": [],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-31T04:29:22.311Z",
     "status": "no_article_passed",
     "title": "",
@@ -541,28 +561,6 @@
       "feed aitnews: HTTP 403",
       "opening gate: the first two sentences run 60 words before the answer",
       "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 852"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-27T15:01:22.607Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "layer rejected: missing",
-      "no editorial layer for عرب هاردوير - not publishing without one",
-      "layer rejected: missing",
-      "no editorial layer for Google Trends - not publishing without one"
-    ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-27T13:01:20.784Z",
-    "status": "published",
-    "title": "سعر ومواصفات فيفو Y05 128 4G في مصر",
-    "errors": [
-      "feed aitnews: HTTP 403"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

@@ -1,5 +1,36 @@
 [
   {
+    "at": "2026-12-31T16:29:15.884Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "Galaxy S28 Ultra leak says Samsung could finally offer a 200MP zoom camera",
+        "source": "Android Authority",
+        "reason": "same source story as art-1798542159331-v2jbhg"
+      },
+      {
+        "title": "تنظيم الاتصالات في مصر: لا قرار بحجب لعبة GTA 6 حتى الآن",
+        "source": "عرب هاردوير",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Why GTA 6 Players Believe Rockstar Will Soon Add an Options Toggle to Reduce the Vignette ",
+        "source": "IGN",
+        "reason": "structure 1 empty <h2>"
+      }
+    ],
+    "errors": [
+      "feed aitnews: HTTP 403",
+      "candidate rejected: same source story as art-1798542159331-v2jbhg",
+      "layer rejected: missing",
+      "no editorial layer for عرب هاردوير - not publishing without one",
+      "structure: 1 empty <h2>"
+    ]
+  },
+  {
     "at": "2026-12-31T13:01:30.828Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-31T11:32:32.724Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-31T10:15:30.276Z",
     "status": "no_article_passed",
     "title": "",
@@ -549,13 +558,6 @@
   },
   {
     "at": "2026-12-28T02:01:18.037Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-28T01:01:34.458Z",
     "status": "trend_quiet_hours",
     "title": "",
     "errors": [],

@@ -2359,7 +2359,7 @@
    }
   },
   "2026-12-31": {
-   "runs": 9,
+   "runs": 10,
    "rejected": [
     {
      "at": "2026-12-31T04:29:44.358Z",
@@ -2380,19 +2380,23 @@
     {
      "at": "2026-12-31T10:18:58.300Z",
      "reason": "no editorial layer"
+    },
+    {
+     "at": "2026-12-31T11:32:46.643Z",
+     "reason": "source is a protection page, not a story"
     }
    ],
    "counts": {
     "structure N empty <li>": 1,
     "structure N empty <hN>": 1,
-    "source is a protection page, not a story": 2,
+    "source is a protection page, not a story": 3,
     "no editorial layer": 1
    },
    "ai_failures": {},
    "question_only": [],
    "statuses": {
     "published": 6,
-    "no_article_passed": 3
+    "no_article_passed": 4
    },
    "runs_list": [
     {
@@ -2491,6 +2495,17 @@
      "question_only": null,
      "opening_gate": {
       "passed": 1,
+      "rejected": 0
+     }
+    },
+    {
+     "at": "2026-12-31T11:32:46.643Z",
+     "tried": 1,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 0,
       "rejected": 0
      }
     }
@@ -2806,18 +2821,18 @@
     }
    ],
    "quality_rejection": {
-    "tried": 11,
-    "rejected": 5,
-    "share": 45.5
+    "tried": 12,
+    "rejected": 6,
+    "share": 50
    },
    "last": {
-    "at": "2026-12-31T10:18:58.300Z",
+    "at": "2026-12-31T11:32:46.643Z",
     "status": "no_article_passed",
     "candidates": 3,
-    "tried": 3,
-    "rejected": 3
+    "tried": 1,
+    "rejected": 1
    }
   }
  },
- "updated": "2026-12-31T10:18:58.300Z"
+ "updated": "2026-12-31T11:32:46.643Z"
 }

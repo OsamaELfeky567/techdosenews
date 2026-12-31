@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-31T11:32:32.724Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "هواتف Galaxy S27 الأربعة تظهر في سجل هيئة تنظيم الاتصالات العُمانية",
+        "source": "التقنية بلا حدود",
+        "reason": "source is a protection page, not a story"
+      }
+    ],
+    "errors": [
+      "candidate rejected: source returned a protection page"
+    ]
+  },
+  {
     "at": "2026-12-31T10:15:30.276Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

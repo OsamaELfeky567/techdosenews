@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-31T09:43:19.943Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: same source story as art-1798542159331-v2jbhg",
+      "structure: 1 empty <p>",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2026-12-31T07:43:30.341Z",
     "status": "no_article_passed",
     "title": "",
@@ -540,13 +551,6 @@
   },
   {
     "at": "2026-12-28T00:01:24.913Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-27T23:01:23.942Z",
     "status": "trend_quiet_hours",
     "title": "",
     "errors": [],

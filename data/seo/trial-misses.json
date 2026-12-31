@@ -1,5 +1,19 @@
 [
   {
+    "at": "2026-12-31T09:43:19.943Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "Google Trends",
+      "Google Trends"
+    ],
+    "reasons": [
+      "candidate rejected: same source story as art-1798542159331-v2jbhg",
+      "structure: 1 empty <p>",
+      "candidate rejected: source returned a protection page"
+    ]
+  },
+  {
     "at": "2026-12-31T07:43:30.341Z",
     "status": "no_article_passed",
     "words_tried": [],

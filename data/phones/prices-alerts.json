@@ -1,14 +1,93 @@
 {
- "at": "2026-12-31T01:02:03.040Z",
- "alerts": [],
- "all_sources_failed": true,
+ "at": "2026-12-31T06:48:07.675Z",
+ "alerts": [
+  {
+   "type": "jump",
+   "key": "jumia|infinix|إنفينكس سمارت 20|4|64",
+   "name": "إنفينكس سمارت 20",
+   "store": "jumia",
+   "old": 8000,
+   "new": 15070,
+   "pct": 88.4,
+   "at": "2026-12-31T06:48:07.675Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|realme|ريلمي 15T 5G|8|256",
+   "name": "ريلمي 15T 5G",
+   "store": "jumia",
+   "old": 21100,
+   "new": 30000,
+   "pct": 42.2,
+   "at": "2026-12-31T06:48:07.675Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|honor|هونر X9e برو 5G|8|256",
+   "name": "هونر X9e برو 5G",
+   "store": "jumia",
+   "old": 27999,
+   "new": 100000,
+   "pct": 257.2,
+   "at": "2026-12-31T06:48:07.675Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|infinix|إنفينكس سمارت 20 4G||",
+   "name": "إنفينكس سمارت 20 4G",
+   "store": "jumia",
+   "old": 7799,
+   "new": 10670,
+   "pct": 36.8,
+   "at": "2026-12-31T06:48:07.675Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|samsung|سامسونج جالاكسي A17 5G|6|128",
+   "name": "سامسونج جالاكسي A17 5G",
+   "store": "jumia",
+   "old": 15250,
+   "new": 156770,
+   "pct": 928,
+   "at": "2026-12-31T06:48:07.675Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|honor|هونر X7d 5G|8|256",
+   "name": "هونر X7d 5G",
+   "store": "jumia",
+   "old": 18740,
+   "new": 30000,
+   "pct": 60.1,
+   "at": "2026-12-31T06:48:07.675Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|oppo|أوبو A6x 4G|4|128",
+   "name": "أوبو A6x 4G",
+   "store": "jumia",
+   "old": 30000,
+   "new": 12222,
+   "pct": 59.3,
+   "at": "2026-12-31T06:48:07.675Z"
+  },
+  {
+   "type": "jump",
+   "key": "jumia|honor|هونر X7e بلس 5G|8|256",
+   "name": "هونر X7e بلس 5G",
+   "store": "jumia",
+   "old": 20333,
+   "new": 30000,
+   "pct": 47.5,
+   "at": "2026-12-31T06:48:07.675Z"
+  }
+ ],
  "sources": [
   {
    "id": "jumia",
-   "ok": false,
-   "rows": 280,
-   "carried": true,
-   "error": "آخر سحب جوميا بتاريخ 2026-12-30 مش النهاردة"
+   "ok": true,
+   "rows": 325,
+   "held": 8
   }
  ]
 }

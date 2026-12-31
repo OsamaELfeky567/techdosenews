@@ -1,5 +1,14 @@
 [
   {
+    "at": "2026-12-31T03:43:20.503Z",
+    "status": "published",
+    "title": "باحث إيثريوم يزعم تطويراً اصطناعياً قد يضعف أمان المحافظ الرقمية",
+    "errors": [
+      "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1296"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2026-12-31T03:01:24.779Z",
     "status": "published",
     "title": "عملكة زكاش تقترب من مستوى ألف دولار وسط تدفقات استثمارية قوية",
@@ -555,16 +564,6 @@
     "errors": [
       "feed aitnews: HTTP 403",
       "opening gate: the first two sentences carry no fact (no number, company or product)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-27T10:08:42.574Z",
-    "status": "published",
-    "title": "تجربة لعبة ببجي موبايل فلاش الجديدة على نظام أندرويد بحجم صغير",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "structure: 2 empty <li>"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

@@ -1,5 +1,14 @@
 [
   {
+    "at": "2027-01-01T04:29:17.122Z",
+    "status": "published",
+    "title": "سعر بيتكوين يتداول قرب مستوى خمسين ألف دولار وسط هبوط الأسهم",
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1798596958187-trzlih"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2027-01-01T04:01:15.985Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -550,16 +559,5 @@
       "layer retry gemini:gemini-3.1-flash-lite: fetch failed"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-28T13:08:03.934Z",
-    "status": "published",
-    "title": "تفاصيل تسريبات سلسلة سامسونج جالاكسي الجديدة ومواصفاتها المرتقبة",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "feed techxar: fetch failed",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

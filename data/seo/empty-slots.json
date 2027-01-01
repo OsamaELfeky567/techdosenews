@@ -1,5 +1,35 @@
 [
   {
+    "at": "2027-01-01T07:29:16.253Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "تنظيم الاتصالات في مصر: لا قرار بحجب لعبة GTA 6 حتى الآن",
+        "source": "عرب هاردوير",
+        "reason": "structure 1 empty <h2>"
+      },
+      {
+        "title": "هل تُفرض رسوم على هواتف المصريين بالخارج عند استخدام eSIM لتشغيل تطبيقات البنوك؟",
+        "source": "Google Trends",
+        "reason": "source is a protection page, not a story"
+      },
+      {
+        "title": "دون العودة إلى مصر.. شريحة إلكترونية قد تحل أزمة المغتربين",
+        "source": "Google Trends",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "structure: 1 empty <h2>",
+      "candidate rejected: source returned a protection page",
+      "layer rejected: missing",
+      "no editorial layer for Google Trends - not publishing without one"
+    ]
+  },
+  {
     "at": "2027-01-01T05:57:16.791Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

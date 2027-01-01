@@ -1,5 +1,21 @@
 [
   {
+    "at": "2027-01-01T07:29:16.253Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "عرب هاردوير",
+      "Google Trends",
+      "Google Trends"
+    ],
+    "reasons": [
+      "structure: 1 empty <h2>",
+      "candidate rejected: source returned a protection page",
+      "layer rejected: missing",
+      "no editorial layer for Google Trends - not publishing without one"
+    ]
+  },
+  {
     "at": "2027-01-01T05:57:16.791Z",
     "status": "no_article_passed",
     "words_tried": [],

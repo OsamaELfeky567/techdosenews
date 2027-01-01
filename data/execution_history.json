@@ -1,5 +1,17 @@
 [
   {
+    "at": "2027-01-01T07:29:16.253Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "structure: 1 empty <h2>",
+      "candidate rejected: source returned a protection page",
+      "layer rejected: missing",
+      "no editorial layer for Google Trends - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2027-01-01T05:57:16.791Z",
     "status": "no_article_passed",
     "title": "",
@@ -548,15 +560,5 @@
       "body rejected: number written in words: \"الثالث\""
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-28T23:23:41.591Z",
-    "status": "published",
-    "title": "تسريبات جديدة تكشف تفاصيل هواتف آيفون 20 برو المرتقبة مقارنة بالإصدارات السابقة",
-    "errors": [
-      "feed gizmochina: HTTP 403",
-      "feed techxar: fetch failed"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

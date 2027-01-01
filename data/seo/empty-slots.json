@@ -1,5 +1,23 @@
 [
   {
+    "at": "2027-01-01T05:57:16.791Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 12,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "Apple may hike iPhone prices in India by up to Rs 20,000; iPhone 17 could cost Rs 1.15 lak",
+        "source": "Google Trends",
+        "reason": "source is a protection page, not a story"
+      }
+    ],
+    "errors": [
+      "feed gsmarena: HTTP 429",
+      "candidate rejected: source returned a protection page"
+    ]
+  },
+  {
     "at": "2027-01-01T01:01:15.786Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

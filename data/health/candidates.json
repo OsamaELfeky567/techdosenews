@@ -2643,7 +2643,7 @@
    }
   },
   "2027-01-01": {
-   "runs": 5,
+   "runs": 6,
    "rejected": [
     {
      "at": "2027-01-01T00:29:43.109Z",
@@ -2664,17 +2664,22 @@
     {
      "at": "2027-01-01T04:29:41.587Z",
      "reason": "same Arabic story within 72h as art-1798596958187-trzlih"
+    },
+    {
+     "at": "2027-01-01T05:57:30.967Z",
+     "reason": "source is a protection page, not a story"
     }
    ],
    "counts": {
     "same Arabic story within Nh as art-N-trzlih": 4,
-    "opening gate: the first two sentences run N words before the answer": 1
+    "opening gate: the first two sentences run N words before the answer": 1,
+    "source is a protection page, not a story": 1
    },
    "ai_failures": {},
    "question_only": [],
    "statuses": {
     "published": 4,
-    "no_article_passed": 1
+    "no_article_passed": 2
    },
    "runs_list": [
     {
@@ -2729,6 +2734,17 @@
      "question_only": null,
      "opening_gate": {
       "passed": 1,
+      "rejected": 0
+     }
+    },
+    {
+     "at": "2027-01-01T05:57:30.967Z",
+     "tried": 1,
+     "rejected": 1,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 0,
       "rejected": 0
      }
     }
@@ -2847,18 +2863,18 @@
     }
    ],
    "quality_rejection": {
-    "tried": 5,
-    "rejected": 5,
+    "tried": 6,
+    "rejected": 6,
     "share": 100
    },
    "last": {
-    "at": "2027-01-01T05:16:09.956Z",
-    "status": "published",
-    "candidates": 11,
+    "at": "2027-01-01T05:57:30.967Z",
+    "status": "no_article_passed",
+    "candidates": 12,
     "tried": 1,
-    "rejected": 0
+    "rejected": 1
    }
   }
  },
- "updated": "2027-01-01T05:16:09.956Z"
+ "updated": "2027-01-01T05:57:30.967Z"
 }

@@ -1,5 +1,15 @@
 [
   {
+    "at": "2027-01-01T05:57:16.791Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "feed gsmarena: HTTP 429",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2027-01-01T05:15:18.965Z",
     "status": "published",
     "title": "سامسونج جالاكسي A07s ولا سامسونج جالاكسي A17؟ مقارنة الأسعار والمواصفات المرصودة",
@@ -548,12 +558,5 @@
       "feed techxar: fetch failed"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-28T23:01:16.475Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

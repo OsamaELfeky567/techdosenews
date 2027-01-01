@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-31",
- "generated_at": "2026-12-31T12:29:33.986Z",
- "count": 277,
+ "as_of": "2027-01-01",
+ "generated_at": "2027-01-01T01:06:08.281Z",
+ "count": 296,
  "brands": 13,
  "stores": [
   "jumia"
@@ -10,11 +10,24 @@
   {
    "id": "jumia",
    "ok": true,
-   "rows": 315,
-   "held": 7
+   "rows": 344,
+   "held": 6
   }
  ],
  "items": [
+  {
+   "key": "jumia|apple|آبل I||256",
+   "store": "jumia",
+   "brand": "apple",
+   "name_ar": "آبل",
+   "name_en": "Apple",
+   "ram": null,
+   "storage": 256,
+   "price": 98000,
+   "url": "https://www.jumia.com.eg/apple-i-phone-17-pro-max-256gb-deep-blue-135286479.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
   {
    "key": "jumia|apple|آبل آيفون 15 5G||128",
    "store": "jumia",
@@ -23,9 +36,9 @@
    "name_en": "Apple iPhone 15 5G",
    "ram": null,
    "storage": 128,
-   "price": 51499,
-   "url": "https://www.jumia.com.eg/apple-iphone-15-128gb-5g-blue-135292315.html",
-   "date": "2026-12-31",
+   "price": 63299,
+   "url": "https://www.jumia.com.eg/apple-iphone-15-128gb-6.1-super-retina-xdr-oled-a16-bionic-48mp-dual-camera-5g-135512953.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -36,9 +49,9 @@
    "name_en": "Apple iPhone 16",
    "ram": null,
    "storage": 128,
-   "price": 61500,
-   "url": "https://www.jumia.com.eg/iphone-16-128-gb-black-with-face-id-tax-paid-2-years-official-warranty-apple-mpg3963014.html",
-   "date": "2026-12-31",
+   "price": 68500,
+   "url": "https://www.jumia.com.eg/apple-iphone-16-128gb-ultramarine-134356881.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -49,9 +62,9 @@
    "name_en": "Apple iPhone 16 5G",
    "ram": 8,
    "storage": 128,
-   "price": 60239,
-   "url": "https://www.jumia.com.eg/apple-iphone-16-single-sim-128gb8gb-6.1-mobile-phone-5g-with-facetime-black-130461611.html",
-   "date": "2026-12-31",
+   "price": 69999,
+   "url": "https://www.jumia.com.eg/apple-iphone-16-5g-8gb-ram-128gb-storage-6.1-inch-super-retina-xdr-oled-a18-chip-dual-48mp-camera-ios-18-135503423.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -64,20 +77,7 @@
    "storage": 128,
    "price": 77000,
    "url": "https://www.jumia.com.eg/apple-iphone-16-plus-128gb-white-tax-paid-warranty-2-years-133934275.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|apple|آبل آيفون 16 بلس 5G||256",
-   "store": "jumia",
-   "brand": "apple",
-   "name_ar": "آبل آيفون 16 بلس 5G",
-   "name_en": "Apple iPhone 16 Plus 5G",
-   "ram": null,
-   "storage": 256,
-   "price": 77990,
-   "url": "https://www.jumia.com.eg/apple-iphone-16-plus-256gb-5g-ultramarine-134611128.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -88,9 +88,9 @@
    "name_en": "Apple iPhone 17 5G",
    "ram": null,
    "storage": 256,
-   "price": 77990,
-   "url": "https://www.jumia.com.eg/apple-iphone-17-256gb-5g-sage-134611172.html",
-   "date": "2026-12-31",
+   "price": 77500,
+   "url": "https://www.jumia.com.eg/apple-iphone-17-256gb-5g-single-sim-and-esim-lavender-2-years-warranty-135489379.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -101,22 +101,22 @@
    "name_en": "Apple iPhone 17 Pro 5G",
    "ram": null,
    "storage": 256,
-   "price": 94279,
-   "url": "https://www.jumia.com.eg/apple-iphone-17-pro-256gb-deep-blue-nano-sim-5g-135050735.html",
-   "date": "2026-12-31",
+   "price": 88189,
+   "url": "https://www.jumia.com.eg/apple-iphone-17-pro-256-gb-orange-5g-esim-only-with-facetime-middle-east-version-133774995.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|apple|آبل آيفون 17 برو 5G||512",
+   "key": "jumia|apple|آبل آيفون 17 برو 5G|12|512",
    "store": "jumia",
    "brand": "apple",
    "name_ar": "آبل آيفون 17 برو 5G",
    "name_en": "Apple iPhone 17 Pro 5G",
-   "ram": null,
+   "ram": 12,
    "storage": 512,
-   "price": 104569,
-   "url": "https://www.jumia.com.eg/apple-iphone-17-pro-512-gb-silver-5g-esim-only-with-facetime-middle-east-version-133771521.html",
-   "date": "2026-12-31",
+   "price": 109999,
+   "url": "https://www.jumia.com.eg/apple-iphone-17-pro-512-gb-12-gb-5g-dual-sim-silver-135179413.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -129,7 +129,7 @@
    "storage": 512,
    "price": 107011,
    "url": "https://www.jumia.com.eg/apple-iphone-17-pro-max-6.9-inch-12gb-ram-esim-only-esim-esim-8-or-more-max-2-at-a-time-unlocked-512gb-cosmic-orange-135182397.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -141,8 +141,8 @@
    "ram": 12,
    "storage": null,
    "price": 137777,
-   "url": "https://www.jumia.com.eg/apple-iphone-17-pro-max-1-terabyte-12-gb-5g-dual-sim-deep-blue-134771613.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/apple-iphone-17-pro-max-1-terabyte-12-gb-5g-dual-sim-cosmic-orange-134771606.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -153,9 +153,9 @@
    "name_en": "Apple iPhone 17 Pro Max 5G",
    "ram": null,
    "storage": 256,
-   "price": 103000,
-   "url": "https://www.jumia.com.eg/apple-iphone-17-pro-max-256-gb-silver-5g-esim-only-with-facetime-japanese-version-tax-paid-134433596.html",
-   "date": "2026-12-31",
+   "price": 97559,
+   "url": "https://www.jumia.com.eg/apple-iphone-17-pro-max-256gb-nano-sim-esim-5g-deep-blue-135269673.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -166,9 +166,9 @@
    "name_en": "Apple iPhone 17 Pro Max 5G",
    "ram": null,
    "storage": 512,
-   "price": 113779,
-   "url": "https://www.jumia.com.eg/apple-iphone-17-pro-max-512gb-nano-sim-esim-5g-cosmic-orange-135270737.html",
-   "date": "2026-12-31",
+   "price": 109989,
+   "url": "https://www.jumia.com.eg/apple-iphone-17-pro-max-512-gb-blue-5g-esim-only-with-facetime-middle-east-version-133774920.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -179,9 +179,9 @@
    "name_en": "Apple iPhone 17 Pro Max 5G",
    "ram": null,
    "storage": 1024,
-   "price": 114219,
-   "url": "https://www.jumia.com.eg/apple-iphone-17-pro-max-1tb-cosmic-orange-5g-esim-only-with-facetime-japanese-version-133977712.html",
-   "date": "2026-12-31",
+   "price": 120829,
+   "url": "https://www.jumia.com.eg/apple-iphone-17-pro-max-1tb-silver-5g-esim-only-with-facetime-japanese-version-133977723.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -193,8 +193,8 @@
    "ram": null,
    "storage": 256,
    "price": 114329,
-   "url": "https://www.jumia.com.eg/apple-iphone-18-pro-256gb-esim-only-5g-with-facetime-black-135287526.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/apple-iphone-18-pro-256gb-esim-only-5g-with-facetime-burgundy-135286344.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -206,8 +206,8 @@
    "ram": null,
    "storage": 512,
    "price": 128409,
-   "url": "https://www.jumia.com.eg/apple-iphone-18-pro-512-gb-esim-only-5g-with-facetime-glacier-135288706.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/apple-iphone-18-pro-512-gb-esim-only-5g-with-facetime-black-135286930.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -218,9 +218,9 @@
    "name_en": "Apple iPhone 18 Pro Max 5G",
    "ram": null,
    "storage": 256,
-   "price": 118569,
-   "url": "https://www.jumia.com.eg/apple-iphone-18-pro-max-256gb-esim-only-5g-with-facetime-black-135288721.html",
-   "date": "2026-12-31",
+   "price": 113900,
+   "url": "https://www.jumia.com.eg/apple-iphone-18-pro-max-256gb-nano-sim-esim-5g-with-facetime-burgundy-135677182.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -231,9 +231,9 @@
    "name_en": "Apple iPhone 18 Pro Max 5G",
    "ram": null,
    "storage": 512,
-   "price": 141409,
-   "url": "https://www.jumia.com.eg/apple-iphone-18-pro-max-512-gb-nano-sim-esim-5g-with-facetime-burgundy-135270760.html",
-   "date": "2026-12-31",
+   "price": 138369,
+   "url": "https://www.jumia.com.eg/apple-iphone-18-pro-max-512-gb-nano-sim-esim-5g-with-facetime-black-135276109.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -244,9 +244,9 @@
    "name_en": "Apple iPhone 18 Pro Max 5G",
    "ram": null,
    "storage": 1024,
-   "price": 169039,
-   "url": "https://www.jumia.com.eg/apple-iphone-18-pro-max-1tb-nano-sim-esim-5g-with-facetime-glacier-135288716.html",
-   "date": "2026-12-31",
+   "price": 160369,
+   "url": "https://www.jumia.com.eg/apple-iphone-18-pro-max-1tb-esim-only-5g-with-facetime-black-135288715.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -259,7 +259,7 @@
    "storage": 2048,
    "price": 183119,
    "url": "https://www.jumia.com.eg/apple-iphone-18-pro-max-2tb-esim-5g-burgundy-135592000.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -272,7 +272,7 @@
    "storage": 256,
    "price": 72777,
    "url": "https://www.jumia.com.eg/apple-iphone-air-256-gb-8-gb-5g-dual-sim-sky-blue-135565449.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -285,7 +285,7 @@
    "storage": 256,
    "price": 181499,
    "url": "https://www.jumia.com.eg/apple-iphone-duo-256gb-esim-only-5g-star-white-135332268.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -298,7 +298,7 @@
    "storage": 512,
    "price": 198289,
    "url": "https://www.jumia.com.eg/apple-iphone-duo-512gb-esim-5g-night-sky-135333424.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -311,7 +311,7 @@
    "storage": 1024,
    "price": 234039,
    "url": "https://www.jumia.com.eg/apple-iphone-duo-1tb-esim-night-sky-5g-135405301.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -324,7 +324,7 @@
    "storage": 256,
    "price": 109999,
    "url": "https://www.jumia.com.eg/appel-apple-iphone-18-pro-256-gb-12-gb-5g-burgundy-135493126.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -335,9 +335,9 @@
    "name_en": "Apple Appel iPhone 18 Pro Max 5G",
    "ram": 12,
    "storage": 256,
-   "price": 114888,
-   "url": "https://www.jumia.com.eg/appel-apple-iphone-18-pro-max-256-gb-12-gb-5g-burgundy-135493958.html",
-   "date": "2026-12-31",
+   "price": 115777,
+   "url": "https://www.jumia.com.eg/appel-apple-iphone-18-pro-max-256-gb-12-gb-5g-glacier-135610662.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -350,7 +350,7 @@
    "storage": 512,
    "price": 136444,
    "url": "https://www.jumia.com.eg/appel-apple-iphone-18-pro-max-512-gb-12-gb-5g-black-135609918.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -363,20 +363,7 @@
    "storage": 256,
    "price": 183333,
    "url": "https://www.jumia.com.eg/appel-iphone-duo-256-gb-12-gb-5g-e-sim-night-sky-135610078.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|apple|آبل i||256",
-   "store": "jumia",
-   "brand": "apple",
-   "name_ar": "آبل i",
-   "name_en": "Apple i",
-   "ram": null,
-   "storage": 256,
-   "price": 99812,
-   "url": "https://www.jumia.com.eg/apple-i-phone-17-pro-max-256gb-deep-blue-2-years-warranty-tax-paid-134010252.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -389,7 +376,20 @@
    "storage": 128,
    "price": 11999,
    "url": "https://www.jumia.com.eg/samsung-galaxy-a06-6gb-ram-128gb-gold-135131126.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|samsung|سامسونج جالاكسي A07|4|128",
+   "store": "jumia",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A07",
+   "name_en": "Samsung Galaxy A07",
+   "ram": 4,
+   "storage": 128,
+   "price": 13860,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a07-6.7-inch-128gb-4gb-smartphone-light-violet-135682905.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -400,11 +400,10 @@
    "name_en": "Samsung Galaxy A07 4G",
    "ram": 4,
    "storage": 64,
-   "price": 10500,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a07-dual-sim-64gb-4gb-ram-4g-green-135490067.html",
-   "date": "2026-12-30",
-   "cond": "new",
-   "held": true
+   "price": 9999,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a07-dual-sim-4g-4gb-64gb-light-violet-135124265.html",
+   "date": "2027-01-01",
+   "cond": "new"
   },
   {
    "key": "jumia|samsung|سامسونج جالاكسي A07 4G|6|128",
@@ -417,7 +416,8 @@
    "price": 30000,
    "url": "https://www.jumia.com.eg/samsung-galaxy-a07-dual-sim-4g-6gb-128gb-light-violet-135124230.html",
    "date": "2026-12-31",
-   "cond": "new"
+   "cond": "new",
+   "held": true
   },
   {
    "key": "jumia|samsung|سامسونج جالاكسي A07 4G|8|256",
@@ -427,9 +427,9 @@
    "name_en": "Samsung Galaxy A07 4G",
    "ram": 8,
    "storage": 256,
-   "price": 14990,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a07-dual-sim-256gb-8gb-ram-4g-lte-green-134054164.html",
-   "date": "2026-12-31",
+   "price": 15700,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a07-dual-sim-4g-8gb-256gb-black-135124252.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -440,9 +440,9 @@
    "name_en": "Samsung Galaxy A07s 4G",
    "ram": 4,
    "storage": 64,
-   "price": 9100,
-   "url": "https://www.jumia.com.eg/galaxy-a07s-dual-sim-4g-4gb-64gb-green-samsung-mpg3986358.html",
-   "date": "2026-12-31",
+   "price": 9000,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a07s-dual-sim-light-violet-4gb-ram-64gb-4g-135551202.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -453,9 +453,9 @@
    "name_en": "Samsung Galaxy A08 4G",
    "ram": 4,
    "storage": 64,
-   "price": 9489,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a08-dual-sim-4g-4gb-64gb-dark-blue-135245313.html",
-   "date": "2026-12-31",
+   "price": 9777,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a08-6.7-inch-64-gb-4-gb-4g-silver-135566060.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -466,9 +466,9 @@
    "name_en": "Samsung Galaxy A08 4G",
    "ram": 6,
    "storage": 128,
-   "price": 12869,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a08-dual-sim-4g-6gb-128gb-dark-blue-135287689.html",
-   "date": "2026-12-31",
+   "price": 13169,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a08-128gb-6gb-ram-green-4g-135259520.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -479,9 +479,22 @@
    "name_en": "Samsung Galaxy A08 4RAM",
    "ram": null,
    "storage": 64,
-   "price": 9649,
+   "price": 9549,
    "url": "https://www.jumia.com.eg/samsung-galaxy-a08-4ram-64gb-deep-blue-dual-sim-135346757.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|samsung|سامسونج جالاكسي A08 6 128||",
+   "store": "jumia",
+   "brand": "samsung",
+   "name_ar": "سامسونج جالاكسي A08 6 128",
+   "name_en": "Samsung Galaxy A08 6 128",
+   "ram": null,
+   "storage": null,
+   "price": 13444,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a08-6.7-inches-6128-android-dark-blue-135691675.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -492,9 +505,9 @@
    "name_en": "Samsung Galaxy A16 4G",
    "ram": 4,
    "storage": 128,
-   "price": 12985,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a16-dual-sim-128gb-4gb-ram-4g-lte-grey-132060302.html",
-   "date": "2026-12-31",
+   "price": 13200,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a16-dual-sim-128gb-4gb-ram-4g-lte-light-green-133885729.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -505,9 +518,9 @@
    "name_en": "Samsung Galaxy A17 4G",
    "ram": 4,
    "storage": 128,
-   "price": 13729,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-4g-128gb4gb-black-133783320.html",
-   "date": "2026-12-31",
+   "price": 14800,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-4g-128gb4gb-light-blue-134674620.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -518,9 +531,9 @@
    "name_en": "Samsung Galaxy A17 4G",
    "ram": 8,
    "storage": 256,
-   "price": 17250,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-4g-256gb8gb-black-134216725.html",
-   "date": "2026-12-31",
+   "price": 17457,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-256gb-8gb-ram-4g-lte-light-blue-133913320.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -531,9 +544,9 @@
    "name_en": "Samsung Galaxy A17 5G",
    "ram": 6,
    "storage": 128,
-   "price": 15499,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a17-5g-6gb-ram-128gb-black-135548751.html",
-   "date": "2026-12-31",
+   "price": 17746,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a17-5g-6.7-inch-128gb-6gb-smartphone-blue-135693609.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -547,7 +560,8 @@
    "price": 19812,
    "url": "https://www.jumia.com.eg/samsung-galaxy-a17-256gb-8gb-ram-5g-dual-sim-grey-134115543.html",
    "date": "2026-12-31",
-   "cond": "new"
+   "cond": "new",
+   "held": true
   },
   {
    "key": "jumia|samsung|سامسونج جالاكسي A17 6.7 4G|8|256",
@@ -559,7 +573,7 @@
    "storage": 256,
    "price": 17650,
    "url": "https://www.jumia.com.eg/samsung-galaxy-a17-6.7-256gb-8gb-dual-sim-4g-grey-133970420.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -570,9 +584,9 @@
    "name_en": "Samsung Galaxy A18 4G",
    "ram": 6,
    "storage": 128,
-   "price": 14669,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a18-dual-sim-4g-128gb-6gb-ram-light-blue-middle-east-version-135495101.html",
-   "date": "2026-12-31",
+   "price": 15750,
+   "url": "https://www.jumia.com.eg/galaxy-a18-dual-sim-4g-6gb-128gb-black-samsung-mpg3985794.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -583,9 +597,9 @@
    "name_en": "Samsung Galaxy A18 4G",
    "ram": 8,
    "storage": 256,
-   "price": 18869,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a18-dual-sim-4g-256gb-8gb-ram-light-blue-135432642.html",
-   "date": "2026-12-31",
+   "price": 20899,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a18-dual-sim-4g-8gb-256gb-silver-135337047.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -596,22 +610,22 @@
    "name_en": "Samsung Galaxy A26 5G",
    "ram": 8,
    "storage": 256,
-   "price": 21050,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a26-dual-sim-5g-8gb-256gb-white-135124270.html",
-   "date": "2026-12-31",
+   "price": 23841,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a26-5g-6.7-inch-256gb-8gb-smartphone-white-135698409.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|samsung|سامسونج جالاكسي A27 5G|8|128",
+   "key": "jumia|samsung|سامسونج جالاكسي A27 5G|6|128",
    "store": "jumia",
    "brand": "samsung",
    "name_ar": "سامسونج جالاكسي A27 5G",
    "name_en": "Samsung Galaxy A27 5G",
-   "ram": 8,
+   "ram": 6,
    "storage": 128,
-   "price": 21770,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a27-dual-sim-128gb-8gb-ram-5g-blue-134929834.html",
-   "date": "2026-12-31",
+   "price": 19448,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a27-5g-6.7-inch-128gb-6gb-smartphone-light-pink-135692138.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -622,22 +636,9 @@
    "name_en": "Samsung Galaxy A27 5G",
    "ram": 8,
    "storage": 256,
-   "price": 25770,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a27-dual-sim-256gb-8gb-ram-5g-light-pink-134929899.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|samsung|سامسونج جالاكسي A34 5G|8|256",
-   "store": "jumia",
-   "brand": "samsung",
-   "name_ar": "سامسونج جالاكسي A34 5G",
-   "name_en": "Samsung Galaxy A34 5G",
-   "ram": 8,
-   "storage": 256,
-   "price": 20999,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a34-5g-8gb-ram-256gb-awesome-lime-135131315.html",
-   "date": "2026-12-31",
+   "price": 23199,
+   "url": "https://www.jumia.com.eg/galaxy-a27-dual-sim-5g-8gb-256gb-blue-samsung-mpg3979015.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -648,9 +649,9 @@
    "name_en": "Samsung Galaxy A36 5G",
    "ram": 8,
    "storage": 256,
-   "price": 22500,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a36-dual-sim-5g-8gb-256gb-awesome-white-135124291.html",
-   "date": "2026-12-31",
+   "price": 22239,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a36-8gb-256gb-5g-white-131487116.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -661,9 +662,9 @@
    "name_en": "Samsung Galaxy A37 5G",
    "ram": 8,
    "storage": 128,
-   "price": 21769,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a37-dual-sim-awesome-lavender-8gb-ram-128gb-5g-134446774.html",
-   "date": "2026-12-31",
+   "price": 22888,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a37-128-gb-8-gb-5g-dual-sim-awesome-charcoal-135464279.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -674,9 +675,9 @@
    "name_en": "Samsung Galaxy A37 5G",
    "ram": 12,
    "storage": 256,
-   "price": 29760,
+   "price": 25999,
    "url": "https://www.jumia.com.eg/samsung-galaxy-a37-6.7-12gb-ram256gb-rom-android-16-5g-awesome-charcoal-134327220.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -687,9 +688,9 @@
    "name_en": "Samsung Galaxy A53 5G",
    "ram": 8,
    "storage": 128,
-   "price": 16799,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a53-5g-mobile-sim-128gb-8gb-ram-awesome-blue-135214820.html",
-   "date": "2026-12-31",
+   "price": 18999,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a53-5g-mobile-sim-128gb-8gb-ram-awesome-black-135353105.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -700,9 +701,9 @@
    "name_en": "Samsung Galaxy A56 5G",
    "ram": 8,
    "storage": 256,
-   "price": 29999,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a56-dual-sim-5g-8gb-256gb-awesome-graphite-135268909.html",
-   "date": "2026-12-31",
+   "price": 27999,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-a56-8gb-ram-256gb-dual-sim-5g-android-smartphone-awesome-graphite-133958041.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -713,9 +714,9 @@
    "name_en": "Samsung Galaxy A57 5G",
    "ram": 12,
    "storage": 256,
-   "price": 37999,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-a57-dual-sim-mobile-256gb-internal-memory-12gb-ram-5g-network-awesome-navy-134968847.html",
-   "date": "2026-12-31",
+   "price": 36400,
+   "url": "https://www.jumia.com.eg/galaxy-a57-dual-sim-5g-12gb-256gb-awesome-icyblue-samsung-mpg3966525.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -726,9 +727,9 @@
    "name_en": "Samsung Galaxy A57 5G",
    "ram": 12,
    "storage": 512,
-   "price": 36999,
-   "url": "https://www.jumia.com.eg/galaxy-a57-dual-sim-5g-12gb-512gb-awesome-lilac-samsung-mpg3966488.html",
-   "date": "2026-12-31",
+   "price": 40899,
+   "url": "https://www.jumia.com.eg/galaxy-a57-dual-sim-5g-12gb-512gb-awesome-gray-samsung-mpg3966526.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -739,9 +740,9 @@
    "name_en": "Samsung Galaxy S25 Ultra 5G",
    "ram": 12,
    "storage": 256,
-   "price": 69630,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-s25-ultra-5g-12gb-256gb-single-simtitaniuim-white-silver-133915714.html",
-   "date": "2026-12-31",
+   "price": 63950,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-s25-ultra-dual-sim-5g-256gb-12gb-ram-titanium-black-135493188.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -752,9 +753,9 @@
    "name_en": "Samsung Galaxy S25 Ultra 5G",
    "ram": 12,
    "storage": 1024,
-   "price": 84990,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-s25-ultra-single-sim-1tb-12gb-ram-5g-titanium-silver-blue-134054174.html",
-   "date": "2026-12-31",
+   "price": 82699,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-s25-ultra-dual-sim-5g-1tb12gb-titanium-silver-blue-134233145.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -765,9 +766,9 @@
    "name_en": "Samsung Galaxy S25 FE 5G",
    "ram": 8,
    "storage": 512,
-   "price": 50090,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-s25-fe-6.7-8gb-ram512gb-rom-android-16-5g-white-134470436.html",
-   "date": "2026-12-31",
+   "price": 46399,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-s25-fe-6.7-8gb-ram512gb-rom-android-16-5g-icyblue-134470437.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -778,9 +779,9 @@
    "name_en": "Samsung Galaxy S25FE 5G",
    "ram": 8,
    "storage": 512,
-   "price": 50090,
+   "price": 46399,
    "url": "https://www.jumia.com.eg/samsung-galaxy-s25fe-8gb-512gb-5g-jet-black-133890339.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -805,9 +806,9 @@
    "name_en": "Samsung Galaxy S26 Ultra 5G",
    "ram": 12,
    "storage": 256,
-   "price": 72999,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-s26-ultra-12gb-256gb-dual-sim-5g-black-134267472.html",
-   "date": "2026-12-31",
+   "price": 75999,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-s26-ultra-dual-sim-5g-256gb12gb-cobalt-violet-134253928.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -820,7 +821,7 @@
    "storage": 512,
    "price": 92400,
    "url": "https://www.jumia.com.eg/samsung-galaxy-s26-ultra-512gb-storage-12gb-ram-5g-connectivity-black-134587361.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -831,9 +832,9 @@
    "name_en": "Samsung Galaxy S26 Plus 5G",
    "ram": 12,
    "storage": 256,
-   "price": 63999,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-s26-plus-256gb-12gb-ram-5g-black-134643428.html",
-   "date": "2026-12-31",
+   "price": 63949,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-s26-plus-dual-sim-256gb-12gb-ram-5g-sky-blue-135258735.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -846,7 +847,7 @@
    "storage": 256,
    "price": 44500,
    "url": "https://www.jumia.com.eg/galaxy-s26-fe-dual-sim-5g-8gb-256gb-graphite-samsung-mpg3974630.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -857,9 +858,9 @@
    "name_en": "Samsung Galaxy S26 FE 5G",
    "ram": 8,
    "storage": 512,
-   "price": 47950,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-s26-fe-dual-sim-5g-8gb-512gb-blueberry-135398915.html",
-   "date": "2026-12-31",
+   "price": 50541,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-s26-fe-dual-sim-512gb-8gb-ram-5g-graphite-black-135131877.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -872,7 +873,7 @@
    "storage": 256,
    "price": 122222,
    "url": "https://www.jumia.com.eg/samsung-galaxy-z-fold-8-256-gb-12-gb-5g-dual-sim-135673176.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -885,7 +886,7 @@
    "storage": 512,
    "price": 140444,
    "url": "https://www.jumia.com.eg/samsung-galaxy-z-fold-8-dual-sim-12gb-ram-512gb-5g-graphite-135505105.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -898,7 +899,7 @@
    "storage": 256,
    "price": 132500,
    "url": "https://www.jumia.com.eg/samsung-galaxy-z-fold-8-ultra-dual-sim-12gb-ram-256gb-5g-violet-shadow-135507453.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -909,9 +910,9 @@
    "name_en": "Samsung Galaxy Z Fold8",
    "ram": 12,
    "storage": 256,
-   "price": 128999,
-   "url": "https://www.jumia.com.eg/samsung-galaxy-z-fold8-12gb-ram-256gb-violet-135523390.html",
-   "date": "2026-12-31",
+   "price": 130965,
+   "url": "https://www.jumia.com.eg/samsung-galaxy-z-fold8-7.6-inch-256gb-12gb-smartphone-lavender-135699034.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -924,7 +925,20 @@
    "storage": 128,
    "price": 11899,
    "url": "https://www.jumia.com.eg/samsung-a07-4-ram-128-gb-dual-sim-4g-black-135241717.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|samsung|سامسونج A07 4G|6|128",
+   "store": "jumia",
+   "brand": "samsung",
+   "name_ar": "سامسونج A07 4G",
+   "name_en": "Samsung A07 4G",
+   "ram": 6,
+   "storage": 128,
+   "price": 13095,
+   "url": "https://www.jumia.com.eg/samsung-a07-6.7-inch-128-gb-6-gb-4g-lte-android-15-black-135674623.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -935,9 +949,9 @@
    "name_en": "Samsung A07 4G",
    "ram": 8,
    "storage": 256,
-   "price": 15528,
-   "url": "https://www.jumia.com.eg/samsung-a07-4g-8gb-ram-256gb-green-134401703.html",
-   "date": "2026-12-31",
+   "price": 15027,
+   "url": "https://www.jumia.com.eg/samsung-a07-256gb8gb-4g-black-134401720.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -948,9 +962,9 @@
    "name_en": "Samsung A07 6",
    "ram": null,
    "storage": 128,
-   "price": 15000,
+   "price": 12999,
    "url": "https://www.jumia.com.eg/samsung-a07-6-ram-128-gbdual-simblack-135241786.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -961,9 +975,9 @@
    "name_en": "Samsung A07s 4 64",
    "ram": null,
    "storage": null,
-   "price": 10400,
-   "url": "https://www.jumia.com.eg/samsung-a07s-464-black-135429289.html",
-   "date": "2026-12-31",
+   "price": 10900,
+   "url": "https://www.jumia.com.eg/samsung-a07s-464-green-135429273.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -974,9 +988,9 @@
    "name_en": "Samsung A08 4G",
    "ram": 4,
    "storage": 64,
-   "price": 9440,
+   "price": 9460,
    "url": "https://www.jumia.com.eg/samsung-a08-dual-sim-4g-4gb-64gb-dark-blue-135258449.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -987,9 +1001,35 @@
    "name_en": "Samsung A08 4G",
    "ram": 4,
    "storage": 128,
-   "price": 11250,
-   "url": "https://www.jumia.com.eg/samsung-a08-dual-sim-4gb-ram-128gb-4g-lte-dark-blue-135355492.html",
-   "date": "2026-12-31",
+   "price": 11341,
+   "url": "https://www.jumia.com.eg/samsung-a08-4g-4gb-128gb-dark-blue-135286258.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|samsung|سامسونج A17 4G|4|128",
+   "store": "jumia",
+   "brand": "samsung",
+   "name_ar": "سامسونج A17 4G",
+   "name_en": "Samsung A17 4G",
+   "ram": 4,
+   "storage": 128,
+   "price": 14855,
+   "url": "https://www.jumia.com.eg/samsung-a17-smartphone-6.7-inch-128-gb-4-gb-4g-lte-black-135674695.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|samsung|سامسونج A17 4G|8|256",
+   "store": "jumia",
+   "brand": "samsung",
+   "name_ar": "سامسونج A17 4G",
+   "name_en": "Samsung A17 4G",
+   "ram": 8,
+   "storage": 256,
+   "price": 22760,
+   "url": "https://www.jumia.com.eg/samsung-a17-6.7-inch-256-gb-8-gb-4g-lte-light-blue-135674555.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1000,9 +1040,35 @@
    "name_en": "Samsung A17 4Ram 4G",
    "ram": null,
    "storage": 128,
-   "price": 13599,
+   "price": 13749,
    "url": "https://www.jumia.com.eg/samsung-a17-4g-4ram-128gb-dual-sim-blue-135242144.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|samsung|سامسونج A17 5G|8|256",
+   "store": "jumia",
+   "brand": "samsung",
+   "name_ar": "سامسونج A17 5G",
+   "name_en": "Samsung A17 5G",
+   "ram": 8,
+   "storage": 256,
+   "price": 20500,
+   "url": "https://www.jumia.com.eg/samsung-a17-dual-sim-5g-lte-256gb-8gb-ram-black-134115667.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|samsung|سامسونج A18 4G|6|128",
+   "store": "jumia",
+   "brand": "samsung",
+   "name_ar": "سامسونج A18 4G",
+   "name_en": "Samsung A18 4G",
+   "ram": 6,
+   "storage": 128,
+   "price": 15760,
+   "url": "https://www.jumia.com.eg/samsung-a18-smartphone-6.7-inch-128-gb-6-gb-4g-silver-135675078.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1013,9 +1079,9 @@
    "name_en": "Samsung A18 4G",
    "ram": 8,
    "storage": 256,
-   "price": 19600,
-   "url": "https://www.jumia.com.eg/samsung-a18-dual-sim-4g-8gb-256gb-light-blue-135396142.html",
-   "date": "2026-12-31",
+   "price": 21985,
+   "url": "https://www.jumia.com.eg/samsung-a18-smartphone-6.7-inch-256-gb-8-gb-4g-light-blue-135674678.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1028,7 +1094,7 @@
    "storage": 128,
    "price": 17450,
    "url": "https://www.jumia.com.eg/samsung-a26-smartphone-6.7-inch-128-gb-6-gb-4g-lte-black-135674577.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1041,7 +1107,7 @@
    "storage": 256,
    "price": 20099,
    "url": "https://www.jumia.com.eg/samsung-a26-galaxy-8gb-256gb-5g-black-131484334.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1054,7 +1120,20 @@
    "storage": null,
    "price": 20239,
    "url": "https://www.jumia.com.eg/samsung-a26-8256-134395212.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|samsung|سامسونج A27 5G|8|128",
+   "store": "jumia",
+   "brand": "samsung",
+   "name_ar": "سامسونج A27 5G",
+   "name_en": "Samsung A27 5G",
+   "ram": 8,
+   "storage": 128,
+   "price": 23608,
+   "url": "https://www.jumia.com.eg/samsung-a27-6.7-inch-128-gb-8-gb-5g-android-black-135674847.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1065,9 +1144,9 @@
    "name_en": "Samsung A27 5G",
    "ram": 8,
    "storage": 256,
-   "price": 22500,
-   "url": "https://www.jumia.com.eg/samsung-a27-dual-sim-5g-8gb256gb-black-135259071.html",
-   "date": "2026-12-31",
+   "price": 22395,
+   "url": "https://www.jumia.com.eg/samsung-a27-dual-sim-5g-256gb8gb-blue-135258729.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1080,7 +1159,7 @@
    "storage": 256,
    "price": 22570,
    "url": "https://www.jumia.com.eg/samsung-a36-galaxy-8gb-256gb-5g-black-131487096.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1091,9 +1170,9 @@
    "name_en": "Samsung A37 5G",
    "ram": 12,
    "storage": 256,
-   "price": 27045,
-   "url": "https://www.jumia.com.eg/samsung-a37-dual-sim-256gb-12gb-ram-5g-awesome-lavender-135258128.html",
-   "date": "2026-12-31",
+   "price": 26960,
+   "url": "https://www.jumia.com.eg/samsung-a37-dual-sim-5g-12gb-256gb-awesome-gray-green-135257641.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1106,7 +1185,20 @@
    "storage": 256,
    "price": 30999,
    "url": "https://www.jumia.com.eg/samsung-a56-dual-sim-5g-12gb-256gb-mobile-phone-light-gray-134619557.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|samsung|سامسونج A57 5G|12|256",
+   "store": "jumia",
+   "brand": "samsung",
+   "name_ar": "سامسونج A57 5G",
+   "name_en": "Samsung A57 5G",
+   "ram": 12,
+   "storage": 256,
+   "price": 36290,
+   "url": "https://www.jumia.com.eg/samsung-a57-6.7-inch-256-gb-12-gb-5g-smartphone-navy-135675027.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1117,9 +1209,9 @@
    "name_en": "Samsung S26 5G",
    "ram": 12,
    "storage": 256,
-   "price": 60590,
+   "price": 47499,
    "url": "https://www.jumia.com.eg/samsung-s26-12gb-256gb-sky-blue-5g-dual-sim-sky-blue-134237306.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1132,7 +1224,7 @@
    "storage": 256,
    "price": 71500,
    "url": "https://www.jumia.com.eg/samsung-s26-ultra-12gb-256gb-sky-blue-5g-dual-sim-135274030.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1143,9 +1235,9 @@
    "name_en": "Samsung S26 Ultra 5G",
    "ram": 12,
    "storage": 512,
-   "price": 90740,
+   "price": 78999,
    "url": "https://www.jumia.com.eg/samsung-s26-ultra-12gb-512gb-black-5g-dual-sim-134237295.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1156,9 +1248,9 @@
    "name_en": "Samsung S26 Plus 5G",
    "ram": 12,
    "storage": 256,
-   "price": 64890,
+   "price": 61199,
    "url": "https://www.jumia.com.eg/samsung-s26-plus-12gb-256gb-sky-blue-5g-dual-sim-134237235.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1171,7 +1263,7 @@
    "storage": 256,
    "price": 126999,
    "url": "https://www.jumia.com.eg/samsung-z-fold-8-256gb-12-gb-ram-graphite-135489632.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1184,33 +1276,33 @@
    "storage": 512,
    "price": 33999,
    "url": "https://www.jumia.com.eg/xiaomi-xiaomi-15t-12gb-ram-512gb-gray-134859025.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|xiaomi|شاومي 17T 5G|12|256",
+   "key": "jumia|xiaomi|شاومي 17T|12|256",
    "store": "jumia",
    "brand": "xiaomi",
-   "name_ar": "شاومي 17T 5G",
-   "name_en": "Xiaomi 17T 5G",
+   "name_ar": "شاومي 17T",
+   "name_en": "Xiaomi 17T",
    "ram": 12,
    "storage": 256,
-   "price": 38990,
-   "url": "https://www.jumia.com.eg/xiaomi-17t-dual-sim-256gb-12gb-ram-5g-violet-134835932.html",
-   "date": "2026-12-31",
+   "price": 37999,
+   "url": "https://www.jumia.com.eg/xiaomi-17t-12gb-ram-256gb-black-135518402.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|xiaomi|شاومي 17T 5G|12|512",
+   "key": "jumia|xiaomi|شاومي 17T|12|512",
    "store": "jumia",
    "brand": "xiaomi",
-   "name_ar": "شاومي 17T 5G",
-   "name_en": "Xiaomi 17T 5G",
+   "name_ar": "شاومي 17T",
+   "name_en": "Xiaomi 17T",
    "ram": 12,
    "storage": 512,
-   "price": 41990,
-   "url": "https://www.jumia.com.eg/xiaomi-17t-dual-sim-512gb-12gb-ram-5g-black-134835513.html",
-   "date": "2026-12-31",
+   "price": 40999,
+   "url": "https://www.jumia.com.eg/xiaomi-17t-12gb-ram-512gb-black-135518419.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1223,7 +1315,7 @@
    "storage": 512,
    "price": 53999,
    "url": "https://www.jumia.com.eg/xiaomi-17t-pro-5g-smartphone-12gb-ram-512gb-storage-black-135429678.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1235,8 +1327,8 @@
    "ram": 4,
    "storage": 64,
    "price": 8620,
-   "url": "https://www.jumia.com.eg/xiaomi-poco-c71-dual-sim-4gb-ram-64gb-4g-black-135512089.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/xiaomi-poco-c71-dual-sim-4gb-ram-64gb-4g-blue-135506310.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1248,8 +1340,8 @@
    "ram": 4,
    "storage": 128,
    "price": 9368,
-   "url": "https://www.jumia.com.eg/xiaomi-poco-c71-6.88-inch-128-gb-4gb-ram-4g-gold-135572652.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/xiaomi-poco-c71-6.88-inch-128-gb-4gb-ram-4g-blue-135572141.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1261,8 +1353,8 @@
    "ram": 8,
    "storage": 256,
    "price": 12480,
-   "url": "https://www.jumia.com.eg/xiaomi-poco-c85-256gb-8gbram-4g-green-134616016.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/xiaomi-poco-c85-dual-sim-256gb-8gb-ram-4g-black-134025863.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1274,8 +1366,8 @@
    "ram": 8,
    "storage": 256,
    "price": 14429,
-   "url": "https://www.jumia.com.eg/xiaomi-poco-c95-pro-6.9-256gb-8gb-4g-blue-135572792.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/xiaomi-poco-c95-pro-6.9-256-gb-8gb-ram-4g-black-135572872.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1288,20 +1380,20 @@
    "storage": 128,
    "price": 12379,
    "url": "https://www.jumia.com.eg/xiaomi-poco-c95-pro-6-128-gb-6gb-ram-4g-blue-135572702.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|xiaomi|شاومي ريدمي 15 4G|6|128",
+   "key": "jumia|xiaomi|شاومي ريدمي 15C|8|256",
    "store": "jumia",
    "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي 15 4G",
-   "name_en": "Xiaomi 15 4G",
-   "ram": 6,
-   "storage": 128,
-   "price": 12490,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-15-dual-sim-128gb-6gb-ram-4g-lte-sandy-purple-133881847.html",
-   "date": "2026-12-31",
+   "name_ar": "شاومي ريدمي 15C",
+   "name_en": "Xiaomi 15C",
+   "ram": 8,
+   "storage": 256,
+   "price": 13272,
+   "url": "https://www.jumia.com.eg/xiaomi-redmi-15c-8gb-ram-256gb-midnight-black-133925250.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1312,22 +1404,22 @@
    "name_en": "Xiaomi 15c 4G",
    "ram": 6,
    "storage": 128,
-   "price": 12400,
+   "price": 12500,
    "url": "https://www.jumia.com.eg/redmi-15c-dual-sim-4g-6gb-128gb-moonlight-blue-xiaomi-mpg3968568.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|xiaomi|شاومي ريدمي 15C 4G|8|256",
+   "key": "jumia|xiaomi|شاومي ريدمي 15c 4G|8|256",
    "store": "jumia",
    "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي 15C 4G",
-   "name_en": "Xiaomi 15C 4G",
+   "name_ar": "شاومي ريدمي 15c 4G",
+   "name_en": "Xiaomi 15c 4G",
    "ram": 8,
    "storage": 256,
-   "price": 13330,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-15c-dual-sim-256gb-8gb-ram-4g-lte-twilight-orange-133821430.html",
-   "date": "2026-12-31",
+   "price": 13439,
+   "url": "https://www.jumia.com.eg/xiaomi-redmi-15c-dual-sim-4g-256gb8gb-moonlight-blue-133843364.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1340,7 +1432,7 @@
    "storage": null,
    "price": 13319,
    "url": "https://www.jumia.com.eg/xiaomi-redmi-17-4g-dual-sim-6gb256b-deep-blue-135107310.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1351,9 +1443,9 @@
    "name_en": "Xiaomi 17 4G",
    "ram": 6,
    "storage": 256,
-   "price": 13169,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-17-256gb-6gb-ram-black-4g-135142919.html",
-   "date": "2026-12-31",
+   "price": 13999,
+   "url": "https://www.jumia.com.eg/redmi-17-dual-sim-4g-6gb-256gb-oak-green-xiaomi-mpg3976450.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1366,7 +1458,7 @@
    "storage": null,
    "price": 13319,
    "url": "https://www.jumia.com.eg/xiaomi-redmi-17-5g-dual-sim-4gb256b-black-135206973.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1377,9 +1469,9 @@
    "name_en": "Xiaomi 17 5G",
    "ram": 6,
    "storage": 256,
-   "price": 14999,
-   "url": "https://www.jumia.com.eg/redmi-17-dual-sim-5g-6gb-256gb-black-xiaomi-mpg3969534.html",
-   "date": "2026-12-31",
+   "price": 16000,
+   "url": "https://www.jumia.com.eg/xiaomi-redmi-17-5g-6.9-inch-display-6gb-ram-256gb-storage-blue-135638749.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1390,22 +1482,9 @@
    "name_en": "Xiaomi Note 15 4G",
    "ram": 8,
    "storage": 256,
-   "price": 19555,
-   "url": "https://www.jumia.com.eg/redmi-note-15-dual-sim-4g-8gb-256gb-black-xiaomi-mpg3967970.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|xiaomi|شاومي ريدمي نوت 15 5G|8|256",
-   "store": "jumia",
-   "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي نوت 15 5G",
-   "name_en": "Xiaomi Note 15 5G",
-   "ram": 8,
-   "storage": 256,
-   "price": 19490,
-   "url": "https://www.jumia.com.eg/redmi-note-15-dual-sim-256gb-8gb-ram-5g-black-xiaomi-mpg3919623.html",
-   "date": "2026-12-31",
+   "price": 18162,
+   "url": "https://www.jumia.com.eg/xiaomi-redmi-note-15-dual-sim-256gb-8gb-ram-4g-lte-glacier-blue-134202276.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1418,7 +1497,7 @@
    "storage": 512,
    "price": 23249,
    "url": "https://www.jumia.com.eg/xiaomi-redmi-note-15-5g-12gb-ram-512gb-mist-purple-135439620.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1429,9 +1508,9 @@
    "name_en": "Xiaomi Note 15 Pro 5G",
    "ram": 12,
    "storage": 256,
-   "price": 23999,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-note-15-pro-5g-12gb-ram-256gb-black-135425377.html",
-   "date": "2026-12-31",
+   "price": 28999,
+   "url": "https://www.jumia.com.eg/xiaomi-redmi-note-15-pro-dual-sim-5g-12gb-256gb-glacier-blue-135109562.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1444,33 +1523,7 @@
    "storage": 512,
    "price": 32999,
    "url": "https://www.jumia.com.eg/xiaomi-redmi-note-15-pro-dual-sim-5g-12gb-512gb-glacier-blue-135109012.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|xiaomi|شاومي ريدمي نوت 15 برو بلس 5G|12|256",
-   "store": "jumia",
-   "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي نوت 15 برو بلس 5G",
-   "name_en": "Xiaomi Note 15 Pro Plus 5G",
-   "ram": 12,
-   "storage": 256,
-   "price": 29999,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-note-15-pro-plus-dual-sim-256gb-12gb-ram-5g-black-134170560.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|xiaomi|شاومي ريدمي نوت 15 برو بلس 5G|12|512",
-   "store": "jumia",
-   "brand": "xiaomi",
-   "name_ar": "شاومي ريدمي نوت 15 برو بلس 5G",
-   "name_en": "Xiaomi Note 15 Pro Plus 5G",
-   "ram": 12,
-   "storage": 512,
-   "price": 33999,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-note-15-pro-plus-dual-sim-512gb-12gb-ram-5g-mocha-brown-134170586.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1481,9 +1534,9 @@
    "name_en": "Xiaomi Note 17 4G",
    "ram": 8,
    "storage": 256,
-   "price": 18777,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-note-17-4g-8gb-256gb-black-135453483.html",
-   "date": "2026-12-31",
+   "price": 16169,
+   "url": "https://www.jumia.com.eg/xiaomi-redmi-note-17-dual-sim-4g-256gb-8gb-ram-black-135499665.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1494,9 +1547,9 @@
    "name_en": "Xiaomi Note 17 5G",
    "ram": 8,
    "storage": 256,
-   "price": 17699,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-note-17-256-gb-8gb-ram-black-5g-135482193.html",
-   "date": "2026-12-31",
+   "price": 18400,
+   "url": "https://www.jumia.com.eg/redmi-note-17-dual-sim-5g-8gb-256gb-celestial-purple-xiaomi-mpg3976369.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1507,9 +1560,9 @@
    "name_en": "Xiaomi Note 17 Pro 5G",
    "ram": 8,
    "storage": 256,
-   "price": 24999,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-note-17-pro-dual-sim-5g-8gb-256gb-sky-blue-135398948.html",
-   "date": "2026-12-31",
+   "price": 25799,
+   "url": "https://www.jumia.com.eg/xiaomi-redmi-note-17-pro-dual-sim-5g-8gb-ram-256gb-black-135425194.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1521,8 +1574,8 @@
    "ram": 12,
    "storage": 256,
    "price": 34199,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-note-17-pro-max-dual-sim-5g-12gb-ram-256gb-black-135350397.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/xiaomi-redmi-note-17-pro-max-256-gb-12gb-ram-5g-cloud-blush-135350413.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1535,7 +1588,7 @@
    "storage": 64,
    "price": 8325,
    "url": "https://www.jumia.com.eg/xiaomi-redmi-a7-3g64gb-purple-135224742.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1546,9 +1599,9 @@
    "name_en": "Xiaomi A7 4G",
    "ram": 3,
    "storage": 64,
-   "price": 8490,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-a7-dual-sim-64gb-3gb-ram-4g-sky-blue-134929434.html",
-   "date": "2026-12-31",
+   "price": 7849,
+   "url": "https://www.jumia.com.eg/xiaomi-redmi-a7-dual-sim-64gb-3gb-ram-4g-sky-blue-134797173.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1559,9 +1612,9 @@
    "name_en": "Xiaomi A7 Pro 4G",
    "ram": 4,
    "storage": 64,
-   "price": 9590,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-a7-pro-dual-sim-64gb-4gb-ram-4g-lte-palm-green-134575724.html",
-   "date": "2026-12-31",
+   "price": 8825,
+   "url": "https://www.jumia.com.eg/xiaomi-xiaomi-redmi-a7-pro-dual-sim-64gb-4gb-ram-4g-lte-black-134489931.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1572,9 +1625,9 @@
    "name_en": "Xiaomi A7 Pro 4G",
    "ram": 4,
    "storage": 128,
-   "price": 10499,
-   "url": "https://www.jumia.com.eg/xiaomi-redmi-a7-pro-dual-sim-4g-128gb-4gb-ram-mist-blue-135495192.html",
-   "date": "2026-12-31",
+   "price": 9688,
+   "url": "https://www.jumia.com.eg/redmi-a7-pro-dual-sim-4g-4gb-128gb-palm-green-xiaomi-mpg3970147.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1587,7 +1640,7 @@
    "storage": 256,
    "price": 17575,
    "url": "https://www.jumia.com.eg/xiaomi-note-17-dual-sim-4g-8gb-256gb-sky-teal-135530315.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1600,7 +1653,7 @@
    "storage": 256,
    "price": 18060,
    "url": "https://www.jumia.com.eg/xiaomi-note-17-dual-sim-5g-8gb-256gb-black-135531007.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1613,7 +1666,7 @@
    "storage": 256,
    "price": 34395,
    "url": "https://www.jumia.com.eg/xiaomi-note-17-pro-max-256-gb-12-gb-5g-dual-sim-cloud-blush-135395543.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1626,7 +1679,7 @@
    "storage": 128,
    "price": 9495,
    "url": "https://www.jumia.com.eg/xiaomi-a7-pro-dual-sim-128gb-4gb-ram-4g-lte-mist-blue-134489944.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1639,20 +1692,46 @@
    "storage": 64,
    "price": 11124,
    "url": "https://www.jumia.com.eg/oppo-mobile-a6x-4gb-ram-64gb-rom-ice-blue-4g-134035288.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|oppo|أوبو 4G|4|128",
+   "key": "jumia|oppo|أوبو 4G|6|128",
    "store": "jumia",
    "brand": "oppo",
    "name_ar": "أوبو 4G",
    "name_en": "OPPO 4G",
-   "ram": 4,
+   "ram": 6,
    "storage": 128,
-   "price": 13000,
-   "url": "https://www.jumia.com.eg/oppo-mobile-a6x-4gb-ram-128gb-rom-ice-blue-4g-135401168.html",
-   "date": "2026-12-31",
+   "price": 19411,
+   "url": "https://www.jumia.com.eg/oppo-smartphone-a6-128gb-6gb-ram-4g-sapphire-blue-135686045.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|oppo|أوبو 5G|6|128",
+   "store": "jumia",
+   "brand": "oppo",
+   "name_ar": "أوبو 5G",
+   "name_en": "OPPO 5G",
+   "ram": 6,
+   "storage": 128,
+   "price": 19265,
+   "url": "https://www.jumia.com.eg/oppo-smartphone-a6t-5g-128gb6gb-crystal-violet-135695074.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|oppo|أوبو 5G|8|256",
+   "store": "jumia",
+   "brand": "oppo",
+   "name_ar": "أوبو 5G",
+   "name_en": "OPPO 5G",
+   "ram": 8,
+   "storage": 256,
+   "price": 23155,
+   "url": "https://www.jumia.com.eg/oppo-smartphone-a6-5g-256gb-8gb-ram-aurora-gold-135693356.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1665,7 +1744,7 @@
    "storage": null,
    "price": 23940,
    "url": "https://www.jumia.com.eg/oppo-oppoa6-pro-5g-134384620.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1678,7 +1757,7 @@
    "storage": null,
    "price": 23940,
    "url": "https://www.jumia.com.eg/oppo-oppoa6-pro-8256-5g-134385525.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1691,7 +1770,7 @@
    "storage": null,
    "price": 22895,
    "url": "https://www.jumia.com.eg/oppo-oppoa6pro-4g-134384629.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1704,7 +1783,7 @@
    "storage": null,
    "price": 23940,
    "url": "https://www.jumia.com.eg/oppo-oppoa6pro-5g-134384615.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1717,7 +1796,7 @@
    "storage": null,
    "price": 39899,
    "url": "https://www.jumia.com.eg/oppo-reno-15-5g-12-512-twilight-blue-135608081.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1730,20 +1809,46 @@
    "storage": 512,
    "price": 38999,
    "url": "https://www.jumia.com.eg/oppo-reno-15-dual-sim-5g-12gb-512gb-twilight-blue-135405899.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|oppo|أوبو رينو 15f 5G|8|256",
+   "key": "jumia|oppo|أوبو رينو 15F 5G|8|256",
    "store": "jumia",
    "brand": "oppo",
-   "name_ar": "أوبو رينو 15f 5G",
-   "name_en": "OPPO Reno 15f 5G",
+   "name_ar": "أوبو رينو 15F 5G",
+   "name_en": "OPPO Reno 15F 5G",
    "ram": 8,
    "storage": 256,
-   "price": 31199,
-   "url": "https://www.jumia.com.eg/oppo-reno-15f-dual-sim-5g-8gb-256gb-aurora-blue-135405901.html",
-   "date": "2026-12-31",
+   "price": 27500,
+   "url": "https://www.jumia.com.eg/oppo-reno-15f-6.57-8gb-ram256gb-rom-android-16-5g-aurora-blue-134683975.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|oppo|أوبو رينو 16 5G|12|256",
+   "store": "jumia",
+   "brand": "oppo",
+   "name_ar": "أوبو رينو 16 5G",
+   "name_en": "OPPO Reno 16 5G",
+   "ram": 12,
+   "storage": 256,
+   "price": 43999,
+   "url": "https://www.jumia.com.eg/oppo-reno-16-256gb-12gb-ram-5g-mobile-phone-dream-purple-135401165.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|oppo|أوبو رينو 16f 12 256||",
+   "store": "jumia",
+   "brand": "oppo",
+   "name_ar": "أوبو رينو 16f 12 256",
+   "name_en": "OPPO Reno 16f 12 256",
+   "ram": null,
+   "storage": null,
+   "price": 35900,
+   "url": "https://www.jumia.com.eg/oppo-reno-16f-12256-purple-135286253.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1754,9 +1859,9 @@
    "name_en": "OPPO Reno 16f 5G",
    "ram": 8,
    "storage": 256,
-   "price": 31410,
+   "price": 29439,
    "url": "https://www.jumia.com.eg/oppo-reno-16f-256gb-8gb-ram-5g-mobile-phone-twilight-violet-135108730.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1767,22 +1872,35 @@
    "name_en": "OPPO 5G",
    "ram": 8,
    "storage": 256,
-   "price": 25900,
-   "url": "https://www.jumia.com.eg/oppo-reno15-f-dual-sim-256gb-8gb-ram-5g-aurora-blue-135550292.html",
-   "date": "2026-12-31",
+   "price": 31881,
+   "url": "https://www.jumia.com.eg/oppo-reno15-f-5g-256gb8gb-smartphone-twilight-blue-135697286.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|oppo|أوبو رينو16 5G||256",
+   "key": "jumia|oppo|أوبو رينو15 برو 5G|12|512",
    "store": "jumia",
    "brand": "oppo",
-   "name_ar": "أوبو رينو16 5G",
-   "name_en": "OPPO 5G",
-   "ram": null,
+   "name_ar": "أوبو رينو15 برو 5G",
+   "name_en": "OPPO Pro 5G",
+   "ram": 12,
+   "storage": 512,
+   "price": 59862,
+   "url": "https://www.jumia.com.eg/oppo-reno15-pro-5g-512gb12gb-smartphone-aurora-blue-135699680.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|oppo|أوبو فايند X10 5G|12|256",
+   "store": "jumia",
+   "brand": "oppo",
+   "name_ar": "أوبو فايند X10 5G",
+   "name_en": "OPPO Find X10 5G",
+   "ram": 12,
    "storage": 256,
-   "price": 29444,
-   "url": "https://www.jumia.com.eg/oppo-reno16-f-5g-8g-ram-256gb-twilight-violet-135010600.html",
-   "date": "2026-12-31",
+   "price": 76999,
+   "url": "https://www.jumia.com.eg/oppo-find-x10-dual-sim-5g-12gb-256gb-gaclier-blue-135452415.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1795,7 +1913,20 @@
    "storage": 128,
    "price": 13500,
    "url": "https://www.jumia.com.eg/oppo-a5i-4gb-ram-128gb-nebula-red-135134498.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|oppo|أوبو A6|4|128",
+   "store": "jumia",
+   "brand": "oppo",
+   "name_ar": "أوبو A6",
+   "name_en": "OPPO A6",
+   "ram": 4,
+   "storage": 128,
+   "price": 14900,
+   "url": "https://www.jumia.com.eg/oppo-a6-smartphone-6.75-inches-4gb-128gb-android-15-sapphire-blue-135664936.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1806,22 +1937,22 @@
    "name_en": "OPPO A6 4 4G",
    "ram": null,
    "storage": null,
-   "price": 13999,
+   "price": 13499,
    "url": "https://www.jumia.com.eg/oppo-a6-4-ram-128-rom-4g-135462896.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|oppo|أوبو A6 4G|4|128",
+   "key": "jumia|oppo|أوبو A6 4G|6|128",
    "store": "jumia",
    "brand": "oppo",
    "name_ar": "أوبو A6 4G",
    "name_en": "OPPO A6 4G",
-   "ram": 4,
+   "ram": 6,
    "storage": 128,
-   "price": 12999,
-   "url": "https://www.jumia.com.eg/oppo-a6-4g-dual-sim-128gb-4gb-ram-aurora-gold-135490373.html",
-   "date": "2026-12-31",
+   "price": 16699,
+   "url": "https://www.jumia.com.eg/oppo-a6-dual-sim-4g-128gb6gb-sapphire-blue-135270286.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1832,22 +1963,22 @@
    "name_en": "OPPO A6 4G",
    "ram": 8,
    "storage": 256,
-   "price": 18009,
-   "url": "https://www.jumia.com.eg/oppo-a6-8gb-ram-256gb-4g-dual-sim-aurora-gold-134217327.html",
-   "date": "2026-12-31",
+   "price": 18499,
+   "url": "https://www.jumia.com.eg/oppo-a6-dual-sim-4g-8gb-256gb-sapphire-blue-135608078.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|oppo|أوبو A6 5G||256",
+   "key": "jumia|oppo|أوبو A6 5G|8|256",
    "store": "jumia",
    "brand": "oppo",
    "name_ar": "أوبو A6 5G",
    "name_en": "OPPO A6 5G",
-   "ram": null,
+   "ram": 8,
    "storage": 256,
-   "price": 20499,
-   "url": "https://www.jumia.com.eg/oppo-a6-5g-dual-sim-8g-ram-256gb-aurora-gold-135608036.html",
-   "date": "2026-12-31",
+   "price": 23155,
+   "url": "https://www.jumia.com.eg/oppo-a6-5g-smartphone-256gb-8gb-sapphire-blue-135697762.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1858,9 +1989,9 @@
    "name_en": "OPPO A6 Pro 4G",
    "ram": 8,
    "storage": 256,
-   "price": 30000,
-   "url": "https://www.jumia.com.eg/a6-pro-dual-sim-4g-8gb-256gb-rosewood-red-oppo-mpg3966862.html",
-   "date": "2026-12-31",
+   "price": 24499,
+   "url": "https://www.jumia.com.eg/oppo-a6-pro-dual-sim-4g-8gb-256gb-stellar-blue-135608045.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1871,9 +2002,9 @@
    "name_en": "OPPO A6 Pro 5G",
    "ram": 8,
    "storage": 256,
-   "price": 28350,
-   "url": "https://www.jumia.com.eg/a6-pro-dual-sim-5g-8gb-256gb-stellar-blue-oppo-mpg3966674.html",
-   "date": "2026-12-31",
+   "price": 26699,
+   "url": "https://www.jumia.com.eg/a6-pro-android-smartphone-5g-8gb-ram-256gb-storage-6.57-inches-amoled-display-120hz-rosewood-red-1-year-official-warranty-oppo-mpg3963067.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1884,9 +2015,9 @@
    "name_en": "OPPO A6t 5G",
    "ram": 6,
    "storage": 128,
-   "price": 16888,
-   "url": "https://www.jumia.com.eg/a6t-dual-sim-5g-6gb-128gb-crystal-violet-oppo-mpg3969896.html",
-   "date": "2026-12-31",
+   "price": 17999,
+   "url": "https://www.jumia.com.eg/a6t-dual-sim-5g-6gb-128gb-crystal-blue-oppo-mpg3969022.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1898,8 +2029,8 @@
    "ram": null,
    "storage": null,
    "price": 16044,
-   "url": "https://www.jumia.com.eg/oppo-a6t-6128-134768860.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/oppo-a6t-6128-134768403.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1912,7 +2043,7 @@
    "storage": 64,
    "price": 10249,
    "url": "https://www.jumia.com.eg/oppo-a6x-4gb-ram-64gb-storage-ice-blue-135398682.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1925,7 +2056,7 @@
    "storage": null,
    "price": 12593,
    "url": "https://www.jumia.com.eg/oppo-a6x-4128-134774529.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1936,9 +2067,9 @@
    "name_en": "OPPO A6X 4 64 4G",
    "ram": null,
    "storage": null,
-   "price": 10249,
+   "price": 11000,
    "url": "https://www.jumia.com.eg/oppo-a6x-4-64-pulm-purble-4g-135398707.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1963,9 +2094,9 @@
    "name_en": "OPPO A6X 4G",
    "ram": 4,
    "storage": 64,
-   "price": 10749,
-   "url": "https://www.jumia.com.eg/oppo-a6x-4gb-ram-64gb-rom-ice-blue-4g-134068765.html",
-   "date": "2026-12-31",
+   "price": 9969,
+   "url": "https://www.jumia.com.eg/oppo-a6x-dual-sim-4g-64gb-4gb-ram-ice-blue-135495321.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1976,9 +2107,9 @@
    "name_en": "OPPO A7 Pro 5G",
    "ram": 6,
    "storage": 128,
-   "price": 26999,
-   "url": "https://www.jumia.com.eg/oppo-a7-pro-6.57-inches-6gb-128gb-5g-surfing-titanium-135491299.html",
-   "date": "2026-12-31",
+   "price": 24500,
+   "url": "https://www.jumia.com.eg/oppo-a7-pro-dual-sim-5g-6gb-128gb-surfing-blue-135641201.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -1989,9 +2120,35 @@
    "name_en": "OPPO A7 Pro 5G",
    "ram": 6,
    "storage": 256,
-   "price": 26999,
-   "url": "https://www.jumia.com.eg/oppo-a7-pro-dual-sim-5g-6gb-256gb-surfing-titanium-135491301.html",
-   "date": "2026-12-31",
+   "price": 29202,
+   "url": "https://www.jumia.com.eg/oppo-a7-pro-5g-256gb6gb-smartphone-surfing-blue-135692884.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|oppo|أوبو A7c 4G|4|64",
+   "store": "jumia",
+   "brand": "oppo",
+   "name_ar": "أوبو A7c 4G",
+   "name_en": "OPPO A7c 4G",
+   "ram": 4,
+   "storage": 64,
+   "price": 10999,
+   "url": "https://www.jumia.com.eg/oppo-a7c-dual-sim-4g-4gb-64gb-stone-grey-135674398.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|oppo|أوبو A7c 4G|4|128",
+   "store": "jumia",
+   "brand": "oppo",
+   "name_ar": "أوبو A7c 4G",
+   "name_en": "OPPO A7c 4G",
+   "ram": 4,
+   "storage": 128,
+   "price": 12999,
+   "url": "https://www.jumia.com.eg/oppo-a7c-dual-sim-4g-4gb-128gb-feather-white-135674397.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2002,22 +2159,22 @@
    "name_en": "realme 15 Pro 5G",
    "ram": 12,
    "storage": 256,
-   "price": 29990,
-   "url": "https://www.jumia.com.eg/realme-15-pro-dual-sim-256gb-memory-12gb-ram-5g-flowing-silver-133836186.html",
-   "date": "2026-12-31",
+   "price": 29399,
+   "url": "https://www.jumia.com.eg/realme-15-pro-dual-sim-5g-256gb12gb-flowing-silver-134233073.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|realme|ريلمي 15T 5G|12|256",
+   "key": "jumia|realme|ريلمي 15T 5G|8|256",
    "store": "jumia",
    "brand": "realme",
    "name_ar": "ريلمي 15T 5G",
    "name_en": "realme 15T 5G",
-   "ram": 12,
+   "ram": 8,
    "storage": 256,
-   "price": 30199,
-   "url": "https://www.jumia.com.eg/realme-15t-dual-sim-5g-12gb-256gb-flowing-silver-135124402.html",
-   "date": "2026-12-31",
+   "price": 21100,
+   "url": "https://www.jumia.com.eg/realme-15t-dual-sim-5g-8gb-256gb-flowing-silver-135124423.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2028,9 +2185,9 @@
    "name_en": "realme 16 5G",
    "ram": 8,
    "storage": 256,
-   "price": 23555,
-   "url": "https://www.jumia.com.eg/16-dual-sim-5g-8gb-256gb-air-white-realme-mpg3965288.html",
-   "date": "2026-12-31",
+   "price": 21699,
+   "url": "https://www.jumia.com.eg/realme-16-dual-sim-5g-256gb8gb-air-black-135009101.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2041,9 +2198,9 @@
    "name_en": "realme 16 Pro 5G",
    "ram": 12,
    "storage": 256,
-   "price": 29990,
-   "url": "https://www.jumia.com.eg/realme-16-pro-dual-sim-256gb-12gb-ram-5g-master-gold-134929759.html",
-   "date": "2026-12-31",
+   "price": 27599,
+   "url": "https://www.jumia.com.eg/realme-16-pro-dual-sim-256gb-12gb-ram-5g-pebble-grey-135108734.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2056,7 +2213,7 @@
    "storage": 128,
    "price": 11370,
    "url": "https://www.jumia.com.eg/realme-6-pro-6.6-inch-128gb8gb-4g-mobile-phone-lightning-red-22593454.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2069,7 +2226,7 @@
    "storage": 64,
    "price": 8500,
    "url": "https://www.jumia.com.eg/realme-note-50-3gb-ram-64gb-sky-blue-135300378.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2082,7 +2239,7 @@
    "storage": 256,
    "price": 12499,
    "url": "https://www.jumia.com.eg/realme-note-60-4gb-ram-256gb-marble-black-135302865.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2095,7 +2252,7 @@
    "storage": 64,
    "price": 8999,
    "url": "https://www.jumia.com.eg/realme-note-60x-3gb-ram-64gb-marple-black-135303849.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2106,22 +2263,9 @@
    "name_en": "realme Note 70 4G",
    "ram": 4,
    "storage": 128,
-   "price": 11350,
-   "url": "https://www.jumia.com.eg/note-70-dual-sim-4g-4gb-128gb-beach-gold-realme-mpg3966559.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|realme|ريلمي C100|8|256",
-   "store": "jumia",
-   "brand": "realme",
-   "name_ar": "ريلمي C100",
-   "name_en": "realme C100",
-   "ram": 8,
-   "storage": 256,
-   "price": 18099,
-   "url": "https://www.jumia.com.eg/realme-c100-8gb-ram-256gb-victory-purple-135519087.html",
-   "date": "2026-12-31",
+   "price": 11300,
+   "url": "https://www.jumia.com.eg/note-70-dual-sim-4g-4gb-128gb-obsidian-black-realme-mpg3967150.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2132,22 +2276,22 @@
    "name_en": "realme C100 4G",
    "ram": 6,
    "storage": 128,
-   "price": 14200,
-   "url": "https://www.jumia.com.eg/realme-c100-nfc-dual-sim-128gb-6gb-ram4g-glory-white-135283235.html",
-   "date": "2026-12-31",
+   "price": 14465,
+   "url": "https://www.jumia.com.eg/realme-c100-dual-sim-4g-6gb-128gb-endurance-brown-135289000.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|realme|ريلمي C100 4G||256",
+   "key": "jumia|realme|ريلمي C100 4G|8|256",
    "store": "jumia",
    "brand": "realme",
    "name_ar": "ريلمي C100 4G",
    "name_en": "realme C100 4G",
-   "ram": null,
+   "ram": 8,
    "storage": 256,
-   "price": 17490,
-   "url": "https://www.jumia.com.eg/realme-c100-4g-dual-sim-8g-ram-256gb-endurance-brown-135431945.html",
-   "date": "2026-12-31",
+   "price": 17399,
+   "url": "https://www.jumia.com.eg/c100-dual-sim-4g-8gb-256gb-victory-purple-realme-mpg3974167.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2159,8 +2303,8 @@
    "ram": null,
    "storage": 64,
    "price": 9279,
-   "url": "https://www.jumia.com.eg/realme-c100-i-64gb-4g-ram-dawn-purple-4g-135142389.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/realme-c100-i-64gb-4g-ram-dusk-gray-4g-135142194.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2173,33 +2317,33 @@
    "storage": 128,
    "price": 10439,
    "url": "https://www.jumia.com.eg/realme-c100-i-128gb-4g-ram-dusk-gray-4g-135142293.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|realme|ريلمي C100i 4G||64",
+   "key": "jumia|realme|ريلمي C100i 4G|4|64",
    "store": "jumia",
    "brand": "realme",
    "name_ar": "ريلمي C100i 4G",
    "name_en": "realme C100i 4G",
-   "ram": null,
+   "ram": 4,
    "storage": 64,
-   "price": 9499,
-   "url": "https://www.jumia.com.eg/realme-c100i-4g-dual-sim-4g-ram-64gb-dawn-purple-135129223.html",
-   "date": "2026-12-31",
+   "price": 9365,
+   "url": "https://www.jumia.com.eg/realme-c100i-4g-dual-sim-4gb-ram-64gb-dusk-gray-135111449.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|realme|ريلمي C100i 4G||128",
+   "key": "jumia|realme|ريلمي C100i 4G|4|128",
    "store": "jumia",
    "brand": "realme",
    "name_ar": "ريلمي C100i 4G",
    "name_en": "realme C100i 4G",
-   "ram": null,
+   "ram": 4,
    "storage": 128,
-   "price": 10615,
-   "url": "https://www.jumia.com.eg/realme-c100i-4g-dual-sim-4g-ram-128gb-dusk-gray-135112896.html",
-   "date": "2026-12-31",
+   "price": 10515,
+   "url": "https://www.jumia.com.eg/realme-c100i-4g-4gb-ram-128gb-dusk-gray-135258416.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2210,22 +2354,22 @@
    "name_en": "realme C100x 4G",
    "ram": 6,
    "storage": 128,
-   "price": 12999,
-   "url": "https://www.jumia.com.eg/realme-c100x-dual-sim-4g-6gb-128gb-deep-blue-tides-135539820.html",
-   "date": "2026-12-31",
+   "price": 12888,
+   "url": "https://www.jumia.com.eg/c100x-dual-sim-4g-6gb-128gb-golden-coast-realme-mpg3973851.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|realme|ريلمي C71 4G||128",
+   "key": "jumia|realme|ريلمي C71 4G|4|128",
    "store": "jumia",
    "brand": "realme",
    "name_ar": "ريلمي C71 4G",
    "name_en": "realme C71 4G",
-   "ram": null,
+   "ram": 4,
    "storage": 128,
-   "price": 12400,
-   "url": "https://www.jumia.com.eg/realme-c71-dual-sim-6g-ram128-gb-4g-lte-white-135135829.html",
-   "date": "2026-12-31",
+   "price": 13000,
+   "url": "https://www.jumia.com.eg/realme-c71-dual-sim-white-swan-4gb-ram-128gb-4g-middle-east-version-134259348.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2236,22 +2380,9 @@
    "name_en": "realme C71 4G",
    "ram": 4,
    "storage": 256,
-   "price": 11500,
-   "url": "https://www.jumia.com.eg/realme-c71-dual-sim-4gb-ram-256gb-4g-forest-owi-135136946.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|realme|ريلمي C75x 4G|6|128",
-   "store": "jumia",
-   "brand": "realme",
-   "name_ar": "ريلمي C75x 4G",
-   "name_en": "realme C75x 4G",
-   "ram": 6,
-   "storage": 128,
-   "price": 12999,
-   "url": "https://www.jumia.com.eg/c75x-dual-sim-4g-6gb-128gb-oceanic-blue-realme-mpg3969020.html",
-   "date": "2026-12-31",
+   "price": 14405,
+   "url": "https://www.jumia.com.eg/realme-c71-6.67-inch-256-gb-4-gb-4g-forest-owl-135674924.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2262,9 +2393,22 @@
    "name_en": "realme C75x 4G",
    "ram": 8,
    "storage": 256,
-   "price": 15999,
+   "price": 15998,
    "url": "https://www.jumia.com.eg/realme-c75x-dual-sim-4g-8gb-256gb-oceanic-blue-135124445.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|realme|ريلمي C75X 4G|6|128",
+   "store": "jumia",
+   "brand": "realme",
+   "name_ar": "ريلمي C75X 4G",
+   "name_en": "realme C75X 4G",
+   "ram": 6,
+   "storage": 128,
+   "price": 11980,
+   "url": "https://www.jumia.com.eg/realme-c75x-dual-sim-128gb-6gb-ram-4g-oceanic-blue-135136718.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2275,9 +2419,9 @@
    "name_en": "realme C85 4G",
    "ram": null,
    "storage": null,
-   "price": 15499,
+   "price": 15899,
    "url": "https://www.jumia.com.eg/realme-c85-4g-kingfisher-blue-8-256-135555541.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2288,9 +2432,9 @@
    "name_en": "realme C85 4G",
    "ram": 8,
    "storage": 256,
-   "price": 16490,
-   "url": "https://www.jumia.com.eg/realme-c85-dual-sim-256gb-8gb-ram-4g-lte-kingfisher-blue-134148134.html",
-   "date": "2026-12-31",
+   "price": 15700,
+   "url": "https://www.jumia.com.eg/realme-c85-4g-256gb-8gb-kingfisher-blue-134121669.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2301,9 +2445,9 @@
    "name_en": "realme C85 Pro 4G",
    "ram": 8,
    "storage": 256,
-   "price": 17680,
-   "url": "https://www.jumia.com.eg/c85-pro-dual-sim-4g-8gb-256gb-parrot-purple-realme-mpg3967236.html",
-   "date": "2026-12-31",
+   "price": 16899,
+   "url": "https://www.jumia.com.eg/realme-c85-pro-6.8-8gb-ram256gb-rom-android-15-4g-purple-134381249.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2316,7 +2460,7 @@
    "storage": 128,
    "price": 13400,
    "url": "https://www.jumia.com.eg/realme-real-me-c71-dual-sim-6g-ram128-gb-4g-lte-white-134864125.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2329,33 +2473,33 @@
    "storage": 128,
    "price": 12832,
    "url": "https://www.jumia.com.eg/honor-mobile-x7e-6gb-ram-128gb-rom-dual-sim-4g-sunrise-orange-135070032.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|honor|هونر 5G|12|256",
+   "key": "jumia|honor|هونر 5G|8|256",
    "store": "jumia",
    "brand": "honor",
    "name_ar": "هونر 5G",
    "name_en": "HONOR 5G",
-   "ram": 12,
+   "ram": 8,
    "storage": 256,
-   "price": 34999,
-   "url": "https://www.jumia.com.eg/honor-mobile-600-256gb-12gb-5g-dual-sim-orange-134486004.html",
-   "date": "2026-12-31",
+   "price": 29707,
+   "url": "https://www.jumia.com.eg/honor-mobile-600-256gb-8gb-5g-dual-sim-black-134486881.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|honor|هونر 600 5G|12|256",
+   "key": "jumia|honor|هونر 600 5G|8|256",
    "store": "jumia",
    "brand": "honor",
    "name_ar": "هونر 600 5G",
    "name_en": "HONOR 600 5G",
-   "ram": 12,
+   "ram": 8,
    "storage": 256,
-   "price": 35089,
-   "url": "https://www.jumia.com.eg/honor-600-5g-dual-sim-12gb-ram-256gb-black-134507629.html",
-   "date": "2026-12-31",
+   "price": 30150,
+   "url": "https://www.jumia.com.eg/600-dual-sim-5g-8gb-256gb-black-honor-mpg3968090.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2368,7 +2512,7 @@
    "storage": 256,
    "price": 29545,
    "url": "https://www.jumia.com.eg/honor-600-5g-8g256gb-orange-134845917.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2379,9 +2523,9 @@
    "name_en": "HONOR 600 Pro 5G",
    "ram": 12,
    "storage": 512,
-   "price": 52630,
-   "url": "https://www.jumia.com.eg/honor-600-pro-512gb-12gb-ram-5g-black-135676726.html",
-   "date": "2026-12-31",
+   "price": 55999,
+   "url": "https://www.jumia.com.eg/honor-600-pro-512-gb-12-gb-5g-dual-sim-black-134491062.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2392,9 +2536,9 @@
    "name_en": "HONOR 600 Lite 5G",
    "ram": 8,
    "storage": 128,
-   "price": 19990,
-   "url": "https://www.jumia.com.eg/honor-600-lite-dual-sim-128gb-8gb-ram-5g-velvet-black-134745313.html",
-   "date": "2026-12-31",
+   "price": 20999,
+   "url": "https://www.jumia.com.eg/honor-600-lite-dual-sim-5g-8gb-128gb-desert-gold-135608044.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2407,7 +2551,7 @@
    "storage": 256,
    "price": 22885,
    "url": "https://www.jumia.com.eg/honor-600-lite-256-gb-8-gb-5g-dual-sim-desert-gold-135550255.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2418,35 +2562,48 @@
    "name_en": "HONOR Choice 17 Mini 3Ram",
    "ram": 32,
    "storage": null,
-   "price": 4295,
-   "url": "https://www.jumia.com.eg/honor-choice-17-mini-4.7-inch-32gb-3ram-android-silver-135677628.html",
-   "date": "2026-12-31",
+   "price": 4205,
+   "url": "https://www.jumia.com.eg/honor-choice-17-mini-4.7-inch-32gb-3ram-android-orange-135677676.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|honor|هونر Choice T10 4G||64",
+   "key": "jumia|honor|هونر Choice T10 4G||128",
    "store": "jumia",
    "brand": "honor",
    "name_ar": "هونر Choice T10 4G",
    "name_en": "HONOR Choice T10 4G",
    "ram": null,
-   "storage": 64,
-   "price": 7520,
-   "url": "https://www.jumia.com.eg/honor-choice-t10-4g-dual-sim-4g64gb-black-135264820.html",
-   "date": "2026-12-31",
+   "storage": 128,
+   "price": 8799,
+   "url": "https://www.jumia.com.eg/honor-choice-t10-6.75-inch-4g128gb-android-15-go-black-135695580.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|honor|هونر Play 20A 4G||64",
+   "key": "jumia|honor|هونر CHOICE T10 4G|4|64",
+   "store": "jumia",
+   "brand": "honor",
+   "name_ar": "هونر CHOICE T10 4G",
+   "name_en": "HONOR CHOICE T10 4G",
+   "ram": 4,
+   "storage": 64,
+   "price": 6888,
+   "url": "https://www.jumia.com.eg/honor-choice-t10-64-gb-4-gb-4g-dual-sim-black-135187927.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|honor|هونر Play 20A 4G|4|64",
    "store": "jumia",
    "brand": "honor",
    "name_ar": "هونر Play 20A 4G",
    "name_en": "HONOR Play 20A 4G",
-   "ram": null,
+   "ram": 4,
    "storage": 64,
-   "price": 7950,
-   "url": "https://www.jumia.com.eg/honor-play-20a-dual-sim-4g64gb-light-blue-135608083.html",
-   "date": "2026-12-31",
+   "price": 7975,
+   "url": "https://www.jumia.com.eg/honor-play-20a-dual-sim-4g-4gb-64gb-light-blue-135257281.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2457,9 +2614,9 @@
    "name_en": "HONOR Play 20A 4G",
    "ram": 4,
    "storage": 128,
-   "price": 10777,
-   "url": "https://www.jumia.com.eg/play-20a-dual-sim-4g-4gb-128gb-light-blue-honor-mpg3968186.html",
-   "date": "2026-12-31",
+   "price": 10009,
+   "url": "https://www.jumia.com.eg/honor-play-20a-128gb-4gb-ram-light-blue-4g-135258568.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2470,9 +2627,9 @@
    "name_en": "HONOR Play20A 4G",
    "ram": 4,
    "storage": 64,
-   "price": 9150,
+   "price": 7999,
    "url": "https://www.jumia.com.eg/honor-play20a-dual-sim-64gb4gb-4g-mobile-phone-midnight-black-135104006.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2483,9 +2640,9 @@
    "name_en": "HONOR T10 4G",
    "ram": 4,
    "storage": 64,
-   "price": 8190,
-   "url": "https://www.jumia.com.eg/honor-t10-ai-translator-phone-64gb-4gb-4g-dual-sim-silver-135133927.html",
-   "date": "2026-12-31",
+   "price": 7800,
+   "url": "https://www.jumia.com.eg/honor-t10-ai-translator-phone-64gb-4gb-4g-dual-sim-silver-135429012.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2497,8 +2654,8 @@
    "ram": 4,
    "storage": 64,
    "price": 8499,
-   "url": "https://www.jumia.com.eg/honor-x5c-4gb-ram-64gb-midnight-black-135131570.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/honor-x5c-4gb-ram-64gb-tidal-blue-135131232.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2511,21 +2668,7 @@
    "storage": 64,
    "price": 9399,
    "url": "https://www.jumia.com.eg/honor-x5c-dual-sim-4g-4gb-64gb-tidal-blue-135124384.html",
-   "date": "2026-12-30",
-   "cond": "new",
-   "held": true
-  },
-  {
-   "key": "jumia|honor|هونر X5C بلس|4|128",
-   "store": "jumia",
-   "brand": "honor",
-   "name_ar": "هونر X5C بلس",
-   "name_en": "HONOR X5C Plus",
-   "ram": 4,
-   "storage": 128,
-   "price": 8950,
-   "url": "https://www.jumia.com.eg/honor-x5c-plus-128-gb-4-gb-ocean-cyan-135242038.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2536,9 +2679,9 @@
    "name_en": "HONOR X5c Plus 4G",
    "ram": 4,
    "storage": 128,
-   "price": 9190,
-   "url": "https://www.jumia.com.eg/honor-x5c-plus-dual-sim-128gb-4gb-ram-4g-lte-ocean-cyan-134420146.html",
-   "date": "2026-12-31",
+   "price": 9733,
+   "url": "https://www.jumia.com.eg/honor-x5c-plus-dual-sim-4g-128gb-4gb-ram-midnight-black-135493520.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2552,32 +2695,20 @@
    "price": 15466,
    "url": "https://www.jumia.com.eg/x6c-dual-sim-4g-6gb-256gb-midnight-black-honor-mpg3971931.html",
    "date": "2026-12-31",
-   "cond": "new"
+   "cond": "new",
+   "held": true
   },
   {
-   "key": "jumia|honor|هونر X6E|4|128",
+   "key": "jumia|honor|هونر X6E 4G|4|128",
    "store": "jumia",
    "brand": "honor",
-   "name_ar": "هونر X6E",
-   "name_en": "HONOR X6E",
+   "name_ar": "هونر X6E 4G",
+   "name_en": "HONOR X6E 4G",
    "ram": 4,
    "storage": 128,
-   "price": 10290,
-   "url": "https://www.jumia.com.eg/honor-x6e-4gb-ram-128gb-sunrise-gold-135293433.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|honor|هونر X6e 4G|4|128",
-   "store": "jumia",
-   "brand": "honor",
-   "name_ar": "هونر X6e 4G",
-   "name_en": "HONOR X6e 4G",
-   "ram": 4,
-   "storage": 128,
-   "price": 10325,
-   "url": "https://www.jumia.com.eg/honor-x6e-dual-sim-4g-4gb-ram-128gb-midnight-black-middle-east-version-135293043.html",
-   "date": "2026-12-31",
+   "price": 11739,
+   "url": "https://www.jumia.com.eg/honor-x6e-dual-sim-128gb-4gb-ram-4g-lte-midnight-black-135302848.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2588,9 +2719,9 @@
    "name_en": "HONOR X7d 4G",
    "ram": 8,
    "storage": 256,
-   "price": 17249,
-   "url": "https://www.jumia.com.eg/honor-x7d-4g-dual-sim-8gb-ram-256gb-rom-meteor-silver-133747899.html",
-   "date": "2026-12-31",
+   "price": 17600,
+   "url": "https://www.jumia.com.eg/x7d-dual-sim-4g-8gb-256gb-desert-gold-honor-mpg3970101.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2601,11 +2732,10 @@
    "name_en": "HONOR X7d 5G",
    "ram": 8,
    "storage": 256,
-   "price": 18740,
-   "url": "https://www.jumia.com.eg/x7d-dual-sim-5g-8gb-256gb-velvet-black-honor-mpg3967379.html",
-   "date": "2026-12-29",
-   "cond": "new",
-   "held": true
+   "price": 20750,
+   "url": "https://www.jumia.com.eg/x7d-dual-sim-5g-8gb-256gb-meteor-silver-honor-mpg3968070.html",
+   "date": "2027-01-01",
+   "cond": "new"
   },
   {
    "key": "jumia|honor|هونر X7D 5G|6|128",
@@ -2617,7 +2747,20 @@
    "storage": 128,
    "price": 14999,
    "url": "https://www.jumia.com.eg/honor-x7d-5g-6gb-ram-128gb-velvet-black-135132219.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|honor|هونر X7e|6|256",
+   "store": "jumia",
+   "brand": "honor",
+   "name_ar": "هونر X7e",
+   "name_en": "HONOR X7e",
+   "ram": 6,
+   "storage": 256,
+   "price": 13699,
+   "url": "https://www.jumia.com.eg/honor-x7e-6gb-ram-256gb-rom-sunrise-orange-135408572.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2628,9 +2771,9 @@
    "name_en": "HONOR X7E",
    "ram": 6,
    "storage": 128,
-   "price": 14299,
+   "price": 13799,
    "url": "https://www.jumia.com.eg/honor-x7e-6gb-ram-128gb-orange-135439701.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2641,35 +2784,35 @@
    "name_en": "HONOR X7e 4G",
    "ram": 6,
    "storage": 128,
-   "price": 14299,
-   "url": "https://www.jumia.com.eg/x7e-dual-sim-4g-6gb-128gb-midnight-black-honor-mpg3970169.html",
-   "date": "2026-12-31",
+   "price": 12600,
+   "url": "https://www.jumia.com.eg/x7e-dual-sim-4g-6gb-128gb-midnight-black-honor-mpg3966179.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|honor|هونر X7e 4G|6|256",
+   "key": "jumia|honor|هونر X7e 4G||256",
    "store": "jumia",
    "brand": "honor",
    "name_ar": "هونر X7e 4G",
    "name_en": "HONOR X7e 4G",
-   "ram": 6,
+   "ram": null,
    "storage": 256,
-   "price": 16299,
-   "url": "https://www.jumia.com.eg/x7e-dual-sim-4g-6gb-256gb-midnight-black-honor-mpg3973524.html",
-   "date": "2026-12-31",
+   "price": 13399,
+   "url": "https://www.jumia.com.eg/honor-x7e-4g-dual-sim-6g256gb-midnight-black-135133955.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|honor|هونر X7e بلس 5G|6|128",
+   "key": "jumia|honor|هونر X7e بلس 5G||128",
    "store": "jumia",
    "brand": "honor",
    "name_ar": "هونر X7e بلس 5G",
    "name_en": "HONOR X7e Plus 5G",
-   "ram": 6,
+   "ram": null,
    "storage": 128,
-   "price": 16799,
-   "url": "https://www.jumia.com.eg/x7e-plus-dual-sim-5g-6gb-128gb-desert-gold-honor-mpg3965250.html",
-   "date": "2026-12-31",
+   "price": 14777,
+   "url": "https://www.jumia.com.eg/honor-x7e-plus-5g-dual-sim-6g128gb-velvet-black-135048989.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2682,9 +2825,8 @@
    "storage": 256,
    "price": 20333,
    "url": "https://www.jumia.com.eg/honor-x7e-plus-dual-sim-256gb-8gb-ram-5g-desert-gold-134993167.html",
-   "date": "2026-12-30",
-   "cond": "new",
-   "held": true
+   "date": "2027-01-01",
+   "cond": "new"
   },
   {
    "key": "jumia|honor|هونر X9d 5G|12|256",
@@ -2694,9 +2836,9 @@
    "name_en": "HONOR X9d 5G",
    "ram": 12,
    "storage": 256,
-   "price": 26660,
-   "url": "https://www.jumia.com.eg/honor-x9d-dual-sim-256gb-12gb-ram-5g-sunrise-gold-134027455.html",
-   "date": "2026-12-31",
+   "price": 25077,
+   "url": "https://www.jumia.com.eg/honor-x9d-dual-sim-5g-256gb12gb-midnight-black-134173340.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2708,8 +2850,8 @@
    "ram": 8,
    "storage": 256,
    "price": 29999,
-   "url": "https://www.jumia.com.eg/honor-x9e-pro-256-gb-8-gb-5g-dual-sim-deep-purple-135493860.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/honor-x9e-pro-256-gb-8-gb-5g-dual-sim-midnight-black-135494121.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2722,7 +2864,7 @@
    "storage": 64,
    "price": 8266,
    "url": "https://www.jumia.com.eg/infinix-smart-10-dual-sim-33gb-64-gb-titanium-silver-middle-east-version-134295094.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2736,7 +2878,8 @@
    "price": 17000,
    "url": "https://www.jumia.com.eg/infinix-smart-10-64gb-4gb-ram-dual-sim-4g-lte-sleek-black-infinix-134097356.html",
    "date": "2026-12-31",
-   "cond": "new"
+   "cond": "new",
+   "held": true
   },
   {
    "key": "jumia|infinix|إنفينكس سمارت 10 4G|4|128",
@@ -2746,22 +2889,9 @@
    "name_en": "Infinix Smart 10 4G",
    "ram": 4,
    "storage": 128,
-   "price": 10890,
-   "url": "https://www.jumia.com.eg/infinix-smart-10-dual-sim-4g-128gb4gb-mobile-phone-sleek-black-134038824.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|infinix|إنفينكس سمارت 20|4|128",
-   "store": "jumia",
-   "brand": "infinix",
-   "name_ar": "إنفينكس سمارت 20",
-   "name_en": "Infinix Smart 20",
-   "ram": 4,
-   "storage": 128,
-   "price": 12210,
-   "url": "https://www.jumia.com.eg/infinix-smart-20-mobile-phone-with-charger-128gb4gb-shadow-black-134515918.html",
-   "date": "2026-12-31",
+   "price": 8857,
+   "url": "https://www.jumia.com.eg/infinix-smart-10-4g-4gb-ram-128gb-iris-blue-135202502.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2774,7 +2904,7 @@
    "storage": 64,
    "price": 7899,
    "url": "https://www.jumia.com.eg/infinix-smart-20-4-ram-64-gb-shadow-black-135215149.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2785,11 +2915,10 @@
    "name_en": "Infinix Smart 20 4G",
    "ram": null,
    "storage": null,
-   "price": 7799,
+   "price": 8399,
    "url": "https://www.jumia.com.eg/infinix-smart-20-4g-4464-mobile-phone-shad.black-134881230.html",
-   "date": "2026-12-30",
-   "cond": "new",
-   "held": true
+   "date": "2027-01-01",
+   "cond": "new"
   },
   {
    "key": "jumia|infinix|إنفينكس سمارت 20 4G|4|64",
@@ -2799,22 +2928,22 @@
    "name_en": "Infinix Smart 20 4G",
    "ram": 4,
    "storage": 64,
-   "price": 8250,
-   "url": "https://www.jumia.com.eg/infinix-smart-20-dual-sim-64gb-4gb-ram-4g-lte-135484718.html",
-   "date": "2026-12-31",
+   "price": 7720,
+   "url": "https://www.jumia.com.eg/infinix-smart-20-dual-sim-mobile-64gb-memory-44gb-ram-4g-lte-cloudline-blue-134516757.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|infinix|إنفينكس سمارت20 4G|4|128",
+   "key": "jumia|infinix|إنفينكس سمارت 20 4G|4|128",
    "store": "jumia",
    "brand": "infinix",
-   "name_ar": "إنفينكس سمارت20 4G",
-   "name_en": "Infinix 4G",
+   "name_ar": "إنفينكس سمارت 20 4G",
+   "name_en": "Infinix Smart 20 4G",
    "ram": 4,
    "storage": 128,
-   "price": 9499,
-   "url": "https://www.jumia.com.eg/infinix-smart20-dual-sim-128gb-4gb-ram-4g-lte-polaris-titanium-134686919.html",
-   "date": "2026-12-31",
+   "price": 10999,
+   "url": "https://www.jumia.com.eg/infinix-smart-20-128-gb-4-gb-4g-dual-sim-shadow-black-134619122.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2827,7 +2956,7 @@
    "storage": 256,
    "price": 20555,
    "url": "https://www.jumia.com.eg/infinix-note-50s-256gb-8gb-ram-5g-dual-sim-marine-drift-blue-133781292.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2838,9 +2967,9 @@
    "name_en": "Infinix Note 60 5G",
    "ram": 8,
    "storage": 256,
-   "price": 22660,
-   "url": "https://www.jumia.com.eg/infinix-note-60-dual-sim-256gb-8gb-ram-5g-mist-titanium-134656908.html",
-   "date": "2026-12-31",
+   "price": 20400,
+   "url": "https://www.jumia.com.eg/note-60-dual-sim-5g-8gb-256gb-midnight-black-infinix-mpg3965261.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2853,7 +2982,7 @@
    "storage": 256,
    "price": 27449,
    "url": "https://www.jumia.com.eg/infinix-note-60-pro-dual-sim-mobile256gb-memory-12gb-ram-4g-lte-torino-black-134643499.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2864,9 +2993,9 @@
    "name_en": "Infinix Note 60 Pro 5G",
    "ram": 12,
    "storage": 256,
-   "price": 30999,
-   "url": "https://www.jumia.com.eg/infinix-note-60-pro-dual-sim-5g-12gb-256gb-deep-ocean-blue-135108953.html",
-   "date": "2026-12-31",
+   "price": 25999,
+   "url": "https://www.jumia.com.eg/infinix-note-60-pro-dual-sim-256gb-12gb-5g-torino-black-135037035.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2877,9 +3006,9 @@
    "name_en": "Infinix Note Edge 5G",
    "ram": 8,
    "storage": 256,
-   "price": 17999,
-   "url": "https://www.jumia.com.eg/note-edge-dual-sim-5g-8gb-256gb-stellar-blue-infinix-mpg3965260.html",
-   "date": "2026-12-31",
+   "price": 16279,
+   "url": "https://www.jumia.com.eg/infinix-note-edge-256gb-8gb-ram-stellar-blue-5g-134423998.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2890,9 +3019,9 @@
    "name_en": "Infinix Hot 60 5G",
    "ram": 6,
    "storage": 128,
-   "price": 11899,
-   "url": "https://www.jumia.com.eg/infinix-hot-60-dual-sim-5g-6gb-128gb-tundra-green-135124347.html",
-   "date": "2026-12-31",
+   "price": 12350,
+   "url": "https://www.jumia.com.eg/infinix-hot-60-dual-sim-5g-6gb-128gb-shadow-blue-135124420.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2903,22 +3032,9 @@
    "name_en": "Infinix Hot 60 Pro 4G",
    "ram": 8,
    "storage": 256,
-   "price": 15999,
+   "price": 15750,
    "url": "https://www.jumia.com.eg/infinix-hot-60-pro-dual-sim-4g-8gb-256gb-sleek-black-135124407.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|infinix|إنفينكس هوت 60i 4G|8|256",
-   "store": "jumia",
-   "brand": "infinix",
-   "name_ar": "إنفينكس هوت 60i 4G",
-   "name_en": "Infinix Hot 60i 4G",
-   "ram": 8,
-   "storage": 256,
-   "price": 12990,
-   "url": "https://www.jumia.com.eg/infinix-hot-60i-dual-sim-256gb-8gb-ram-4g-lte-titanium-silver-133880774.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2929,9 +3045,9 @@
    "name_en": "Infinix Hot 70 4G",
    "ram": 4,
    "storage": 128,
-   "price": 10020,
-   "url": "https://www.jumia.com.eg/infinix-hot-70-dual-sim-128gb-44gb-ram-4g-lte-night-pulse-134798005.html",
-   "date": "2026-12-31",
+   "price": 9999,
+   "url": "https://www.jumia.com.eg/infinix-hot-70-dual-sim-4g-128gb4gb-thermo-orange-135009069.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2942,9 +3058,9 @@
    "name_en": "Infinix Hot 70 4G",
    "ram": 8,
    "storage": 256,
-   "price": 13980,
-   "url": "https://www.jumia.com.eg/infinix-hot-70-256gb-8gb-ram-night-pulse-4g-134962813.html",
-   "date": "2026-12-31",
+   "price": 13600,
+   "url": "https://www.jumia.com.eg/infinix-hot-70-dual-sim-4g-8gb-256gb-night-pulse-135427487.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2957,20 +3073,20 @@
    "storage": null,
    "price": 23939,
    "url": "https://www.jumia.com.eg/infinix-gt-30-pro-512-12gb-mobile-phone-dark-flare-134068827.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|infinix|إنفينكس GT 30 برو 5G|12|512",
+   "key": "jumia|infinix|إنفينكس GT 50 برو 5G|12|256",
    "store": "jumia",
    "brand": "infinix",
-   "name_ar": "إنفينكس GT 30 برو 5G",
-   "name_en": "Infinix GT 30 Pro 5G",
+   "name_ar": "إنفينكس GT 50 برو 5G",
+   "name_en": "Infinix GT 50 Pro 5G",
    "ram": 12,
-   "storage": 512,
-   "price": 24440,
-   "url": "https://www.jumia.com.eg/infinix-gt-30-pro-dual-sim-512gb-12gb-ram-5g-dark-flare-133613533.html",
-   "date": "2026-12-31",
+   "storage": 256,
+   "price": 29099,
+   "url": "https://www.jumia.com.eg/infinix-gt-50-pro-dual-sim-5g-12gb-256gb-red-blaze-135109546.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2982,8 +3098,8 @@
    "ram": 12,
    "storage": 512,
    "price": 34999,
-   "url": "https://www.jumia.com.eg/infinix-gt-50-pro-dual-sim-5g-12gb-512gb-black-abyss-135109561.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/infinix-gt-50-pro-dual-sim-5g-12gb-512gb-red-blaze-135108944.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -2996,7 +3112,59 @@
    "storage": 128,
    "price": 9645,
    "url": "https://www.jumia.com.eg/infinix-xpad-30e-4-128gb-4g-tablet-11-inch-android-15-forest-green-134224911.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|vivo|فيفو|4|64",
+   "store": "jumia",
+   "brand": "vivo",
+   "name_ar": "فيفو",
+   "name_en": "vivo",
+   "ram": 4,
+   "storage": 64,
+   "price": 10756,
+   "url": "https://www.jumia.com.eg/vivo-smartphone-y05-64gb4gb-black-135689740.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|vivo|فيفو 4G|6|128",
+   "store": "jumia",
+   "brand": "vivo",
+   "name_ar": "فيفو 4G",
+   "name_en": "vivo 4G",
+   "ram": 6,
+   "storage": 128,
+   "price": 17241,
+   "url": "https://www.jumia.com.eg/vivo-smartphone-y31d-128gb6gb-4g-gold-135697901.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|vivo|فيفو 4G|6|256",
+   "store": "jumia",
+   "brand": "vivo",
+   "name_ar": "فيفو 4G",
+   "name_en": "vivo 4G",
+   "ram": 6,
+   "storage": 256,
+   "price": 19174,
+   "url": "https://www.jumia.com.eg/vivo-smartphone-y31d-256gb6gb-4g-gold-135693538.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|vivo|فيفو 5G|8|256",
+   "store": "jumia",
+   "brand": "vivo",
+   "name_ar": "فيفو 5G",
+   "name_en": "vivo 5G",
+   "ram": 8,
+   "storage": 256,
+   "price": 44012,
+   "url": "https://www.jumia.com.eg/vivo-smartphone-v80-5g-256gb8gb-green-135696869.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3009,20 +3177,33 @@
    "storage": 256,
    "price": 23999,
    "url": "https://www.jumia.com.eg/vivo-v60-lite-4g-8gb-ram-256gb-black-134859051.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|vivo|فيفو V70FE 5G|12|256",
+   "key": "jumia|vivo|فيفو V70 5G|8|256",
    "store": "jumia",
    "brand": "vivo",
-   "name_ar": "فيفو V70FE 5G",
-   "name_en": "vivo V70FE 5G",
-   "ram": 12,
+   "name_ar": "فيفو V70 5G",
+   "name_en": "vivo V70 5G",
+   "ram": 8,
    "storage": 256,
-   "price": 28999,
-   "url": "https://www.jumia.com.eg/vivo-v70fe-dual-sim-256gb-12gb-ram-5g-silver-135144163.html",
-   "date": "2026-12-31",
+   "price": 39260,
+   "url": "https://www.jumia.com.eg/vivo-v70-5g-smartphone-256gb8gb-grey-135698556.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|vivo|فيفو V70 FE 5G|8|256",
+   "store": "jumia",
+   "brand": "vivo",
+   "name_ar": "فيفو V70 FE 5G",
+   "name_en": "vivo V70 FE 5G",
+   "ram": 8,
+   "storage": 256,
+   "price": 31650,
+   "url": "https://www.jumia.com.eg/vivo-v70-fe-5g-smartphone-256gb8gb-silver-135687276.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3033,9 +3214,9 @@
    "name_en": "vivo V80 5G",
    "ram": 8,
    "storage": 256,
-   "price": 40375,
-   "url": "https://www.jumia.com.eg/vivo-v80-dual-sim-256gb-8gb-ram-5g-green-135458163.html",
-   "date": "2026-12-31",
+   "price": 41999,
+   "url": "https://www.jumia.com.eg/vivo-v80-dual-sim-green-fantasy-8gb-ram-256gb-5g-135410165.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3046,9 +3227,9 @@
    "name_en": "vivo V80 5G",
    "ram": 8,
    "storage": 512,
-   "price": 49440,
+   "price": 47500,
    "url": "https://www.jumia.com.eg/vivo-v80-dual-sim-green-8gb-ram-512gb-5g-with-free-buds-air-3-cover-color-of-gifts-may-vary-135427823.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3061,7 +3242,7 @@
    "storage": 256,
    "price": 42208,
    "url": "https://www.jumia.com.eg/vivo-v80-6.59-in-256-gb-8-gb-5g-orange-135402485.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3074,7 +3255,7 @@
    "storage": 128,
    "price": 32499,
    "url": "https://www.jumia.com.eg/vivo-v80-fe-6.59-inch-128-gb-8-gb-5g-dual-sim-elite-red-135631231.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3085,22 +3266,22 @@
    "name_en": "vivo V80 FE 5G",
    "ram": 8,
    "storage": 256,
-   "price": 36374,
-   "url": "https://www.jumia.com.eg/vivo-v80-fe-6.59-inch-256-gb-8-gb-5g-bold-black-135609503.html",
-   "date": "2026-12-31",
+   "price": 38874,
+   "url": "https://www.jumia.com.eg/vivo-v80-fe-5g-256gb8gb-smartphone-black-135696610.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|vivo|فيفو X300 FE 5G|12|256",
+   "key": "jumia|vivo|فيفو Y04|4|64",
    "store": "jumia",
    "brand": "vivo",
-   "name_ar": "فيفو X300 FE 5G",
-   "name_en": "vivo X300 FE 5G",
-   "ram": 12,
-   "storage": 256,
-   "price": 52999,
-   "url": "https://www.jumia.com.eg/vivo-x300-fe-dual-sim-256gb-12gb-ram-5g-green-134934358.html",
-   "date": "2026-12-31",
+   "name_ar": "فيفو Y04",
+   "name_en": "vivo Y04",
+   "ram": 4,
+   "storage": 64,
+   "price": 10514,
+   "url": "https://www.jumia.com.eg/vivo-y04-smartphone-64gb4gb-green-135697241.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3113,20 +3294,20 @@
    "storage": null,
    "price": 10449,
    "url": "https://www.jumia.com.eg/vivo-y05-1284gb-4g-black-134776754.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|vivo|فيفو Y05 4G||64",
+   "key": "jumia|vivo|فيفو Y05 4G|4|64",
    "store": "jumia",
    "brand": "vivo",
    "name_ar": "فيفو Y05 4G",
    "name_en": "vivo Y05 4G",
-   "ram": null,
+   "ram": 4,
    "storage": 64,
-   "price": 8949,
-   "url": "https://www.jumia.com.eg/vivo-y05-4g64gb-black-135044514.html",
-   "date": "2026-12-31",
+   "price": 9200,
+   "url": "https://www.jumia.com.eg/vivo-y05-64gb-4gb-ram-black-4g-135241810.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3137,35 +3318,61 @@
    "name_en": "vivo Y05 4G",
    "ram": 4,
    "storage": 128,
-   "price": 10999,
-   "url": "https://www.jumia.com.eg/vivo-y05-dual-sim-128gb-4gb-ram-4g-lte-black-134419989.html",
-   "date": "2026-12-31",
+   "price": 11599,
+   "url": "https://www.jumia.com.eg/vivo-y05-dual-sim-128gb-4gb-ram-4g-lte-platinum-135236405.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|vivo|فيفو Y05e 4G||64",
+   "key": "jumia|vivo|فيفو Y05e|4|64",
    "store": "jumia",
    "brand": "vivo",
-   "name_ar": "فيفو Y05e 4G",
-   "name_en": "vivo Y05e 4G",
-   "ram": null,
+   "name_ar": "فيفو Y05e",
+   "name_en": "vivo Y05e",
+   "ram": 4,
    "storage": 64,
-   "price": 8429,
-   "url": "https://www.jumia.com.eg/vivo-y05e-4g64gb-teal-135215428.html",
-   "date": "2026-12-31",
+   "price": 9717,
+   "url": "https://www.jumia.com.eg/vivo-y05e-smartphone-64gb4gb-black-135689812.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|vivo|فيفو Y11D 4G|4|128",
+   "key": "jumia|vivo|فيفو Y05E 4G|4|64",
+   "store": "jumia",
+   "brand": "vivo",
+   "name_ar": "فيفو Y05E 4G",
+   "name_en": "vivo Y05E 4G",
+   "ram": 4,
+   "storage": 64,
+   "price": 7500,
+   "url": "https://www.jumia.com.eg/vivo-y05e-64gb-4gb-ram-crest-teal-color-supports-4g-network-135411406.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|vivo|فيفو Y11d|4|128",
+   "store": "jumia",
+   "brand": "vivo",
+   "name_ar": "فيفو Y11d",
+   "name_en": "vivo Y11d",
+   "ram": 4,
+   "storage": 128,
+   "price": 11999,
+   "url": "https://www.jumia.com.eg/vivo-y11d-4gb-ram-128gb-black-135619695.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|vivo|فيفو Y11D 4G|6|128",
    "store": "jumia",
    "brand": "vivo",
    "name_ar": "فيفو Y11D 4G",
    "name_en": "vivo Y11D 4G",
-   "ram": 4,
+   "ram": 6,
    "storage": 128,
-   "price": 12590,
-   "url": "https://www.jumia.com.eg/vivo-y11d-dual-sim-128gb-4gb-ram-4g-lte-black-134737733.html",
-   "date": "2026-12-31",
+   "price": 14199,
+   "url": "https://www.jumia.com.eg/vivo-y11d-dual-sim-128gb-6gb-ram-4g-lte-voyage-black-135265097.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3176,35 +3383,35 @@
    "name_en": "vivo Y21 5G",
    "ram": 4,
    "storage": 128,
-   "price": 13999,
-   "url": "https://www.jumia.com.eg/vivo-y21-dual-sim-128gb-4gb-ram-5g-gold-135262354.html",
-   "date": "2026-12-31",
+   "price": 13500,
+   "url": "https://www.jumia.com.eg/vivo-y21-dual-sim-128gb-4gb-ram-5g-gold-135427745.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|vivo|فيفو Y31D 4G|6|128",
+   "key": "jumia|vivo|فيفو Y31d 4G|8|128",
    "store": "jumia",
    "brand": "vivo",
-   "name_ar": "فيفو Y31D 4G",
-   "name_en": "vivo Y31D 4G",
-   "ram": 6,
+   "name_ar": "فيفو Y31d 4G",
+   "name_en": "vivo Y31d 4G",
+   "ram": 8,
    "storage": 128,
-   "price": 15088,
-   "url": "https://www.jumia.com.eg/vivo-y31d-dual-sim-128gb-6gb-ram-4g-lte-starlight-grey-134341237.html",
-   "date": "2026-12-31",
+   "price": 18437,
+   "url": "https://www.jumia.com.eg/vivo-y31d-4g-128gb8gb-smartphone-grey-135691336.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|vivo|فيفو Y31D 4G|6|256",
+   "key": "jumia|vivo|فيفو Y31D 4G|8|256",
    "store": "jumia",
    "brand": "vivo",
    "name_ar": "فيفو Y31D 4G",
    "name_en": "vivo Y31D 4G",
-   "ram": 6,
+   "ram": 8,
    "storage": 256,
-   "price": 16530,
-   "url": "https://www.jumia.com.eg/vivo-y31d-dual-sim-256gb-6gb-ram-4g-lte-gold-134745320.html",
-   "date": "2026-12-31",
+   "price": 18999,
+   "url": "https://www.jumia.com.eg/vivo-y31d-dual-sim-256gb-8gb-ram-4g-lte-starlight-grey-134248739.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3215,9 +3422,9 @@
    "name_en": "vivo Y500 4G",
    "ram": 8,
    "storage": 256,
-   "price": 21990,
-   "url": "https://www.jumia.com.eg/vivo-y500-dual-sim-256gb-8gb-ram-4g-lte-135116859.html",
-   "date": "2026-12-31",
+   "price": 19250,
+   "url": "https://www.jumia.com.eg/vivo-y500-dual-sim-256gb-8gb-ram-4g-lte-white-135024483.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3230,20 +3437,33 @@
    "storage": 256,
    "price": 13200,
    "url": "https://www.jumia.com.eg/tecno-spark-20-pro-plus-magic-skin-green-dual-sim-88gb-ram-256gb-middle-east-version-134259330.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|tecno|تكنو سبارك 40 برو 4G|8|128",
+   "key": "jumia|tecno|تكنو سبارك 40 برو|8|128",
    "store": "jumia",
    "brand": "tecno",
-   "name_ar": "تكنو سبارك 40 برو 4G",
-   "name_en": "TECNO Spark 40 Pro 4G",
+   "name_ar": "تكنو سبارك 40 برو",
+   "name_en": "TECNO Spark 40 Pro",
    "ram": 8,
    "storage": 128,
-   "price": 14399,
-   "url": "https://www.jumia.com.eg/tecno-spark-40-pro-dual-sim-128gb-8gb-ram-4g-moon-titanium-134933803.html",
-   "date": "2026-12-31",
+   "price": 14038,
+   "url": "https://www.jumia.com.eg/tecno-spark-40-pro-128gb8gb-ink-black-smartphone-135700259.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|tecno|تكنو سبارك 40 برو|8|256",
+   "store": "jumia",
+   "brand": "tecno",
+   "name_ar": "تكنو سبارك 40 برو",
+   "name_en": "TECNO Spark 40 Pro",
+   "ram": 8,
+   "storage": 256,
+   "price": 15862,
+   "url": "https://www.jumia.com.eg/tecno-spark-40-pro-256gb8gb-ink-black-135692668.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3254,9 +3474,9 @@
    "name_en": "TECNO Spark 50 4G",
    "ram": 6,
    "storage": 128,
-   "price": 11490,
-   "url": "https://www.jumia.com.eg/tecno-spark-50-dual-sim-128gb-6gb-ram-4g-halo-blue-134933647.html",
-   "date": "2026-12-31",
+   "price": 10099,
+   "url": "https://www.jumia.com.eg/tecno-spark-50-dual-sim-4g-128gb6gb-ink-black-135009098.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3269,20 +3489,7 @@
    "storage": 256,
    "price": 15505,
    "url": "https://www.jumia.com.eg/tecno-spark-slim-dual-4g-256gb8gb-black-135009059.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|tecno|تكنو سبارك Go 2 4G|4|128",
-   "store": "jumia",
-   "brand": "tecno",
-   "name_ar": "تكنو سبارك Go 2 4G",
-   "name_en": "TECNO Spark Go 2 4G",
-   "ram": 4,
-   "storage": 128,
-   "price": 8490,
-   "url": "https://www.jumia.com.eg/tecno-spark-go-2-mobile-128gb-memory-4gb-ram-4g-lte-network-ink-black-134423712.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3293,9 +3500,9 @@
    "name_en": "TECNO Spark Go 3 4G",
    "ram": 4,
    "storage": 64,
-   "price": 7099,
-   "url": "https://www.jumia.com.eg/tecno-spark-go-3-dual-sim-64gb-4gb-ram-4g-galaxy-blue-134933984.html",
-   "date": "2026-12-31",
+   "price": 7135,
+   "url": "https://www.jumia.com.eg/tecno-spark-go-3-dual-sim-4g-64gb4gb-titanium-grey-135009106.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3306,9 +3513,35 @@
    "name_en": "TECNO Spark Go 3 4G",
    "ram": 4,
    "storage": 128,
-   "price": 8099,
-   "url": "https://www.jumia.com.eg/tecno-spark-go-3-dual-sim-128gb-4gb-ram-4g-galaxy-blue-134933841.html",
-   "date": "2026-12-31",
+   "price": 8169,
+   "url": "https://www.jumia.com.eg/tecno-spark-go-3-dual-sim-4g-128gb4gb-ink-black-135009102.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|tecno|تكنو سبارك Go2|4|128",
+   "store": "jumia",
+   "brand": "tecno",
+   "name_ar": "تكنو سبارك Go2",
+   "name_en": "TECNO Spark Go2",
+   "ram": 4,
+   "storage": 128,
+   "price": 10088,
+   "url": "https://www.jumia.com.eg/tecno-spark-go2-smartphone-6.67-128gb4gb-titanium-grey-135686167.html",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|tecno|تكنو كامون 40|8|256",
+   "store": "jumia",
+   "brand": "tecno",
+   "name_ar": "تكنو كامون 40",
+   "name_en": "TECNO Camon 40",
+   "ram": 8,
+   "storage": 256,
+   "price": 16280,
+   "url": "https://www.jumia.com.eg/tecno-camon-40-256gb8gb-smartphone-emerald-lake-green-135699509.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3321,7 +3554,20 @@
    "storage": 256,
    "price": 19999,
    "url": "https://www.jumia.com.eg/tecno-camon-40-pro-dual-sim-galaxy-black-12gb-ram-256gb-5g-middle-east-version-134259280.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|tecno|تكنو كامون 50 ألترا 5G|12|256",
+   "store": "jumia",
+   "brand": "tecno",
+   "name_ar": "تكنو كامون 50 ألترا 5G",
+   "name_en": "TECNO Camon 50 Ultra 5G",
+   "ram": 12,
+   "storage": 256,
+   "price": 30689,
+   "url": "https://www.jumia.com.eg/tecno-camon-50-ultra-5g-256gb12gb-smartphone-cypress-green-135699256.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3334,20 +3580,20 @@
    "storage": 256,
    "price": 12300,
    "url": "https://www.jumia.com.eg/huawei-nova-14i-smartphone-7-fullview-display-7000mah-super-battery-x-button-for-easy-app-access-256gb-large-storage-seamless-emui-14.2-star-orbit-ring-blue-135408970.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
-   "key": "jumia|huawei|هواوي نوفا 15 ماكس 4G|8|256",
+   "key": "jumia|huawei|هواوي نوفا 15 ماكس|8|256",
    "store": "jumia",
    "brand": "huawei",
-   "name_ar": "هواوي نوفا 15 ماكس 4G",
-   "name_en": "HUAWEI Nova 15 Max 4G",
+   "name_ar": "هواوي نوفا 15 ماكس",
+   "name_en": "HUAWEI Nova 15 Max",
    "ram": 8,
    "storage": 256,
-   "price": 21999,
-   "url": "https://www.jumia.com.eg/huawei-nova-15-max-dual-sim-256gb-8gb-ram-4g-lte-blush-gold-135148229.html",
-   "date": "2026-12-31",
+   "price": 20599,
+   "url": "https://www.jumia.com.eg/huawei-nova-15-max-8gb-ram-256gb-gold-135519081.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3359,8 +3605,8 @@
    "ram": 12,
    "storage": 256,
    "price": 33353,
-   "url": "https://www.jumia.com.eg/huawei-nova-16s-256-gb-12-gb-5g-dual-sim-starry-black-135394532.html",
-   "date": "2026-12-31",
+   "url": "https://www.jumia.com.eg/huawei-nova-16s-dual-sim-256gb-12gb-ram-5g-white-135394929.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3373,7 +3619,7 @@
    "storage": 256,
    "price": 42999,
    "url": "https://www.jumia.com.eg/huawei-nova-16s-pro-12gb-ram-256gb-crystal-135529087.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3386,7 +3632,7 @@
    "storage": 256,
    "price": 13458,
    "url": "https://www.jumia.com.eg/huawei-nova-y74-8gb-ram-256gb-dual-sim-4g-black-134992098.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3399,7 +3645,7 @@
    "storage": null,
    "price": 1700,
    "url": "https://www.jumia.com.eg/nokia-27202660-flip-dual-sim-4g-feature-phone-2.8-inch-black-135273441.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3412,7 +3658,7 @@
    "storage": null,
    "price": 1549,
    "url": "https://www.jumia.com.eg/nokia-2720-flip-4g-lte-4gb-rom-512mb-ram-grey-135515474.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3425,7 +3671,7 @@
    "storage": null,
    "price": 2500,
    "url": "https://www.jumia.com.eg/nokia-egypt-mobile-105-phone-105-black-dual-sim-135424825.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3438,7 +3684,7 @@
    "storage": null,
    "price": 1599,
    "url": "https://www.jumia.com.eg/nokia-egypt-nokia-106-redlocal-warranty-134440561.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3451,7 +3697,7 @@
    "storage": null,
    "price": 1690,
    "url": "https://www.jumia.com.eg/nokia-flip-dual-sim-4g-feature-phone-2.8-inch-grey-135273615.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3464,7 +3710,7 @@
    "storage": 64,
    "price": 6970,
    "url": "https://www.jumia.com.eg/itel-a100c-2gb-ram-64gb-blaze-blue-135268355.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3477,7 +3723,7 @@
    "storage": 128,
    "price": 9999,
    "url": "https://www.jumia.com.eg/itel-a80-4gb-ram-128gb-sandstone-black-135269921.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3490,7 +3736,7 @@
    "storage": 64,
    "price": 7499,
    "url": "https://www.jumia.com.eg/itel-a90-3gb-ram-64gb-space-titanium-135269744.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3503,7 +3749,7 @@
    "storage": 128,
    "price": 8500,
    "url": "https://www.jumia.com.eg/itel-a90-3gb-ram-128gb-starlit-black-135269825.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3516,7 +3762,7 @@
    "storage": null,
    "price": 1853,
    "url": "https://www.jumia.com.eg/itel-neo-r60-4g-dual-sim-phone-3-inch-with-wifi-hotspot-youtube-tiktok-facebook-blue-135270388.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3529,7 +3775,7 @@
    "storage": null,
    "price": 2499,
    "url": "https://www.jumia.com.eg/shitel-mobile-model-trend-dual-sim-135543806.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3542,7 +3788,7 @@
    "storage": null,
    "price": 2456,
    "url": "https://www.jumia.com.eg/shitel-trend-dual-sim-4g-16gb-black-135628526.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3553,9 +3799,22 @@
    "name_en": "Xiaomi 15C 4G",
    "ram": 8,
    "storage": 256,
-   "price": 13490,
+   "price": 15999,
    "url": "https://www.jumia.com.eg/redmi-15c-6.9-inch-256gb-8gb-dual-sim-4g-mobile-phone-moonlight-blue-133709678.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
+   "cond": "new"
+  },
+  {
+   "key": "jumia|redmi|شاومي ريدمي 17 4G|6|256",
+   "store": "jumia",
+   "brand": "redmi",
+   "name_ar": "شاومي ريدمي 17 4G",
+   "name_en": "Xiaomi 17 4G",
+   "ram": 6,
+   "storage": 256,
+   "price": 15780,
+   "url": "https://www.jumia.com.eg/redmi-17-smartphone-6.9-inch-256-gb-6-gb-4g-black-135674645.html",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3568,7 +3827,7 @@
    "storage": 256,
    "price": 15176,
    "url": "https://www.jumia.com.eg/redmi-17-dual-sim-256gb-6gb-ram-5g-deep-blue-135512134.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3581,7 +3840,7 @@
    "storage": 256,
    "price": 17670,
    "url": "https://www.jumia.com.eg/redmi-xiaomi-note-17-6.99-inches-256-gb-6-gb-4g-hyperos-black-135664813.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3594,7 +3853,7 @@
    "storage": 64,
    "price": 7860,
    "url": "https://www.jumia.com.eg/redmi-a7-3g-ram-64g-rom-4g-6.8-inch-mobile-phone-black-134859090.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   },
   {
@@ -3607,20 +3866,7 @@
    "storage": 128,
    "price": 10740,
    "url": "https://www.jumia.com.eg/redmi-a7-pro-6.9-inch-128-gb-4-gb-4g-sunset-orange-135674835.html",
-   "date": "2026-12-31",
-   "cond": "new"
-  },
-  {
-   "key": "jumia|redmi|شاومي Mi ريدمي 17 4G|4|256",
-   "store": "jumia",
-   "brand": "redmi",
-   "name_ar": "شاومي Mi ريدمي 17 4G",
-   "name_en": "Xiaomi Mi 17 4G",
-   "ram": 4,
-   "storage": 256,
-   "price": 12990,
-   "url": "https://www.jumia.com.eg/mi-redmi-17-dual-sim-256gb-4gb-ram-4g-lte-deep-blue-135131142.html",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "cond": "new"
   }
  ]

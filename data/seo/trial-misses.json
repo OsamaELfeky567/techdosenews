@@ -1,5 +1,17 @@
 [
   {
+    "at": "2027-01-01T01:01:15.786Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "Cointelegraph"
+    ],
+    "reasons": [
+      "candidate rejected: same Arabic story within 72h as art-1798596958187-trzlih",
+      "opening gate: the first two sentences run 51 words before the answer"
+    ]
+  },
+  {
     "at": "2026-12-31T16:29:15.884Z",
     "status": "no_article_passed",
     "words_tried": [],

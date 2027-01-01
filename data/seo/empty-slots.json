@@ -1,5 +1,28 @@
 [
   {
+    "at": "2027-01-01T01:01:15.786Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 15,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "دعوى قضائية تتهم أنثروبيك بفحص حواسيب مستخدمي Claude دون إذنهم",
+        "source": "عرب هاردوير",
+        "reason": "same Arabic story within 72h as art-1798596958187-trzlih"
+      },
+      {
+        "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
+        "source": "Cointelegraph",
+        "reason": "opening gate: the first two sentences run 51 words before the answer"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1798596958187-trzlih",
+      "opening gate: the first two sentences run 51 words before the answer"
+    ]
+  },
+  {
     "at": "2026-12-31T16:29:15.884Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

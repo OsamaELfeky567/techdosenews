@@ -1,5 +1,18 @@
 [
   {
+    "at": "2027-01-01T12:50:35.762Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: same product version within 72h: a07s (already art-1798780569603-n9zcta)",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "layer rejected: too short (39w)",
+      "no editorial layer for Decrypt - not publishing without one",
+      "candidate rejected: same source story as art-1798688644920-i6ja0r"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2027-01-01T12:29:13.797Z",
     "status": "no_article_passed",
     "title": "",
@@ -558,15 +571,6 @@
     "status": "published",
     "title": "Moonshot توفر واجهة Kimi K3.2 Flash البرمجية للمطورين",
     "errors": [],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-29T04:29:19.069Z",
-    "status": "published",
-    "title": "سنغافورة توجه تهمتين إلى ميجاسبيد للتآمر بنقل خوادم إنفيديا",
-    "errors": [
-      "layer rejected: too short (24w)"
-    ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

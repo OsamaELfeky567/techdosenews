@@ -1,5 +1,24 @@
 [
   {
+    "at": "2027-01-01T12:50:35.762Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "Cointelegraph",
+      "Decrypt",
+      "Cointelegraph"
+    ],
+    "reasons": [
+      "candidate rejected: same product version within 72h: a07s (already art-1798780569603-n9zcta)",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "layer rejected: too short (39w)",
+      "no editorial layer for Decrypt - not publishing without one",
+      "candidate rejected: same source story as art-1798688644920-i6ja0r",
+      "candidate rejected: same source story as art-1798777781280-zev574",
+      "opening gate: opening paragraph is a general introduction"
+    ]
+  },
+  {
     "at": "2027-01-01T12:29:13.797Z",
     "status": "no_article_passed",
     "words_tried": [],

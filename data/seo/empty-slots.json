@@ -1,5 +1,53 @@
 [
   {
+    "at": "2027-01-01T12:50:35.762Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 11,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "سامسونج جالاكسي A07s ولا سامسونج جالاكسي A18؟ مقارنة الأسعار والمواصفات المرصودة",
+        "source": "رصد أسعار td-arabi",
+        "reason": "same product version within 72h: a07s (already art-1798780569603-n9zcta)"
+      },
+      {
+        "title": "Bitcoin starts 2027 below $50K as economist warns of familiar risks",
+        "source": "Cointelegraph",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      },
+      {
+        "title": "Out of Crypto, Into AI: Why Treasury Firms Swapped Tokens for Data Centers",
+        "source": "Decrypt",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
+        "source": "Cointelegraph",
+        "reason": "same source story as art-1798688644920-i6ja0r"
+      },
+      {
+        "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
+        "source": "Decrypt",
+        "reason": "same source story as art-1798777781280-zev574"
+      },
+      {
+        "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
+        "source": "Cointelegraph",
+        "reason": "opening gate: opening paragraph is a general introduction"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same product version within 72h: a07s (already art-1798780569603-n9zcta)",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "layer rejected: too short (39w)",
+      "no editorial layer for Decrypt - not publishing without one",
+      "candidate rejected: same source story as art-1798688644920-i6ja0r",
+      "candidate rejected: same source story as art-1798777781280-zev574",
+      "opening gate: opening paragraph is a general introduction"
+    ]
+  },
+  {
     "at": "2027-01-01T12:29:13.797Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

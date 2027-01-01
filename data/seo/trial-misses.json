@@ -1,5 +1,24 @@
 [
   {
+    "at": "2027-01-01T15:57:16.238Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "PC Gamer",
+      "IGN",
+      "The Verge"
+    ],
+    "reasons": [
+      "candidate rejected: no named entity",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "gemini:gemini-3.5-flash-lite: Unexpected non-whitespace character after JSON at position 4789",
+      "layer rejected: missing",
+      "no editorial layer for IGN - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for The Verge - not publishing without one"
+    ]
+  },
+  {
     "at": "2027-01-01T12:50:35.762Z",
     "status": "no_article_passed",
     "words_tried": [],

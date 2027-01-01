@@ -1,5 +1,43 @@
 [
   {
+    "at": "2027-01-01T15:57:16.238Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 4,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات أوبو رينو 15F 5G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "no named entity"
+      },
+      {
+        "title": "Does gaming finally have its own D.B. Cooper? After 4 months and numerous brazen leaks, Cy",
+        "source": "PC Gamer",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      },
+      {
+        "title": "Why GTA 6 Players Believe Rockstar Will Soon Add an Options Toggle to Reduce the Vignette ",
+        "source": "IGN",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Mercedes-AMG GT 55 sounds like a V8, shifts like a supercar, and burns zero gas",
+        "source": "The Verge",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "candidate rejected: no named entity",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "gemini:gemini-3.5-flash-lite: Unexpected non-whitespace character after JSON at position 4789",
+      "layer rejected: missing",
+      "no editorial layer for IGN - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for The Verge - not publishing without one"
+    ]
+  },
+  {
     "at": "2027-01-01T12:50:35.762Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

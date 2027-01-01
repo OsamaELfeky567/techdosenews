@@ -1,5 +1,18 @@
 [
   {
+    "at": "2027-01-01T15:57:16.238Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: no named entity",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "gemini:gemini-3.5-flash-lite: Unexpected non-whitespace character after JSON at position 4789",
+      "layer rejected: missing",
+      "no editorial layer for IGN - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2027-01-01T14:43:16.580Z",
     "status": "published",
     "title": "سبيس إكس تطرح غروك 5 تجريبيا",
@@ -566,16 +579,5 @@
       "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-29T11:01:30.154Z",
-    "status": "published",
-    "title": "تسريبات تشير إلى دعم الاتصال عبر الأقمار الصناعية في هاتف سامسونج جالاكسي A18",
-    "errors": [
-      "candidate rejected: source returned a protection page",
-      "candidate rejected: source returned a protection page",
-      "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
-    ],
-    "provider": "gemini:gemini-3.1-flash-lite"
   }
 ]

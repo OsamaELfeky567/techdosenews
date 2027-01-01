@@ -1,5 +1,14 @@
 [
   {
+    "at": "2027-01-01T10:15:34.870Z",
+    "status": "published",
+    "title": "أنثروبيك تؤكد إرسال عناوين محادثات Claude لشركة خارجية بطريق الخطأ",
+    "errors": [
+      "candidate rejected: same product version within 72h: a07s (already art-1798780569603-n9zcta)"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2027-01-01T09:01:15.372Z",
     "status": "no_article_passed",
     "title": "",
@@ -553,14 +562,5 @@
     "title": "",
     "errors": [],
     "provider": ""
-  },
-  {
-    "at": "2026-12-29T01:29:24.567Z",
-    "status": "published",
-    "title": "وزارة النقل السعودية تعلن بدء أولى مراحل تجارب تسلا للقيادة الذاتية",
-    "errors": [
-      "layer rejected: too short (23w)"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

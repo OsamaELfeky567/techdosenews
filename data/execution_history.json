@@ -1,5 +1,16 @@
 [
   {
+    "at": "2027-01-01T08:01:14.320Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: same source story as art-1798542159331-v2jbhg",
+      "structure: 1 empty <li>; 1 empty <h2>",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2027-01-01T07:29:16.253Z",
     "status": "no_article_passed",
     "title": "",
@@ -550,15 +561,5 @@
       "layer rejected: too short (23w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-29T00:01:23.560Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "feed gsmarena: HTTP 503",
-      "body rejected: number written in words: \"الثالث\""
-    ],
-    "provider": ""
   }
 ]

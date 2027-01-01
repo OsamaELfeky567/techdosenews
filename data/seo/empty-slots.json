@@ -1,5 +1,38 @@
 [
   {
+    "at": "2027-01-01T12:29:13.797Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "Why GTA 6 Players Believe Rockstar Will Soon Add an Options Toggle to Reduce the Vignette ",
+        "source": "IGN",
+        "reason": "structure 1 empty <h2>"
+      },
+      {
+        "title": "Happy New Year 2027: 110+ Wishes, Messages, Instagram Captions, Greetings For Family, Frie",
+        "source": "Google Trends",
+        "reason": "no editorial layer"
+      },
+      {
+        "title": "Mercedes-AMG GT 55 sounds like a V8, shifts like a supercar, and burns zero gas",
+        "source": "The Verge",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "structure: 1 empty <h2>",
+      "proofread gemini:gemini-3.5-flash-lite: Bad control character in string literal in JSON at position 1322",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "no editorial layer for Google Trends - not publishing without one",
+      "layer rejected: missing",
+      "no editorial layer for The Verge - not publishing without one"
+    ]
+  },
+  {
     "at": "2027-01-01T09:01:15.372Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

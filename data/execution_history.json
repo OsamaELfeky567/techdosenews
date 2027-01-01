@@ -1,5 +1,18 @@
 [
   {
+    "at": "2027-01-01T12:29:13.797Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "structure: 1 empty <h2>",
+      "proofread gemini:gemini-3.5-flash-lite: Bad control character in string literal in JSON at position 1322",
+      "layer rejected: missing",
+      "layer retry gemini:gemini-3.6-flash: gemini gemini-3.6-flash HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually ",
+      "no editorial layer for Google Trends - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2027-01-01T10:15:34.870Z",
     "status": "published",
     "title": "أنثروبيك تؤكد إرسال عناوين محادثات Claude لشركة خارجية بطريق الخطأ",
@@ -555,12 +568,5 @@
       "layer rejected: too short (24w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-29T03:01:25.701Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
-    "provider": ""
   }
 ]

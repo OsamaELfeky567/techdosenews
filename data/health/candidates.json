@@ -2643,7 +2643,7 @@
    }
   },
   "2027-01-01": {
-   "runs": 8,
+   "runs": 9,
    "rejected": [
     {
      "at": "2027-01-01T00:29:43.109Z",
@@ -2712,7 +2712,7 @@
    "ai_failures": {},
    "question_only": [],
    "statuses": {
-    "published": 5,
+    "published": 6,
     "no_article_passed": 3
    },
    "runs_list": [
@@ -2803,10 +2803,21 @@
       "passed": 0,
       "rejected": 5
      }
+    },
+    {
+     "at": "2027-01-01T13:26:24.638Z",
+     "tried": 1,
+     "rejected": 0,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 3,
+    "passed": 4,
     "rejected": 9,
     "reasons": {
      "the first two sentences carry no fact (no number, company or product)": 5,
@@ -2815,7 +2826,7 @@
      "opening paragraph is a general introduction": 1,
      "still weak after the reorder (opening paragraph is a general introduct": 1
     },
-    "share_passed": 25
+    "share_passed": 30.8
    },
    "drafts": [
     {
@@ -2979,21 +2990,39 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 5636
+    },
+    {
+     "at": "2027-01-01T13:26:24.638Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4797
+    },
+    {
+     "at": "2027-01-01T13:26:24.638Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 2016
+    },
+    {
+     "at": "2027-01-01T13:26:24.638Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4623
     }
    ],
    "quality_rejection": {
-    "tried": 10,
+    "tried": 11,
     "rejected": 13,
-    "share": 130
+    "share": 118.2
    },
    "last": {
-    "at": "2027-01-01T12:51:32.947Z",
-    "status": "no_article_passed",
-    "candidates": 11,
-    "tried": 3,
-    "rejected": 6
+    "at": "2027-01-01T13:26:24.638Z",
+    "status": "published",
+    "candidates": 13,
+    "tried": 1,
+    "rejected": 0
    }
   }
  },
- "updated": "2027-01-01T12:51:32.947Z"
+ "updated": "2027-01-01T13:26:24.638Z"
 }

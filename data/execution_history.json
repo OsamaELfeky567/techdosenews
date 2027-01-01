@@ -1,5 +1,14 @@
 [
   {
+    "at": "2027-01-01T00:29:16.393Z",
+    "status": "published",
+    "title": "شركة أنثروبيك تعلن صدّ محاولات اختراق وتضع الأمن أولا ولو تباطأ تطوير النماذج",
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1798596958187-trzlih"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "at": "2027-01-01T00:01:15.396Z",
     "status": "trend_quiet_hours",
     "title": "",
@@ -558,17 +567,6 @@
     "errors": [
       "feed aitnews: HTTP 403",
       "layer rejected: filler phrasing: قبل إتمام عملية الشراء"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-28T10:15:34.164Z",
-    "status": "published",
-    "title": "أفضل موبايل البطارية في مصر — الأسعار المرصودة",
-    "errors": [
-      "feed aitnews: HTTP 403",
-      "layer rejected: too short (32w)",
-      "layer retry gemini:gemini-3.1-flash-lite: Bad control character in string literal in JSON at position 186"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
   }

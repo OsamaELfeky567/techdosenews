@@ -1,332 +1,5 @@
 {
  "days": {
-  "2026-12-25": {
-   "runs": 8,
-   "rejected": [
-    {
-     "at": "2026-12-25T05:02:15.946Z",
-     "reason": "thin after unverified numbers dropped (645w)"
-    },
-    {
-     "at": "2026-12-25T06:21:49.586Z",
-     "reason": "structure 3 empty <p>"
-    }
-   ],
-   "counts": {
-    "thin after unverified numbers dropped": 1,
-    "structure N empty <p>": 1
-   },
-   "ai_failures": {
-    "gemini:gemini-3.5-flash-lite :: 503": 1
-   },
-   "question_only": [],
-   "statuses": {
-    "no_article_passed": 1,
-    "published": 7
-   },
-   "runs_list": [
-    {
-     "at": "2026-12-25T05:02:15.946Z",
-     "tried": 1,
-     "rejected": 1,
-     "status": "no_article_passed",
-     "question_only": null,
-     "opening_gate": {
-      "passed": 1,
-      "rejected": 0
-     }
-    },
-    {
-     "at": "2026-12-25T05:32:57.519Z",
-     "tried": 1,
-     "rejected": 0,
-     "status": "published",
-     "question_only": null,
-     "opening_gate": {
-      "passed": 1,
-      "rejected": 0
-     }
-    },
-    {
-     "at": "2026-12-25T06:21:49.586Z",
-     "tried": 2,
-     "rejected": 1,
-     "status": "published",
-     "question_only": null,
-     "opening_gate": {
-      "passed": 2,
-      "rejected": 0
-     }
-    },
-    {
-     "at": "2026-12-25T10:16:21.264Z",
-     "tried": 1,
-     "rejected": 0,
-     "status": "published",
-     "question_only": null,
-     "opening_gate": {
-      "passed": 1,
-      "rejected": 0
-     }
-    },
-    {
-     "at": "2026-12-25T11:04:34.372Z",
-     "tried": 1,
-     "rejected": 0,
-     "status": "published",
-     "question_only": null,
-     "opening_gate": {
-      "passed": 1,
-      "rejected": 0
-     }
-    },
-    {
-     "at": "2026-12-25T11:57:32.523Z",
-     "tried": 1,
-     "rejected": 0,
-     "status": "published",
-     "question_only": null,
-     "opening_gate": {
-      "passed": 1,
-      "rejected": 0
-     }
-    },
-    {
-     "at": "2026-12-25T16:58:31.859Z",
-     "tried": 1,
-     "rejected": 0,
-     "status": "published",
-     "question_only": null,
-     "opening_gate": {
-      "passed": 1,
-      "rejected": 0
-     }
-    },
-    {
-     "at": "2026-12-25T17:32:57.107Z",
-     "tried": 1,
-     "rejected": 0,
-     "status": "published",
-     "question_only": null,
-     "opening_gate": {
-      "passed": 1,
-      "rejected": 0
-     }
-    }
-   ],
-   "opening_gate": {
-    "passed": 9,
-    "rejected": 0,
-    "reasons": {},
-    "share_passed": 100
-   },
-   "drafts": [
-    {
-     "at": "2026-12-25T05:02:15.946Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 6190
-    },
-    {
-     "at": "2026-12-25T05:02:15.946Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 5230
-    },
-    {
-     "at": "2026-12-25T05:02:15.946Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 2508
-    },
-    {
-     "at": "2026-12-25T05:32:57.519Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 5610
-    },
-    {
-     "at": "2026-12-25T05:32:57.519Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 1168
-    },
-    {
-     "at": "2026-12-25T05:32:57.519Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 5765
-    },
-    {
-     "at": "2026-12-25T05:32:57.519Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 2493
-    },
-    {
-     "at": "2026-12-25T06:21:49.586Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 5584
-    },
-    {
-     "at": "2026-12-25T06:21:49.586Z",
-     "model": "gemini-3.6-flash",
-     "finish": "STOP",
-     "chars": 1825
-    },
-    {
-     "at": "2026-12-25T06:21:49.586Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 6130
-    },
-    {
-     "at": "2026-12-25T06:21:49.586Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 4940
-    },
-    {
-     "at": "2026-12-25T06:21:49.586Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 1503
-    },
-    {
-     "at": "2026-12-25T06:21:49.586Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 4805
-    },
-    {
-     "at": "2026-12-25T10:16:21.264Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 4831
-    },
-    {
-     "at": "2026-12-25T10:16:21.264Z",
-     "model": "gemini-3.1-flash-lite",
-     "finish": "STOP",
-     "chars": 2288
-    },
-    {
-     "at": "2026-12-25T10:16:21.264Z",
-     "model": "gemini-3.1-flash-lite",
-     "finish": "STOP",
-     "chars": 3170
-    },
-    {
-     "at": "2026-12-25T10:16:21.264Z",
-     "model": "gemini-3.1-flash-lite",
-     "finish": "STOP",
-     "chars": 1422
-    },
-    {
-     "at": "2026-12-25T11:04:34.372Z",
-     "model": "gemini-3.1-flash-lite",
-     "finish": "STOP",
-     "chars": 3745
-    },
-    {
-     "at": "2026-12-25T11:04:34.372Z",
-     "model": "gemini-3.1-flash-lite",
-     "finish": "STOP",
-     "chars": 2101
-    },
-    {
-     "at": "2026-12-25T11:04:34.372Z",
-     "model": "gemini-3.1-flash-lite",
-     "finish": "STOP",
-     "chars": 1879
-    },
-    {
-     "at": "2026-12-25T11:04:34.372Z",
-     "model": "gemini-3.1-flash-lite",
-     "finish": "STOP",
-     "chars": 2792
-    },
-    {
-     "at": "2026-12-25T11:04:34.372Z",
-     "model": "gemini-3.1-flash-lite",
-     "finish": "STOP",
-     "chars": 2130
-    },
-    {
-     "at": "2026-12-25T11:57:32.523Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 4548
-    },
-    {
-     "at": "2026-12-25T11:57:32.523Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 2637
-    },
-    {
-     "at": "2026-12-25T11:57:32.523Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 5854
-    },
-    {
-     "at": "2026-12-25T11:57:32.523Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 1231
-    },
-    {
-     "at": "2026-12-25T16:58:31.859Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 6076
-    },
-    {
-     "at": "2026-12-25T16:58:31.859Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 4670
-    },
-    {
-     "at": "2026-12-25T16:58:31.859Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 3410
-    },
-    {
-     "at": "2026-12-25T17:32:57.107Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 5166
-    },
-    {
-     "at": "2026-12-25T17:32:57.107Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 1469
-    },
-    {
-     "at": "2026-12-25T17:32:57.107Z",
-     "model": "gemini-3.5-flash-lite",
-     "finish": "STOP",
-     "chars": 6324
-    }
-   ],
-   "quality_rejection": {
-    "tried": 9,
-    "rejected": 2,
-    "share": 22.2
-   },
-   "last": {
-    "at": "2026-12-25T17:32:57.107Z",
-    "status": "published",
-    "candidates": 13,
-    "tried": 1,
-    "rejected": 0
-   }
-  },
   "2026-12-26": {
    "runs": 5,
    "rejected": [
@@ -2968,7 +2641,81 @@
     "tried": 3,
     "rejected": 4
    }
+  },
+  "2027-01-01": {
+   "runs": 1,
+   "rejected": [
+    {
+     "at": "2027-01-01T00:29:43.109Z",
+     "reason": "same Arabic story within 72h as art-1798596958187-trzlih"
+    }
+   ],
+   "counts": {
+    "same Arabic story within Nh as art-N-trzlih": 1
+   },
+   "ai_failures": {},
+   "question_only": [],
+   "statuses": {
+    "published": 1
+   },
+   "runs_list": [
+    {
+     "at": "2027-01-01T00:29:43.109Z",
+     "tried": 1,
+     "rejected": 1,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
+    }
+   ],
+   "opening_gate": {
+    "passed": 1,
+    "rejected": 0,
+    "reasons": {},
+    "share_passed": 100
+   },
+   "drafts": [
+    {
+     "at": "2027-01-01T00:29:43.109Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4494
+    },
+    {
+     "at": "2027-01-01T00:29:43.109Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1787
+    },
+    {
+     "at": "2027-01-01T00:29:43.109Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 1239
+    },
+    {
+     "at": "2027-01-01T00:29:43.109Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 4855
+    }
+   ],
+   "quality_rejection": {
+    "tried": 1,
+    "rejected": 1,
+    "share": 100
+   },
+   "last": {
+    "at": "2027-01-01T00:29:43.109Z",
+    "status": "published",
+    "candidates": 16,
+    "tried": 1,
+    "rejected": 1
+   }
   }
  },
- "updated": "2026-12-31T12:56:06.050Z"
+ "updated": "2027-01-01T00:29:43.109Z"
 }

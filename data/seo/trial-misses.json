@@ -1,5 +1,18 @@
 [
   {
+    "at": "2027-01-01T23:15:19.288Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "التقنية بلا حدود"
+    ],
+    "reasons": [
+      "candidate rejected: no named entity",
+      "candidate rejected: same product version within 72h: a07s (already art-1798780569603-n9zcta)",
+      "candidate rejected: source returned a protection page"
+    ]
+  },
+  {
     "at": "2027-01-01T15:57:16.238Z",
     "status": "no_article_passed",
     "words_tried": [],

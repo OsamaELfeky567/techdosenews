@@ -1,5 +1,16 @@
 [
   {
+    "at": "2027-01-01T23:15:19.288Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: no named entity",
+      "candidate rejected: same product version within 72h: a07s (already art-1798780569603-n9zcta)",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2027-01-01T15:57:16.238Z",
     "status": "no_article_passed",
     "title": "",
@@ -567,17 +578,5 @@
       "structure: 1 empty <li>"
     ],
     "provider": ""
-  },
-  {
-    "at": "2026-12-29T11:32:29.248Z",
-    "status": "published",
-    "title": "كافيار تطلق إصدارات ذهبية فاخرة من هواتف آيفون الثامنة عشرة برو",
-    "errors": [
-      "feed techxar: HTTP 403",
-      "candidate rejected: same product version within 72h: a185g, a175g (already art-1798542159331-v2jbhg)",
-      "candidate rejected: source returned a protection page",
-      "expand gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usu"
-    ],
-    "provider": "gemini:gemini-3.5-flash-lite"
   }
 ]

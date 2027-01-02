@@ -1,20 +1,13 @@
 {
- "at": "2027-01-01",
+ "at": "2027-01-02",
  "note": "models left without an Egypt price row because the offers disagreed by more than 40%",
  "models": [
   {
    "slug": "galaxy-a07",
-   "min": 13279,
+   "min": 13860,
    "max": 30000,
    "n": 2,
-   "pct": 126
-  },
-  {
-   "slug": "galaxy-a08",
-   "min": 9549,
-   "max": 13444,
-   "n": 3,
-   "pct": 41
+   "pct": 116
   }
  ]
 }

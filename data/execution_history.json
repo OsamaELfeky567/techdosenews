@@ -1,5 +1,16 @@
 [
   {
+    "at": "2027-01-02T10:01:14.990Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: same event within 72h: والسعودية",
+      "candidate rejected: source returned a protection page"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2027-01-02T08:29:16.940Z",
     "status": "no_article_passed",
     "title": "",
@@ -567,14 +578,5 @@
       "layer rejected: too short (27w)"
     ],
     "provider": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "at": "2026-12-30T01:43:23.275Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "structure: 3 heading(s) with no text under them"
-    ],
-    "provider": ""
   }
 ]

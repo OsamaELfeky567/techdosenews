@@ -1,5 +1,52 @@
 [
   {
+    "at": "2027-01-02T06:15:21.456Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 10,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "أنثروبيك أرسلت عناوين محادثات «كلود» بالخطأ إلى شركة لمكافحة الاحتيال",
+        "source": "AIT News",
+        "reason": "same Arabic story within 72h as art-1798798572406-p7wlxa"
+      },
+      {
+        "title": "سامسونج Galaxy S27 Ultra: موعد الإعلان والسعر المتوقع والمواصفات المسربة (محدّث)",
+        "source": "التقنية بلا حدود",
+        "reason": "source is a protection page, not a story"
+      },
+      {
+        "title": "Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026",
+        "source": "Decrypt",
+        "reason": "same source story as art-1798777781280-zev574"
+      },
+      {
+        "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry",
+        "source": "Cointelegraph",
+        "reason": "same source story as art-1798811892767-setj6t"
+      },
+      {
+        "title": "Is Your Bitcoin Exposed to Quantum Computers? Here's How to Check",
+        "source": "Decrypt",
+        "reason": "structure 1 empty <li>"
+      },
+      {
+        "title": "Crypto Crystal Ball 2027: Can Crypto Make a Comeback?",
+        "source": "Decrypt",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1798798572406-p7wlxa",
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: same source story as art-1798777781280-zev574",
+      "candidate rejected: same source story as art-1798811892767-setj6t",
+      "structure: 1 empty <li>",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ]
+  },
+  {
     "at": "2027-01-02T05:16:33.158Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

@@ -1,5 +1,23 @@
 [
   {
+    "at": "2027-01-02T06:15:21.456Z",
+    "status": "no_article_passed",
+    "words_tried": [],
+    "sources_tried": [
+      "التقنية بلا حدود",
+      "Decrypt",
+      "Decrypt"
+    ],
+    "reasons": [
+      "candidate rejected: same Arabic story within 72h as art-1798798572406-p7wlxa",
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: same source story as art-1798777781280-zev574",
+      "candidate rejected: same source story as art-1798811892767-setj6t",
+      "structure: 1 empty <li>",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ]
+  },
+  {
     "at": "2027-01-02T05:16:33.158Z",
     "status": "no_article_passed",
     "words_tried": [],

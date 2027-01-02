@@ -1,5 +1,18 @@
 [
   {
+    "at": "2027-01-02T06:15:21.456Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1798798572406-p7wlxa",
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: same source story as art-1798777781280-zev574",
+      "candidate rejected: same source story as art-1798811892767-setj6t",
+      "structure: 1 empty <li>"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2027-01-02T05:32:24.082Z",
     "status": "published",
     "title": "تخفيضات على هواتف سامسونج القابلة للطي",
@@ -557,15 +570,6 @@
     "status": "trend_quiet_hours",
     "title": "",
     "errors": [],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-30T00:29:23.969Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "structure: 1 empty <li>"
-    ],
     "provider": ""
   }
 ]

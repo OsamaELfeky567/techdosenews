@@ -2956,7 +2956,7 @@
    }
   },
   "2027-01-02": {
-   "runs": 9,
+   "runs": 10,
    "rejected": [
     {
      "at": "2027-01-01T23:15:32.416Z",
@@ -3073,26 +3073,54 @@
     {
      "at": "2027-01-02T11:58:20.362Z",
      "reason": "same source story as art-1798811892767-setj6t"
+    },
+    {
+     "at": "2027-01-02T13:02:10.291Z",
+     "reason": "same Arabic story within 72h as art-1798780569603-n9zcta"
+    },
+    {
+     "at": "2027-01-02T13:02:10.291Z",
+     "reason": "source is a protection page, not a story"
+    },
+    {
+     "at": "2027-01-02T13:02:10.291Z",
+     "reason": "same Arabic story within 72h as art-1798798572406-p7wlxa"
+    },
+    {
+     "at": "2027-01-02T13:02:10.291Z",
+     "reason": "same source story as art-1798777781280-zev574"
+    },
+    {
+     "at": "2027-01-02T13:02:10.291Z",
+     "reason": "same source story as art-1798811892767-setj6t"
+    },
+    {
+     "at": "2027-01-02T13:02:10.291Z",
+     "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+    },
+    {
+     "at": "2027-01-02T13:02:10.291Z",
+     "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
     }
    ],
    "counts": {
     "no named entity": 1,
     "same product version within Nh: aNs": 1,
-    "source is a protection page, not a story": 7,
-    "same Arabic story within Nh as art-N-pNwlxa": 6,
+    "source is a protection page, not a story": 8,
+    "same Arabic story within Nh as art-N-pNwlxa": 7,
     "duplicate per AI": 1,
     "structure N empty <li>": 3,
-    "same source story as art-N-zevN": 3,
-    "same source story as art-N-setjNt": 3,
-    "opening gate: the first two sentences carry no fact": 3,
-    "same Arabic story within Nh as art-N-nNzcta": 1
+    "same source story as art-N-zevN": 4,
+    "same source story as art-N-setjNt": 4,
+    "opening gate: the first two sentences carry no fact": 5,
+    "same Arabic story within Nh as art-N-nNzcta": 2
    },
    "ai_failures": {
     "gemini:gemini-3.5-flash-lite :: 503": 1
    },
    "question_only": [],
    "statuses": {
-    "no_article_passed": 6,
+    "no_article_passed": 7,
     "published": 3
    },
    "runs_list": [
@@ -3182,16 +3210,27 @@
       "passed": 1,
       "rejected": 0
      }
+    },
+    {
+     "at": "2027-01-02T13:02:10.291Z",
+     "tried": 3,
+     "rejected": 7,
+     "status": "no_article_passed",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 0,
+      "rejected": 4
+     }
     }
    ],
    "opening_gate": {
     "passed": 6,
-    "rejected": 6,
+    "rejected": 10,
     "reasons": {
-     "the first two sentences carry no fact (no number, company or product)": 3,
-     "still weak after the reorder (the first two sentences carry no fact (n": 3
+     "the first two sentences carry no fact (no number, company or product)": 5,
+     "still weak after the reorder (the first two sentences carry no fact (n": 5
     },
-    "share_passed": 50
+    "share_passed": 37.5
    },
    "drafts": [
     {
@@ -3361,21 +3400,33 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 1385
+    },
+    {
+     "at": "2027-01-02T13:02:10.291Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 6968
+    },
+    {
+     "at": "2027-01-02T13:02:10.291Z",
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "chars": 6905
     }
    ],
    "quality_rejection": {
-    "tried": 17,
-    "rejected": 29,
-    "share": 170.6
+    "tried": 20,
+    "rejected": 36,
+    "share": 180
    },
    "last": {
-    "at": "2027-01-02T11:58:20.362Z",
-    "status": "published",
-    "candidates": 11,
-    "tried": 2,
-    "rejected": 5
+    "at": "2027-01-02T13:02:10.291Z",
+    "status": "no_article_passed",
+    "candidates": 10,
+    "tried": 3,
+    "rejected": 7
    }
   }
  },
- "updated": "2027-01-02T11:58:20.362Z"
+ "updated": "2027-01-02T13:02:10.291Z"
 }

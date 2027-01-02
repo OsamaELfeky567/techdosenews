@@ -1,5 +1,58 @@
 [
   {
+    "at": "2027-01-02T13:01:18.854Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 10,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "سعر ومواصفات سامسونج جالاكسي A18 4G في مصر",
+        "source": "رصد أسعار td-arabi",
+        "reason": "same Arabic story within 72h as art-1798780569603-n9zcta"
+      },
+      {
+        "title": "سامسونج Galaxy S27 Ultra: موعد الإعلان والسعر المتوقع والمواصفات المسربة (محدّث)",
+        "source": "التقنية بلا حدود",
+        "reason": "source is a protection page, not a story"
+      },
+      {
+        "title": "مستخدمان يقاضيان أنثروبيك بعد مشاركة عناوين محادثات «كلود» مع «سيفت»",
+        "source": "AIT News",
+        "reason": "same Arabic story within 72h as art-1798798572406-p7wlxa"
+      },
+      {
+        "title": "Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026",
+        "source": "Decrypt",
+        "reason": "same source story as art-1798777781280-zev574"
+      },
+      {
+        "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry",
+        "source": "Cointelegraph",
+        "reason": "same source story as art-1798811892767-setj6t"
+      },
+      {
+        "title": "Crypto Crystal Ball 2027: Can Crypto Make a Comeback?",
+        "source": "Decrypt",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      },
+      {
+        "title": "Bitcoin starts 2027 below $50K as economist warns of familiar risks",
+        "source": "Cointelegraph",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1798780569603-n9zcta",
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: same Arabic story within 72h as art-1798798572406-p7wlxa",
+      "candidate rejected: same source story as art-1798777781280-zev574",
+      "candidate rejected: same source story as art-1798811892767-setj6t",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ]
+  },
+  {
     "at": "2027-01-02T11:30:03.258Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

@@ -1,5 +1,18 @@
 [
   {
+    "at": "2027-01-02T13:01:18.854Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1798780569603-n9zcta",
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: same Arabic story within 72h as art-1798798572406-p7wlxa",
+      "candidate rejected: same source story as art-1798777781280-zev574",
+      "candidate rejected: same source story as art-1798811892767-setj6t"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2027-01-02T11:57:53.471Z",
     "status": "published",
     "title": "مدى تعرض عملة بيتكوين للكمبيوتر الكمومي وطريقة فحص العنوان",
@@ -573,15 +586,5 @@
       "gemini:gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     ],
     "provider": "gemini:gemini-3.1-flash-lite"
-  },
-  {
-    "at": "2026-12-30T03:43:20.537Z",
-    "status": "no_article_passed",
-    "title": "",
-    "errors": [
-      "layer rejected: filler phrasing: قبل إتمام عملية الشراء",
-      "no editorial layer for رصد أسعار td-arabi - not publishing without one"
-    ],
-    "provider": ""
   }
 ]

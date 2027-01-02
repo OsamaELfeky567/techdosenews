@@ -1,5 +1,17 @@
 [
   {
+    "at": "2027-01-02T08:29:16.940Z",
+    "status": "no_article_passed",
+    "title": "",
+    "errors": [
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: same event within 72h: والسعودية",
+      "layer rejected: missing",
+      "no editorial layer for Android Authority - not publishing without one"
+    ],
+    "provider": ""
+  },
+  {
     "at": "2027-01-02T06:15:21.456Z",
     "status": "no_article_passed",
     "title": "",
@@ -563,13 +575,6 @@
     "errors": [
       "structure: 3 heading(s) with no text under them"
     ],
-    "provider": ""
-  },
-  {
-    "at": "2026-12-30T01:01:28.992Z",
-    "status": "trend_quiet_hours",
-    "title": "",
-    "errors": [],
     "provider": ""
   }
 ]

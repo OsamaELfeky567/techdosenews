@@ -1,5 +1,35 @@
 [
   {
+    "at": "2027-01-02T08:29:16.940Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 3,
+    "tried": 2,
+    "rejected": [
+      {
+        "title": "تقديرات: مبيعات GTA 6 تبلغ 65.4 مليون نسخة في 40 يوماً",
+        "source": "التقنية بلا حدود",
+        "reason": "source is a protection page, not a story"
+      },
+      {
+        "title": "سعر ومواصفات أوبو A7 برو 5G في مصر والسعودية",
+        "source": "رصد أسعار td-arabi",
+        "reason": "same event within 72h: والسعودية"
+      },
+      {
+        "title": "Google quietly hikes Pixel 11 prices by up to $350!",
+        "source": "Android Authority",
+        "reason": "no editorial layer"
+      }
+    ],
+    "errors": [
+      "candidate rejected: source returned a protection page",
+      "candidate rejected: same event within 72h: والسعودية",
+      "layer rejected: missing",
+      "no editorial layer for Android Authority - not publishing without one"
+    ]
+  },
+  {
     "at": "2027-01-02T06:15:21.456Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

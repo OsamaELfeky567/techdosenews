@@ -2956,7 +2956,7 @@
    }
   },
   "2027-01-02": {
-   "runs": 6,
+   "runs": 7,
    "rejected": [
     {
      "at": "2027-01-01T23:15:32.416Z",
@@ -3046,11 +3046,13 @@
     "same source story as art-N-setjNt": 1,
     "opening gate: the first two sentences carry no fact": 1
    },
-   "ai_failures": {},
+   "ai_failures": {
+    "gemini:gemini-3.5-flash-lite :: 503": 1
+   },
    "question_only": [],
    "statuses": {
     "no_article_passed": 5,
-    "published": 1
+    "published": 2
    },
    "runs_list": [
     {
@@ -3106,16 +3108,27 @@
       "passed": 1,
       "rejected": 2
      }
+    },
+    {
+     "at": "2027-01-02T10:16:15.770Z",
+     "tried": 1,
+     "rejected": 0,
+     "status": "published",
+     "question_only": null,
+     "opening_gate": {
+      "passed": 1,
+      "rejected": 0
+     }
     }
    ],
    "opening_gate": {
-    "passed": 3,
+    "passed": 4,
     "rejected": 2,
     "reasons": {
      "the first two sentences carry no fact (no number, company or product)": 1,
      "still weak after the reorder (the first two sentences carry no fact (n": 1
     },
-    "share_passed": 60
+    "share_passed": 66.7
    },
    "drafts": [
     {
@@ -3201,21 +3214,45 @@
      "model": "gemini-3.5-flash-lite",
      "finish": "STOP",
      "chars": 6686
+    },
+    {
+     "at": "2027-01-02T10:16:15.770Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 4920
+    },
+    {
+     "at": "2027-01-02T10:16:15.770Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 2334
+    },
+    {
+     "at": "2027-01-02T10:16:15.770Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 5372
+    },
+    {
+     "at": "2027-01-02T10:16:15.770Z",
+     "model": "gemini-3.1-flash-lite",
+     "finish": "STOP",
+     "chars": 1420
     }
    ],
    "quality_rejection": {
-    "tried": 11,
+    "tried": 12,
     "rejected": 19,
-    "share": 172.7
+    "share": 158.3
    },
    "last": {
-    "at": "2027-01-02T06:15:56.458Z",
-    "status": "no_article_passed",
+    "at": "2027-01-02T10:16:15.770Z",
+    "status": "published",
     "candidates": 10,
-    "tried": 3,
-    "rejected": 6
+    "tried": 1,
+    "rejected": 0
    }
   }
  },
- "updated": "2027-01-02T06:15:56.458Z"
+ "updated": "2027-01-02T10:16:15.770Z"
 }

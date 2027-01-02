@@ -1,5 +1,28 @@
 [
   {
+    "at": "2027-01-02T04:15:16.082Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 15,
+    "tried": 1,
+    "rejected": [
+      {
+        "title": "أنثروبيك أرسلت عناوين محادثات «كلود» بالخطأ إلى شركة لمكافحة الاحتيال",
+        "source": "AIT News",
+        "reason": "same Arabic story within 72h as art-1798798572406-p7wlxa"
+      },
+      {
+        "title": "سامسونج Galaxy S27 Ultra: موعد الإعلان والسعر المتوقع والمواصفات المسربة (محدّث)",
+        "source": "التقنية بلا حدود",
+        "reason": "source is a protection page, not a story"
+      }
+    ],
+    "errors": [
+      "candidate rejected: same Arabic story within 72h as art-1798798572406-p7wlxa",
+      "candidate rejected: source returned a protection page"
+    ]
+  },
+  {
     "at": "2027-01-02T03:29:21.909Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",

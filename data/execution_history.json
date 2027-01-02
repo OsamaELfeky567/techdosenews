@@ -1,5 +1,16 @@
 [
  {
+  "at": "2027-01-02T05:01:15.768Z",
+  "status": "published",
+  "title": "ملاحقة مسرب بيانات لعبة GTA 6 مستمرة بعد أشهر",
+  "errors": [
+   "candidate rejected: source returned a protection page",
+   "candidate rejected: same event within 72h: والسعودية",
+   "expand gemini:gemini-3.5-flash-lite: Expected double-quoted property name in JSON at position 1982"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ {
   "at": "2027-01-02T04:15:16.082Z",
   "status": "no_article_passed",
   "title": "",
@@ -555,23 +566,14 @@
   "provider": ""
  },
  {
-  "at": "2026-12-29T21:35:30.615Z",
+  "at": "2027-01-02T05:16:33.158Z",
   "status": "no_article_passed",
   "title": "",
   "errors": [
-   "feed techxar: fetch failed",
-   "candidate rejected: same source story as art-1798542159331-v2jbhg",
-   "layer rejected: filler phrasing: تعد هذه",
-   "no editorial layer for عرب هاردوير - not publishing without one",
-   "layer rejected: missing"
+   "candidate rejected: same Arabic story within 72h as art-1798798572406-p7wlxa",
+   "candidate rejected: source returned a protection page",
+   "structure: 5 empty <li>"
   ],
-  "provider": ""
- },
- {
-  "at": "2027-01-02T04:01:14.886Z",
-  "status": "trend_quiet_hours",
-  "title": "",
-  "errors": [],
   "provider": ""
  }
 ]

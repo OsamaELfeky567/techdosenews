@@ -1,5 +1,47 @@
 [
   {
+    "at": "2027-01-02T11:30:03.258Z",
+    "slot_utc": "00:17Z",
+    "status": "no_article_passed",
+    "candidates": 9,
+    "tried": 3,
+    "rejected": [
+      {
+        "title": "سامسونج Galaxy S27 Ultra: موعد الإعلان والسعر المتوقع والمواصفات المسربة (محدّث)",
+        "source": "التقنية بلا حدود",
+        "reason": "structure 3 empty <li>"
+      },
+      {
+        "title": "Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026",
+        "source": "Decrypt",
+        "reason": "same source story as art-1798777781280-zev574"
+      },
+      {
+        "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry",
+        "source": "Cointelegraph",
+        "reason": "same source story as art-1798811892767-setj6t"
+      },
+      {
+        "title": "Is Your Bitcoin Exposed to Quantum Computers? Here's How to Check",
+        "source": "Decrypt",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      },
+      {
+        "title": "Crypto Crystal Ball 2027: Can Crypto Make a Comeback?",
+        "source": "Decrypt",
+        "reason": "opening gate: the first two sentences carry no fact (no number, company or product)"
+      }
+    ],
+    "errors": [
+      "feed gizmochina: HTTP 403",
+      "structure: 3 empty <li>",
+      "candidate rejected: same source story as art-1798777781280-zev574",
+      "candidate rejected: same source story as art-1798811892767-setj6t",
+      "opening gate: the first two sentences carry no fact (no number, company or product)",
+      "opening gate: the first two sentences carry no fact (no number, company or product)"
+    ]
+  },
+  {
     "at": "2027-01-02T08:29:16.940Z",
     "slot_utc": "00:17Z",
     "status": "no_article_passed",
